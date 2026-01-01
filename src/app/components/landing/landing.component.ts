@@ -49,4 +49,9 @@ export class LandingComponent implements OnInit {
     this.storage.setActiveChild(childId);
     this.router.navigate(['/timeline']);
   }
+
+  navigateToMeasurements(childId: string) {
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/measurements']);
+  }
 }

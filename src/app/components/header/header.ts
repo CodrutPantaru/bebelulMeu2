@@ -1,7 +1,7 @@
-
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { GoogleDriveService } from '../../services/google-drive.service';
 import { StorageService } from '../../services/storage.service';
 import { ModalService } from '../../services/modal.service';
@@ -19,6 +19,7 @@ export class Header {
   googleDrive = inject(GoogleDriveService);
   modal = inject(ModalService);
   pwa = inject(PwaService);
+  private router = inject(Router);
 
   isLoading = false;
   feedback = { message: '', type: '', visible: false };
@@ -81,5 +82,9 @@ export class Header {
     setTimeout(() => {
       this.feedback.visible = false;
     }, 4000);
+  }
+
+  navigateToMeasurements(): void {
+    this.router.navigate(['/measurements']);
   }
 }

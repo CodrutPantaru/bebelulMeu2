@@ -32,6 +32,7 @@
       </ng-container>
       <ng-container *ngIf="googleDrive.isLoggedIn()">
         <button class="btn btn-ghost" (click)="modal.openAddChild()">Adaugă copil</button>
+        <button class="btn btn-ghost" (click)="navigateToMeasurements()">📊 Măsurări</button>
         <button class="btn btn-ghost" (click)="modal.openSyncMode()" *ngIf="!googleDrive.syncMode()">Sincronizare</button>
         <button class="btn btn-ghost" (click)="fetchChildrenFromDrive()" [disabled]="isLoading">
           <span *ngIf="!isLoading">Importă</span>

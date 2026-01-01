@@ -19,16 +19,23 @@
     <div *ngIf="hasChildren" class="mb-12">
       <h2 class="text-xl font-black text-slate-800 mb-6">Copiii tăi</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div *ngFor="let child of children" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition cursor-pointer" (click)="selectChildAndNavigate(child.id)">
-          <div class="flex items-start justify-between mb-3">
-            <div>
-              <h3 class="text-lg font-bold text-slate-800">{{ child.name }}</h3>
-              <p class="text-xs text-slate-400 mt-1">Născut: {{ child.birthDate | date:'dd MMMM yyyy' }}</p>
+        <div *ngFor="let child of children" class="group">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-slate-800">{{ child.name }}</h3>
+                <p class="text-xs text-slate-400 mt-1">Născut: {{ child.birthDate | date:'dd MMMM yyyy' }}</p>
+              </div>
+              <span class="text-2xl">👶</span>
             </div>
-            <span class="text-2xl">👶</span>
-          </div>
-          <div class="text-center py-3 bg-blue-50 rounded-lg">
-            <p class="text-sm font-bold text-blue-600">Deschide vaccinări</p>
+            <div class="space-y-2">
+              <button (click)="selectChildAndNavigate(child.id)" class="w-full py-3 bg-blue-50 hover:bg-blue-100 rounded-lg text-sm font-bold text-blue-600 transition cursor-pointer">
+                💉 Vaccinări
+              </button>
+              <button (click)="navigateToMeasurements(child.id)" class="w-full py-3 bg-purple-50 hover:bg-purple-100 rounded-lg text-sm font-bold text-purple-600 transition cursor-pointer">
+                📊 Măsurări
+              </button>
+            </div>
           </div>
         </div>
       </div>
