@@ -19,6 +19,9 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
+              "src/manifest.webmanifest",
+              "src/favicon.ico",
+              "src/web.config",
               {
                 "glob": "**/*",
                 "input": "public"
@@ -42,7 +45,8 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": "ngsw-config.json"
             },
             "development": {
               "optimization": false,

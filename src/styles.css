@@ -1,3 +1,16 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles and Tailwind directives */
 
-@import "tailwindcss";
+@import 'tailwindcss';
+
+html, body { height: 100%; }
+
+/* small helper to keep the app background */
+body { background-color: #f8fafc }
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
