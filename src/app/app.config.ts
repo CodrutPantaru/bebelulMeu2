@@ -7,9 +7,10 @@ import { provideServiceWorker } from '@angular/service-worker';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideServiceWorker('ngsw-worker.js', {
-            enabled: !isDevMode(),
-            registrationStrategy: 'registerWhenStable:30000'
-          })
+    provideRouter(routes), 
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: true, // Enable in all environments for PWA
+      registrationStrategy: 'registerImmediately' // Register immediately for faster offline support
+    })
   ]
 };

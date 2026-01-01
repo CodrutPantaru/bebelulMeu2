@@ -1,0 +1,32 @@
+/* Header styles to complement Tailwind classes */
+.app-header {
+	backdrop-filter: blur(6px);
+}
+.header-inner { display: flex; align-items: center; }
+.avatar { box-shadow: 0 6px 18px rgba(59,130,246,0.15); }
+.child-select select { min-width: 160px; }
+.actions .btn { padding: 0.55rem 0.9rem; border-radius: 12px; font-weight: 700; font-size: 0.78rem; }
+.btn-primary { background: linear-gradient(90deg,#2563eb,#1d4ed8); color: white; border: none; }
+.btn-primary:hover { filter: brightness(1.03); }
+.btn-ghost { background: transparent; border: 1px solid rgba(15,23,42,0.06); color: #0f172a; }
+.btn-secondary { background: #f3f4f6; border: none; }
+.modal-overlay .modal { transform: translateY(-6px); }
+
+/* Google button styling */
+.btn-google { 
+  background: white; 
+  border: 1px solid #dadce0; 
+  color: #3c4043;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+.btn-google:hover { 
+  background: #f8f9fa;
+  border-color: #d2d3d4;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.btn-google:active { 
+  background: #f0f0f0;
+}

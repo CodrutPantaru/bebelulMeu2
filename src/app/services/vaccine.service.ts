@@ -1,6 +1,7 @@
 import { Injectable, inject, computed } from '@angular/core';
 import { StorageService } from './storage.service';
 import { VaccineItem } from '../models/vaccine-item.model';
+import { Child } from '../models/child.model';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ export class VaccineService {
    * Datele brute conform Calendarului Național de Vaccinare din România.
    * Am omis 'dueDate' aici deoarece este calculat dinamic în funcție de naștere.
    */
-  private readonly rawSchedule: Omit<VaccineItem, 'dueDate'>[] = [
+  private readonly rawSchedule: Omit<VaccineItem, 'dueDate' | 'childId'>[] = [
     { 
       id: 'v1', name: 'HepB (Hepatitic B)', ageInMonths: 0, 
       diseases: 'Hepatita B', administration: 'Injecție intramusculară', 
@@ -66,26 +67,21 @@ export class VaccineService {
   ];
 
   /**
-   * SIGNAL COMPUTED: Acesta transformă lista de mai sus într-un calendar personalizat.
-   * Se declanșează automat ori de câte ori 'babyProfile' din StorageService se schimbă.
+   * SIGNAL COMPUTED: Generează calendarul personalizat pentru copilul activ.
+   * Se declanșează automat când se schimbă copilul activ sau lista de copii.
    */
   personalizedTimeline = computed(() => {
-    const profile = this.storage.babyProfile();
-    
-    // Dacă utilizatorul nu a setat încă profilul (nume/data nașterii), returnăm o listă goală
-    if (!profile || !profile.birthDate) {
+    const activeChild = this.storage.getActiveChild();
+    if (!activeChild || !activeChild.birthDate) {
       return [];
     }
-
-    const birthDate = new Date(profile.birthDate);
-
+    const birthDate = new Date(activeChild.birthDate);
     return this.rawSchedule.map(vaccine => {
-      // Calculăm data scadenței adunând lunile la data nașterii
       const dueDate = new Date(birthDate);
       dueDate.setMonth(dueDate.getMonth() + vaccine.ageInMonths);
-      
       return {
         ...vaccine,
+        childId: activeChild.id,
         dueDate: dueDate
       } as VaccineItem;
     });

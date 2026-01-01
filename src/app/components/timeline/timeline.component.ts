@@ -1,5 +1,6 @@
-import { Component, inject, signal, computed, effect } from '@angular/core';
+import { Component, inject, signal, computed, effect, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { VaccineService } from '../../services/vaccine.service';
 import { StorageService } from '../../services/storage.service';
 
@@ -10,20 +11,30 @@ import { StorageService } from '../../services/storage.service';
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.css']
 })
-export class TimelineComponent {
+export class TimelineComponent implements OnInit {
   public vaccineService = inject(VaccineService);
   public storage = inject(StorageService);
+  private router = inject(Router);
 
-  doneIds = signal<string[]>(JSON.parse(localStorage.getItem('vaccines_done') || '[]'));
+  // Map of childId -> array of vaccine ids marked done
+  doneMap = signal<Record<string, string[]>>(JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}'));
   currentFilter = signal<'toate' | 'viitoare' | 'efectuate' | any>('toate');
   selectedVaccine = signal<any | null>(null);
 
   touchStartY = 0;
   popupOffset = signal(0);
 
+  ngOnInit() {
+    // If no active child, redirect to landing
+    if (!this.storage.getActiveChild()) {
+      this.router.navigate(['/']);
+    }
+  }
+
   constructor() {
+    // Persist doneMap whenever it changes
     effect(() => {
-      localStorage.setItem('vaccines_done', JSON.stringify(this.doneIds()));
+      localStorage.setItem('vaccines_done_by_child', JSON.stringify(this.doneMap()));
     });
 
     effect(() => {
@@ -37,13 +48,20 @@ export class TimelineComponent {
 
   displayList = computed(() => {
     const timeline = this.vaccineService.personalizedTimeline();
-    const doneList = this.doneIds();
+    const activeChildId = this.storage.activeChildId();
+    const doneList = activeChildId ? (this.doneMap()[activeChildId] || []) : [];
     const filter = this.currentFilter();
+    const now = new Date();
 
-    const allWithStatus = timeline.map(v => ({
-      ...v,
-      isDone: doneList.includes(v.id)
-    }));
+    const allWithStatus = timeline.map(v => {
+      const daysUntil = Math.floor((v.dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+      return {
+        ...v,
+        isDone: doneList.includes(v.id),
+        isUpcoming: !doneList.includes(v.id) && daysUntil >= 0 && daysUntil <= 30,
+        daysUntil: daysUntil
+      };
+    });
 
     if (filter === 'viitoare') {
       return allWithStatus.filter(v => !v.isDone);
@@ -51,33 +69,51 @@ export class TimelineComponent {
     if (filter === 'efectuate') {
       return allWithStatus.filter(v => v.isDone);
     }
-    
     return allWithStatus;
+  });
+
+  get activeChild() {
+    return this.storage.getActiveChild();
+  }
+
+  // Computed list of done ids for the active child
+  doneList = computed(() => {
+    const activeChildId = this.storage.activeChildId();
+    return activeChildId ? (this.doneMap()[activeChildId] || []) : [];
+  });
+
+  // Progress percent for UI
+  progressPercent = computed(() => {
+    const timeline = this.vaccineService.personalizedTimeline();
+    const total = timeline.length || 1;
+    return (this.doneList().length / total) * 100;
   });
 
   toggleDone(id: string, event: Event) {
     event.stopPropagation();
-    
-    this.doneIds.update(ids => {
-      if (ids.includes(id)) {
-        return ids.filter(item => item !== id);
+    const activeChildId = this.storage.activeChildId();
+    if (!activeChildId) return;
+
+    this.doneMap.update(map => {
+      const list = map[activeChildId] ? [...map[activeChildId]] : [];
+      const idx = list.indexOf(id);
+      if (idx !== -1) {
+        list.splice(idx, 1);
       } else {
         if ('vibrate' in navigator) navigator.vibrate(40);
-        return [...ids, id];
+        list.push(id);
       }
+      return { ...map, [activeChildId]: list };
     });
   }
 
   scheduleReminder(item: any, event: Event) {
     event.stopPropagation();
-    
-    const babyName = this.storage.babyProfile()?.name || 'Bebeluș';
-    const title = encodeURIComponent(`Vaccinare ${item.name} - ${babyName}`);
+    const childName = this.activeChild?.name || 'Bebeluș';
+    const title = encodeURIComponent(`Vaccinare ${item.name} - ${childName}`);
     const details = encodeURIComponent(`Programare pentru ${item.diseases}. Locație: ${item.location}`);
-    
     const dateStr = item.dueDate.toISOString().replace(/-|:|\.\d\d\d/g, "");
     const googleCalendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&dates=${dateStr}/${dateStr}`;
-    
     window.open(googleCalendarUrl, '_blank');
   }
 
@@ -99,5 +135,9 @@ export class TimelineComponent {
       this.selectedVaccine.set(null);
     }
     this.popupOffset.set(0);
+  }
+
+  goBack() {
+    this.router.navigate(['/']);
   }
 }

@@ -4,8 +4,38 @@
   <router-outlet></router-outlet>
 </main>
 
-@if (storageService.kids().length > 0) {
-  <button class="fab-add" (click)="goToRegister()" title="Adaugă alt copil">
-    <span>+</span>
-  </button>
-}
+<!-- Add Child Modal -->
+<div *ngIf="modal.modalState().addChild" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999]">
+  <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-bold text-lg">Adaugă copil</h3>
+      <button class="text-slate-400" (click)="modal.closeAddChild()">✕</button>
+    </div>
+    <div class="space-y-3">
+      <input [(ngModel)]="newName" type="text" placeholder="Nume" class="w-full p-3 border rounded-lg" />
+      <input [(ngModel)]="newBirthDate" type="date" class="w-full p-3 border rounded-lg" />
+      <div class="flex gap-2 mt-2">
+        <button (click)="addChild()" class="flex-1 btn btn-primary">Salvează</button>
+        <button (click)="modal.closeAddChild()" class="flex-1 btn btn-secondary">Anulează</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sync Mode Selection Modal -->
+<div *ngIf="modal.modalState().syncMode" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999]">
+  <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
+    <h3 class="font-bold text-lg mb-2">Cum doriți să sincronizați datele?</h3>
+    <p class="text-sm text-slate-500 mb-6">Alegeți cum să gestionați datele între dispozitiv și Google Drive.</p>
+    <div class="space-y-3">
+      <button (click)="modal.closeSyncMode(); googleDrive.syncMode.set('sync')" class="w-full text-left p-4 border-2 border-blue-200 rounded-lg hover:bg-blue-50 transition">
+        <div class="font-bold text-slate-800">🔄 Sincronizare</div>
+        <p class="text-xs text-slate-500 mt-1">Orice schimbare va fi salvată automat în Drive</p>
+      </button>
+      <button (click)="modal.closeSyncMode(); googleDrive.syncMode.set('override')" class="w-full text-left p-4 border-2 border-slate-200 rounded-lg hover:bg-slate-50 transition">
+        <div class="font-bold text-slate-800">📥 Înlocuire</div>
+        <p class="text-xs text-slate-500 mt-1">Preluați datele din Drive și înlocuiți datele locale</p>
+      </button>
+    </div>
+  </div>
+</div>

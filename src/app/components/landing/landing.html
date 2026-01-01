@@ -1,43 +1,76 @@
-<div class="min-h-screen bg-white p-8 flex flex-col justify-between font-sans">
-  
-  <div class="mt-12 text-center">
-    <div class="w-24 h-24 bg-blue-50 rounded-[3rem] flex items-center justify-center mx-auto mb-8 shadow-sm">
-      <span class="text-4xl">👶</span>
-    </div>
-    <h1 class="text-4xl font-black text-slate-800 leading-tight mb-4">
-      Bebelul <span class="text-blue-500">Meu</span>
-    </h1>
-    <p class="text-slate-400 font-medium px-4">
-      Asistentul tău personal pentru sănătatea și vaccinările celui mic.
-    </p>
-  </div>
-
-  <div class="space-y-6 mb-12">
-    <div class="space-y-4">
-      <div>
-        <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-4 mb-2 block">Cum îl cheamă?</label>
-        <input 
-          [(ngModel)]="babyName"
-          type="text" 
-          placeholder="Ex: Luca sau Maria"
-          class="w-full bg-slate-50 border-none rounded-[2rem] p-5 text-slate-700 font-bold focus:ring-2 focus:ring-blue-100 transition-all outline-none">
-      </div>
-
-      <div>
-        <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-4 mb-2 block">Când s-a născut?</label>
-        <input 
-          [(ngModel)]="birthDate"
-          type="date" 
-          class="w-full bg-slate-50 border-none rounded-[2rem] p-5 text-slate-700 font-bold focus:ring-2 focus:ring-blue-100 transition-all outline-none">
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-slate-50 font-sans">
+  <!-- Header Section -->
+  <div class="bg-white shadow-sm rounded-b-3xl p-6 mb-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-3xl shadow">
+          👶
+        </div>
+        <div>
+          <h1 class="text-2xl font-black text-slate-800">Bebelul <span class="text-blue-500">Meu</span></h1>
+          <p class="text-sm text-slate-400">Asistentul tău personal pentru sănătatea copilului</p>
+        </div>
       </div>
     </div>
-
-    <button 
-      (click)="startJourney()"
-      [disabled]="!babyName() || !birthDate()"
-      class="w-full bg-slate-900 text-white p-6 rounded-[2.5rem] font-black uppercase tracking-widest shadow-xl shadow-blue-100 active:scale-95 disabled:opacity-30 disabled:grayscale transition-all">
-      Creează Calendarul
-    </button>
   </div>
 
+  <div class="max-w-6xl mx-auto px-6 pb-12">
+    <!-- Children Cards Section -->
+    <div *ngIf="hasChildren" class="mb-12">
+      <h2 class="text-xl font-black text-slate-800 mb-6">Copiii tăi</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div *ngFor="let child of children" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition cursor-pointer" (click)="selectChildAndNavigate(child.id)">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800">{{ child.name }}</h3>
+              <p class="text-xs text-slate-400 mt-1">Născut: {{ child.birthDate | date:'dd MMMM yyyy' }}</p>
+            </div>
+            <span class="text-2xl">👶</span>
+          </div>
+          <div class="text-center py-3 bg-blue-50 rounded-lg">
+            <p class="text-sm font-bold text-blue-600">Deschide vaccinări</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Children State -->
+    <div *ngIf="!hasChildren" class="mb-12">
+      <div class="text-center py-12">
+        <p class="text-slate-400 font-medium">Nu ai adăugat niciun copil încă</p>
+      </div>
+    </div>
+
+    <!-- Add Child Section -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+      <h3 class="text-xl font-black text-slate-800 mb-6">
+        {{ hasChildren ? 'Adaugă alt copil' : 'Adaugă copilul tău' }}
+      </h3>
+      <div class="space-y-4 max-w-md">
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-400 block mb-2">Cum îl cheamă?</label>
+          <input 
+            [(ngModel)]="babyName"
+            type="text" 
+            placeholder="Ex: Luca sau Maria"
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 font-medium focus:ring-2 focus:ring-blue-400 outline-none transition">
+        </div>
+
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-400 block mb-2">Când s-a născut?</label>
+          <input 
+            [(ngModel)]="birthDate"
+            type="date" 
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 font-medium focus:ring-2 focus:ring-blue-400 outline-none transition">
+        </div>
+
+        <button 
+          (click)="startJourney()"
+          [disabled]="!babyName || !birthDate"
+          class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-xl font-black uppercase tracking-wider shadow-lg hover:shadow-xl disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+          Salvează
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

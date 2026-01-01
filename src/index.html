@@ -1,17 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="ro">
 <head>
   <meta charset="utf-8">
-  <title>BebelulMeu2</title>
+  <title>Bebelul Meu - Asistent Vaccinări</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="description" content="Aplicație PWA pentru urmărirea programului de vaccinare al copilului tău. Sincronizare automată cu Google Drive.">
+  <meta name="keywords" content="vaccin, copil, bebeluș, calendar vaccinare, PWA, România">
+  
+  <!-- PWA Meta Tags -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#3b82f6">
-  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Bebelul Meu">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="assets/icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icons/icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/icons/icon-512x512.png">
+  
+  <!-- Microsoft Tiles -->
+  <meta name="msapplication-TileColor" content="#3b82f6">
+  <meta name="msapplication-TileImage" content="assets/icons/icon-144x144.png">
 </head>
 <body>
   <app-root></app-root>
-  <noscript>Please enable JavaScript to continue using this application.</noscript>
+  <noscript>Vă rugăm să activați JavaScript pentru a utiliza această aplicație.</noscript>
+  <!-- Google Identity Services: provides `google.accounts` used by GoogleDriveService -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>

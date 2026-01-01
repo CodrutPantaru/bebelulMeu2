@@ -1,5 +1,6 @@
 export interface VaccineItem {
   id: string;
+  childId: string;
   name: string;
   ageInMonths: number;
   diseases: string;

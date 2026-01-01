@@ -13,6 +13,7 @@ export class GoogleDriveService {
 
     // Starea autentificării
     public isLoggedIn = signal<boolean>(false);
+    public syncMode = signal<'sync' | 'override' | null>(null);
     private accessToken = signal<string | null>(null);
 
     // CONFIGURARE GOOGLE

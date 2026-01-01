@@ -1,8 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { StorageService } from '../../services/storage.service';
-import { Router } from '@angular/router';
+import { CommonModule } from "@angular/common";
+import { Component, inject, signal, OnInit } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { Router } from "@angular/router";
+import { StorageService } from "../../services/storage.service";
 
 @Component({
   selector: 'app-landing',
@@ -10,20 +10,43 @@ import { Router } from '@angular/router';
   imports: [CommonModule, FormsModule],
   templateUrl: './landing.html'
 })
-export class LandingComponent {
+export class LandingComponent implements OnInit {
   private storage = inject(StorageService);
   private router = inject(Router);
 
-  babyName = signal('');
-  birthDate = signal('');
+  babyName = '';
+  birthDate = '';
+
+  ngOnInit() {
+    // No automatic redirect - let user choose from dashboard
+  }
+
+  get hasChildren() {
+    return this.storage.children().length > 0;
+  }
+
+  get children() {
+    return this.storage.children();
+  }
 
   startJourney() {
-    if (this.babyName() && this.birthDate()) {
-      this.storage.saveProfile({
-        name: this.babyName(),
-        birthDate: this.birthDate()
-      });
+    if (this.babyName && this.birthDate) {
+      const child = {
+        id: Date.now().toString(36) + Math.random().toString(36).substr(2),
+        name: this.babyName,
+        birthDate: this.birthDate,
+        createdAt: new Date().toISOString()
+      };
+      this.storage.addChild(child);
+      this.storage.setActiveChild(child.id);
+      this.babyName = '';
+      this.birthDate = '';
       this.router.navigate(['/timeline']);
     }
+  }
+
+  selectChildAndNavigate(childId: string) {
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/timeline']);
   }
 }
