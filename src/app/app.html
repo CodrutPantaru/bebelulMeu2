@@ -1,5 +1,11 @@
-<main class="min-h-screen bg-gray-50">
-  <div class="max-w-4xl mx-auto py-8 px-4">
-    <router-outlet></router-outlet>
-  </div>
+<app-header></app-header>
+
+<main>
+  <router-outlet></router-outlet>
 </main>
+
+@if (storageService.kids().length > 0) {
+  <button class="fab-add" (click)="goToRegister()" title="Adaugă alt copil">
+    <span>+</span>
+  </button>
+}
