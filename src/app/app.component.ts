@@ -30,7 +30,7 @@ import { filter, Subscription } from 'rxjs';
   styleUrls: ['./app.css']
 })
 export class AppComponent implements OnInit, OnDestroy {
-  protected readonly title = signal('bebelulMeu2');
+  protected readonly title = signal('Bebelul Meu');
   modal = inject(ModalService);
   storage = inject(StorageService);
   googleDrive = inject(GoogleDriveService);

@@ -1,6 +1,6 @@
 {
-  "name": "bebelulMeu2",
-  "short_name": "bebelulMeu2",
+  "name": "Bebelul Meu",
+  "short_name": "Bebelul Meu",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
