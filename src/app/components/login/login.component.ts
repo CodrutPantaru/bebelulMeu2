@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { BehaviorSubject } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -20,23 +21,92 @@ export class LoginComponent {
   password = '';
   mode: 'login' | 'register' = 'login';
   error = '';
-  loading = false;
+  loading$ = new BehaviorSubject<boolean>(false);
+  toastMessage$ = new BehaviorSubject<string | null>(null);
+  toastKind: 'success' | 'error' = 'error';
+  toastClosing = false;
+  private toastTimeout: any;
+  private toastHideTimeout: any;
+
+  private mapAuthError(e: any): string {
+    const message = (e?.message || '').toLowerCase();
+    const status = e?.status || e?.code;
+
+    if (message.includes('invalid login') || message.includes('invalid email') || message.includes('invalid credentials')) {
+      return 'Email sau parolă incorecte.';
+    }
+    if (status === 400 || message.includes('invalid_grant')) {
+      return 'Email sau parolă incorecte sau cont neconfirmat. Verifică emailul pentru confirmare.';
+    }
+    if (message.includes('network') || message.includes('fetch')) {
+      return 'Nu te-am putut conecta. Verifică internetul și încearcă din nou.';
+    }
+    return e?.message || 'A apărut o eroare. Te rugăm să încerci din nou.';
+  }
+
+  private showToast(message: string, kind: 'success' | 'error' = 'error', durationMs = 5000) {
+    if (this.toastTimeout) clearTimeout(this.toastTimeout);
+    if (this.toastHideTimeout) clearTimeout(this.toastHideTimeout);
+    this.toastMessage$.next(message);
+    this.toastKind = kind;
+    this.toastClosing = false;
+    this.toastTimeout = setTimeout(() => this.startToastClose(), durationMs);
+  }
+
+  closeToastNow() {
+    if (!this.toastMessage$.value) return;
+    if (this.toastTimeout) clearTimeout(this.toastTimeout);
+    if (this.toastHideTimeout) clearTimeout(this.toastHideTimeout);
+    this.startToastClose();
+  }
+
+  private startToastClose() {
+    if (this.toastClosing) return;
+    this.toastClosing = true;
+    if (this.toastTimeout) clearTimeout(this.toastTimeout);
+    if (this.toastHideTimeout) clearTimeout(this.toastHideTimeout);
+    this.toastHideTimeout = setTimeout(() => this.finishToastClose(), 400);
+  }
+
+  onToastAnimationEnd() {
+    if (this.toastClosing) this.finishToastClose();
+  }
+
+  private finishToastClose() {
+    if (this.toastHideTimeout) clearTimeout(this.toastHideTimeout);
+    this.toastHideTimeout = null;
+    this.toastMessage$.next(null);
+    this.toastClosing = false;
+  }
 
   async submit() {
     this.error = '';
-    this.loading = true;
+    this.loading$.next(true);
     try {
       if (this.mode === 'login') {
         await this.auth.signIn(this.email, this.password);
-      } else {
-        await this.auth.signUp(this.email, this.password);
+        if (!this.auth.user()) {
+          this.error = 'Autentificare eșuată. Încearcă din nou.';
+          this.showToast(this.error, 'error');
+          return;
+        }
+        const redirectTo = this.route.snapshot.queryParamMap.get('redirectTo') || '/';
+        this.router.navigateByUrl(redirectTo);
+        return;
       }
-      const redirectTo = this.route.snapshot.queryParamMap.get('redirectTo') || '/';
-      this.router.navigateByUrl(redirectTo);
+
+      await this.auth.signUp(this.email, this.password);
+      this.mode = 'login';
+      this.password = '';
+      this.error = '';
+      this.showToast('Cont creat. Verifică emailul pentru confirmare, apoi autentifică-te.', 'success');
+      return;
     } catch (e: any) {
-      this.error = e?.message || 'A apărut o eroare';
+      console.error('Auth error', e);
+      this.error = this.mapAuthError(e);
+      this.showToast(this.error, 'error');
     } finally {
-      this.loading = false;
+      this.loading$.next(false);
     }
   }
 

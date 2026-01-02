@@ -36,20 +36,20 @@
 
       <!-- Profile menu trigger -->
       <div class="relative">
-        <button class="w-11 h-11 rounded-full bg-gradient-to-br from-slate-800 to-slate-600 text-white shadow-lg flex items-center justify-center text-lg active:scale-95 transition" (click)="toggleMenu()">
-          <span *ngIf="auth.user(); else anon">👤</span>
-          <ng-template #anon>🙂</ng-template>
+        <button class="user-avatar-btn w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-lg shadow-blue-200 flex items-center justify-center font-black text-sm hover:shadow-xl hover:shadow-blue-300 hover:scale-105 active:scale-95 transition" (click)="toggleMenu()">
+          <span *ngIf="auth.user(); else anon">{{ (auth.user()?.email || '')[0]?.toUpperCase() || 'U' }}</span>
+          <ng-template #anon>👤</ng-template>
         </button>
         
         <!-- Google Drive status indicator -->
-        <div class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2" 
-             [ngClass]="googleDrive.isLoggedIn() ? 'bg-green-500 border-white drive-indicator-pulse' : 'bg-white border-red-500'">
+        <div class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 shadow-md" 
+             [ngClass]="googleDrive.isLoggedIn() ? 'bg-green-500 border-white drive-indicator-pulse' : 'bg-red-500 border-white'">
         </div>
 
         @if (menuOpen()) {
-          <div class="absolute right-0 mt-3 w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 z-50" (mouseleave)="closeMenu()">
+          <div class="absolute right-0 mt-3 w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 z-50 menu-dropdown" (mouseleave)="closeMenu()">
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-slate-800 to-slate-600 text-white flex items-center justify-center text-xl">👤</div>
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center text-sm font-black shadow-lg">{{ (auth.user()?.email || '')[0]?.toUpperCase() || 'U' }}</div>
               <div class="flex-1">
                 <div class="text-sm font-black text-slate-800 truncate">{{ auth.user()?.email || 'Neautentificat' }}</div>
                 <div class="text-[11px] uppercase tracking-[0.1em] text-slate-400 flex items-center gap-2">
