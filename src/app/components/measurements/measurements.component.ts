@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { signal, computed, effect } from '@angular/core';
 import { StorageService } from '../../services/storage.service';
 import { MeasurementService } from '../../services/measurement.service';
@@ -10,6 +10,7 @@ import { WHOPercentileService } from '../../services/who-percentile.service';
 import { Measurement, MEASUREMENT_CATEGORIES } from '../../models/measurement.model';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
+import { Header } from '../header/header';
 
 // Register required Chart.js components once for this standalone component
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
@@ -17,7 +18,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 @Component({
   selector: 'app-measurements',
   standalone: true,
-  imports: [CommonModule, FormsModule, BaseChartDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective],
   templateUrl: './measurements.component.html',
   styleUrl: './measurements.component.css'
 })

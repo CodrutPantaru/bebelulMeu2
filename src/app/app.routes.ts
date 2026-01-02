@@ -4,6 +4,8 @@ import { TimelineComponent } from './components/timeline/timeline.component';
 import { MeasurementsComponent } from './components/measurements/measurements.component';
 import { MedsComponent } from './components/meds/meds.component';
 import { DiapersComponent } from './components/diapers/diapers.component';
+import { DiversificareComponent } from './components/diversificare/diversificare.component';
+import { TeethingComponent } from './components/teething/teething.component';
 
 export const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -11,5 +13,7 @@ export const routes: Routes = [
   { path: 'measurements', component: MeasurementsComponent },
   { path: 'meds', component: MedsComponent },
   { path: 'diapers', component: DiapersComponent },
+  { path: 'diversificare', component: DiversificareComponent },
+  { path: 'teething', component: TeethingComponent },
   { path: '**', redirectTo: '' }
 ];

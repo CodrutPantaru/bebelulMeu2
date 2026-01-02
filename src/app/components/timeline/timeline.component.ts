@@ -1,13 +1,14 @@
 import { Component, inject, signal, computed, effect, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { VaccineService } from '../../services/vaccine.service';
 import { StorageService } from '../../services/storage.service';
+import { Header } from '../header/header';
 
 @Component({
   selector: 'app-timeline',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule, Header],
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.css']
 })
@@ -75,6 +76,7 @@ export class TimelineComponent implements OnInit {
   get activeChild() {
     return this.storage.getActiveChild();
   }
+
 
   // Computed list of done ids for the active child
   doneList = computed(() => {

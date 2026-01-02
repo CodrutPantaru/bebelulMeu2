@@ -1,0 +1,489 @@
+<app-header
+  [showBack]="true"
+  backRoute="/"
+  title="Dentiție"
+  subtitle="Urmărire erupție dinți de lapte"
+  icon="🦷">
+</app-header>
+
+<div class="min-h-screen bg-gradient-to-br from-cyan-50 via-blue-50 to-purple-50 pb-24 font-sans relative overflow-hidden">
+  
+  <!-- Decorative Background -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-200/20 to-purple-200/20 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-cyan-200/20 to-blue-200/20 rounded-full blur-3xl"></div>
+  
+  <!-- Progress Card -->
+  <section class="px-6 mb-8 pt-6 relative z-10">
+    <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border-2 border-white/60 relative overflow-hidden">
+      <!-- Animated gradient background -->
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-100/40 via-purple-100/30 to-pink-100/40 opacity-50"></div>
+      
+      <div class="relative z-10">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500 mb-2 flex items-center gap-2">
+              <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
+              Progres dentiție
+            </p>
+            <p class="text-4xl font-black mb-1">
+              <span class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                {{ progress().emerged }}
+              </span>
+              <span class="text-slate-300 text-2xl mx-1">/</span>
+              <span class="text-slate-400 text-2xl">{{ progress().total }}</span>
+            </p>
+            <p class="text-sm font-bold text-slate-500">dinți de lapte</p>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-600 rounded-3xl blur-lg opacity-40 animate-pulse"></div>
+            <div class="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 text-white flex items-center justify-center text-4xl shadow-2xl transform hover:scale-110 transition-transform">
+              🦷
+            </div>
+          </div>
+        </div>
+        
+        <div class="relative w-full h-6 bg-slate-100 rounded-full overflow-hidden shadow-inner">
+          <div class="absolute inset-0 bg-gradient-to-r from-blue-200/50 via-purple-200/50 to-pink-200/50"></div>
+          <div class="relative h-full bg-gradient-to-r from-blue-500 via-purple-600 to-pink-500 transition-all duration-1000 ease-out shadow-lg rounded-full"
+               [style.width.%]="progress().percentage">
+            <div class="absolute inset-0 bg-gradient-to-r from-white/30 to-transparent rounded-full"></div>
+          </div>
+        </div>
+        
+        <div class="flex justify-between items-center mt-3">
+          <p class="text-sm font-black text-slate-600">{{ progress().percentage | number:'1.0-0' }}% complet</p>
+          <p class="text-xs text-slate-500 font-semibold">{{ progress().total - progress().emerged }} dinți rămași</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="px-6 space-y-8 relative z-10">
+    
+    <!-- Upper Teeth -->
+    <section>
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white shadow-lg">
+          ⬆️
+        </div>
+        <div>
+          <h3 class="text-lg font-black text-slate-800">Arcada superioară</h3>
+          <p class="text-xs text-slate-500 font-semibold">Dinți de sus</p>
+        </div>
+      </div>
+      <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border-2 border-white/60 hover:shadow-2xl transition-shadow">
+        <div class="grid grid-cols-5 gap-4">
+          @for (tooth of getUpperTeeth(); track tooth.id) {
+            <button (click)="openToothDetails(tooth)"
+                    [class]="'group relative aspect-square rounded-2xl border-3 transition-all duration-300 active:scale-95 shadow-lg hover:shadow-xl hover:-translate-y-1 ' + getToothColor(tooth)">
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-2">
+                <!-- SVG Tooth Icon -->
+                @switch (getToothIcon(tooth)) {
+                  @case ('incisor-upper') {
+                    <svg class="w-10 h-10 mb-1 transform group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      @if (isToothEmerged(tooth.id)) {
+                        <path d="M12 3C10.5 3 9 4.5 9 6.5V14C9 16 10 17.5 12 17.5C14 17.5 15 16 15 14V6.5C15 4.5 13.5 3 12 3Z" fill="white" stroke="#000000" stroke-width="0.5"/>
+                        <rect x="10.5" y="16" width="3" height="4" rx="1" fill="white" stroke="#000000" stroke-width="0.5"/>
+                      } @else {
+                        <path d="M12 3C10.5 3 9 4.5 9 6.5V14C9 16 10 17.5 12 17.5C14 17.5 15 16 15 14V6.5C15 4.5 13.5 3 12 3Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="10.5" y="16" width="3" height="4" rx="1" fill="currentColor"/>
+                      }
+                    </svg>
+                  }
+                  @case ('incisor-lower') {
+                    <svg class="w-10 h-10 mb-1 transform group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      @if (isToothEmerged(tooth.id)) {
+                        <path d="M12 21C13.5 21 15 19.5 15 17.5V10C15 8 14 6.5 12 6.5C10 6.5 9 8 9 10V17.5C9 19.5 10.5 21 12 21Z" fill="white" stroke="#000000" stroke-width="0.5"/>
+                        <rect x="10.5" y="4" width="3" height="4" rx="1" fill="white" stroke="#000000" stroke-width="0.5"/>
+                      } @else {
+                        <path d="M12 21C13.5 21 15 19.5 15 17.5V10C15 8 14 6.5 12 6.5C10 6.5 9 8 9 10V17.5C9 19.5 10.5 21 12 21Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="10.5" y="4" width="3" height="4" rx="1" fill="currentColor"/>
+                      }
+                    </svg>
+                  }
+                  @case ('canine') {
+                    <svg class="w-11 h-11 mb-1 transform group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      @if (isToothEmerged(tooth.id)) {
+                        <path d="M12 2L9 8V15C9 17.5 10 19 12 19C14 19 15 17.5 15 15V8L12 2Z" fill="white" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
+                        <ellipse cx="12" cy="18.5" rx="2" ry="1.5" fill="white" stroke="#000000" stroke-width="0.5"/>
+                      } @else {
+                        <path d="M12 2L9 8V15C9 17.5 10 19 12 19C14 19 15 17.5 15 15V8L12 2Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        <ellipse cx="12" cy="18.5" rx="2" ry="1.5" fill="currentColor"/>
+                      }
+                    </svg>
+                  }
+                  @case ('molar') {
+                    <svg class="w-12 h-12 mb-1 transform group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      @if (isToothEmerged(tooth.id)) {
+                        <rect x="7" y="6" width="10" height="9" rx="2" fill="white" stroke="#000000" stroke-width="0.5"/>
+                        <line x1="10" y1="6" x2="10" y2="15" stroke="#00000020" stroke-width="0.75"/>
+                        <line x1="14" y1="6" x2="14" y2="15" stroke="#00000020" stroke-width="0.75"/>
+                        <rect x="9" y="14" width="6" height="5" rx="1.5" fill="white" stroke="#000000" stroke-width="0.5"/>
+                      } @else {
+                        <rect x="7" y="6" width="10" height="9" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="10" y1="6" x2="10" y2="15" stroke="white" stroke-width="1" opacity="0.3"/>
+                        <line x1="14" y1="6" x2="14" y2="15" stroke="white" stroke-width="1" opacity="0.3"/>
+                        <rect x="9" y="14" width="6" height="5" rx="1.5" fill="currentColor"/>
+                      }
+                    </svg>
+                  }
+                  @default {
+                    <svg class="w-10 h-10 mb-1 transform group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      @if (isToothEmerged(tooth.id)) {
+                        <path d="M12 2C10 2 8 4 8 6V14C8 17 10 19 12 19C14 19 16 17 16 14V6C16 4 14 2 12 2Z" fill="white" stroke="#000000" stroke-width="0.5"/>
+                      } @else {
+                        <path d="M12 2C10 2 8 4 8 6V14C8 17 10 19 12 19C14 19 16 17 16 14V6C16 4 14 2 12 2Z" fill="currentColor"/>
+                      }
+                    </svg>
+                  }
+                }
+                
+                @if (isToothEmerged(tooth.id)) {
+                  <div class="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-br from-green-400 to-green-600 rounded-full border-3 border-white shadow-lg animate-bounce">
+                    <span class="text-white text-xs font-black flex items-center justify-center h-full">✓</span>
+                  </div>
+                }
+                <span class="text-[9px] font-black text-slate-600 bg-white/70 px-2 py-0.5 rounded-full text-center leading-tight">{{ tooth.name }}</span>
+              </div>
+              <!-- Hover effect -->
+              <div class="absolute inset-0 bg-gradient-to-br from-white/0 to-white/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Teeth -->
+    <section>
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white shadow-lg">
+          ⬇️
+        </div>
+        <div>
+          <h3 class="text-lg font-black text-slate-800">Arcada inferioară</h3>
+          <p class="text-xs text-slate-500 font-semibold">Dinți de jos</p>
+        </div>
+      </div>
+      <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border-2 border-white/60 hover:shadow-2xl transition-shadow">
+        <div class="grid grid-cols-5 gap-4">
+          @for (tooth of getLowerTeeth(); track tooth.id) {
+            <button (click)="openToothDetails(tooth)"
+                    [class]="'group relative aspect-square rounded-2xl border-3 transition-all duration-300 active:scale-95 shadow-lg hover:shadow-xl hover:-translate-y-1 ' + getToothColor(tooth)">
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-2">
+                <!-- SVG Tooth Icon -->
+                @switch (getToothIcon(tooth)) {
+                  @case ('incisor-upper') {
+                    <svg class="w-10 h-10 mb-1 transform group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      @if (isToothEmerged(tooth.id)) {
+                        <path d="M12 3C10.5 3 9 4.5 9 6.5V14C9 16 10 17.5 12 17.5C14 17.5 15 16 15 14V6.5C15 4.5 13.5 3 12 3Z" fill="white" stroke="#000000" stroke-width="0.5"/>
+                        <rect x="10.5" y="16" width="3" height="4" rx="1" fill="white" stroke="#000000" stroke-width="0.5"/>
+                      } @else {
+                        <path d="M12 3C10.5 3 9 4.5 9 6.5V14C9 16 10 17.5 12 17.5C14 17.5 15 16 15 14V6.5C15 4.5 13.5 3 12 3Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="10.5" y="16" width="3" height="4" rx="1" fill="currentColor"/>
+                      }
+                    </svg>
+                  }
+                  @case ('incisor-lower') {
+                    <svg class="w-10 h-10 mb-1 transform group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      @if (isToothEmerged(tooth.id)) {
+                        <path d="M12 21C13.5 21 15 19.5 15 17.5V10C15 8 14 6.5 12 6.5C10 6.5 9 8 9 10V17.5C9 19.5 10.5 21 12 21Z" fill="white" stroke="#000000" stroke-width="0.5"/>
+                        <rect x="10.5" y="4" width="3" height="4" rx="1" fill="white" stroke="#000000" stroke-width="0.5"/>
+                      } @else {
+                        <path d="M12 21C13.5 21 15 19.5 15 17.5V10C15 8 14 6.5 12 6.5C10 6.5 9 8 9 10V17.5C9 19.5 10.5 21 12 21Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="10.5" y="4" width="3" height="4" rx="1" fill="currentColor"/>
+                      }
+                    </svg>
+                  }
+                  @case ('canine') {
+                    <svg class="w-11 h-11 mb-1 transform group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      @if (isToothEmerged(tooth.id)) {
+                        <path d="M12 2L9 8V15C9 17.5 10 19 12 19C14 19 15 17.5 15 15V8L12 2Z" fill="white" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
+                        <ellipse cx="12" cy="18.5" rx="2" ry="1.5" fill="white" stroke="#000000" stroke-width="0.5"/>
+                      } @else {
+                        <path d="M12 2L9 8V15C9 17.5 10 19 12 19C14 19 15 17.5 15 15V8L12 2Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        <ellipse cx="12" cy="18.5" rx="2" ry="1.5" fill="currentColor"/>
+                      }
+                    </svg>
+                  }
+                  @case ('molar') {
+                    <svg class="w-12 h-12 mb-1 transform group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      @if (isToothEmerged(tooth.id)) {
+                        <rect x="7" y="6" width="10" height="9" rx="2" fill="white" stroke="#000000" stroke-width="0.5"/>
+                        <line x1="10" y1="6" x2="10" y2="15" stroke="#00000020" stroke-width="0.75"/>
+                        <line x1="14" y1="6" x2="14" y2="15" stroke="#00000020" stroke-width="0.75"/>
+                        <rect x="9" y="14" width="6" height="5" rx="1.5" fill="white" stroke="#000000" stroke-width="0.5"/>
+                      } @else {
+                        <rect x="7" y="6" width="10" height="9" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="10" y1="6" x2="10" y2="15" stroke="white" stroke-width="1" opacity="0.3"/>
+                        <line x1="14" y1="6" x2="14" y2="15" stroke="white" stroke-width="1" opacity="0.3"/>
+                        <rect x="9" y="14" width="6" height="5" rx="1.5" fill="currentColor"/>
+                      }
+                    </svg>
+                  }
+                  @default {
+                    <svg class="w-10 h-10 mb-1 transform group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      @if (isToothEmerged(tooth.id)) {
+                        <path d="M12 2C10 2 8 4 8 6V14C8 17 10 19 12 19C14 19 16 17 16 14V6C16 4 14 2 12 2Z" fill="white" stroke="#000000" stroke-width="0.5"/>
+                      } @else {
+                        <path d="M12 2C10 2 8 4 8 6V14C8 17 10 19 12 19C14 19 16 17 16 14V6C16 4 14 2 12 2Z" fill="currentColor"/>
+                      }
+                    </svg>
+                  }
+                }
+                
+                @if (isToothEmerged(tooth.id)) {
+                  <div class="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-br from-green-400 to-green-600 rounded-full border-3 border-white shadow-lg animate-bounce">
+                    <span class="text-white text-xs font-black flex items-center justify-center h-full">✓</span>
+                  </div>
+                }
+                <span class="text-[9px] font-black text-slate-600 bg-white/70 px-2 py-0.5 rounded-full text-center leading-tight">{{ tooth.name }}</span>
+              </div>
+              <!-- Hover effect -->
+              <div class="absolute inset-0 bg-gradient-to-br from-white/0 to-white/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Legend -->
+    <section class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-5 border-2 border-blue-100 shadow-lg">
+      <p class="text-xs font-black text-slate-600 uppercase tracking-wide mb-3">Legendă simboluri</p>
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <svg class="w-8 h-8 text-slate-700" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3C10.5 3 9 4.5 9 6.5V14C9 16 10 17.5 12 17.5C14 17.5 15 16 15 14V6.5C15 4.5 13.5 3 12 3Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="10.5" y="16" width="3" height="4" rx="1" fill="currentColor"/>
+          </svg>
+          <div class="flex-1">
+            <p class="text-sm font-bold text-slate-700">Incisivi superiori</p>
+            <p class="text-xs text-slate-500">Dinți din față pentru tăiat (sus)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <svg class="w-8 h-8 text-slate-700" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21C13.5 21 15 19.5 15 17.5V10C15 8 14 6.5 12 6.5C10 6.5 9 8 9 10V17.5C9 19.5 10.5 21 12 21Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="10.5" y="4" width="3" height="4" rx="1" fill="currentColor"/>
+          </svg>
+          <div class="flex-1">
+            <p class="text-sm font-bold text-slate-700">Incisivi inferiori</p>
+            <p class="text-xs text-slate-500">Dinți din față pentru tăiat (jos)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <svg class="w-9 h-9 text-slate-700" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L9 8V15C9 17.5 10 19 12 19C14 19 15 17.5 15 15V8L12 2Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <ellipse cx="12" cy="18.5" rx="2" ry="1.5" fill="currentColor"/>
+          </svg>
+          <div class="flex-1">
+            <p class="text-sm font-bold text-slate-700">Canini</p>
+            <p class="text-xs text-slate-500">Dinți ascuțiți pentru rupt (colț)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <svg class="w-10 h-10 text-slate-700" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="7" y="6" width="10" height="9" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="10" y1="6" x2="10" y2="15" stroke="white" stroke-width="1" opacity="0.3"/>
+            <line x1="14" y1="6" x2="14" y2="15" stroke="white" stroke-width="1" opacity="0.3"/>
+            <rect x="9" y="14" width="6" height="5" rx="1.5" fill="currentColor"/>
+          </svg>
+          <div class="flex-1">
+            <p class="text-sm font-bold text-slate-700">Molari</p>
+            <p class="text-xs text-slate-500">Dinți din spate pentru mestecat</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent my-4"></div>
+      
+      <p class="text-xs font-black text-slate-600 uppercase tracking-wide mb-3">Stare erupție</p>
+      <div class="flex items-center gap-6 text-sm flex-wrap">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-white to-blue-100 border-3 border-blue-300 shadow-md"></div>
+            <div class="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-br from-green-400 to-green-600 rounded-full border-2 border-white">
+              <span class="text-white text-[10px] font-black flex items-center justify-center h-full">✓</span>
+            </div>
+          </div>
+          <span class="font-bold text-slate-700">Erupt</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-slate-50 to-slate-100 border-3 border-slate-300 shadow-md"></div>
+          <span class="font-bold text-slate-700">Neerupt</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Tooth Detail Modal -->
+@if (selectedTooth()) {
+  <div class="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center z-50 p-4 animate-in fade-in duration-200" (click)="closeToothDetails()">
+    <div class="bg-gradient-to-br from-white to-blue-50/30 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in slide-in-from-bottom-4 duration-300" (click)="$event.stopPropagation()">
+      
+      <!-- Header with gradient -->
+      <div class="relative bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 p-6 text-white overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+        
+        <div class="relative z-10 flex items-start justify-between">
+          <div class="flex-1">
+            <!-- SVG Icon in Modal -->
+            @switch (getToothIcon(selectedTooth()!)) {
+              @case ('incisor-upper') {
+                <svg class="w-16 h-16 mb-3 animate-bounce" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  @if (isToothEmerged(selectedTooth()!.id)) {
+                    <path d="M12 3C10.5 3 9 4.5 9 6.5V14C9 16 10 17.5 12 17.5C14 17.5 15 16 15 14V6.5C15 4.5 13.5 3 12 3Z" fill="white" stroke="#00000033" stroke-width="1"/>
+                    <rect x="10.5" y="16" width="3" height="4" rx="1" fill="white" stroke="#00000033" stroke-width="0.5"/>
+                  } @else {
+                    <path d="M12 3C10.5 3 9 4.5 9 6.5V14C9 16 10 17.5 12 17.5C14 17.5 15 16 15 14V6.5C15 4.5 13.5 3 12 3Z" fill="rgba(255,255,255,0.7)" stroke="white" stroke-width="1.5"/>
+                    <rect x="10.5" y="16" width="3" height="4" rx="1" fill="rgba(255,255,255,0.7)"/>
+                  }
+                </svg>
+              }
+              @case ('incisor-lower') {
+                <svg class="w-16 h-16 mb-3 animate-bounce" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  @if (isToothEmerged(selectedTooth()!.id)) {
+                    <path d="M12 21C13.5 21 15 19.5 15 17.5V10C15 8 14 6.5 12 6.5C10 6.5 9 8 9 10V17.5C9 19.5 10.5 21 12 21Z" fill="white" stroke="#00000033" stroke-width="1"/>
+                    <rect x="10.5" y="4" width="3" height="4" rx="1" fill="white" stroke="#00000033" stroke-width="0.5"/>
+                  } @else {
+                    <path d="M12 21C13.5 21 15 19.5 15 17.5V10C15 8 14 6.5 12 6.5C10 6.5 9 8 9 10V17.5C9 19.5 10.5 21 12 21Z" fill="rgba(255,255,255,0.7)" stroke="white" stroke-width="1.5"/>
+                    <rect x="10.5" y="4" width="3" height="4" rx="1" fill="rgba(255,255,255,0.7)"/>
+                  }
+                </svg>
+              }
+              @case ('canine') {
+                <svg class="w-16 h-16 mb-3 animate-bounce" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  @if (isToothEmerged(selectedTooth()!.id)) {
+                    <path d="M12 2L9 8V15C9 17.5 10 19 12 19C14 19 15 17.5 15 15V8L12 2Z" fill="white" stroke="#00000033" stroke-width="1" stroke-linejoin="round"/>
+                    <ellipse cx="12" cy="18.5" rx="2" ry="1.5" fill="white" stroke="#00000033" stroke-width="0.5"/>
+                  } @else {
+                    <path d="M12 2L9 8V15C9 17.5 10 19 12 19C14 19 15 17.5 15 15V8L12 2Z" fill="rgba(255,255,255,0.7)" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+                    <ellipse cx="12" cy="18.5" rx="2" ry="1.5" fill="rgba(255,255,255,0.7)"/>
+                  }
+                </svg>
+              }
+              @case ('molar') {
+                <svg class="w-16 h-16 mb-3 animate-bounce" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  @if (isToothEmerged(selectedTooth()!.id)) {
+                    <rect x="7" y="6" width="10" height="9" rx="2" fill="white" stroke="#00000033" stroke-width="1"/>
+                    <line x1="10" y1="6" x2="10" y2="15" stroke="#00000020" stroke-width="0.75"/>
+                    <line x1="14" y1="6" x2="14" y2="15" stroke="#00000020" stroke-width="0.75"/>
+                    <rect x="9" y="14" width="6" height="5" rx="1.5" fill="white" stroke="#00000033" stroke-width="0.5"/>
+                  } @else {
+                    <rect x="7" y="6" width="10" height="9" rx="2" fill="rgba(255,255,255,0.7)" stroke="white" stroke-width="1.5"/>
+                    <line x1="10" y1="6" x2="10" y2="15" stroke="rgba(0,0,0,0.1)" stroke-width="0.75"/>
+                    <line x1="14" y1="6" x2="14" y2="15" stroke="rgba(0,0,0,0.1)" stroke-width="0.75"/>
+                    <rect x="9" y="14" width="6" height="5" rx="1.5" fill="rgba(255,255,255,0.7)"/>
+                  }
+                </svg>
+              }
+              @default {
+                <svg class="w-16 h-16 mb-3 animate-bounce" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  @if (isToothEmerged(selectedTooth()!.id)) {
+                    <path d="M12 2C10 2 8 4 8 6V14C8 17 10 19 12 19C14 19 16 17 16 14V6C16 4 14 2 12 2Z" fill="white" stroke="#00000033" stroke-width="1"/>
+                  } @else {
+                    <path d="M12 2C10 2 8 4 8 6V14C8 17 10 19 12 19C14 19 16 17 16 14V6C16 4 14 2 12 2Z" fill="rgba(255,255,255,0.7)"/>
+                  }
+                </svg>
+              }
+            }
+            <h3 class="text-2xl font-black mb-2">{{ selectedTooth()!.name }}</h3>
+            <p class="text-sm text-white/90 font-semibold mb-1">{{ getToothDescription(selectedTooth()!) }}</p>
+            <p class="text-xs text-white/80 font-medium">Dinte #{{ selectedTooth()!.number }}</p>
+          </div>
+          <button (click)="closeToothDetails()" class="w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-sm flex items-center justify-center transition-all active:scale-95 border border-white/40">
+            <span class="text-xl font-bold">✕</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Typical Age Card -->
+        <div class="relative bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-5 border-2 border-blue-200 shadow-lg overflow-hidden">
+          <div class="absolute top-0 right-0 text-6xl opacity-10">📅</div>
+          <p class="text-xs font-black text-blue-700 uppercase tracking-wide mb-2 flex items-center gap-2">
+            <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+            Vârstă tipică erupție
+          </p>
+          <p class="text-3xl font-black text-blue-900">{{ selectedTooth()!.typicalAgeMonths }} <span class="text-xl">luni</span></p>
+          <p class="text-xs text-blue-600 mt-1 font-semibold">~{{ (selectedTooth()!.typicalAgeMonths / 12) | number:'1.0-1' }} ani</p>
+        </div>
+
+        <!-- Status Card -->
+        <div [class]="'relative rounded-2xl p-5 border-2 shadow-lg overflow-hidden ' + 
+                     (isToothEmerged(selectedTooth()!.id) ? 'bg-gradient-to-br from-green-50 to-green-100 border-green-200' : 'bg-gradient-to-br from-slate-50 to-slate-100 border-slate-200')">
+          <div class="absolute top-0 right-0 text-6xl opacity-10">{{ isToothEmerged(selectedTooth()!.id) ? '✓' : '⏳' }}</div>
+          <p class="text-xs font-black uppercase tracking-wide mb-2 flex items-center gap-2"
+             [class]="isToothEmerged(selectedTooth()!.id) ? 'text-green-700' : 'text-slate-700'">
+            <span [class]="'w-2 h-2 rounded-full ' + (isToothEmerged(selectedTooth()!.id) ? 'bg-green-500 animate-pulse' : 'bg-slate-500')"></span>
+            Status actual
+          </p>
+          <p class="text-3xl font-black mb-2" 
+             [class]="isToothEmerged(selectedTooth()!.id) ? 'text-green-900' : 'text-slate-700'">
+            {{ isToothEmerged(selectedTooth()!.id) ? '✓ Erupt' : '⏳ Neerupt' }}
+          </p>
+          @if (isToothEmerged(selectedTooth()!.id) && getToothRecord(selectedTooth()!.id)?.emergedAt) {
+            <div class="mt-3 pt-3 border-t border-green-200">
+              <p class="text-xs text-green-700 font-bold mb-1">Data erupției:</p>
+              <p class="text-sm text-green-900 font-black">
+                {{ getToothRecord(selectedTooth()!.id)!.emergedAt | date:'dd MMMM yyyy' }}
+              </p>
+            </div>
+          }
+        </div>
+
+        <!-- Notes Section -->
+        <div class="relative bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-5 border-2 border-amber-200 shadow-lg overflow-hidden">
+          <div class="absolute top-0 right-0 text-6xl opacity-10">📝</div>
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-xs font-black text-amber-700 uppercase tracking-wide flex items-center gap-2">
+              <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+              Notițe personale
+            </p>
+            @if (!editingNotes()) {
+              <button (click)="editingNotes.set(true)" class="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold transition-colors shadow-sm">
+                ✏️ Editează
+              </button>
+            }
+          </div>
+          
+          @if (editingNotes()) {
+            <textarea [(ngModel)]="notes" 
+                      class="w-full p-3 border-2 border-amber-300 rounded-xl text-sm resize-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all bg-white"
+                      rows="3"
+                      placeholder="Adaugă notițe (ex: dentiție dificilă, plâns excesiv, etc.)"></textarea>
+            <div class="flex gap-2 mt-3">
+              <button (click)="saveNotes()" class="flex-1 py-2.5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white rounded-xl font-black text-sm transition-all shadow-lg active:scale-95">
+                💾 Salvează
+              </button>
+              <button (click)="editingNotes.set(false)" class="flex-1 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-black text-sm transition-all active:scale-95">
+                Anulează
+              </button>
+            </div>
+          } @else {
+            @if (getToothRecord(selectedTooth()!.id)?.notes) {
+              <p class="text-sm text-amber-900 font-semibold italic leading-relaxed">{{ getToothRecord(selectedTooth()!.id)!.notes }}</p>
+            } @else {
+              <p class="text-sm text-amber-600 italic">Fără notițe adăugate încă</p>
+            }
+          }
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <button (click)="toggleTooth(selectedTooth()!)"
+              [class]="'w-full py-4 rounded-2xl font-black text-white shadow-xl transition-all active:scale-95 text-lg border-2 ' + 
+                       (isToothEmerged(selectedTooth()!.id) 
+                         ? 'bg-gradient-to-r from-slate-600 to-slate-800 hover:from-slate-700 hover:to-slate-900 border-slate-700' 
+                         : 'bg-gradient-to-r from-green-500 via-blue-500 to-purple-500 hover:from-green-600 hover:via-blue-600 hover:to-purple-600 border-green-400 animate-pulse')">
+        <span class="flex items-center justify-center gap-2">
+          <span class="text-2xl">{{ isToothEmerged(selectedTooth()!.id) ? '↩️' : '✓' }}</span>
+          <span>{{ isToothEmerged(selectedTooth()!.id) ? 'Marchează ca neerupt' : 'Marchează ca erupt' }}</span>
+        </span>
+      </button>
+
+    </div>
+  </div>
+}

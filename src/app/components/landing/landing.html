@@ -1,10 +1,17 @@
+<app-header
+  [showBack]="false"
+  title="Bebelul Meu"
+  subtitle="Tablou de bord"
+  icon="👶">
+</app-header>
+
 <div class="min-h-screen bg-gradient-to-br from-blue-50 to-slate-50 font-sans pb-24">
   <div class="max-w-6xl mx-auto px-6 pt-8 pb-12">
     <!-- Children Cards Section -->
     <div *ngIf="hasChildren" class="mb-12">
       <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
         <h2 class="text-xl font-black text-slate-800">Copiii tăi</h2>
-        <div class="flex gap-2">
+        <div class="flex gap-2 flex-wrap">
           <a routerLink="/meds" class="px-4 py-2 bg-emerald-100 text-emerald-800 rounded-xl font-bold text-sm flex items-center gap-2">
             💊 Med Cabinet
           </a>
@@ -24,12 +31,46 @@
               </div>
               <span class="text-2xl">{{ child.sex === 'male' ? '👦' : '👧' }}</span>
             </div>
+
+            <!-- Diversificare Recommendation -->
+            <div [ngSwitch]="getDiversificareStatus(child.id).readiness" class="mb-4 p-3 rounded-xl border-2">
+              @switch (getDiversificareStatus(child.id).readiness) {
+                @case ('too-early') {
+                  <div class="bg-blue-50 border-blue-200">
+                    <p class="text-xs font-bold text-blue-700">
+                      ⏰ Diversificare: {{ getRecommendedStartDate(child.id) }}
+                    </p>
+                  </div>
+                }
+                @case ('ready') {
+                  <div class="bg-green-50 border-green-200">
+                    <p class="text-xs font-bold text-green-700">
+                      ✅ Gata pentru diversificare!
+                    </p>
+                  </div>
+                }
+                @case ('started') {
+                  <div class="bg-emerald-50 border-emerald-200">
+                    <p class="text-xs font-bold text-emerald-700">
+                      🥕 Diversificare în curs
+                    </p>
+                  </div>
+                }
+              }
+            </div>
+
             <div class="space-y-2">
               <button (click)="selectChildAndNavigate(child.id)" class="w-full py-3 bg-blue-50 rounded-lg text-sm font-bold text-blue-600 active:scale-95 transition-transform">
                 💉 Vaccinări
               </button>
               <button (click)="navigateToMeasurements(child.id)" class="w-full py-3 bg-purple-50 rounded-lg text-sm font-bold text-purple-600 active:scale-95 transition-transform">
                 📊 Măsurări
+              </button>
+              <button (click)="navigateToDiversificare(child.id)" class="w-full py-3 bg-amber-50 rounded-lg text-sm font-bold text-amber-600 active:scale-95 transition-transform">
+                🥕 Diversificare
+              </button>
+              <button (click)="navigateToTeething(child.id)" class="w-full py-3 bg-teal-50 rounded-lg text-sm font-bold text-teal-600 active:scale-95 transition-transform">
+                🦷 Dentiție
               </button>
             </div>
           </div>

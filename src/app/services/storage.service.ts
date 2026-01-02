@@ -3,10 +3,14 @@ import { Child } from '../models/child.model';
 import { Measurement } from '../models/measurement.model';
 import { Medicine } from '../models/medicine.model';
 import { Diaper } from '../models/diaper.model';
+import { FoodItem, ChildDiversificare } from '../models/diversificare.model';
+import { ChildTooth } from '../models/tooth.model';
 import { GoogleDriveService } from './google-drive.service';
 import { MeasurementService } from './measurement.service';
 import { MedicineService } from './medicine.service';
 import { DiaperService } from './diaper.service';
+import { DiversificareService } from './diversificare.service';
+import { TeethingService } from './teething.service';
 
 export interface StorageData {
   children: Child[];
@@ -19,6 +23,8 @@ export class StorageService {
   private measurementService = inject(MeasurementService);
   private medicineService = inject(MedicineService);
   private diaperService = inject(DiaperService);
+  private diversificareService = inject(DiversificareService);
+  private teethingService = inject(TeethingService);
 
   // Folosim semnale pentru a monitoriza copiii și copilul activ
   children = signal<Child[]>(this.loadChildren());
@@ -34,11 +40,14 @@ export class StorageService {
       const vaccineDoneMap = this.getVaccineDoneMap();
       const medicines = this.medicineService.getAll()();
       const diapers = this.diaperService.allDiapers();
+      const foods = this.diversificareService.getFoods()();
+      const childDiversificare = this.diversificareService.getChildDiversificare()();
+      const childTeeth = this.teethingService.exportData();
       
       if (syncMode === 'sync' && children.length > 0) {
         // Debounce syncing to avoid excessive API calls
         const timeout = setTimeout(() => {
-          this.autoSyncToDrive(children, activeChildId, measurements, vaccineDoneMap, medicines, diapers);
+          this.autoSyncToDrive(children, activeChildId, measurements, vaccineDoneMap, medicines, diapers, foods, childDiversificare, childTeeth);
         }, 1000);
         
         return () => clearTimeout(timeout);
@@ -55,7 +64,7 @@ export class StorageService {
     }
   }
 
-  private async autoSyncToDrive(children: Child[], activeChildId: string | null, measurements: Measurement[], vaccineDoneMap: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[]) {
+  private async autoSyncToDrive(children: Child[], activeChildId: string | null, measurements: Measurement[], vaccineDoneMap: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[]) {
     try {
       const data = {
         children,
@@ -63,7 +72,10 @@ export class StorageService {
         measurements,
         vaccineDoneMap,
         medicines,
-        diapers
+        diapers,
+        foods,
+        childDiversificare,
+        childTeeth
       };
       await this.googleDrive.syncToDrive(data);
     } catch (err) {

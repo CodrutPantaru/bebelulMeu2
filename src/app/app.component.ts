@@ -2,19 +2,24 @@ import { Component, signal, inject, OnInit, OnDestroy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Header } from "./components/header/header";
 import { ModalService } from './services/modal.service';
 import { StorageService } from './services/storage.service';
 import { GoogleDriveService } from './services/google-drive.service';
 import { MeasurementService } from './services/measurement.service';
 import { MedicineService } from './services/medicine.service';
+import { DiaperService } from './services/diaper.service';
+import { DiversificareService } from './services/diversificare.service';
+import { TeethingService } from './services/teething.service';
 import { Child } from './models/child.model';
 import { Measurement } from './models/measurement.model';
 import { Medicine } from './models/medicine.model';
+import { Diaper } from './models/diaper.model';
+import { FoodItem, ChildDiversificare } from './models/diversificare.model';
+import { ChildTooth } from './models/tooth.model';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, CommonModule, FormsModule],
+  imports: [RouterOutlet, CommonModule, FormsModule],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
@@ -25,6 +30,9 @@ export class AppComponent implements OnInit, OnDestroy {
   googleDrive = inject(GoogleDriveService);
   measurementService = inject(MeasurementService);
   medicineService = inject(MedicineService);
+  diaperService = inject(DiaperService);
+  diversificareService = inject(DiversificareService);
+  teethingService = inject(TeethingService);
 
   newName = '';
   newBirthDate = '';
@@ -35,6 +43,10 @@ export class AppComponent implements OnInit, OnDestroy {
   driveVaccineDoneMap = signal<Record<string, string[]>>({});
   driveActiveChildId = signal<string | null>(null);
   driveMedicines = signal<Medicine[]>([]);
+  driveDiapers = signal<Diaper[]>([]);
+  driveFoods = signal<FoodItem[]>([]);
+  driveChildDiversificare = signal<ChildDiversificare[]>([]);
+  driveChildTeeth = signal<ChildTooth[]>([]);
 
   private driveDataListener = (event: any) => {
     const detail = event.detail || {};

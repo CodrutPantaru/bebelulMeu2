@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { MedicineService } from '../../services/medicine.service';
 import { Medicine } from '../../models/medicine.model';
+import { Header } from '../header/header';
 
 type FormState = {
   name: string;
@@ -17,7 +18,7 @@ type FormState = {
 @Component({
   selector: 'app-meds',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, Header],
   templateUrl: './meds.component.html',
   styleUrls: ['./meds.component.css']
 })
@@ -75,7 +76,7 @@ export class MedsComponent {
 
   save() {
     const f = this.form();
-    if (!f.name || !f.producer || !f.dosage || !f.openedAt || !f.shelfLifeDays) return;
+    if (!f.name) return;
 
     if (this.editingId()) {
       this.meds.updateMedicine(this.editingId()!, {

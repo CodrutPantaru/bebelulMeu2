@@ -1,17 +1,19 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { signal, computed } from '@angular/core';
 import { StorageService } from '../../services/storage.service';
 import { DiaperService } from '../../services/diaper.service';
+import { MeasurementService } from '../../services/measurement.service';
 import { Diaper, DiaperSize, DiaperBrand, DIAPER_SIZES, DIAPER_BRANDS, DiaperStatus } from '../../models/diaper.model';
 import { buildAffiliateLink } from '../../config/affiliate.config';
+import { Header } from '../header/header';
 
 @Component({
   selector: 'app-diapers',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule, Header],
   templateUrl: './diapers.component.html',
   styleUrl: './diapers.component.css'
 })
@@ -20,6 +22,7 @@ export class DiapersComponent implements OnInit {
   constructor(
     private storageService: StorageService,
     private diaperService: DiaperService,
+    private measurementService: MeasurementService,
     private router: Router
   ) {}
 
@@ -36,6 +39,80 @@ export class DiapersComponent implements OnInit {
   diaper_sizes = DIAPER_SIZES;
   diaper_brands = DIAPER_BRANDS;
   Infinity = Infinity;
+
+  private getLatestWeightKg(): number | null {
+    const child = this.activeChild();
+    if (!child) return null;
+    const weights = this.measurementService.getMeasurementsByType(child.id, 'weight')();
+    if (!weights.length) return null;
+    const sorted = [...weights].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    return sorted[0].value;
+  }
+
+  private getChildAgeMonths(): number | null {
+    const child = this.activeChild();
+    if (!child) return null;
+    const birth = new Date(child.birthDate);
+    const now = new Date();
+    const diffMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
+    return diffMonths;
+  }
+
+  private recommendDailyUsage(ageMonths: number | null): number {
+    if (ageMonths === null) return 7;
+    if (ageMonths < 1) return 10; // 0-1 lună
+    if (ageMonths < 3) return 8.5; // 1-3 luni
+    if (ageMonths < 6) return 7; // 3-6 luni
+    if (ageMonths < 12) return 5.5; // 6-12 luni
+    if (ageMonths < 24) return 4.5; // 12-24 luni
+    return 4; // 24+ luni
+  }
+
+  private recommendSizeByBrand(weightKg: number | null, brand: DiaperBrand): DiaperSize {
+    // Brand-specific sizing ranges
+    const pampers = [
+      { max: 4, size: 'newborn' as DiaperSize },
+      { max: 6, size: 'small' as DiaperSize },
+      { max: 10, size: 'medium' as DiaperSize },
+      { max: 14, size: 'large' as DiaperSize },
+      { max: Infinity, size: 'xlarge' as DiaperSize }
+    ];
+
+    const huggies = [
+      { max: 4, size: 'newborn' as DiaperSize },
+      { max: 7, size: 'small' as DiaperSize },
+      { max: 11, size: 'medium' as DiaperSize },
+      { max: 16, size: 'large' as DiaperSize },
+      { max: Infinity, size: 'xlarge' as DiaperSize }
+    ];
+
+    const general = [
+      { max: 4, size: 'newborn' as DiaperSize },
+      { max: 6.5, size: 'small' as DiaperSize },
+      { max: 10, size: 'medium' as DiaperSize },
+      { max: 14, size: 'large' as DiaperSize },
+      { max: Infinity, size: 'xlarge' as DiaperSize }
+    ];
+
+    const table = brand === 'pampers' ? pampers : brand === 'huggies' ? huggies : general;
+    const w = weightKg ?? 8; // fallback median
+    const found = table.find(row => w <= row.max);
+    return found ? found.size : 'medium';
+  }
+
+  getRecommendations(brand: DiaperBrand = 'pampers') {
+    const weightKg = this.getLatestWeightKg();
+    const ageMonths = this.getChildAgeMonths();
+    const daily = this.recommendDailyUsage(ageMonths);
+    const size = this.recommendSizeByBrand(weightKg, brand);
+    return {
+      weightKg,
+      ageMonths,
+      daily,
+      size,
+      sizeLabel: this.getSizeLabel(size)
+    };
+  }
 
   getAffiliateLink(diaper: Diaper): string {
     const sizeLabel = this.getSizeLabel(diaper.size);
@@ -90,11 +167,12 @@ export class DiapersComponent implements OnInit {
   }
 
   resetForm(): void {
+    const rec = this.getRecommendations('pampers');
     this.form.set({
-      size: 'medium' as DiaperSize,
+      size: rec.size,
       brand: 'pampers' as DiaperBrand,
       stockCount: '',
-      avgDailyUsage: '',
+      avgDailyUsage: rec.daily.toString(),
       notes: ''
     });
     this.editingId.set(null);
@@ -187,6 +265,28 @@ export class DiapersComponent implements OnInit {
 
   getBrandLabel(brand: string): string {
     return DIAPER_BRANDS.find(b => b.value === brand)?.label || brand;
+  }
+
+  getEstimatedStock(diaper: Diaper): { estimated: number; daysPassed: number; consumed: number } {
+    const lastRestock = new Date(diaper.lastRestockDate);
+    const now = new Date();
+    const daysPassed = Math.floor((now.getTime() - lastRestock.getTime()) / (1000 * 60 * 60 * 24));
+    const consumed = Math.round(daysPassed * diaper.avgDailyUsage * 10) / 10; // 1 decimal
+    // Note: we don't know initial stock, so we show current - consumed from now
+    const estimated = Math.max(0, diaper.stockCount - consumed);
+    return { estimated, daysPassed, consumed };
+  }
+
+  applyEstimatedStock(id: string): void {
+    const diaper = this.diapers().find(d => d.id === id);
+    if (!diaper) return;
+    const { estimated } = this.getEstimatedStock(diaper);
+    this.diaperService.updateStock(id, Math.round(estimated));
+  }
+
+  getSuggestedDaily(brand: DiaperBrand): number {
+    const rec = this.getRecommendations(brand);
+    return rec.daily;
   }
 
   onFormChange(field: string, value: any): void {

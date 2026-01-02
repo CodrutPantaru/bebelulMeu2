@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, effect } from '@angular/core';
+import { Component, inject, effect, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { GoogleDriveService } from '../../services/google-drive.service';
 import { StorageService } from '../../services/storage.service';
 import { PwaService } from '../../services/pwa.service';
@@ -9,11 +10,18 @@ import { MeasurementService } from '../../services/measurement.service';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
 export class Header {
+  @Input() title: string = 'Bebelul Meu';
+  @Input() subtitle: string = 'Asistent vaccinări';
+  @Input() icon: string = '👶';
+  @Input() showBack: boolean = false;
+  @Input() backRoute: string = '/';
+  @Input() bgGradient: string = 'from-blue-50 to-slate-50';
+
   storage = inject(StorageService);
   googleDrive = inject(GoogleDriveService);
   measurementService = inject(MeasurementService);

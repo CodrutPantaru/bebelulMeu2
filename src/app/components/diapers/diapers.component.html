@@ -1,97 +1,13 @@
+<app-header
+  [showBack]="true"
+  backRoute="/"
+  title="Scutece"
+  subtitle="Stoc și recomandări"
+  icon="👶">
+</app-header>
+
 <div class="bg-gradient-to-br from-slate-50 to-blue-50/30 min-h-screen pb-24">
-  <div class="sticky top-0 z-40 bg-gradient-to-br from-slate-50 to-blue-50/30 shadow-sm">
-    <div class="max-w-5xl mx-auto px-6 pt-8 pb-6">
-      <div class="flex items-start gap-4">
-        <a routerLink="/" class="w-12 h-12 bg-white rounded-2xl shadow border border-slate-100 flex items-center justify-center text-xl">←</a>
-        <div>
-          <h1 class="text-3xl font-black text-slate-900">Scutece 👶</h1>
-          <p class="text-slate-500 mt-1">Urmărire stoc și recomandări de restockare</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="max-w-5xl mx-auto px-6 pt-8">
-    <!-- Add Form -->
-    @if (showForm()) {
-      <div class="mb-8 bg-white rounded-2xl p-6 shadow-lg border border-slate-100 animate-in slide-in-from-top-5 duration-300">
-        <div class="space-y-4">
-          <!-- Size Selection -->
-          <div>
-            <label class="block text-sm font-black text-slate-700 mb-3">Mărime</label>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
-              @for (size of diaper_sizes; track size.value) {
-                <button (click)="onFormChange('size', size.value)"
-                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + 
-                                 (form().size === size.value ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
-                  {{ size.label }}
-                </button>
-              }
-            </div>
-          </div>
-
-          <!-- Brand Selection -->
-          <div>
-            <label class="block text-sm font-black text-slate-700 mb-3">Brand</label>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-              @for (brand of diaper_brands; track brand.value) {
-                <button (click)="onFormChange('brand', brand.value)"
-                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + 
-                                 (form().brand === brand.value ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
-                  {{ brand.label }}
-                </button>
-              }
-            </div>
-          </div>
-
-          <!-- Stock Count -->
-          <div>
-            <label class="block text-sm font-black text-slate-700 mb-2">Număr de scutece</label>
-            <input type="number" 
-                   [value]="form().stockCount"
-                   (input)="onFormChange('stockCount', $any($event.target).value)"
-                   min="0"
-                   placeholder="Ex: 120"
-                   class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
-          </div>
-
-          <!-- Average Daily Usage -->
-          <div>
-            <label class="block text-sm font-black text-slate-700 mb-2">Media zilnică (scutece/zi)</label>
-            <input type="number" 
-                   [value]="form().avgDailyUsage"
-                   (input)="onFormChange('avgDailyUsage', $any($event.target).value)"
-                   min="0.1"
-                   step="0.5"
-                   placeholder="Ex: 8"
-                   class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
-            <p class="text-xs text-slate-500 mt-2">💡 Newborn: ~8-10/zi, 3-6 luni: ~6-8/zi, 6+ luni: ~4-6/zi</p>
-          </div>
-
-          <!-- Notes -->
-          <div>
-            <label class="block text-sm font-black text-slate-700 mb-2">Note (opțional)</label>
-            <textarea [value]="form().notes"
-                      (input)="onFormChange('notes', $any($event.target).value)"
-                      placeholder="Ex: loc de cumpărare, preț, preferințe"
-                      class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold resize-none"
-                      rows="2"></textarea>
-          </div>
-
-          <!-- Buttons -->
-          <div class="flex gap-3 pt-4">
-            <button (click)="toggleForm()" 
-                    class="flex-1 py-4 bg-slate-100 text-slate-700 rounded-xl font-black text-lg transition-all active:scale-95">
-              ❌ Anulează
-            </button>
-            <button (click)="save()" 
-                    class="flex-1 py-4 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-xl font-black text-lg shadow-lg transition-all active:scale-95">
-              💾 Salvează
-            </button>
-          </div>
-        </div>
-      </div>
-    }
 
     <!-- Diapers List -->
     <div class="space-y-4">
@@ -132,8 +48,16 @@
                 <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Ultima restockare</span>
                 <p class="text-sm font-bold text-slate-700">{{ diaper.lastRestockDate | date:'dd MMM' }}</p>
               </div>
+              <div>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Estimat acum</span>
+                <p class="text-sm font-bold text-slate-700">~{{ getEstimatedStock(diaper).estimated }} (consumat: {{ getEstimatedStock(diaper).consumed }})</p>
+              </div>
+              <div class="md:col-span-2">
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Sugestie (greutate/vârstă)</span>
+                <p class="text-sm font-bold text-slate-700">{{ getSizeLabel(getRecommendations(diaper.brand).size) }} • ~{{ getRecommendations(diaper.brand).daily }}/zi</p>
+              </div>
               @if (diaper.notes) {
-                <div>
+                <div class="md:col-span-2">
                   <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Note</span>
                   <p class="text-sm font-bold text-slate-700">{{ diaper.notes }}</p>
                 </div>
@@ -141,31 +65,37 @@
             </div>
 
             <!-- Quick Actions -->
-            <div class="flex flex-wrap gap-2 py-3 border-t border-slate-100">
-              <button (click)="decrementStock(diaper.id, 1)" 
-                      class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-bold transition-all active:scale-95">
-                ➖ -1
-              </button>
-              <button (click)="decrementStock(diaper.id, 5)" 
-                      class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-bold transition-all active:scale-95">
-                ➖ -5
-              </button>
-              <button (click)="incrementStock(diaper.id, 30)" 
-                      class="px-4 py-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-lg text-sm font-bold transition-all active:scale-95">
-                ✅ +30 (Restock)
-              </button>
-              <a [href]="getAffiliateLink(diaper)" target="_blank" rel="noopener" 
-                 class="px-4 py-2 bg-orange-100 hover:bg-orange-200 text-orange-700 rounded-lg text-sm font-bold transition-all active:scale-95">
-                🛒 Cumpără
-              </a>
-              <button (click)="toggleForm(diaper)" 
-                      class="px-4 py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg text-sm font-bold transition-all active:scale-95">
-                ✏️ Editează
-              </button>
-              <button (click)="delete(diaper.id)" 
-                      class="ml-auto px-4 py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg text-sm font-bold transition-all active:scale-95">
-                🗑️ Șterge
-              </button>
+            <div class="space-y-2 py-3 border-t border-slate-100">
+              <!-- Stock Adjustment Row -->
+              <div class="grid grid-cols-3 gap-2">
+                <button (click)="decrementStock(diaper.id, 1)" 
+                        class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
+                  ➖ -1
+                </button>
+                <button (click)="decrementStock(diaper.id, 5)" 
+                        class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
+                  ➖ -5
+                </button>
+                <button (click)="incrementStock(diaper.id, 30)" 
+                        class="px-3 py-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
+                  ✅ +30
+                </button>
+              </div>
+              <!-- Action Row -->
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                <a [href]="getAffiliateLink(diaper)" target="_blank" rel="noopener" 
+                   class="px-3 py-2 bg-orange-100 hover:bg-orange-200 text-orange-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95 text-center">
+                  🛒 Cumpără
+                </a>
+                <button (click)="toggleForm(diaper)" 
+                        class="px-3 py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
+                  ✏️ Editează
+                </button>
+                <button (click)="delete(diaper.id)" 
+                        class="px-3 py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95 col-span-2 md:col-span-1">
+                  🗑️ Șterge
+                </button>
+              </div>
             </div>
           </div>
         }
@@ -185,4 +115,95 @@
   <button class="fab" (click)="toggleForm()">
     <span class="fab-icon">+</span>
   </button>
+
+  <!-- Modal Form -->
+  @if (showForm()) {
+    <div class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
+      <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] p-8 overflow-y-auto animate-in zoom-in duration-300">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-slate-800">{{ editingId() ? 'Editează' : 'Adaugă' }} Scutece</h2>
+          <button (click)="showForm.set(false)"
+                  class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
+            ✕
+          </button>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Size Selection -->
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Mărime</label>
+            <div class="grid grid-cols-2 gap-2">
+              @for (size of diaper_sizes; track size.value) {
+                <button (click)="onFormChange('size', size.value)"
+                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + 
+                                 (form().size === size.value ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                  {{ size.label }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Brand Selection -->
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Brand</label>
+            <div class="grid grid-cols-2 gap-2">
+              @for (brand of diaper_brands; track brand.value) {
+                <button (click)="onFormChange('brand', brand.value)"
+                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + 
+                                 (form().brand === brand.value ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                  {{ brand.label }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Stock Count -->
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Număr de scutece</label>
+            <input type="number" 
+                   [value]="form().stockCount"
+                   (input)="onFormChange('stockCount', $any($event.target).value)"
+                   min="0"
+                   placeholder="Ex: 120"
+                   class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
+          </div>
+
+          <!-- Average Daily Usage -->
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Media zilnică (scutece/zi)</label>
+            <input type="number" 
+                   [value]="form().avgDailyUsage"
+                   (input)="onFormChange('avgDailyUsage', $any($event.target).value)"
+                   min="0.1"
+                   step="0.5"
+                   placeholder="Ex: 8"
+                   class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
+            <p class="text-xs text-slate-500 mt-2">💡 Auto: {{ getSuggestedDaily(form().brand) }}/zi pentru vârsta copilului</p>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Note (opțional)</label>
+            <textarea [value]="form().notes"
+                      (input)="onFormChange('notes', $any($event.target).value)"
+                      placeholder="Ex: loc de cumpărare, preț, preferințe"
+                      class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold resize-none"
+                      rows="2"></textarea>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex gap-3 pt-6">
+            <button (click)="showForm.set(false)"
+                    class="flex-1 py-4 bg-slate-100 text-slate-700 rounded-xl font-black text-lg transition-all active:scale-95">
+              ❌ Anulează
+            </button>
+            <button (click)="save()"
+                    class="flex-1 py-4 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-xl font-black text-lg shadow-lg transition-all active:scale-95">
+              💾 Salvează
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
 </div>
