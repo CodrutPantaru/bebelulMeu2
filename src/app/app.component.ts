@@ -1,5 +1,5 @@
 import { Component, signal, inject, OnInit, OnDestroy } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ModalService } from './services/modal.service';
@@ -20,6 +20,7 @@ import { FoodItem, ChildDiversificare } from './models/diversificare.model';
 import { ChildTooth } from './models/tooth.model';
 import { FeedingEntry } from './models/feeding.model';
 import { FormulaStock } from './models/formula.model';
+import { filter, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -39,6 +40,8 @@ export class AppComponent implements OnInit, OnDestroy {
   teethingService = inject(TeethingService);
   feedingService = inject(FeedingService);
   formulaService = inject(FormulaService);
+  private router = inject(Router);
+  private routerSub: Subscription | null = null;
 
   newName = '';
   newBirthDate = '';
@@ -90,10 +93,20 @@ export class AppComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     window.addEventListener('driveSyncData', this.driveDataListener);
+    // Scroll to top on every route change
+    this.routerSub = this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
   }
 
   ngOnDestroy() {
     window.removeEventListener('driveSyncData', this.driveDataListener);
+    if (this.routerSub) {
+      this.routerSub.unsubscribe();
+      this.routerSub = null;
+    }
   }
 
   addChild() {

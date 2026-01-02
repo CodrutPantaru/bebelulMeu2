@@ -11,33 +11,6 @@
     <div *ngIf="hasChildren" class="mb-12">
       <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
         <h2 class="text-xl font-black text-slate-800">Copiii tăi</h2>
-        <div class="flex gap-3 flex-wrap">
-          <div class="relative">
-            <a routerLink="/meds" class="flex flex-col items-center justify-center gap-1 px-4 py-3 bg-emerald-100 text-emerald-800 rounded-2xl font-bold text-xs transition-all hover:bg-emerald-200 active:scale-95">
-              <span class="text-2xl">💊</span>
-              <span>Med Cabinet</span>
-            </a>
-            <span *ngIf="medsExpiringSoon()" class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-500 text-white text-[10px] font-black shadow">!</span>
-          </div>
-          <div class="relative">
-            <a routerLink="/diapers" class="flex flex-col items-center justify-center gap-1 px-4 py-3 bg-pink-100 text-pink-800 rounded-2xl font-bold text-xs transition-all hover:bg-pink-200 active:scale-95">
-              <span class="text-2xl">🩷</span>
-              <span>Scutece</span>
-            </a>
-            <span *ngIf="diapersLowSoon()" class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-black shadow">!</span>
-          </div>
-          <div class="relative">
-            <a routerLink="/formula" class="flex flex-col items-center justify-center gap-1 px-4 py-3 bg-orange-100 text-orange-800 rounded-2xl font-bold text-xs transition-all hover:bg-orange-200 active:scale-95">
-              <span class="text-2xl">🍼</span>
-              <span>Lapte praf</span>
-            </a>
-            <span *ngIf="formulaLowSoon()" class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-orange-500 text-white text-[10px] font-black shadow">!</span>
-          </div>
-          <button (click)="showAddChildModal.set(true)" class="flex flex-col items-center justify-center gap-1 px-4 py-3 bg-blue-100 text-blue-800 rounded-2xl font-bold text-xs transition-all hover:bg-blue-200 active:scale-95">
-            <span class="text-2xl">➕</span>
-            <span>{{ hasChildren ? 'Alt copil' : 'Copil nou' }}</span>
-          </button>
-        </div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div *ngFor="let child of children" class="group">

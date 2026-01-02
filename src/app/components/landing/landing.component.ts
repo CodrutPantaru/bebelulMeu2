@@ -46,7 +46,11 @@ export class LandingComponent implements OnInit {
   });
 
   ngOnInit() {
-    // No automatic redirect - let user choose from dashboard
+    // Preselect active child when coming from child-specific pages
+    const active = this.storage.activeChildId();
+    if (active) {
+      this.selectedChildId.set(active);
+    }
   }
 
   selectChild(childId: string) {
