@@ -4,4 +4,5 @@ export interface Child {
   birthDate: string;
   sex: 'male' | 'female';
   createdAt: string;
+  lastModified: string;
 }

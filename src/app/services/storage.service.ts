@@ -1,8 +1,12 @@
 import { Injectable, signal, inject, effect } from '@angular/core';
 import { Child } from '../models/child.model';
 import { Measurement } from '../models/measurement.model';
+import { Medicine } from '../models/medicine.model';
+import { Diaper } from '../models/diaper.model';
 import { GoogleDriveService } from './google-drive.service';
 import { MeasurementService } from './measurement.service';
+import { MedicineService } from './medicine.service';
+import { DiaperService } from './diaper.service';
 
 export interface StorageData {
   children: Child[];
@@ -13,6 +17,8 @@ export interface StorageData {
 export class StorageService {
   private googleDrive = inject(GoogleDriveService);
   private measurementService = inject(MeasurementService);
+  private medicineService = inject(MedicineService);
+  private diaperService = inject(DiaperService);
 
   // Folosim semnale pentru a monitoriza copiii și copilul activ
   children = signal<Child[]>(this.loadChildren());
@@ -26,11 +32,13 @@ export class StorageService {
       const activeChildId = this.activeChildId();
       const measurements = this.measurementService.getAllMeasurements()();
       const vaccineDoneMap = this.getVaccineDoneMap();
+      const medicines = this.medicineService.getAll()();
+      const diapers = this.diaperService.allDiapers();
       
       if (syncMode === 'sync' && children.length > 0) {
         // Debounce syncing to avoid excessive API calls
         const timeout = setTimeout(() => {
-          this.autoSyncToDrive(children, activeChildId, measurements, vaccineDoneMap);
+          this.autoSyncToDrive(children, activeChildId, measurements, vaccineDoneMap, medicines, diapers);
         }, 1000);
         
         return () => clearTimeout(timeout);
@@ -47,13 +55,15 @@ export class StorageService {
     }
   }
 
-  private async autoSyncToDrive(children: Child[], activeChildId: string | null, measurements: Measurement[], vaccineDoneMap: Record<string, string[]>) {
+  private async autoSyncToDrive(children: Child[], activeChildId: string | null, measurements: Measurement[], vaccineDoneMap: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[]) {
     try {
       const data = {
         children,
         activeChildId,
         measurements,
-        vaccineDoneMap
+        vaccineDoneMap,
+        medicines,
+        diapers
       };
       await this.googleDrive.syncToDrive(data);
     } catch (err) {
@@ -63,7 +73,11 @@ export class StorageService {
 
   private loadChildren(): Child[] {
     const data = JSON.parse(localStorage.getItem('baby_app_data') || '{"children":[],"activeChildId":null}') as StorageData;
-    return data.children || [];
+    const now = new Date().toISOString();
+    return (data.children || []).map(child => ({
+      ...child,
+      lastModified: child.lastModified || child.createdAt || now
+    }));
   }
 
   private loadActiveChildId(): string | null {
@@ -72,15 +86,21 @@ export class StorageService {
   }
 
   saveChildren(children: Child[]) {
+    const now = new Date().toISOString();
+    const normalized = children.map(child => ({
+      ...child,
+      lastModified: child.lastModified || child.createdAt || now
+    }));
     const data = this.getData();
-    data.children = children;
+    data.children = normalized;
     localStorage.setItem('baby_app_data', JSON.stringify(data));
-    this.children.set(children);
+    this.children.set(normalized);
   }
 
   addChild(child: Child) {
+    const now = new Date().toISOString();
     const children = this.children();
-    children.push(child);
+    children.push({ ...child, lastModified: now });
     this.saveChildren(children);
   }
 
@@ -88,7 +108,7 @@ export class StorageService {
     const children = this.children();
     const index = children.findIndex(c => c.id === childId);
     if (index !== -1) {
-      children[index] = child;
+      children[index] = { ...child, lastModified: new Date().toISOString() };
       this.saveChildren(children);
     }
   }
@@ -134,7 +154,8 @@ export class StorageService {
       name: profile.name,
       birthDate: profile.birthDate,
       sex: profile.sex || 'male',
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
+      lastModified: new Date().toISOString()
     };
     this.addChild(child);
     this.setActiveChild(child.id);

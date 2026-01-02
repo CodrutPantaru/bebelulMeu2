@@ -1,13 +1,13 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject, signal, OnInit } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { Router } from "@angular/router";
+import { Router, RouterModule } from "@angular/router";
 import { StorageService } from "../../services/storage.service";
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './landing.html'
 })
 export class LandingComponent implements OnInit {
@@ -38,7 +38,8 @@ export class LandingComponent implements OnInit {
         name: this.babyName,
         birthDate: this.birthDate,
         sex: this.babySex,
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
+        lastModified: new Date().toISOString()
       };
       this.storage.addChild(child);
       this.storage.setActiveChild(child.id);

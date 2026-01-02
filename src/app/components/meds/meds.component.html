@@ -1,0 +1,97 @@
+<div class="bg-gradient-to-br from-slate-50 to-blue-50/40 min-h-screen">
+  <div class="sticky top-0 z-40 bg-gradient-to-br from-slate-50 to-blue-50/40 shadow-sm">
+    <div class="max-w-5xl mx-auto px-6 pt-8 pb-6">
+      <div class="flex items-start gap-4">
+        <a routerLink="/" class="w-12 h-12 bg-white rounded-2xl shadow border border-slate-100 flex items-center justify-center text-xl">←</a>
+        <div>
+          <h1 class="text-3xl font-black text-slate-900">Med Cabinet</h1>
+          <p class="text-slate-500 mt-1">Countdown pentru medicamente deschise</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-6 pt-8 pb-24">
+
+    <div *ngIf="showForm()" class="card mb-8">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="label">Nume</label>
+          <input class="input" [(ngModel)]="form().name" (ngModelChange)="onFormChange('name', $event)" placeholder="Ex: Nurofen" />
+        </div>
+        <div>
+          <label class="label">Producător</label>
+          <input class="input" [(ngModel)]="form().producer" (ngModelChange)="onFormChange('producer', $event)" placeholder="Ex: Abbott" />
+        </div>
+        <div>
+          <label class="label">Dozaj</label>
+          <input class="input" [(ngModel)]="form().dosage" (ngModelChange)="onFormChange('dosage', $event)" placeholder="Ex: 5 ml/zi" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="label">Deschis la</label>
+            <input class="input" type="date" [(ngModel)]="form().openedAt" (ngModelChange)="onFormChange('openedAt', $event)" />
+          </div>
+          <div>
+            <label class="label">Valabil după deschidere (zile)</label>
+            <input class="input" type="number" min="1" [(ngModel)]="form().shelfLifeDays" (ngModelChange)="onFormChange('shelfLifeDays', $any($event))" />
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <label class="label">Note</label>
+          <textarea class="input" rows="2" [(ngModel)]="form().notes" (ngModelChange)="onFormChange('notes', $event)" placeholder="Ex: lot, prescripție, simptome"></textarea>
+        </div>
+      </div>
+      <div class="mt-4 flex gap-3">
+        <button class="btn-secondary" (click)="toggleForm()">Anulează</button>
+        <button class="btn-primary flex-1" (click)="save()">Salvează</button>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <div *ngFor="let med of sortedMeds()" class="card-med">
+        <div class="flex items-start gap-2 mb-3">
+          <h3 class="text-xl font-bold text-slate-900 flex-1">{{ med.name }}</h3>
+          <span [class]="badgeClass(med.expiresIn, med.status)">{{ badgeText(med.expiresIn, med.status) }}</span>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-x-6 gap-y-2 mb-4">
+          <div>
+            <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Producător</span>
+            <p class="text-sm font-semibold text-slate-700">{{ med.producer }}</p>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Dozaj</span>
+            <p class="text-sm font-semibold text-slate-700">{{ med.dosage }}</p>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Deschis la</span>
+            <p class="text-sm font-semibold text-slate-700">{{ med.openedAt | date:'dd MMM yyyy' }}</p>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Valabil</span>
+            <p class="text-sm font-semibold text-slate-700">{{ med.shelfLifeDays }} zile</p>
+          </div>
+        </div>
+
+        <p *ngIf="med.notes" class="text-sm text-slate-600 bg-slate-50 rounded-lg p-3 mb-4 italic">{{ med.notes }}</p>
+
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+          <button class="btn-chip-sm" (click)="toggleForm(med)">✏️ Editează</button>
+          <button class="btn-chip-sm" (click)="markExpired(med.id)">⏰ Expirat</button>
+          <button class="btn-chip-sm" (click)="markDiscarded(med.id)">🗑️ Aruncat</button>
+          <button class="btn-danger-sm ml-auto" (click)="delete(med.id)">Șterge</button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="sortedMeds().length === 0" class="card text-center text-slate-500">
+      <p>Nu ai adăugat încă medicamente.</p>
+    </div>
+  </div>
+
+  <!-- Floating Action Button -->
+  <button class="fab" (click)="toggleForm()">
+    <span class="fab-icon">+</span>
+  </button>
+</div>

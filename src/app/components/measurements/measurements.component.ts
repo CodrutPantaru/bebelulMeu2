@@ -75,9 +75,9 @@ export class MeasurementsComponent implements OnInit {
     if (measurements.length === 0) return [];
 
     // Build WHO percentile series for each measurement age (avoids flat lines)
-    const p97 = measurements.map(m => this.whoService.getPercentiles(this.selectedType(), m.ageInMonths)?.p97 ?? null);
-    const p50 = measurements.map(m => this.whoService.getPercentiles(this.selectedType(), m.ageInMonths)?.p50 ?? null);
-    const p3 = measurements.map(m => this.whoService.getPercentiles(this.selectedType(), m.ageInMonths)?.p3 ?? null);
+    const p97 = measurements.map(m => this.whoService.getPercentiles(this.selectedType(), m.ageInMonths, child.sex)?.p97 ?? null);
+    const p50 = measurements.map(m => this.whoService.getPercentiles(this.selectedType(), m.ageInMonths, child.sex)?.p50 ?? null);
+    const p3 = measurements.map(m => this.whoService.getPercentiles(this.selectedType(), m.ageInMonths, child.sex)?.p3 ?? null);
 
     const datasets: any[] = [
       {
