@@ -1,20 +1,5 @@
-<div class="min-h-screen bg-gradient-to-br from-blue-50 to-slate-50 font-sans">
-  <!-- Header Section -->
-  <div class="bg-white shadow-sm rounded-b-3xl p-6 mb-8">
-    <div class="max-w-6xl mx-auto">
-      <div class="flex items-center gap-4 mb-4">
-        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-3xl shadow">
-          👶
-        </div>
-        <div>
-          <h1 class="text-2xl font-black text-slate-800">Bebelul <span class="text-blue-500">Meu</span></h1>
-          <p class="text-sm text-slate-400">Asistentul tău personal pentru sănătatea copilului</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="max-w-6xl mx-auto px-6 pb-12">
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-slate-50 font-sans pb-24">
+  <div class="max-w-6xl mx-auto px-6 pt-8 pb-12">
     <!-- Children Cards Section -->
     <div *ngIf="hasChildren" class="mb-12">
       <h2 class="text-xl font-black text-slate-800 mb-6">Copiii tăi</h2>
@@ -26,7 +11,7 @@
                 <h3 class="text-lg font-bold text-slate-800">{{ child.name }}</h3>
                 <p class="text-xs text-slate-400 mt-1">Născut: {{ child.birthDate | date:'dd MMMM yyyy' }}</p>
               </div>
-              <span class="text-2xl">👶</span>
+              <span class="text-2xl">{{ child.sex === 'male' ? '👦' : '👧' }}</span>
             </div>
             <div class="space-y-2">
               <button (click)="selectChildAndNavigate(child.id)" class="w-full py-3 bg-blue-50 hover:bg-blue-100 rounded-lg text-sm font-bold text-blue-600 transition cursor-pointer">
@@ -43,40 +28,92 @@
 
     <!-- No Children State -->
     <div *ngIf="!hasChildren" class="mb-12">
-      <div class="text-center py-12">
-        <p class="text-slate-400 font-medium">Nu ai adăugat niciun copil încă</p>
+      <div class="text-center py-20">
+        <div class="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl">
+          <span class="text-5xl">👶</span>
+        </div>
+        <h2 class="text-2xl font-black text-slate-800 mb-2">Bine ai venit!</h2>
+        <p class="text-slate-400 font-medium mb-6">Apasă pe butonul de mai jos pentru a adăuga primul copil</p>
       </div>
     </div>
+  </div>
 
-    <!-- Add Child Section -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
-      <h3 class="text-xl font-black text-slate-800 mb-6">
-        {{ hasChildren ? 'Adaugă alt copil' : 'Adaugă copilul tău' }}
-      </h3>
-      <div class="space-y-4 max-w-md">
+  <!-- Footer with Add Child Button -->
+  <footer class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-slate-200 shadow-2xl shadow-slate-200/50 z-40">
+    <div class="max-w-6xl mx-auto px-6 py-4">
+      <button (click)="showAddChildModal.set(true)"
+              class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-4 rounded-2xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
+        <span class="text-xl">➕</span>
+        <span>{{ hasChildren ? 'Adaugă alt copil' : 'Adaugă copilul tău' }}</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Add Child Modal -->
+  <div *ngIf="showAddChildModal()" 
+       class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4"
+       (click)="showAddChildModal.set(false)">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 animate-in zoom-in duration-300"
+         (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-black text-slate-800">
+          {{ hasChildren ? 'Adaugă alt copil' : 'Adaugă copilul tău' }}
+        </h3>
+        <button (click)="showAddChildModal.set(false)" 
+                class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
+          ✕
+        </button>
+      </div>
+      
+      <div class="space-y-5">
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-400 block mb-2">Cum îl cheamă?</label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cum îl cheamă?</label>
           <input 
             [(ngModel)]="babyName"
             type="text" 
             placeholder="Ex: Luca sau Maria"
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 font-medium focus:ring-2 focus:ring-blue-400 outline-none transition">
+            class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
         </div>
 
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-400 block mb-2">Când s-a născut?</label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Sex</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button"
+                    (click)="babySex = 'male'"
+                    [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
+                             (babySex === 'male' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+              👦 Băiat
+            </button>
+            <button type="button"
+                    (click)="babySex = 'female'"
+                    [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
+                             (babySex === 'female' ? 'bg-pink-500 text-white border-pink-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+              👧 Fată
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Când s-a născut?</label>
           <input 
             [(ngModel)]="birthDate"
             type="date" 
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 font-medium focus:ring-2 focus:ring-blue-400 outline-none transition">
+            class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
         </div>
 
-        <button 
-          (click)="startJourney()"
-          [disabled]="!babyName || !birthDate"
-          class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-xl font-black uppercase tracking-wider shadow-lg hover:shadow-xl disabled:opacity-40 disabled:cursor-not-allowed transition-all">
-          Salvează
-        </button>
+        <div class="flex gap-3 pt-2">
+          <button 
+            (click)="showAddChildModal.set(false)"
+            class="flex-1 py-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-black transition-all">
+            Anulează
+          </button>
+          <button 
+            (click)="startJourney()"
+            [disabled]="!babyName || !birthDate"
+            class="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-4 rounded-xl font-black shadow-lg hover:shadow-xl disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+            Salvează
+          </button>
+        </div>
       </div>
     </div>
   </div>

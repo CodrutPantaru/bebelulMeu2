@@ -1,6 +1,8 @@
 import { Injectable, signal, inject, effect } from '@angular/core';
 import { Child } from '../models/child.model';
+import { Measurement } from '../models/measurement.model';
 import { GoogleDriveService } from './google-drive.service';
+import { MeasurementService } from './measurement.service';
 
 export interface StorageData {
   children: Child[];
@@ -10,6 +12,7 @@ export interface StorageData {
 @Injectable({ providedIn: 'root' })
 export class StorageService {
   private googleDrive = inject(GoogleDriveService);
+  private measurementService = inject(MeasurementService);
 
   // Folosim semnale pentru a monitoriza copiii și copilul activ
   children = signal<Child[]>(this.loadChildren());
@@ -21,11 +24,13 @@ export class StorageService {
       const syncMode = this.googleDrive.syncMode();
       const children = this.children();
       const activeChildId = this.activeChildId();
+      const measurements = this.measurementService.getAllMeasurements()();
+      const vaccineDoneMap = this.getVaccineDoneMap();
       
       if (syncMode === 'sync' && children.length > 0) {
         // Debounce syncing to avoid excessive API calls
         const timeout = setTimeout(() => {
-          this.autoSyncToDrive();
+          this.autoSyncToDrive(children, activeChildId, measurements, vaccineDoneMap);
         }, 1000);
         
         return () => clearTimeout(timeout);
@@ -34,11 +39,21 @@ export class StorageService {
     });
   }
 
-  private async autoSyncToDrive() {
+  private getVaccineDoneMap(): Record<string, string[]> {
+    try {
+      return JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  private async autoSyncToDrive(children: Child[], activeChildId: string | null, measurements: Measurement[], vaccineDoneMap: Record<string, string[]>) {
     try {
       const data = {
-        children: this.children(),
-        activeChildId: this.activeChildId()
+        children,
+        activeChildId,
+        measurements,
+        vaccineDoneMap
       };
       await this.googleDrive.syncToDrive(data);
     } catch (err) {
@@ -113,11 +128,12 @@ export class StorageService {
   }
 
   // Legacy support for single child (BabyProfile)
-  saveProfile(profile: { name: string; birthDate: string }) {
+  saveProfile(profile: { name: string; birthDate: string; sex?: 'male' | 'female' }) {
     const child: Child = {
       id: this.generateId(),
       name: profile.name,
       birthDate: profile.birthDate,
+      sex: profile.sex || 'male',
       createdAt: new Date().toISOString()
     };
     this.addChild(child);

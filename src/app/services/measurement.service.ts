@@ -61,6 +61,14 @@ export class MeasurementService {
     return newMeasurement;
   }
 
+  setMeasurementsFromDrive(measurements: Measurement[]): void {
+    const converted = (measurements || []).map(m => ({
+      ...m,
+      date: new Date(m.date)
+    }));
+    this.measurements.set(converted);
+  }
+
   updateMeasurement(id: string, updates: Partial<Measurement>): void {
     this.measurements.update(measurements =>
       measurements.map(m => m.id === id ? { ...m, ...updates } : m)

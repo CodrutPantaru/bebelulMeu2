@@ -13,6 +13,23 @@
     </div>
     <div class="space-y-3">
       <input [(ngModel)]="newName" type="text" placeholder="Nume" class="w-full p-3 border rounded-lg" />
+      <div>
+        <label class="text-xs font-bold text-slate-600 block mb-2">Sex</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button"
+                  (click)="newSex = 'male'"
+                  [class]="'py-3 rounded-lg font-bold text-sm transition-all border ' + 
+                           (newSex === 'male' ? 'bg-blue-500 text-white border-blue-500' : 'bg-slate-50 text-slate-600 border-slate-200')">
+            👦 Băiat
+          </button>
+          <button type="button"
+                  (click)="newSex = 'female'"
+                  [class]="'py-3 rounded-lg font-bold text-sm transition-all border ' + 
+                           (newSex === 'female' ? 'bg-pink-500 text-white border-pink-500' : 'bg-slate-50 text-slate-600 border-slate-200')">
+            👧 Fată
+          </button>
+        </div>
+      </div>
       <input [(ngModel)]="newBirthDate" type="date" class="w-full p-3 border rounded-lg" />
       <div class="flex gap-2 mt-2">
         <button (click)="addChild()" class="flex-1 btn btn-primary">Salvează</button>
@@ -35,6 +52,54 @@
       <button (click)="modal.closeSyncMode(); googleDrive.syncMode.set('override')" class="w-full text-left p-4 border-2 border-slate-200 rounded-lg hover:bg-slate-50 transition">
         <div class="font-bold text-slate-800">📥 Înlocuire</div>
         <p class="text-xs text-slate-500 mt-1">Preluați datele din Drive și înlocuiți datele locale</p>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Select Drive Children Modal -->
+<div *ngIf="modal.modalState().selectDriveChildren" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999]" (click)="modal.closeSelectDriveChildren()">
+  <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-md p-6" (click)="$event.stopPropagation()">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h3 class="font-bold text-xl text-slate-800">Copii găsiți în Google Drive</h3>
+        <p class="text-sm text-slate-500 mt-1">Selectați copiii pe care doriți să îi sincronizați</p>
+      </div>
+      <button class="text-slate-400 hover:text-slate-600 text-2xl" (click)="modal.closeSelectDriveChildren()">✕</button>
+    </div>
+    
+    <div class="space-y-2 mb-6 max-h-96 overflow-y-auto">
+      @for (child of driveChildren(); track child.id) {
+        <div (click)="toggleChildSelection(child.id)"
+             [class]="'p-4 rounded-xl border-2 cursor-pointer transition-all ' + 
+                      (selectedChildrenIds().has(child.id) ? 'border-blue-500 bg-blue-50' : 'border-slate-200 hover:border-slate-300')">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div [class]="'w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ' + 
+                           (selectedChildrenIds().has(child.id) ? 'border-blue-500 bg-blue-500' : 'border-slate-300')">
+                <span *ngIf="selectedChildrenIds().has(child.id)" class="text-white text-sm font-bold">✓</span>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800">{{ child.name }}</p>
+                <p class="text-xs text-slate-500">Născut: {{ child.birthDate | date:'dd MMMM yyyy' }}</p>
+              </div>
+            </div>
+            <span class="text-2xl">👶</span>
+          </div>
+        </div>
+      } @empty {
+        <div class="text-center py-8 text-slate-500">
+          <p>Nu s-au găsit copii în Google Drive</p>
+        </div>
+      }
+    </div>
+
+    <div class="flex gap-3">
+      <button (click)="modal.closeSelectDriveChildren()" class="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold transition">
+        Anulează
+      </button>
+      <button (click)="confirmDriveSelection()" class="flex-1 py-3 px-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl font-bold shadow-lg transition">
+        Sincronizează ({{ selectedChildrenIds().size }})
       </button>
     </div>
   </div>

@@ -1,11 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, effect } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { GoogleDriveService } from '../../services/google-drive.service';
 import { StorageService } from '../../services/storage.service';
 import { ModalService } from '../../services/modal.service';
 import { PwaService } from '../../services/pwa.service';
+import { Child } from '../../models/child.model';
+import { MeasurementService } from '../../services/measurement.service';
+import { Measurement } from '../../models/measurement.model';
 
 @Component({
   selector: 'app-header',
@@ -17,12 +20,45 @@ import { PwaService } from '../../services/pwa.service';
 export class Header {
   storage = inject(StorageService);
   googleDrive = inject(GoogleDriveService);
+  measurementService = inject(MeasurementService);
   modal = inject(ModalService);
   pwa = inject(PwaService);
   private router = inject(Router);
 
   isLoading = false;
   feedback = { message: '', type: '', visible: false };
+
+  constructor() {
+    // Monitor login status and fetch children after login
+    effect(() => {
+      if (this.googleDrive.isLoggedIn()) {
+        this.loadChildrenFromDrive();
+      }
+    });
+  }
+
+  async loadChildrenFromDrive() {
+    try {
+      const data = await this.googleDrive.loadFromDrive();
+      if (data && data.children && data.children.length > 0) {
+        // Get AppComponent instance through a shared service approach
+        // We'll use a simpler approach - emit event or use service
+        // For now, store in a service signal
+        const event = new CustomEvent('driveChildrenLoaded', { 
+          detail: { children: data.children, measurements: data.measurements || [], vaccineDoneMap: data.vaccineDoneMap || {} } 
+        });
+        window.dispatchEvent(event);
+      } else {
+        // No children in Drive, just enable sync mode
+        this.googleDrive.syncMode.set('sync');
+        this.showFeedback('Conectat cu succes! Datele vor fi sincronizate automat.', 'success');
+      }
+    } catch (error) {
+      console.error('Error loading children from Drive:', error);
+      // Enable sync mode even if loading fails
+      this.googleDrive.syncMode.set('sync');
+    }
+  }
 
   // Set sync mode and perform appropriate action
   async setSyncMode(mode: 'sync' | 'override') {
@@ -42,6 +78,10 @@ export class Header {
       const data = await this.googleDrive.loadFromDrive();
       if (data && data.children) {
         this.storage.saveChildren(data.children);
+        this.measurementService.setMeasurementsFromDrive(data.measurements || []);
+        if (data.vaccineDoneMap) {
+          localStorage.setItem('vaccines_done_by_child', JSON.stringify(data.vaccineDoneMap));
+        }
         if (data.activeChildId) {
           this.storage.setActiveChild(data.activeChildId);
         }
@@ -63,9 +103,13 @@ export class Header {
       this.isLoading = true;
       const children = this.storage.children();
       const activeChildId = this.storage.activeChildId();
+      const measurements = this.measurementService.getAllMeasurements()();
+      const vaccineDoneMap = JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
       const data = {
         children: children,
-        activeChildId: activeChildId
+        activeChildId: activeChildId,
+        measurements,
+        vaccineDoneMap
       };
       await this.googleDrive.syncToDrive(data);
       this.showFeedback('Datele au fost salvate în Google Drive! ✓', 'success');

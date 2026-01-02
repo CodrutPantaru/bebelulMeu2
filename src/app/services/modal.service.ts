@@ -3,13 +3,15 @@ import { Injectable, signal } from '@angular/core';
 export interface ModalState {
   addChild: boolean;
   syncMode: boolean;
+  selectDriveChildren: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
 export class ModalService {
   modalState = signal<ModalState>({
     addChild: false,
-    syncMode: false
+    syncMode: false,
+    selectDriveChildren: false
   });
 
   openAddChild() {
@@ -26,5 +28,13 @@ export class ModalService {
 
   closeSyncMode() {
     this.modalState.update(state => ({ ...state, syncMode: false }));
+  }
+
+  openSelectDriveChildren() {
+    this.modalState.update(state => ({ ...state, selectDriveChildren: true }));
+  }
+
+  closeSelectDriveChildren() {
+    this.modalState.update(state => ({ ...state, selectDriveChildren: false }));
   }
 }

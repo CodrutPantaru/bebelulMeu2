@@ -16,6 +16,8 @@ export class LandingComponent implements OnInit {
 
   babyName = '';
   birthDate = '';
+  babySex: 'male' | 'female' = 'male';
+  showAddChildModal = signal(false);
 
   ngOnInit() {
     // No automatic redirect - let user choose from dashboard
@@ -30,18 +32,21 @@ export class LandingComponent implements OnInit {
   }
 
   startJourney() {
-    if (this.babyName && this.birthDate) {
+    if (this.babyName && this.birthDate && this.babySex) {
       const child = {
         id: Date.now().toString(36) + Math.random().toString(36).substr(2),
         name: this.babyName,
         birthDate: this.birthDate,
+        sex: this.babySex,
         createdAt: new Date().toISOString()
       };
       this.storage.addChild(child);
       this.storage.setActiveChild(child.id);
       this.babyName = '';
       this.birthDate = '';
-      this.router.navigate(['/timeline']);
+      this.babySex = 'male';
+      this.showAddChildModal.set(false);
+      // No automatic redirect - user stays on landing page to choose action
     }
   }
 

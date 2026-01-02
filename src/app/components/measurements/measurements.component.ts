@@ -173,14 +173,16 @@ export class MeasurementsComponent implements OnInit {
 
   toggleAddForm(): void {
     this.showAddForm.update(v => !v);
-    if (!this.showAddForm()) {
+    if (this.showAddForm()) {
+      this.formData.update(current => ({ ...current, type: this.selectedType() }));
+    } else {
       this.resetForm();
     }
   }
 
   resetForm(): void {
     this.formData.set({
-      type: 'height',
+      type: this.selectedType() ?? 'height',
       value: '',
       date: new Date().toISOString().split('T')[0],
       notes: ''
