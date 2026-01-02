@@ -1,1 +1,16 @@
 /* Teething component styles */
+
+.collapsible {
+	overflow: hidden;
+	transition: max-height 220ms ease, opacity 220ms ease, transform 220ms ease;
+	max-height: 999px;
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.collapsible.collapsed {
+	max-height: 0;
+	opacity: 0;
+	transform: translateY(-6px);
+	pointer-events: none;
+}

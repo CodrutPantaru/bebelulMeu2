@@ -69,35 +69,74 @@ export class DiapersComponent implements OnInit {
   }
 
   private recommendSizeByBrand(weightKg: number | null, brand: DiaperBrand): DiaperSize {
-    // Brand-specific sizing ranges
+    // Brand-specific sizing ranges (by weight) using numeric equivalence tables
     const pampers = [
-      { max: 4, size: 'newborn' as DiaperSize },
-      { max: 6, size: 'small' as DiaperSize },
-      { max: 10, size: 'medium' as DiaperSize },
-      { max: 14, size: 'large' as DiaperSize },
-      { max: Infinity, size: 'xlarge' as DiaperSize }
+      { max: 2.5, size: 'newborn' as DiaperSize }, // 0 Micro
+      { max: 5, size: 'newborn' as DiaperSize },   // 1
+      { max: 8, size: 'small' as DiaperSize },     // 2
+      { max: 10, size: 'medium' as DiaperSize },   // 3
+      { max: 14, size: 'medium' as DiaperSize },   // 4
+      { max: 16, size: 'large' as DiaperSize },    // 5
+      { max: 18, size: 'large' as DiaperSize },    // 6
+      { max: Infinity, size: 'xlarge' as DiaperSize } // 7+
     ];
 
     const huggies = [
-      { max: 4, size: 'newborn' as DiaperSize },
-      { max: 7, size: 'small' as DiaperSize },
-      { max: 11, size: 'medium' as DiaperSize },
-      { max: 16, size: 'large' as DiaperSize },
+      { max: 5, size: 'newborn' as DiaperSize }, // 1
+      { max: 8, size: 'small' as DiaperSize },   // 2
+      { max: 10, size: 'medium' as DiaperSize }, // 3
+      { max: 14, size: 'medium' as DiaperSize }, // 4
+      { max: 16, size: 'large' as DiaperSize },  // 5
+      { max: 25, size: 'xlarge' as DiaperSize }, // 6
       { max: Infinity, size: 'xlarge' as DiaperSize }
     ];
 
     const general = [
-      { max: 4, size: 'newborn' as DiaperSize },
-      { max: 6.5, size: 'small' as DiaperSize },
-      { max: 10, size: 'medium' as DiaperSize },
-      { max: 14, size: 'large' as DiaperSize },
+      { max: 5, size: 'newborn' as DiaperSize },
+      { max: 6, size: 'small' as DiaperSize },
+      { max: 9, size: 'medium' as DiaperSize },
+      { max: 18, size: 'large' as DiaperSize },
+      { max: 25, size: 'xlarge' as DiaperSize },
       { max: Infinity, size: 'xlarge' as DiaperSize }
     ];
 
-    const table = brand === 'pampers' ? pampers : brand === 'huggies' ? huggies : general;
+    const isPampersLike = brand === 'pampers' || brand === 'pampers-premium';
+    const table = isPampersLike ? pampers : brand === 'huggies' ? huggies : general;
     const w = weightKg ?? 8; // fallback median
     const found = table.find(row => w <= row.max);
     return found ? found.size : 'medium';
+  }
+
+  private getNumericSizeByBrand(weightKg: number | null, brand: DiaperBrand): { number: string; range: string } {
+    const w = weightKg ?? 8;
+    if (brand === 'pampers' || brand === 'pampers-premium') {
+      if (w < 2.5) return { number: '0', range: '<2.5 kg' };
+      if (w <= 5) return { number: '1', range: '2-5 kg' };
+      if (w <= 8) return { number: '2', range: '4-8 kg' };
+      if (w <= 10) return { number: '3', range: '6-10 kg' };
+      if (w <= 14) return { number: '4', range: '9-14 kg' };
+      if (w <= 16) return { number: '5', range: '11-16 kg' };
+      if (w <= 18) return { number: '6', range: '13-18 kg' };
+      return { number: '7', range: '15+ kg' };
+    }
+
+    if (brand === 'huggies') {
+      if (w <= 5) return { number: '1', range: '2-5 kg' };
+      if (w <= 8) return { number: '2', range: '4-8 kg' };
+      if (w <= 10) return { number: '3', range: '6-10 kg' };
+      if (w <= 14) return { number: '4', range: '7-14 kg' };
+      if (w <= 16) return { number: '5', range: '11-16 kg' };
+      if (w <= 25) return { number: '6', range: '15-25 kg' };
+      return { number: '6+', range: '25+ kg' };
+    }
+
+    // General / other brands
+    if (w <= 5) return { number: '1', range: '2-5 kg' };
+    if (w <= 6) return { number: '2', range: '3-6 kg' };
+    if (w <= 9) return { number: '3', range: '4-9 kg' };
+    if (w <= 18) return { number: '4', range: '7-18 kg' };
+    if (w <= 25) return { number: '5', range: '11-25 kg' };
+    return { number: '6', range: '15-30 kg' };
   }
 
   getRecommendations(brand: DiaperBrand = 'pampers') {
@@ -105,19 +144,21 @@ export class DiapersComponent implements OnInit {
     const ageMonths = this.getChildAgeMonths();
     const daily = this.recommendDailyUsage(ageMonths);
     const size = this.recommendSizeByBrand(weightKg, brand);
+    const numeric = this.getNumericSizeByBrand(weightKg, brand);
     return {
       weightKg,
       ageMonths,
       daily,
       size,
-      sizeLabel: this.getSizeLabel(size)
+      sizeLabel: this.getSizeLabel(size),
+      numericSize: numeric
     };
   }
 
   getAffiliateLink(diaper: Diaper): string {
-    const sizeLabel = this.getSizeLabel(diaper.size);
     const brandLabel = this.getBrandLabel(diaper.brand);
-    const query = `${brandLabel} scutece ${sizeLabel}`;
+    const numeric = this.getNumericSizeByBrand(this.getLatestWeightKg(), diaper.brand).number;
+    const query = `scutece ${brandLabel} ${numeric}`;
     return buildAffiliateLink(query);
   }
 
@@ -265,6 +306,13 @@ export class DiapersComponent implements OnInit {
 
   getBrandLabel(brand: string): string {
     return DIAPER_BRANDS.find(b => b.value === brand)?.label || brand;
+  }
+
+  getNumericSizeLabel(brand: DiaperBrand): string {
+    const weight = this.getLatestWeightKg();
+    const numeric = this.getNumericSizeByBrand(weight, brand);
+    const weightText = weight ? `${numeric.range} (greutate curentă ${weight} kg)` : numeric.range;
+    return `${numeric.number}`;
   }
 
   getEstimatedStock(diaper: Diaper): { estimated: number; daysPassed: number; consumed: number } {

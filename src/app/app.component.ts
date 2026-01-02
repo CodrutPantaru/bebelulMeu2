@@ -10,12 +10,16 @@ import { MedicineService } from './services/medicine.service';
 import { DiaperService } from './services/diaper.service';
 import { DiversificareService } from './services/diversificare.service';
 import { TeethingService } from './services/teething.service';
+import { FeedingService } from './services/feeding.service';
+import { FormulaService } from './services/formula.service';
 import { Child } from './models/child.model';
 import { Measurement } from './models/measurement.model';
 import { Medicine } from './models/medicine.model';
 import { Diaper } from './models/diaper.model';
 import { FoodItem, ChildDiversificare } from './models/diversificare.model';
 import { ChildTooth } from './models/tooth.model';
+import { FeedingEntry } from './models/feeding.model';
+import { FormulaStock } from './models/formula.model';
 
 @Component({
   selector: 'app-root',
@@ -33,6 +37,8 @@ export class AppComponent implements OnInit, OnDestroy {
   diaperService = inject(DiaperService);
   diversificareService = inject(DiversificareService);
   teethingService = inject(TeethingService);
+  feedingService = inject(FeedingService);
+  formulaService = inject(FormulaService);
 
   newName = '';
   newBirthDate = '';
@@ -47,20 +53,33 @@ export class AppComponent implements OnInit, OnDestroy {
   driveFoods = signal<FoodItem[]>([]);
   driveChildDiversificare = signal<ChildDiversificare[]>([]);
   driveChildTeeth = signal<ChildTooth[]>([]);
+  driveFeedings = signal<FeedingEntry[]>([]);
+  driveFormulas = signal<FormulaStock[]>([]);
+  private initialSyncResolved = false; // prevent repeated popups across navigations
 
   private driveDataListener = (event: any) => {
+    if (this.initialSyncResolved) return; // already handled once
     const detail = event.detail || {};
     this.driveChildren.set(detail.children || []);
     this.driveMeasurements.set((detail.measurements || []).map((m: any) => ({ ...m, date: new Date(m.date) })));
     this.driveVaccineDoneMap.set(detail.vaccineDoneMap || {});
     this.driveActiveChildId.set(detail.activeChildId || null);
     this.driveMedicines.set(detail.medicines || []);
+    this.driveDiapers.set(detail.diapers || []);
+    this.driveFoods.set(detail.foods || []);
+    this.driveChildDiversificare.set(detail.childDiversificare || []);
+    this.driveChildTeeth.set(detail.childTeeth || []);
+    this.driveFeedings.set(detail.feedings || []);
+    this.driveFormulas.set(detail.formulas || []);
 
     const localHasData =
       this.storage.children().length > 0 ||
       this.measurementService.getAllMeasurements()().length > 0 ||
       Object.keys(this.getLocalVaccines()).length > 0 ||
-      this.medicineService.getAll()().length > 0;
+      this.medicineService.getAll()().length > 0 ||
+      this.diaperService.allDiapers().length > 0 ||
+      this.feedingService.exportData().length > 0 ||
+      this.formulaService.exportData().length > 0;
 
     if (localHasData) {
       this.modal.openSyncMode();
@@ -97,25 +116,72 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   applySyncChoice(choice: 'drive' | 'local' | 'merge') {
+    if (this.initialSyncResolved) {
+      this.modal.closeSyncMode();
+      return;
+    }
     const driveChildren = this.driveChildren();
     const driveMeasurements = this.driveMeasurements();
     const driveVaccines = this.driveVaccineDoneMap();
     const driveMedicines = this.driveMedicines();
+    const driveDiapers = this.driveDiapers();
     const driveActive = this.driveActiveChildId();
+    const driveFoods = this.driveFoods();
+    const driveChildDiversificare = this.driveChildDiversificare();
+    const driveChildTeeth = this.driveChildTeeth();
+    const driveFeedings = this.driveFeedings();
+    const driveFormulas = this.driveFormulas();
 
     const localChildren = this.storage.children();
     const localMeasurements = this.measurementService.getAllMeasurements()();
     const localVaccines = this.getLocalVaccines();
     const localMedicines = this.medicineService.getAll()();
+    const localDiapers = this.diaperService.allDiapers();
+    const localFoods = this.diversificareService.getFoods()();
+    const localChildDiversificare = this.diversificareService.getChildDiversificare()();
+    const localChildTeeth = this.teethingService.exportData();
+    const localFeedings = this.feedingService.exportData();
+    const localFormulas = this.formulaService.exportData();
     const localActive = this.storage.activeChildId();
 
+    const markDone = () => {
+      this.initialSyncResolved = true;
+      this.modal.closeSyncMode();
+    };
+
     if (choice === 'drive') {
-      this.persistSyncResult(driveChildren, driveMeasurements, driveVaccines, driveMedicines, driveActive ?? driveChildren[0]?.id ?? null);
+      this.persistSyncResult(
+        driveChildren,
+        driveMeasurements,
+        driveVaccines,
+        driveMedicines,
+        driveDiapers,
+        driveFoods,
+        driveChildDiversificare,
+        driveChildTeeth,
+        driveFormulas,
+        driveFeedings,
+        driveActive ?? driveChildren[0]?.id ?? null
+      );
+      markDone();
       return;
     }
 
     if (choice === 'local') {
-      this.persistSyncResult(localChildren, localMeasurements, localVaccines, localMedicines, localActive ?? localChildren[0]?.id ?? null);
+      this.persistSyncResult(
+        localChildren,
+        localMeasurements,
+        localVaccines,
+        localMedicines,
+        localDiapers,
+        localFoods,
+        localChildDiversificare,
+        localChildTeeth,
+        localFormulas,
+        localFeedings,
+        localActive ?? localChildren[0]?.id ?? null
+      );
+      markDone();
       return;
     }
 
@@ -142,8 +208,67 @@ export class AppComponent implements OnInit, OnDestroy {
 
     const mergedMedicines = this.mergeMedicinesByRecency(localMedicines, driveMedicines);
 
+    const mergedDiapers: Diaper[] = [];
+    mergedChildren.forEach(child => {
+      const winner = winnerByChild[child.id];
+      if (winner === 'drive') {
+        mergedDiapers.push(...driveDiapers.filter(d => d.childId === child.id));
+      } else {
+        mergedDiapers.push(...localDiapers.filter(d => d.childId === child.id));
+      }
+    });
+
+    const mergedFoods: FoodItem[] = [];
+    mergedChildren.forEach(child => {
+      const winner = winnerByChild[child.id];
+      if (winner === 'drive') {
+        mergedFoods.push(...driveFoods.filter(f => f.childId === child.id));
+      } else {
+        mergedFoods.push(...localFoods.filter(f => f.childId === child.id));
+      }
+    });
+
+    const mergedChildDiversificare: ChildDiversificare[] = [];
+    mergedChildren.forEach(child => {
+      const winner = winnerByChild[child.id];
+      const source = winner === 'drive' ? driveChildDiversificare : localChildDiversificare;
+      const record = source.find(r => r.childId === child.id);
+      if (record) {
+        mergedChildDiversificare.push(record);
+      }
+    });
+
+    const mergedChildTeeth: ChildTooth[] = [];
+    mergedChildren.forEach(child => {
+      const winner = winnerByChild[child.id];
+      const source = winner === 'drive' ? driveChildTeeth : localChildTeeth;
+      mergedChildTeeth.push(...source.filter(t => t.childId === child.id));
+    });
+
+    const mergedFormulas = this.mergeFormulasByRecency(localFormulas, driveFormulas);
+
+    const mergedFeedings: FeedingEntry[] = [];
+    mergedChildren.forEach(child => {
+      const winner = winnerByChild[child.id];
+      const source = winner === 'drive' ? driveFeedings : localFeedings;
+      mergedFeedings.push(...source.filter(f => f.childId === child.id));
+    });
+
     const mergedActive = localActive || driveActive || (mergedChildren[0]?.id ?? null);
-    this.persistSyncResult(mergedChildren, mergedMeasurements, mergedVaccines, mergedMedicines, mergedActive);
+    this.persistSyncResult(
+      mergedChildren,
+      mergedMeasurements,
+      mergedVaccines,
+      mergedMedicines,
+      mergedDiapers,
+      mergedFoods,
+      mergedChildDiversificare,
+      mergedChildTeeth,
+      mergedFormulas,
+      mergedFeedings,
+      mergedActive
+    );
+    markDone();
   }
 
   private mergeChildrenByRecency(localChildren: Child[], driveChildren: Child[]) {
@@ -181,11 +306,17 @@ export class AppComponent implements OnInit, OnDestroy {
     return { mergedChildren, winnerByChild };
   }
 
-  private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, string[]>, medicines: Medicine[], activeChildId: string | null) {
+  private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], formulas: FormulaStock[], feedings: FeedingEntry[], activeChildId: string | null) {
     this.storage.saveChildren(children);
     this.measurementService.setMeasurementsFromDrive(measurements);
     localStorage.setItem('vaccines_done_by_child', JSON.stringify(vaccines));
     this.medicineService.setMedicinesFromDrive(medicines);
+    this.diaperService.setDiapersFromDrive(diapers);
+    this.diversificareService.setFoodsFromDrive(foods);
+    this.diversificareService.setChildDiversificareFromDrive(childDiversificare);
+    this.teethingService.importData(childTeeth);
+    this.formulaService.setFormulaFromDrive(formulas);
+    this.feedingService.setFeedingsFromDrive(feedings);
     if (activeChildId) {
       this.storage.setActiveChild(activeChildId);
     }
@@ -206,6 +337,24 @@ export class AppComponent implements OnInit, OnDestroy {
       const incomingTs = new Date(med.lastModified || med.openedAt).getTime();
       if (incomingTs > currentTs) {
         byId.set(med.id, med);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeFormulasByRecency(local: FormulaStock[], drive: FormulaStock[]) {
+    const byId = new Map<string, FormulaStock>();
+    const all = [...local, ...drive];
+    all.forEach(item => {
+      const existing = byId.get(item.id);
+      if (!existing) {
+        byId.set(item.id, item);
+        return;
+      }
+      const existingTs = new Date(existing.lastModified || existing.lastRestockDate || existing.id).getTime();
+      const currentTs = new Date(item.lastModified || item.lastRestockDate || item.id).getTime();
+      if (currentTs > existingTs) {
+        byId.set(item.id, item);
       }
     });
     return Array.from(byId.values());

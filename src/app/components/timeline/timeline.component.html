@@ -40,6 +40,15 @@
     }
   </nav>
 
+  <!-- Add Optional Vaccine Button -->
+  <div class="px-6 mb-6">
+    <button (click)="showAddVaccineModal.set(true)" 
+            class="w-full py-4 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-purple-200 active:scale-95 transition-all flex items-center justify-center gap-2">
+      <span class="text-xl">💉</span>
+      <span>Adaugă Vaccin Opțional</span>
+    </button>
+  </div>
+
   <main class="px-6 relative">
     <div class="absolute left-11 top-2 bottom-4 w-1 bg-gradient-to-b from-blue-200 via-purple-200 to-transparent rounded-full"></div>
 
@@ -76,6 +85,12 @@
                         'bg-white shadow-slate-200/50 border-slate-100')">
             
             <div class="absolute -top-4 -right-3 flex gap-2 z-10">
+              @if (item.isOptional) {
+                <button (click)="deleteOptionalVaccine(item.id, $event)"
+                        class="w-11 h-11 rounded-2xl flex items-center justify-center border-4 border-white shadow-lg active:scale-90 transition-all bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-purple-200">
+                  <span class="text-lg">🗑️</span>
+                </button>
+              }
               @if (item.isUpcoming && !item.isDone) {
                 <div class="px-5 py-2.5 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg shadow-orange-300/50 border-4 border-white">
                   🔥 {{ item.daysUntil }} zile
@@ -90,11 +105,16 @@
             </div>
 
             <div class="mb-4 cursor-pointer active:scale-[0.98] transition-all" (click)="selectedVaccine.set(item)">
-              <div class="flex justify-center items-start mb-3">
+              <div class="flex justify-center items-start mb-3 gap-2">
+                @if (item.isOptional) {
+                  <span class="text-[9px] font-black px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 shadow-sm">
+                    ⭐ OPȚIONAL
+                  </span>
+                }
                 <span [class]="'text-[11px] font-black px-3 py-1.5 rounded-xl border shadow-sm ' + 
                               (item.isUpcoming && !item.isDone ? 'text-orange-700 bg-orange-50 border-orange-200' : 
                                'text-blue-600 bg-gradient-to-r from-blue-50 to-purple-50 border-blue-100/50')">
-                  📅 {{ item.dueDate | date:'MMMM yyyy' }}
+                  📅 {{ item.dueDate | date:'dd MMMM yyyy' }}
                 </span>
               </div>
               <h3 [class]="'font-black text-lg leading-tight mb-2 ' + 
@@ -203,6 +223,134 @@
                 class="w-full mt-10 py-5 bg-slate-900 text-white rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-slate-200 active:scale-95 transition-all">
           Am Înțeles
         </button>
+      </div>
+    </div>
+  }
+
+  <!-- Add Vaccine Modal -->
+  @if (showAddVaccineModal()) {
+    <div class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
+         (click)="showAddVaccineModal.set(false)">
+      
+      <div class="bg-white w-full max-w-md rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300"
+           (click)="$event.stopPropagation()">
+        
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-2xl font-black text-slate-800">Vaccin Opțional</h3>
+          <button (click)="showAddVaccineModal.set(false)" 
+                  class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
+            ✕
+          </button>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume vaccin</label>
+            <input 
+              [(ngModel)]="newVaccineName"
+              type="text" 
+              placeholder="Ex: Rotavirus, Varicelă"
+              class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+          </div>
+
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Data programării</label>
+            <input 
+              [(ngModel)]="newVaccineDate"
+              type="date" 
+              lang="ro" 
+              class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+          </div>
+
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Protejează împotriva (opțional)</label>
+            <input 
+              [(ngModel)]="newVaccineDiseases"
+              type="text" 
+              placeholder="Ex: Gastroenterită"
+              class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+          </div>
+
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Locație</label>
+            <select 
+              [(ngModel)]="newVaccineLocation"
+              class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+              <option value="Medic familie">Medic familie</option>
+              <option value="Clinică privată">Clinică privată</option>
+              <option value="Spital">Spital</option>
+              <option value="Cabinet pediatrie">Cabinet pediatrie</option>
+            </select>
+          </div>
+        </div>
+
+        <button (click)="addOptionalVaccine()" 
+                [disabled]="!newVaccineName() || !newVaccineDate()"
+                class="w-full mt-8 py-4 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-2xl font-black text-sm uppercase tracking-wider shadow-xl shadow-purple-200 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+          Adaugă Vaccin
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Calendar Confirmation Modal -->
+  @if (showCalendarConfirm()) {
+    <div class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
+         (click)="showCalendarConfirm.set(false)">
+      
+      <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300"
+           (click)="$event.stopPropagation()">
+        
+        <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+          <span class="text-4xl">🔔</span>
+        </div>
+
+        <h3 class="text-xl font-black text-slate-800 text-center mb-3">Adaugă în Calendar?</h3>
+        <p class="text-sm text-slate-500 text-center mb-8 leading-relaxed">
+          Vei fi redirecționat către Google Calendar pentru a programa această vaccinare.
+        </p>
+
+        <div class="flex gap-3">
+          <button (click)="showCalendarConfirm.set(false)" 
+                  class="flex-1 py-3 bg-slate-100 text-slate-700 rounded-2xl font-bold text-sm active:scale-95 transition-all">
+            Anulează
+          </button>
+          <button (click)="confirmCalendarReminder()" 
+                  class="flex-1 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-200 active:scale-95 transition-all">
+            Continuă
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Delete Confirmation Modal -->
+  @if (showDeleteConfirm()) {
+    <div class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
+         (click)="showDeleteConfirm.set(false)">
+      
+      <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300"
+           (click)="$event.stopPropagation()">
+        
+        <div class="w-16 h-16 bg-gradient-to-br from-red-400 to-red-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+          <span class="text-4xl">🗑️</span>
+        </div>
+
+        <h3 class="text-xl font-black text-slate-800 text-center mb-3">Ștergi vaccinul?</h3>
+        <p class="text-sm text-slate-500 text-center mb-8 leading-relaxed">
+          Această acțiune nu poate fi anulată. Vaccinul opțional va fi șters definitiv.
+        </p>
+
+        <div class="flex gap-3">
+          <button (click)="showDeleteConfirm.set(false)" 
+                  class="flex-1 py-3 bg-slate-100 text-slate-700 rounded-2xl font-bold text-sm active:scale-95 transition-all">
+            Anulează
+          </button>
+          <button (click)="confirmDeleteVaccine()" 
+                  class="flex-1 py-3 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-red-200 active:scale-95 transition-all">
+            Șterge
+          </button>
+        </div>
       </div>
     </div>
   }

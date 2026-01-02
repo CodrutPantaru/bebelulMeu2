@@ -1,6 +1,6 @@
 <app-header
   [showBack]="false"
-  title="Bebelul Meu"
+  title="Bebelul"
   subtitle="Tablou de bord"
   icon="👶">
 </app-header>
@@ -11,69 +11,95 @@
     <div *ngIf="hasChildren" class="mb-12">
       <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
         <h2 class="text-xl font-black text-slate-800">Copiii tăi</h2>
-        <div class="flex gap-2 flex-wrap">
-          <a routerLink="/meds" class="px-4 py-2 bg-emerald-100 text-emerald-800 rounded-xl font-bold text-sm flex items-center gap-2">
-            💊 Med Cabinet
-          </a>
-          <a routerLink="/diapers" class="px-4 py-2 bg-pink-100 text-pink-800 rounded-xl font-bold text-sm flex items-center gap-2">
-            🩷 Scutece
-          </a>
+        <div class="flex gap-3 flex-wrap">
+          <div class="relative">
+            <a routerLink="/meds" class="flex flex-col items-center justify-center gap-1 px-4 py-3 bg-emerald-100 text-emerald-800 rounded-2xl font-bold text-xs transition-all hover:bg-emerald-200 active:scale-95">
+              <span class="text-2xl">💊</span>
+              <span>Med Cabinet</span>
+            </a>
+            <span *ngIf="medsExpiringSoon()" class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-500 text-white text-[10px] font-black shadow">!</span>
+          </div>
+          <div class="relative">
+            <a routerLink="/diapers" class="flex flex-col items-center justify-center gap-1 px-4 py-3 bg-pink-100 text-pink-800 rounded-2xl font-bold text-xs transition-all hover:bg-pink-200 active:scale-95">
+              <span class="text-2xl">🩷</span>
+              <span>Scutece</span>
+            </a>
+            <span *ngIf="diapersLowSoon()" class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-black shadow">!</span>
+          </div>
+          <div class="relative">
+            <a routerLink="/formula" class="flex flex-col items-center justify-center gap-1 px-4 py-3 bg-orange-100 text-orange-800 rounded-2xl font-bold text-xs transition-all hover:bg-orange-200 active:scale-95">
+              <span class="text-2xl">🍼</span>
+              <span>Lapte praf</span>
+            </a>
+            <span *ngIf="formulaLowSoon()" class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-orange-500 text-white text-[10px] font-black shadow">!</span>
+          </div>
+          <button (click)="showAddChildModal.set(true)" class="flex flex-col items-center justify-center gap-1 px-4 py-3 bg-blue-100 text-blue-800 rounded-2xl font-bold text-xs transition-all hover:bg-blue-200 active:scale-95">
+            <span class="text-2xl">➕</span>
+            <span>{{ hasChildren ? 'Alt copil' : 'Copil nou' }}</span>
+          </button>
         </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div *ngFor="let child of children" class="group">
-          <div [class]="'bg-white rounded-2xl p-6 shadow-sm border border-slate-100 ' + 
-                        (child.sex === 'male' ? 'shadow-blue-200/60' : 'shadow-pink-200/60')">
-            <div class="flex items-start justify-between mb-3">
-              <div>
-                <h3 class="text-lg font-bold text-slate-800">{{ child.name }}</h3>
-                <p class="text-xs text-slate-400 mt-1">Născut: {{ child.birthDate | date:'dd MMMM yyyy' }}</p>
+          <button (click)="selectChild(child.id)" 
+                  [class]="'w-full text-left rounded-3xl p-6 border-2 transition-all duration-300 cursor-pointer transform hover:scale-[1.02] ' + 
+                           (isChildSelected(child.id) 
+                             ? 'border-blue-500 ring-4 ring-blue-200/50 shadow-2xl shadow-blue-300/40 bg-gradient-to-br from-blue-50/80 to-white scale-[1.02]' 
+                             : 'border-transparent hover:border-slate-200 shadow-lg hover:shadow-2xl ' + 
+                               (child.sex === 'male' 
+                                 ? 'bg-gradient-to-br from-blue-50/50 via-white to-slate-50/30 hover:from-blue-100/60 hover:shadow-blue-200/40' 
+                                 : 'bg-gradient-to-br from-pink-50/50 via-white to-rose-50/30 hover:from-pink-100/60 hover:shadow-pink-200/40'))">
+            
+            <!-- Header with avatar -->
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex-1">
+                <h3 class="text-xl font-black text-slate-900 mb-1 tracking-tight">{{ child.name }}</h3>
+                <p class="text-xs font-semibold text-slate-500">📅 {{ child.birthDate | date:'dd MMMM yyyy' }}</p>
               </div>
-              <span class="text-2xl">{{ child.sex === 'male' ? '👦' : '👧' }}</span>
+              <div [class]="'w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow-lg transform transition-transform group-hover:scale-110 ' + 
+                           (child.sex === 'male' ? 'bg-gradient-to-br from-blue-100 to-blue-200' : 'bg-gradient-to-br from-pink-100 to-pink-200')">
+                {{ child.sex === 'male' ? '👦' : '👧' }}
+              </div>
             </div>
 
-            <!-- Diversificare Recommendation -->
-            <div [ngSwitch]="getDiversificareStatus(child.id).readiness" class="mb-4 p-3 rounded-xl border-2">
+            <!-- Diversificare Status Badge -->
+            <div [ngSwitch]="getDiversificareStatus(child.id).readiness" class="mt-4">
               @switch (getDiversificareStatus(child.id).readiness) {
                 @case ('too-early') {
-                  <div class="bg-blue-50 border-blue-200">
-                    <p class="text-xs font-bold text-blue-700">
-                      ⏰ Diversificare: {{ getRecommendedStartDate(child.id) }}
+                  <div class="bg-gradient-to-r from-blue-100 to-blue-50 border-2 border-blue-200 rounded-xl p-3 shadow-sm">
+                    <p class="text-xs font-black text-blue-700 flex items-center gap-2">
+                      <span class="text-base">⏰</span>
+                      <span>Diversificare: {{ getRecommendedStartDate(child.id) }}</span>
                     </p>
                   </div>
                 }
                 @case ('ready') {
-                  <div class="bg-green-50 border-green-200">
-                    <p class="text-xs font-bold text-green-700">
-                      ✅ Gata pentru diversificare!
+                  <div class="bg-gradient-to-r from-green-100 to-emerald-50 border-2 border-green-300 rounded-xl p-3 shadow-sm">
+                    <p class="text-xs font-black text-green-700 flex items-center gap-2">
+                      <span class="text-base">✅</span>
+                      <span>Gata pentru diversificare!</span>
                     </p>
                   </div>
                 }
                 @case ('started') {
-                  <div class="bg-emerald-50 border-emerald-200">
-                    <p class="text-xs font-bold text-emerald-700">
-                      🥕 Diversificare în curs
+                  <div class="bg-gradient-to-r from-emerald-100 to-teal-50 border-2 border-emerald-300 rounded-xl p-3 shadow-sm">
+                    <p class="text-xs font-black text-emerald-700 flex items-center gap-2">
+                      <span class="text-base">🥕</span>
+                      <span>Diversificare în curs</span>
                     </p>
                   </div>
                 }
               }
             </div>
 
-            <div class="space-y-2">
-              <button (click)="selectChildAndNavigate(child.id)" class="w-full py-3 bg-blue-50 rounded-lg text-sm font-bold text-blue-600 active:scale-95 transition-transform">
-                💉 Vaccinări
-              </button>
-              <button (click)="navigateToMeasurements(child.id)" class="w-full py-3 bg-purple-50 rounded-lg text-sm font-bold text-purple-600 active:scale-95 transition-transform">
-                📊 Măsurări
-              </button>
-              <button (click)="navigateToDiversificare(child.id)" class="w-full py-3 bg-amber-50 rounded-lg text-sm font-bold text-amber-600 active:scale-95 transition-transform">
-                🥕 Diversificare
-              </button>
-              <button (click)="navigateToTeething(child.id)" class="w-full py-3 bg-teal-50 rounded-lg text-sm font-bold text-teal-600 active:scale-95 transition-transform">
-                🦷 Dentiție
-              </button>
-            </div>
-          </div>
+            <!-- Selection indicator -->
+            @if (isChildSelected(child.id)) {
+              <div class="mt-4 flex items-center justify-center gap-2 text-blue-600 font-black text-xs uppercase tracking-wider animate-pulse">
+                <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                <span>Selectat</span>
+              </div>
+            }
+          </button>
         </div>
       </div>
     </div>
@@ -90,14 +116,66 @@
     </div>
   </div>
 
-  <!-- Footer with Add Child Button -->
+  <!-- Footer with Actions -->
   <footer class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-slate-200 shadow-2xl shadow-slate-200/50 z-40">
-    <div class="max-w-6xl mx-auto px-6 py-4">
-      <button (click)="showAddChildModal.set(true)"
-              class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-4 rounded-2xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
-        <span class="text-xl">➕</span>
-        <span>{{ hasChildren ? 'Adaugă alt copil' : 'Adaugă copilul tău' }}</span>
-      </button>
+    <div class="max-w-6xl mx-auto px-6 py-2.5">
+      
+      <!-- Generic Actions (when NO child selected) -->
+      @if (!selectedChildId()) {
+        <div class="flex justify-around gap-2.5">
+          <div class="relative">
+            <a routerLink="/meds" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 transition-colors">
+              <span class="text-xl">💊</span>
+              <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Med Cabinet</span>
+            </a>
+            <span *ngIf="medsExpiringSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[7px] font-black shadow">!</span>
+          </div>
+          <div class="relative">
+            <a routerLink="/diapers" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-pink-50 transition-colors">
+              <span class="text-xl">🩷</span>
+              <span class="text-[9px] font-bold text-pink-800 uppercase tracking-wide">Scutece</span>
+            </a>
+            <span *ngIf="diapersLowSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-amber-500 text-white text-[7px] font-black shadow">!</span>
+          </div>
+          <div class="relative">
+            <a routerLink="/formula" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-orange-50 transition-colors">
+              <span class="text-xl">🍼</span>
+              <span class="text-[9px] font-bold text-orange-800 uppercase tracking-wide">Lapte praf</span>
+            </a>
+            <span *ngIf="formulaLowSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-orange-500 text-white text-[7px] font-black shadow">!</span>
+          </div>
+          <button (click)="showAddChildModal.set(true)" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-blue-50 transition-colors">
+            <span class="text-xl">➕</span>
+            <span class="text-[9px] font-bold text-blue-800 uppercase tracking-wide">Adaugă</span>
+          </button>
+        </div>
+      }
+
+      <!-- Child-specific actions (when child selected) -->
+      @if (selectedChildId()) {
+        <div class="flex justify-around gap-2.5">
+          <button (click)="selectChildAndNavigate()" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-blue-50 bg-blue-50/50 transition-colors">
+            <span class="text-xl">💉</span>
+            <span class="text-[9px] font-bold text-blue-800 uppercase tracking-wide">Vaccinări</span>
+          </button>
+          <button (click)="navigateToMeasurements()" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-purple-50 bg-purple-50/50 transition-colors">
+            <span class="text-xl">📊</span>
+            <span class="text-[9px] font-bold text-purple-800 uppercase tracking-wide">Măsurări</span>
+          </button>
+          <button (click)="navigateToFeeding()" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 bg-emerald-50/50 transition-colors">
+            <span class="text-xl">🍼</span>
+            <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Alimentație</span>
+          </button>
+          <button (click)="navigateToDiversificare()" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-amber-50 bg-amber-50/50 transition-colors">
+            <span class="text-xl">🥕</span>
+            <span class="text-[9px] font-bold text-amber-800 uppercase tracking-wide">Diversificare</span>
+          </button>
+          <button (click)="navigateToTeething()" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-teal-50 bg-teal-50/50 transition-colors">
+            <span class="text-xl">🦷</span>
+            <span class="text-[9px] font-bold text-teal-800 uppercase tracking-wide">Dentiție</span>
+          </button>
+        </div>
+      }
     </div>
   </footer>
 
@@ -150,6 +228,7 @@
           <input 
             [(ngModel)]="birthDate"
             type="date" 
+            lang="ro" 
             class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
         </div>
 

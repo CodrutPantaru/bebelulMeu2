@@ -1,5 +1,5 @@
 export type DiaperSize = 'newborn' | 'small' | 'medium' | 'large' | 'xlarge';
-export type DiaperBrand = 'pampers' | 'huggies' | 'libero' | 'other';
+export type DiaperBrand = 'pampers' | 'pampers-premium' | 'huggies' | 'libero' | 'other';
 export type DiaperStatus = 'ok' | 'low' | 'critical';
 
 export interface Diaper {
@@ -24,6 +24,7 @@ export const DIAPER_SIZES: { label: string; value: DiaperSize }[] = [
 
 export const DIAPER_BRANDS: { label: string; value: DiaperBrand }[] = [
   { label: 'Pampers', value: 'pampers' },
+  { label: 'Pampers Premium Care', value: 'pampers-premium' },
   { label: 'Huggies', value: 'huggies' },
   { label: 'Libero', value: 'libero' },
   { label: 'Altă brand', value: 'other' }

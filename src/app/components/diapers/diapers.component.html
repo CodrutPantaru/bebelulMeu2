@@ -20,9 +20,14 @@
             <!-- Header -->
             <div class="flex items-start gap-3 mb-4">
               <div class="flex-1">
-                <div class="flex items-center gap-2 mb-2">
-                  <span class="text-3xl">🩷</span>
-                  <h3 class="text-xl font-bold text-slate-900">{{ getSizeLabel(diaper.size) }} - {{ getBrandLabel(diaper.brand) }}</h3>
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-pink-100 to-pink-200 text-pink-700 font-black text-lg shadow-inner">
+                    <span>#{{ getNumericSizeLabel(diaper.brand) }}</span>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-bold text-slate-900">{{ getSizeLabel(diaper.size) }} - {{ getBrandLabel(diaper.brand) }}</h3>
+                    <p class="text-xs text-slate-500 font-semibold">Mărime numerică estimată după greutate</p>
+                  </div>
                 </div>
                 <span [class]="'inline-block text-xs font-bold px-3 py-2 rounded-lg ' + badge.bg + ' ' + badge.text">
                   {{ badge.label }}
@@ -55,6 +60,10 @@
               <div class="md:col-span-2">
                 <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Sugestie (greutate/vârstă)</span>
                 <p class="text-sm font-bold text-slate-700">{{ getSizeLabel(getRecommendations(diaper.brand).size) }} • ~{{ getRecommendations(diaper.brand).daily }}/zi</p>
+              </div>
+              <div class="md:col-span-2">
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Mărime numerică estimată</span>
+                <p class="text-sm font-bold text-slate-700">{{ getNumericSizeLabel(diaper.brand) }}</p>
               </div>
               @if (diaper.notes) {
                 <div class="md:col-span-2">

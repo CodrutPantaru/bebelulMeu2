@@ -1,0 +1,189 @@
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { BaseChartDirective } from 'ng2-charts';
+import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
+import { StorageService } from '../../services/storage.service';
+import { FeedingService } from '../../services/feeding.service';
+import { MeasurementService } from '../../services/measurement.service';
+import { FeedingType, recommendedDailyIntake } from '../../models/feeding.model';
+import { Header } from '../header/header';
+
+Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
+
+@Component({
+  selector: 'app-feeding',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header],
+  templateUrl: './feeding.component.html',
+  styleUrl: './feeding.component.css'
+})
+export class FeedingComponent implements OnInit {
+  private storage = inject(StorageService);
+  private feedingService = inject(FeedingService);
+  private measurementService = inject(MeasurementService);
+  private router = inject(Router);
+  protected readonly Math = Math;
+
+  activeChild = computed(() => this.storage.getActiveChild());
+
+  feedings = computed(() => {
+    const child = this.activeChild();
+    if (!child) return [];
+    return this.feedingService.getFeedingsByChild(child.id)();
+  });
+
+  form = signal({
+    volumeMl: '',
+    type: 'breastmilk' as FeedingType,
+    time: new Date().toISOString().slice(0, 16),
+    notes: ''
+  });
+
+  get childAgeMonths(): number | null {
+    const child = this.activeChild();
+    if (!child) return null;
+    const birth = new Date(child.birthDate);
+    const now = new Date();
+    return Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
+  }
+
+  dailyTarget = computed(() => recommendedDailyIntake(this.childAgeMonths, this.latestWeightKg));
+  
+  get latestWeightKg(): number | null {
+    const child = this.activeChild();
+    if (!child) return null;
+    const weights = this.measurementService.getMeasurementsByType(child.id, 'weight')();
+    if (!weights.length) return null;
+    const sorted = [...weights].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    return sorted[0].value;
+  }
+
+  todayTotal = computed(() => {
+    const child = this.activeChild();
+    if (!child) return 0;
+    const today = new Date().toISOString().split('T')[0];
+    return this.feedingService.getDailyTotal(child.id, today);
+  });
+
+  weeklyTotals = computed(() => {
+    const child = this.activeChild();
+    if (!child) return [];
+    return this.feedingService.getTotalsForLastNDays(child.id, 7);
+  });
+
+  chartLabels = computed(() => this.weeklyTotals().map(t => new Date(t.date).toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' })));
+  chartData = computed(() => this.weeklyTotals().map(t => t.total));
+
+  chartDatasets = computed(() => {
+    const target = this.dailyTarget();
+    return [
+      {
+        label: 'Consum zilnic (ml)',
+        data: this.chartData(),
+        borderColor: 'rgb(59, 130, 246)',
+        backgroundColor: 'rgba(59, 130, 246, 0.15)',
+        borderWidth: 3,
+        tension: 0.35,
+        fill: true,
+        pointRadius: 5,
+        pointBackgroundColor: 'rgb(59, 130, 246)',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2
+      },
+      {
+        label: 'Ținta recomandată',
+        data: this.weeklyTotals().map(() => target),
+        borderColor: 'rgba(16, 185, 129, 0.8)',
+        borderDash: [6, 6],
+        borderWidth: 2,
+        fill: false,
+        pointRadius: 0,
+        tension: 0
+      }
+    ];
+  });
+
+  chartOptions: ChartOptions = {
+    responsive: true,
+    plugins: {
+      legend: {
+        display: true,
+        labels: { color: '#475569', font: { size: 11, weight: 'bold' } }
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { color: '#64748b', font: { size: 11 } },
+        grid: { color: 'rgba(100, 116, 139, 0.12)' }
+      },
+      x: {
+        ticks: { color: '#64748b', font: { size: 11 } },
+        grid: { color: 'rgba(100, 116, 139, 0.08)' }
+      }
+    }
+  };
+
+  ngOnInit(): void {
+    const child = this.activeChild();
+    if (!child) {
+      this.router.navigate(['/']);
+    }
+  }
+
+  toggleType(type: FeedingType) {
+    this.form.update(f => ({ ...f, type }));
+  }
+
+  updateForm(field: 'volumeMl' | 'time' | 'notes', value: any) {
+    this.form.update(f => ({ ...f, [field]: value }));
+  }
+
+  typeButtonClass(type: FeedingType) {
+    return `type-button ${this.form().type === type ? 'active' : ''}`;
+  }
+
+  resetForm() {
+    this.form.set({
+      volumeMl: '',
+      type: 'breastmilk',
+      time: new Date().toISOString().slice(0, 16),
+      notes: ''
+    });
+  }
+
+  addFeeding() {
+    const child = this.activeChild();
+    if (!child) return;
+
+    const volume = Number(this.form().volumeMl);
+    if (!volume || volume <= 0) return;
+
+    const rawDate = this.form().time ? new Date(this.form().time) : new Date();
+    const timestamp = isNaN(rawDate.getTime()) ? new Date() : rawDate;
+
+    this.feedingService.addFeeding({
+      childId: child.id,
+      volumeMl: volume,
+      type: this.form().type,
+      timestamp: timestamp.toISOString(),
+      notes: this.form().notes?.trim()
+    });
+
+    this.resetForm();
+  }
+
+  deleteFeeding(id: string) {
+    this.feedingService.deleteFeeding(id);
+  }
+
+  get deficitText(): string {
+    const target = this.dailyTarget();
+    const today = this.todayTotal();
+    if (today >= target) return 'Ținta de azi este atinsă';
+    const remaining = Math.max(target - today, 0);
+    return `Mai lipsesc ${Math.round(remaining)} ml pentru ținta zilnică`;
+  }
+}

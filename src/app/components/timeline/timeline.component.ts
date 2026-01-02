@@ -1,14 +1,16 @@
 import { Component, inject, signal, computed, effect, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { VaccineService } from '../../services/vaccine.service';
 import { StorageService } from '../../services/storage.service';
 import { Header } from '../header/header';
+import { VaccineItem } from '../../models/vaccine-item.model';
 
 @Component({
   selector: 'app-timeline',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header],
+  imports: [CommonModule, RouterModule, Header, FormsModule],
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.css']
 })
@@ -21,6 +23,17 @@ export class TimelineComponent implements OnInit {
   doneMap = signal<Record<string, string[]>>(JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}'));
   currentFilter = signal<'toate' | 'viitoare' | 'efectuate' | any>('toate');
   selectedVaccine = signal<any | null>(null);
+  showAddVaccineModal = signal(false);
+  newVaccineName = signal('');
+  newVaccineDate = signal('');
+  newVaccineDiseases = signal('');
+  newVaccineLocation = signal('Medic familie');
+  
+  showCalendarConfirm = signal(false);
+  pendingCalendarItem = signal<any>(null);
+  
+  showDeleteConfirm = signal(false);
+  pendingDeleteId = signal<string | null>(null);
 
   touchStartY = 0;
   popupOffset = signal(0);
@@ -50,11 +63,16 @@ export class TimelineComponent implements OnInit {
   displayList = computed(() => {
     const timeline = this.vaccineService.personalizedTimeline();
     const activeChildId = this.storage.activeChildId();
-    const doneList = activeChildId ? (this.doneMap()[activeChildId] || []) : [];
+    if (!activeChildId) return [];
+    
+    const optionalVaccines = this.vaccineService.getOptionalVaccinesSignal();
+    const allVaccines = [...timeline, ...optionalVaccines];
+    
+    const doneList = this.doneMap()[activeChildId] || [];
     const filter = this.currentFilter();
     const now = new Date();
 
-    const allWithStatus = timeline.map(v => {
+    const allWithStatus = allVaccines.map(v => {
       const daysUntil = Math.floor((v.dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
       return {
         ...v,
@@ -64,13 +82,16 @@ export class TimelineComponent implements OnInit {
       };
     });
 
+    // Sort by due date
+    const sorted = allWithStatus.sort((a, b) => a.dueDate.getTime() - b.dueDate.getTime());
+
     if (filter === 'viitoare') {
-      return allWithStatus.filter(v => !v.isDone);
+      return sorted.filter(v => !v.isDone);
     }
     if (filter === 'efectuate') {
-      return allWithStatus.filter(v => v.isDone);
+      return sorted.filter(v => v.isDone);
     }
-    return allWithStatus;
+    return sorted;
   });
 
   get activeChild() {
@@ -111,12 +132,23 @@ export class TimelineComponent implements OnInit {
 
   scheduleReminder(item: any, event: Event) {
     event.stopPropagation();
+    this.pendingCalendarItem.set(item);
+    this.showCalendarConfirm.set(true);
+  }
+
+  confirmCalendarReminder() {
+    const item = this.pendingCalendarItem();
+    if (!item) return;
+    
     const childName = this.activeChild?.name || 'Bebeluș';
     const title = encodeURIComponent(`Vaccinare ${item.name} - ${childName}`);
     const details = encodeURIComponent(`Programare pentru ${item.diseases}. Locație: ${item.location}`);
     const dateStr = item.dueDate.toISOString().replace(/-|:|\.\d\d\d/g, "");
     const googleCalendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&dates=${dateStr}/${dateStr}`;
     window.open(googleCalendarUrl, '_blank');
+    
+    this.showCalendarConfirm.set(false);
+    this.pendingCalendarItem.set(null);
   }
 
   onTouchStart(e: TouchEvent) {
@@ -141,5 +173,49 @@ export class TimelineComponent implements OnInit {
 
   goBack() {
     this.router.navigate(['/']);
+  }
+
+  addOptionalVaccine() {
+    const activeChildId = this.storage.activeChildId();
+    if (!activeChildId || !this.newVaccineName() || !this.newVaccineDate()) {
+      return;
+    }
+
+    const newVaccine: VaccineItem = {
+      id: 'opt_' + Date.now(),
+      childId: activeChildId,
+      name: this.newVaccineName(),
+      ageInMonths: 0,
+      diseases: this.newVaccineDiseases() || 'Protecție suplimentară',
+      administration: 'Injecție',
+      sideEffects: ['Posibile reacții ușoare'],
+      location: this.newVaccineLocation(),
+      painLevel: 4,
+      dueDate: new Date(this.newVaccineDate()),
+      isOptional: true
+    };
+
+    this.vaccineService.addOptionalVaccine(newVaccine);
+    this.showAddVaccineModal.set(false);
+    this.newVaccineName.set('');
+    this.newVaccineDate.set('');
+    this.newVaccineDiseases.set('');
+    this.newVaccineLocation.set('Medic familie');
+  }
+
+  deleteOptionalVaccine(vaccineId: string, event: Event) {
+    event.stopPropagation();
+    this.pendingDeleteId.set(vaccineId);
+    this.showDeleteConfirm.set(true);
+  }
+
+  confirmDeleteVaccine() {
+    const vaccineId = this.pendingDeleteId();
+    const activeChildId = this.storage.activeChildId();
+    if (!vaccineId || !activeChildId) return;
+    
+    this.vaccineService.removeOptionalVaccine(vaccineId, activeChildId);
+    this.showDeleteConfirm.set(false);
+    this.pendingDeleteId.set(null);
   }
 }

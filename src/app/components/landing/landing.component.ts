@@ -4,6 +4,9 @@ import { FormsModule } from "@angular/forms";
 import { Router, RouterModule } from "@angular/router";
 import { StorageService } from "../../services/storage.service";
 import { DiversificareService } from "../../services/diversificare.service";
+import { MedicineService } from "../../services/medicine.service";
+import { DiaperService } from "../../services/diaper.service";
+import { FormulaService } from "../../services/formula.service";
 import { Header } from "../header/header";
 
 @Component({
@@ -16,14 +19,42 @@ export class LandingComponent implements OnInit {
   private storage = inject(StorageService);
   private diversificareService = inject(DiversificareService);
   private router = inject(Router);
+  private medicineService = inject(MedicineService);
+  private diaperService = inject(DiaperService);
+  private formulaService = inject(FormulaService);
 
   babyName = '';
   birthDate = '';
   babySex: 'male' | 'female' = 'male';
   showAddChildModal = signal(false);
+  selectedChildId = signal<string | null>(null);
+
+  medsExpiringSoon = computed(() =>
+    this.medicineService
+      .getAll()()
+      .some(m => m.status !== 'expired' && this.medicineService.expiresInDays(m) <= 3)
+  );
+
+  diapersLowSoon = computed(() => {
+    const list = this.diaperService.allDiapers();
+    return list.some(d => d.stockCount > 0 && this.diaperService.calculateDaysUntilRestock(d.stockCount, d.avgDailyUsage) <= 7);
+  });
+
+  formulaLowSoon = computed(() => {
+    const list = this.formulaService.allFormula();
+    return list.some(f => f.stockCount > 0 && this.formulaService.calculateDaysUntilRestock(f.stockCount, f.avgDailyUsage) <= 3);
+  });
 
   ngOnInit() {
     // No automatic redirect - let user choose from dashboard
+  }
+
+  selectChild(childId: string) {
+    this.selectedChildId.update(current => current === childId ? null : childId);
+  }
+
+  isChildSelected(childId: string): boolean {
+    return this.selectedChildId() === childId;
   }
 
   get hasChildren() {
@@ -83,23 +114,38 @@ export class LandingComponent implements OnInit {
     }
   }
 
-  selectChildAndNavigate(childId: string) {
+  selectChildAndNavigate() {
+    const childId = this.selectedChildId();
+    if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/timeline']);
   }
 
-  navigateToMeasurements(childId: string) {
+  navigateToMeasurements() {
+    const childId = this.selectedChildId();
+    if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/measurements']);
   }
 
-  navigateToDiversificare(childId: string) {
+  navigateToDiversificare() {
+    const childId = this.selectedChildId();
+    if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/diversificare']);
   }
 
-  navigateToTeething(childId: string) {
+  navigateToTeething() {
+    const childId = this.selectedChildId();
+    if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/teething']);
+  }
+
+  navigateToFeeding() {
+    const childId = this.selectedChildId();
+    if (!childId) return;
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/feeding']);
   }
 }

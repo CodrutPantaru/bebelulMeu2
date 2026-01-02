@@ -1,0 +1,34 @@
+export type FeedingType = 'breastmilk' | 'formula' | 'mixed';
+
+export interface FeedingEntry {
+  id: string;
+  childId: string;
+  volumeMl: number;
+  type: FeedingType;
+  timestamp: string; // ISO string
+  notes?: string;
+  source?: 'bottle' | 'breast' | 'other';
+}
+
+export interface DailyFeedingTotal {
+  date: string; // YYYY-MM-DD
+  totalMl: number;
+}
+
+export function recommendedDailyIntake(ageMonths: number | null, weightKg: number | null): number {
+  // ml/kg/day bands based on age; conservative lower ranges once solids start
+  const w = weightKg ?? 8; // fallback median if missing weight
+  const age = ageMonths ?? 4;
+
+  let mlPerKg: number;
+  if (age < 1) mlPerKg = 150;       // 0-1 luna
+  else if (age < 2) mlPerKg = 140;  // 1-2 luni
+  else if (age < 4) mlPerKg = 130;  // 2-4 luni
+  else if (age < 6) mlPerKg = 120;  // 4-6 luni
+  else if (age < 9) mlPerKg = 110;  // 6-9 luni
+  else if (age < 12) mlPerKg = 100; // 9-12 luni
+  else if (age < 24) mlPerKg = 90;  // 12-24 luni
+  else mlPerKg = 80;                // 2+ ani
+
+  return Math.round(w * mlPerKg);
+}

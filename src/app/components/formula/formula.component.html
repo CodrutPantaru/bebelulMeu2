@@ -1,0 +1,236 @@
+<app-header
+  [showBack]="true"
+  backRoute="/"
+  title="Lapte praf"
+  subtitle="Stoc și consum zilnic"
+  icon="🍼">
+</app-header>
+
+<div class="bg-gradient-to-br from-amber-50 to-orange-50/40 min-h-screen pb-24">
+  <div class="max-w-5xl mx-auto px-6 pt-8">
+
+    <!-- Formula List -->
+    <div class="space-y-4">
+      @if (sortedFormulas().length > 0) {
+        @for (item of sortedFormulas(); track item.id) {
+          @let days = daysUntilRestock(item);
+          @let badge = getStatusBadge(item);
+          <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100">
+            <!-- Header -->
+            <div class="flex items-center gap-3 mb-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-orange-100 to-orange-200 text-orange-700 font-black text-base leading-none shadow-inner">
+                    <span class="text-center leading-none">{{ item.doseMl }} ml</span>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-bold text-slate-900">{{ item.brand }}</h3>
+                    <p class="text-xs text-slate-500 font-semibold">
+                      Var {{ item.variant || '—' }} • {{ item.packageGrams || 400 }} g • Porții: {{ item.stockCount }}
+                    </p>
+                  </div>
+                </div>
+                <span [class]="'inline-block text-xs font-bold px-3 py-2 rounded-lg ' + badge.bg + ' ' + badge.text">
+                  {{ badge.label }} • {{ days === Infinity ? '∞ zile' : days + ' zile' }}
+                </span>
+              </div>
+              <div class="text-right">
+                <p class="text-3xl font-black text-blue-600">{{ item.avgDailyUsage || '—' }}</p>
+                <p class="text-xs text-slate-400">Consum/zi</p>
+              </div>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 p-4 bg-slate-50 rounded-xl text-sm font-bold text-slate-700">
+              <div>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Zile rămase</span>
+                <p class="text-sm font-bold text-slate-700">{{ days === Infinity ? '∞' : days }}</p>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Ultima restocare</span>
+                <p class="text-sm font-bold text-slate-700">{{ item.lastRestockDate | date:'dd MMM' }}</p>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Țintă ml/zi</span>
+                <p class="text-sm font-bold text-slate-700">~{{ getMlTargetPerDay(item) | number:'1.0-0' }} ml</p>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Sugestie biberoane</span>
+                <p class="text-sm font-bold text-slate-700">~{{ recommendedBottlesPerDay }} / zi</p>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Pachete uzuale</span>
+                <p class="text-sm font-bold text-slate-700">400 g și 800 g</p>
+              </div>
+              @if (item.notes) {
+                <div class="md:col-span-2">
+                  <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Note</span>
+                  <p class="text-sm font-bold text-slate-700">{{ item.notes }}</p>
+                </div>
+              }
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="space-y-2 py-3 border-t border-slate-100">
+              <div class="grid grid-cols-4 gap-2">
+                <button (click)="decrementStock(item.id, 1)"
+                        class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
+                  ➖ -1
+                </button>
+                <button (click)="decrementStock(item.id, 5)"
+                        class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
+                  ➖ -5
+                </button>
+                <button (click)="incrementStock(item.id, 20)"
+                        class="px-3 py-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
+                  ✅ +20 (~400g)
+                </button>
+                <button (click)="incrementStock(item.id, 40)"
+                        class="px-3 py-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
+                  ✅ +40 (~800g)
+                </button>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                <a [href]="getAffiliateLink(item)" target="_blank" rel="noopener"
+                   class="px-3 py-2 bg-orange-100 hover:bg-orange-200 text-orange-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95 text-center">
+                  🛒 Cumpără
+                </a>
+                <button (click)="toggleForm(item)"
+                        class="px-3 py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
+                  ✏️ Editează
+                </button>
+                <button (click)="delete(item.id)"
+                        class="px-3 py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95 col-span-2 md:col-span-1">
+                  🗑️ Șterge
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      } @else {
+        <div class="card text-center text-slate-500">
+          <div class="w-24 h-24 bg-gradient-to-br from-orange-100 to-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+            <span class="text-4xl">🍼</span>
+          </div>
+          <p class="font-bold">Nu ai adăugat lapte praf încă</p>
+          <p class="text-sm mt-1">Apasă pe butonul din dreapta jos pentru a adăuga prima înregistrare</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Floating Action Button -->
+  <button class="fab" (click)="toggleForm()">
+    <span class="fab-icon">+</span>
+  </button>
+
+  <!-- Modal Form -->
+  @if (showForm()) {
+    <div class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
+      <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] p-8 overflow-y-auto animate-in zoom-in duration-300">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-slate-800">{{ editingId() ? 'Editează' : 'Adaugă' }} lot</h2>
+          <button (click)="toggleForm()"
+                  class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
+            ✕
+          </button>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume lapte</label>
+            <input 
+              [ngModel]="form().brand"
+              (ngModelChange)="updateForm('brand', $event)"
+              type="text" 
+              placeholder="Ex: Aptamil"
+              class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+          </div>
+
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Variantă (1-4)</label>
+            <div class="grid grid-cols-4 gap-2">
+              <button *ngFor="let v of ['1','2','3','4']"
+                      (click)="updateForm('variant', v)"
+                      [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().variant === v ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                {{ v }}
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Conținut cutie</label>
+            <div class="grid grid-cols-3 gap-2 mb-3">
+              <button (click)="updateForm('packageOption', '400')"
+                      [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().packageOption === '400' ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                400 g
+              </button>
+              <button (click)="updateForm('packageOption', '800')"
+                      [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().packageOption === '800' ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                800 g
+              </button>
+              <button (click)="updateForm('packageOption', 'other')"
+                      [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().packageOption === 'other' ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                Alt gramaj
+              </button>
+            </div>
+            @if (form().packageOption === 'other') {
+              <input type="number"
+                     [ngModel]="form().otherGrams"
+                     (ngModelChange)="updateForm('otherGrams', $event)"
+                     placeholder="Ex: 900"
+                     class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+            }
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum/porție (ml)</label>
+              <input type="number" 
+                     [ngModel]="form().doseMl"
+                     (ngModelChange)="updateForm('doseMl', $event)"
+                     class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+            </div>
+            <div>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Porții disponibile</label>
+              <input type="number" 
+                     [ngModel]="form().stockCount"
+                     (ngModelChange)="updateForm('stockCount', $event)"
+                     class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Consum estimat / zi</label>
+            <input type="number" 
+                   [ngModel]="form().avgDailyUsage"
+                   (ngModelChange)="updateForm('avgDailyUsage', $event)"
+                   class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+            <p class="text-xs text-slate-500 mt-2">💡 Sugestie: {{ recommendedBottlesPerDay }} biberoane/zi</p>
+          </div>
+
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Note (opțional)</label>
+            <textarea 
+              [ngModel]="form().notes"
+              (ngModelChange)="updateForm('notes', $event)"
+              placeholder="Ex: lot, expirare, preferințe"
+              class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition resize-none"
+              rows="2"></textarea>
+          </div>
+
+          <div class="flex gap-3 pt-6">
+            <button (click)="toggleForm()"
+                    class="flex-1 py-4 bg-slate-100 text-slate-700 rounded-xl font-black text-lg transition-all active:scale-95">
+              ❌ Anulează
+            </button>
+            <button (click)="save()"
+                    class="flex-1 py-4 bg-gradient-to-r from-orange-600 to-amber-500 text-white rounded-xl font-black text-lg shadow-lg transition-all active:scale-95">
+              💾 Salvează
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

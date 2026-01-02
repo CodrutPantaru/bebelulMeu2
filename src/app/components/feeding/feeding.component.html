@@ -1,0 +1,136 @@
+<app-header
+  [showBack]="true"
+  backRoute="/"
+  title="Alimentație"
+  subtitle="Monitorizează laptele băut"
+  icon="🍼"
+  bgGradient="from-blue-50 to-emerald-50">
+</app-header>
+
+<div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-emerald-50 pb-20 font-sans">
+  <div class="max-w-5xl mx-auto px-6 pt-8 space-y-8">
+
+    <section class="summary-card">
+      <div class="flex justify-between items-start gap-4 flex-wrap">
+        <div>
+          <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500">Astăzi</p>
+          <p class="text-4xl font-black text-slate-800 leading-tight">
+            {{ todayTotal() | number:'1.0-0' }} ml
+            <span class="text-sm text-slate-400 font-bold">/ {{ dailyTarget() | number:'1.0-0' }} ml</span>
+          </p>
+          <p class="text-sm font-semibold text-slate-500">{{ deficitText }}</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-emerald-100 shadow-lg px-4 py-3 text-sm font-bold text-emerald-700 space-y-1">
+          <div>{{ childAgeMonths ?? '—' }} luni</div>
+          <div>Greutate: {{ latestWeightKg ?? '—' }} kg</div>
+          <div class="text-[12px] font-semibold text-emerald-600">Țintă: {{ dailyTarget() | number:'1.0-0' }} ml (ml/kg)</div>
+        </div>
+      </div>
+      <div class="relative w-full h-4 bg-slate-100 rounded-full overflow-hidden mt-5">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-200 via-emerald-200 to-green-200"></div>
+        <div class="relative h-full bg-gradient-to-r from-blue-500 via-emerald-500 to-green-500 transition-all duration-700" [style.width.%]="Math.min((todayTotal() / dailyTarget()) * 100, 120)"></div>
+      </div>
+    </section>
+
+    <section class="grid lg:grid-cols-2 gap-6">
+      <div class="card">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="eyebrow">Înregistrează alimentație</p>
+            <p class="title-sm">Adaugă o masă rapid</p>
+          </div>
+          <span class="pill pill-blue">🍼 Lapte</span>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <label class="label">Cantitate (ml)</label>
+            <input type="number" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" class="input" placeholder="ex: 120" />
+          </div>
+
+          <div>
+            <label class="label">Tip</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" (click)="toggleType('breastmilk')" [class]="typeButtonClass('breastmilk')">🤱 Lapte matern</button>
+              <button type="button" (click)="toggleType('formula')" [class]="typeButtonClass('formula')">🍼 Formulă</button>
+              <button type="button" (click)="toggleType('mixed')" [class]="typeButtonClass('mixed')">➕ Mixt</button>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="label">Dată și oră</label>
+              <input type="datetime-local" [ngModel]="form().time" (ngModelChange)="updateForm('time', $event)" class="input" />
+            </div>
+            <div>
+              <label class="label">Notițe (opțional)</label>
+              <input type="text" [ngModel]="form().notes" (ngModelChange)="updateForm('notes', $event)" class="input" placeholder="somn, apetit, etc" />
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button (click)="addFeeding()" class="btn-primary flex-1">Salvează</button>
+            <button (click)="resetForm()" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="eyebrow">Grafic 7 zile</p>
+            <p class="title-sm">Consum zilnic</p>
+          </div>
+          <span class="pill pill-emerald">Țintă: {{ dailyTarget() | number:'1.0-0' }} ml</span>
+        </div>
+        <div *ngIf="chartData().length > 0; else emptyChart">
+          <canvas baseChart
+            [data]="{ labels: chartLabels(), datasets: chartDatasets() }"
+            [options]="chartOptions"
+            [type]="'line'">
+          </canvas>
+        </div>
+        <ng-template #emptyChart>
+          <p class="text-sm text-slate-500">Adaugă primele mese pentru a vedea graficul.</p>
+        </ng-template>
+        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-4 text-xs font-bold text-slate-600">
+          <div *ngFor="let day of weeklyTotals()" class="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 flex flex-col gap-1">
+            <span class="text-[11px] uppercase tracking-[0.12em] text-slate-400">{{ day.date | date:'dd MMM' }}</span>
+            <span class="text-slate-800">{{ day.total | number:'1.0-0' }} ml</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="eyebrow">Istoric recent</p>
+          <p class="title-sm">Ultimele înregistrări</p>
+        </div>
+        <span class="pill pill-slate">{{ feedings().length }} intrări</span>
+      </div>
+
+      <div *ngIf="feedings().length > 0; else emptyState" class="space-y-3">
+        <div *ngFor="let feed of feedings()" class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-100 rounded-2xl p-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-white border shadow-sm">
+              <span *ngIf="feed.type === 'breastmilk'">🤱</span>
+              <span *ngIf="feed.type === 'formula'">🍼</span>
+              <span *ngIf="feed.type === 'mixed'">➕</span>
+            </div>
+            <div>
+              <p class="text-sm font-black text-slate-800">{{ feed.volumeMl }} ml • {{ feed.type === 'breastmilk' ? 'Lapte matern' : feed.type === 'formula' ? 'Formulă' : 'Mixt' }}</p>
+              <p class="text-[12px] text-slate-500 font-semibold">{{ feed.timestamp | date:'dd MMM, HH:mm' }}</p>
+              <p *ngIf="feed.notes" class="text-[12px] text-slate-600">{{ feed.notes }}</p>
+            </div>
+          </div>
+          <button class="pill pill-danger" (click)="deleteFeeding(feed.id)">Șterge</button>
+        </div>
+      </div>
+      <ng-template #emptyState>
+        <div class="text-center py-8 text-sm text-slate-500 font-semibold">Nu există înregistrări încă.</div>
+      </ng-template>
+    </section>
+
+  </div>
+</div>

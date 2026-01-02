@@ -48,6 +48,12 @@ export class Header {
             measurements: data.measurements || [],
             vaccineDoneMap: data.vaccineDoneMap || {},
             medicines: data.medicines || [],
+            diapers: data.diapers || [],
+            foods: data.foods || [],
+            childDiversificare: data.childDiversificare || [],
+            childTeeth: data.childTeeth || [],
+            feedings: data.feedings || [],
+            formulas: data.formulas || [],
             activeChildId: data.activeChildId || null
           }
         });

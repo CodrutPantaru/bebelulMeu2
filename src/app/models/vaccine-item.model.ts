@@ -9,4 +9,5 @@ export interface VaccineItem {
   location: string;
   painLevel: number;
   dueDate: Date;
+  isOptional?: boolean;
 }

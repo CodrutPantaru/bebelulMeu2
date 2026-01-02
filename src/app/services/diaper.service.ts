@@ -1,16 +1,40 @@
 import { Injectable } from '@angular/core';
-import { signal, computed } from '@angular/core';
+import { signal, computed, effect } from '@angular/core';
 import { Diaper, DiaperSize, DiaperBrand, DiaperStatus } from '../models/diaper.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DiaperService {
+  private storageKey = 'diapers_by_child';
   private diapers = signal<Diaper[]>([]);
   
   allDiapers = computed(() => this.diapers());
 
-  constructor() {}
+  constructor() {
+    this.loadFromStorage();
+    // Persist changes locally for offline use and sync
+    effect(() => {
+      const data = this.diapers();
+      localStorage.setItem(this.storageKey, JSON.stringify(data));
+    });
+  }
+
+  private loadFromStorage() {
+    try {
+      const stored = localStorage.getItem(this.storageKey);
+      if (!stored) return;
+      const parsed = JSON.parse(stored) as Diaper[];
+      const normalized = parsed.map(d => ({
+        ...d,
+        lastRestockDate: typeof d.lastRestockDate === 'string' ? d.lastRestockDate : new Date(d.lastRestockDate).toISOString(),
+        lastModified: typeof d.lastModified === 'string' ? d.lastModified : new Date(d.lastModified).toISOString()
+      }));
+      this.diapers.set(normalized);
+    } catch (err) {
+      console.error('Error loading diapers from storage', err);
+    }
+  }
 
   // Initialize with data
   setDiapers(diapers: Diaper[]) {
