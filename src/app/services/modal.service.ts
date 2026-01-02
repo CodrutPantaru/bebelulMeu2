@@ -4,6 +4,7 @@ export interface ModalState {
   addChild: boolean;
   syncMode: boolean;
   selectDriveChildren: boolean;
+  proSuccess: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -11,7 +12,8 @@ export class ModalService {
   modalState = signal<ModalState>({
     addChild: false,
     syncMode: false,
-    selectDriveChildren: false
+    selectDriveChildren: false,
+    proSuccess: false
   });
 
   openAddChild() {
@@ -36,5 +38,13 @@ export class ModalService {
 
   closeSelectDriveChildren() {
     this.modalState.update(state => ({ ...state, selectDriveChildren: false }));
+  }
+
+  openProSuccess() {
+    this.modalState.update(state => ({ ...state, proSuccess: true }));
+  }
+
+  closeProSuccess() {
+    this.modalState.update(state => ({ ...state, proSuccess: false }));
   }
 }

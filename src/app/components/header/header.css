@@ -12,6 +12,15 @@
 .btn-secondary { background: #f3f4f6; border: none; }
 .modal-overlay .modal { transform: translateY(-6px); }
 
+/* Drive status indicator pulse */
+@keyframes scale-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+.drive-indicator-pulse {
+  animation: scale-pulse 2s ease-in-out infinite;
+}
+
 /* Google button styling */
 .btn-google { 
   background: white; 

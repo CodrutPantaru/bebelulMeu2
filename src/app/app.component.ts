@@ -1,5 +1,5 @@
 import { Component, signal, inject, OnInit, OnDestroy } from '@angular/core';
-import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
+import { RouterOutlet, Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ModalService } from './services/modal.service';
@@ -12,6 +12,7 @@ import { DiversificareService } from './services/diversificare.service';
 import { TeethingService } from './services/teething.service';
 import { FeedingService } from './services/feeding.service';
 import { FormulaService } from './services/formula.service';
+import { AuthService } from './services/auth.service';
 import { Child } from './models/child.model';
 import { Measurement } from './models/measurement.model';
 import { Medicine } from './models/medicine.model';
@@ -41,6 +42,8 @@ export class AppComponent implements OnInit, OnDestroy {
   feedingService = inject(FeedingService);
   formulaService = inject(FormulaService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private auth = inject(AuthService);
   private routerSub: Subscription | null = null;
 
   newName = '';
@@ -92,6 +95,9 @@ export class AppComponent implements OnInit, OnDestroy {
   };
 
   ngOnInit() {
+    // Check if user just returned from Stripe checkout
+    this.checkUpgradeStatus();
+
     window.addEventListener('driveSyncData', this.driveDataListener);
     // Scroll to top on every route change
     this.routerSub = this.router.events
@@ -378,6 +384,35 @@ export class AppComponent implements OnInit, OnDestroy {
       return JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
     } catch {
       return {};
+    }
+  }
+
+  private async checkUpgradeStatus() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('upgraded')) {
+      // Remove the query param
+      this.router.navigate([], { 
+        queryParams: { upgraded: null },
+        queryParamsHandling: 'merge',
+        replaceUrl: true
+      });
+
+      // Webhook se déclanșează asincron, deci facem polling
+      let isPro = false;
+      let retries = 0;
+      const maxRetries = 20; // 20 seconds max
+
+      while (!isPro && retries < maxRetries) {
+        await new Promise(resolve => setTimeout(resolve, 1000)); // Wait 1 second
+        await this.auth.refreshSession();
+        isPro = this.auth.isPro();
+        retries++;
+      }
+
+      // Show success modal if Pro
+      if (isPro) {
+        this.modal.openProSuccess();
+      }
     }
   }
 }

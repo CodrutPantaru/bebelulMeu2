@@ -1,8 +1,45 @@
 <section class="upgrade-page">
   <div class="card">
     <p class="eyebrow">Plan Pro</p>
-    <h1>Deschide toate funcțiile</h1>
+    <h1>Alege planul tău</h1>
     <p class="lede">Timeline avansat, măsurători detaliate, diversificare și rețete, hrănire, erupții dentare și mai mult. Sincronizarea Google Drive rămâne gratuită.</p>
+
+    <!-- Plans Grid -->
+    <div class="plans-grid">
+      <div *ngFor="let plan of plans" class="plan-card" [class.popular]="plan.popular">
+        <div *ngIf="plan.popular" class="badge">Cel mai popular</div>
+        
+        <div class="plan-header">
+          <h3 class="plan-name">{{ plan.name }}</h3>
+          <div class="plan-price">
+            <span class="amount">{{ plan.price }}</span>
+            <span class="currency">lei</span>
+          </div>
+          <div class="plan-interval">{{ plan.interval }}</div>
+          <div *ngIf="plan.savings" class="savings">{{ plan.savings }}</div>
+        </div>
+
+        <div class="price-per-month">
+          <span class="amount">~{{ getPricePerMonth(plan) }} lei</span>
+          <span class="text">/lună</span>
+        </div>
+
+        <button 
+          class="btn-plan" 
+          [class.btn-popular]="plan.popular"
+          (click)="startCheckout(plan.priceId, plan.id === 'lifetime' ? 'payment' : 'subscription')" 
+          [disabled]="isLoading">
+          <span *ngIf="!isLoading">Alege {{ plan.name }}</span>
+          <span *ngIf="isLoading" class="flex items-center justify-center gap-2">
+            <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Se încarcă...
+          </span>
+        </button>
+      </div>
+    </div>
 
     <div class="features">
       <div class="feature">
@@ -29,12 +66,6 @@
     </div>
 
     <div class="cta">
-      <a class="btn-primary"
-         routerLink="/login"
-         [queryParams]="from ? { redirectTo: from } : null"
-         [queryParamsHandling]="from ? 'merge' : 'preserve'">
-        Autentifică-te pentru a continua
-      </a>
       <a class="btn-secondary" routerLink="/" queryParamsHandling="preserve">Înapoi la acasă</a>
     </div>
     <p class="note">Planurile se aplică per cont. Drive, vaccinări, scutece și lapte praf rămân gratuite.</p>

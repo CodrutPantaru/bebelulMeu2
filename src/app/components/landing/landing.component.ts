@@ -49,11 +49,8 @@ export class LandingComponent implements OnInit {
   });
 
   ngOnInit() {
-    // Preselect active child when coming from child-specific pages
-    const active = this.storage.activeChildId();
-    if (active) {
-      this.selectedChildId.set(active);
-    }
+    // Don't preselect any child - user should manually choose
+    // This prevents auto-selection when returning from generic pages like vaccines, meds, diapers
   }
 
   selectChild(childId: string) {

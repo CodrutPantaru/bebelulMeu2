@@ -40,6 +40,11 @@
           <span *ngIf="auth.user(); else anon">👤</span>
           <ng-template #anon>🙂</ng-template>
         </button>
+        
+        <!-- Google Drive status indicator -->
+        <div class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2" 
+             [ngClass]="googleDrive.isLoggedIn() ? 'bg-green-500 border-white drive-indicator-pulse' : 'bg-white border-red-500'">
+        </div>
 
         @if (menuOpen()) {
           <div class="absolute right-0 mt-3 w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 z-50" (mouseleave)="closeMenu()">
@@ -47,11 +52,30 @@
               <div class="w-12 h-12 rounded-full bg-gradient-to-br from-slate-800 to-slate-600 text-white flex items-center justify-center text-xl">👤</div>
               <div class="flex-1">
                 <div class="text-sm font-black text-slate-800 truncate">{{ auth.user()?.email || 'Neautentificat' }}</div>
-                <div class="text-[11px] uppercase tracking-[0.1em] text-slate-400">Profil</div>
+                <div class="text-[11px] uppercase tracking-[0.1em] text-slate-400 flex items-center gap-2">
+                  <span>Profil</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black" [class]="auth.isPro() ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500 border border-slate-200'">
+                    <span>{{ auth.isPro() ? 'PRO' : 'FREE' }}</span>
+                  </span>
+                </div>
               </div>
             </div>
 
             <div class="space-y-2">
+              <ng-container *ngIf="auth.isPro() && auth.planStatus() === 'active' && auth.user()">
+                <button (click)="openPortal()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 flex items-center gap-2">
+                  <span class="text-lg">⚙️</span>
+                  <span>Gestionează abonament</span>
+                </button>
+                <div class="h-px bg-slate-100"></div>
+              </ng-container>
+              <ng-container *ngIf="!auth.isPro() && auth.user()">
+                <a routerLink="/upgrade" (click)="closeMenu()" class="w-full block text-left px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white text-sm font-black shadow hover:shadow-md active:scale-95 transition flex items-center gap-2">
+                  <span class="text-lg">⭐</span>
+                  <span>Upgrade la Pro</span>
+                </a>
+                <div class="h-px bg-slate-100"></div>
+              </ng-container>
               <ng-container *ngIf="auth.user(); else loginItem">
                 <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 flex items-center gap-2" (click)="logout()">
                   <span class="text-lg">🚪</span>

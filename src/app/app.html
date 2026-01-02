@@ -66,3 +66,18 @@
   </div>
 </div>
 
+<!-- Pro Success Modal -->
+<div *ngIf="modal.modalState().proSuccess" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999]">
+  <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-md p-8 text-center">
+    <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+      <span class="text-4xl">🎉</span>
+    </div>
+    <h3 class="font-bold text-2xl mb-2 text-slate-800">Bine ai venit în Pro!</h3>
+    <p class="text-slate-600 mb-6">
+      Abonamentul tău Pro este acum activ. Ai acces la toate funcționalitățile premium.
+    </p>
+    <button (click)="modal.closeProSuccess()" class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl font-bold transition shadow-lg">
+      Perfect! Să începem
+    </button>
+  </div>
+</div>

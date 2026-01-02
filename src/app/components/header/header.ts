@@ -7,6 +7,7 @@ import { StorageService } from '../../services/storage.service';
 import { PwaService } from '../../services/pwa.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { AuthService } from '../../services/auth.service';
+import { StripeService } from '../../services/stripe.service';
 
 @Component({
   selector: 'app-header',
@@ -29,6 +30,7 @@ export class Header {
   pwa = inject(PwaService);
   auth = inject(AuthService);
   private router = inject(Router);
+  private stripe = inject(StripeService);
   menuOpen = signal(false);
 
   feedback = { message: '', type: '', visible: false };
@@ -48,6 +50,18 @@ export class Header {
       this.router.navigate(['/login']);
     } catch (err) {
       console.error('Logout failed', err);
+    } finally {
+      this.closeMenu();
+    }
+  }
+
+  async openPortal() {
+    this.closeMenu();
+    try {
+      await this.stripe.openCustomerPortal();
+    } catch (err) {
+      console.error('Portal failed', err);
+      alert('Eroare la deschiderea portalului de gestionare. Te rugăm să încerci din nou.');
     } finally {
       this.menuOpen.set(false);
     }

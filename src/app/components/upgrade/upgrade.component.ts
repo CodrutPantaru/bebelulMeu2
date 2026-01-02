@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { StripeService } from '../../services/stripe.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-upgrade',
@@ -11,8 +13,97 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 })
 export class UpgradeComponent {
   from = '';
+  isLoading = false;
+  
+  plans = [
+    {
+      id: 'monthly',
+      name: 'Lunar',
+      price: 10,
+      interval: 'lună',
+      priceId: 'price_1Sl9cF9Im8QQLPS5VMdANvde',
+      popular: false,
+      savings: null,
+      discount: 0
+    },
+    {
+      id: 'quarterly',
+      name: '3 Luni',
+      price: 28,
+      interval: '3 luni',
+      priceId: 'price_1Sl9cF9Im8QQLPS5fA0qZLmX',
+      popular: true,
+      savings: '7% economie',
+      discount: 7
+    },
+    {
+      id: 'biannual',
+      name: '6 Luni',
+      price: 53,
+      interval: '6 luni',
+      priceId: 'price_1Sl9cF9Im8QQLPS5vdF5vyvP',
+      popular: false,
+      savings: '12% economie',
+      discount: 12
+    },
+    {
+      id: 'annual',
+      name: 'Anual',
+      price: 100,
+      interval: 'an',
+      priceId: 'price_1Sl9cF9Im8QQLPS5tNn2LL6Y',
+      popular: false,
+      savings: '17% economie',
+      discount: 17
+    },
+    {
+      id: 'lifetime',
+      name: 'Permanent',
+      price: 200,
+      interval: 'o dată',
+      priceId: 'price_1SlCsJ9Im8QQLPS5VIPSRpfq',
+      popular: false,
+      savings: 'Acces pe viață',
+      discount: null
+    }
+  ];
 
-  constructor(private route: ActivatedRoute) {
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private stripe: StripeService,
+    public auth: AuthService,
+  ) {
     this.from = this.route.snapshot.queryParamMap.get('from') ?? '';
+  }
+
+  async startCheckout(priceId: string, mode: 'subscription' | 'payment' = 'subscription') {
+    if (!this.auth.user()) {
+      this.router.navigate(['/login'], { queryParams: this.from ? { redirectTo: this.from } : undefined });
+      return;
+    }
+    
+    this.isLoading = true;
+    try {
+      await this.stripe.startCheckout(
+        priceId, 
+        `${window.location.origin}/?upgraded=1`, 
+        window.location.href,
+        mode
+      );
+    } catch (error) {
+      this.isLoading = false;
+      console.error('Checkout error:', error);
+      alert('Eroare la inițierea plății. Te rugăm să încerci din nou.');
+    }
+  }
+  
+  getPricePerMonth(plan: any): number {
+    if (plan.id === 'monthly') return plan.price;
+    if (plan.id === 'quarterly') return Math.round(plan.price / 3);
+    if (plan.id === 'biannual') return Math.round(plan.price / 6);
+    if (plan.id === 'annual') return Math.round(plan.price / 12);
+    if (plan.id === 'lifetime') return Math.round(plan.price / 24); // ~8 lei/lună pentru 2 ani
+    return plan.price;
   }
 }
