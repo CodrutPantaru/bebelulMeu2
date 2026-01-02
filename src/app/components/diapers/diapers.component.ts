@@ -6,6 +6,7 @@ import { signal, computed } from '@angular/core';
 import { StorageService } from '../../services/storage.service';
 import { DiaperService } from '../../services/diaper.service';
 import { Diaper, DiaperSize, DiaperBrand, DIAPER_SIZES, DIAPER_BRANDS, DiaperStatus } from '../../models/diaper.model';
+import { buildAffiliateLink } from '../../config/affiliate.config';
 
 @Component({
   selector: 'app-diapers',
@@ -35,6 +36,13 @@ export class DiapersComponent implements OnInit {
   diaper_sizes = DIAPER_SIZES;
   diaper_brands = DIAPER_BRANDS;
   Infinity = Infinity;
+
+  getAffiliateLink(diaper: Diaper): string {
+    const sizeLabel = this.getSizeLabel(diaper.size);
+    const brandLabel = this.getBrandLabel(diaper.brand);
+    const query = `${brandLabel} scutece ${sizeLabel}`;
+    return buildAffiliateLink(query);
+  }
 
   form = signal({
     size: 'medium' as DiaperSize,
