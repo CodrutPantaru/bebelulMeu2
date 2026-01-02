@@ -101,13 +101,19 @@
               <span class="text-xl">💊</span>
               <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Med Cabinet</span>
             </a>
-            <span *ngIf="!auth.isPro()" class="pro-ribbon">PRO</span>
+            <span *ngIf="!auth.isPro()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
             <span *ngIf="medsExpiringSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[7px] font-black shadow">!</span>
           </div>
           <div class="relative">
-            <a routerLink="/diapers" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-pink-50 transition-colors">
-              <span class="text-xl">🩷</span>
-              <span class="text-[9px] font-bold text-pink-800 uppercase tracking-wide">Scutece</span>
+            <a routerLink="/diapers" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-green-50 transition-colors">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 8C4 6.89543 4.89543 6 6 6H18C19.1046 6 20 6.89543 20 8V10C20 11.1046 19.1046 12 18 12H6C4.89543 12 4 11.1046 4 10V8Z" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
+                <path d="M5 12C5 12 6 18 12 18C18 18 19 12 19 12" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="8" cy="9" r="0.8" fill="#059669"/>
+                <circle cx="12" cy="9" r="0.8" fill="#059669"/>
+                <circle cx="16" cy="9" r="0.8" fill="#059669"/>
+              </svg>
+              <span class="text-[9px] font-bold text-green-800 uppercase tracking-wide">Scutece</span>
             </a>
             <span *ngIf="diapersLowSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-amber-500 text-white text-[7px] font-black shadow">!</span>
           </div>
@@ -137,28 +143,28 @@
               <span class="text-xl">📊</span>
               <span class="text-[9px] font-bold text-purple-800 uppercase tracking-wide">Măsurări</span>
             </button>
-            <span *ngIf="!auth.isPro()" class="pro-ribbon">PRO</span>
+            <span *ngIf="!auth.isPro()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
           </div>
           <div class="relative ribbon-wrap">
             <button (click)="navigateToFeeding()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 bg-emerald-50/50 transition-colors" [class.locked]="!auth.isPro()">
               <span class="text-xl">🍼</span>
               <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Alimentație</span>
             </button>
-            <span *ngIf="!auth.isPro()" class="pro-ribbon">PRO</span>
+            <span *ngIf="!auth.isPro()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
           </div>
           <div class="relative ribbon-wrap">
             <button (click)="navigateToDiversificare()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-amber-50 bg-amber-50/50 transition-colors" [class.locked]="!auth.isPro()">
               <span class="text-xl">🥕</span>
               <span class="text-[9px] font-bold text-amber-800 uppercase tracking-wide">Diversificare</span>
             </button>
-            <span *ngIf="!auth.isPro()" class="pro-ribbon">PRO</span>
+            <span *ngIf="!auth.isPro()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
           </div>
           <div class="relative ribbon-wrap">
             <button (click)="navigateToTeething()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-teal-50 bg-teal-50/50 transition-colors" [class.locked]="!auth.isPro()">
               <span class="text-xl">🦷</span>
               <span class="text-[9px] font-bold text-teal-800 uppercase tracking-wide">Dentiție</span>
             </button>
-            <span *ngIf="!auth.isPro()" class="pro-ribbon">PRO</span>
+            <span *ngIf="!auth.isPro()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
           </div>
         </div>
       }

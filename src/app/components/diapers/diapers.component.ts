@@ -28,9 +28,8 @@ export class DiapersComponent implements OnInit {
 
   activeChild = computed(() => this.storageService.getActiveChild());
   diapers = computed(() => {
-    const child = this.activeChild();
-    if (!child) return [];
-    return this.diaperService.getDiapersByChild(child.id)();
+    // Scutecele sunt globale, nu depind de un copil anume
+    return this.diaperService.allDiapers();
   });
 
   showForm = signal(false);
@@ -180,10 +179,7 @@ export class DiapersComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    const child = this.storageService.getActiveChild();
-    if (!child) {
-      this.router.navigate(['/']);
-    }
+    // Scutecele sunt globale - nu navigează dacă nu exista copil
   }
 
   goBack(): void {
@@ -220,9 +216,6 @@ export class DiapersComponent implements OnInit {
   }
 
   save(): void {
-    const child = this.activeChild();
-    if (!child) return;
-
     const form = this.form();
     const stockCount = parseInt(form.stockCount);
     const avgDailyUsage = parseFloat(form.avgDailyUsage);
@@ -243,9 +236,10 @@ export class DiapersComponent implements OnInit {
         notes: form.notes
       });
     } else {
-      // Add new
+      // Add new - scutecele sunt globale, nu depind de copil
+      // Folosim un ID generic 'global' pentru scutecele generale
       this.diaperService.addDiaper(
-        child.id,
+        'global',
         form.size,
         form.brand,
         stockCount,

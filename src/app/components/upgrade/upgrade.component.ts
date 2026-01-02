@@ -77,9 +77,14 @@ export class UpgradeComponent {
     this.from = this.route.snapshot.queryParamMap.get('from') ?? '';
   }
 
-  async startCheckout(priceId: string, mode: 'subscription' | 'payment' = 'subscription') {
+  async startCheckout(priceId: string, planId: string, planName: string, mode: 'subscription' | 'payment' = 'subscription') {
     if (!this.auth.user()) {
-      this.router.navigate(['/login'], { queryParams: this.from ? { redirectTo: this.from } : undefined });
+      this.router.navigate(['/login'], { 
+        queryParams: { 
+          plan: planName, 
+          redirectTo: `/upgrade?plan=${planId}` 
+        } 
+      });
       return;
     }
     

@@ -25,8 +25,13 @@ export class LoginComponent {
   toastMessage$ = new BehaviorSubject<string | null>(null);
   toastKind: 'success' | 'error' = 'error';
   toastClosing = false;
+  selectedPlan: string | null = null;
   private toastTimeout: any;
   private toastHideTimeout: any;
+
+  constructor() {
+    this.selectedPlan = this.route.snapshot.queryParamMap.get('plan');
+  }
 
   private mapAuthError(e: any): string {
     const message = (e?.message || '').toLowerCase();
@@ -113,5 +118,11 @@ export class LoginComponent {
   toggleMode() {
     this.mode = this.mode === 'login' ? 'register' : 'login';
     this.error = '';
+  }
+
+  continueAsGuest() {
+    // Navigate to home as guest (no authentication required)
+    const redirectTo = this.route.snapshot.queryParamMap.get('redirectTo') || '/';
+    this.router.navigateByUrl(redirectTo);
   }
 }

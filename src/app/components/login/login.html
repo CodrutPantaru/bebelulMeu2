@@ -9,6 +9,9 @@
       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 text-white flex items-center justify-center text-2xl mx-auto shadow-lg">🔒</div>
       <h1 class="mt-4 text-2xl font-black text-slate-800">{{ mode === 'login' ? 'Autentificare' : 'Creează cont' }}</h1>
       <p class="text-sm text-slate-500 mt-1">Accesează datele tale în siguranță</p>
+      <div *ngIf="selectedPlan" class="mt-3 px-3 py-2 bg-amber-50 border border-amber-200 rounded-xl">
+        <p class="text-xs font-bold text-amber-700">Plan selectat: <span class="uppercase">{{ selectedPlan }}</span></p>
+      </div>
     </div>
 
     <form class="space-y-4" (ngSubmit)="submit()">
@@ -33,6 +36,14 @@
       <button type="button" (click)="toggleMode()" class="font-bold text-blue-600 hover:underline">
         {{ mode === 'login' ? 'Nu ai cont? Creează unul.' : 'Ai deja cont? Autentifică-te.' }}
       </button>
+    </div>
+
+    <div class="mt-4 pt-4 border-t border-slate-200">
+      <button type="button" (click)="continueAsGuest()"
+              class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-2xl font-bold text-sm uppercase tracking-[0.16em] transition active:scale-95">
+        👤 Continuă ca oaspete
+      </button>
+      <p class="text-xs text-slate-500 mt-2 text-center">Poți folosi funcționalități de bază fără cont</p>
     </div>
   </div>
 </div>

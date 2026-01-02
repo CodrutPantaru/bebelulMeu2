@@ -207,71 +207,32 @@ export class AppComponent implements OnInit, OnDestroy {
     // merge by latest child.lastModified
     const { mergedChildren, winnerByChild } = this.mergeChildrenByRecency(localChildren, driveChildren);
 
-    const mergedMeasurements: Measurement[] = [];
-    mergedChildren.forEach(child => {
-      const winner = winnerByChild[child.id];
-      if (winner === 'drive') {
-        mergedMeasurements.push(...driveMeasurements.filter(m => m.childId === child.id));
-      } else {
-        mergedMeasurements.push(...localMeasurements.filter(m => m.childId === child.id));
-      }
-    });
+    // Merge measurements by each item's lastModified
+    const mergedMeasurements = this.mergeMeasurementsByRecency(localMeasurements, driveMeasurements);
 
-    const mergedVaccines: Record<string, string[]> = {};
-    mergedChildren.forEach(child => {
-      const winner = winnerByChild[child.id];
-      mergedVaccines[child.id] = winner === 'drive'
-        ? (driveVaccines[child.id] || [])
-        : (localVaccines[child.id] || []);
-    });
+    // Merge vaccines by each item's lastModified
+    const mergedVaccines = this.mergeVaccinesByRecency(localVaccines, driveVaccines);
 
+    // Merge medicines by each item's lastModified
     const mergedMedicines = this.mergeMedicinesByRecency(localMedicines, driveMedicines);
 
-    const mergedDiapers: Diaper[] = [];
-    mergedChildren.forEach(child => {
-      const winner = winnerByChild[child.id];
-      if (winner === 'drive') {
-        mergedDiapers.push(...driveDiapers.filter(d => d.childId === child.id));
-      } else {
-        mergedDiapers.push(...localDiapers.filter(d => d.childId === child.id));
-      }
-    });
+    // Merge diapers by each item's lastModified
+    const mergedDiapers = this.mergeDiapersByRecency(localDiapers, driveDiapers);
 
-    const mergedFoods: FoodItem[] = [];
-    mergedChildren.forEach(child => {
-      const winner = winnerByChild[child.id];
-      if (winner === 'drive') {
-        mergedFoods.push(...driveFoods.filter(f => f.childId === child.id));
-      } else {
-        mergedFoods.push(...localFoods.filter(f => f.childId === child.id));
-      }
-    });
+    // Merge foods by each item's lastModified
+    const mergedFoods = this.mergeFoodsByRecency(localFoods, driveFoods);
 
-    const mergedChildDiversificare: ChildDiversificare[] = [];
-    mergedChildren.forEach(child => {
-      const winner = winnerByChild[child.id];
-      const source = winner === 'drive' ? driveChildDiversificare : localChildDiversificare;
-      const record = source.find(r => r.childId === child.id);
-      if (record) {
-        mergedChildDiversificare.push(record);
-      }
-    });
+    // Merge child diversificare by each item's lastModified
+    const mergedChildDiversificare = this.mergeDiversificareByRecency(localChildDiversificare, driveChildDiversificare);
 
-    const mergedChildTeeth: ChildTooth[] = [];
-    mergedChildren.forEach(child => {
-      const winner = winnerByChild[child.id];
-      const source = winner === 'drive' ? driveChildTeeth : localChildTeeth;
-      mergedChildTeeth.push(...source.filter(t => t.childId === child.id));
-    });
+    // Merge teeth by each item's lastModified
+    const mergedChildTeeth = this.mergeTeethByRecency(localChildTeeth, driveChildTeeth);
 
+    // Merge formulas by each item's lastModified
     const mergedFormulas = this.mergeFormulasByRecency(localFormulas, driveFormulas);
 
-    const mergedFeedings: FeedingEntry[] = [];
-    mergedChildren.forEach(child => {
-      const winner = winnerByChild[child.id];
-      const source = winner === 'drive' ? driveFeedings : localFeedings;
-      mergedFeedings.push(...source.filter(f => f.childId === child.id));
-    });
+    // Merge feedings by each item's lastModified
+    const mergedFeedings = this.mergeFeedingsByRecency(localFeedings, driveFeedings);
 
     const mergedActive = localActive || driveActive || (mergedChildren[0]?.id ?? null);
     this.persistSyncResult(
@@ -414,5 +375,124 @@ export class AppComponent implements OnInit, OnDestroy {
         this.modal.openProSuccess();
       }
     }
+  }
+
+  private mergeMeasurementsByRecency(localMeasurements: Measurement[], driveMeasurements: Measurement[]): Measurement[] {
+    const byId = new Map<string, Measurement>();
+    const all = [...localMeasurements, ...driveMeasurements];
+    all.forEach(measurement => {
+      const existing = byId.get(measurement.id);
+      if (!existing) {
+        byId.set(measurement.id, measurement);
+        return;
+      }
+      const existingTs = new Date(existing.date || 0).getTime();
+      const newTs = new Date(measurement.date || 0).getTime();
+      if (newTs > existingTs) {
+        byId.set(measurement.id, measurement);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeVaccinesByRecency(localVaccines: Record<string, string[]>, driveVaccines: Record<string, string[]>): Record<string, string[]> {
+    // Vaccines are just arrays of vaccine IDs per child, so we keep the union
+    const result: Record<string, string[]> = { ...localVaccines };
+    Object.keys(driveVaccines).forEach(childId => {
+      const localVaccineIds = new Set(result[childId] || []);
+      const driveVaccineIds = new Set(driveVaccines[childId] || []);
+      result[childId] = Array.from(new Set([...localVaccineIds, ...driveVaccineIds]));
+    });
+    return result;
+  }
+
+  private mergeDiapersByRecency(localDiapers: Diaper[], driveDiapers: Diaper[]): Diaper[] {
+    const byId = new Map<string, Diaper>();
+    const all = [...localDiapers, ...driveDiapers];
+    all.forEach(diaper => {
+      const existing = byId.get(diaper.id);
+      if (!existing) {
+        byId.set(diaper.id, diaper);
+        return;
+      }
+      const existingTs = new Date(existing.lastModified || 0).getTime();
+      const newTs = new Date(diaper.lastModified || 0).getTime();
+      if (newTs > existingTs) {
+        byId.set(diaper.id, diaper);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeFoodsByRecency(localFoods: FoodItem[], driveFoods: FoodItem[]): FoodItem[] {
+    const byId = new Map<string, FoodItem>();
+    const all = [...localFoods, ...driveFoods];
+    all.forEach(food => {
+      const existing = byId.get(food.id);
+      if (!existing) {
+        byId.set(food.id, food);
+        return;
+      }
+      const existingTs = new Date(existing.lastModified || 0).getTime();
+      const newTs = new Date(food.lastModified || 0).getTime();
+      if (newTs > existingTs) {
+        byId.set(food.id, food);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeDiversificareByRecency(localDiversificare: ChildDiversificare[], driveDiversificare: ChildDiversificare[]): ChildDiversificare[] {
+    const byId = new Map<string, ChildDiversificare>();
+    const all = [...localDiversificare, ...driveDiversificare];
+    all.forEach(div => {
+      const existing = byId.get(div.childId);
+      if (!existing) {
+        byId.set(div.childId, div);
+        return;
+      }
+      const existingTs = new Date(existing.lastModified || 0).getTime();
+      const newTs = new Date(div.lastModified || 0).getTime();
+      if (newTs > existingTs) {
+        byId.set(div.childId, div);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeTeethByRecency(localTeeth: ChildTooth[], driveTeeth: ChildTooth[]): ChildTooth[] {
+    const byId = new Map<string, ChildTooth>();
+    const all = [...localTeeth, ...driveTeeth];
+    all.forEach(tooth => {
+      const existing = byId.get(tooth.id);
+      if (!existing) {
+        byId.set(tooth.id, tooth);
+        return;
+      }
+      const existingTs = new Date(existing.lastModified || existing.createdAt || 0).getTime();
+      const newTs = new Date(tooth.lastModified || tooth.createdAt || 0).getTime();
+      if (newTs > existingTs) {
+        byId.set(tooth.id, tooth);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeFeedingsByRecency(localFeedings: FeedingEntry[], driveFeedings: FeedingEntry[]): FeedingEntry[] {
+    const byId = new Map<string, FeedingEntry>();
+    const all = [...localFeedings, ...driveFeedings];
+    all.forEach(feeding => {
+      const existing = byId.get(feeding.id);
+      if (!existing) {
+        byId.set(feeding.id, feeding);
+        return;
+      }
+      const existingTs = new Date(existing.timestamp || 0).getTime();
+      const newTs = new Date(feeding.timestamp || 0).getTime();
+      if (newTs > existingTs) {
+        byId.set(feeding.id, feeding);
+      }
+    });
+    return Array.from(byId.values());
   }
 }

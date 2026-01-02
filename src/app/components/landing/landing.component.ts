@@ -126,6 +126,10 @@ export class LandingComponent implements OnInit {
   }
 
   navigateToMeasurements() {
+    if (!this.auth.user()) {
+      this.router.navigate(['/login']);
+      return;
+    }
     if (!this.auth.isPro()) {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/measurements' } });
       return;
@@ -137,6 +141,10 @@ export class LandingComponent implements OnInit {
   }
 
   navigateToDiversificare() {
+    if (!this.auth.user()) {
+      this.router.navigate(['/login']);
+      return;
+    }
     if (!this.auth.isPro()) {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/diversificare' } });
       return;
@@ -148,6 +156,10 @@ export class LandingComponent implements OnInit {
   }
 
   navigateToTeething() {
+    if (!this.auth.user()) {
+      this.router.navigate(['/login']);
+      return;
+    }
     if (!this.auth.isPro()) {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/teething' } });
       return;
@@ -159,6 +171,10 @@ export class LandingComponent implements OnInit {
   }
 
   navigateToFeeding() {
+    if (!this.auth.user()) {
+      this.router.navigate(['/login']);
+      return;
+    }
     if (!this.auth.isPro()) {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/feeding' } });
       return;
@@ -172,6 +188,10 @@ export class LandingComponent implements OnInit {
   handleProNav(event: Event, route: string) {
     if (this.auth.isPro()) return;
     event.preventDefault();
+    if (!this.auth.user()) {
+      this.router.navigate(['/login']);
+      return;
+    }
     this.router.navigate(['/upgrade'], { queryParams: { from: route } });
   }
 }

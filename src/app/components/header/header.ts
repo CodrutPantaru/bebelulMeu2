@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, effect, Input, signal } from '@angular/core';
+import { Component, inject, effect, Input, signal, HostListener, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { GoogleDriveService } from '../../services/google-drive.service';
@@ -31,9 +31,20 @@ export class Header {
   auth = inject(AuthService);
   private router = inject(Router);
   private stripe = inject(StripeService);
+  private elementRef = inject(ElementRef);
   menuOpen = signal(false);
 
   feedback = { message: '', type: '', visible: false };
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (this.menuOpen()) {
+      const clickedInside = this.elementRef.nativeElement.contains(event.target);
+      if (!clickedInside) {
+        this.closeMenu();
+      }
+    }
+  }
 
   constructor() {
     // Monitor login status and fetch children after login

@@ -17,13 +17,13 @@ export const routes: Routes = [
   { path: '', component: LandingComponent },
   { path: 'login', component: LoginComponent },
   { path: 'upgrade', component: UpgradeComponent },
-  { path: 'timeline', component: TimelineComponent, canActivate: [authGuard] },
-  { path: 'measurements', component: MeasurementsComponent, canActivate: [authGuard, proGuard] },
-  { path: 'meds', component: MedsComponent, canActivate: [authGuard, proGuard] },
-  { path: 'diapers', component: DiapersComponent, canActivate: [authGuard] },
-  { path: 'diversificare', component: DiversificareComponent, canActivate: [authGuard, proGuard] },
-  { path: 'feeding', component: FeedingComponent, canActivate: [authGuard, proGuard] },
-  { path: 'formula', component: FormulaComponent, canActivate: [authGuard] },
-  { path: 'teething', component: TeethingComponent, canActivate: [authGuard, proGuard] },
+  { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline
+  { path: 'measurements', component: MeasurementsComponent, canActivate: [authGuard, proGuard] }, // Pro
+  { path: 'meds', component: MedsComponent, canActivate: [authGuard, proGuard] }, // Pro
+  { path: 'diapers', component: DiapersComponent }, // Free - global diapers inventory
+  { path: 'diversificare', component: DiversificareComponent, canActivate: [authGuard, proGuard] }, // Pro
+  { path: 'feeding', component: FeedingComponent, canActivate: [authGuard, proGuard] }, // Pro
+  { path: 'formula', component: FormulaComponent }, // Free - global formula inventory
+  { path: 'teething', component: TeethingComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: '**', redirectTo: '' }
 ];
