@@ -1,0 +1,46 @@
+.pro-badge {
+	position: absolute;
+	top: -6px;
+	right: -4px;
+	background: linear-gradient(135deg, #ef4444, #b91c1c);
+	color: #fff;
+	border-radius: 9999px;
+	padding: 2px 8px;
+	font-size: 9px;
+	font-weight: 900;
+	letter-spacing: 0.04em;
+	box-shadow: 0 6px 14px rgba(239, 68, 68, 0.35);
+	transform: rotate(-8deg);
+}
+
+.lock-target {
+	position: relative;
+	overflow: hidden;
+}
+
+.locked {
+	background: #e5e7eb !important;
+	border: 1px dashed #cbd5e1 !important;
+	color: #94a3b8 !important;
+	opacity: 0.9;
+	filter: grayscale(1) brightness(0.85);
+	cursor: pointer;
+}
+
+.pro-ribbon {
+	position: absolute;
+	inset: 32% 3% 32% 3%;
+	background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+	color: #fbbf24;
+	font-weight: 900;
+	letter-spacing: 0.08em;
+	text-align: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transform: rotate(-26deg);
+	box-shadow: 0 6px 14px rgba(185, 28, 28, 0.35);
+	pointer-events: none;
+	opacity: 0.95;
+	z-index: 3;
+}

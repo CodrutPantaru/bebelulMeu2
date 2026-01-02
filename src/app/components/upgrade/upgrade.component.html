@@ -1,0 +1,42 @@
+<section class="upgrade-page">
+  <div class="card">
+    <p class="eyebrow">Plan Pro</p>
+    <h1>Deschide toate funcțiile</h1>
+    <p class="lede">Timeline avansat, măsurători detaliate, diversificare și rețete, hrănire, erupții dentare și mai mult. Sincronizarea Google Drive rămâne gratuită.</p>
+
+    <div class="features">
+      <div class="feature">
+        <span class="icon">📈</span>
+        <div>
+          <div class="title">Timeline + măsurători pro</div>
+          <div class="desc">Grafice și istoric complet pentru creștere și sănătate.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="icon">🥕</span>
+        <div>
+          <div class="title">Diversificare și rețete</div>
+          <div class="desc">Planificator de mese și progres pe alimente.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="icon">🍼</span>
+        <div>
+          <div class="title">Feeding & teething</div>
+          <div class="desc">Monitorizare mese, episoade de erupție dentară și recomandări.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="btn-primary"
+         routerLink="/login"
+         [queryParams]="from ? { redirectTo: from } : null"
+         [queryParamsHandling]="from ? 'merge' : 'preserve'">
+        Autentifică-te pentru a continua
+      </a>
+      <a class="btn-secondary" routerLink="/" queryParamsHandling="preserve">Înapoi la acasă</a>
+    </div>
+    <p class="note">Planurile se aplică per cont. Drive, vaccinări, scutece și lapte praf rămân gratuite.</p>
+  </div>
+</section>

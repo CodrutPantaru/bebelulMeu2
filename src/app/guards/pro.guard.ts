@@ -1,0 +1,21 @@
+import { CanActivateFn, UrlTree, Router } from '@angular/router';
+import { inject } from '@angular/core';
+import { AuthService } from '../services/auth.service';
+
+// Guards premium routes: requires authenticated + active Pro plan.
+export const proGuard: CanActivateFn = (_route, state): boolean | UrlTree => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+
+  // First require authentication; will redirect to login if not logged in.
+  const authResult = auth.requireAuth(state.url);
+  if (authResult !== true) {
+    return authResult;
+  }
+
+  // If user is Pro, allow access.
+  if (auth.isPro()) return true;
+
+  // Otherwise, send to upgrade page with the original target for later return.
+  return router.createUrlTree(['/upgrade'], { queryParams: { from: state.url } });
+};

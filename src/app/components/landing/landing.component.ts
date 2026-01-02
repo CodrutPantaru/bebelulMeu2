@@ -8,12 +8,14 @@ import { MedicineService } from "../../services/medicine.service";
 import { DiaperService } from "../../services/diaper.service";
 import { FormulaService } from "../../services/formula.service";
 import { Header } from "../header/header";
+import { AuthService } from "../../services/auth.service";
 
 @Component({
   selector: 'app-landing',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule, Header],
-  templateUrl: './landing.html'
+  templateUrl: './landing.html',
+  styleUrls: ['./landing.css']
 })
 export class LandingComponent implements OnInit {
   private storage = inject(StorageService);
@@ -22,6 +24,7 @@ export class LandingComponent implements OnInit {
   private medicineService = inject(MedicineService);
   private diaperService = inject(DiaperService);
   private formulaService = inject(FormulaService);
+  auth = inject(AuthService);
 
   babyName = '';
   birthDate = '';
@@ -126,6 +129,10 @@ export class LandingComponent implements OnInit {
   }
 
   navigateToMeasurements() {
+    if (!this.auth.isPro()) {
+      this.router.navigate(['/upgrade'], { queryParams: { from: '/measurements' } });
+      return;
+    }
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
@@ -133,6 +140,10 @@ export class LandingComponent implements OnInit {
   }
 
   navigateToDiversificare() {
+    if (!this.auth.isPro()) {
+      this.router.navigate(['/upgrade'], { queryParams: { from: '/diversificare' } });
+      return;
+    }
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
@@ -140,6 +151,10 @@ export class LandingComponent implements OnInit {
   }
 
   navigateToTeething() {
+    if (!this.auth.isPro()) {
+      this.router.navigate(['/upgrade'], { queryParams: { from: '/teething' } });
+      return;
+    }
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
@@ -147,9 +162,19 @@ export class LandingComponent implements OnInit {
   }
 
   navigateToFeeding() {
+    if (!this.auth.isPro()) {
+      this.router.navigate(['/upgrade'], { queryParams: { from: '/feeding' } });
+      return;
+    }
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/feeding']);
+  }
+
+  handleProNav(event: Event, route: string) {
+    if (this.auth.isPro()) return;
+    event.preventDefault();
+    this.router.navigate(['/upgrade'], { queryParams: { from: route } });
   }
 }

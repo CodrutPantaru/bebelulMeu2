@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, effect, Input } from '@angular/core';
+import { Component, inject, effect, Input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { GoogleDriveService } from '../../services/google-drive.service';
 import { StorageService } from '../../services/storage.service';
 import { PwaService } from '../../services/pwa.service';
 import { MeasurementService } from '../../services/measurement.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -26,6 +27,9 @@ export class Header {
   googleDrive = inject(GoogleDriveService);
   measurementService = inject(MeasurementService);
   pwa = inject(PwaService);
+  auth = inject(AuthService);
+  private router = inject(Router);
+  menuOpen = signal(false);
 
   feedback = { message: '', type: '', visible: false };
 
@@ -36,6 +40,25 @@ export class Header {
         this.loadChildrenFromDrive();
       }
     });
+  }
+
+  async logout() {
+    try {
+      await this.auth.signOut();
+      this.router.navigate(['/login']);
+    } catch (err) {
+      console.error('Logout failed', err);
+    } finally {
+      this.menuOpen.set(false);
+    }
+  }
+
+  toggleMenu() {
+    this.menuOpen.update(v => !v);
+  }
+
+  closeMenu() {
+    this.menuOpen.set(false);
   }
 
   async loadChildrenFromDrive() {
