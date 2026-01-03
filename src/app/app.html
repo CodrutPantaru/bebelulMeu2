@@ -2,36 +2,37 @@
   <router-outlet></router-outlet>
 </main>
 
+<!-- Toast Container -->
+<app-toast-container></app-toast-container>
+
 <!-- Add Child Modal -->
 <div *ngIf="modal.modalState().addChild" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999]">
   <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
     <div class="flex items-center justify-between mb-4">
       <h3 class="font-bold text-lg">Adaugă copil</h3>
-      <button class="text-slate-400" (click)="modal.closeAddChild()">✕</button>
+      <button class="btn btn-ghost w-10 h-10 !p-0" (click)="modal.closeAddChild()">✕</button>
     </div>
     <div class="space-y-3">
-      <input [(ngModel)]="newName" type="text" placeholder="Nume" class="w-full p-3 border rounded-lg" />
+      <input [(ngModel)]="newName" type="text" placeholder="Nume" class="input" />
       <div>
-        <label class="text-xs font-bold text-slate-600 block mb-2">Sex</label>
+        <label class="form-label">Sex</label>
         <div class="grid grid-cols-2 gap-2">
           <button type="button"
                   (click)="newSex = 'male'"
-                  [class]="'py-3 rounded-lg font-bold text-sm transition-all border ' + 
-                           (newSex === 'male' ? 'bg-blue-500 text-white border-blue-500' : 'bg-slate-50 text-slate-600 border-slate-200')">
+                  [class]="'btn text-sm ' + (newSex === 'male' ? 'btn-primary text-white' : 'btn-secondary')">
             👦 Băiat
           </button>
           <button type="button"
                   (click)="newSex = 'female'"
-                  [class]="'py-3 rounded-lg font-bold text-sm transition-all border ' + 
-                           (newSex === 'female' ? 'bg-pink-500 text-white border-pink-500' : 'bg-slate-50 text-slate-600 border-slate-200')">
+                  [class]="'btn text-sm ' + (newSex === 'female' ? 'btn-primary text-white' : 'btn-secondary')">
             👧 Fată
           </button>
         </div>
       </div>
-      <input [(ngModel)]="newBirthDate" type="date" lang="ro" class="w-full p-3 border rounded-lg" />
-      <div class="flex gap-2 mt-2">
-        <button (click)="addChild()" class="flex-1 btn btn-primary">Salvează</button>
-        <button (click)="modal.closeAddChild()" class="flex-1 btn btn-secondary">Anulează</button>
+      <input [(ngModel)]="newBirthDate" type="date" lang="ro" class="input" />
+      <div class="grid grid-cols-2 gap-2 mt-2">
+        <button (click)="addChild()" class="btn btn-primary">Salvează</button>
+        <button (click)="modal.closeAddChild()" class="btn btn-secondary">Anulează</button>
       </div>
     </div>
   </div>

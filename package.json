@@ -4,9 +4,12 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build --configuration production",
+    "build:dev": "ng build --configuration development",
+    "build:analyze": "ng build --configuration production --stats-json && webpack-bundle-analyzer dist/bebelul-meu/browser/stats.json",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "deploy:functions": "supabase functions deploy start-trial create-checkout create-portal-session --no-verify-jwt"
   },
   "prettier": {
     "printWidth": 100,

@@ -2,26 +2,31 @@
   <div class="header-inner max-w-6xl mx-auto flex items-center justify-between">
     <!-- Left: Brand or Back Button + Title -->
     <div class="brand flex items-center gap-3">
-      @if (showBack) {
-        <a [routerLink]="backRoute" class="flex-shrink-0 w-12 h-12 bg-slate-100 hover:bg-slate-200 rounded-2xl shadow border border-slate-100 flex items-center justify-center text-xl transition-colors active:scale-95">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="back-icon">
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-        </a>
+      <ng-template #logoAvatar>
+        <div class="logo-box">
+          <img [src]="logoSrc" alt="Logo" class="logo-img" />
+        </div>
+      </ng-template>
+      <ng-template #iconAvatar>
         <div class="avatar w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-2xl text-white shadow">
           {{ icon }}
         </div>
+      </ng-template>
+      @if (showBack) {
+        <a [routerLink]="backRoute || '/'" class="logo-link" aria-label="Înapoi la început">
+          <ng-container *ngIf="logoSrc; else iconAvatar">
+            <ng-container *ngTemplateOutlet="logoAvatar"></ng-container>
+          </ng-container>
+        </a>
         <div class="brand-info">
           <div class="app-title text-lg font-extrabold text-slate-800">{{ title }}</div>
-          <div class="app-sub text-xs text-slate-400">{{ subtitle }}</div>
         </div>
       } @else {
-        <div class="avatar w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-2xl text-white shadow">
-          {{ icon }}
-        </div>
+        <ng-container *ngIf="logoSrc; else iconAvatar">
+          <ng-container *ngTemplateOutlet="logoAvatar"></ng-container>
+        </ng-container>
         <div class="brand-info">
           <div class="app-title text-lg font-extrabold text-slate-800">{{ title }} <span class="text-blue-500">Meu</span></div>
-          <div class="app-sub text-xs text-slate-400">{{ subtitle }}</div>
         </div>
       }
     </div>

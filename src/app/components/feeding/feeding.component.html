@@ -41,10 +41,7 @@
           <span class="pill pill-blue">🍼 Lapte</span>
         </div>
         <div class="space-y-4">
-          <p class="text-sm text-slate-600">Folosește butonul de mai jos pentru a adauga, rapid, o masă.</p>
-          <div class="flex gap-2 pt-1">
-            <button (click)="openModal()" class="btn-primary">Adaugă masă</button>
-          </div>
+          <p class="text-sm text-slate-600">Folosește butonul + din colț pentru a adăuga rapid o masă.</p>
         </div>
       </div>
 
@@ -148,4 +145,10 @@
     </section>
 
   </div>
+
+  <!-- FABs -->
+  <a routerLink="/" class="fab fab-back fab-left" aria-label="Înapoi la pagina principală">←</a>
+  <button class="fab fab-emerald" (click)="openModal()">
+    <span class="fab-icon">+</span>
+  </button>
 </div>

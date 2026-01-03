@@ -20,6 +20,7 @@ export class Header {
   @Input() title: string = 'Bebelul Meu';
   @Input() subtitle: string = 'Asistent vaccinări';
   @Input() icon: string = '👶';
+  @Input() logoSrc: string = 'assets/icons/appIcon-192.png';
   @Input() showBack: boolean = false;
   @Input() backRoute: string = '/';
   @Input() bgGradient: string = 'from-blue-50 to-slate-50';

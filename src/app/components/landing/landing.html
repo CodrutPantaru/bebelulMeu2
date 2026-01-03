@@ -2,7 +2,7 @@
   [showBack]="false"
   title="Bebelul"
   subtitle="Tablou de bord"
-  icon="👶">
+  logoSrc="assets/icons/appIcon-192.png">
 </app-header>
 
 <div class="min-h-screen bg-gradient-to-br from-blue-50 to-slate-50 font-sans pb-24">
@@ -95,7 +95,7 @@
       
       <!-- Generic Actions (when NO child selected) -->
       @if (!selectedChildId()) {
-        <div class="flex justify-around gap-2.5 min-w-max">
+        <div class="flex justify-around gap-2.5 min-w-max option-set">
           <div class="relative ribbon-wrap">
             <a routerLink="/meds" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 transition-colors" [class.locked]="!auth.hasProAccess()" (click)="handleProNav($event, '/meds')">
               <span class="text-xl">💊</span>
@@ -133,7 +133,7 @@
 
       <!-- Child-specific actions (when child selected) -->
       @if (selectedChildId()) {
-        <div class="flex justify-around gap-2.5 min-w-max">
+        <div class="flex justify-around gap-2.5 min-w-max option-set">
           <button (click)="selectChildAndNavigate()" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-blue-50 bg-blue-50/50 transition-colors">
             <span class="text-xl">💉</span>
             <span class="text-[9px] font-bold text-blue-800 uppercase tracking-wide">Vaccinări</span>

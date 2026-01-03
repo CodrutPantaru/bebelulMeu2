@@ -190,6 +190,9 @@
   </main>
 </div>
 
+<!-- FABs -->
+<a routerLink="/" class="fab fab-back fab-left" aria-label="Înapoi la pagina principală">←</a>
+
 @if (selectedTooth()) {
   <div class="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center z-50 p-4 animate-in fade-in duration-200" (click)="closeToothDetails()">
     <div class="bg-gradient-to-br from-white to-blue-50/30 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in slide-in-from-bottom-4 duration-300" (click)="$event.stopPropagation()">

@@ -111,42 +111,7 @@
   border-color: #fca5a5;
 }
 
-.fab {
-  position: fixed;
-  bottom: 32px;
-  right: 32px;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  color: white;
-  border: none;
-  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  z-index: 50;
-  font-size: 32px;
-  font-weight: 300;
-  line-height: 1;
-}
-
-.fab:hover {
-  width: 64px;
-  height: 64px;
-  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.4);
-  transform: translateY(-2px);
-}
-
-.fab:active {
-  transform: scale(0.95);
-}
-
-.fab-icon {
-  display: block;
-}
+/* FAB styles now use shared utilities from src/styles.css */
 
 .badge {
   padding: 4px 10px;

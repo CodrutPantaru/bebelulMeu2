@@ -13,6 +13,7 @@ import { TeethingService } from './services/teething.service';
 import { FeedingService } from './services/feeding.service';
 import { FormulaService } from './services/formula.service';
 import { AuthService } from './services/auth.service';
+import { ToastContainerComponent } from './components/toast-container/toast-container.component';
 import { Child } from './models/child.model';
 import { Measurement } from './models/measurement.model';
 import { Medicine } from './models/medicine.model';
@@ -25,7 +26,7 @@ import { filter, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule],
+  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })

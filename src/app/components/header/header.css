@@ -26,6 +26,23 @@
 }
 .header-inner { display: flex; align-items: center; }
 .avatar { box-shadow: 0 6px 18px rgba(59,130,246,0.15); }
+.logo-link { display: inline-flex; align-items: center; justify-content: center; }
+.logo-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.logo-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
 .child-select select { min-width: 160px; }
 .actions .btn { padding: 0.55rem 0.9rem; border-radius: 12px; font-weight: 700; font-size: 0.78rem; }
 .btn-primary { background: linear-gradient(90deg,#2563eb,#1d4ed8); color: white; border: none; }
