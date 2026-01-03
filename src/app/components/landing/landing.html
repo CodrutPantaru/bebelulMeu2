@@ -5,23 +5,88 @@
   logoSrc="assets/icons/appIcon-192.png">
 </app-header>
 
-<div class="min-h-screen bg-gradient-to-br from-blue-50 to-slate-50 font-sans pb-24">
-  <div class="max-w-6xl mx-auto px-6 pt-8 pb-12">
+<div class="min-h-screen landing-bg font-sans pb-28 relative overflow-hidden">
+  <div class="landing-ambient glow-one"></div>
+  <div class="landing-ambient glow-two"></div>
+
+  <div class="max-w-6xl mx-auto px-6 pt-10 pb-14 relative z-10">
+    <section class="hero-panel compact mb-8 md:mb-10">
+      <div class="flex flex-col gap-4 md:gap-5 md:flex-row md:items-center md:justify-between">
+        <div class="space-y-2.5 max-w-2xl">
+          <h1 class="hero-title">Rezumat copii</h1>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        @if (medsExpiringSoon()) {
+          <a class="aff-chip" [href]="affiliateLinks.antiInflammatory" target="_blank" rel="noopener noreferrer">
+            <div>
+              <p class="aff-label">Medicamente</p>
+              <p class="aff-sub">Cumpără</p>
+            </div>
+            <span class="aff-arrow">↗</span>
+          </a>
+        } @else {
+          <div class="stat-card mini">
+            <p class="stat-label">Medicamente</p>
+            <div class="stat-value text-emerald-600">Ok</div>
+          </div>
+        }
+
+        @if (diapersLowSoon()) {
+          <a class="aff-chip" [href]="affiliateLinks.diapers" target="_blank" rel="noopener noreferrer">
+            <div>
+              <p class="aff-label">Scutece</p>
+              <p class="aff-sub">Cumpără</p>
+            </div>
+            <span class="aff-arrow">↗</span>
+          </a>
+        } @else {
+          <div class="stat-card mini">
+            <p class="stat-label">Scutece</p>
+            <div class="stat-value text-emerald-600">Ok</div>
+          </div>
+        }
+
+        @if (formulaLowSoon()) {
+          <a class="aff-chip" [href]="affiliateLinks.formula" target="_blank" rel="noopener noreferrer">
+            <div>
+              <p class="aff-label">Lapte praf</p>
+              <p class="aff-sub">Cumpără</p>
+            </div>
+            <span class="aff-arrow">↗</span>
+          </a>
+        } @else {
+          <div class="stat-card mini">
+            <p class="stat-label">Lapte</p>
+            <div class="stat-value text-emerald-600">Ok</div>
+          </div>
+        }
+      </div>
+    </section>
+
     <!-- Children Cards Section -->
-    <div *ngIf="hasChildren" class="mb-12">
+    <div *ngIf="hasChildren" class="mb-12 mt-2 md:mt-4">
       <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
-        <h2 class="text-xl font-black text-slate-800">Copiii tăi</h2>
+        <div class="flex items-center gap-3">
+          <span class="section-dot"></span>
+          <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">Copiii tăi</h2>
+          <span class="pill-soft">{{ children.length }} profil{{ children.length === 1 ? '' : 'e' }}</span>
+        </div>
+        <button type="button" class="add-inline-btn" (click)="showAddChildModal.set(true)" aria-label="Adaugă copil">
+          <svg class="add-inline-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M4 12h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div *ngFor="let child of children" class="group">
           <div (click)="selectChild(child.id)" role="button" tabindex="0"
-               [class]="'relative w-full text-left rounded-3xl p-6 border-2 transition-all duration-300 cursor-pointer transform hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-blue-200/70 ' + 
-                           (isChildSelected(child.id) 
-                             ? 'border-blue-500 ring-4 ring-blue-200/50 shadow-2xl shadow-blue-300/40 bg-gradient-to-br from-blue-50/80 to-white scale-[1.02]' 
-                             : 'border-transparent hover:border-slate-200 shadow-lg hover:shadow-2xl ' + 
-                               (child.sex === 'male' 
-                                 ? 'bg-gradient-to-br from-blue-50/50 via-white to-slate-50/30 hover:from-blue-100/60 hover:shadow-blue-200/40' 
-                                 : 'bg-gradient-to-br from-pink-50/50 via-white to-rose-50/30 hover:from-pink-100/60 hover:shadow-pink-200/40'))">
+               [class]="'child-card relative w-full text-left rounded-3xl p-6 border-2 transition-all duration-300 cursor-pointer transform hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-blue-200/70 border-transparent hover:border-slate-200 shadow-lg hover:shadow-2xl ' + 
+                           (child.sex === 'male'
+                             ? 'bg-gradient-to-br from-blue-50/50 via-white to-slate-50/30 hover:from-blue-100/60 hover:shadow-blue-200/40'
+                             : 'bg-gradient-to-br from-pink-50/50 via-white to-rose-50/30 hover:from-pink-100/60 hover:shadow-pink-200/40')">
             
             <!-- Header with avatar -->
             <div class="flex items-start justify-between mb-4">
@@ -65,13 +130,6 @@
               }
             </div>
 
-            <!-- Selection indicator -->
-            @if (isChildSelected(child.id)) {
-              <div class="mt-4 flex items-center justify-center gap-2 text-blue-600 font-black text-xs uppercase tracking-wider animate-pulse">
-                <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
-                <span>Selectat</span>
-              </div>
-            }
           </div>
         </div>
       </div>
@@ -79,119 +137,118 @@
 
     <!-- No Children State -->
     <div *ngIf="!hasChildren" class="mb-12">
-      <div class="text-center py-20">
-        <div class="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl">
-          <span class="text-5xl">👶</span>
-        </div>
-        <h2 class="text-2xl font-black text-slate-800 mb-2">Bine ai venit!</h2>
-        <p class="text-slate-400 font-medium mb-6">Apasă pe butonul de mai jos pentru a adăuga primul copil</p>
+      <div class="empty-card">
+        <div class="empty-icon">👶</div>
+        <h2 class="text-2xl font-black text-slate-900 mb-2">Bine ai venit!</h2>
+        <p class="text-slate-500 font-medium mb-6">Adaugă primul copil și pornește jurnalul premium.</p>
+        <button (click)="showAddChildModal.set(true)" class="cta-primary">Începe acum</button>
       </div>
     </div>
   </div>
 
-  <!-- Delete FAB outside modals so it always renders when a child exists -->
-  <button *ngIf="hasChildren && childForDelete() as deletableChild"
-          type="button"
-          class="fixed bottom-28 right-5 w-14 h-14 rounded-full shadow-2xl shadow-rose-300/60 bg-gradient-to-br from-rose-500 to-red-600 text-white flex items-center justify-center active:scale-95 transition-transform ring-2 ring-white/70 z-[9000]"
-          (click)="openDeleteChild(deletableChild)"
-          aria-label="Șterge copilul selectat">
-    <svg aria-hidden="true" class="w-7 h-7 drop-shadow-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9.5 4.5h5" />
-      <path d="M5.5 7h13" />
-      <rect x="8" y="7" width="8" height="11.5" rx="2.2" />
-      <path d="M10.5 10.5v5.5" />
-      <path d="M13.5 10.5v5.5" />
-    </svg>
-  </button>
-
-  <!-- Footer with Actions -->
+  <!-- Footer with static actions -->
   <footer class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-slate-200 shadow-2xl shadow-slate-200/50 z-40">
     <div class="max-w-6xl mx-auto px-4 py-2.5 overflow-x-auto">
-      
-      <!-- Generic Actions (when NO child selected) -->
-      @if (!selectedChildId()) {
-        <div class="flex justify-around gap-2.5 min-w-max option-set">
-          <div class="relative ribbon-wrap">
-            <a routerLink="/meds" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 transition-colors" [class.locked]="!auth.hasProAccess()" (click)="handleProNav($event, '/meds')">
-              <span class="text-xl">💊</span>
-              <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Med Cabinet</span>
-            </a>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
-            <span *ngIf="medsExpiringSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[7px] font-black shadow">!</span>
-          </div>
-          <div class="relative">
-            <a routerLink="/diapers" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-green-50 transition-colors">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4 8C4 6.89543 4.89543 6 6 6H18C19.1046 6 20 6.89543 20 8V10C20 11.1046 19.1046 12 18 12H6C4.89543 12 4 11.1046 4 10V8Z" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
-                <path d="M5 12C5 12 6 18 12 18C18 18 19 12 19 12" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/>
-                <circle cx="8" cy="9" r="0.8" fill="#059669"/>
-                <circle cx="12" cy="9" r="0.8" fill="#059669"/>
-                <circle cx="16" cy="9" r="0.8" fill="#059669"/>
-              </svg>
-              <span class="text-[9px] font-bold text-green-800 uppercase tracking-wide">Scutece</span>
-            </a>
-            <span *ngIf="diapersLowSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-amber-500 text-white text-[7px] font-black shadow">!</span>
-          </div>
-          <div class="relative">
-            <a routerLink="/formula" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-orange-50 transition-colors">
-              <span class="text-xl">🍼</span>
-              <span class="text-[9px] font-bold text-orange-800 uppercase tracking-wide">Lapte praf</span>
-            </a>
-            <span *ngIf="formulaLowSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-orange-500 text-white text-[7px] font-black shadow">!</span>
-          </div>
-          <button (click)="showAddChildModal.set(true)" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-blue-50 transition-colors">
-            <span class="text-xl">➕</span>
-            <span class="text-[9px] font-bold text-blue-800 uppercase tracking-wide">Adaugă</span>
-          </button>
+      <div class="flex justify-around gap-2.5 min-w-max option-set">
+        <div class="relative ribbon-wrap">
+          <a routerLink="/meds" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 transition-colors" [class.locked]="!auth.hasProAccess()" (click)="handleProNav($event, '/meds')">
+            <span class="text-xl">💊</span>
+            <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Med Cabinet</span>
+          </a>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+          <span *ngIf="medsExpiringSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[7px] font-black shadow">!</span>
         </div>
-      }
-
-      <!-- Child-specific actions (when child selected) -->
-      @if (selectedChildId()) {
-        <div class="flex justify-around gap-2.5 min-w-max option-set">
-          <button (click)="selectChildAndNavigate()" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-blue-50 bg-blue-50/50 transition-colors">
-            <span class="text-xl">💉</span>
-            <span class="text-[9px] font-bold text-blue-800 uppercase tracking-wide">Vaccinări</span>
-          </button>
-          <div class="relative ribbon-wrap">
-            <button (click)="navigateToMeasurements()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-purple-50 bg-purple-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
-              <span class="text-xl">📊</span>
-              <span class="text-[9px] font-bold text-purple-800 uppercase tracking-wide">Măsurări</span>
-            </button>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
-          </div>
-          <div class="relative ribbon-wrap">
-            <button (click)="navigateToFeeding()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 bg-emerald-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
-              <span class="text-xl">🍼</span>
-              <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Alimentație</span>
-            </button>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
-          </div>
-          <div class="relative ribbon-wrap">
-            <button (click)="navigateToDiversificare()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-amber-50 bg-amber-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
-              <span class="text-xl">🥕</span>
-              <span class="text-[9px] font-bold text-amber-800 uppercase tracking-wide">Diversificare</span>
-            </button>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
-          </div>
-          <div class="relative ribbon-wrap">
-            <button (click)="navigateToTeething()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-teal-50 bg-teal-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
-              <span class="text-xl">🦷</span>
-              <span class="text-[9px] font-bold text-teal-800 uppercase tracking-wide">Dentiție</span>
-            </button>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
-          </div>
-          <div class="relative ribbon-wrap">
-            <button (click)="navigateToDevelopment()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-pink-50 bg-pink-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
-              <span class="text-xl">🧠</span>
-              <span class="text-[9px] font-bold text-pink-800 uppercase tracking-wide">Dezvoltare</span>
-            </button>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
-          </div>
+        <div class="relative">
+          <a routerLink="/diapers" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-green-50 transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 8C4 6.89543 4.89543 6 6 6H18C19.1046 6 20 6.89543 20 8V10C20 11.1046 19.1046 12 18 12H6C4.89543 12 4 11.1046 4 10V8Z" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
+              <path d="M5 12C5 12 6 18 12 18C18 18 19 12 19 12" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="8" cy="9" r="0.8" fill="#059669"/>
+              <circle cx="12" cy="9" r="0.8" fill="#059669"/>
+              <circle cx="16" cy="9" r="0.8" fill="#059669"/>
+            </svg>
+            <span class="text-[9px] font-bold text-green-800 uppercase tracking-wide">Scutece</span>
+          </a>
+          <span *ngIf="diapersLowSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-amber-500 text-white text-[7px] font-black shadow">!</span>
         </div>
-      }
+        <div class="relative">
+          <a routerLink="/formula" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-orange-50 transition-colors">
+            <span class="text-xl">🍼</span>
+            <span class="text-[9px] font-bold text-orange-800 uppercase tracking-wide">Lapte praf</span>
+          </a>
+          <span *ngIf="formulaLowSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-orange-500 text-white text-[7px] font-black shadow">!</span>
+        </div>
+      </div>
     </div>
   </footer>
+
+  <!-- Child options drawer -->
+  <div *ngIf="showChildDrawer() && selectedChild() as currentChild" class="drawer-overlay" (click)="closeChildDrawer()">
+    <div class="child-drawer" (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <p class="text-[11px] font-black text-slate-500 uppercase tracking-[0.12em]">Opțiuni pentru</p>
+          <div class="flex items-center gap-3 mt-1">
+            <div [class]="'w-12 h-12 rounded-2xl flex items-center justify-center text-2xl ' + (currentChild.sex === 'male' ? 'bg-blue-100 text-blue-800' : 'bg-pink-100 text-pink-800')">
+              {{ currentChild.sex === 'male' ? '👦' : '👧' }}
+            </div>
+            <div>
+              <h3 class="text-lg font-black text-slate-900 leading-tight">{{ currentChild.name }}</h3>
+              <p class="text-xs font-semibold text-slate-500">Născut: {{ currentChild.birthDate | date:'dd MMMM yyyy' }}</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" (click)="closeChildDrawer()">✕</button>
+      </div>
+
+      <div class="drawer-handle" aria-hidden="true"></div>
+
+      <div class="grid grid-cols-3 gap-2 mt-3">
+        <button (click)="selectChildAndNavigate()" class="drawer-action">
+          <span class="text-xl">💉</span>
+          <span class="text-[10px] font-black text-blue-800 uppercase tracking-wide">Vaccinări</span>
+        </button>
+        <div class="relative ribbon-wrap">
+          <button (click)="navigateToMeasurements()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
+            <span class="text-xl">📊</span>
+            <span class="text-[10px] font-black text-purple-800 uppercase tracking-wide">Măsurări</span>
+          </button>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+        </div>
+        <div class="relative ribbon-wrap">
+          <button (click)="navigateToFeeding()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
+            <span class="text-xl">🍼</span>
+            <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wide">Alimentație</span>
+          </button>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+        </div>
+        <div class="relative ribbon-wrap">
+          <button (click)="navigateToDiversificare()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
+            <span class="text-xl">🥕</span>
+            <span class="text-[10px] font-black text-amber-800 uppercase tracking-wide">Diversificare</span>
+          </button>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+        </div>
+        <div class="relative ribbon-wrap">
+          <button (click)="navigateToTeething()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
+            <span class="text-xl">🦷</span>
+            <span class="text-[10px] font-black text-teal-800 uppercase tracking-wide">Dentiție</span>
+          </button>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+        </div>
+        <div class="relative ribbon-wrap">
+          <button (click)="navigateToDevelopment()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
+            <span class="text-xl">🧠</span>
+            <span class="text-[10px] font-black text-pink-800 uppercase tracking-wide">Dezvoltare</span>
+          </button>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+        </div>
+        <button type="button" class="drawer-action danger col-span-3" (click)="openDeleteChild(currentChild)">
+          <span class="text-[11px] font-black text-white uppercase tracking-wide">Șterge profilul</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Add Child Modal -->
   <div *ngIf="showAddChildModal()" 

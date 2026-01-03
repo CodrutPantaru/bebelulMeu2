@@ -10,6 +10,7 @@ import { DiaperService } from "../../services/diaper.service";
 import { FormulaService } from "../../services/formula.service";
 import { Header } from "../header/header";
 import { AuthService } from "../../services/auth.service";
+import { buildAffiliateLink } from "../../config/affiliate.config";
 
 @Component({
   selector: 'app-landing',
@@ -32,8 +33,14 @@ export class LandingComponent implements OnInit {
   babySex: 'male' | 'female' = 'male';
   showAddChildModal = signal(false);
   showDeleteChildModal = signal(false);
+  showChildDrawer = signal(false);
   selectedChildId = signal<string | null>(null);
   childPendingDelete = signal<Child | null>(null);
+  affiliateLinks = {
+    diapers: buildAffiliateLink('scutece copii'),
+    formula: buildAffiliateLink('lapte praf bebelusi'),
+    antiInflammatory: buildAffiliateLink('antiinflamatoare copii')
+  };
   private selectedChildIdOrActive = computed(() => this.selectedChildId() ?? this.storage.activeChildId());
   selectedChild = computed(() => {
     const id = this.selectedChildIdOrActive();
@@ -69,9 +76,9 @@ export class LandingComponent implements OnInit {
   }
 
   selectChild(childId: string) {
-    const newSelection = this.selectedChildId() === childId ? null : childId;
-    this.selectedChildId.set(newSelection);
-    this.storage.setActiveChild(newSelection);
+    this.selectedChildId.set(childId);
+    this.storage.setActiveChild(childId);
+    this.showChildDrawer.set(true);
   }
 
   isChildSelected(childId: string): boolean {
@@ -155,6 +162,11 @@ export class LandingComponent implements OnInit {
   cancelDelete() {
     this.childPendingDelete.set(null);
     this.showDeleteChildModal.set(false);
+  }
+
+  closeChildDrawer() {
+    this.showChildDrawer.set(false);
+    this.selectedChildId.set(null);
   }
 
   selectChildAndNavigate() {
