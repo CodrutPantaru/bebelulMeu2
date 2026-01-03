@@ -1,0 +1,28 @@
+.mobile-back-wrap {
+  position: fixed;
+  left: 14px;
+  bottom: 18px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+}
+.mobile-back-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(180deg,#ffffff,#f8fafc);
+  border: 1px solid rgba(15,23,42,0.06);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.mobile-back-btn:active { transform: scale(0.96); }
+.mobile-back-btn:hover { box-shadow: 0 10px 26px rgba(2,6,23,0.12); }
+.mobile-back-btn .icon { width: 22px; height: 22px; color: #2563eb; stroke: #2563eb; }
+
+/* hide on larger screens */
+@media (min-width: 641px) {
+  .mobile-back-wrap { display: none; }
+}

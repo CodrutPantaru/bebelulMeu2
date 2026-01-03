@@ -13,8 +13,8 @@ export const proGuard: CanActivateFn = (_route, state): boolean | UrlTree => {
     return authResult;
   }
 
-  // If user is Pro, allow access.
-  if (auth.isPro()) return true;
+  // If user has Pro access (paid or trial), allow.
+  if (auth.hasProAccess()) return true;
 
   // Otherwise, send to upgrade page with the original target for later return.
   return router.createUrlTree(['/upgrade'], { queryParams: { from: state.url } });

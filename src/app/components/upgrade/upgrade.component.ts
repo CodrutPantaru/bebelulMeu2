@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { StripeService } from '../../services/stripe.service';
@@ -11,9 +11,11 @@ import { AuthService } from '../../services/auth.service';
   templateUrl: './upgrade.component.html',
   styleUrls: ['./upgrade.component.css']
 })
-export class UpgradeComponent {
+export class UpgradeComponent implements OnInit {
   from = '';
   isLoading = false;
+  startingTrial = false;
+  trialError = '';
   
   plans = [
     {
@@ -75,6 +77,44 @@ export class UpgradeComponent {
     public auth: AuthService,
   ) {
     this.from = this.route.snapshot.queryParamMap.get('from') ?? '';
+  }
+
+  async ngOnInit() {
+    try {
+      if (this.auth.session()) {
+        await this.auth.refreshSession();
+      }
+    } catch (e) {
+      // ignore refresh errors
+    }
+  }
+
+  async startTrial() {
+    if (!this.auth.user()) {
+      this.router.navigate(['/login'], { queryParams: { redirectTo: '/upgrade', trial: '1' } });
+      return;
+    }
+
+    if (this.auth.isTrialActive()) {
+      return;
+    }
+    // Prevent starting trial again if user already used it
+    if (this.auth.hasUsedTrial()) {
+      this.trialError = 'Ai folosit deja trialul gratuit.';
+      return;
+    }
+
+    this.trialError = '';
+    this.startingTrial = true;
+
+    try {
+      await this.auth.startTrial(10);
+    } catch (error) {
+      console.error('Trial start error:', error);
+      this.trialError = error instanceof Error ? error.message : 'Nu am putut porni trialul gratuit.';
+    } finally {
+      this.startingTrial = false;
+    }
   }
 
   async startCheckout(priceId: string, planId: string, planName: string, mode: 'subscription' | 'payment' = 'subscription') {

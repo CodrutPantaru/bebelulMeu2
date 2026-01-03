@@ -49,12 +49,17 @@ export class LandingComponent implements OnInit {
   });
 
   ngOnInit() {
-    // Don't preselect any child - user should manually choose
-    // This prevents auto-selection when returning from generic pages like vaccines, meds, diapers
+    // Restore previously selected child from storage
+    const activeChild = this.storage.activeChildId();
+    if (activeChild) {
+      this.selectedChildId.set(activeChild);
+    }
   }
 
   selectChild(childId: string) {
-    this.selectedChildId.update(current => current === childId ? null : childId);
+    const newSelection = this.selectedChildId() === childId ? null : childId;
+    this.selectedChildId.set(newSelection);
+    this.storage.setActiveChild(newSelection);
   }
 
   isChildSelected(childId: string): boolean {
@@ -130,7 +135,7 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/login']);
       return;
     }
-    if (!this.auth.isPro()) {
+    if (!this.auth.hasProAccess()) {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/measurements' } });
       return;
     }
@@ -145,7 +150,7 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/login']);
       return;
     }
-    if (!this.auth.isPro()) {
+    if (!this.auth.hasProAccess()) {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/diversificare' } });
       return;
     }
@@ -160,7 +165,7 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/login']);
       return;
     }
-    if (!this.auth.isPro()) {
+    if (!this.auth.hasProAccess()) {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/teething' } });
       return;
     }
@@ -175,7 +180,7 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/login']);
       return;
     }
-    if (!this.auth.isPro()) {
+    if (!this.auth.hasProAccess()) {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/feeding' } });
       return;
     }
@@ -186,7 +191,7 @@ export class LandingComponent implements OnInit {
   }
 
   handleProNav(event: Event, route: string) {
-    if (this.auth.isPro()) return;
+    if (this.auth.hasProAccess()) return;
     event.preventDefault();
     if (!this.auth.user()) {
       this.router.navigate(['/login']);

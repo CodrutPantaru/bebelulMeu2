@@ -4,6 +4,62 @@
     <h1>Alege planul tău</h1>
     <p class="lede">Timeline avansat, măsurători detaliate, diversificare și rețete, hrănire, erupții dentare și mai mult. Sincronizarea Google Drive rămâne gratuită.</p>
 
+    <!-- Free Trial CTA -->
+    <div class="trial-card" *ngIf="auth.isTrialActive(); else trialBlock">
+      <div class="trial-row">
+        <div class="trial-copy">
+          <div class="pill success">Trial activ</div>
+          <div class="trial-title">Ai acces Pro gratuit încă {{ auth.trialDaysLeft() }} zile.</div>
+          <p class="trial-desc">Profită de toate funcțiile în perioada de trial. Poți face upgrade oricând.</p>
+        </div>
+        <div class="trial-actions">
+          <a class="btn-primary" routerLink="/" queryParamsHandling="preserve">Intră în aplicație</a>
+          <button class="btn-outline" (click)="startCheckout(plans[0].priceId, plans[0].id, plans[0].name)" [disabled]="isLoading">
+            Upgrade acum
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #trialBlock>
+      <ng-container *ngIf="auth.hasUsedTrial(); else trialCta">
+        <div class="trial-card muted">
+          <div class="trial-row">
+            <div class="trial-copy">
+              <div class="pill">Trial folosit</div>
+              <div class="trial-title">Ai folosit deja trialul gratuit</div>
+              <p class="trial-desc">Poți face upgrade la Pro sau continua versiunea Free.</p>
+            </div>
+            <div class="trial-actions">
+                  <div class="trial-note">Trial disponibil o singură dată per cont.</div>
+                </div>
+          </div>
+        </div>
+      </ng-container>
+      <ng-template #trialCta>
+        <div class="trial-card muted">
+          <div class="trial-row">
+            <div class="trial-copy">
+              <div class="pill">Nou</div>
+              <div class="trial-title">Încearcă Pro gratuit 10 zile</div>
+              <p class="trial-desc">Fără card. Acces complet la toate funcțiile Pro, inclusiv timeline, măsurări și diversificare.</p>
+            </div>
+            <div class="trial-actions">
+              <button class="btn-trial" (click)="startTrial()" [disabled]="startingTrial">
+                <span *ngIf="!startingTrial">Activează trial</span>
+                <span *ngIf="startingTrial" class="flex items-center gap-2">
+                  <span class="loader"></span>
+                  Se activează...
+                </span>
+              </button>
+              <div class="trial-note">Nu cerem card. Trial disponibil o singură dată per cont.</div>
+              <div *ngIf="trialError" class="trial-error">{{ trialError }}</div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ng-template>
+
     <!-- Plans Grid -->
     <div class="plans-grid">
       <div *ngFor="let plan of plans" class="plan-card" [class.popular]="plan.popular">

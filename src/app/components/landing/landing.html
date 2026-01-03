@@ -97,11 +97,11 @@
       @if (!selectedChildId()) {
         <div class="flex justify-around gap-2.5 min-w-max">
           <div class="relative ribbon-wrap">
-            <a routerLink="/meds" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 transition-colors" [class.locked]="!auth.isPro()" (click)="handleProNav($event, '/meds')">
+            <a routerLink="/meds" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 transition-colors" [class.locked]="!auth.hasProAccess()" (click)="handleProNav($event, '/meds')">
               <span class="text-xl">💊</span>
               <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Med Cabinet</span>
             </a>
-            <span *ngIf="!auth.isPro()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
             <span *ngIf="medsExpiringSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[7px] font-black shadow">!</span>
           </div>
           <div class="relative">
@@ -139,32 +139,32 @@
             <span class="text-[9px] font-bold text-blue-800 uppercase tracking-wide">Vaccinări</span>
           </button>
           <div class="relative ribbon-wrap">
-            <button (click)="navigateToMeasurements()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-purple-50 bg-purple-50/50 transition-colors" [class.locked]="!auth.isPro()">
+            <button (click)="navigateToMeasurements()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-purple-50 bg-purple-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
               <span class="text-xl">📊</span>
               <span class="text-[9px] font-bold text-purple-800 uppercase tracking-wide">Măsurări</span>
             </button>
-            <span *ngIf="!auth.isPro()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
           </div>
           <div class="relative ribbon-wrap">
-            <button (click)="navigateToFeeding()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 bg-emerald-50/50 transition-colors" [class.locked]="!auth.isPro()">
+            <button (click)="navigateToFeeding()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 bg-emerald-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
               <span class="text-xl">🍼</span>
               <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Alimentație</span>
             </button>
-            <span *ngIf="!auth.isPro()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
           </div>
           <div class="relative ribbon-wrap">
-            <button (click)="navigateToDiversificare()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-amber-50 bg-amber-50/50 transition-colors" [class.locked]="!auth.isPro()">
+            <button (click)="navigateToDiversificare()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-amber-50 bg-amber-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
               <span class="text-xl">🥕</span>
               <span class="text-[9px] font-bold text-amber-800 uppercase tracking-wide">Diversificare</span>
             </button>
-            <span *ngIf="!auth.isPro()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
           </div>
           <div class="relative ribbon-wrap">
-            <button (click)="navigateToTeething()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-teal-50 bg-teal-50/50 transition-colors" [class.locked]="!auth.isPro()">
+            <button (click)="navigateToTeething()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-teal-50 bg-teal-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
               <span class="text-xl">🦷</span>
               <span class="text-[9px] font-bold text-teal-800 uppercase tracking-wide">Dentiție</span>
             </button>
-            <span *ngIf="!auth.isPro()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
           </div>
         </div>
       }

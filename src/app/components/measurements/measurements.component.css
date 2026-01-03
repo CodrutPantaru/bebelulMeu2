@@ -1,1 +1,29 @@
 /* Measurements Component Styles */
+
+/* Modal tweaks */
+.modal-overlay { padding: 1.5rem; }
+.modal { max-height: 90vh; overflow-y: auto; }
+
+/* Modal footer styles */
+.modal .modal-footer {
+	display: flex;
+	gap: 12px;
+	margin-top: 8px;
+	align-items: center;
+	justify-content: flex-end;
+}
+.modal .btn-primary {
+	flex: 1;
+	padding: 12px 14px;
+	border-radius: 12px;
+	box-shadow: none;
+	background: linear-gradient(90deg,#10b981,#2563eb);
+	font-weight: 900;
+}
+.modal .btn-secondary {
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: transparent;
+	border: 1px solid #e6eef6;
+	color: #475569;
+}

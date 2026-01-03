@@ -20,6 +20,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
   styleUrl: './feeding.component.css'
 })
 export class FeedingComponent implements OnInit {
+  modalOpen = signal(false);
   private storage = inject(StorageService);
   private feedingService = inject(FeedingService);
   private measurementService = inject(MeasurementService);
@@ -131,6 +132,14 @@ export class FeedingComponent implements OnInit {
     if (!child) {
       this.router.navigate(['/']);
     }
+  }
+
+  openModal() {
+    this.modalOpen.set(true);
+  }
+
+  closeModal() {
+    this.modalOpen.set(false);
   }
 
   toggleType(type: FeedingType) {

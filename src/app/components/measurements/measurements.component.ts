@@ -37,6 +37,7 @@ export class MeasurementsComponent implements OnInit {
   
   selectedType = signal<'height' | 'weight' | 'headCircumference'>('height');
   showAddForm = signal(false);
+  modalOpen = signal(false);
   
   formData = signal({
     type: 'height' as 'height' | 'weight' | 'headCircumference',
@@ -173,8 +174,9 @@ export class MeasurementsComponent implements OnInit {
   }
 
   toggleAddForm(): void {
-    this.showAddForm.update(v => !v);
-    if (this.showAddForm()) {
+    // Deprecated inline form toggle — open modal instead
+    this.modalOpen.update(v => !v);
+    if (this.modalOpen()) {
       this.formData.update(current => ({ ...current, type: this.selectedType() }));
     } else {
       this.resetForm();
@@ -218,7 +220,16 @@ export class MeasurementsComponent implements OnInit {
     });
 
     this.resetForm();
-    this.showAddForm.set(false);
+    this.modalOpen.set(false);
+  }
+
+  openModal(): void {
+    this.modalOpen.set(true);
+    this.formData.update(current => ({ ...current, type: this.selectedType() }));
+  }
+
+  closeModal(): void {
+    this.modalOpen.set(false);
   }
 
   deleteMeasurement(id: string, event: Event): void {

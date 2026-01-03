@@ -1,3 +1,25 @@
+/* Back button modern look */
+.back-btn {
+  box-shadow: 0 2px 8px rgba(30, 41, 59, 0.08);
+  border: 1.5px solid #e2e8f0;
+  transition: box-shadow 0.2s, background 0.2s, border 0.2s;
+}
+.back-btn:hover {
+  box-shadow: 0 4px 16px rgba(30, 41, 59, 0.13);
+  border-color: #cbd5e1;
+}
+.back-icon {
+  display: block;
+  color: #2563eb;
+  stroke: #2563eb;
+  width: 28px;
+  height: 28px;
+  transition: color 0.2s, stroke 0.2s;
+}
+.back-btn:hover .back-icon {
+  color: #1d4ed8;
+  stroke: #1d4ed8;
+}
 /* Header styles to complement Tailwind classes */
 .app-header {
 	backdrop-filter: blur(6px);
