@@ -8,6 +8,7 @@ import { DiversificareComponent } from './components/diversificare/diversificare
 import { TeethingComponent } from './components/teething/teething.component';
 import { FeedingComponent } from './components/feeding/feeding.component';
 import { FormulaComponent } from './components/formula/formula.component';
+import { DevelopmentComponent } from './components/development/development.component';
 import { LoginComponent } from './components/login/login.component';
 import { UpgradeComponent } from './components/upgrade/upgrade.component';
 import { SettingsComponent } from './components/settings/settings.component';
@@ -31,5 +32,6 @@ export const routes: Routes = [
   { path: 'feeding', component: FeedingComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'formula', component: FormulaComponent }, // Free - global formula inventory
   { path: 'teething', component: TeethingComponent, canActivate: [authGuard, proGuard] }, // Pro
+  { path: 'development', component: DevelopmentComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: '**', redirectTo: '' }
 ];

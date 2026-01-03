@@ -181,6 +181,13 @@
             </button>
             <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
           </div>
+          <div class="relative ribbon-wrap">
+            <button (click)="navigateToDevelopment()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-pink-50 bg-pink-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
+              <span class="text-xl">🧠</span>
+              <span class="text-[9px] font-bold text-pink-800 uppercase tracking-wide">Dezvoltare</span>
+            </button>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+          </div>
         </div>
       }
     </div>

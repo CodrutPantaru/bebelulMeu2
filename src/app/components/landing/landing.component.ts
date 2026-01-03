@@ -224,6 +224,21 @@ export class LandingComponent implements OnInit {
     this.router.navigate(['/feeding']);
   }
 
+  navigateToDevelopment() {
+    if (!this.auth.user()) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    if (!this.auth.hasProAccess()) {
+      this.router.navigate(['/upgrade'], { queryParams: { from: '/development' } });
+      return;
+    }
+    const childId = this.selectedChildId();
+    if (!childId) return;
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/development']);
+  }
+
   handleProNav(event: Event, route: string) {
     if (this.auth.hasProAccess()) return;
     event.preventDefault();

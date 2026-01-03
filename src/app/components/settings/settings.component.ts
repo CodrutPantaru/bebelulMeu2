@@ -4,6 +4,7 @@ import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { GoogleDriveService } from '../../services/google-drive.service';
 import { Header } from '../header/header';
+import { APP_VERSION } from '../../version';
 
 @Component({
   selector: 'app-settings',
@@ -26,6 +27,7 @@ export class SettingsComponent {
   showDeleteConfirm = signal(false);
   isDeleting = signal(false);
   deleteError = signal<string | null>(null);
+  appVersion = APP_VERSION;
 
   logout(): void {
     this.auth.signOut();

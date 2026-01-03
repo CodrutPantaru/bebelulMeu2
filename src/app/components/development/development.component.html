@@ -1,0 +1,282 @@
+<app-header
+  [showBack]="true"
+  backRoute="/"
+  title="Dezvoltare Psihomotoare"
+  subtitle="Progres pe intervale de vârstă"
+  icon="🧠">
+</app-header>
+
+<div class="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-cyan-50 pb-24 font-sans relative overflow-x-hidden">
+  <!-- Decorative Background -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-purple-200/20 to-blue-200/20 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-cyan-200/20 to-purple-200/20 rounded-full blur-3xl"></div>
+
+  <main class="px-6 space-y-8 relative z-10 pt-6">
+    
+    <!-- Progress Button -->
+    <div class="flex justify-center">
+      <button
+        (click)="toggleProgressModal()"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-white bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 hover:shadow-xl transition-all duration-300 hover:scale-105"
+      >
+        📊 Vezi Progres
+      </button>
+    </div>
+
+    <!-- Age Range Navigation -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-black text-slate-800 px-2">Selectează Interval de Vârstă</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <button
+          *ngFor="let range of ageRanges"
+          (click)="selectedAgeRange.set(range)"
+          [class.ring-2]="selectedAgeRange() === range"
+          [class.ring-purple-500]="selectedAgeRange() === range"
+          [class.bg-gradient-to-br]="selectedAgeRange() === range"
+          [class.from-purple-500]="selectedAgeRange() === range"
+          [class.to-blue-500]="selectedAgeRange() === range"
+          [class.text-white]="selectedAgeRange() === range"
+          [class.bg-white]="selectedAgeRange() !== range"
+          [class.text-slate-800]="selectedAgeRange() !== range"
+          class="py-4 px-4 rounded-2xl font-bold transition-all duration-300 shadow-lg border-2 border-transparent hover:scale-105"
+        >
+          <div class="text-lg">{{ range.label }}</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Milestones List -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-black text-slate-800 px-2">Milestone-uri</h2>
+      
+      <div *ngIf="rangedMilestones().length === 0" class="text-center py-12">
+        <p class="text-slate-500 text-lg">Nu sunt milestone-uri în acest interval de vârstă.</p>
+      </div>
+
+      <div
+        *ngFor="let item of rangedMilestones()"
+        class="bg-white/90 backdrop-blur-sm rounded-2xl border-2 border-slate-100 shadow-md hover:shadow-xl transition-all duration-300 hover:border-purple-300 overflow-hidden"
+      >
+        <!-- Milestone Header -->
+        <div
+          (click)="toggleMilestoneExpanded(item.milestone.id)"
+          class="flex items-center gap-4 p-5 cursor-pointer hover:bg-slate-50 transition-colors"
+        >
+          <input
+            type="checkbox"
+            [checked]="item.record?.isCompleted"
+            (click)="$event.stopPropagation(); toggleMilestone(item.milestone.id)"
+            class="w-6 h-6 rounded border-2 border-slate-300 text-purple-600 cursor-pointer accent-purple-600"
+          />
+
+          <div class="flex-1 min-w-0">
+            <h4 class="font-bold text-slate-800 text-lg">{{ item.milestone.title }}</h4>
+            <div class="flex items-center gap-3 mt-2">
+              <span class="text-xs bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-semibold">
+                {{ item.milestone.ageMonths }} luni
+              </span>
+              <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-semibold whitespace-nowrap">
+                {{ getCategoryEmoji(item.milestone.category) }} {{ getCategoryLabel(item.milestone.category) }}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 text-slate-400">
+            <span *ngIf="expandedMilestoneId() === item.milestone.id" class="text-lg">▼</span>
+            <span *ngIf="expandedMilestoneId() !== item.milestone.id" class="text-lg">▶</span>
+          </div>
+        </div>
+
+        <!-- Milestone Details (Expanded) -->
+        <div *ngIf="expandedMilestoneId() === item.milestone.id" class="border-t-2 border-slate-100 bg-gradient-to-br from-slate-50 via-purple-50/30 to-blue-50/30 p-5 space-y-4">
+          
+          <!-- Description -->
+          <div>
+            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-2">Descriere</h5>
+            <p class="text-sm text-slate-700 leading-relaxed bg-white/60 rounded-lg p-3 border-l-4 border-purple-400">
+              {{ item.milestone.description }}
+            </p>
+          </div>
+
+          <!-- Tips -->
+          <div>
+            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-2">💡 Sfaturi & Activități</h5>
+            <p class="text-sm text-slate-700 leading-relaxed bg-white/60 rounded-lg p-3 border-l-4 border-blue-400">
+              {{ item.milestone.tips }}
+            </p>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-3">📝 Note Personale</h5>
+            <div *ngIf="editingNotesId() !== item.milestone.id">
+              <div *ngIf="!item.record?.notes" class="text-sm text-slate-500 italic bg-white/60 rounded-lg p-3 border-l-4 border-slate-300">
+                Fără note adăugate...
+              </div>
+              <div *ngIf="item.record?.notes" class="text-sm text-slate-800 bg-white rounded-lg p-3 border-l-4 border-green-400 mb-3">
+                {{ item.record?.notes }}
+              </div>
+              <button
+                (click)="startEditNotes(item.milestone.id, item.record?.notes)"
+                class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:shadow-lg transition-all duration-200 hover:scale-105"
+              >
+                ✏️ Editează
+              </button>
+            </div>
+            <div *ngIf="editingNotesId() === item.milestone.id" class="space-y-3">
+              <textarea
+                [value]="editingNotesValue()"
+                (input)="editingNotesValue.set($any($event.target).value)"
+                class="w-full p-3 border-2 border-purple-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
+                rows="3"
+                placeholder="Adaugă observații personale..."
+              ></textarea>
+              <div class="flex gap-2">
+                <button
+                  (click)="saveNotes(item.milestone.id)"
+                  class="flex-1 text-sm font-bold px-4 py-2 rounded-lg bg-gradient-to-r from-green-500 to-emerald-500 text-white hover:shadow-lg transition-all duration-200 hover:scale-105"
+                >
+                  ✓ Salvează
+                </button>
+                <button
+                  (click)="cancelEditNotes()"
+                  class="flex-1 text-sm font-bold px-4 py-2 rounded-lg bg-slate-300 text-slate-800 hover:bg-slate-400 transition-all duration-200"
+                >
+                  ✕ Anulează
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommended Products Section -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-black text-slate-800 px-2">🛍️ Produse Recomandate</h2>
+      
+      <div *ngIf="recommendedProducts().length === 0" class="text-center py-8 bg-white/90 rounded-2xl border-2 border-slate-100">
+        <p class="text-slate-500">Nu sunt produse recomandate pentru intervalul {{ selectedAgeRange().label }}.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <a
+          *ngFor="let product of recommendedProducts()"
+          [href]="getAffiliateLink(product.searchQuery)"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-white/90 backdrop-blur-sm rounded-2xl border-2 border-slate-100 p-4 hover:shadow-xl transition-all duration-300 hover:border-purple-300 hover:scale-105 block group"
+        >
+          <div class="text-5xl mb-3 group-hover:scale-125 transition-transform duration-300">{{ getProductIcon(product.icon) }}</div>
+          <h4 class="font-bold text-sm text-slate-800 line-clamp-2 mb-1">{{ product.title }}</h4>
+          <p class="text-xs text-slate-600 mb-3">{{ product.minAgeMonths }}-{{ product.maxAgeMonths || '36' }} luni</p>
+          <div class="text-xs text-purple-600 font-bold group-hover:text-purple-700">
+            Vezi oferta →
+          </div>
+        </a>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- Progress Modal -->
+  <div *ngIf="showProgressModal()" 
+    class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+    (click)="toggleProgressModal()">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto"
+      (click)="$event.stopPropagation()">
+      
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 text-white p-6 flex items-center justify-between">
+        <h2 class="text-2xl font-black flex items-center gap-2">
+          <span>📊</span> Progres Dezvoltare
+        </h2>
+        <button
+          (click)="toggleProgressModal()"
+          class="text-white hover:bg-white/20 rounded-lg p-2 transition-colors"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 space-y-6">
+        
+        <!-- Overall Progress -->
+        <section class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-6 border-2 border-purple-200">
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.15em] font-black text-purple-600 mb-2">Progres Total</p>
+              <p class="text-3xl font-black text-purple-900">
+                {{ progress().completed }} / {{ progress().total }}
+              </p>
+            </div>
+            <div class="text-5xl">🧠</div>
+          </div>
+          
+          <div class="w-full h-4 bg-purple-200 rounded-full overflow-hidden mb-3">
+            <div class="h-full bg-gradient-to-r from-purple-500 to-blue-600 transition-all duration-1000"
+              [style.width.%]="progress().percentage"></div>
+          </div>
+          <p class="text-center text-lg font-black text-purple-700">{{ progress().percentage }}% Complet</p>
+        </section>
+
+        <!-- Age and Interval Info -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-gradient-to-br from-purple-100 to-purple-50 rounded-xl p-4 text-center border border-purple-200">
+            <p class="text-xs font-bold text-purple-600 uppercase mb-1">Vârsta Actuală</p>
+            <p class="text-2xl font-black text-purple-900">{{ childAgeMonths() }} luni</p>
+          </div>
+          <div class="bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl p-4 text-center border border-blue-200">
+            <p class="text-xs font-bold text-blue-600 uppercase mb-1">Interval Selectat</p>
+            <p class="text-lg font-black text-blue-900">{{ selectedAgeRange().label }}</p>
+          </div>
+        </div>
+
+        <!-- Range Progress -->
+        <section class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 border-2 border-blue-200">
+          <p class="text-xs uppercase tracking-[0.15em] font-black text-blue-600 mb-3">Progres Interval</p>
+          <p class="text-xl font-black text-blue-900 mb-4">{{ selectedAgeRange().label }}</p>
+          
+          <div class="flex items-center gap-4 mb-4">
+            <div class="flex-1">
+              <div class="w-full h-4 bg-blue-200 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-blue-500 to-cyan-600 transition-all duration-500"
+                  [style.width.%]="rangeProgress().percentage"></div>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-2xl font-black text-cyan-600">{{ rangeProgress().percentage }}%</p>
+              <p class="text-xs text-slate-600">{{ rangeProgress().completed }}/{{ rangeProgress().total }}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Summary Stats -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-green-100 rounded-xl p-4 text-center border border-green-200">
+            <p class="text-xs font-bold text-green-600 uppercase">Completate</p>
+            <p class="text-2xl font-black text-green-700">{{ progress().completed }}</p>
+          </div>
+          <div class="bg-amber-100 rounded-xl p-4 text-center border border-amber-200">
+            <p class="text-xs font-bold text-amber-600 uppercase">Rămas</p>
+            <p class="text-2xl font-black text-amber-700">{{ progress().total - progress().completed }}</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-slate-50 border-t p-4 flex justify-end">
+        <button
+          (click)="toggleProgressModal()"
+          class="px-6 py-2 rounded-lg font-bold text-white bg-gradient-to-r from-purple-500 to-blue-500 hover:shadow-lg transition-all"
+        >
+          Închide
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
