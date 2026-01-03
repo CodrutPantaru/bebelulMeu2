@@ -183,8 +183,8 @@
   </div>
 
   <!-- Floating Action Button -->
-  <a routerLink="/" class="fab fab-back fab-left" aria-label="Înapoi la pagina principală">←</a>
-  <button class="fab fab-amber" (click)="toggleForm()">
+  <a routerLink="/" class="fab fab-back fab-left" [class.hidden]="showForm()" aria-label="Înapoi la pagina principală">←</a>
+  <button class="fab fab-amber" [class.hidden]="showForm()" (click)="toggleForm()">
     <span class="fab-icon">+</span>
   </button>
 
@@ -243,7 +243,7 @@
           <div>
             <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Alergen potențial</label>
             <div class="grid grid-cols-2 gap-2">
-              @for (allergen of ['gluten', 'lactose', 'nuts', 'eggs', 'fish', 'soy']; track allergen) {
+              @for (allergen of ['gluten', 'lactoză', 'nuci', 'ouă', 'pește', 'soia']; track allergen) {
                 <button (click)="toggleAllergen(allergen)"
                         [class]="'px-3 py-2 rounded-lg text-xs font-bold transition-all ' + 
                                  (form().allergens.includes(allergen) ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
@@ -264,16 +264,11 @@
           </div>
 
           <!-- Buttons -->
-          <div class="flex gap-3 pt-6">
-            <button (click)="showForm.set(false)"
-                    class="flex-1 py-4 bg-slate-100 text-slate-700 rounded-xl font-black text-lg transition-all active:scale-95">
-              ❌ Anulează
-            </button>
-            <button (click)="save()"
-                    class="flex-1 py-4 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-xl font-black text-lg shadow-lg transition-all active:scale-95">
-              💾 Salvează
-            </button>
-          </div>
+          <app-modal-footer 
+            theme="amber"
+            (save)="save()"
+            (close)="showForm.set(false)">
+          </app-modal-footer>
         </div>
       </div>
     </div>

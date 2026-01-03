@@ -9,13 +9,14 @@ import { FeedingService } from '../../services/feeding.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { FeedingType, recommendedDailyIntake } from '../../models/feeding.model';
 import { Header } from '../header/header';
+import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
 
 @Component({
   selector: 'app-feeding',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header],
+  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header, ModalFooterComponent],
   templateUrl: './feeding.component.html',
   styleUrl: './feeding.component.css'
 })
@@ -130,7 +131,7 @@ export class FeedingComponent implements OnInit {
   ngOnInit(): void {
     const child = this.activeChild();
     if (!child) {
-      this.router.navigate(['/']);
+      this.router.navigate(['/'], { replaceUrl: true });
     }
   }
 

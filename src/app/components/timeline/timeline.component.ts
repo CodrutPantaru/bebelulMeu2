@@ -5,12 +5,13 @@ import { FormsModule } from '@angular/forms';
 import { VaccineService } from '../../services/vaccine.service';
 import { StorageService } from '../../services/storage.service';
 import { Header } from '../header/header';
+import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 import { VaccineItem } from '../../models/vaccine-item.model';
 
 @Component({
   selector: 'app-timeline',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header, FormsModule],
+  imports: [CommonModule, RouterModule, Header, FormsModule, ModalFooterComponent],
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.css']
 })
@@ -41,7 +42,7 @@ export class TimelineComponent implements OnInit {
   ngOnInit() {
     // If no active child, redirect to landing
     if (!this.storage.getActiveChild()) {
-      this.router.navigate(['/']);
+      this.router.navigate(['/'], { replaceUrl: true });
     }
   }
 
@@ -172,7 +173,7 @@ export class TimelineComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigate(['/']);
+    this.router.navigate(['/'], { replaceUrl: true });
   }
 
   addOptionalVaccine() {

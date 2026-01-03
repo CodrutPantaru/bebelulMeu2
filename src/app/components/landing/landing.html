@@ -116,7 +116,7 @@
               <span class="text-xl">💊</span>
               <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Med Cabinet</span>
             </a>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
             <span *ngIf="medsExpiringSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[7px] font-black shadow">!</span>
           </div>
           <div class="relative">
@@ -158,28 +158,28 @@
               <span class="text-xl">📊</span>
               <span class="text-[9px] font-bold text-purple-800 uppercase tracking-wide">Măsurări</span>
             </button>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
           </div>
           <div class="relative ribbon-wrap">
             <button (click)="navigateToFeeding()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 bg-emerald-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
               <span class="text-xl">🍼</span>
               <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Alimentație</span>
             </button>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
           </div>
           <div class="relative ribbon-wrap">
             <button (click)="navigateToDiversificare()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-amber-50 bg-amber-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
               <span class="text-xl">🥕</span>
               <span class="text-[9px] font-bold text-amber-800 uppercase tracking-wide">Diversificare</span>
             </button>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
           </div>
           <div class="relative ribbon-wrap">
             <button (click)="navigateToTeething()" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-teal-50 bg-teal-50/50 transition-colors" [class.locked]="!auth.hasProAccess()">
               <span class="text-xl">🦷</span>
               <span class="text-[9px] font-bold text-teal-800 uppercase tracking-wide">Dentiție</span>
             </button>
-            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'LOGIN' }}</span>
+            <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
           </div>
         </div>
       }
@@ -188,8 +188,7 @@
 
   <!-- Add Child Modal -->
   <div *ngIf="showAddChildModal()" 
-       class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4"
-       (click)="showAddChildModal.set(false)">
+       class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 animate-in zoom-in duration-300"
          (click)="$event.stopPropagation()">
       <div class="flex items-center justify-between mb-6">
@@ -258,8 +257,7 @@
 
   <!-- Delete Child Modal -->
   <div *ngIf="showDeleteChildModal()"
-       class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10000] p-4"
-       (click)="cancelDelete()">
+       class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10000] p-4">
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200"
          (click)="$event.stopPropagation()">
       <div class="flex items-start gap-3">

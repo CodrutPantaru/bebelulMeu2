@@ -9,11 +9,12 @@ import { MeasurementService } from '../../services/measurement.service';
 import { Diaper, DiaperSize, DiaperBrand, DIAPER_SIZES, DIAPER_BRANDS, DiaperStatus } from '../../models/diaper.model';
 import { buildAffiliateLink } from '../../config/affiliate.config';
 import { Header } from '../header/header';
+import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 
 @Component({
   selector: 'app-diapers',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header],
+  imports: [CommonModule, FormsModule, RouterModule, Header, ModalFooterComponent],
   templateUrl: './diapers.component.html',
   styleUrl: './diapers.component.css'
 })
@@ -183,7 +184,7 @@ export class DiapersComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/']);
+    this.router.navigate(['/'], { replaceUrl: true });
   }
 
   toggleForm(diaper?: Diaper): void {

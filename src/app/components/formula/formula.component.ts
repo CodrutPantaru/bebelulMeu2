@@ -5,12 +5,13 @@ import { RouterModule } from '@angular/router';
 import { FormulaService } from '../../services/formula.service';
 import { FormulaStock } from '../../models/formula.model';
 import { Header } from '../header/header';
+import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 import { buildAffiliateLink } from '../../config/affiliate.config';
 
 @Component({
   selector: 'app-formula',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header],
+  imports: [CommonModule, FormsModule, RouterModule, Header, ModalFooterComponent],
   templateUrl: './formula.component.html',
   styleUrl: './formula.component.css'
 })

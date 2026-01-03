@@ -121,8 +121,8 @@
   </div>
 
   <!-- Floating Action Button -->
-  <a routerLink="/" class="fab fab-back fab-left" aria-label="Înapoi la pagina principală">←</a>
-  <button class="fab fab-emerald" (click)="toggleForm()">
+  <a routerLink="/" class="fab fab-back fab-left" [class.hidden]="showForm()" aria-label="Înapoi la pagina principală">←</a>
+  <button class="fab fab-emerald" [class.hidden]="showForm()" (click)="toggleForm()">
     <span class="fab-icon">+</span>
   </button>
 
@@ -200,14 +200,11 @@
           </div>
 
           <!-- Buttons -->
-          <div class="grid grid-cols-2 gap-3 pt-6">
-            <button (click)="showForm.set(false)" class="btn btn-secondary">
-              ❌ Anulează
-            </button>
-            <button (click)="save()" class="btn btn-primary">
-              💾 Salvează
-            </button>
-          </div>
+          <app-modal-footer 
+            theme="emerald"
+            (save)="save()"
+            (close)="showForm.set(false)">
+          </app-modal-footer>
         </div>
       </div>
     </div>

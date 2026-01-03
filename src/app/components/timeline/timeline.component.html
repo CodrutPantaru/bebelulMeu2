@@ -275,11 +275,12 @@
           </div>
         </div>
 
-        <button (click)="addOptionalVaccine()" 
-                [disabled]="!newVaccineName() || !newVaccineDate()"
-                class="w-full mt-8 py-4 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-2xl font-black text-sm uppercase tracking-wider shadow-xl shadow-purple-200 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-          Adaugă Vaccin
-        </button>
+        <app-modal-footer 
+          theme="purple"
+          saveLabel="Salvează"
+          (save)="addOptionalVaccine()"
+          (close)="showAddVaccineModal.set(false)">
+        </app-modal-footer>
       </div>
     </div>
   }
@@ -347,8 +348,8 @@
   }
 
   <!-- FABs -->
-  <a routerLink="/" class="fab fab-back fab-left" aria-label="Înapoi la pagina principală">←</a>
-  <button class="fab fab-purple" (click)="showAddVaccineModal.set(true)">
+  <a routerLink="/" class="fab fab-back fab-left" [class.hidden]="showAddVaccineModal() || selectedVaccine()" aria-label="Înapoi la pagina principală">←</a>
+  <button class="fab fab-purple" [class.hidden]="selectedVaccine()" (click)="showAddVaccineModal.set(true)">
     <span class="fab-icon">+</span>
   </button>
 </div>

@@ -82,20 +82,20 @@
               <ng-container *ngIf="!auth.isPro() && auth.user()">
                 <a routerLink="/upgrade" (click)="closeMenu()" class="w-full block text-left px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white text-sm font-black shadow hover:shadow-md active:scale-95 transition flex items-center gap-2">
                   <span class="text-lg">⭐</span>
-                  <span>Upgrade la Pro</span>
+                  <span>Îmbunătățește la Pro</span>
                 </a>
                 <div class="h-px bg-slate-100"></div>
               </ng-container>
               <ng-container *ngIf="auth.user(); else loginItem">
                 <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 flex items-center gap-2" (click)="logout()">
                   <span class="text-lg">🚪</span>
-                  <span>Logout</span>
+                  <span>Deconectare</span>
                 </button>
               </ng-container>
               <ng-template #loginItem>
                 <a routerLink="/login" (click)="closeMenu()" class="block px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-semibold text-blue-600 flex items-center gap-2">
                   <span class="text-lg">🔑</span>
-                  <span>Login / Creează cont</span>
+                  <span>Autentificare / Creează cont</span>
                 </a>
               </ng-template>
 

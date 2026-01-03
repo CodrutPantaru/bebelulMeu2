@@ -134,7 +134,7 @@ export class TeethingComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.activeChild()) {
-      this.router.navigate(['/']);
+      this.router.navigate(['/'], { replaceUrl: true });
     }
   }
 

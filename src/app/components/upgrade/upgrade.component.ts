@@ -91,7 +91,7 @@ export class UpgradeComponent implements OnInit {
 
   async startTrial() {
     if (!this.auth.user()) {
-      this.router.navigate(['/login'], { queryParams: { redirectTo: '/upgrade', trial: '1' } });
+      this.router.navigate(['/login'], { queryParams: { redirectTo: '/upgrade', trial: '1' }, replaceUrl: true });
       return;
     }
 
@@ -123,7 +123,8 @@ export class UpgradeComponent implements OnInit {
         queryParams: { 
           plan: planName, 
           redirectTo: `/upgrade?plan=${planId}` 
-        } 
+        },
+        replaceUrl: true
       });
       return;
     }

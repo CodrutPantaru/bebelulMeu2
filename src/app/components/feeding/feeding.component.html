@@ -46,7 +46,7 @@
       </div>
 
       <!-- Modal -->
-      <div *ngIf="modalOpen()" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-50" (click)="closeModal()">
+      <div *ngIf="modalOpen()" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-50">
         <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-md p-6" (click)="$event.stopPropagation()">
           <div class="flex items-center justify-between mb-4">
             <h3 class="font-bold text-lg">Adaugă alimentație</h3>
@@ -78,10 +78,11 @@
               </div>
             </div>
 
-            <div class="modal-footer">
-              <button (click)="addFeeding(); closeModal()" class="btn-primary">Salvează</button>
-              <button (click)="closeModal()" class="btn-secondary">Închide</button>
-            </div>
+            <app-modal-footer
+              theme="emerald"
+              (save)="addFeeding(); closeModal()"
+              (close)="closeModal()">
+            </app-modal-footer>
           </div>
         </div>
       </div>
@@ -147,8 +148,8 @@
   </div>
 
   <!-- FABs -->
-  <a routerLink="/" class="fab fab-back fab-left" aria-label="Înapoi la pagina principală">←</a>
-  <button class="fab fab-emerald" (click)="openModal()">
+  <a routerLink="/" class="fab fab-back fab-left" [class.hidden]="modalOpen()" aria-label="Înapoi la pagina principală">←</a>
+  <button class="fab fab-emerald" [class.hidden]="modalOpen()" (click)="openModal()">
     <span class="fab-icon">+</span>
   </button>
 </div>

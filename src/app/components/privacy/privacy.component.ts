@@ -14,6 +14,6 @@ export class PrivacyComponent {
   private router = inject(Router);
 
   goBack(): void {
-    this.router.navigate(['/settings']);
+    this.router.navigate(['/settings'], { replaceUrl: true });
   }
 }

@@ -14,6 +14,6 @@ export class TermsComponent {
   private router = inject(Router);
 
   goBack(): void {
-    this.router.navigate(['/login']);
+    this.router.navigate(['/login'], { replaceUrl: true });
   }
 }

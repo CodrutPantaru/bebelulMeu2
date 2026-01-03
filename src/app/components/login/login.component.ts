@@ -105,7 +105,7 @@ export class LoginComponent {
           return;
         }
         const redirectTo = this.route.snapshot.queryParamMap.get('redirectTo') || '/';
-        this.router.navigateByUrl(redirectTo);
+        this.router.navigateByUrl(redirectTo, { replaceUrl: true });
         return;
       }
 
@@ -132,6 +132,6 @@ export class LoginComponent {
   continueAsGuest() {
     // Navigate to home as guest (no authentication required)
     const redirectTo = this.route.snapshot.queryParamMap.get('redirectTo') || '/';
-    this.router.navigateByUrl(redirectTo);
+    this.router.navigateByUrl(redirectTo, { replaceUrl: true });
   }
 }

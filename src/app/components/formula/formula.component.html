@@ -118,8 +118,8 @@
   </div>
 
   <!-- Floating Action Button -->
-  <a routerLink="/" class="fab fab-back fab-left" aria-label="Înapoi la pagina principală">←</a>
-  <button class="fab fab-orange" (click)="toggleForm()">
+  <a routerLink="/" class="fab fab-back fab-left" [class.hidden]="showForm()" aria-label="Înapoi la pagina principală">←</a>
+  <button class="fab fab-orange" [class.hidden]="showForm()" (click)="toggleForm()">
     <span class="fab-icon">+</span>
   </button>
 
@@ -218,16 +218,11 @@
               rows="2"></textarea>
           </div>
 
-          <div class="flex gap-3 pt-6">
-            <button (click)="toggleForm()"
-                    class="flex-1 py-4 bg-slate-100 text-slate-700 rounded-xl font-black text-lg transition-all active:scale-95">
-              ❌ Anulează
-            </button>
-            <button (click)="save()"
-                    class="flex-1 py-4 bg-gradient-to-r from-orange-600 to-amber-500 text-white rounded-xl font-black text-lg shadow-lg transition-all active:scale-95">
-              💾 Salvează
-            </button>
-          </div>
+          <app-modal-footer 
+            theme="orange"
+            (save)="save()"
+            (close)="toggleForm()">
+          </app-modal-footer>
         </div>
       </div>
     </div>

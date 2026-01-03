@@ -221,6 +221,10 @@ body { background-color: #f8fafc }
     box-shadow: 0 12px 32px rgba(124, 58, 237, 0.32);
 }
 
+.hidden {
+    display: none !important;
+}
+
 @media (max-width: 640px) {
     .btn { width: 100%; }
 }

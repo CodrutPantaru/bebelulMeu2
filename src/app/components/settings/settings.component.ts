@@ -29,7 +29,7 @@ export class SettingsComponent {
 
   logout(): void {
     this.auth.signOut();
-    this.router.navigate(['/login']);
+    this.router.navigate(['/login'], { replaceUrl: true });
   }
 
   signOutGoogle(): void {
@@ -41,7 +41,7 @@ export class SettingsComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['/']);
+    this.router.navigate(['/'], { replaceUrl: true });
   }
 
   openDeleteConfirm(): void {
@@ -73,7 +73,7 @@ export class SettingsComponent {
       this.isDeleting.set(false);
 
       // Redirect to login
-      this.router.navigate(['/login']);
+      this.router.navigate(['/login'], { replaceUrl: true });
     } catch (err: any) {
       console.error('Eroare la ștergerea contului:', err);
       this.deleteError.set(

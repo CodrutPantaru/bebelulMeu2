@@ -11,6 +11,7 @@ import { Measurement, MEASUREMENT_CATEGORIES } from '../../models/measurement.mo
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
 import { Header } from '../header/header';
+import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 
 // Register required Chart.js components once for this standalone component
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
@@ -18,7 +19,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 @Component({
   selector: 'app-measurements',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, ModalFooterComponent],
   templateUrl: './measurements.component.html',
   styleUrl: './measurements.component.css'
 })
@@ -38,6 +39,7 @@ export class MeasurementsComponent implements OnInit {
   selectedType = signal<'height' | 'weight' | 'headCircumference'>('height');
   showAddForm = signal(false);
   modalOpen = signal(false);
+  showTypeMenu = signal(false);
 
   maxMonths = computed(() => {
     const child = this.activeChild();
@@ -168,7 +170,7 @@ export class MeasurementsComponent implements OnInit {
     // Guard: redirect if no active child
     const child = this.storageService.getActiveChild();
     if (!child) {
-      this.router.navigate(['/']);
+      this.router.navigate(['/'], { replaceUrl: true });
     }
     console.log('MeasurementsComponent initialized', {
       activeChild: child,
@@ -178,7 +180,7 @@ export class MeasurementsComponent implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/']);
+    this.router.navigate(['/'], { replaceUrl: true });
   }
 
   toggleAddForm(): void {
@@ -234,6 +236,16 @@ export class MeasurementsComponent implements OnInit {
   openModal(): void {
     this.modalOpen.set(true);
     this.formData.update(current => ({ ...current, type: this.selectedType() }));
+  }
+
+  openTypeMenu(): void {
+    this.showTypeMenu.set(true);
+  }
+
+  selectType(type: 'height' | 'weight' | 'headCircumference'): void {
+    this.selectedType.set(type);
+    this.showTypeMenu.set(false);
+    this.openModal();
   }
 
   closeModal(): void {

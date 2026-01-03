@@ -161,7 +161,7 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/timeline']);
+    this.router.navigate(['/timeline'], { replaceUrl: true });
   }
 
   navigateToMeasurements() {
@@ -176,7 +176,7 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/measurements']);
+    this.router.navigate(['/measurements'], { replaceUrl: true });
   }
 
   navigateToDiversificare() {
@@ -191,7 +191,7 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/diversificare']);
+    this.router.navigate(['/diversificare'], { replaceUrl: true });
   }
 
   navigateToTeething() {
@@ -206,7 +206,7 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/teething']);
+    this.router.navigate(['/teething'], { replaceUrl: true });
   }
 
   navigateToFeeding() {
@@ -221,7 +221,7 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/feeding']);
+    this.router.navigate(['/feeding'], { replaceUrl: true });
   }
 
   handleProNav(event: Event, route: string) {

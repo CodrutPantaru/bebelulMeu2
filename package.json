@@ -9,7 +9,11 @@
     "build:analyze": "ng build --configuration production --stats-json && webpack-bundle-analyzer dist/bebelul-meu/browser/stats.json",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "deploy:functions": "supabase functions deploy start-trial create-checkout create-portal-session --no-verify-jwt"
+    "deploy:functions": "supabase functions deploy start-trial create-checkout create-portal-session --no-verify-jwt",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "e2e": "start-server-and-test start http://localhost:4200 cypress:run",
+    "e2e:open": "start-server-and-test start http://localhost:4200 cypress:open"
   },
   "prettier": {
     "printWidth": 100,
