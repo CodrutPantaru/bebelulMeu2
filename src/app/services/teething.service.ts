@@ -1,4 +1,4 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, effect } from '@angular/core';
 import { ChildTooth, PRIMARY_TEETH, Tooth } from '../models/tooth.model';
 
 @Injectable({
@@ -6,20 +6,27 @@ import { ChildTooth, PRIMARY_TEETH, Tooth } from '../models/tooth.model';
 })
 export class TeethingService {
   private childTeethSignal = signal<ChildTooth[]>([]);
+  private storageKey = 'child_teeth';
 
   constructor() {
     this.loadFromStorage();
+    
+    // Auto-save to localStorage when teeth signal changes
+    effect(() => {
+      const data = this.childTeethSignal();
+      localStorage.setItem(this.storageKey, JSON.stringify(data));
+    });
   }
 
   private loadFromStorage() {
-    const stored = localStorage.getItem('child_teeth');
-    if (stored) {
-      this.childTeethSignal.set(JSON.parse(stored));
+    try {
+      const stored = localStorage.getItem(this.storageKey);
+      if (stored) {
+        this.childTeethSignal.set(JSON.parse(stored));
+      }
+    } catch (error) {
+      console.error('Error loading teeth from storage:', error);
     }
-  }
-
-  private saveToStorage() {
-    localStorage.setItem('child_teeth', JSON.stringify(this.childTeethSignal()));
   }
 
   getAllTeeth(): Tooth[] {
@@ -71,8 +78,6 @@ export class TeethingService {
       };
       this.childTeethSignal.set([...this.childTeethSignal(), newRecord]);
     }
-    
-    this.saveToStorage();
   }
 
   updateNotes(childId: string, toothId: string, notes: string): void {
@@ -85,7 +90,6 @@ export class TeethingService {
         : ct
     );
     this.childTeethSignal.set(updated);
-    this.saveToStorage();
   }
 
   getTeethProgress(childId: string): { emerged: number; total: number; percentage: number } {
@@ -105,6 +109,9 @@ export class TeethingService {
 
   importData(data: ChildTooth[]) {
     this.childTeethSignal.set(data);
-    this.saveToStorage();
+  }
+
+  deleteByChild(childId: string) {
+    this.childTeethSignal.set(this.childTeethSignal().filter(ct => ct.childId !== childId));
   }
 }

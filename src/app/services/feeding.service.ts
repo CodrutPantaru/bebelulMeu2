@@ -69,6 +69,10 @@ export class FeedingService {
     this.feedingsSignal.update(list => list.filter(item => item.id !== id));
   }
 
+  deleteByChild(childId: string) {
+    this.feedingsSignal.update(list => list.filter(item => item.childId !== childId));
+  }
+
   getDailyTotal(childId: string, date: string): number {
     const targetDate = new Date(date);
     const yyyy = targetDate.getFullYear();

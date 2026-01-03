@@ -30,11 +30,7 @@ export class TeethingComponent implements OnInit {
   });
 
   allTeeth = PRIMARY_TEETH;
-  
-  selectedTooth = signal<Tooth | null>(null);
-  selectedToothId = signal<string | null>(null);
-  editingNotes = signal(false);
-  notes = signal('');
+
 
   childAgeMonths = computed(() => {
     const child = this.activeChild();
@@ -116,7 +112,6 @@ export class TeethingComponent implements OnInit {
     const storedTooth = localStorage.getItem(this.lastToothKey);
     if (storedTooth) {
       this.expandedToothId.set(storedTooth);
-      this.selectedToothId.set(storedTooth);
     }
     effect(() => {
       localStorage.setItem(this.calendarStateKey, String(this.calendarCollapsed()));
@@ -173,48 +168,6 @@ export class TeethingComponent implements OnInit {
     this.teethingService.toggleTooth(child.id, tooth.id);
   }
 
-  openToothDetails(tooth: Tooth): void {
-    this.selectedTooth.set(tooth);
-    const record = this.getToothRecord(tooth.id);
-    this.notes.set(record?.notes ?? '');
-    this.editingNotes.set(false);
-  }
-
-  closeToothDetails(): void {
-    this.selectedTooth.set(null);
-    this.editingNotes.set(false);
-    this.notes.set('');
-  }
-
-  saveNotes(): void {
-    const child = this.activeChild();
-    const tooth = this.selectedTooth();
-    if (!child || !tooth) return;
-
-    this.teethingService.updateNotes(child.id, tooth.id, this.notes());
-    this.editingNotes.set(false);
-  }
-
-  getToothColor(tooth: Tooth): string {
-    const emerged = this.isToothEmerged(tooth.id);
-    if (emerged) return 'bg-gradient-to-br from-white to-blue-100 border-blue-300';
-    return 'bg-gradient-to-br from-slate-50 to-slate-100 border-slate-200';
-  }
-
-  getToothIcon(tooth: Tooth): string {
-    // Return tooth type identifier for SVG rendering
-    switch (tooth.type) {
-      case 'incisor': 
-        return tooth.position === 'upper' ? 'incisor-upper' : 'incisor-lower';
-      case 'canine': 
-        return 'canine';
-      case 'molar': 
-        return 'molar';
-      default: 
-        return 'tooth';
-    }
-  }
-
   getToothDescription(tooth: Tooth): string {
     const sideText = tooth.side === 'right' ? 'Partea dreaptă' : 'Partea stângă';
     const positionText = tooth.position === 'upper' ? 'sus' : 'jos';
@@ -245,22 +198,12 @@ export class TeethingComponent implements OnInit {
     this.calendarCollapsed.update(v => !v);
     if (this.calendarCollapsed()) {
       this.expandedToothId.set(null);
-      this.selectedToothId.set(null);
     }
   }
 
   toggleAccordion(toothId: string) {
     this.expandedToothId.update(current => {
-      const next = current === toothId ? null : toothId;
-      this.selectedToothId.set(next);
-      return next;
+      return current === toothId ? null : toothId;
     });
-  }
-
-  openToothModal(tooth: Tooth) {
-    this.calendarCollapsed.set(false);
-    this.expandedToothId.set(tooth.id);
-    this.selectedToothId.set(tooth.id);
-    this.openToothDetails(tooth);
   }
 }

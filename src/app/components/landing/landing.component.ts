@@ -3,6 +3,7 @@ import { Component, inject, signal, computed, OnInit } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterModule } from "@angular/router";
 import { StorageService } from "../../services/storage.service";
+import { Child } from "../../models/child.model";
 import { DiversificareService } from "../../services/diversificare.service";
 import { MedicineService } from "../../services/medicine.service";
 import { DiaperService } from "../../services/diaper.service";
@@ -30,7 +31,18 @@ export class LandingComponent implements OnInit {
   birthDate = '';
   babySex: 'male' | 'female' = 'male';
   showAddChildModal = signal(false);
+  showDeleteChildModal = signal(false);
   selectedChildId = signal<string | null>(null);
+  childPendingDelete = signal<Child | null>(null);
+  private selectedChildIdOrActive = computed(() => this.selectedChildId() ?? this.storage.activeChildId());
+  selectedChild = computed(() => {
+    const id = this.selectedChildIdOrActive();
+    return id ? this.storage.getChild(id) ?? null : null;
+  });
+
+  childForDelete = computed(() => {
+    return this.selectedChild() ?? this.storage.getActiveChild() ?? null;
+  });
 
   medsExpiringSoon = computed(() =>
     this.medicineService
@@ -121,6 +133,28 @@ export class LandingComponent implements OnInit {
       this.showAddChildModal.set(false);
       // No automatic redirect - user stays on landing page to choose action
     }
+  }
+
+  openDeleteChild(child: Child, event?: Event) {
+    event?.stopPropagation();
+    this.childPendingDelete.set(child);
+    this.showDeleteChildModal.set(true);
+  }
+
+  confirmDeleteChild() {
+    const child = this.childPendingDelete();
+    if (!child) return;
+    this.storage.deleteChild(child.id);
+    if (this.selectedChildId() === child.id) {
+      this.selectedChildId.set(null);
+    }
+    this.showDeleteChildModal.set(false);
+    this.childPendingDelete.set(null);
+  }
+
+  cancelDelete() {
+    this.childPendingDelete.set(null);
+    this.showDeleteChildModal.set(false);
   }
 
   selectChildAndNavigate() {

@@ -156,6 +156,32 @@ export class AuthService {
     this.storage.setActiveChild(null);
   }
 
+  async deleteAccount() {
+    const user = this.user();
+    if (!user) {
+      throw new Error('Nu ești autentificat.');
+    }
+
+    const accessToken = this.session()?.access_token ?? null;
+    const invokeOptions: any = { body: { userId: user.id } };
+
+    if (accessToken) {
+      invokeOptions.headers = { Authorization: `Bearer ${accessToken}` };
+    }
+
+    const { data, error } = await this.supabase.functions.invoke('delete-account', invokeOptions);
+
+    if (error) {
+      throw new Error(error.message || 'Nu am putut șterge contul.');
+    }
+
+    if (data && (data as any).error) {
+      throw new Error((data as any).error);
+    }
+
+    await this.signOut();
+  }
+
   async refreshSession() {
     const { data, error } = await this.supabase.auth.refreshSession();
     if (error) throw error;

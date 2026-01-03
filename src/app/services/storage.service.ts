@@ -40,6 +40,7 @@ export class StorageService {
     // Auto-sync to Drive when in sync mode and data changes
     effect(() => {
       const syncMode = this.googleDrive.syncMode();
+      const isLoggedIn = this.googleDrive.isLoggedIn();
       const children = this.children();
       const activeChildId = this.activeChildId();
       const measurements = this.measurementService.getAllMeasurements()();
@@ -52,11 +53,11 @@ export class StorageService {
       const feedings = this.feedingService.exportData();
       const formulas = this.formulaService.exportData();
       
-      if (syncMode === 'sync' && children.length > 0) {
+      if (syncMode === 'sync' && isLoggedIn && children.length > 0) {
         // Debounce syncing to avoid excessive API calls
         const timeout = setTimeout(() => {
           this.autoSyncToDrive(children, activeChildId, measurements, vaccineDoneMap, medicines, diapers, foods, childDiversificare, childTeeth, feedings, formulas);
-        }, 1000);
+        }, 500);
         
         return () => clearTimeout(timeout);
       }
@@ -87,9 +88,11 @@ export class StorageService {
         feedings,
         formulas
       };
+      console.log('📤 Syncing to Google Drive...', { measurements: measurements.length, diapers: diapers.length, foods: foods.length, feedings: feedings.length });
       await this.googleDrive.syncToDrive(data);
+      console.log('✅ Sync completed successfully');
     } catch (err) {
-      console.error('Auto-sync failed:', err);
+      console.error('❌ Auto-sync failed:', err);
     }
   }
 
@@ -138,6 +141,15 @@ export class StorageService {
   deleteChild(childId: string) {
     const children = this.children().filter(c => c.id !== childId);
     this.saveChildren(children);
+
+    // Purge related data
+    this.measurementService.deleteByChild(childId);
+    this.diaperService.deleteByChild(childId);
+    this.diversificareService.deleteByChild(childId);
+    this.teethingService.deleteByChild(childId);
+    this.feedingService.deleteByChild(childId);
+    this.removeVaccinesForChild(childId);
+    // Formula/medicines are global, no per-child data to purge
     
     // If deleted child was active, switch to another
     if (this.activeChildId() === childId) {
@@ -163,6 +175,18 @@ export class StorageService {
 
   private getData(): StorageData {
     return JSON.parse(localStorage.getItem('baby_app_data') || '{"children":[],"activeChildId":null}') as StorageData;
+  }
+
+  private removeVaccinesForChild(childId: string) {
+    try {
+      const map = this.getVaccineDoneMap();
+      if (map[childId]) {
+        delete map[childId];
+        localStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
+      }
+    } catch (err) {
+      console.error('Failed to remove vaccines for child', err);
+    }
   }
 
   hasChildren(): boolean {

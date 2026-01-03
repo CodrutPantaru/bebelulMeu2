@@ -1,0 +1,85 @@
+import { Component, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, RouterModule } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { GoogleDriveService } from '../../services/google-drive.service';
+import { Header } from '../header/header';
+
+@Component({
+  selector: 'app-settings',
+  standalone: true,
+  imports: [CommonModule, RouterModule, Header],
+  templateUrl: './settings.component.html',
+  styleUrls: ['./settings.component.css']
+})
+export class SettingsComponent {
+  private auth = inject(AuthService);
+  private googleDrive = inject(GoogleDriveService);
+  private router = inject(Router);
+
+  user = this.auth.user;
+  syncMode = this.googleDrive.syncMode;
+  isLoggedIn = this.googleDrive.isLoggedIn;
+  reauthNeeded = this.googleDrive.reauthNeeded;
+  hasProAccess = this.auth.hasProAccess();
+
+  showDeleteConfirm = signal(false);
+  isDeleting = signal(false);
+  deleteError = signal<string | null>(null);
+
+  logout(): void {
+    this.auth.signOut();
+    this.router.navigate(['/login']);
+  }
+
+  signOutGoogle(): void {
+    this.googleDrive.signOut();
+  }
+
+  loginGoogle(): void {
+    this.googleDrive.login();
+  }
+
+  goBack(): void {
+    this.router.navigate(['/']);
+  }
+
+  openDeleteConfirm(): void {
+    this.showDeleteConfirm.set(true);
+    this.deleteError.set(null);
+  }
+
+  cancelDelete(): void {
+    this.showDeleteConfirm.set(false);
+    this.deleteError.set(null);
+  }
+
+  async confirmDelete(): Promise<void> {
+    this.isDeleting.set(true);
+    this.deleteError.set(null);
+
+    try {
+      await this.auth.deleteAccount();
+
+      try {
+        this.googleDrive.signOut();
+      } catch (_e) {}
+
+      try {
+        localStorage.clear();
+      } catch (_e) {}
+
+      this.showDeleteConfirm.set(false);
+      this.isDeleting.set(false);
+
+      // Redirect to login
+      this.router.navigate(['/login']);
+    } catch (err: any) {
+      console.error('Eroare la ștergerea contului:', err);
+      this.deleteError.set(
+        err.message || 'A apărut o eroare la ștergerea contului. Încearcă din nou.'
+      );
+      this.isDeleting.set(false);
+    }
+  }
+}

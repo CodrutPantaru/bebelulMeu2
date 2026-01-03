@@ -2,7 +2,6 @@
   [showBack]="true"
   backRoute="/"
   title="Dentiție"
-  subtitle="Urmărire erupție dinți de lapte"
   icon="🦷">
 </app-header>
 
@@ -119,68 +118,102 @@
     </section>
 
     <section class="space-y-6">
-      <div class="bg-white/85 backdrop-blur-md rounded-3xl p-6 shadow-xl border-2 border-white/60">
-        <div class="flex items-center justify-between mb-4">
+      <div class="calendar-card">
+        <div class="calendar-card__header">
           <div>
-            <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500">Calendar erupții</p>
-            <p class="text-lg font-black text-slate-800">Ordine, vârste și status</p>
+            <p class="eyebrow">Calendar erupții</p>
+            <p class="title">Ordine, vârste și status</p>
+            <p class="subtitle">Monitorizează toți cei 20 de dinți de lapte. Bifează cercul pentru a marca erupția, apasă pe card pentru detalii.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full">
-              {{ childAgeMonths() ?? 0 }} luni
-            </span>
-            <button type="button" (click)="toggleCalendarSection()"
-              class="text-[11px] font-bold px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">
+          <div class="header-actions">
+            <span class="chip chip--info">{{ childAgeMonths() ?? 0 }} luni</span>
+            <button type="button" (click)="toggleCalendarSection()" class="btn-ghost">
               {{ calendarCollapsed() ? 'Arată secțiunea' : 'Ascunde secțiunea' }}
             </button>
           </div>
         </div>
 
-        <div class="space-y-3 collapsible" [class.collapsed]="calendarCollapsed()">
+        <div class="calendar-card__legend" aria-label="Legendă statut erupție">
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--done"></span>
+            Erupt
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--soon"></span>
+            Curând
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--late"></span>
+            Întârziat
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--pending"></span>
+            În așteptare
+          </span>
+        </div>
+
+        <div class="teeth-list collapsible" [class.collapsed]="calendarCollapsed()" role="list">
           @for (item of teethTimeline(); track item.tooth.id) {
-            <div [class]="'rounded-2xl border overflow-hidden transition-all ' +
-              (item.status === 'done' ? 'bg-green-50 border-green-100' : item.status === 'soon' ? 'bg-amber-50 border-amber-100' : item.status === 'late' ? 'bg-red-50 border-red-100' : 'bg-white border-slate-100')">
-              <button type="button" (click)="toggleAccordion(item.tooth.id)"
-                class="w-full flex items-center gap-4 p-4 text-left">
-                <button type="button" (click)="openToothModal(item.tooth); $event.stopPropagation()"
-                  class="w-12 h-12 rounded-xl bg-white shadow-md border flex items-center justify-center text-xl active:scale-95 transition-transform">
-                  🦷
-                </button>
-                <div class="flex-1 min-w-0">
-                  <p class="text-sm font-black text-slate-800 truncate">{{ item.tooth.name }}</p>
-                  <p class="text-xs text-slate-500 font-semibold">
-                    {{ item.tooth.typicalAgeMonths }} luni • {{ formatMonth(item.expectedDate) }}
-                  </p>
+            <div [class]="'tooth-card card-' + item.status" role="listitem">
+              <button type="button" (click)="toggleAccordion(item.tooth.id)" class="tooth-card__row">
+                <div class="tooth-card__leading">
+                  <button
+                    type="button"
+                    class="tooth-check"
+                    [class.tooth-check--done]="isToothEmerged(item.tooth.id)"
+                    (click)="toggleTooth(item.tooth); $event.stopPropagation()"
+                    [attr.aria-pressed]="isToothEmerged(item.tooth.id)"
+                    [attr.aria-label]="isToothEmerged(item.tooth.id) ? 'Debifează: ' + item.tooth.name : 'Marchează erupt: ' + item.tooth.name">
+                    <span class="checkmark">✓</span>
+                  </button>
+                  <div class="tooth-card__icon" aria-hidden="true">🦷</div>
+                </div>
+
+                <div class="tooth-card__body">
+                  <div class="tooth-card__title-row">
+                    <p class="tooth-card__name">{{ item.tooth.name }}</p>
+                    <span class="status-pill" [class]="'status-pill--' + item.status">
+                      {{ item.status === 'done' ? 'Erupt' : item.status === 'soon' ? 'Curând' : item.status === 'late' ? 'Întârziat' : 'În așteptare' }}
+                    </span>
+                  </div>
+                  <p class="tooth-card__meta">{{ item.tooth.typicalAgeMonths }} luni · {{ formatMonth(item.expectedDate) }}</p>
                   @if (item.emergedAt) {
-                    <p class="text-[11px] text-green-700 font-semibold">A ieșit: {{ item.emergedAt | date:'dd MMM yyyy' }}</p>
+                    <p class="tooth-card__emerged">A ieșit: {{ item.emergedAt | date:'dd MMM yyyy' }}</p>
                   }
                 </div>
-                <span [class]="'text-[11px] font-black px-3 py-1.5 rounded-full uppercase tracking-[0.12em] ' +
-                  (item.status === 'done' ? 'bg-green-600 text-white' : item.status === 'soon' ? 'bg-amber-500 text-white' : item.status === 'late' ? 'bg-red-500 text-white' : 'bg-slate-200 text-slate-700')">
-                  {{ item.status === 'done' ? 'iesit' : item.status === 'soon' ? 'curând' : item.status === 'late' ? 'întârziat' : 'în așteptare' }}
-                </span>
-                <div class="w-9 h-9 rounded-full border border-white/60 bg-white/70 flex items-center justify-center text-slate-500 shadow-sm">
-                  <span [class]="'transition-transform ' + (expandedToothId() === item.tooth.id ? 'rotate-180' : '')">⌄</span>
+
+                <div class="tooth-card__chevron" aria-hidden="true">
+                  <span [class]="expandedToothId() === item.tooth.id ? 'rotate' : ''">⌄</span>
                 </div>
               </button>
 
-              <div class="px-4 pb-4 space-y-2 text-sm text-slate-700 border-t border-white/70 bg-white/70 collapsible" [class.collapsed]="expandedToothId() !== item.tooth.id">
-                <p class="font-semibold">Descriere: <span class="font-normal text-slate-600">{{ getToothDescription(item.tooth) }}</span></p>
-                <p class="font-semibold">Estimare: <span class="font-normal text-slate-600">{{ formatMonth(item.expectedDate) }}</span></p>
+              <div class="tooth-details collapsible" [class.collapsed]="expandedToothId() !== item.tooth.id">
+                <div class="detail-row">
+                  <span class="detail-label">Descriere</span>
+                  <span class="detail-value">{{ getToothDescription(item.tooth) }}</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Estimare</span>
+                  <span class="detail-value">{{ formatMonth(item.expectedDate) }}</span>
+                </div>
                 @if (item.emergedAt) {
-                  <p class="font-semibold">Confirmat: <span class="font-normal text-green-700">{{ item.emergedAt | date:'dd MMM yyyy' }}</span></p>
+                  <div class="detail-row">
+                    <span class="detail-label">Confirmat</span>
+                    <span class="detail-value detail-value--success">{{ item.emergedAt | date:'dd MMM yyyy' }}</span>
+                  </div>
                 } @else {
-                  <p class="text-[12px] text-slate-500">Apasă pe rând pentru detalii și marchează erupția din modulul de detalii.</p>
+                  <p class="detail-hint">Apasă pe rând pentru detalii și marchează erupția din modulul de detalii.</p>
                 }
                 @if (item.notes) {
-                  <p class="text-[12px] text-slate-600 bg-slate-50 border border-slate-100 rounded-xl p-3">Notițe: {{ item.notes }}</p>
+                  <div class="detail-note">Notițe: {{ item.notes }}</div>
                 }
               </div>
             </div>
           }
         </div>
+
         @if (calendarCollapsed()) {
-          <div class="p-4 mt-3 rounded-2xl bg-slate-50 border border-slate-100 text-[12px] text-slate-600 font-semibold">
+          <div class="collapsed-hint">
             Calendarul este ascuns. Apasă „Arată secțiunea” pentru a vedea dinții.
           </div>
         }
@@ -192,166 +225,3 @@
 
 <!-- FABs -->
 <a routerLink="/" class="fab fab-back fab-left" aria-label="Înapoi la pagina principală">←</a>
-
-@if (selectedTooth()) {
-  <div class="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center z-50 p-4 animate-in fade-in duration-200" (click)="closeToothDetails()">
-    <div class="bg-gradient-to-br from-white to-blue-50/30 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in slide-in-from-bottom-4 duration-300" (click)="$event.stopPropagation()">
-      <div class="relative bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 p-6 text-white overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
-        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
-
-        <div class="relative z-10 flex items-start justify-between">
-          <div class="flex-1">
-            @switch (getToothIcon(selectedTooth()!)) {
-              @case ('incisor-upper') {
-                <svg class="w-16 h-16 mb-3 animate-bounce" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  @if (isToothEmerged(selectedTooth()!.id)) {
-                    <path d="M12 3C10.5 3 9 4.5 9 6.5V14C9 16 10 17.5 12 17.5C14 17.5 15 16 15 14V6.5C15 4.5 13.5 3 12 3Z" fill="white" stroke="#00000033" stroke-width="1"/>
-                    <rect x="10.5" y="16" width="3" height="4" rx="1" fill="white" stroke="#00000033" stroke-width="0.5"/>
-                  } @else {
-                    <path d="M12 3C10.5 3 9 4.5 9 6.5V14C9 16 10 17.5 12 17.5C14 17.5 15 16 15 14V6.5C15 4.5 13.5 3 12 3Z" fill="rgba(255,255,255,0.7)" stroke="white" stroke-width="1.5"/>
-                    <rect x="10.5" y="16" width="3" height="4" rx="1" fill="rgba(255,255,255,0.7)"/>
-                  }
-                </svg>
-              }
-              @case ('incisor-lower') {
-                <svg class="w-16 h-16 mb-3 animate-bounce" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  @if (isToothEmerged(selectedTooth()!.id)) {
-                    <path d="M12 21C13.5 21 15 19.5 15 17.5V10C15 8 14 6.5 12 6.5C10 6.5 9 8 9 10V17.5C9 19.5 10.5 21 12 21Z" fill="white" stroke="#00000033" stroke-width="1"/>
-                    <rect x="10.5" y="4" width="3" height="4" rx="1" fill="white" stroke="#00000033" stroke-width="0.5"/>
-                  } @else {
-                    <path d="M12 21C13.5 21 15 19.5 15 17.5V10C15 8 14 6.5 12 6.5C10 6.5 9 8 9 10V17.5C9 19.5 10.5 21 12 21Z" fill="rgba(255,255,255,0.7)" stroke="white" stroke-width="1.5"/>
-                    <rect x="10.5" y="4" width="3" height="4" rx="1" fill="rgba(255,255,255,0.7)"/>
-                  }
-                </svg>
-              }
-              @case ('canine') {
-                <svg class="w-16 h-16 mb-3 animate-bounce" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  @if (isToothEmerged(selectedTooth()!.id)) {
-                    <path d="M12 2L9 8V15C9 17.5 10 19 12 19C14 19 15 17.5 15 15V8L12 2Z" fill="white" stroke="#00000033" stroke-width="1" stroke-linejoin="round"/>
-                    <ellipse cx="12" cy="18.5" rx="2" ry="1.5" fill="white" stroke="#00000033" stroke-width="0.5"/>
-                  } @else {
-                    <path d="M12 2L9 8V15C9 17.5 10 19 12 19C14 19 15 17.5 15 15V8L12 2Z" fill="rgba(255,255,255,0.7)" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
-                    <ellipse cx="12" cy="18.5" rx="2" ry="1.5" fill="rgba(255,255,255,0.7)"/>
-                  }
-                </svg>
-              }
-              @case ('molar') {
-                <svg class="w-16 h-16 mb-3 animate-bounce" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  @if (isToothEmerged(selectedTooth()!.id)) {
-                    <rect x="7" y="6" width="10" height="9" rx="2" fill="white" stroke="#00000033" stroke-width="1"/>
-                    <line x1="10" y1="6" x2="10" y2="15" stroke="#00000020" stroke-width="0.75"/>
-                    <line x1="14" y1="6" x2="14" y2="15" stroke="#00000020" stroke-width="0.75"/>
-                    <rect x="9" y="14" width="6" height="5" rx="1.5" fill="white" stroke="#00000033" stroke-width="0.5"/>
-                  } @else {
-                    <rect x="7" y="6" width="10" height="9" rx="2" fill="rgba(255,255,255,0.7)" stroke="white" stroke-width="1.5"/>
-                    <line x1="10" y1="6" x2="10" y2="15" stroke="rgba(0,0,0,0.1)" stroke-width="0.75"/>
-                    <line x1="14" y1="6" x2="14" y2="15" stroke="rgba(0,0,0,0.1)" stroke-width="0.75"/>
-                    <rect x="9" y="14" width="6" height="5" rx="1.5" fill="rgba(255,255,255,0.7)"/>
-                  }
-                </svg>
-              }
-              @default {
-                <svg class="w-16 h-16 mb-3 animate-bounce" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  @if (isToothEmerged(selectedTooth()!.id)) {
-                    <path d="M12 2C10 2 8 4 8 6V14C8 17 10 19 12 19C14 19 16 17 16 14V6C16 4 14 2 12 2Z" fill="white" stroke="#00000033" stroke-width="1"/>
-                  } @else {
-                    <path d="M12 2C10 2 8 4 8 6V14C8 17 10 19 12 19C14 19 16 17 16 14V6C16 4 14 2 12 2Z" fill="rgba(255,255,255,0.7)"/>
-                  }
-                </svg>
-              }
-            }
-            <h3 class="text-2xl font-black mb-2">{{ selectedTooth()!.name }}</h3>
-            <p class="text-sm text-white/90 font-semibold mb-1">{{ getToothDescription(selectedTooth()!) }}</p>
-            <p class="text-xs text-white/80 font-medium">Dinte #{{ selectedTooth()!.number }}</p>
-          </div>
-          <button (click)="closeToothDetails()" class="w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-sm flex items-center justify-center transition-all active:scale-95 border border-white/40">
-            <span class="text-xl font-bold">✕</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="p-6 space-y-4">
-        <div class="relative bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-5 border-2 border-blue-200 shadow-lg overflow-hidden">
-          <div class="absolute top-0 right-0 text-6xl opacity-10">📅</div>
-          <p class="text-xs font-black text-blue-700 uppercase tracking-wide mb-2 flex items-center gap-2">
-            <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
-            Vârstă tipică erupție
-          </p>
-          <p class="text-3xl font-black text-blue-900">{{ selectedTooth()!.typicalAgeMonths }} <span class="text-xl">luni</span></p>
-          <p class="text-xs text-blue-600 mt-1 font-semibold">~{{ (selectedTooth()!.typicalAgeMonths / 12) | number:'1.0-1' }} ani</p>
-        </div>
-
-        <div [class]="'relative rounded-2xl p-5 border-2 shadow-lg overflow-hidden ' + 
-                     (isToothEmerged(selectedTooth()!.id) ? 'bg-gradient-to-br from-green-50 to-green-100 border-green-200' : 'bg-gradient-to-br from-slate-50 to-slate-100 border-slate-200')">
-          <div class="absolute top-0 right-0 text-6xl opacity-10">{{ isToothEmerged(selectedTooth()!.id) ? '✓' : '⏳' }}</div>
-          <p class="text-xs font-black uppercase tracking-wide mb-2 flex items-center gap-2"
-             [class]="isToothEmerged(selectedTooth()!.id) ? 'text-green-700' : 'text-slate-700'">
-            <span [class]="'w-2 h-2 rounded-full ' + (isToothEmerged(selectedTooth()!.id) ? 'bg-green-500 animate-pulse' : 'bg-slate-500')"></span>
-            Status actual
-          </p>
-          <p class="text-3xl font-black mb-2" 
-             [class]="isToothEmerged(selectedTooth()!.id) ? 'text-green-900' : 'text-slate-700'">
-            {{ isToothEmerged(selectedTooth()!.id) ? '✓ Erupt' : '⏳ Neerupt' }}
-          </p>
-          @if (isToothEmerged(selectedTooth()!.id) && getToothRecord(selectedTooth()!.id)?.emergedAt) {
-            <div class="mt-3 pt-3 border-t border-green-200">
-              <p class="text-xs text-green-700 font-bold mb-1">Data erupției:</p>
-              <p class="text-sm text-green-900 font-black">
-                {{ getToothRecord(selectedTooth()!.id)!.emergedAt | date:'dd MMMM yyyy' }}
-              </p>
-            </div>
-          }
-        </div>
-
-        <div class="relative bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-5 border-2 border-amber-200 shadow-lg overflow-hidden">
-          <div class="absolute top-0 right-0 text-6xl opacity-10">📝</div>
-          <div class="flex items-center justify-between mb-3">
-            <p class="text-xs font-black text-amber-700 uppercase tracking-wide flex items-center gap-2">
-              <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
-              Notițe personale
-            </p>
-            @if (!editingNotes()) {
-              <button (click)="editingNotes.set(true)" class="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold transition-colors shadow-sm">
-                ✏️ Editează
-              </button>
-            }
-          </div>
-
-          @if (editingNotes()) {
-            <textarea [(ngModel)]="notes" 
-                      class="w-full p-3 border-2 border-amber-300 rounded-xl text-sm resize-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all bg-white"
-                      rows="3"
-                      placeholder="Adaugă notițe (ex: dentiție dificilă, plâns excesiv, etc.)"></textarea>
-            <div class="flex gap-2 mt-3">
-              <button (click)="saveNotes()" class="flex-1 py-2.5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white rounded-xl font-black text-sm transition-all shadow-lg active:scale-95">
-                💾 Salvează
-              </button>
-              <button (click)="editingNotes.set(false)" class="flex-1 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-black text-sm transition-all active:scale-95">
-                Anulează
-              </button>
-            </div>
-          } @else {
-            @if (getToothRecord(selectedTooth()!.id)?.notes) {
-              <p class="text-sm text-amber-900 font-semibold italic leading-relaxed">{{ getToothRecord(selectedTooth()!.id)!.notes }}</p>
-            } @else {
-              <p class="text-sm text-amber-600 italic">Fără notițe adăugate încă</p>
-            }
-          }
-        </div>
-      </div>
-
-      <button (click)="toggleTooth(selectedTooth()!)"
-              [class]="'w-full py-4 rounded-2xl font-black text-white shadow-xl transition-all active:scale-95 text-lg border-2 ' + 
-                       (isToothEmerged(selectedTooth()!.id) 
-                         ? 'bg-gradient-to-r from-slate-600 to-slate-800 hover:from-slate-700 hover:to-slate-900 border-slate-700' 
-                         : 'bg-gradient-to-r from-green-500 via-blue-500 to-purple-500 hover:from-green-600 hover:via-blue-600 hover:to-purple-600 border-green-400 animate-pulse')">
-        <span class="flex items-center justify-center gap-2">
-          <span class="text-2xl">{{ isToothEmerged(selectedTooth()!.id) ? '↩️' : '✓' }}</span>
-          <span>{{ isToothEmerged(selectedTooth()!.id) ? 'Marchează ca neerupt' : 'Marchează ca erupt' }}</span>
-        </span>
-      </button>
-
-    </div>
-  </div>
-}

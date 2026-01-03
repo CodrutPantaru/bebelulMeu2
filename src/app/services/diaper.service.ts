@@ -90,6 +90,10 @@ export class DiaperService {
     this.diapers.update(current => current.filter(d => d.id !== id));
   }
 
+  deleteByChild(childId: string) {
+    this.diapers.update(current => current.filter(d => d.childId !== childId));
+  }
+
   // Calculate days until restock needed
   calculateDaysUntilRestock(stockCount: number, avgDailyUsage: number): number {
     if (avgDailyUsage <= 0) return Infinity;

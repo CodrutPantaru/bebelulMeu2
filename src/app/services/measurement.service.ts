@@ -79,6 +79,10 @@ export class MeasurementService {
     this.measurements.update(m => m.filter(item => item.id !== id));
   }
 
+  deleteByChild(childId: string): void {
+    this.measurements.update(m => m.filter(item => item.childId !== childId));
+  }
+
   getAllMeasurements() {
     return computed(() => this.measurements());
   }

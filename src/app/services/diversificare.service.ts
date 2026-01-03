@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { signal, computed } from '@angular/core';
+import { signal, computed, effect } from '@angular/core';
 import { FoodItem, FoodStage, ChildDiversificare, FOOD_STAGES } from '../models/diversificare.model';
 
 @Injectable({
@@ -8,6 +8,39 @@ import { FoodItem, FoodStage, ChildDiversificare, FOOD_STAGES } from '../models/
 export class DiversificareService {
   private foodsSignal = signal<FoodItem[]>([]);
   private childDiversificareSignal = signal<ChildDiversificare[]>([]);
+  private foodsStorageKey = 'diversificare_foods';
+  private diversificareStorageKey = 'diversificare_records';
+
+  constructor() {
+    this.loadFromStorage();
+    
+    // Auto-save to localStorage when foods change
+    effect(() => {
+      const foods = this.foodsSignal();
+      localStorage.setItem(this.foodsStorageKey, JSON.stringify(foods));
+    });
+    
+    // Auto-save to localStorage when diversificare records change
+    effect(() => {
+      const diversificare = this.childDiversificareSignal();
+      localStorage.setItem(this.diversificareStorageKey, JSON.stringify(diversificare));
+    });
+  }
+
+  private loadFromStorage(): void {
+    try {
+      const foodsStored = localStorage.getItem(this.foodsStorageKey);
+      if (foodsStored) {
+        this.foodsSignal.set(JSON.parse(foodsStored));
+      }
+      const diversificareStored = localStorage.getItem(this.diversificareStorageKey);
+      if (diversificareStored) {
+        this.childDiversificareSignal.set(JSON.parse(diversificareStored));
+      }
+    } catch (error) {
+      console.error('Error loading diversificare from storage:', error);
+    }
+  }
 
   getFoods() {
     return this.foodsSignal.asReadonly();
@@ -125,6 +158,11 @@ export class DiversificareService {
 
   deleteFood(id: string) {
     this.foodsSignal.update(foods => foods.filter(f => f.id !== id));
+  }
+
+  deleteByChild(childId: string) {
+    this.foodsSignal.update(foods => foods.filter(f => f.childId !== childId));
+    this.childDiversificareSignal.update(items => items.filter(d => d.childId !== childId));
   }
 
   getFoodsByChild(childId: string) {

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { signal, computed, effect } from '@angular/core';
+import { signal, computed } from '@angular/core';
 import { StorageService } from '../../services/storage.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { ModalService } from '../../services/modal.service';
@@ -38,6 +38,15 @@ export class MeasurementsComponent implements OnInit {
   selectedType = signal<'height' | 'weight' | 'headCircumference'>('height');
   showAddForm = signal(false);
   modalOpen = signal(false);
+
+  maxMonths = computed(() => {
+    const child = this.activeChild();
+    if (!child) return 0;
+    const birth = new Date(child.birthDate);
+    const now = new Date();
+    const ageMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
+    return Math.min(60, Math.max(0, ageMonths + 12));
+  });
   
   formData = signal({
     type: 'height' as 'height' | 'weight' | 'headCircumference',
@@ -51,18 +60,14 @@ export class MeasurementsComponent implements OnInit {
   // Chart signals
   chartLabels = computed(() => {
     const child = this.activeChild();
-    if (!child) return [];
-    
-    const childMeasurements = this.measurementService.getMeasurementsByType(child.id, this.selectedType())();
-    return childMeasurements.map(m => new Date(m.date).toLocaleDateString('ro-RO'));
-  });
+    const maxMonths = this.maxMonths();
+    if (!child || maxMonths === 0) return [];
 
-  chartData = computed(() => {
-    const child = this.activeChild();
-    if (!child) return [];
-    
-    const childMeasurements = this.measurementService.getMeasurementsByType(child.id, this.selectedType())();
-    return childMeasurements.map(m => m.value);
+    const labels: string[] = [];
+    for (let m = 0; m <= maxMonths; m++) {
+      labels.push(m === 0 ? '0 luni' : m === 1 ? '1 lună' : `${m} luni`);
+    }
+    return labels;
   });
 
   chartDatasets = computed(() => this.getChartDatasets());
@@ -71,62 +76,65 @@ export class MeasurementsComponent implements OnInit {
     const child = this.activeChild();
     if (!child) return [];
 
+    const maxMonths = this.maxMonths();
+    if (maxMonths === 0) return [];
+
     const measurements = this.measurementService
       .getMeasurementsByType(child.id, this.selectedType())();
 
-    if (measurements.length === 0) return [];
-
-    // Build WHO percentile series for each measurement age (avoids flat lines)
-    const p97 = measurements.map(m => this.whoService.getPercentiles(this.selectedType(), m.ageInMonths, child.sex)?.p97 ?? null);
-    const p50 = measurements.map(m => this.whoService.getPercentiles(this.selectedType(), m.ageInMonths, child.sex)?.p50 ?? null);
-    const p3 = measurements.map(m => this.whoService.getPercentiles(this.selectedType(), m.ageInMonths, child.sex)?.p3 ?? null);
+    const whoCurves = this.buildWhoSeries(maxMonths, this.selectedType(), child.sex);
+    const childSeries = this.buildChildSeries(maxMonths, measurements);
 
     const datasets: any[] = [
       {
-        label: this.getCategoryLabel(this.selectedType()),
-        data: measurements.map(m => m.value),
-        borderColor: 'rgb(59, 130, 246)',
-        backgroundColor: 'rgba(59, 130, 246, 0.1)',
-        borderWidth: 3,
-        tension: 0.4,
-        fill: true,
-        pointRadius: 6,
-        pointBackgroundColor: 'rgb(59, 130, 246)',
-        pointBorderColor: '#fff',
-        pointBorderWidth: 2,
-        pointHoverRadius: 8
-      },
-      {
         label: 'P97 (OMS)',
-        data: p97,
+        data: whoCurves.p97,
         borderColor: 'rgba(239, 68, 68, 0.6)',
         borderWidth: 2,
         borderDash: [5, 5],
         fill: false,
         pointRadius: 0,
-        tension: 0
+        tension: 0.2
       },
       {
         label: 'P50 (OMS)',
-        data: p50,
-        borderColor: 'rgba(107, 114, 128, 0.6)',
+        data: whoCurves.p50,
+        borderColor: 'rgba(107, 114, 128, 0.7)',
         borderWidth: 2,
         borderDash: [5, 5],
         fill: false,
         pointRadius: 0,
-        tension: 0
+        tension: 0.2
       },
       {
         label: 'P3 (OMS)',
-        data: p3,
+        data: whoCurves.p3,
         borderColor: 'rgba(59, 130, 246, 0.6)',
         borderWidth: 2,
         borderDash: [5, 5],
         fill: false,
         pointRadius: 0,
-        tension: 0
+        tension: 0.2
       }
     ];
+
+    if (measurements.length > 0) {
+      datasets.unshift({
+        label: this.getCategoryLabel(this.selectedType()),
+        data: childSeries,
+        borderColor: 'rgb(59, 130, 246)',
+        backgroundColor: 'rgba(59, 130, 246, 0.12)',
+        borderWidth: 3,
+        tension: 0.35,
+        fill: true,
+        pointRadius: 6,
+        pointBackgroundColor: 'rgb(59, 130, 246)',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointHoverRadius: 8,
+        spanGaps: true
+      });
+    }
 
     return datasets;
   }
@@ -258,6 +266,38 @@ export class MeasurementsComponent implements OnInit {
 
   getCategoryIcon(type: string): string {
     return this.measurementCategories.find(c => c.type === type)?.icon || '📏';
+  }
+
+  hasMeasurementsForSelected(): boolean {
+    const child = this.activeChild();
+    if (!child) return false;
+    return this.measurementService
+      .getMeasurementsByType(child.id, this.selectedType())()
+      .length > 0;
+  }
+
+  private buildWhoSeries(maxMonths: number, type: 'height' | 'weight' | 'headCircumference', sex: 'male' | 'female') {
+    const p97: (number | null)[] = [];
+    const p50: (number | null)[] = [];
+    const p3: (number | null)[] = [];
+
+    for (let m = 0; m <= maxMonths; m++) {
+      const pct = this.whoService.getPercentiles(type, m, sex);
+      p97.push(pct?.p97 ?? null);
+      p50.push(pct?.p50 ?? null);
+      p3.push(pct?.p3 ?? null);
+    }
+
+    return { p97, p50, p3 };
+  }
+
+  private buildChildSeries(maxMonths: number, measurements: Measurement[]) {
+    const series = Array(maxMonths + 1).fill(null) as (number | null)[];
+    measurements.forEach(m => {
+      const idx = Math.max(0, Math.min(maxMonths, Math.round(m.ageInMonths)));
+      series[idx] = m.value;
+    });
+    return series;
   }
 
   updateFormType(type: 'height' | 'weight' | 'headCircumference'): void {

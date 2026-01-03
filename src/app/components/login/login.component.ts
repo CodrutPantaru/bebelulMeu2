@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })
@@ -19,6 +19,7 @@ export class LoginComponent {
 
   email = '';
   password = '';
+  agreedToTerms = false;
   mode: 'login' | 'register' = 'login';
   error = '';
   loading$ = new BehaviorSubject<boolean>(false);
@@ -86,6 +87,14 @@ export class LoginComponent {
 
   async submit() {
     this.error = '';
+    
+    // Check T&C for register mode
+    if (this.mode === 'register' && !this.agreedToTerms) {
+      this.error = 'Trebuie să accept Termenii și Condițiile pentru a crea un cont.';
+      this.showToast(this.error, 'error');
+      return;
+    }
+    
     this.loading$.next(true);
     try {
       if (this.mode === 'login') {

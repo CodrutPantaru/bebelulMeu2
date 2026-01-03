@@ -10,6 +10,9 @@ import { FeedingComponent } from './components/feeding/feeding.component';
 import { FormulaComponent } from './components/formula/formula.component';
 import { LoginComponent } from './components/login/login.component';
 import { UpgradeComponent } from './components/upgrade/upgrade.component';
+import { SettingsComponent } from './components/settings/settings.component';
+import { PrivacyComponent } from './components/privacy/privacy.component';
+import { TermsComponent } from './components/terms/terms.component';
 import { authGuard } from './guards/auth.guard';
 import { proGuard } from './guards/pro.guard';
 
@@ -17,6 +20,9 @@ export const routes: Routes = [
   { path: '', component: LandingComponent },
   { path: 'login', component: LoginComponent },
   { path: 'upgrade', component: UpgradeComponent },
+  { path: 'settings', component: SettingsComponent },
+  { path: 'privacy', component: PrivacyComponent },
+  { path: 'terms', component: TermsComponent },
   { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline
   { path: 'measurements', component: MeasurementsComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'meds', component: MedsComponent, canActivate: [authGuard, proGuard] }, // Pro

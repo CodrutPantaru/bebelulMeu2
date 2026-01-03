@@ -63,6 +63,7 @@ export class AppComponent implements OnInit, OnDestroy {
   driveFeedings = signal<FeedingEntry[]>([]);
   driveFormulas = signal<FormulaStock[]>([]);
   private initialSyncResolved = false; // prevent repeated popups across navigations
+  private readonly syncResolvedKey = 'drive_sync_resolved_v1';
 
   private driveDataListener = (event: any) => {
     if (this.initialSyncResolved) return; // already handled once
@@ -98,6 +99,12 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnInit() {
     // Check if user just returned from Stripe checkout
     this.checkUpgradeStatus();
+
+    // Restore sync-resolved flag to avoid popup on every refresh
+    const storedResolved = localStorage.getItem(this.syncResolvedKey);
+    if (storedResolved === 'true') {
+      this.initialSyncResolved = true;
+    }
 
     window.addEventListener('driveSyncData', this.driveDataListener);
     // Scroll to top on every route change
@@ -167,6 +174,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const markDone = () => {
       this.initialSyncResolved = true;
       this.modal.closeSyncMode();
+      localStorage.setItem(this.syncResolvedKey, 'true');
     };
 
     if (choice === 'drive') {

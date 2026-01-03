@@ -11,10 +11,15 @@ declare var google: any;
 export class GoogleDriveService {
     private http = inject(HttpClient);
 
+    private tokenClient: any = null;
+    private refreshTimer: any = null;
+
     // Starea autentificării
     public isLoggedIn = signal<boolean>(false);
+    public reauthNeeded = signal<boolean>(false);
     public syncMode = signal<'sync' | 'override' | null>(null);
     private accessToken = signal<string | null>(null);
+    private expiresAt = signal<number | null>(null);
 
     // CONFIGURARE GOOGLE
     private readonly CLIENT_ID = '319311387708-4r6fbfqktsrr9stf3dpo5k1o2kmj8jpi.apps.googleusercontent.com';
@@ -22,34 +27,38 @@ export class GoogleDriveService {
     private readonly UPLOAD_URL = 'https://www.googleapis.com/upload/drive/v3/files';
     private readonly FILE_NAME = 'bebelu_data.json';
 
-    constructor() { }
+    private readonly TOKEN_KEY = 'gdrive_token';
+
+    constructor() {
+        this.restoreTokenFromStorage();
+    }
 
     /**
      * Inițializează și deschide fereastra de Login Google
      */
     login() {
-        const tokenClient = google.accounts.oauth2.initTokenClient({
-            client_id: this.CLIENT_ID,
-            scope: 'https://www.googleapis.com/auth/drive.appdata',
-            callback: (tokenResponse: any) => {
-                if (tokenResponse.access_token) {
-                    this.accessToken.set(tokenResponse.access_token);
-                    this.isLoggedIn.set(true);
-                    console.log('Autentificare reușită!');
-                }
-            },
+        this.ensureTokenClient();
+
+        this.tokenClient.requestAccessToken({
+            // Prompt implicit doar la prima autorizare; ulterior silent refresh
+            prompt: undefined,
+            callback: (tokenResponse: any) => this.handleTokenResponse(tokenResponse)
         });
-        tokenClient.requestAccessToken();
     }
 
     signOut() {
-
+        const token = this.accessToken();
+        if (token && typeof google !== 'undefined' && google.accounts?.oauth2?.revoke) {
+            google.accounts.oauth2.revoke(token, () => {});
+        }
+        this.clearAuthState();
     }
 
     /**
      * Caută dacă există deja fișierul în folderul securizat al aplicației
      */
     private async getFileId(): Promise<string | null> {
+        if (!(await this.ensureToken())) return null;
         const token = this.accessToken();
         const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
 
@@ -75,6 +84,7 @@ export class GoogleDriveService {
      */
     async syncToDrive(data: any) {
         if (!this.isLoggedIn()) return;
+        if (!(await this.ensureToken())) return;
 
         const fileId = await this.getFileId();
         const headers = new HttpHeaders({ Authorization: `Bearer ${this.accessToken()}` });
@@ -111,6 +121,7 @@ export class GoogleDriveService {
      * Descarcă datele din Drive (util la prima logare pe un dispozitiv nou)
      */
     async loadFromDrive(): Promise<any | null> {
+        if (!(await this.ensureToken())) return null;
         const fileId = await this.getFileId();
         if (!fileId) return null;
 
@@ -125,6 +136,118 @@ export class GoogleDriveService {
         } catch (err) {
             console.error('Eroare la descărcarea datelor:', err);
             return null;
+        }
+    }
+
+    /**
+     * Se asigură că avem un token valid; face silent refresh dacă expiră curând
+     */
+    private async ensureToken(): Promise<boolean> {
+        const token = this.accessToken();
+        const exp = this.expiresAt();
+
+        if (!token || !exp) return false;
+
+        const now = Date.now();
+        const fiveMinutes = 5 * 60 * 1000;
+
+        if (exp - now > fiveMinutes) return true;
+
+        // Încearcă refresh silențios dacă suntem aproape de expirare
+        return await this.silentRefresh();
+    }
+
+    private handleTokenResponse(tokenResponse: any) {
+        if (tokenResponse?.access_token) {
+            const expiresInSec = tokenResponse.expires_in ?? 3600;
+            const expAt = Date.now() + expiresInSec * 1000;
+            this.accessToken.set(tokenResponse.access_token);
+            this.expiresAt.set(expAt);
+            this.isLoggedIn.set(true);
+            this.reauthNeeded.set(false);
+            this.persistToken(tokenResponse.access_token, expAt);
+            this.scheduleRefresh(expAt);
+            console.log('Autentificare reușită!');
+        }
+    }
+
+    private ensureTokenClient() {
+        if (this.tokenClient) return;
+        this.tokenClient = google.accounts.oauth2.initTokenClient({
+            client_id: this.CLIENT_ID,
+            scope: 'https://www.googleapis.com/auth/drive.appdata',
+            callback: (tokenResponse: any) => this.handleTokenResponse(tokenResponse),
+        });
+    }
+
+    private async silentRefresh(): Promise<boolean> {
+        try {
+            this.ensureTokenClient();
+            await new Promise<void>((resolve, reject) => {
+                this.tokenClient.requestAccessToken({
+                    prompt: '',
+                    callback: (res: any) => {
+                        if (res?.access_token) {
+                            this.handleTokenResponse(res);
+                            resolve();
+                        } else {
+                            reject(new Error('Fără access_token'));
+                        }
+                    }
+                });
+            });
+            return true;
+        } catch (err) {
+            console.warn('Silent refresh eșuat:', err);
+            this.clearAuthState(true);
+            return false;
+        }
+    }
+
+    private scheduleRefresh(expAtMs: number) {
+        if (this.refreshTimer) {
+            clearTimeout(this.refreshTimer);
+            this.refreshTimer = null;
+        }
+        const now = Date.now();
+        const refreshIn = Math.max(expAtMs - now - 5 * 60 * 1000, 30_000); // cu 5 min înainte, minim 30s
+        this.refreshTimer = setTimeout(() => {
+            this.silentRefresh();
+        }, refreshIn);
+    }
+
+    private restoreTokenFromStorage() {
+        try {
+            const raw = localStorage.getItem(this.TOKEN_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw) as { token: string; exp: number };
+            if (parsed?.token && parsed?.exp && parsed.exp > Date.now()) {
+                this.accessToken.set(parsed.token);
+                this.expiresAt.set(parsed.exp);
+                this.isLoggedIn.set(true);
+                this.reauthNeeded.set(false);
+                this.scheduleRefresh(parsed.exp);
+            } else {
+                localStorage.removeItem(this.TOKEN_KEY);
+            }
+        } catch {
+            localStorage.removeItem(this.TOKEN_KEY);
+        }
+    }
+
+    private persistToken(token: string, exp: number) {
+        localStorage.setItem(this.TOKEN_KEY, JSON.stringify({ token, exp }));
+    }
+
+    private clearAuthState(requireReauth: boolean = false) {
+        this.accessToken.set(null);
+        this.expiresAt.set(null);
+        this.isLoggedIn.set(false);
+        this.reauthNeeded.set(requireReauth);
+        localStorage.removeItem(this.TOKEN_KEY);
+        if (this.refreshTimer) {
+            clearTimeout(this.refreshTimer);
+            this.refreshTimer = null;
         }
     }
 }

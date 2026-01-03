@@ -1,16 +1,370 @@
 /* Teething component styles */
 
 .collapsible {
-	overflow: hidden;
-	transition: max-height 220ms ease, opacity 220ms ease, transform 220ms ease;
-	max-height: 999px;
+	transition: opacity 220ms ease, transform 220ms ease, max-height 220ms ease;
 	opacity: 1;
 	transform: translateY(0);
+	max-height: 9999px;
 }
 
 .collapsible.collapsed {
 	max-height: 0;
 	opacity: 0;
 	transform: translateY(-6px);
+	overflow: hidden;
 	pointer-events: none;
+}
+
+.calendar-card {
+	position: relative;
+	padding: 28px 24px;
+	border-radius: 28px;
+	background: linear-gradient(135deg, #ffffff 0%, #f6f8ff 40%, #eef5ff 100%);
+	box-shadow: 0 20px 60px rgba(63, 81, 181, 0.08);
+	border: 1px solid rgba(120, 144, 180, 0.2);
+	overflow: hidden;
+}
+
+.calendar-card::before {
+	content: "";
+	position: absolute;
+	top: -80px;
+	right: -120px;
+	width: 320px;
+	height: 320px;
+	background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15), transparent 60%);
+	filter: blur(6px);
+	z-index: 0;
+}
+
+.calendar-card__header,
+.calendar-card__legend,
+.teeth-list,
+.collapsed-hint {
+	position: relative;
+	z-index: 1;
+}
+
+.calendar-card__header {
+	display: flex;
+	justify-content: space-between;
+	gap: 18px;
+	align-items: flex-start;
+}
+
+.eyebrow {
+	font-size: 10px;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	font-weight: 800;
+	color: #6b7280;
+	margin-bottom: 6px;
+}
+
+.title {
+	font-size: 1.4rem;
+	font-weight: 900;
+	color: #0f172a;
+	margin: 0;
+}
+
+.subtitle {
+	margin: 6px 0 0;
+	color: #475569;
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+
+.header-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 12px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.chip--info {
+	background: #e0f2fe;
+	color: #0369a1;
+	border: 1px solid #bae6fd;
+}
+
+.btn-ghost {
+	padding: 8px 12px;
+	border-radius: 12px;
+	border: 1px solid #e2e8f0;
+	background: #fff;
+	color: #475569;
+	font-weight: 800;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	transition: all 160ms ease;
+}
+
+.btn-ghost:hover {
+	background: #f8fafc;
+	transform: translateY(-1px);
+}
+
+.calendar-card__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	margin: 18px 0 6px;
+}
+
+.legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #475569;
+}
+
+.legend-dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 999px;
+	display: inline-block;
+	border: 2px solid transparent;
+}
+
+.legend-dot--done { background: #22c55e; border-color: rgba(34, 197, 94, 0.25); }
+.legend-dot--soon { background: #f59e0b; border-color: rgba(245, 158, 11, 0.25); }
+.legend-dot--late { background: #ef4444; border-color: rgba(239, 68, 68, 0.25); }
+.legend-dot--pending { background: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
+
+.teeth-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 14px;
+	margin-top: 12px;
+}
+
+.tooth-card {
+	border-radius: 18px;
+	padding: 12px;
+	border: 1px solid rgba(226, 232, 240, 0.9);
+	background: #ffffff;
+	box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+	transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+	min-height: 100%;
+}
+
+.tooth-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+	border-color: rgba(99, 102, 241, 0.35);
+}
+
+.card-done { background: linear-gradient(160deg, #ecfdf3, #f0fdf4); border-color: #bbf7d0; }
+.card-soon { background: linear-gradient(160deg, #fffbeb, #fff7ed); border-color: #fcd34d; }
+.card-late { background: linear-gradient(160deg, #fef2f2, #fff1f2); border-color: #fecdd3; }
+.card-pending { background: linear-gradient(160deg, #f8fafc, #f1f5f9); border-color: #e2e8f0; }
+
+.tooth-card__row {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	background: transparent;
+	border: none;
+	padding: 0;
+	text-align: left;
+	cursor: pointer;
+}
+
+.tooth-card__leading { display: flex; align-items: center; gap: 10px; }
+
+.tooth-check {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	border: 2px solid #e2e8f0;
+	background: #fff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 900;
+	color: transparent;
+	box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 14px rgba(0,0,0,0.06);
+	transition: all 140ms ease;
+}
+
+.tooth-check .checkmark { opacity: 0; transform: scale(0.8); transition: all 140ms ease; }
+
+.tooth-check:hover { border-color: #a5b4fc; box-shadow: 0 10px 20px rgba(99, 102, 241, 0.12); }
+
+.tooth-check--done {
+	background: linear-gradient(145deg, #22c55e, #16a34a);
+	border-color: #16a34a;
+	color: #fff;
+	box-shadow: 0 10px 20px rgba(34, 197, 94, 0.25);
+}
+
+.tooth-check--done .checkmark { opacity: 1; transform: scale(1); }
+
+.tooth-card__icon {
+	width: 52px;
+	height: 52px;
+	border-radius: 16px;
+	border: 1px solid rgba(255, 255, 255, 0.8);
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 20px rgba(0, 0, 0, 0.06);
+	font-size: 24px;
+}
+
+.tooth-card__body { min-width: 0; }
+
+.tooth-card__title-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+}
+
+.tooth-card__name {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 900;
+	color: #0f172a;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.tooth-card__meta {
+	margin: 4px 0 0;
+	font-size: 12px;
+	font-weight: 700;
+	color: #475569;
+}
+
+.tooth-card__emerged {
+	margin: 2px 0 0;
+	font-size: 12px;
+	font-weight: 800;
+	color: #15803d;
+}
+
+.status-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 900;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.status-pill--done { background: #22c55e; color: #ffffff; box-shadow: 0 6px 14px rgba(34, 197, 94, 0.25); }
+.status-pill--soon { background: #f59e0b; color: #fff7ed; box-shadow: 0 6px 14px rgba(245, 158, 11, 0.25); }
+.status-pill--late { background: #ef4444; color: #fff1f2; box-shadow: 0 6px 14px rgba(239, 68, 68, 0.25); }
+.status-pill--pending { background: #e2e8f0; color: #0f172a; }
+
+.tooth-card__chevron {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, 0.7);
+	background: rgba(255, 255, 255, 0.85);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #475569;
+	font-weight: 900;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+	transition: transform 160ms ease;
+}
+
+.tooth-card__chevron span { display: inline-block; transition: transform 160ms ease; }
+.tooth-card__chevron span.rotate { transform: rotate(180deg); }
+
+.tooth-details {
+	margin-top: 12px;
+	padding: 12px 0 0;
+	border-top: 1px solid rgba(148, 163, 184, 0.3);
+	font-size: 0.95rem;
+	color: #334155;
+	line-height: 1.5;
+}
+
+.detail-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 6px 0;
+	flex-wrap: wrap;
+}
+
+.detail-label {
+	font-weight: 800;
+	color: #475569;
+}
+
+.detail-value {
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.detail-value--success { color: #15803d; }
+
+.detail-hint {
+	margin: 6px 0;
+	font-size: 12px;
+	color: #64748b;
+	font-weight: 600;
+}
+
+.detail-note {
+	margin-top: 6px;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	font-size: 13px;
+	font-weight: 700;
+	color: #334155;
+}
+
+.collapsed-hint {
+	margin-top: 14px;
+	padding: 14px 16px;
+	border-radius: 16px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	font-size: 12px;
+	font-weight: 700;
+	color: #475569;
+}
+
+@media (max-width: 900px) {
+	.calendar-card__header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.header-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+	.tooth-card__row { grid-template-columns: auto 1fr auto; }
+}
+
+@media (max-width: 640px) {
+	.calendar-card { padding: 22px 18px; }
+	.teeth-list { grid-template-columns: 1fr; }
+	.tooth-card__row { grid-template-columns: 1fr; }
+	.tooth-card__title-row { flex-direction: column; align-items: flex-start; }
+	.tooth-card__chevron { margin-top: 6px; }
 }

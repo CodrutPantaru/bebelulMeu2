@@ -1,0 +1,164 @@
+<app-header
+  [showBack]="true"
+  backRoute="/settings"
+  title="Politică de Confidențialitate"
+  subtitle="Protecția datelor tale"
+  icon="🔐">
+</app-header>
+
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50/30 pb-20 font-sans">
+  <div class="max-w-3xl mx-auto px-6 py-8 space-y-6">
+
+    <!-- Last Updated -->
+    <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
+      <p class="text-xs font-black uppercase tracking-widest text-blue-600">Ultima actualizare</p>
+      <p class="text-sm text-blue-900">3 ianuarie 2026</p>
+    </div>
+
+    <!-- Introduction -->
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-2xl font-black text-slate-800 mb-4">Introducere</h2>
+      <p class="text-slate-700 leading-relaxed">
+        Bebelul tău este o aplicație mobilă dedicată urmăririi dezvoltării și sănătății copilului tău. Confidențialitatea și securitatea datelor tale sunt prioritatea noastră.
+      </p>
+    </div>
+
+    <!-- Data Collection -->
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-2xl font-black text-slate-800 mb-4">1. Ce date colectăm</h2>
+      <ul class="space-y-3 text-slate-700">
+        <li class="flex gap-3">
+          <span class="text-xl">📋</span>
+          <span><strong>Informații ale copilului:</strong> Nume, data nașterii, sex</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">📊</span>
+          <span><strong>Date de sănătate:</strong> Măsuratori (înălțime, greutate, circumferință cap), vaccinări, medicimente, dentiție</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">🍽️</span>
+          <span><strong>Alimentație:</strong> Alimente introduse, stoc de lapte praf și formule</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">👤</span>
+          <span><strong>Cont Google:</strong> Email, token de acces pentru Google Drive</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Data Storage -->
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-2xl font-black text-slate-800 mb-4">2. Cum sunt stocate datele</h2>
+      <div class="space-y-4 text-slate-700">
+        <div>
+          <p class="font-black text-slate-900 mb-2">🖥️ Pe dispozitivul tău:</p>
+          <p>Datele sunt stocate local în memoria dispozitivului folosind localStorage. Acestea rămân doar pe dispozitivul tău până când alegi sincronizarea.</p>
+        </div>
+        <div>
+          <p class="font-black text-slate-900 mb-2">☁️ Google Drive:</p>
+          <p>Dacă alegi sincronizarea, datele sunt criptate și stocate în appDataFolder (folder privat) al contului tău Google Drive. Doar tu ai acces la aceste date.</p>
+        </div>
+        <div>
+          <p class="font-black text-slate-900 mb-2">🔒 Criptare:</p>
+          <p>Toate transmisiile către Google Drive utilizează criptare HTTPS. Nu stocăm niciodată datele pe serverele noastre.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Access -->
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-2xl font-black text-slate-800 mb-4">3. Acces la date</h2>
+      <ul class="space-y-3 text-slate-700">
+        <li class="flex gap-3">
+          <span class="text-xl">✅</span>
+          <span>Tu ești singurul care are acces la datele tale</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">✅</span>
+          <span>Nu partajăm datele cu terți fără consimțământul tău</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">✅</span>
+          <span>Nu folosim datele pentru publicitate sau analize comportamentale</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- User Rights -->
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-2xl font-black text-slate-800 mb-4">4. Drepturile tale</h2>
+      <ul class="space-y-3 text-slate-700">
+        <li class="flex gap-3">
+          <span class="text-xl">🔍</span>
+          <span><strong>Drept la informații:</strong> Poți accesa oricând datele tale</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">✏️</span>
+          <span><strong>Drept la corecție:</strong> Poți modifica sau actualiza datele</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">🗑️</span>
+          <span><strong>Drept la ștergere:</strong> Poți șterge orice dată oricând</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">📤</span>
+          <span><strong>Drept la portabilitate:</strong> Poți descărca datele tale</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Security -->
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-2xl font-black text-slate-800 mb-4">5. Măsuri de securitate</h2>
+      <ul class="space-y-3 text-slate-700">
+        <li class="flex gap-3">
+          <span class="text-xl">🔐</span>
+          <span>HTTPS pentru toate comunicațiile</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">🛡️</span>
+          <span>OAuth 2.0 pentru autentificare Google</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">📵</span>
+          <span>Niciun token de acces nu este stocate pe serverele noastre</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-xl">🚫</span>
+          <span>Nicio cale de traccare sau analytics pe date personale</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Children Data -->
+    <div class="bg-blue-50 rounded-2xl border-2 border-blue-300 p-6">
+      <h2 class="text-2xl font-black text-blue-900 mb-4">6. Protecția datelor copiilor</h2>
+      <p class="text-blue-900 leading-relaxed">
+        Aplicația este destinată adulților care doresc să urmărească sănătatea copiilor. Nu colectăm niciodată date direct de la copii. Datele colectate sunt exclusiv pentru scopuri de management al sănătății și nu sunt partajate cu terți.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-2xl font-black text-slate-800 mb-4">7. Contact și plângeri</h2>
+      <p class="text-slate-700 mb-4">
+        Dacă ai întrebări despre această politică sau preocupări legate de confidențialitate:
+      </p>
+      <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+        <p class="text-sm text-slate-600">📧 Email: pantaru.codrut94@gmail.com</p>
+      </div>
+    </div>
+
+    <!-- Legal -->
+    <div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-6">
+      <h2 class="text-2xl font-black text-amber-900 mb-4">⚖️ Termeni și Condiții</h2>
+      <p class="text-amber-900 leading-relaxed mb-4">
+        Prin utilizarea acestei aplicații, ești de acord cu colectarea și utilizarea informațiilor conform acestei politici. Ne rezervăm dreptul de a actualiza această politică oricând. Vei fi notificat despre orice schimbări semnificative.
+      </p>
+      <p class="text-amber-900 leading-relaxed">
+        Aplicația este furnizată "ca atare", fără garanții. Nu suntem responsabili pentru deciziile medicale bazate pe datele din aplicație. Consultă întotdeauna un medic pentru diagnostic și tratament.
+      </p>
+    </div>
+
+  </div>
+</div>
