@@ -1,12 +1,14 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { SupabaseService } from './supabase.service';
+import { StorageService } from './storage.service';
 import { Session } from '@supabase/supabase-js';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private supabase = inject(SupabaseService).getClient();
   private router = inject(Router);
+  private storage = inject(StorageService);
 
   session = signal<Session | null>(null);
   loading = signal<boolean>(true);
@@ -151,6 +153,7 @@ export class AuthService {
     const { error } = await this.supabase.auth.signOut();
     if (error) throw error;
     this.session.set(null);
+    this.storage.setActiveChild(null);
   }
 
   async refreshSession() {
