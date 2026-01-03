@@ -188,6 +188,10 @@
               </button>
 
               <div class="tooth-details collapsible" [class.collapsed]="expandedToothId() !== item.tooth.id">
+                <div class="flex items-center justify-between mb-4">
+                  <h4 class="font-black text-slate-800">Detalii</h4>
+                  <button type="button" (click)="toggleAccordion(item.tooth.id)" class="w-8 h-8 flex items-center justify-center hover:bg-slate-100 rounded-lg transition text-slate-600">✕</button>
+                </div>
                 <div class="detail-row">
                   <span class="detail-label">Descriere</span>
                   <span class="detail-value">{{ getToothDescription(item.tooth) }}</span>
@@ -199,7 +203,22 @@
                 @if (item.emergedAt) {
                   <div class="detail-row">
                     <span class="detail-label">Confirmat</span>
-                    <span class="detail-value detail-value--success">{{ item.emergedAt | date:'dd MMM yyyy' }}</span>
+                    @if (editingDateToothId() === item.tooth.id) {
+                      <div class="flex items-center gap-2">
+                        <input type="date"
+                               [value]="editingDateValue()"
+                               [max]="today()"
+                               (change)="editingDateValue.set($any($event.target).value)"
+                               class="px-3 py-1.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none text-sm">
+                        <button (click)="saveEditDate(item.tooth.id)" class="px-3 py-1.5 bg-blue-500 text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition">Salvează</button>
+                        <button (click)="cancelEditDate()" class="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300 transition">Anulează</button>
+                      </div>
+                    } @else {
+                      <div class="flex items-center gap-2">
+                        <span class="detail-value detail-value--success">{{ item.emergedAt | date:'dd MMM yyyy' }}</span>
+                        <button (click)="startEditDate(item.tooth.id, item.emergedAt)" class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded hover:bg-slate-200 transition">✏️ Editează</button>
+                      </div>
+                    }
                   </div>
                 } @else {
                   <p class="detail-hint">Apasă pe rând pentru detalii și marchează erupția din modulul de detalii.</p>

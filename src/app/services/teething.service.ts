@@ -92,6 +92,18 @@ export class TeethingService {
     this.childTeethSignal.set(updated);
   }
 
+  updateEmergedDate(childId: string, toothId: string, emergedAt: string): void {
+    const existing = this.getChildToothRecord(childId, toothId);
+    if (!existing) return;
+
+    const updated = this.childTeethSignal().map(ct =>
+      ct.id === existing.id
+        ? { ...ct, emergedAt, lastModified: new Date().toISOString() }
+        : ct
+    );
+    this.childTeethSignal.set(updated);
+  }
+
   getTeethProgress(childId: string): { emerged: number; total: number; percentage: number } {
     const childTeeth = this.childTeethSignal().filter(ct => ct.childId === childId && ct.isEmerged);
     const total = PRIMARY_TEETH.length;

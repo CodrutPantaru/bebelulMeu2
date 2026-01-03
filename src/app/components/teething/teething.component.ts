@@ -102,6 +102,8 @@ export class TeethingComponent implements OnInit {
   });
 
   expandedToothId = signal<string | null>(null);
+  editingDateToothId = signal<string | null>(null);
+  editingDateValue = signal<string>('');
   calendarCollapsed = signal<boolean>(false);
 
   constructor() {
@@ -188,6 +190,10 @@ export class TeethingComponent implements OnInit {
     return date.toLocaleDateString('ro-RO', { month: 'long', year: 'numeric' });
   }
 
+  today(): string {
+    return new Date().toISOString().split('T')[0];
+  }
+
   private addMonths(date: Date, months: number): Date {
     const d = new Date(date);
     d.setMonth(d.getMonth() + months);
@@ -205,5 +211,24 @@ export class TeethingComponent implements OnInit {
     this.expandedToothId.update(current => {
       return current === toothId ? null : toothId;
     });
+  }
+
+  startEditDate(toothId: string, currentDate: string | undefined) {
+    this.editingDateToothId.set(toothId);
+    this.editingDateValue.set(currentDate ? new Date(currentDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]);
+  }
+
+  cancelEditDate() {
+    this.editingDateToothId.set(null);
+    this.editingDateValue.set('');
+  }
+
+  saveEditDate(toothId: string) {
+    const child = this.activeChild();
+    if (!child) return;
+
+    this.teethingService.updateEmergedDate(child.id, toothId, new Date(this.editingDateValue()).toISOString());
+    this.editingDateToothId.set(null);
+    this.editingDateValue.set('');
   }
 }
