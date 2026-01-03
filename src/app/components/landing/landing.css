@@ -70,6 +70,8 @@
 	align-items: flex-end;
 	z-index: 80;
 	animation: fadeIn 160ms ease;
+	overflow-y: auto;
+	overscroll-behavior: contain;
 }
 
 .child-drawer {
@@ -81,6 +83,9 @@
 	box-shadow: 0 -18px 40px rgba(15, 23, 42, 0.16);
 	transform-origin: bottom;
 	animation: slideUp 180ms ease;
+	max-height: 70vh;
+	overflow-y: auto;
+	touch-action: pan-y;
 }
 
 .drawer-handle {
