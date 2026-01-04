@@ -19,12 +19,14 @@ export class GoogleDriveService {
     public reauthNeeded = signal<boolean>(false);
     public syncMode = signal<'sync' | 'override' | null>(null);
     public isLoadingFromDrive = signal<boolean>(false);
+    public isUploadingToDrive = signal<boolean>(false);
     public isInitialSync = signal<boolean>(false);
     private accessToken = signal<string | null>(null);
     private expiresAt = signal<number | null>(null);
     private cachedFileId = signal<string | null>(null);
     private isLoadingInProgress = false;
-    private hasLoadedOnce = false;  // Prevent loading more than once per session
+    private lastLoadTime = 0;  // Timestamp of last successful load
+    private readonly LOAD_CACHE_DURATION = 5 * 60 * 1000;  // 5 minutes
 
     // CONFIGURARE GOOGLE
     private readonly CLIENT_ID = '319311387708-4r6fbfqktsrr9stf3dpo5k1o2kmj8jpi.apps.googleusercontent.com';
@@ -105,48 +107,59 @@ export class GoogleDriveService {
         if (!this.isLoggedIn()) return;
         if (!(await this.ensureToken())) return;
 
-        console.log('[GoogleDrive] Starting sync to Drive...');
-        const fileId = await this.getFileId();
-        const headers = new HttpHeaders({ Authorization: `Bearer ${this.accessToken()}` });
+        this.isUploadingToDrive.set(true);
+        try {
+            console.log('[GoogleDrive] Starting sync to Drive...');
+            const fileId = await this.getFileId();
+            const headers = new HttpHeaders({ Authorization: `Bearer ${this.accessToken()}` });
 
-        if (fileId) {
-            // UPDATE (PATCH)
-            try {
-                console.log('[GoogleDrive] Sending PUT request to update file:', fileId);
-                await firstValueFrom(this.http.patch(`${this.UPLOAD_URL}/${fileId}?uploadType=media`, data, { headers }));
-                console.log('[GoogleDrive] Date actualizate în Google Drive!');
-            } catch (err) {
-                console.error('Eroare la update:', err);
+            if (fileId) {
+                // UPDATE (PATCH)
+                try {
+                    console.log('[GoogleDrive] Sending PUT request to update file:', fileId);
+                    await firstValueFrom(this.http.patch(`${this.UPLOAD_URL}/${fileId}?uploadType=media`, data, { headers }));
+                    console.log('[GoogleDrive] Date actualizate în Google Drive!');
+                } catch (err) {
+                    console.error('Eroare la update:', err);
+                }
+            } else {
+                // CREATE (POST Multipart)
+                const metadata = {
+                    name: this.FILE_NAME,
+                    parents: ['appDataFolder']
+                };
+
+                const formData = new FormData();
+                formData.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+                formData.append('file', new Blob([JSON.stringify(data)], { type: 'application/json' }));
+
+                try {
+                    console.log('[GoogleDrive] Sending POST request to create new file');
+                    await firstValueFrom(this.http.post(`${this.UPLOAD_URL}?uploadType=multipart`, formData, { headers }));
+                    console.log('[GoogleDrive] Fișier nou creat în Google Drive!');
+                } catch (err) {
+                    console.error('Eroare la creare fișier:', err);
+                }
             }
-        } else {
-            // CREATE (POST Multipart)
-            const metadata = {
-                name: this.FILE_NAME,
-                parents: ['appDataFolder']
-            };
-
-            const formData = new FormData();
-            formData.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
-            formData.append('file', new Blob([JSON.stringify(data)], { type: 'application/json' }));
-
-            try {
-                console.log('[GoogleDrive] Sending POST request to create new file');
-                await firstValueFrom(this.http.post(`${this.UPLOAD_URL}?uploadType=multipart`, formData, { headers }));
-                console.log('[GoogleDrive] Fișier nou creat în Google Drive!');
-            } catch (err) {
-                console.error('Eroare la creare fișier:', err);
-            }
+        } finally {
+            // Debounce the upload indicator - keep it visible for at least 500ms
+            setTimeout(() => {
+                this.isUploadingToDrive.set(false);
+            }, 500);
         }
     }
 
     /**
      * Descarcă datele din Drive (util la prima logare pe un dispozitiv nou)
-     * IMPORTANT: Aceasta ar trebui apelată DOAR UNA SINGURĂ DATĂ la prima logare!
+     * IMPORTANT: Se cache-uiesc datele timp de 5 minute, apoi pot fi reîncărcate
      */
     async loadFromDrive(): Promise<any | null> {
-        // Previne apeluri multiple - am deja datele din sesiunea curentă
-        if (this.hasLoadedOnce) {
-            console.log('[GoogleDrive] Already loaded data this session, skipping...');
+        // Verifică dacă am încărcat datele în ultimele 5 minute
+        const now = Date.now();
+        const timeSinceLastLoad = now - this.lastLoadTime;
+        
+        if (this.lastLoadTime > 0 && timeSinceLastLoad < this.LOAD_CACHE_DURATION) {
+            console.log(`[GoogleDrive] Already loaded ${Math.round(timeSinceLastLoad / 1000)}s ago, cache valid for ${Math.round((this.LOAD_CACHE_DURATION - timeSinceLastLoad) / 1000)}s more`);
             return null;
         }
 
@@ -172,7 +185,7 @@ export class GoogleDriveService {
                 this.http.get(`${this.DRIVE_URL}/${fileId}?alt=media`, { headers })
             );
             console.log('[GoogleDrive] File downloaded successfully');
-            this.hasLoadedOnce = true;  // Mark as loaded
+            this.lastLoadTime = Date.now();  // Update timestamp
             return data;
         } catch (err) {
             console.error('Eroare la descărcarea datelor:', err);
@@ -299,7 +312,7 @@ export class GoogleDriveService {
         this.reauthNeeded.set(requireReauth);
         this.cachedFileId.set(null);
         this.isLoadingInProgress = false;
-        this.hasLoadedOnce = false;  // Reset so next login can load
+        this.lastLoadTime = 0;  // Reset cache on logout
         localStorage.removeItem(this.TOKEN_KEY);
         if (this.refreshTimer) {
             clearTimeout(this.refreshTimer);

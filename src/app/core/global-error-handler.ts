@@ -26,8 +26,38 @@ export class GlobalErrorHandler implements ErrorHandler {
       this.logToExternalService(errorMessage, stack, error);
     }
 
-    // Show user-friendly error message
-    this.showUserError(error);
+    // Don't show toast for internal/code errors - only for user-facing errors
+    if (!this.isInternalError(error)) {
+      this.showUserError(error);
+    }
+  }
+
+  /**
+   * Determines if an error is internal (code-related) vs user-facing (network, auth, etc)
+   * Internal errors are logged but not shown in toast
+   */
+  private isInternalError(error: Error): boolean {
+    const message = error.message || '';
+    
+    // List of internal error patterns that shouldn't show in toast
+    const internalPatterns = [
+      'Cannot read property',
+      'Cannot set property',
+      'is not a function',
+      'is not defined',
+      'Maximum call stack',
+      'Unexpected token',
+      'JSON.parse',
+      'TypeError',
+      'ReferenceError',
+      'Uncaught',
+      'at ',  // Stack trace indicators
+      'Signal',
+      'subscri',
+      'NgZone',
+    ];
+    
+    return internalPatterns.some(pattern => message.includes(pattern));
   }
 
   private logToExternalService(message: string, stack: string, error: Error): void {
