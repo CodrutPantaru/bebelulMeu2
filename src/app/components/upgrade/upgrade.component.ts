@@ -4,11 +4,12 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { StripeService } from '../../services/stripe.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
+import { Header } from '../header/header';
 
 @Component({
   selector: 'app-upgrade',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, Header],
   templateUrl: './upgrade.component.html',
   styleUrls: ['./upgrade.component.css']
 })
@@ -24,7 +25,7 @@ export class UpgradeComponent implements OnInit {
       name: 'Lunar',
       price: 10,
       interval: 'lună',
-      priceId: 'price_1Sl9cF9Im8QQLPS5VMdANvde',
+      priceId: 'price_1SlrKD6PcxpZDP11uaCMy7ff',
       popular: false,
       savings: null,
       discount: 0
@@ -34,7 +35,7 @@ export class UpgradeComponent implements OnInit {
       name: '3 Luni',
       price: 28,
       interval: '3 luni',
-      priceId: 'price_1Sl9cF9Im8QQLPS5fA0qZLmX',
+      priceId: 'price_1SlrKD6PcxpZDP11IYYE2R2r',
       popular: true,
       savings: '7% economie',
       discount: 7
@@ -44,7 +45,7 @@ export class UpgradeComponent implements OnInit {
       name: '6 Luni',
       price: 53,
       interval: '6 luni',
-      priceId: 'price_1Sl9cF9Im8QQLPS5vdF5vyvP',
+      priceId: 'price_1SlrKD6PcxpZDP11ukg35F64',
       popular: false,
       savings: '12% economie',
       discount: 12
@@ -54,7 +55,7 @@ export class UpgradeComponent implements OnInit {
       name: 'Anual',
       price: 100,
       interval: 'an',
-      priceId: 'price_1Sl9cF9Im8QQLPS5tNn2LL6Y',
+      priceId: 'price_1SlrKD6PcxpZDP1121oX8mDb',
       popular: false,
       savings: '17% economie',
       discount: 17
@@ -64,7 +65,7 @@ export class UpgradeComponent implements OnInit {
       name: 'Permanent',
       price: 200,
       interval: 'o dată',
-      priceId: 'price_1SlCsJ9Im8QQLPS5VIPSRpfq',
+      priceId: 'price_1SlrKD6PcxpZDP11IYYE2R2r',
       popular: false,
       savings: 'Acces pe viață',
       discount: null

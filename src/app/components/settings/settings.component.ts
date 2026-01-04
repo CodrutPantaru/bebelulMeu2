@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { GoogleDriveService } from '../../services/google-drive.service';
+import { StripeService } from '../../services/stripe.service';
 import { Header } from '../header/header';
 import { APP_VERSION } from '../../version';
 
@@ -16,13 +17,18 @@ import { APP_VERSION } from '../../version';
 export class SettingsComponent {
   private auth = inject(AuthService);
   private googleDrive = inject(GoogleDriveService);
+  private stripe = inject(StripeService);
   private router = inject(Router);
 
   user = this.auth.user;
   syncMode = this.googleDrive.syncMode;
   isLoggedIn = this.googleDrive.isLoggedIn;
   reauthNeeded = this.googleDrive.reauthNeeded;
-  hasProAccess = this.auth.hasProAccess();
+  hasProAccess = this.auth.hasProAccess;
+  hasPaidPlan = this.auth.isPro; // Only paid plans, not trial
+  accessLabel = this.auth.accessLabel;
+  isTrialActive = this.auth.isTrialActive;
+  trialDaysLeft = this.auth.trialDaysLeft;
 
   showDeleteConfirm = signal(false);
   isDeleting = signal(false);
@@ -82,6 +88,15 @@ export class SettingsComponent {
         err.message || 'A apărut o eroare la ștergerea contului. Încearcă din nou.'
       );
       this.isDeleting.set(false);
+    }
+  }
+
+  async openPortal(): Promise<void> {
+    try {
+      await this.stripe.openCustomerPortal();
+    } catch (err: any) {
+      console.error('Eroare la deschiderea portalului:', err);
+      alert(err.message || 'Nu am putut deschide portalul de gestionare.');
     }
   }
 }

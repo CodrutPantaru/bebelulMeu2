@@ -59,33 +59,33 @@ export class AuthService {
     return 'inactive';
   });
 
-  isTrialActive() {
+  isTrialActive = computed(() => {
     const ends = this.trialEndsAt();
     return !!ends && ends.getTime() > Date.now();
-  }
+  });
 
-  hasUsedTrial() {
+  hasUsedTrial = computed(() => {
     const meta = this.userMeta();
     return !!(meta?.trial_ends_at || meta?.trial_status);
-  }
+  });
 
-  trialDaysLeft() {
+  trialDaysLeft = computed(() => {
     const ends = this.trialEndsAt();
     if (!ends) return null;
     const diffMs = ends.getTime() - Date.now();
     const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
     return Math.max(days, 0);
-  }
+  });
 
-  hasProAccess() {
+  hasProAccess = computed(() => {
     return this.isPro() || this.isTrialActive();
-  }
+  });
 
-  accessLabel() {
+  accessLabel = computed(() => {
     if (this.isPro()) return 'PRO';
     if (this.isTrialActive()) return 'TRIAL';
     return 'FREE';
-  }
+  });
 
   stripeCustomerId = computed(() => this.appMeta()?.stripe_customer_id ?? null);
 
