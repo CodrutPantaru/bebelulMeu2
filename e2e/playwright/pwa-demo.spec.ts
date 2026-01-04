@@ -1,173 +1,167 @@
 import { test, devices } from '@playwright/test';
-test.use({ ...devices['iPhone 12'] });
 
 test.describe('Bebelul Meu - PWA Demo Video (Mobile)', () => {
-  // Set mobile viewport for all tests in this suite
-
   test('demo video walkthrough - mobile', async ({ page, context }) => {
-    // Start video recording
     context.tracing.start({ 
       screenshots: true, 
       snapshots: true,
       sources: true 
     });
 
-    // 1. Open the app
-    await page.goto('/', { waitUntil: 'networkidle' });
+    // 1. Login
+    await page.goto('/login', { waitUntil: 'networkidle' });
     await page.waitForLoadState('domcontentloaded');
-    
-    // Pause to show landing page
-    console.log('📱 Landing Page');
-    await page.waitForTimeout(3000);
-
-    // 2. Navigate to login
-    await page.click('a:has-text("Autentificare")');
-    await page.waitForLoadState('domcontentloaded');
-    
     console.log('🔑 Login Page');
     await page.waitForTimeout(2000);
 
-    // 3. Log in as demo user
+    // Fill login form
     await page.fill('input[type="email"]', 'demo@bebelu.com');
     await page.fill('input[type="password"]', 'DemoPassword123!');
-    await page.click('button:has-text("Autentificare")');
+    await page.click('button[type="submit"]');
     
+    // After login, should redirect to / (landing page)
     await page.waitForURL('/', { waitUntil: 'networkidle' });
-    await page.waitForLoadState('domcontentloaded');
-    
-    console.log('✅ Logged In');
+    console.log('✅ Logged In - Landing Page');
     await page.waitForTimeout(2000);
 
-    // 4. Navigate to Measurements page and create a new item
-    await page.click('a[href="/measurements"]');
-    await page.waitForLoadState('domcontentloaded');
+    // 2. Check if child exists - if "Începe acum" button is visible, add a demo child
+    const noChildrenState = await page.locator('text=Bine ai venit!').isVisible().catch(() => false);
     
-    console.log('📊 Measurements Page');
-    await page.waitForTimeout(2000);
+    if (noChildrenState) {
+      console.log('👶 No children - Adding Demo Child');
+      await page.click('button:has-text("Începe acum")');
+      await page.waitForTimeout(1000);
+      
+      // Fill child form in modal
+      await page.fill('input[placeholder*="Maria"]', 'Copilul Demo');
+      
+      // Click on gender button (Băiat/Fată) - look for the button with 👦
+      await page.click('button:has-text("👦 Băiat")');
+      await page.waitForTimeout(500);
+      
+      // Fill birth date
+      await page.fill('input[type="date"]', '2023-06-15');
+      
+      // Save button
+      await page.click('button:has-text("Salvează")');
+      await page.waitForTimeout(1500);
+    }
 
-    // Click add button
-    await page.click('button:has-text("Măsurări")');
-    await page.waitForTimeout(1000);
-
-    // Select a measurement type (Height)
-    await page.click('button:has-text("Înălțime")');
-    await page.waitForTimeout(1000);
-
-    // Modal should be open - fill form
-    await page.fill('input[placeholder*="Ex: 70"]', '72');
-    await page.fill('input[type="date"]', '2024-01-04');
-    await page.fill('textarea[placeholder*="Ex: măsurare"]', 'Demo measurement for video');
-    
-    console.log('📝 Created Measurement');
+    // 3. Now we have children - click on a child card to open drawer
+    await page.locator('[role="button"]:has-text("👦")').first().click();
     await page.waitForTimeout(1500);
+    console.log('📋 Child Drawer Opened');
 
-    // Save measurement
-    await page.click('button:has-text("Salvează")');
-    await page.waitForTimeout(2000);
+    // 4. Navigate to Timeline (free access)
+    await page.click('button:has-text("Vaccinări")');
+    await page.waitForLoadState('domcontentloaded');
+    console.log('💉 Timeline/Vaccinări Page');
+    await page.waitForTimeout(2500);
 
-    // 5. Navigate to different sections to showcase app
-    // Go to Diapers
+    // 5. Go back and open drawer again for next navigation
+    await page.click('a[href="/"]');
+    await page.waitForLoadState('domcontentloaded');
+    await page.waitForTimeout(1000);
+
+    // 6. Navigate to Measurements (PRO)
+    await page.locator('[role="button"]:has-text("👦")').first().click();
+    await page.waitForTimeout(1000);
+    
+    await page.click('button:has-text("Măsurări")');
+    await page.waitForLoadState('domcontentloaded');
+    console.log('📊 Measurements Page');
+    await page.waitForTimeout(2500);
+
+    // 8. Navigate to Diapers (free, generic - via footer)
+    await page.click('a[href="/"]');
+    await page.waitForLoadState('domcontentloaded');
+    await page.waitForTimeout(1000);
+    
     await page.click('a[href="/diapers"]');
     await page.waitForLoadState('domcontentloaded');
-    
     console.log('🧷 Diapers Page');
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(2500);
 
-    // Go to Sleep tracking
-    await page.click('a[href="/sleep"]');
+    // Show Google Drive sync badge in header
+    await page.click('a[href="/"]');
     await page.waitForLoadState('domcontentloaded');
-    
-    console.log('😴 Sleep Tracking Page');
-    await page.waitForTimeout(2000);
-
-    // Go to Teething
-    await page.click('a[href="/teething"]');
-    await page.waitForLoadState('domcontentloaded');
-    
-    console.log('🦷 Teething Page');
-    await page.waitForTimeout(2000);
-
-    // Go to Development
-    await page.click('a[href="/development"]');
-    await page.waitForLoadState('domcontentloaded');
-    
-    console.log('🧠 Development Page');
-    await page.waitForTimeout(2000);
-
-    // 6. Show Google Drive sync badge
-    await page.click('.user-avatar-btn');
     await page.waitForTimeout(1000);
     
-    console.log('☁️ Google Drive Status');
+    await page.click('.user-avatar-btn');
+    await page.waitForTimeout(800);
+    console.log('☁️ Google Drive Status Visible');
     await page.waitForTimeout(2000);
 
     // Close menu
-    await page.click('body'); // Click outside to close
+    await page.click('body');
     await page.waitForTimeout(1000);
 
-    // 7. Navigate back to dashboard
-    await page.click('a[href="/"]');
-    await page.waitForLoadState('domcontentloaded');
-    
-    console.log('🏠 Dashboard');
-    await page.waitForTimeout(3000);
+    console.log('🏠 Back at Home');
+    await page.waitForTimeout(2000);
 
-    // Stop tracing and save
     await context.tracing.stop({ 
-      path: 'trace.zip' 
+      path: 'test-results/pwa-demo-walkthrough.zip' 
     });
 
     console.log('✨ Demo video recording complete!');
   });
 
-  test('quick demo - measurements and sync', async ({ page, context }) => {
-    // Mobile viewport already set via test.use()
+  test('quick demo - measurements only', async ({ page, context }) => {
+    test.use({ ...devices['iPhone 12'] });
     
-    // Start video recording for this variation
     context.tracing.start({ 
       screenshots: true, 
       snapshots: true 
     });
 
-    // Visit app
-    await page.goto('/', { waitUntil: 'networkidle' });
+    // Login
+    await page.goto('/login', { waitUntil: 'networkidle' });
     await page.waitForLoadState('domcontentloaded');
-    await page.waitForTimeout(2000);
-
-    // Go to measurements
-    await page.click('a[href="/measurements"]');
-    await page.waitForLoadState('domcontentloaded');
-    await page.waitForTimeout(2000);
-
-    // Show add measurement flow
-    await page.click('button:has-text("Măsurări")');
     await page.waitForTimeout(1500);
 
-    // Select weight
-    await page.click('button:has-text("Greutate")');
-    await page.waitForTimeout(1000);
-
-    // Fill form
-    await page.fill('input[placeholder*="Ex: 8"]', '8.5');
-    await page.fill('textarea', 'Quick demo entry');
+    await page.fill('input[type="email"]', 'demo@bebelu.com');
+    await page.fill('input[type="password"]', 'DemoPassword123!');
+    await page.click('button[type="submit"]');
     
+    await page.waitForURL('/', { waitUntil: 'networkidle' });
     await page.waitForTimeout(1500);
 
-    // Save
-    await page.click('button:has-text("Salvează")');
-    await page.waitForTimeout(2000);
+    // Add child if needed
+    const noChildrenState = await page.locator('text=Bine ai venit!').isVisible().catch(() => false);
+    
+    if (noChildrenState) {
+      console.log('👶 Adding Demo Child');
+      await page.click('button:has-text("Începe acum")');
+      await page.waitForTimeout(1000);
+      
+      await page.fill('input[placeholder*="Maria"]', 'Copilul Demo');
+      await page.click('button:has-text("👦 Băiat")');
+      await page.waitForTimeout(500);
+      await page.fill('input[type="date"]', '2023-06-15');
+      
+      await page.click('button:has-text("Salvează")');
+      await page.waitForTimeout(1500);
+    }
 
-    // Show measurements list
-    console.log('📋 Measurements List Visible');
-    await page.waitForTimeout(2000);
+    // Open child drawer and go to measurements
+    await page.locator('[role="button"]:has-text("👦")').first().click();
+    await page.waitForTimeout(1000);
+    
+    console.log('📊 Navigating to Measurements');
+    await page.click('button:has-text("Măsurări")');
+    await page.waitForLoadState('domcontentloaded');
+    await page.waitForTimeout(3000);
+
+    console.log('📈 Measurements Chart Visible');
+    await page.waitForTimeout(2500);
 
     // Go back to home
-    await page.click('button:has-text("Înapoi")');
+    await page.click('a[href="/"]');
     await page.waitForLoadState('domcontentloaded');
     await page.waitForTimeout(2000);
 
     await context.tracing.stop({ 
-      path: 'trace-measurements.zip' 
+      path: 'test-results/pwa-demo-quick.zip' 
     });
 
     console.log('✨ Quick demo recording complete!');

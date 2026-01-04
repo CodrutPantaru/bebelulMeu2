@@ -7,6 +7,7 @@ import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElem
 import { StorageService } from '../../services/storage.service';
 import { FeedingService } from '../../services/feeding.service';
 import { MeasurementService } from '../../services/measurement.service';
+import { ModalService } from '../../services/modal.service';
 import { FeedingType, recommendedDailyIntake } from '../../models/feeding.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -22,12 +23,12 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
   styleUrl: './feeding.component.css'
 })
 export class FeedingComponent implements OnInit {
-  modalOpen = signal(false);
   fullScreenChartOpen = signal(false);
   private storage = inject(StorageService);
   private feedingService = inject(FeedingService);
   private measurementService = inject(MeasurementService);
   private router = inject(Router);
+  modal = inject(ModalService);
   protected readonly Math = Math;
 
   activeChild = computed(() => this.storage.getActiveChild());
@@ -138,11 +139,11 @@ export class FeedingComponent implements OnInit {
   }
 
   openModal() {
-    this.modalOpen.set(true);
+    this.modal.openAddFeeding();
   }
 
   closeModal() {
-    this.modalOpen.set(false);
+    this.modal.closeAddFeeding();
   }
 
   toggleType(type: FeedingType) {
@@ -185,6 +186,7 @@ export class FeedingComponent implements OnInit {
     });
 
     this.resetForm();
+    this.modal.closeAddFeeding();
   }
 
   deleteFeeding(id: string) {

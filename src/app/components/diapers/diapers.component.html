@@ -130,12 +130,12 @@
   </app-page-footer>
 
   <!-- Modal Form -->
-  @if (showForm()) {
+  @if (modal.modalState().addDiaper) {
     <div class="fixed inset-0 modal-overlay flex items-center justify-center z-[9999] p-4">
       <div class="modal bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] p-8 overflow-y-auto animate-in zoom-in duration-300">
         <div class="flex items-center justify-between mb-6">
           <h2 class="text-2xl font-black text-slate-800">{{ editingId() ? 'Editează' : 'Adaugă' }} Scutece</h2>
-          <button (click)="showForm.set(false)"
+          <button (click)="modal.closeAddDiaper()"
                   class="w-10 h-10 btn btn-ghost rounded-full !p-0">
             ✕
           </button>
@@ -206,7 +206,7 @@
           <app-modal-footer 
             theme="emerald"
             (save)="save()"
-            (close)="showForm.set(false)">
+            (close)="modal.closeAddDiaper()">
           </app-modal-footer>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { VaccineService } from '../../services/vaccine.service';
 import { StorageService } from '../../services/storage.service';
+import { ModalService } from '../../services/modal.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
@@ -19,13 +20,13 @@ import { VaccineItem } from '../../models/vaccine-item.model';
 export class TimelineComponent implements OnInit {
   public vaccineService = inject(VaccineService);
   public storage = inject(StorageService);
+  public modal = inject(ModalService);
   private router = inject(Router);
 
   // Map of childId -> array of vaccine ids marked done
   doneMap = signal<Record<string, string[]>>(JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}'));
   currentFilter = signal<'toate' | 'viitoare' | 'efectuate' | any>('toate');
   selectedVaccine = signal<any | null>(null);
-  showAddVaccineModal = signal(false);
   newVaccineName = signal('');
   newVaccineDate = signal('');
   newVaccineDiseases = signal('');
@@ -198,11 +199,11 @@ export class TimelineComponent implements OnInit {
     };
 
     this.vaccineService.addOptionalVaccine(newVaccine);
-    this.showAddVaccineModal.set(false);
     this.newVaccineName.set('');
     this.newVaccineDate.set('');
     this.newVaccineDiseases.set('');
     this.newVaccineLocation.set('Medic familie');
+    this.modal.toggleAddVaccine();
   }
 
   deleteOptionalVaccine(vaccineId: string, event: Event) {

@@ -1,50 +1,248 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs';
 
 export interface ModalState {
   addChild: boolean;
   syncMode: boolean;
   selectDriveChildren: boolean;
   proSuccess: boolean;
+  addMeasurement: boolean;
+  addMedicine: boolean;
+  addFeeding: boolean;
+  addDiaper: boolean;
+  addFood: boolean;
+  addFormula: boolean;
+  addVaccine: boolean;
+  addSleep: boolean;
+  editChild: boolean;
+  deleteChild: boolean;
+  phoneNumbers: boolean;
+  editPhoneNumbers: boolean;
+  showProgressModal: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
 export class ModalService {
+  private router = inject(Router);
+  
   modalState = signal<ModalState>({
     addChild: false,
     syncMode: false,
     selectDriveChildren: false,
-    proSuccess: false
+    proSuccess: false,
+    addMeasurement: false,
+    addMedicine: false,
+    addFeeding: false,
+    addDiaper: false,
+    addFood: false,
+    addFormula: false,
+    addVaccine: false,
+    addSleep: false,
+    editChild: false,
+    deleteChild: false,
+    phoneNumbers: false,
+    editPhoneNumbers: false,
+    showProgressModal: false
   });
 
-  openAddChild() {
-    this.modalState.update(state => ({ ...state, addChild: true }));
+  constructor() {
+    // Listen to navigation events to close modals when user navigates
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        // Check if there's a modal=X param in the URL
+        const currentUrl = this.router.url;
+        const hasModalParam = currentUrl.includes('modal=');
+        
+        if (!hasModalParam) {
+          // If no modal param, close all modals
+          this.closeAllModals();
+        } else {
+          // Only the specified modal should be open
+          this.handleModalParam(currentUrl);
+        }
+      });
+
+    // Handle browser back button
+    window.addEventListener('popstate', () => {
+      this.closeAllModals();
+    });
   }
 
-  closeAddChild() {
-    this.modalState.update(state => ({ ...state, addChild: false }));
+  private handleModalParam(url: string) {
+    // Reset all modals
+    this.modalState.set({
+      addChild: false,
+      syncMode: false,
+      selectDriveChildren: false,
+      proSuccess: false,
+      addMeasurement: false,
+      addMedicine: false,
+      addFeeding: false,
+      addDiaper: false,
+      addFood: false,
+      addFormula: false,
+      addVaccine: false,
+      addSleep: false,
+      editChild: false,
+      deleteChild: false,
+      phoneNumbers: false,
+      editPhoneNumbers: false,
+      showProgressModal: false
+    });
+
+    // Open the requested modal based on URL param
+    const params = new URLSearchParams(new URL(url, window.location.origin).search);
+    const modal = params.get('modal');
+
+    if (!modal) return;
+
+    this.modalState.update(state => {
+      const updated = { ...state };
+      if (modal in updated) {
+        (updated as any)[modal] = true;
+      }
+      return updated;
+    });
   }
 
-  openSyncMode() {
-    this.modalState.update(state => ({ ...state, syncMode: true }));
+  private closeAllModals() {
+    this.modalState.set({
+      addChild: false,
+      syncMode: false,
+      selectDriveChildren: false,
+      proSuccess: false,
+      addMeasurement: false,
+      addMedicine: false,
+      addFeeding: false,
+      addDiaper: false,
+      addFood: false,
+      addFormula: false,
+      addVaccine: false,
+      addSleep: false,
+      editChild: false,
+      deleteChild: false,
+      phoneNumbers: false,
+      editPhoneNumbers: false,
+      showProgressModal: false
+    });
   }
 
-  closeSyncMode() {
-    this.modalState.update(state => ({ ...state, syncMode: false }));
+  private addModalToUrl(modalName: string) {
+    const currentUrl = new URL(window.location.href);
+    currentUrl.searchParams.set('modal', modalName);
+    window.history.pushState({ modal: modalName }, '', currentUrl.toString());
   }
 
-  openSelectDriveChildren() {
-    this.modalState.update(state => ({ ...state, selectDriveChildren: true }));
+  private removeModalFromUrl() {
+    const currentUrl = new URL(window.location.href);
+    currentUrl.searchParams.delete('modal');
+    window.history.replaceState({}, '', currentUrl.toString());
   }
 
-  closeSelectDriveChildren() {
-    this.modalState.update(state => ({ ...state, selectDriveChildren: false }));
+  private toggleModal(modalName: keyof ModalState) {
+    this.modalState.update(state => {
+      const newState = { ...state };
+      const isOpen = (newState as any)[modalName];
+      (newState as any)[modalName] = !isOpen;
+      this.toggleModalInUrl(modalName, !isOpen);
+      return newState;
+    });
   }
 
-  openProSuccess() {
-    this.modalState.update(state => ({ ...state, proSuccess: true }));
+  private openModal(modalName: keyof ModalState) {
+    this.addModalToUrl(modalName);
+    this.modalState.update(state => ({
+      ...state,
+      [modalName]: true
+    }));
   }
 
-  closeProSuccess() {
-    this.modalState.update(state => ({ ...state, proSuccess: false }));
+  private closeModal(modalName: keyof ModalState) {
+    this.removeModalFromUrl();
+    this.modalState.update(state => ({
+      ...state,
+      [modalName]: false
+    }));
   }
+
+  private toggleModalInUrl(modalName: string, isOpen: boolean) {
+    const currentUrl = new URL(window.location.href);
+    if (isOpen) {
+      currentUrl.searchParams.set('modal', modalName);
+      window.history.pushState({ modal: modalName }, '', currentUrl.toString());
+    } else {
+      currentUrl.searchParams.delete('modal');
+      window.history.replaceState({}, '', currentUrl.toString());
+    }
+  }
+
+  // Landing modals
+  toggleAddChild() { this.toggleModal('addChild'); }
+  openAddChild() { this.openModal('addChild'); }
+  closeAddChild() { this.closeModal('addChild'); }
+
+  toggleDeleteChild() { this.toggleModal('deleteChild'); }
+  openDeleteChild() { this.openModal('deleteChild'); }
+  closeDeleteChild() { this.closeModal('deleteChild'); }
+
+  toggleEditChild() { this.toggleModal('editChild'); }
+  openEditChild() { this.openModal('editChild'); }
+  closeEditChild() { this.closeModal('editChild'); }
+
+  togglePhoneNumbers() { this.toggleModal('phoneNumbers'); }
+  openPhoneNumbers() { this.openModal('phoneNumbers'); }
+  closePhoneNumbers() { this.closeModal('phoneNumbers'); }
+
+  toggleEditPhoneNumbers() { this.toggleModal('editPhoneNumbers'); }
+  openEditPhoneNumbers() { this.openModal('editPhoneNumbers'); }
+  closeEditPhoneNumbers() { this.closeModal('editPhoneNumbers'); }
+
+  // Feature modals
+  toggleAddMeasurement() { this.toggleModal('addMeasurement'); }
+  openAddMeasurement() { this.openModal('addMeasurement'); }
+  closeAddMeasurement() { this.closeModal('addMeasurement'); }
+
+  toggleAddMedicine() { this.toggleModal('addMedicine'); }
+  openAddMedicine() { this.openModal('addMedicine'); }
+  closeAddMedicine() { this.closeModal('addMedicine'); }
+
+  toggleAddFeeding() { this.toggleModal('addFeeding'); }
+  openAddFeeding() { this.openModal('addFeeding'); }
+  closeAddFeeding() { this.closeModal('addFeeding'); }
+
+  toggleAddDiaper() { this.toggleModal('addDiaper'); }
+  openAddDiaper() { this.openModal('addDiaper'); }
+  closeAddDiaper() { this.closeModal('addDiaper'); }
+
+  toggleAddFood() { this.toggleModal('addFood'); }
+  openAddFood() { this.openModal('addFood'); }
+  closeAddFood() { this.closeModal('addFood'); }
+
+  toggleAddFormula() { this.toggleModal('addFormula'); }
+  openAddFormula() { this.openModal('addFormula'); }
+  closeAddFormula() { this.closeModal('addFormula'); }
+
+  toggleAddVaccine() { this.toggleModal('addVaccine'); }
+  openAddVaccine() { this.openModal('addVaccine'); }
+  closeAddVaccine() { this.closeModal('addVaccine'); }
+
+  toggleAddSleep() { this.toggleModal('addSleep'); }
+  openAddSleep() { this.openModal('addSleep'); }
+  closeAddSleep() { this.closeModal('addSleep'); }
+
+  // App-level modals
+  openSyncMode() { this.openModal('syncMode'); }
+  closeSyncMode() { this.closeModal('syncMode'); }
+
+  openSelectDriveChildren() { this.openModal('selectDriveChildren'); }
+  closeSelectDriveChildren() { this.closeModal('selectDriveChildren'); }
+
+  openProSuccess() { this.openModal('proSuccess'); }
+  closeProSuccess() { this.closeModal('proSuccess'); }
+
+  toggleShowProgressModal() { this.toggleModal('showProgressModal'); }
+  openShowProgressModal() { this.openModal('showProgressModal'); }
+  closeShowProgressModal() { this.closeModal('showProgressModal'); }
 }

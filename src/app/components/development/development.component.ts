@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
 import { DevelopmentService } from '../../services/development.service';
+import { ModalService } from '../../services/modal.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { DEVELOPMENT_PRODUCTS, MILESTONES } from '../../models/development.model';
@@ -36,6 +37,7 @@ export class DevelopmentComponent implements OnInit {
   private storage = inject(StorageService);
   private developmentService = inject(DevelopmentService);
   private router = inject(Router);
+  modal = inject(ModalService);
 
   activeChild = computed(() => this.storage.getActiveChild());
   childMilestones = computed(() => {
@@ -48,7 +50,6 @@ export class DevelopmentComponent implements OnInit {
   expandedMilestoneId = signal<string | null>(null);
   editingNotesId = signal<string | null>(null);
   editingNotesValue = signal<string>('');
-  showProgressModal = signal<boolean>(false);
 
   ageRanges = AGE_RANGES;
   products = DEVELOPMENT_PRODUCTS;
@@ -182,7 +183,7 @@ export class DevelopmentComponent implements OnInit {
   }
 
   toggleProgressModal(): void {
-    this.showProgressModal.update(current => !current);
+    this.modal.toggleShowProgressModal();
   }
 
   getAffiliateLink(searchQuery: string): string {

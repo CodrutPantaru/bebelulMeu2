@@ -219,16 +219,16 @@
   }
 
   <!-- Add Vaccine Modal -->
-  @if (showAddVaccineModal()) {
+  @if (modal.modalState().addVaccine) {
     <div class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
-         (click)="showAddVaccineModal.set(false)">
+         (click)="modal.toggleAddVaccine()">
       
       <div class="bg-white w-full max-w-md rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300"
            (click)="$event.stopPropagation()">
         
         <div class="flex items-center justify-between mb-6">
           <h3 class="text-2xl font-black text-slate-800">Vaccin Opțional</h3>
-          <button (click)="showAddVaccineModal.set(false)" 
+          <button (click)="modal.toggleAddVaccine()" 
                   class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
             ✕
           </button>
@@ -279,7 +279,7 @@
           theme="purple"
           saveLabel="Salvează"
           (save)="addOptionalVaccine()"
-          (close)="showAddVaccineModal.set(false)">
+          (close)="modal.toggleAddVaccine()">
         </app-modal-footer>
       </div>
     </div>
@@ -353,7 +353,7 @@
     backLabel="Înapoi" 
     addLabel="Vaccinări" 
     buttonColor="purple"
-    [hidden]="showAddVaccineModal() || selectedVaccine()"
-    (add)="showAddVaccineModal.set(true)">
+    [hidden]="modal.modalState().addVaccine || selectedVaccine()"
+    (add)="modal.toggleAddVaccine()">
   </app-page-footer>
 </div>

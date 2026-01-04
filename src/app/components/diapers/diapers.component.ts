@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -7,6 +7,7 @@ import { StorageService } from '../../services/storage.service';
 import { DiaperService } from '../../services/diaper.service';
 import { ToastService } from '../../services/toast.service';
 import { MeasurementService } from '../../services/measurement.service';
+import { ModalService } from '../../services/modal.service';
 import { Diaper, DiaperSize, DiaperBrand, DIAPER_SIZES, DIAPER_BRANDS, DiaperStatus } from '../../models/diaper.model';
 import { buildAffiliateLink } from '../../config/affiliate.config';
 import { Header } from '../header/header';
@@ -22,12 +23,11 @@ import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 })
 export class DiapersComponent implements OnInit {
   
-  constructor(
-    private storageService: StorageService,
-    private diaperService: DiaperService,
-    private measurementService: MeasurementService,
-    private router: Router
-  ) {}
+  private storageService = inject(StorageService);
+  private diaperService = inject(DiaperService);
+  private measurementService = inject(MeasurementService);
+  private router = inject(Router);
+  modal = inject(ModalService);
 
   activeChild = computed(() => this.storageService.getActiveChild());
   diapers = computed(() => {
@@ -35,7 +35,6 @@ export class DiapersComponent implements OnInit {
     return this.diaperService.allDiapers();
   });
 
-  showForm = signal(false);
   editingId = signal<string | null>(null);
 
   diaper_sizes = DIAPER_SIZES;
@@ -199,11 +198,12 @@ export class DiapersComponent implements OnInit {
         avgDailyUsage: diaper.avgDailyUsage.toString(),
         notes: diaper.notes || ''
       });
+      this.modal.openAddDiaper();
     } else {
       this.editingId.set(null);
       this.resetForm();
+      this.modal.toggleAddDiaper();
     }
-    this.showForm.update(v => !v);
   }
 
   resetForm(): void {
@@ -252,7 +252,7 @@ export class DiapersComponent implements OnInit {
     }
 
     this.resetForm();
-    this.showForm.set(false);
+    this.modal.closeAddDiaper();
   }
 
   delete(id: string): void {

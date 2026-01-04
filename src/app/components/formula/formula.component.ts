@@ -3,6 +3,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { FormulaService } from '../../services/formula.service';
+import { ModalService } from '../../services/modal.service';
 import { FormulaStock } from '../../models/formula.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -18,6 +19,7 @@ import { buildAffiliateLink } from '../../config/affiliate.config';
 })
 export class FormulaComponent implements OnInit {
   private formulaService = inject(FormulaService);
+  modal = inject(ModalService);
   protected readonly Infinity = Infinity;
 
   private readonly defaultDailyMl = 750;
@@ -26,7 +28,6 @@ export class FormulaComponent implements OnInit {
 
   formulas = computed(() => this.formulaService.allFormula());
 
-  showForm = signal(false);
   editingId = signal<string | null>(null);
 
   form = signal({
@@ -59,6 +60,7 @@ export class FormulaComponent implements OnInit {
 
   toggleForm(item?: FormulaStock) {
     if (item) {
+      // Edit mode - load existing item
       this.editingId.set(item.id);
       this.form.set({
         brand: item.brand,
@@ -71,10 +73,11 @@ export class FormulaComponent implements OnInit {
         notes: item.notes || ''
       });
     } else {
+      // Toggle add mode or close
       this.editingId.set(null);
       this.resetForm();
     }
-    this.showForm.update(v => !v);
+    this.modal.toggleAddFormula();
   }
 
   resetForm() {
@@ -122,7 +125,9 @@ export class FormulaComponent implements OnInit {
     } else {
       this.formulaService.addFormula(payload);
     }
-    this.toggleForm();
+    this.editingId.set(null);
+    this.resetForm();
+    this.modal.toggleAddFormula();
   }
 
   delete(id: string) {

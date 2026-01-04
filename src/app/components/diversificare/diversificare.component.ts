@@ -7,6 +7,7 @@ import { StorageService } from '../../services/storage.service';
 import { DiversificareService } from '../../services/diversificare.service';
 import { ToastService } from '../../services/toast.service';
 import { MeasurementService } from '../../services/measurement.service';
+import { ModalService } from '../../services/modal.service';
 import { FoodItem, FoodStage, FOOD_STAGES, FOOD_CATEGORIES, RECOMMENDED_FOODS } from '../../models/diversificare.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -32,6 +33,7 @@ export class DiversificareComponent implements OnInit {
   private diversificareService = inject(DiversificareService);
   private measurementService = inject(MeasurementService);
   private router = inject(Router);
+  modal = inject(ModalService);
 
   activeChild = computed(() => this.storageService.getActiveChild());
   
@@ -41,7 +43,6 @@ export class DiversificareComponent implements OnInit {
     return this.diversificareService.getFoodsByChild(child.id)();
   });
 
-  showForm = signal(false);
   editingId = signal<string | null>(null);
 
   form = signal<FormState>({
@@ -168,7 +169,7 @@ export class DiversificareComponent implements OnInit {
         notes: ''
       });
     }
-    this.showForm.update(v => !v);
+    this.modal.toggleAddFood();
   }
 
   onFormChange(field: keyof FormState, value: any): void {
@@ -214,7 +215,7 @@ export class DiversificareComponent implements OnInit {
       );
     }
 
-    this.showForm.set(false);
+    this.modal.closeAddFood();
     this.editingId.set(null);
   }
 

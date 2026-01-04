@@ -33,14 +33,6 @@
 
     <!-- Right: Actions -->
     <div class="actions flex items-center gap-2">
-      <!-- Install PWA Button -->
-      <button *ngIf="pwa.canInstall() && !pwa.isInstalled()" 
-              class="btn btn-ghost flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-black shadow-lg hover:shadow-xl shadow-cyan-400/30 hover:shadow-cyan-500/40 transition-all hover:-translate-y-1 active:scale-95" 
-              (click)="pwa.installPwa()">
-        <span class="text-lg">📱</span>
-        Instalează
-      </button>
-
       <!-- Profile menu trigger -->
       <div class="relative">
         <button class="user-avatar-btn w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-purple-700 text-white shadow-xl shadow-purple-400/40 flex items-center justify-center font-black text-sm hover:shadow-2xl hover:shadow-purple-500/50 hover:scale-110 active:scale-95 transition-all" (click)="toggleMenu()">

@@ -13,6 +13,7 @@ import { SleepService } from "../../services/sleep.service";
 import { Header } from "../header/header";
 import { AuthService } from "../../services/auth.service";
 import { ToastService } from "../../services/toast.service";
+import { ModalService } from "../../services/modal.service";
 import { DemoDataService } from "../../services/demo-data.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
 
@@ -34,16 +35,12 @@ export class LandingComponent implements OnInit {
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
   auth = inject(AuthService);
+  modal = inject(ModalService);
 
   babyName = '';
   birthDate = '';
   babySex: 'male' | 'female' = 'male';
-  showAddChildModal = signal(false);
-  showDeleteChildModal = signal(false);
   showChildDrawer = signal(false);
-  showPhoneNumbersModal = signal(false);
-  showEditNumbersModal = signal(false);
-  showEditChildNameModal = signal(false);
   selectedChildId = signal<string | null>(null);
   childPendingDelete = signal<Child | null>(null);
   childEditingName = signal<Child | null>(null);
@@ -172,7 +169,7 @@ export class LandingComponent implements OnInit {
       this.babyName = '';
       this.birthDate = '';
       this.babySex = 'male';
-      this.showAddChildModal.set(false);
+      this.modal.closeAddChild();
       // No automatic redirect - user stays on landing page to choose action
     }
   }
@@ -180,7 +177,7 @@ export class LandingComponent implements OnInit {
   openDeleteChild(child: Child, event?: Event) {
     event?.stopPropagation();
     this.childPendingDelete.set(child);
-    this.showDeleteChildModal.set(true);
+    this.modal.openDeleteChild();
   }
 
   confirmDeleteChild() {
@@ -190,14 +187,14 @@ export class LandingComponent implements OnInit {
     if (this.selectedChildId() === child.id) {
       this.selectedChildId.set(null);
     }
-    this.showDeleteChildModal.set(false);
+    this.modal.closeDeleteChild();
     this.showChildDrawer.set(false);
     this.childPendingDelete.set(null);
   }
 
   cancelDelete() {
     this.childPendingDelete.set(null);
-    this.showDeleteChildModal.set(false);
+    this.modal.closeDeleteChild();
   }
 
   closeChildDrawer() {
@@ -346,13 +343,13 @@ export class LandingComponent implements OnInit {
 
   // Useful Numbers Management
   openEditNumbersModal() {
-    this.showPhoneNumbersModal.set(false);
-    this.showEditNumbersModal.set(true);
+    this.modal.closePhoneNumbers();
+    this.modal.openEditPhoneNumbers();
     this.resetNumberForm();
   }
 
   closeEditNumbersModal() {
-    this.showEditNumbersModal.set(false);
+    this.modal.closeEditPhoneNumbers();
     this.editingNumber.set(null);
     this.resetNumberForm();
   }
@@ -457,7 +454,7 @@ export class LandingComponent implements OnInit {
     this.childEditingName.set(child);
     this.editChildNameValue = child.name;
     this.editChildBirthDate = child.birthDate;
-    this.showEditChildNameModal.set(true);
+    this.modal.openEditChild();
   }
 
   saveChildName() {
@@ -472,14 +469,14 @@ export class LandingComponent implements OnInit {
       birthDate: this.editChildBirthDate.trim()
     });
 
-    this.showEditChildNameModal.set(false);
+    this.modal.closeEditChild();
     this.childEditingName.set(null);
     this.editChildNameValue = '';
     this.editChildBirthDate = '';
   }
 
   closeEditChildNameModal() {
-    this.showEditChildNameModal.set(false);
+    this.modal.closeEditChild();
     this.childEditingName.set(null);
     this.editChildNameValue = '';
     this.editChildBirthDate = '';

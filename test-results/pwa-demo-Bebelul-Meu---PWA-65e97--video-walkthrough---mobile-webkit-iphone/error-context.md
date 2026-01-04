@@ -1,0 +1,75 @@
+# Page snapshot
+
+```yaml
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic "Bebelul" [ref=e5]:
+      - generic [ref=e7]:
+        - generic [ref=e8]:
+          - img "Logo" [ref=e10]
+          - generic [ref=e12]: Bebelul Meu
+        - generic [ref=e14]:
+          - button "D" [ref=e15]:
+            - generic [ref=e16]: D
+          - generic [ref=e18]:
+            - generic [ref=e19]:
+              - generic [ref=e20]: D
+              - generic [ref=e21]:
+                - generic [ref=e22]: demo@bebelu.com
+                - generic [ref=e23]:
+                  - generic [ref=e24]: Profil
+                  - generic [ref=e26]: PRO
+            - generic [ref=e27]:
+              - button "🚪 Deconectare" [ref=e28]:
+                - generic [ref=e29]: 🚪
+                - generic [ref=e30]: Deconectare
+              - link "⚙️ Setări" [ref=e32]:
+                - /url: /settings
+                - generic [ref=e33]: ⚙️
+                - generic [ref=e34]: Setări
+              - button "Conectează Google Drive" [ref=e36]:
+                - img [ref=e37]
+                - generic [ref=e42]: Conectează Google Drive
+    - generic [ref=e43]:
+      - generic [ref=e46]:
+        - generic [ref=e48]:
+          - generic [ref=e49]:
+            - heading "Bebelul Meu" [level=1] [ref=e50]
+            - paragraph [ref=e51]: Urmărește dezvoltarea, sănătatea și progresul zilnic al copilului tău într-un singur loc.
+          - button "📞 Numere Utile" [ref=e52] [cursor=pointer]:
+            - generic [ref=e53]: 📞
+            - generic [ref=e54]: Numere Utile
+        - generic [ref=e55]:
+          - generic [ref=e56]:
+            - generic [ref=e57]:
+              - heading "Copiii tăi" [level=2] [ref=e59]
+              - generic [ref=e60]: 1 profil
+            - button "Adaugă copil" [ref=e61]:
+              - img [ref=e62]
+          - button "Copilul Demo 📅 15 iunie 2023 👦 ✅ Gata pentru diversificare! 😴 Începe tracking somn" [ref=e65] [cursor=pointer]:
+            - generic [ref=e66]:
+              - generic [ref=e67]:
+                - heading "Copilul Demo" [level=3] [ref=e68]
+                - paragraph [ref=e69]: 📅 15 iunie 2023
+              - generic [ref=e70]: 👦
+            - paragraph [ref=e73]:
+              - generic [ref=e74]: ✅
+              - generic [ref=e75]: Gata pentru diversificare!
+            - button "😴 Începe tracking somn" [ref=e77]:
+              - generic [ref=e78]:
+                - generic [ref=e79]: 😴
+                - generic [ref=e80]: Începe tracking somn
+      - generic [ref=e83]:
+        - link "Med Cabinet" [ref=e85]:
+          - /url: /meds
+          - img [ref=e86]
+          - generic [ref=e91]: Med Cabinet
+        - link "Scutece" [ref=e93]:
+          - /url: /diapers
+          - img [ref=e94]
+          - generic [ref=e100]: Scutece
+        - link "Lapte praf" [ref=e102]:
+          - /url: /formula
+          - img [ref=e103]
+          - generic [ref=e109]: Lapte praf
+```

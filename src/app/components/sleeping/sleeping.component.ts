@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
 import { SleepService } from '../../services/sleep.service';
+import { ModalService } from '../../services/modal.service';
 import { SleepEntry, getRecommendedSleep, SLEEP_QUALITY_LABELS } from '../../models/sleep.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -24,6 +25,7 @@ export class SleepingComponent implements OnInit {
   private storage = inject(StorageService);
   private sleepService = inject(SleepService);
   private router = inject(Router);
+  modal = inject(ModalService);
 
   activeChild = computed(() => this.storage.getActiveChild());
   sleepEntries = computed(() => {
@@ -32,7 +34,6 @@ export class SleepingComponent implements OnInit {
     return this.sleepService.getSleepByChild(child.id)();
   });
 
-  modalOpen = signal(false);
   editingId = signal<string | null>(null);
   fullScreenChartOpen = signal(false);
 
@@ -138,11 +139,11 @@ export class SleepingComponent implements OnInit {
       quality: 'good',
       notes: ''
     });
-    this.modalOpen.set(true);
+    this.modal.openAddSleep();
   }
 
   closeModal(): void {
-    this.modalOpen.set(false);
+    this.modal.closeAddSleep();
     this.editingId.set(null);
   }
 
@@ -174,7 +175,7 @@ export class SleepingComponent implements OnInit {
       quality: (entry.quality || 'good') as 'excellent' | 'good' | 'fair' | 'poor',
       notes: entry.notes || ''
     });
-    this.modalOpen.set(true);
+    this.modal.openAddSleep();
   }
 
   updateSleep(): void {

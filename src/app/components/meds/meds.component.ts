@@ -3,6 +3,7 @@ import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { MedicineService } from '../../services/medicine.service';
+import { ModalService } from '../../services/modal.service';
 import { Medicine } from '../../models/medicine.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -26,6 +27,7 @@ type FormState = {
 })
 export class MedsComponent {
   private meds = inject(MedicineService);
+  modal = inject(ModalService);
 
   private readonly defaultForm: FormState = {
     name: '',
@@ -35,8 +37,6 @@ export class MedsComponent {
     shelfLifeDays: 30,
     notes: ''
   };
-
-  showForm = signal(false);
   editingId = signal<string | null>(null);
   form = signal<FormState>({ ...this.defaultForm });
 
@@ -68,11 +68,11 @@ export class MedsComponent {
         shelfLifeDays: editMed.shelfLifeDays,
         notes: editMed.notes || ''
       });
-      this.showForm.set(true);
+      this.modal.openAddMedicine();
     } else {
       this.editingId.set(null);
       this.form.set({ ...this.defaultForm, openedAt: new Date().toISOString().split('T')[0] });
-      this.showForm.update(v => !v);
+      this.modal.toggleAddMedicine();
     }
   }
 
@@ -100,7 +100,7 @@ export class MedsComponent {
       });
     }
 
-    this.showForm.set(false);
+    this.modal.closeAddMedicine();
     this.editingId.set(null);
     this.form.set({ ...this.defaultForm, openedAt: new Date().toISOString().split('T')[0] });
   }

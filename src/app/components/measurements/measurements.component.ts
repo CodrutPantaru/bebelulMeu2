@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -27,21 +27,15 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 })
 export class MeasurementsComponent implements OnInit {
   
-  constructor(
-    private storageService: StorageService,
-    private measurementService: MeasurementService,
-    private modalService: ModalService,
-    private whoService: WHOPercentileService,
-    private router: Router
-  ) {}
+  private storageService = inject(StorageService);
+  private measurementService = inject(MeasurementService);
+  modal = inject(ModalService);
+  private whoService = inject(WHOPercentileService);
+  private router = inject(Router);
 
   activeChild = computed(() => this.storageService.getActiveChild());
   measurements = computed(() => this.measurementService.getAllMeasurements());
   
-  selectedType = signal<'height' | 'weight' | 'headCircumference'>('height');
-  showAddForm = signal(false);
-  modalOpen = signal(false);
-  showTypeMenu = signal(false);
   fullScreenChartOpen = signal(false);
 
   maxMonths = computed(() => {
@@ -85,9 +79,9 @@ export class MeasurementsComponent implements OnInit {
     if (maxMonths === 0) return [];
 
     const measurements = this.measurementService
-      .getMeasurementsByType(child.id, this.selectedType())();
+      .getMeasurementsByType(child.id, this.formData().type)();
 
-    const whoCurves = this.buildWhoSeries(maxMonths, this.selectedType(), child.sex);
+    const whoCurves = this.buildWhoSeries(maxMonths, this.formData().type, child.sex);
     const childSeries = this.buildChildSeries(maxMonths, measurements);
 
     const datasets: any[] = [
@@ -125,7 +119,7 @@ export class MeasurementsComponent implements OnInit {
 
     if (measurements.length > 0) {
       datasets.unshift({
-        label: this.getCategoryLabel(this.selectedType()),
+        label: this.getCategoryLabel(this.formData().type),
         data: childSeries,
         borderColor: 'rgb(59, 130, 246)',
         backgroundColor: 'rgba(59, 130, 246, 0.12)',
@@ -187,18 +181,15 @@ export class MeasurementsComponent implements OnInit {
   }
 
   toggleAddForm(): void {
-    // Deprecated inline form toggle — open modal instead
-    this.modalOpen.update(v => !v);
-    if (this.modalOpen()) {
-      this.formData.update(current => ({ ...current, type: this.selectedType() }));
-    } else {
+    this.modal.toggleAddMeasurement();
+    if (!this.modal.modalState().addMeasurement) {
       this.resetForm();
     }
   }
 
   resetForm(): void {
     this.formData.set({
-      type: this.selectedType() ?? 'height',
+      type: 'height',
       value: '',
       date: new Date().toISOString().split('T')[0],
       notes: ''
@@ -233,26 +224,16 @@ export class MeasurementsComponent implements OnInit {
     });
 
     this.resetForm();
-    this.modalOpen.set(false);
+    this.modal.closeAddMeasurement();
   }
 
   openModal(): void {
-    this.modalOpen.set(true);
-    this.formData.update(current => ({ ...current, type: this.selectedType() }));
-  }
-
-  openTypeMenu(): void {
-    this.showTypeMenu.set(true);
-  }
-
-  selectType(type: 'height' | 'weight' | 'headCircumference'): void {
-    this.selectedType.set(type);
-    this.showTypeMenu.set(false);
-    this.openModal();
+    this.modal.openAddMeasurement();
+    this.formData.update(current => ({ ...current, type: current.type }));
   }
 
   closeModal(): void {
-    this.modalOpen.set(false);
+    this.modal.closeAddMeasurement();
   }
 
   deleteMeasurement(id: string, event: Event): void {
@@ -268,7 +249,7 @@ export class MeasurementsComponent implements OnInit {
     
     return this.measurementService
       .getMeasurementsByChild(child.id)()
-      .filter(m => m.type === this.selectedType());
+      .filter(m => m.type === this.formData().type);
   }
 
   getCategoryLabel(type: string): string {
@@ -287,7 +268,7 @@ export class MeasurementsComponent implements OnInit {
     const child = this.activeChild();
     if (!child) return false;
     return this.measurementService
-      .getMeasurementsByType(child.id, this.selectedType())()
+      .getMeasurementsByType(child.id, this.formData().type)()
       .length > 0;
   }
 
