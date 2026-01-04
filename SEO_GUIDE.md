@@ -48,7 +48,7 @@ ngOnInit() {
 ## Meta Tags by Page
 
 ### Home Page (/)
-- **Title**: Bebelul Meu - Asistent Complet Vaccinări, Măsurări & Dezvoltare
+- **Title**: Bebelul Meu -Monitorizare Dezvoltare Bebe
 - **Description**: Aplicație PWA gratuită pentru urmărirea vaccinării, măsurărilor și dezvoltării copilului. Sincronizare automată cu Google Drive. Disponibil pe telefon și desktop.
 - **Keywords**: vaccin, copil, bebeluș, calendar vaccinare, măsurări, dezvoltare, PWA, România
 

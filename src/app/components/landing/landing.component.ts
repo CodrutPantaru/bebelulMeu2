@@ -270,14 +270,6 @@ export class LandingComponent implements OnInit {
   }
 
   navigateToSleeping() {
-    if (!this.auth.user()) {
-      this.router.navigate(['/login']);
-      return;
-    }
-    if (!this.auth.hasProAccess()) {
-      this.router.navigate(['/upgrade'], { queryParams: { from: '/sleeping' } });
-      return;
-    }
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
@@ -294,15 +286,6 @@ export class LandingComponent implements OnInit {
 
   toggleSleepTracking(childId: string, event: Event): void {
     event.stopPropagation();
-    
-    if (!this.auth.user()) {
-      this.router.navigate(['/login']);
-      return;
-    }
-    if (!this.auth.hasProAccess()) {
-      this.router.navigate(['/upgrade'], { queryParams: { from: '/sleeping' } });
-      return;
-    }
 
     if (this.sleepService.isTrackingSleep(childId)) {
       // Stop tracking

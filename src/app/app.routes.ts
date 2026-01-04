@@ -27,13 +27,13 @@ export const routes: Routes = [
   { path: 'terms', component: TermsComponent },
   { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline
   { path: 'measurements', component: MeasurementsComponent, canActivate: [authGuard, proGuard] }, // Pro
-  { path: 'meds', component: MedsComponent, canActivate: [authGuard, proGuard] }, // Pro
+  { path: 'meds', component: MedsComponent }, // Free - medicine cabinet
   { path: 'diapers', component: DiapersComponent }, // Free - global diapers inventory
   { path: 'diversificare', component: DiversificareComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'feeding', component: FeedingComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'formula', component: FormulaComponent }, // Free - global formula inventory
   { path: 'teething', component: TeethingComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'development', component: DevelopmentComponent, canActivate: [authGuard, proGuard] }, // Pro
-  { path: 'sleeping', component: SleepingComponent, canActivate: [authGuard, proGuard] }, // Pro
+  { path: 'sleeping', component: SleepingComponent }, // Free - sleep tracking
   { path: '**', redirectTo: '' }
 ];

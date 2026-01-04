@@ -15,7 +15,7 @@ interface SeoMetaTags {
   providedIn: 'root'
 })
 export class SeoService {
-  private defaultTitle = 'Bebelul Meu - Asistent Vaccinări, Măsurări & Dezvoltare';
+  private defaultTitle = 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
   private defaultDescription = 'Aplicație PWA pentru urmărirea vaccinării, măsurărilor și dezvoltării copilului tău. Sincronizare cu Google Drive, grafice WHO, statistici complete.';
   private defaultImage = '/assets/icons/appIcon-512.png';
   private baseUrl = 'https://bebelulmeu.ro';
@@ -102,7 +102,7 @@ export class SeoService {
    */
   setHomePage(): void {
     this.updateMetaTags({
-      title: 'Bebelul Meu - Asistent Complet Vaccinări, Măsurări & Dezvoltare',
+      title: 'Bebelul Meu - Monitorizare Dezvoltare Bebe',
       description: 'Aplicație PWA gratuită pentru urmărirea vaccinării, măsurărilor și dezvoltării copilului. Sincronizare automată cu Google Drive. Disponibil pe telefon și desktop.',
       keywords: 'vaccin, copil, bebeluș, calendar vaccinare, măsurări, dezvoltare, PWA, România, aplicație mobil',
       type: 'website',
