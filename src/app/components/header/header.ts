@@ -19,7 +19,7 @@ import { ToastService } from '../../services/toast.service';
 })
 export class Header {
   @Input() title: string = 'Bebelul Meu';
-  @Input() subtitle: string = 'Asistent vaccinări';
+  @Input() subtitle: string = 'Monitorizare dezvoltare bebe';
   @Input() icon: string = '👶';
   @Input() logoSrc: string = 'assets/icons/appIcon-192.png';
   @Input() showBack: boolean = false;

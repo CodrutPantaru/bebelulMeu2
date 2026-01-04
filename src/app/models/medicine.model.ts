@@ -10,4 +10,6 @@ export interface Medicine {
   notes?: string;
   status: MedicineStatus;
   lastModified: string;
+  price: number; // 0 = Free
+  drMaxUrl?: string; // Afiliat link
 }

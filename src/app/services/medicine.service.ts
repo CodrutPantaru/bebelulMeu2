@@ -41,7 +41,8 @@ export class MedicineService {
       ...input,
       id: `med-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       status: 'active',
-      lastModified: now
+      lastModified: now,
+      price: input.price ?? 0
     };
     this.medicines.update(list => [...list, newMed]);
     return newMed;

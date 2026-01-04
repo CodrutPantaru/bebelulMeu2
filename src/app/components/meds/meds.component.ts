@@ -87,7 +87,8 @@ export class MedsComponent {
         dosage: f.dosage,
         openedAt: f.openedAt,
         shelfLifeDays: Number(f.shelfLifeDays),
-        notes: f.notes
+        notes: f.notes,
+        price: 0
       });
     } else {
       this.meds.addMedicine({
@@ -96,7 +97,8 @@ export class MedsComponent {
         dosage: f.dosage,
         openedAt: f.openedAt,
         shelfLifeDays: Number(f.shelfLifeDays),
-        notes: f.notes
+        notes: f.notes,
+        price: 0
       });
     }
 

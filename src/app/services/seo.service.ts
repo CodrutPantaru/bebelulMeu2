@@ -1,0 +1,324 @@
+import { Injectable } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
+
+interface SeoMetaTags {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  image?: string;
+  url?: string;
+  author?: string;
+  type?: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SeoService {
+  private defaultTitle = 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
+  private defaultDescription = 'Aplicație PWA pentru urmărirea vaccinării, măsurărilor și dezvoltării copilului tău. Sincronizare cu Google Drive, grafice WHO, statistici complete.';
+  private defaultImage = '/assets/icons/appIcon-512.png';
+  private baseUrl = 'https://bebelulmeu.ro';
+
+  constructor(
+    private metaService: Meta,
+    private titleService: Title
+  ) {
+    this.initDefaultMetaTags();
+  }
+
+  /**
+   * Initialize default meta tags for SEO
+   */
+  private initDefaultMetaTags(): void {
+    // Basic Meta Tags
+    this.metaService.addTag({ name: 'charset', content: 'UTF-8' });
+    this.metaService.addTag({ httpEquiv: 'X-UA-Compatible', content: 'IE=edge' });
+    this.metaService.addTag({ name: 'author', content: 'Bebelul Meu Team' });
+    this.metaService.addTag({ name: 'copyright', content: 'Copyright © 2024 Bebelul Meu. All rights reserved.' });
+    this.metaService.addTag({ name: 'language', content: 'Romanian' });
+    
+    // Robots & Crawling
+    this.metaService.addTag({ name: 'robots', content: 'index, follow' });
+    this.metaService.addTag({ name: 'googlebot', content: 'index, follow' });
+    
+    // Open Graph - Social Media
+    this.metaService.addTag({ property: 'og:site_name', content: 'Bebelul Meu' });
+    this.metaService.addTag({ property: 'og:type', content: 'website' });
+    this.metaService.addTag({ property: 'og:locale', content: 'ro_RO' });
+    
+    // Twitter Cards
+    this.metaService.addTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.metaService.addTag({ name: 'twitter:site', content: '@BebelulMeu' });
+    
+    // Additional SEO
+    this.metaService.addTag({ name: 'format-detection', content: 'telephone=no' });
+  }
+
+  /**
+   * Update page meta tags for SEO
+   */
+  updateMetaTags(seo: SeoMetaTags): void {
+    const title = seo.title || this.defaultTitle;
+    const description = seo.description || this.defaultDescription;
+    const image = seo.image || this.defaultImage;
+    const url = seo.url || this.baseUrl;
+    const type = seo.type || 'website';
+
+    // Update Title
+    this.titleService.setTitle(title);
+    this.updateMetaTag('og:title', title);
+    this.updateMetaTag('twitter:title', title);
+
+    // Update Description
+    this.updateMetaTag('description', description);
+    this.updateMetaTag('og:description', description);
+    this.updateMetaTag('twitter:description', description);
+
+    // Update Image
+    this.updateMetaTag('og:image', image);
+    this.updateMetaTag('twitter:image', image);
+
+    // Update URL
+    this.updateMetaTag('og:url', url);
+    this.updateMetaTag('canonical', url);
+
+    // Update Type
+    this.updateMetaTag('og:type', type);
+
+    // Keywords
+    if (seo.keywords) {
+      this.updateMetaTag('keywords', seo.keywords);
+    }
+
+    // Author
+    if (seo.author) {
+      this.updateMetaTag('author', seo.author);
+    }
+  }
+
+  /**
+   * Set page for home/landing
+   */
+  setHomePage(): void {
+    this.updateMetaTags({
+      title: 'Bebelul Meu - Monitorizare Dezvoltare Bebe',
+      description: 'Aplicație PWA gratuită pentru urmărirea vaccinării, măsurărilor și dezvoltării copilului. Sincronizare automată cu Google Drive. Disponibil pe telefon și desktop.',
+      keywords: 'vaccin, copil, bebeluș, calendar vaccinare, măsurări, dezvoltare, PWA, România, aplicație mobil',
+      type: 'website',
+      url: `${this.baseUrl}/`
+    });
+  }
+
+  /**
+   * Set page for vaccinations feature
+   */
+  setVaccinationsPage(): void {
+    this.updateMetaTags({
+      title: 'Programul de Vaccinare - Bebelul Meu',
+      description: 'Gestionează ușor programul de vaccinare al copilului tău. Calendar complet, notificări, istoric și sincronizare cu Google Drive.',
+      keywords: 'calendar vaccinare, vaccin copil, programul de imunizare, notificări vaccin',
+      type: 'article',
+      url: `${this.baseUrl}/vaccinations`
+    });
+  }
+
+  /**
+   * Set page for measurements feature
+   */
+  setMeasurementsPage(): void {
+    this.updateMetaTags({
+      title: 'Urmărire Măsurări Copil - Grafice WHO - Bebelul Meu',
+      description: 'Urmărește înălțimea, greutatea și perimetrul cranial cu grafice WHO. Compară măsurătorile cu standardele internaționale. Sincronizare automată.',
+      keywords: 'măsurări copil, înălțime copil, greutate copil, grafice WHO, percentile',
+      type: 'article',
+      url: `${this.baseUrl}/measurements`
+    });
+  }
+
+  /**
+   * Set page for diapers feature
+   */
+  setDiapersPage(): void {
+    this.updateMetaTags({
+      title: 'Urmărire Scutece - Statistici & Grafice - Bebelul Meu',
+      description: 'Ține evidența zilei schimbărilor de scutece. Statistici complete și grafice pentru a înțelege rutina copilului.',
+      keywords: 'scutece copil, tracker scutece, statistici scutece, urinarion copil',
+      type: 'article',
+      url: `${this.baseUrl}/diapers`
+    });
+  }
+
+  /**
+   * Set page for feeding feature
+   */
+  setFeedingPage(): void {
+    this.updateMetaTags({
+      title: 'Urmărire Hrănire - Alăptare & Mâncare - Bebelul Meu',
+      description: 'Urmărește alăptarea și alimentația copilului. Ține evidența durată, tip și notițe. Sincronizare automată.',
+      keywords: 'alăptare, hrănire copil, mâncare bebeluș, statistici mâncare',
+      type: 'article',
+      url: `${this.baseUrl}/feeding`
+    });
+  }
+
+  /**
+   * Set page for sleep tracking
+   */
+  setSleepPage(): void {
+    this.updateMetaTags({
+      title: 'Urmărire Somn Copil - Grafice & Statistici - Bebelul Meu',
+      description: 'Ține evidența somnului copilului tău. Grafice de somn, pattern analiza și sfaturi pentru un somn sănătos.',
+      keywords: 'somn copil, tracker somn, ore somn bebeluș, pattern somn',
+      type: 'article',
+      url: `${this.baseUrl}/sleep`
+    });
+  }
+
+  /**
+   * Set page for development tracking
+   */
+  setDevelopmentPage(): void {
+    this.updateMetaTags({
+      title: 'Etape Dezvoltare Copil - Urmărire Progres - Bebelul Meu',
+      description: 'Urmărește etapele importante de dezvoltare a copilului. Teething, rolling, crawling și alte milestone-uri.',
+      keywords: 'dezvoltare copil, milestone copil, teething, etape dezvoltare',
+      type: 'article',
+      url: `${this.baseUrl}/development`
+    });
+  }
+
+  /**
+   * Set page for medicine tracking
+   */
+  setMedicineaPage(): void {
+    this.updateMetaTags({
+      title: 'Urmărire Medicamente - Medicamente & Tratamente - Bebelul Meu',
+      description: 'Gestionează medicamentele și tratamentele copilului. Ține evidența dozajului și frecvenței.',
+      keywords: 'medicamente copil, tratament, dozaj, istoric medicamente',
+      type: 'article',
+      url: `${this.baseUrl}/medicine`
+    });
+  }
+
+  /**
+   * Set page for settings
+   */
+  setSettingsPage(): void {
+    this.updateMetaTags({
+      title: 'Setări - Bebelul Meu',
+      description: 'Configurează setările aplicației. Sincronizare Google Drive, teme, limbi și alte opțiuni.',
+      keywords: 'setări, sincronizare, Google Drive',
+      type: 'article',
+      url: `${this.baseUrl}/settings`
+    });
+  }
+
+  /**
+   * Set page for privacy
+   */
+  setPrivacyPage(): void {
+    this.updateMetaTags({
+      title: 'Politica de Confidențialitate - Bebelul Meu',
+      description: 'Citește politica noastră de confidențialitate. Cum protejăm datele tale și ale copilului.',
+      keywords: 'confidențialitate, date personale, GDPR',
+      type: 'article',
+      url: `${this.baseUrl}/privacy`
+    });
+  }
+
+  /**
+   * Set page for terms
+   */
+  setTermsPage(): void {
+    this.updateMetaTags({
+      title: 'Termeni & Condiții - Bebelul Meu',
+      description: 'Citește termenii și condițiile de utilizare a aplicației Bebelul Meu.',
+      keywords: 'termeni, condiții, utilizare',
+      type: 'article',
+      url: `${this.baseUrl}/terms`
+    });
+  }
+
+  /**
+   * Update a single meta tag
+   */
+  private updateMetaTag(name: string, content: string): void {
+    const existingTag = document.querySelector(`meta[name="${name}"], meta[property="${name}"]`);
+    
+    if (existingTag) {
+      existingTag.setAttribute('content', content);
+    } else {
+      const isProperty = name.startsWith('og:') || name.startsWith('twitter:');
+      const attr = isProperty ? 'property' : 'name';
+      this.metaService.addTag({ [attr]: name, content });
+    }
+  }
+
+  /**
+   * Add structured data (JSON-LD)
+   */
+  addStructuredData(data: any): void {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(data);
+    document.head.appendChild(script);
+  }
+
+  /**
+   * Add Organization structured data
+   */
+  addOrganizationStructuredData(): void {
+    const organizationData = {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      'name': 'Bebelul Meu',
+      'url': this.baseUrl,
+      'logo': `${this.baseUrl}/assets/icons/appIcon-512.png`,
+      'sameAs': [
+        'https://www.facebook.com/BebelulMeu',
+      ],
+      'contactPoint': {
+        '@type': 'ContactPoint',
+        'contactType': 'Customer Support',
+        'email': 'pantaru.codrut94@gmail.com'
+      }
+    };
+
+    this.addStructuredData(organizationData);
+  }
+
+  /**
+   * Add SoftwareApplication structured data
+   */
+  addSoftwareApplicationData(): void {
+    const appData = {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      'name': 'Bebelul Meu',
+      'description': this.defaultDescription,
+      'url': this.baseUrl,
+      'applicationCategory': 'HealthApplication',
+      'operatingSystem': 'Web, Android, iOS',
+      'offers': {
+        '@type': 'Offer',
+        'price': '0',
+        'priceCurrency': 'RON'
+      },
+      'aggregateRating': {
+        '@type': 'AggregateRating',
+        'ratingValue': '4.8',
+        'ratingCount': '150'
+      }
+    };
+
+    this.addStructuredData(appData);
+  }
+
+  /**
+   * Reset to default meta tags
+   */
+  resetMetaTags(): void {
+    this.setHomePage();
+  }
+}

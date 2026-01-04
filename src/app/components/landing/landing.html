@@ -134,8 +134,8 @@
   <footer class="fixed bottom-0 left-0 right-0 bg-white/97 backdrop-blur-2xl border-t border-white/40 shadow-2xl shadow-slate-900/10 z-40 footer-premium">
     <div class="max-w-6xl mx-auto px-4 py-3 overflow-x-auto">
       <div class="flex justify-around gap-2.5 min-w-max option-set">
-        <div class="relative ribbon-wrap">
-          <a routerLink="/meds" class="relative lock-target flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl hover:bg-emerald-50/80 transition-all hover:shadow-lg hover:shadow-emerald-400/30 hover:scale-105 active:scale-95" [class.locked]="!auth.hasProAccess()" (click)="handleProNav($event, '/meds')">
+        <div class="relative">
+          <a routerLink="/meds" class="relative flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl hover:bg-emerald-50/80 transition-all hover:shadow-lg hover:shadow-emerald-400/30 hover:scale-105 active:scale-95">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <!-- Left red half of capsule -->
               <ellipse cx="9" cy="12" rx="4.5" ry="6" fill="#ef4444"/>
@@ -148,9 +148,8 @@
               <!-- Highlight on right -->
               <ellipse cx="16" cy="9" rx="1.5" ry="2" fill="rgba(0,0,0,0.1)"/>
             </svg>
-            <span class="text-[9px] font-black text-emerald-800 uppercase tracking-widest">Med Cabinet</span>
+            <span class="text-[9px] font-black text-emerald-800 uppercase tracking-widest">Medicamente</span>
           </a>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
           <span *ngIf="medsExpiringSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[7px] font-black shadow">!</span>
         </div>
         <div class="relative">
@@ -245,12 +244,11 @@
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
-        <div class="relative ribbon-wrap">
-          <button (click)="navigateToSleeping()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
+        <div class="relative">
+          <button (click)="navigateToSleeping()" class="drawer-action">
             <span class="text-xl">😴</span>
             <span class="text-[10px] font-black text-indigo-800 uppercase tracking-wide">Somn</span>
           </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToDevelopment()" class="drawer-action" [class.locked]="!auth.hasProAccess()">

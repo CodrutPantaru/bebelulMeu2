@@ -187,14 +187,15 @@ export class DemoDataService {
   }
 
   private addDemoMedicine(childId: string): void {
-    // Medicament demo
+    // Medicament demo - FREE
     const medicineId = this.medicineService.addMedicine({
       name: 'Vitamina D3',
       producer: 'Generă',
       dosage: '400 IU',
       openedAt: new Date().toISOString(),
       shelfLifeDays: 1095,
-      notes: 'O picătură pe zi'
+      notes: 'O picătură pe zi',
+      price: 0
     });
   }
 
