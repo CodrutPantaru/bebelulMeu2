@@ -109,7 +109,17 @@ export class LoginComponent {
         return;
       }
 
-      await this.auth.signUp(this.email, this.password);
+      const result = await this.auth.signUp(this.email, this.password);
+      
+      // Check if account was actually created or just acknowledged
+      if (result.user?.identities?.length === 0) {
+        this.error = 'Email-ul este deja înregistrat. Te rugăm să te autentifici.';
+        this.showToast(this.error, 'error');
+        this.mode = 'login';
+        this.password = '';
+        return;
+      }
+      
       this.mode = 'login';
       this.password = '';
       this.error = '';

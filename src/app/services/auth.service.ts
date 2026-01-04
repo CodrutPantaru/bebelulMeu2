@@ -118,8 +118,22 @@ export class AuthService {
   }
 
   async signUp(email: string, password: string) {
-    const { error, data } = await this.supabase.auth.signUp({ email, password });
+    const { error, data } = await this.supabase.auth.signUp({ 
+      email, 
+      password,
+      options: {
+        emailRedirectTo: window.location.origin
+      }
+    });
+    
     if (error) throw error;
+    
+    // Supabase returns success but no session if email already exists
+    // This happens when email confirmation is required
+    if (!data.session && !data.user?.identities?.length) {
+      throw new Error('Email deja înregistrat. Autentifică-te sau recuperează parola.');
+    }
+    
     this.session.set(data.session);
     return data;
   }
