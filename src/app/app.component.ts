@@ -15,7 +15,9 @@ import { FormulaService } from './services/formula.service';
 import { SleepService } from './services/sleep.service';
 import { DevelopmentService } from './services/development.service';
 import { AuthService } from './services/auth.service';
+import { PwaService } from './services/pwa.service';
 import { ToastContainerComponent } from './components/toast-container/toast-container.component';
+import { InstallModalComponent } from './components/install-modal/install-modal.component';
 import { Child } from './models/child.model';
 import { Measurement } from './models/measurement.model';
 import { Medicine } from './models/medicine.model';
@@ -30,7 +32,7 @@ import { filter, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent],
+  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, InstallModalComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
@@ -39,6 +41,7 @@ export class AppComponent implements OnInit, OnDestroy {
   modal = inject(ModalService);
   storage = inject(StorageService);
   googleDrive = inject(GoogleDriveService);
+  pwa = inject(PwaService);
   measurementService = inject(MeasurementService);
   medicineService = inject(MedicineService);
   diaperService = inject(DiaperService);

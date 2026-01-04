@@ -1,4 +1,4 @@
-import { Injectable, ApplicationRef } from '@angular/core';
+import { Injectable, ApplicationRef, signal } from '@angular/core';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { filter, map } from 'rxjs/operators';
 import { concat, interval } from 'rxjs';
@@ -9,6 +9,7 @@ import { first } from 'rxjs/operators';
 })
 export class PwaService {
   private promptEvent: any;
+  showInstallModal = signal<boolean>(false);
 
   constructor(
     private swUpdate: SwUpdate,
@@ -16,6 +17,7 @@ export class PwaService {
   ) {
     this.checkForUpdates();
     this.setupInstallPrompt();
+    this.checkAndShowInstallPrompt();
   }
 
   // Check for updates every 6 hours
@@ -55,7 +57,19 @@ export class PwaService {
     window.addEventListener('beforeinstallprompt', (e: any) => {
       e.preventDefault();
       this.promptEvent = e;
+      // Show modal when install prompt is available
+      this.showInstallModal.set(true);
     });
+  }
+
+  // Check and show install prompt on load
+  private checkAndShowInstallPrompt() {
+    setTimeout(() => {
+      // If PWA can be installed and not already installed, show modal
+      if (this.canInstall() && !this.isInstalled()) {
+        this.showInstallModal.set(true);
+      }
+    }, 2000); // Wait 2 seconds for app to fully load
   }
 
   // Trigger install prompt

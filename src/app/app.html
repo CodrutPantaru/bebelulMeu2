@@ -5,6 +5,9 @@
 <!-- Toast Container -->
 <app-toast-container></app-toast-container>
 
+<!-- Install Modal -->
+<app-install-modal [isOpen]="pwa.showInstallModal()"></app-install-modal>
+
 <!-- Add Child Modal -->
 <div *ngIf="modal.modalState().addChild" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999]">
   <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
