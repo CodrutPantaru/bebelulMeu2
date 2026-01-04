@@ -114,6 +114,13 @@ export class AppComponent implements OnInit, OnDestroy {
   };
 
   ngOnInit() {
+    // Set default birth date to today
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    this.newBirthDate = `${year}-${month}-${day}`;
+
     // Check if user just returned from Stripe checkout
     this.checkUpgradeStatus();
 
