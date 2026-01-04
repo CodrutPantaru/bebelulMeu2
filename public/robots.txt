@@ -1,0 +1,36 @@
+# Robots.txt for Bebelul Meu
+# This file tells search engines how to crawl the website
+
+# Allow all bots
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /*.json$
+Disallow: /.*?id=
+
+# Specific crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Block bad bots
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+# Crawl delay for others (5 seconds)
+Crawl-delay: 5
+
+# Sitemap
+Sitemap: https://bebelulmeu.ro/sitemap.xml
+
+# Specify the canonical host
+Host: https://bebelulmeu.ro
