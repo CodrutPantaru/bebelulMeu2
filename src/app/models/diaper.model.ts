@@ -27,5 +27,5 @@ export const DIAPER_BRANDS: { label: string; value: DiaperBrand }[] = [
   { label: 'Pampers Premium Care', value: 'pampers-premium' },
   { label: 'Huggies', value: 'huggies' },
   { label: 'Libero', value: 'libero' },
-  { label: 'Altă brand', value: 'other' }
+  { label: 'Alt brand', value: 'other' }
 ];
