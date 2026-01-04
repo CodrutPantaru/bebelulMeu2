@@ -17,7 +17,6 @@ export class PwaService {
   ) {
     this.checkForUpdates();
     this.setupInstallPrompt();
-    this.checkAndShowInstallPrompt();
   }
 
   // Check for updates every 6 hours
@@ -60,16 +59,6 @@ export class PwaService {
       // Show modal when install prompt is available
       this.showInstallModal.set(true);
     });
-  }
-
-  // Check and show install prompt on load
-  private checkAndShowInstallPrompt() {
-    setTimeout(() => {
-      // If PWA can be installed and not already installed, show modal
-      if (this.canInstall() && !this.isInstalled()) {
-        this.showInstallModal.set(true);
-      }
-    }, 2000); // Wait 2 seconds for app to fully load
   }
 
   // Trigger install prompt
