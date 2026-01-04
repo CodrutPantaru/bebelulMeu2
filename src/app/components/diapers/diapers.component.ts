@@ -9,12 +9,13 @@ import { MeasurementService } from '../../services/measurement.service';
 import { Diaper, DiaperSize, DiaperBrand, DIAPER_SIZES, DIAPER_BRANDS, DiaperStatus } from '../../models/diaper.model';
 import { buildAffiliateLink } from '../../config/affiliate.config';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 
 @Component({
   selector: 'app-diapers',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalFooterComponent],
   templateUrl: './diapers.component.html',
   styleUrl: './diapers.component.css'
 })

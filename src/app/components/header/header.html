@@ -1,4 +1,4 @@
-<header class="sticky top-0 z-50 app-header bg-white shadow-md rounded-b-3xl p-4">
+<header class="sticky top-0 z-50 app-header bg-white/95 backdrop-blur-xl shadow-2xl rounded-b-3xl p-5 border-b border-white/20">
   <div class="header-inner max-w-6xl mx-auto flex items-center justify-between">
     <!-- Left: Brand or Back Button + Title -->
     <div class="brand flex items-center gap-3">
@@ -8,7 +8,7 @@
         </div>
       </ng-template>
       <ng-template #iconAvatar>
-        <div class="avatar w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-2xl text-white shadow">
+        <div class="avatar w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 flex items-center justify-center text-2xl text-white shadow-xl shadow-blue-400/40 hover:shadow-2xl hover:shadow-blue-500/50 transition-all">
           {{ icon }}
         </div>
       </ng-template>
@@ -35,7 +35,7 @@
     <div class="actions flex items-center gap-2">
       <!-- Install PWA Button -->
       <button *ngIf="pwa.canInstall() && !pwa.isInstalled()" 
-              class="btn btn-ghost flex items-center gap-2" 
+              class="btn btn-ghost flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-black shadow-lg hover:shadow-xl shadow-cyan-400/30 hover:shadow-cyan-500/40 transition-all hover:-translate-y-1 active:scale-95" 
               (click)="pwa.installPwa()">
         <span class="text-lg">📱</span>
         Instalează
@@ -43,7 +43,7 @@
 
       <!-- Profile menu trigger -->
       <div class="relative">
-        <button class="user-avatar-btn w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-lg shadow-blue-200 flex items-center justify-center font-black text-sm hover:shadow-xl hover:shadow-blue-300 hover:scale-105 active:scale-95 transition" (click)="toggleMenu()">
+        <button class="user-avatar-btn w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-purple-700 text-white shadow-xl shadow-purple-400/40 flex items-center justify-center font-black text-sm hover:shadow-2xl hover:shadow-purple-500/50 hover:scale-110 active:scale-95 transition-all" (click)="toggleMenu()">
           <span *ngIf="auth.user(); else anon">{{ (auth.user()?.email || '')[0]?.toUpperCase() || 'U' }}</span>
           <ng-template #anon>👤</ng-template>
         </button>
@@ -54,9 +54,9 @@
         </div>
 
         @if (menuOpen()) {
-          <div class="absolute right-0 mt-3 w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 z-50 menu-dropdown" (mouseleave)="closeMenu()">
+          <div class="absolute right-0 mt-3 w-80 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-100/50 p-5 z-50 menu-dropdown" (mouseleave)="closeMenu()">
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center text-sm font-black shadow-lg">{{ (auth.user()?.email || '')[0]?.toUpperCase() || 'U' }}</div>
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-purple-700 text-white flex items-center justify-center text-sm font-black shadow-lg shadow-purple-400/40">{{ (auth.user()?.email || '')[0]?.toUpperCase() || 'U' }}</div>
               <div class="flex-1">
                 <div class="text-sm font-black text-slate-800 truncate">{{ auth.user()?.email || 'Neautentificat' }}</div>
                 <div class="text-[11px] uppercase tracking-[0.1em] text-slate-400 flex items-center gap-2">
@@ -73,27 +73,27 @@
 
             <div class="space-y-2">
               <ng-container *ngIf="auth.isPro() && auth.planStatus() === 'active' && auth.user()">
-                <button (click)="openPortal()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 flex items-center gap-2">
+                <button (click)="openPortal()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-black text-slate-700 flex items-center gap-2 transition-all hover:translate-x-1">
                   <span class="text-lg">⚙️</span>
                   <span>Gestionează abonament</span>
                 </button>
                 <div class="h-px bg-slate-100"></div>
               </ng-container>
               <ng-container *ngIf="!auth.isPro() && auth.user()">
-                <a routerLink="/upgrade" (click)="closeMenu()" class="w-full block text-left px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white text-sm font-black shadow hover:shadow-md active:scale-95 transition flex items-center gap-2">
+                <a routerLink="/upgrade" (click)="closeMenu()" class="w-full block text-left px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-rose-500 text-white text-sm font-black shadow-lg hover:shadow-xl hover:shadow-amber-500/40 active:scale-95 transition-all hover:-translate-y-1 flex items-center gap-2">
                   <span class="text-lg">⭐</span>
                   <span>Îmbunătățește la Pro</span>
                 </a>
-                <div class="h-px bg-slate-100"></div>
+                <div class="h-px bg-slate-200/60"></div>
               </ng-container>
               <ng-container *ngIf="auth.user(); else loginItem">
-                <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 flex items-center gap-2" (click)="logout()">
+                <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-red-50/60 text-sm font-black text-slate-700 hover:text-red-600 flex items-center gap-2 transition-all hover:translate-x-1" (click)="logout()">
                   <span class="text-lg">🚪</span>
                   <span>Deconectare</span>
                 </button>
               </ng-container>
               <ng-template #loginItem>
-                <a routerLink="/login" (click)="closeMenu()" class="block px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-semibold text-blue-600 flex items-center gap-2">
+                <a routerLink="/login" (click)="closeMenu()" class="block px-3 py-2 rounded-xl hover:bg-blue-50/60 text-sm font-black text-blue-600 hover:text-blue-700 flex items-center gap-2 transition-all hover:translate-x-1">
                   <span class="text-lg">🔑</span>
                   <span>Autentificare / Creează cont</span>
                 </a>

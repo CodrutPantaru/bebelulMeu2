@@ -5,6 +5,7 @@ import { RouterModule } from '@angular/router';
 import { MedicineService } from '../../services/medicine.service';
 import { Medicine } from '../../models/medicine.model';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 
 type FormState = {
@@ -19,7 +20,7 @@ type FormState = {
 @Component({
   selector: 'app-meds',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalFooterComponent],
   templateUrl: './meds.component.html',
   styleUrls: ['./meds.component.css']
 })

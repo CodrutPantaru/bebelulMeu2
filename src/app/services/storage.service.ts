@@ -7,6 +7,7 @@ import { FoodItem, ChildDiversificare } from '../models/diversificare.model';
 import { ChildTooth } from '../models/tooth.model';
 import { FeedingEntry } from '../models/feeding.model';
 import { FormulaStock } from '../models/formula.model';
+import { UsefulNumber, DEFAULT_USEFUL_NUMBERS } from '../models/useful-number.model';
 import { GoogleDriveService } from './google-drive.service';
 import { MeasurementService } from './measurement.service';
 import { MedicineService } from './medicine.service';
@@ -209,5 +210,58 @@ export class StorageService {
 
   private generateId(): string {
     return Date.now().toString(36) + Math.random().toString(36).substr(2);
+  }
+
+  // Useful Numbers Management
+  getUsefulNumbers(): UsefulNumber[] {
+    try {
+      const stored = localStorage.getItem('useful_numbers');
+      if (stored) {
+        return JSON.parse(stored);
+      }
+      return DEFAULT_USEFUL_NUMBERS;
+    } catch (err) {
+      console.error('Failed to load useful numbers', err);
+      return DEFAULT_USEFUL_NUMBERS;
+    }
+  }
+
+  saveUsefulNumbers(numbers: UsefulNumber[]): void {
+    try {
+      localStorage.setItem('useful_numbers', JSON.stringify(numbers));
+    } catch (err) {
+      console.error('Failed to save useful numbers', err);
+    }
+  }
+
+  addUsefulNumber(number: Omit<UsefulNumber, 'id' | 'createdAt'>): UsefulNumber {
+    const newNumber: UsefulNumber = {
+      ...number,
+      id: this.generateId(),
+      createdAt: new Date().toISOString()
+    };
+    const numbers = this.getUsefulNumbers();
+    numbers.push(newNumber);
+    this.saveUsefulNumbers(numbers);
+    return newNumber;
+  }
+
+  updateUsefulNumber(id: string, updates: Partial<UsefulNumber>): void {
+    const numbers = this.getUsefulNumbers();
+    const index = numbers.findIndex(n => n.id === id);
+    if (index !== -1) {
+      numbers[index] = { ...numbers[index], ...updates };
+      this.saveUsefulNumbers(numbers);
+    }
+  }
+
+  deleteUsefulNumber(id: string): void {
+    const numbers = this.getUsefulNumbers();
+    const filtered = numbers.filter(n => n.id !== id);
+    this.saveUsefulNumbers(filtered);
+  }
+
+  resetUsefulNumbers(): void {
+    this.saveUsefulNumbers(DEFAULT_USEFUL_NUMBERS);
   }
 }

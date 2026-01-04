@@ -11,57 +11,15 @@
 
   <div class="max-w-6xl mx-auto px-6 pt-10 pb-14 relative z-10">
     <section class="hero-panel compact mb-8 md:mb-10">
-      <div class="flex flex-col gap-4 md:gap-5 md:flex-row md:items-center md:justify-between">
-        <div class="space-y-2.5 max-w-2xl">
-          <h1 class="hero-title">Rezumat copii</h1>
+      <div class="flex flex-col gap-6 md:gap-8 md:flex-row md:items-center md:justify-between">
+        <div class="space-y-2.5 max-w-2xl flex-1">
+          <h1 class="hero-title">Bebelul Meu</h1>
+          <p class="hero-sub">Urmărește dezvoltarea, sănătatea și progresul zilnic al copilului tău într-un singur loc.</p>
         </div>
-      </div>
-
-      <div class="stat-row">
-        @if (medsExpiringSoon()) {
-          <a class="aff-chip" [href]="affiliateLinks.antiInflammatory" target="_blank" rel="noopener noreferrer">
-            <div>
-              <p class="aff-label">Medicamente</p>
-              <p class="aff-sub">Cumpără</p>
-            </div>
-            <span class="aff-arrow">↗</span>
-          </a>
-        } @else {
-          <div class="stat-card mini">
-            <p class="stat-label">Medicamente</p>
-            <div class="stat-value text-emerald-600">Ok</div>
-          </div>
-        }
-
-        @if (diapersLowSoon()) {
-          <a class="aff-chip" [href]="affiliateLinks.diapers" target="_blank" rel="noopener noreferrer">
-            <div>
-              <p class="aff-label">Scutece</p>
-              <p class="aff-sub">Cumpără</p>
-            </div>
-            <span class="aff-arrow">↗</span>
-          </a>
-        } @else {
-          <div class="stat-card mini">
-            <p class="stat-label">Scutece</p>
-            <div class="stat-value text-emerald-600">Ok</div>
-          </div>
-        }
-
-        @if (formulaLowSoon()) {
-          <a class="aff-chip" [href]="affiliateLinks.formula" target="_blank" rel="noopener noreferrer">
-            <div>
-              <p class="aff-label">Lapte praf</p>
-              <p class="aff-sub">Cumpără</p>
-            </div>
-            <span class="aff-arrow">↗</span>
-          </a>
-        } @else {
-          <div class="stat-card mini">
-            <p class="stat-label">Lapte</p>
-            <div class="stat-value text-emerald-600">Ok</div>
-          </div>
-        }
+        <button type="button" class="hero-phone-btn md:flex-shrink-0" (click)="showPhoneNumbersModal.set(true)">
+          <span class="text-lg md:text-xl">📞</span>
+          <span>Numere Utile</span>
+        </button>
       </div>
     </section>
 
@@ -147,19 +105,30 @@
   </div>
 
   <!-- Footer with static actions -->
-  <footer class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-slate-200 shadow-2xl shadow-slate-200/50 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-2.5 overflow-x-auto">
+  <footer class="fixed bottom-0 left-0 right-0 bg-white/97 backdrop-blur-2xl border-t border-white/40 shadow-2xl shadow-slate-900/10 z-40 footer-premium">
+    <div class="max-w-6xl mx-auto px-4 py-3 overflow-x-auto">
       <div class="flex justify-around gap-2.5 min-w-max option-set">
         <div class="relative ribbon-wrap">
-          <a routerLink="/meds" class="relative lock-target flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-emerald-50 transition-colors" [class.locked]="!auth.hasProAccess()" (click)="handleProNav($event, '/meds')">
-            <span class="text-xl">💊</span>
-            <span class="text-[9px] font-bold text-emerald-800 uppercase tracking-wide">Med Cabinet</span>
+          <a routerLink="/meds" class="relative lock-target flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl hover:bg-emerald-50/80 transition-all hover:shadow-lg hover:shadow-emerald-400/30 hover:scale-105 active:scale-95" [class.locked]="!auth.hasProAccess()" (click)="handleProNav($event, '/meds')">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left red half of capsule -->
+              <ellipse cx="9" cy="12" rx="4.5" ry="6" fill="#ef4444"/>
+              <!-- Right white/cream half of capsule -->
+              <ellipse cx="15" cy="12" rx="4.5" ry="6" fill="#fef3c7"/>
+              <!-- Center line -->
+              <line x1="12" y1="6" x2="12" y2="18" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Highlight on left -->
+              <ellipse cx="8" cy="9" rx="1.5" ry="2" fill="rgba(255,255,255,0.4)"/>
+              <!-- Highlight on right -->
+              <ellipse cx="16" cy="9" rx="1.5" ry="2" fill="rgba(0,0,0,0.1)"/>
+            </svg>
+            <span class="text-[9px] font-black text-emerald-800 uppercase tracking-widest">Med Cabinet</span>
           </a>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
           <span *ngIf="medsExpiringSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[7px] font-black shadow">!</span>
         </div>
         <div class="relative">
-          <a routerLink="/diapers" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-green-50 transition-colors">
+          <a routerLink="/diapers" class="flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl hover:bg-green-50/80 transition-all hover:shadow-lg hover:shadow-green-400/30 hover:scale-105 active:scale-95">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M4 8C4 6.89543 4.89543 6 6 6H18C19.1046 6 20 6.89543 20 8V10C20 11.1046 19.1046 12 18 12H6C4.89543 12 4 11.1046 4 10V8Z" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
               <path d="M5 12C5 12 6 18 12 18C18 18 19 12 19 12" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/>
@@ -167,14 +136,25 @@
               <circle cx="12" cy="9" r="0.8" fill="#059669"/>
               <circle cx="16" cy="9" r="0.8" fill="#059669"/>
             </svg>
-            <span class="text-[9px] font-bold text-green-800 uppercase tracking-wide">Scutece</span>
+            <span class="text-[9px] font-black text-green-800 uppercase tracking-widest">Scutece</span>
           </a>
           <span *ngIf="diapersLowSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-amber-500 text-white text-[7px] font-black shadow">!</span>
         </div>
         <div class="relative">
-          <a routerLink="/formula" class="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl hover:bg-orange-50 transition-colors">
-            <span class="text-xl">🍼</span>
-            <span class="text-[9px] font-bold text-orange-800 uppercase tracking-wide">Lapte praf</span>
+          <a routerLink="/formula" class="flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl hover:bg-orange-50/80 transition-all hover:shadow-lg hover:shadow-orange-400/30 hover:scale-105 active:scale-95">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bottle cap -->
+              <rect x="9.5" y="2" width="5" height="2.5" rx="1" fill="#8b5a3c"/>
+              <!-- Bottle neck -->
+              <path d="M10 4.5H14C14.5523 4.5 15 4.89543 15 5.5V7H9V5.5C9 4.89543 9.44772 4.5 10 4.5Z" fill="#fff8f0" stroke="#f5d5b8" stroke-width="1"/>
+              <!-- Main bottle body -->
+              <path d="M9 7C7.89543 7 7 7.89543 7 9V18C7 20.2091 8.79086 22 11 22H13C15.2091 22 17 20.2091 17 18V9C17 7.89543 16.1046 7 15 7H9Z" fill="#fff8f0" stroke="#f5d5b8" stroke-width="1.2"/>
+              <!-- Milk/liquid inside -->
+              <path d="M9 11C9 11 8.5 15 11.5 19C14.5 15 14 11 14 11H9Z" fill="#fcd5ce"/>
+              <!-- Highlight/shine on bottle -->
+              <ellipse cx="10" cy="10" rx="1.5" ry="2.5" fill="rgba(255,255,255,0.6)"/>
+            </svg>
+            <span class="text-[9px] font-black text-orange-800 uppercase tracking-widest">Lapte praf</span>
           </a>
           <span *ngIf="formulaLowSoon()" class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-orange-500 text-white text-[7px] font-black shadow">!</span>
         </div>
@@ -185,20 +165,23 @@
   <!-- Child options drawer -->
   <div *ngIf="showChildDrawer() && selectedChild() as currentChild" class="drawer-overlay" (click)="closeChildDrawer()">
     <div class="child-drawer" (click)="$event.stopPropagation()">
-      <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100/60">
         <div>
-          <p class="text-[11px] font-black text-slate-500 uppercase tracking-[0.12em]">Opțiuni pentru</p>
-          <div class="flex items-center gap-3 mt-1">
-            <div [class]="'w-12 h-12 rounded-2xl flex items-center justify-center text-2xl ' + (currentChild.sex === 'male' ? 'bg-blue-100 text-blue-800' : 'bg-pink-100 text-pink-800')">
+          <p class="text-[11px] font-black text-slate-400 uppercase tracking-[0.12em]">Opțiuni pentru</p>
+          <div class="flex items-center gap-3 mt-2">
+            <div [class]="'w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-lg ' + (currentChild.sex === 'male' ? 'bg-gradient-to-br from-blue-100 to-blue-200 text-blue-800 shadow-blue-200/50' : 'bg-gradient-to-br from-pink-100 to-pink-200 text-pink-800 shadow-pink-200/50')">
               {{ currentChild.sex === 'male' ? '👦' : '👧' }}
             </div>
             <div>
               <h3 class="text-lg font-black text-slate-900 leading-tight">{{ currentChild.name }}</h3>
-              <p class="text-xs font-semibold text-slate-500">Născut: {{ currentChild.birthDate | date:'dd MMMM yyyy' }}</p>
+              <p class="text-xs font-black text-slate-500 uppercase tracking-wider">Născut: {{ currentChild.birthDate | date:'dd MMMM yyyy' }}</p>
             </div>
           </div>
         </div>
-        <button type="button" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" (click)="closeChildDrawer()">✕</button>
+        <div class="flex gap-2">
+          <button type="button" class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 text-blue-600 flex items-center justify-center transition font-black shadow-lg shadow-blue-200/50" (click)="startEditingChildName(currentChild)" title="Editează profil">✏️</button>
+          <button type="button" class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 text-slate-600 flex items-center justify-center transition font-black shadow-lg shadow-slate-200/50" (click)="closeChildDrawer()">✕</button>
+        </div>
       </div>
 
       <div class="drawer-handle" aria-hidden="true"></div>
@@ -213,35 +196,35 @@
             <span class="text-xl">📊</span>
             <span class="text-[10px] font-black text-purple-800 uppercase tracking-wide">Măsurări</span>
           </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToFeeding()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">🍼</span>
             <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wide">Alimentație</span>
           </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToDiversificare()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">🥕</span>
             <span class="text-[10px] font-black text-amber-800 uppercase tracking-wide">Diversificare</span>
           </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToTeething()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">🦷</span>
             <span class="text-[10px] font-black text-teal-800 uppercase tracking-wide">Dentiție</span>
           </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToDevelopment()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">🧠</span>
             <span class="text-[10px] font-black text-pink-800 uppercase tracking-wide">Dezvoltare</span>
           </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">{{ auth.user() ? 'PRO' : 'ACCES' }}</span>
+          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
         <button type="button" class="drawer-action danger col-span-3" (click)="openDeleteChild(currentChild)">
           <span class="text-[11px] font-black text-white uppercase tracking-wide">Șterge profilul</span>
@@ -347,6 +330,200 @@
                 class="flex-1 py-3 rounded-xl font-black text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow-lg active:scale-95 transition">
           Șterge
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone Numbers Modal -->
+  <div *ngIf="showPhoneNumbersModal()"
+       class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10000] p-4 overflow-y-auto"
+       (click)="showPhoneNumbersModal.set(false)">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200 my-auto"
+         (click)="$event.stopPropagation()">
+      <div class="flex items-start gap-3 justify-between">
+        <div class="flex items-start gap-3 flex-1">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl flex-shrink-0">📞</div>
+          <div>
+            <p class="text-xs font-black uppercase tracking-[0.14em] text-blue-500">Numere de urgență</p>
+            <h3 class="text-xl font-black text-slate-900">Numere Utile</h3>
+          </div>
+        </div>
+        <button type="button" (click)="openEditNumbersModal()" class="text-2xl hover:scale-110 transition" title="Editează">
+          ✏️
+        </button>
+      </div>
+
+      <div class="space-y-2 max-h-96 overflow-y-auto">
+        @for (num of usefulNumbers(); track num.id) {
+          <a [href]="'tel:' + num.number.replace(/-/g, '')" class="block p-4 rounded-2xl bg-gradient-to-br border border-opacity-60 hover:shadow-lg transition"
+             [ngClass]="'bg-gradient-to-br ' + getColorClasses(num.colorClass)">
+            <p class="text-xs font-bold uppercase tracking-wide mb-1" [ngClass]="'text-' + (num.colorClass === 'red' ? 'red-600' : num.colorClass === 'purple' ? 'purple-600' : num.colorClass === 'blue' ? 'blue-600' : num.colorClass === 'amber' ? 'amber-600' : num.colorClass === 'green' ? 'green-600' : 'pink-600')">
+              {{ num.title }}
+              @if (num.isCustom) {
+                <span class="text-[10px] font-black bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded ml-1">CUSTOM</span>
+              }
+            </p>
+            <p class="text-lg font-black" [ngClass]="'text-' + (num.colorClass === 'red' ? 'red-700' : num.colorClass === 'purple' ? 'purple-700' : num.colorClass === 'blue' ? 'blue-700' : num.colorClass === 'amber' ? 'amber-700' : num.colorClass === 'green' ? 'green-700' : 'pink-700')">{{ num.number }}</p>
+          </a>
+        }
+      </div>
+
+      <button (click)="showPhoneNumbersModal.set(false)"
+              class="w-full py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition">
+        Închide
+      </button>
+    </div>
+  </div>
+
+  <!-- Edit Useful Numbers Modal -->
+  <div *ngIf="showEditNumbersModal()"
+       class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10001] p-4 overflow-y-auto"
+       (click)="closeEditNumbersModal()">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl p-7 space-y-5 animate-in zoom-in duration-200 my-auto"
+         (click)="$event.stopPropagation()">
+      <div>
+        <p class="text-xs font-black uppercase tracking-[0.14em] text-blue-500">Editare</p>
+        <h3 class="text-2xl font-black text-slate-900">Gestiona Numere Utile</h3>
+      </div>
+
+      <!-- Add/Edit Form -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+        <div>
+          <label class="block text-sm font-black text-slate-700 mb-2">Titlu</label>
+          <input type="text" [(ngModel)]="newNumberTitle" placeholder="Ex: Urgențe Medicale" 
+                 class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-black text-slate-700 mb-2">Număr Telefon</label>
+          <input type="text" [(ngModel)]="newNumberPhone" placeholder="Ex: 112 sau 021-9421"
+                 class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-black text-slate-700 mb-2">Categorie</label>
+            <select [(ngModel)]="newNumberCategory" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="emergency">Urgență</option>
+              <option value="medical">Medical</option>
+              <option value="support">Suport</option>
+              <option value="other">Altele</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-black text-slate-700 mb-2">Culoare</label>
+            <select [(ngModel)]="newNumberColor" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="red">Roșu</option>
+              <option value="purple">Purpuriu</option>
+              <option value="blue">Albastru</option>
+              <option value="amber">Galben</option>
+              <option value="green">Verde</option>
+              <option value="pink">Roz</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button (click)="saveNumber()"
+                  [disabled]="!newNumberTitle.trim() || !newNumberPhone.trim()"
+                  class="flex-1 py-2.5 rounded-lg font-black text-white bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition">
+            {{ editingNumber() ? 'Actualizează' : 'Adaugă' }}
+          </button>
+          @if (editingNumber()) {
+            <button (click)="deleteNumber(editingNumber()!.id)"
+                    class="px-4 py-2.5 rounded-lg font-black text-white bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 transition">
+              Șterge
+            </button>
+            <button (click)="resetNumberForm()"
+                    class="px-4 py-2.5 rounded-lg font-black text-slate-700 bg-slate-200 hover:bg-slate-300 transition">
+              Anulează
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- List of Numbers -->
+      <div class="space-y-2 max-h-96 overflow-y-auto">
+        <h4 class="text-sm font-black text-slate-700 mt-4">Numerele tale:</h4>
+        @for (num of usefulNumbers(); track num.id; let i = $index) {
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between hover:bg-slate-100 transition">
+            <div class="flex-1">
+              <p class="font-black text-slate-900">{{ num.title }}</p>
+              <p class="text-sm text-slate-600">{{ num.number }}</p>
+            </div>
+            <div class="flex gap-1">
+              <button (click)="moveNumberUp(num.id)" 
+                      [disabled]="i === 0"
+                      class="px-2.5 py-2 rounded-lg font-black text-slate-600 hover:bg-blue-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
+                      title="Mută sus">
+                ⬆️
+              </button>
+              <button (click)="moveNumberDown(num.id)" 
+                      [disabled]="i === usefulNumbers().length - 1"
+                      class="px-2.5 py-2 rounded-lg font-black text-slate-600 hover:bg-blue-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
+                      title="Mută jos">
+                ⬇️
+              </button>
+              <button (click)="startEditingNumber(num)" class="px-3 py-2 rounded-lg font-black text-blue-600 hover:bg-blue-100 transition">
+                ✏️
+              </button>
+              <button *ngIf="num.isCustom" (click)="deleteNumber(num.id)" class="px-3 py-2 rounded-lg font-black text-red-600 hover:bg-red-100 transition">
+                🗑️
+              </button>
+              <span *ngIf="!num.isCustom" class="px-3 py-2 text-xs font-black text-slate-400">Implicit</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <button (click)="resetToDefaults()"
+              class="w-full py-2.5 rounded-lg font-black text-slate-600 bg-slate-100 hover:bg-slate-200 transition text-sm">
+        Resetează la valorile implicite
+      </button>
+
+      <button (click)="closeEditNumbersModal()"
+              class="w-full py-3 rounded-xl font-black text-slate-700 bg-slate-200 hover:bg-slate-300 active:scale-95 transition">
+        Gata
+      </button>
+    </div>
+  </div>
+
+  <!-- Edit Child Name Modal -->
+  <div *ngIf="showEditChildNameModal()"
+       class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10001] p-4"
+       (click)="closeEditChildNameModal()">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200"
+         (click)="$event.stopPropagation()">
+      <div>
+        <p class="text-xs font-black uppercase tracking-[0.14em] text-blue-500">Editare profil</p>
+        <h3 class="text-2xl font-black text-slate-900">Modifică informațiile</h3>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-black text-slate-700 mb-2">Nume</label>
+          <input type="text" [(ngModel)]="editChildNameValue" placeholder="Ex: Andrei"
+                 class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold">
+        </div>
+
+        <div>
+          <label class="block text-sm font-black text-slate-700 mb-2">Data nașterii</label>
+          <input type="date" [(ngModel)]="editChildBirthDate"
+                 class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold">
+        </div>
+
+        <div class="flex gap-3">
+          <button (click)="saveChildName()"
+                  [disabled]="!editChildNameValue.trim() || !editChildBirthDate.trim()"
+                  class="flex-1 py-3 rounded-lg font-black text-white bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition">
+            Salvează
+          </button>
+          <button (click)="closeEditChildNameModal()"
+                  class="flex-1 py-3 rounded-lg font-black text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+            Anulează
+          </button>
+        </div>
       </div>
     </div>
   </div>

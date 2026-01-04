@@ -347,9 +347,13 @@
     </div>
   }
 
-  <!-- FABs -->
-  <a routerLink="/" class="fab fab-back fab-left" [class.hidden]="showAddVaccineModal() || selectedVaccine()" aria-label="Înapoi la pagina principală">←</a>
-  <button class="fab fab-purple" [class.hidden]="selectedVaccine()" (click)="showAddVaccineModal.set(true)">
-    <span class="fab-icon">+</span>
-  </button>
+  <!-- Page Footer -->
+  <app-page-footer 
+    backRoute="/" 
+    backLabel="Înapoi" 
+    addLabel="Vaccinări" 
+    buttonColor="purple"
+    [hidden]="showAddVaccineModal() || selectedVaccine()"
+    (add)="showAddVaccineModal.set(true)">
+  </app-page-footer>
 </div>

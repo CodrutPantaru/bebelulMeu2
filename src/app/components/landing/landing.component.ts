@@ -4,6 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { Router, RouterModule } from "@angular/router";
 import { StorageService } from "../../services/storage.service";
 import { Child } from "../../models/child.model";
+import { UsefulNumber } from "../../models/useful-number.model";
 import { DiversificareService } from "../../services/diversificare.service";
 import { MedicineService } from "../../services/medicine.service";
 import { DiaperService } from "../../services/diaper.service";
@@ -34,8 +35,19 @@ export class LandingComponent implements OnInit {
   showAddChildModal = signal(false);
   showDeleteChildModal = signal(false);
   showChildDrawer = signal(false);
+  showPhoneNumbersModal = signal(false);
+  showEditNumbersModal = signal(false);
+  showEditChildNameModal = signal(false);
   selectedChildId = signal<string | null>(null);
   childPendingDelete = signal<Child | null>(null);
+  childEditingName = signal<Child | null>(null);
+  editChildNameValue = '';
+  editChildBirthDate = '';  usefulNumbers = signal<UsefulNumber[]>([]);
+  editingNumber = signal<UsefulNumber | null>(null);
+  newNumberTitle = '';
+  newNumberPhone = '';
+  newNumberCategory: 'medical' | 'emergency' | 'support' | 'other' = 'other';
+  newNumberColor: 'red' | 'purple' | 'blue' | 'amber' | 'green' | 'pink' = 'blue';
   affiliateLinks = {
     diapers: buildAffiliateLink('scutece copii'),
     formula: buildAffiliateLink('lapte praf bebelusi'),
@@ -73,6 +85,8 @@ export class LandingComponent implements OnInit {
     if (activeChild) {
       this.selectedChildId.set(activeChild);
     }
+    // Load useful numbers
+    this.usefulNumbers.set(this.storage.getUsefulNumbers());
   }
 
   selectChild(childId: string) {
@@ -259,5 +273,146 @@ export class LandingComponent implements OnInit {
       return;
     }
     this.router.navigate(['/upgrade'], { queryParams: { from: route } });
+  }
+
+  // Useful Numbers Management
+  openEditNumbersModal() {
+    this.showPhoneNumbersModal.set(false);
+    this.showEditNumbersModal.set(true);
+    this.resetNumberForm();
+  }
+
+  closeEditNumbersModal() {
+    this.showEditNumbersModal.set(false);
+    this.editingNumber.set(null);
+    this.resetNumberForm();
+  }
+
+  resetNumberForm() {
+    this.newNumberTitle = '';
+    this.newNumberPhone = '';
+    this.newNumberCategory = 'other';
+    this.newNumberColor = 'blue';
+    this.editingNumber.set(null);
+  }
+
+  startEditingNumber(number: UsefulNumber) {
+    this.editingNumber.set(number);
+    this.newNumberTitle = number.title;
+    this.newNumberPhone = number.number;
+    this.newNumberCategory = number.category;
+    this.newNumberColor = number.colorClass;
+  }
+
+  saveNumber() {
+    if (!this.newNumberTitle.trim() || !this.newNumberPhone.trim()) {
+      return;
+    }
+
+    const editing = this.editingNumber();
+    if (editing) {
+      this.storage.updateUsefulNumber(editing.id, {
+        title: this.newNumberTitle,
+        number: this.newNumberPhone,
+        category: this.newNumberCategory,
+        colorClass: this.newNumberColor
+      });
+    } else {
+      this.storage.addUsefulNumber({
+        title: this.newNumberTitle,
+        number: this.newNumberPhone,
+        category: this.newNumberCategory,
+        colorClass: this.newNumberColor,
+        isCustom: true
+      });
+    }
+
+    this.usefulNumbers.set(this.storage.getUsefulNumbers());
+    this.resetNumberForm();
+  }
+
+  deleteNumber(id: string) {
+    if (confirm('Sigur vrei să ștergi acest număr?')) {
+      this.storage.deleteUsefulNumber(id);
+      this.usefulNumbers.set(this.storage.getUsefulNumbers());
+    }
+  }
+
+  resetToDefaults() {
+    if (confirm('Sigur vrei să resetezi numerele la valorile implicite?')) {
+      this.storage.resetUsefulNumbers();
+      this.usefulNumbers.set(this.storage.getUsefulNumbers());
+    }
+  }
+
+  getColorClasses(colorClass: string): string {
+    const colors: { [key: string]: string } = {
+      'red': 'from-red-50 to-red-100/50 border-red-200 text-red-600 text-red-700',
+      'purple': 'from-purple-50 to-purple-100/50 border-purple-200 text-purple-600 text-purple-700',
+      'blue': 'from-blue-50 to-blue-100/50 border-blue-200 text-blue-600 text-blue-700',
+      'amber': 'from-amber-50 to-amber-100/50 border-amber-200 text-amber-600 text-amber-700',
+      'green': 'from-green-50 to-green-100/50 border-green-200 text-green-600 text-green-700',
+      'pink': 'from-pink-50 to-pink-100/50 border-pink-200 text-pink-600 text-pink-700'
+    };
+    return colors[colorClass] || colors['blue'];
+  }
+
+  moveNumberUp(id: string) {
+    const numbers = this.usefulNumbers();
+    const index = numbers.findIndex(n => n.id === id);
+    if (index > 0) {
+      const newNumbers = [...numbers];
+      [newNumbers[index - 1], newNumbers[index]] = [newNumbers[index], newNumbers[index - 1]];
+      this.storage.saveUsefulNumbers(newNumbers);
+      this.usefulNumbers.set(newNumbers);
+    }
+  }
+
+  moveNumberDown(id: string) {
+    const numbers = this.usefulNumbers();
+    const index = numbers.findIndex(n => n.id === id);
+    if (index < numbers.length - 1) {
+      const newNumbers = [...numbers];
+      [newNumbers[index], newNumbers[index + 1]] = [newNumbers[index + 1], newNumbers[index]];
+      this.storage.saveUsefulNumbers(newNumbers);
+      this.usefulNumbers.set(newNumbers);
+    }
+  }
+
+  getNumberIndex(id: string): number {
+    return this.usefulNumbers().findIndex(n => n.id === id);
+  }
+
+  // Edit Child Name
+  startEditingChildName(child: Child) {
+    this.childEditingName.set(child);
+    this.editChildNameValue = child.name;
+    this.editChildBirthDate = child.birthDate;
+    this.showEditChildNameModal.set(true);
+  }
+
+  saveChildName() {
+    const child = this.childEditingName();
+    if (!child || !this.editChildNameValue.trim() || !this.editChildBirthDate.trim()) {
+      return;
+    }
+
+    this.storage.updateChild(child.id, {
+      ...child,
+      name: this.editChildNameValue.trim(),
+      birthDate: this.editChildBirthDate.trim()
+    });
+
+    this.showEditChildNameModal.set(false);
+    this.childEditingName.set(null);
+    this.editChildNameValue = '';
+    this.editChildBirthDate = '';
+  }
+
+  closeEditChildNameModal() {
+    this.showEditChildNameModal.set(false);
+    this.childEditingName.set(null);
+    this.editChildNameValue = '';
+    this.editChildBirthDate = '';
   }
 }

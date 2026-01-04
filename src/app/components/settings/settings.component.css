@@ -1,1 +1,172 @@
-/* No additional styles needed - using Tailwind utilities */
+/* Premium Settings Page Styling */
+
+:host {
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.12);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.15);
+  --shadow-3xl: 0 30px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* Ensure backdrop blur works properly */
+::-webkit-backdrop-filter {
+  backdrop-filter: blur(20px);
+}
+
+/* Premium Card Styling */
+div[class*="bg-white/95"] {
+  animation: cardFadeIn 0.6s ease-out;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Premium Button Styling */
+button[class*="bg-gradient-to-r"] {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+button[class*="bg-gradient-to-r"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+button[class*="bg-gradient-to-r"]:hover::before {
+  left: 100%;
+}
+
+/* Button Hover Effect */
+button[class*="from-red-"]:hover,
+button[class*="from-blue-"]:hover,
+button[class*="from-amber-"] {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+button[class*="from-red-500"]:hover {
+  box-shadow: 0 20px 40px rgba(239, 68, 68, 0.3);
+}
+
+button[class*="from-blue-600"]:hover {
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.3);
+}
+
+button[class*="from-amber-500"]:hover {
+  box-shadow: 0 20px 40px rgba(217, 119, 6, 0.3);
+}
+
+/* Status Indicator Pulse */
+span[class*="animate-pulse"] {
+  animation: premiumPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes premiumPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+/* Smooth transitions for interactive elements */
+div[class*="hover:shadow-md"],
+div[class*="hover:bg-"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Link hover effect */
+a[routerLink] {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+a[routerLink]:hover {
+  transform: translateY(-2px);
+}
+
+/* Text sizing for better hierarchy */
+h2[class*="text-2xl"] {
+  letter-spacing: -0.5px;
+}
+
+/* Icon spacing */
+span[class*="text-3xl"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: iconBounce 0.6s ease-out;
+}
+
+@keyframes iconBounce {
+  0% {
+    transform: scale(0.5) rotate(-20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  div[class*="max-w-2xl"] {
+    padding: 1rem;
+  }
+
+  h2[class*="text-2xl"] {
+    font-size: 1.5rem;
+  }
+
+  span[class*="text-3xl"] {
+    font-size: 1.75rem;
+  }
+
+  button[class*="py-4"] {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Accessibility - focus states */
+button:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+a[routerLink]:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+  border-radius: 0.5rem;
+}
+
+/* Prevent text selection on icons */
+span[class*="text-"] {
+  user-select: none;
+}
+
+/* Smooth scrolling */
+* {
+  scroll-behavior: smooth;
+}

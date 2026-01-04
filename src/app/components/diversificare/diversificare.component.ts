@@ -8,6 +8,7 @@ import { DiversificareService } from '../../services/diversificare.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { FoodItem, FoodStage, FOOD_STAGES, FOOD_CATEGORIES, RECOMMENDED_FOODS } from '../../models/diversificare.model';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 
 type FormState = {
@@ -21,7 +22,7 @@ type FormState = {
 @Component({
   selector: 'app-diversificare',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalFooterComponent],
   templateUrl: './diversificare.component.html',
   styleUrl: './diversificare.component.css'
 })

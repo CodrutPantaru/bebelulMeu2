@@ -5,13 +5,14 @@ import { FormsModule } from '@angular/forms';
 import { VaccineService } from '../../services/vaccine.service';
 import { StorageService } from '../../services/storage.service';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 import { VaccineItem } from '../../models/vaccine-item.model';
 
 @Component({
   selector: 'app-timeline',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header, FormsModule, ModalFooterComponent],
+  imports: [CommonModule, RouterModule, Header, FormsModule, PageFooterComponent, ModalFooterComponent],
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.css']
 })

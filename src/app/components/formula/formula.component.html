@@ -117,11 +117,14 @@
     </div>
   </div>
 
-  <!-- Floating Action Button -->
-  <a routerLink="/" class="fab fab-back fab-left" [class.hidden]="showForm()" aria-label="Înapoi la pagina principală">←</a>
-  <button class="fab fab-orange" [class.hidden]="showForm()" (click)="toggleForm()">
-    <span class="fab-icon">+</span>
-  </button>
+  <!-- Page Footer -->
+  <app-page-footer 
+    backRoute="/"
+    backLabel="Înapoi"
+    addLabel="Lapte praf"
+    buttonColor="orange"
+    (add)="toggleForm()">
+  </app-page-footer>
 
   <!-- Modal Form -->
   @if (showForm()) {

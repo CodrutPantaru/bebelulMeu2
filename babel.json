@@ -1,0 +1,27 @@
+{
+  "stories": [
+    {
+      "title": "update landing page",
+      "created": 1767503084004,
+      "submissionHistory": {},
+      "versions": [
+        "cf07c40f-9d67-486d-9dc3-469aa57c9341"
+      ],
+      "versioningMode": "git",
+      "id": "102eadf6-e93c-46b3-afb9-e212a66b53b1"
+    }
+  ],
+  "versions": [
+    {
+      "storyId": "102eadf6-e93c-46b3-afb9-e212a66b53b1",
+      "name": "draft",
+      "wordCount": 0,
+      "created": 1767503084988,
+      "statistics": {},
+      "branch": "draft1",
+      "id": "cf07c40f-9d67-486d-9dc3-469aa57c9341"
+    }
+  ],
+  "backups": [],
+  "activity": []
+}

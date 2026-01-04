@@ -9,6 +9,7 @@ import { FeedingService } from '../../services/feeding.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { FeedingType, recommendedDailyIntake } from '../../models/feeding.model';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
@@ -16,12 +17,13 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 @Component({
   selector: 'app-feeding',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header, ModalFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header, PageFooterComponent, ModalFooterComponent],
   templateUrl: './feeding.component.html',
   styleUrl: './feeding.component.css'
 })
 export class FeedingComponent implements OnInit {
   modalOpen = signal(false);
+  fullScreenChartOpen = signal(false);
   private storage = inject(StorageService);
   private feedingService = inject(FeedingService);
   private measurementService = inject(MeasurementService);
@@ -195,5 +197,9 @@ export class FeedingComponent implements OnInit {
     if (today >= target) return 'Ținta de azi este atinsă';
     const remaining = Math.max(target - today, 0);
     return `Mai lipsesc ${Math.round(remaining)} ml pentru ținta zilnică`;
+  }
+
+  toggleFullScreenChart(): void {
+    this.fullScreenChartOpen.set(!this.fullScreenChartOpen());
   }
 }

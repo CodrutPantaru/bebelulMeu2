@@ -11,6 +11,7 @@ import { Measurement, MEASUREMENT_CATEGORIES } from '../../models/measurement.mo
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 
 // Register required Chart.js components once for this standalone component
@@ -19,7 +20,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 @Component({
   selector: 'app-measurements',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, ModalFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, PageFooterComponent, ModalFooterComponent],
   templateUrl: './measurements.component.html',
   styleUrl: './measurements.component.css'
 })
@@ -40,6 +41,7 @@ export class MeasurementsComponent implements OnInit {
   showAddForm = signal(false);
   modalOpen = signal(false);
   showTypeMenu = signal(false);
+  fullScreenChartOpen = signal(false);
 
   maxMonths = computed(() => {
     const child = this.activeChild();
@@ -330,5 +332,9 @@ export class MeasurementsComponent implements OnInit {
   updateFormNotes(notes: string): void {
     const current = this.formData();
     this.formData.set({ ...current, notes });
+  }
+
+  toggleFullScreenChart(): void {
+    this.fullScreenChartOpen.set(!this.fullScreenChartOpen());
   }
 }
