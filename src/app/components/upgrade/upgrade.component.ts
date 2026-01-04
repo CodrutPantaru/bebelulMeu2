@@ -65,7 +65,7 @@ export class UpgradeComponent implements OnInit {
       name: 'Permanent',
       price: 200,
       interval: 'o dată',
-      priceId: 'price_1SlrKD6PcxpZDP11IYYE2R2r',
+      priceId: 'price_1SlrKD6PcxpZDP11ZtsQZdzv',
       popular: false,
       savings: 'Acces pe viață',
       discount: null
