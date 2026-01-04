@@ -18,8 +18,13 @@ export class GoogleDriveService {
     public isLoggedIn = signal<boolean>(false);
     public reauthNeeded = signal<boolean>(false);
     public syncMode = signal<'sync' | 'override' | null>(null);
+    public isLoadingFromDrive = signal<boolean>(false);
+    public isInitialSync = signal<boolean>(false);
     private accessToken = signal<string | null>(null);
     private expiresAt = signal<number | null>(null);
+    private cachedFileId = signal<string | null>(null);
+    private isLoadingInProgress = false;
+    private hasLoadedOnce = false;  // Prevent loading more than once per session
 
     // CONFIGURARE GOOGLE
     private readonly CLIENT_ID = '319311387708-4r6fbfqktsrr9stf3dpo5k1o2kmj8jpi.apps.googleusercontent.com';
@@ -58,6 +63,14 @@ export class GoogleDriveService {
      * Caută dacă există deja fișierul în folderul securizat al aplicației
      */
     private async getFileId(): Promise<string | null> {
+        // Dacă avem ID în cache, returnează imediat
+        const cached = this.cachedFileId();
+        if (cached) {
+            console.log('[GoogleDrive] Using cached file ID:', cached);
+            return cached;
+        }
+
+        console.log('[GoogleDrive] No cache, fetching file ID from API...');
         if (!(await this.ensureToken())) return null;
         const token = this.accessToken();
         const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
@@ -73,7 +86,13 @@ export class GoogleDriveService {
 
         try {
             const res: any = await firstValueFrom(this.http.get(this.DRIVE_URL, { headers, params }));
-            return (res.files && res.files.length > 0) ? res.files[0].id : null;
+            const fileId = (res.files && res.files.length > 0) ? res.files[0].id : null;
+            // Cache the file ID for future requests
+            if (fileId) {
+                console.log('[GoogleDrive] Caching file ID:', fileId);
+                this.cachedFileId.set(fileId);
+            }
+            return fileId;
         } catch (err) {
             console.error('Eroare la căutarea fișierului (Q):', err);
             return null;
@@ -86,14 +105,16 @@ export class GoogleDriveService {
         if (!this.isLoggedIn()) return;
         if (!(await this.ensureToken())) return;
 
+        console.log('[GoogleDrive] Starting sync to Drive...');
         const fileId = await this.getFileId();
         const headers = new HttpHeaders({ Authorization: `Bearer ${this.accessToken()}` });
 
         if (fileId) {
             // UPDATE (PATCH)
             try {
+                console.log('[GoogleDrive] Sending PUT request to update file:', fileId);
                 await firstValueFrom(this.http.patch(`${this.UPLOAD_URL}/${fileId}?uploadType=media`, data, { headers }));
-                console.log('Date actualizate în Google Drive!');
+                console.log('[GoogleDrive] Date actualizate în Google Drive!');
             } catch (err) {
                 console.error('Eroare la update:', err);
             }
@@ -109,8 +130,9 @@ export class GoogleDriveService {
             formData.append('file', new Blob([JSON.stringify(data)], { type: 'application/json' }));
 
             try {
+                console.log('[GoogleDrive] Sending POST request to create new file');
                 await firstValueFrom(this.http.post(`${this.UPLOAD_URL}?uploadType=multipart`, formData, { headers }));
-                console.log('Fișier nou creat în Google Drive!');
+                console.log('[GoogleDrive] Fișier nou creat în Google Drive!');
             } catch (err) {
                 console.error('Eroare la creare fișier:', err);
             }
@@ -119,25 +141,56 @@ export class GoogleDriveService {
 
     /**
      * Descarcă datele din Drive (util la prima logare pe un dispozitiv nou)
+     * IMPORTANT: Aceasta ar trebui apelată DOAR UNA SINGURĂ DATĂ la prima logare!
      */
     async loadFromDrive(): Promise<any | null> {
-        if (!(await this.ensureToken())) return null;
-        const fileId = await this.getFileId();
-        if (!fileId) return null;
+        // Previne apeluri multiple - am deja datele din sesiunea curentă
+        if (this.hasLoadedOnce) {
+            console.log('[GoogleDrive] Already loaded data this session, skipping...');
+            return null;
+        }
 
-        const headers = new HttpHeaders({ Authorization: `Bearer ${this.accessToken()}` });
+        // Previne apeluri multiple concurrent
+        if (this.isLoadingInProgress) {
+            console.log('[GoogleDrive] Load already in progress, skipping...');
+            return null;
+        }
 
+        this.isLoadingInProgress = true;
+        this.isLoadingFromDrive.set(true);
+        const startTime = Date.now();
         try {
+            if (!(await this.ensureToken())) return null;
+            const fileId = await this.getFileId();
+            if (!fileId) return null;
+
+            const headers = new HttpHeaders({ Authorization: `Bearer ${this.accessToken()}` });
+
             // Folosim alt=media pentru a primi conținutul fișierului, nu metadatele
+            console.log('[GoogleDrive] Downloading file contents from Drive...');
             const data = await firstValueFrom(
                 this.http.get(`${this.DRIVE_URL}/${fileId}?alt=media`, { headers })
             );
+            console.log('[GoogleDrive] File downloaded successfully');
+            this.hasLoadedOnce = true;  // Mark as loaded
             return data;
         } catch (err) {
             console.error('Eroare la descărcarea datelor:', err);
             return null;
+        } finally {
+            // Asigură minim 800ms de loading state pentru UX mai bun
+            const elapsedTime = Date.now() - startTime;
+            const remainingTime = Math.max(0, 800 - elapsedTime);
+            setTimeout(() => {
+                this.isLoadingFromDrive.set(false);
+                this.isLoadingInProgress = false;
+            }, remainingTime);
         }
     }
+
+    /**
+     * Salvează datele pe Drive - nu descarcă, doar uploadează
+     */
 
     /**
      * Se asigură că avem un token valid; face silent refresh dacă expiră curând
@@ -244,6 +297,9 @@ export class GoogleDriveService {
         this.expiresAt.set(null);
         this.isLoggedIn.set(false);
         this.reauthNeeded.set(requireReauth);
+        this.cachedFileId.set(null);
+        this.isLoadingInProgress = false;
+        this.hasLoadedOnce = false;  // Reset so next login can load
         localStorage.removeItem(this.TOKEN_KEY);
         if (this.refreshTimer) {
             clearTimeout(this.refreshTimer);

@@ -1,0 +1,226 @@
+import { Injectable } from '@angular/core';
+import { signal, computed } from '@angular/core';
+import { SleepEntry, DailySleepSummary } from '../models/sleep.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SleepService {
+  private sleepEntries = signal<SleepEntry[]>(this.loadFromStorage());
+  private activeSleepTracking = signal<{ childId: string; startTime: string } | null>(this.loadActiveTracking());
+
+  getAllSleep = computed(() => this.sleepEntries());
+
+  constructor() {}
+
+  private loadFromStorage(): SleepEntry[] {
+    try {
+      const stored = localStorage.getItem('sleep_entries');
+      return stored ? JSON.parse(stored) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private saveToStorage(): void {
+    localStorage.setItem('sleep_entries', JSON.stringify(this.sleepEntries()));
+  }
+
+  private loadActiveTracking(): { childId: string; startTime: string } | null {
+    try {
+      const stored = localStorage.getItem('active_sleep_tracking');
+      return stored ? JSON.parse(stored) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private saveActiveTracking(): void {
+    const tracking = this.activeSleepTracking();
+    if (tracking) {
+      localStorage.setItem('active_sleep_tracking', JSON.stringify(tracking));
+    } else {
+      localStorage.removeItem('active_sleep_tracking');
+    }
+  }
+
+  isTrackingSleep(childId: string): boolean {
+    const tracking = this.activeSleepTracking();
+    return tracking !== null && tracking.childId === childId;
+  }
+
+  getActiveTracking(childId: string): { childId: string; startTime: string } | null {
+    const tracking = this.activeSleepTracking();
+    if (tracking && tracking.childId === childId) {
+      return tracking;
+    }
+    return null;
+  }
+
+  startSleepTracking(childId: string): void {
+    const now = new Date();
+    const startTime = now.toTimeString().slice(0, 5); // HH:MM
+    
+    this.activeSleepTracking.set({
+      childId,
+      startTime
+    });
+    this.saveActiveTracking();
+  }
+
+  stopSleepTracking(childId: string): SleepEntry | null {
+    const tracking = this.activeSleepTracking();
+    if (!tracking || tracking.childId !== childId) {
+      return null;
+    }
+
+    const now = new Date();
+    const endTime = now.toTimeString().slice(0, 5); // HH:MM
+    const date = now.toISOString().split('T')[0];
+
+    // Calculate duration
+    const [startHour, startMin] = tracking.startTime.split(':').map(Number);
+    const [endHour, endMin] = endTime.split(':').map(Number);
+    
+    let startTotalMin = startHour * 60 + startMin;
+    let endTotalMin = endHour * 60 + endMin;
+
+    // Handle overnight sleep
+    if (endTotalMin < startTotalMin) {
+      endTotalMin += 24 * 60;
+    }
+
+    const duration = endTotalMin - startTotalMin;
+
+    const newEntry: SleepEntry = {
+      id: Date.now().toString(),
+      childId,
+      date,
+      startTime: tracking.startTime,
+      endTime,
+      duration,
+      quality: 'good',
+      notes: 'Tracking automat',
+      createdAt: new Date().toISOString()
+    };
+
+    this.sleepEntries.update(entries => [newEntry, ...entries]);
+    this.saveToStorage();
+
+    // Clear active tracking
+    this.activeSleepTracking.set(null);
+    this.saveActiveTracking();
+
+    return newEntry;
+  }
+
+  getSleepByChild(childId: string) {
+    return computed(() => 
+      this.sleepEntries().filter(entry => entry.childId === childId)
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    );
+  }
+
+  getDailySummary(childId: string, date: string): DailySleepSummary {
+    const entries = this.sleepEntries().filter(e => e.childId === childId && e.date === date);
+    const totalMinutes = entries.reduce((sum, e) => sum + e.duration, 0);
+    const qualities = entries.filter(e => e.quality).map(e => {
+      const qualityMap = { excellent: 5, good: 4, fair: 3, poor: 2 };
+      return qualityMap[e.quality as keyof typeof qualityMap] || 0;
+    });
+    const avgQuality = qualities.length > 0 ? qualities.reduce((a, b) => a + b, 0) / qualities.length : 0;
+
+    return {
+      date,
+      totalMinutes,
+      totalHours: Math.round((totalMinutes / 60) * 10) / 10,
+      entries,
+      quality: Math.round(avgQuality * 10) / 10
+    };
+  }
+
+  getWeeklySummary(childId: string): DailySleepSummary[] {
+    const summaries: DailySleepSummary[] = [];
+    const today = new Date();
+
+    for (let i = 6; i >= 0; i--) {
+      const date = new Date(today);
+      date.setDate(date.getDate() - i);
+      const dateStr = date.toISOString().split('T')[0];
+      summaries.push(this.getDailySummary(childId, dateStr));
+    }
+
+    return summaries;
+  }
+
+  addSleep(entry: Omit<SleepEntry, 'id' | 'createdAt' | 'duration'>): SleepEntry {
+    // Calculate duration
+    const [startHour, startMin] = entry.startTime.split(':').map(Number);
+    const [endHour, endMin] = entry.endTime.split(':').map(Number);
+    
+    let startTotalMin = startHour * 60 + startMin;
+    let endTotalMin = endHour * 60 + endMin;
+
+    // Handle overnight sleep
+    if (endTotalMin < startTotalMin) {
+      endTotalMin += 24 * 60; // Add 24 hours
+    }
+
+    const duration = endTotalMin - startTotalMin;
+
+    const newEntry: SleepEntry = {
+      ...entry,
+      id: Date.now().toString(),
+      duration,
+      createdAt: new Date().toISOString()
+    };
+
+    this.sleepEntries.update(entries => [newEntry, ...entries]);
+    this.saveToStorage();
+    return newEntry;
+  }
+
+  updateSleep(id: string, updates: Partial<SleepEntry>): void {
+    this.sleepEntries.update(entries =>
+      entries.map(entry => {
+        if (entry.id !== id) return entry;
+
+        let duration = entry.duration;
+        if (updates.startTime || updates.endTime) {
+          const [startHour, startMin] = (updates.startTime || entry.startTime).split(':').map(Number);
+          const [endHour, endMin] = (updates.endTime || entry.endTime).split(':').map(Number);
+          
+          let startTotalMin = startHour * 60 + startMin;
+          let endTotalMin = endHour * 60 + endMin;
+
+          if (endTotalMin < startTotalMin) {
+            endTotalMin += 24 * 60;
+          }
+
+          duration = endTotalMin - startTotalMin;
+        }
+
+        return { ...entry, ...updates, duration };
+      })
+    );
+    this.saveToStorage();
+  }
+
+  deleteSleep(id: string): void {
+    this.sleepEntries.update(entries => entries.filter(e => e.id !== id));
+    this.saveToStorage();
+  }
+
+  getSleepById(id: string): SleepEntry | undefined {
+    return this.sleepEntries().find(e => e.id === id);
+  }
+
+  exportData(): SleepEntry[] {
+    return this.sleepEntries();
+  }
+
+  setFromDrive(entries: SleepEntry[]): void {
+    this.sleepEntries.set(entries);
+    this.saveToStorage();
+  }
+}

@@ -1,0 +1,248 @@
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { StorageService } from '../../services/storage.service';
+import { SleepService } from '../../services/sleep.service';
+import { SleepEntry, getRecommendedSleep, SLEEP_QUALITY_LABELS } from '../../models/sleep.model';
+import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
+import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
+import { BaseChartDirective } from 'ng2-charts';
+import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, BarElement, Title, Tooltip, Legend, BarController } from 'chart.js';
+
+Chart.register(CategoryScale, LinearScale, PointElement, BarElement, Title, Tooltip, Legend, BarController);
+
+@Component({
+  selector: 'app-sleeping',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalFooterComponent, BaseChartDirective],
+  templateUrl: './sleeping.component.html',
+  styleUrl: './sleeping.component.css'
+})
+export class SleepingComponent implements OnInit {
+  private storage = inject(StorageService);
+  private sleepService = inject(SleepService);
+  private router = inject(Router);
+
+  activeChild = computed(() => this.storage.getActiveChild());
+  sleepEntries = computed(() => {
+    const child = this.activeChild();
+    if (!child) return [];
+    return this.sleepService.getSleepByChild(child.id)();
+  });
+
+  modalOpen = signal(false);
+  editingId = signal<string | null>(null);
+  fullScreenChartOpen = signal(false);
+
+  form = signal<{
+    date: string;
+    startTime: string;
+    endTime: string;
+    quality: 'excellent' | 'good' | 'fair' | 'poor';
+    notes: string;
+  }>({
+    date: new Date().toISOString().split('T')[0],
+    startTime: '20:00',
+    endTime: '08:00',
+    quality: 'good',
+    notes: ''
+  });
+
+  childAgeMonths = computed(() => {
+    const child = this.activeChild();
+    if (!child) return null;
+    const birth = new Date(child.birthDate);
+    const now = new Date();
+    return Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
+  });
+
+  recommendedSleep = computed(() => getRecommendedSleep(this.childAgeMonths()));
+
+  weeklySummary = computed(() => {
+    const child = this.activeChild();
+    if (!child) return [];
+    return this.sleepService.getWeeklySummary(child.id);
+  });
+
+  chartLabels = computed(() => 
+    this.weeklySummary().map(day => new Date(day.date).toLocaleDateString('ro-RO', { weekday: 'short', day: '2-digit' }))
+  );
+
+  chartDatasets = computed(() => {
+    const summary = this.weeklySummary();
+    const recommended = this.recommendedSleep();
+    const minHours = recommended?.min || 11;
+
+    return [
+      {
+        label: 'Ore dormite',
+        data: summary.map(day => day.totalHours),
+        backgroundColor: 'rgba(59, 130, 246, 0.8)',
+        borderColor: 'rgba(59, 130, 246, 1)',
+        borderWidth: 2,
+        borderRadius: 8,
+        hoverBackgroundColor: 'rgba(59, 130, 246, 1)',
+      }
+    ] as any;
+  });
+
+  chartOptions: ChartOptions<'bar'> = {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+      legend: {
+        display: true,
+        labels: {
+          color: '#475569',
+          font: { weight: 'bold', size: 12 },
+          padding: 15
+        }
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        max: 18,
+        ticks: { color: '#64748b', font: { size: 11 } },
+        grid: { color: 'rgba(100, 116, 139, 0.1)' }
+      },
+      x: {
+        ticks: { color: '#64748b', font: { size: 11 } },
+        grid: { color: 'rgba(100, 116, 139, 0.1)' }
+      }
+    }
+  };
+
+  todaySleep = computed(() => {
+    const child = this.activeChild();
+    if (!child) return null;
+    const today = new Date().toISOString().split('T')[0];
+    return this.sleepService.getDailySummary(child.id, today);
+  });
+
+  ngOnInit(): void {
+    const child = this.activeChild();
+    if (!child) {
+      this.router.navigate(['/'], { replaceUrl: true });
+    }
+  }
+
+  openModal(): void {
+    this.editingId.set(null);
+    this.form.set({
+      date: new Date().toISOString().split('T')[0],
+      startTime: '20:00',
+      endTime: '08:00',
+      quality: 'good',
+      notes: ''
+    });
+    this.modalOpen.set(true);
+  }
+
+  closeModal(): void {
+    this.modalOpen.set(false);
+    this.editingId.set(null);
+  }
+
+  addSleep(): void {
+    const child = this.activeChild();
+    if (!child) return;
+
+    const currentForm = this.form();
+    if (!currentForm.date || !currentForm.startTime || !currentForm.endTime) return;
+
+    this.sleepService.addSleep({
+      childId: child.id,
+      date: currentForm.date,
+      startTime: currentForm.startTime,
+      endTime: currentForm.endTime,
+      quality: currentForm.quality,
+      notes: currentForm.notes
+    });
+
+    this.closeModal();
+  }
+
+  editSleep(entry: SleepEntry): void {
+    this.editingId.set(entry.id);
+    this.form.set({
+      date: entry.date,
+      startTime: entry.startTime,
+      endTime: entry.endTime,
+      quality: (entry.quality || 'good') as 'excellent' | 'good' | 'fair' | 'poor',
+      notes: entry.notes || ''
+    });
+    this.modalOpen.set(true);
+  }
+
+  updateSleep(): void {
+    const id = this.editingId();
+    if (!id) return;
+
+    const currentForm = this.form();
+    this.sleepService.updateSleep(id, {
+      date: currentForm.date,
+      startTime: currentForm.startTime,
+      endTime: currentForm.endTime,
+      quality: currentForm.quality,
+      notes: currentForm.notes
+    });
+
+    this.closeModal();
+  }
+
+  saveSleep(): void {
+    if (this.editingId()) {
+      this.updateSleep();
+    } else {
+      this.addSleep();
+    }
+  }
+
+  deleteSleep(id: string): void {
+    if (confirm('Ești sigur că vrei să ștergi această intrare?')) {
+      this.sleepService.deleteSleep(id);
+    }
+  }
+
+  toggleFullScreenChart(): void {
+    this.fullScreenChartOpen.set(!this.fullScreenChartOpen());
+  }
+
+  getQualityLabel(quality: string): string {
+    return SLEEP_QUALITY_LABELS[quality] || 'Necunoscut';
+  }
+
+  formatDuration(hours: number): string {
+    const h = Math.floor(hours);
+    const m = Math.round((hours - h) * 60);
+    return `${h}h ${m}m`;
+  }
+
+  updateFormDate(value: string): void {
+    this.form.set({ ...this.form(), date: value });
+  }
+
+  updateFormStartTime(value: string): void {
+    this.form.set({ ...this.form(), startTime: value });
+  }
+
+  updateFormEndTime(value: string): void {
+    this.form.set({ ...this.form(), endTime: value });
+  }
+
+  updateFormQuality(value: string): void {
+    this.form.set({ ...this.form(), quality: value as any });
+  }
+
+  updateFormNotes(value: string): void {
+    this.form.set({ ...this.form(), notes: value });
+  }
+
+  getProgressWidth(totalHours: number, maxHours: number | undefined): number {
+    if (!maxHours) return 0;
+    return Math.min((totalHours / maxHours) * 100, 100);
+  }
+}

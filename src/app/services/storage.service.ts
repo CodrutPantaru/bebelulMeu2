@@ -7,6 +7,8 @@ import { FoodItem, ChildDiversificare } from '../models/diversificare.model';
 import { ChildTooth } from '../models/tooth.model';
 import { FeedingEntry } from '../models/feeding.model';
 import { FormulaStock } from '../models/formula.model';
+import { SleepEntry } from '../models/sleep.model';
+import { ChildMilestone } from '../models/development.model';
 import { UsefulNumber, DEFAULT_USEFUL_NUMBERS } from '../models/useful-number.model';
 import { GoogleDriveService } from './google-drive.service';
 import { MeasurementService } from './measurement.service';
@@ -16,6 +18,8 @@ import { DiversificareService } from './diversificare.service';
 import { TeethingService } from './teething.service';
 import { FeedingService } from './feeding.service';
 import { FormulaService } from './formula.service';
+import { SleepService } from './sleep.service';
+import { DevelopmentService } from './development.service';
 
 export interface StorageData {
   children: Child[];
@@ -32,6 +36,8 @@ export class StorageService {
   private teethingService = inject(TeethingService);
   private feedingService = inject(FeedingService);
   private formulaService = inject(FormulaService);
+  private sleepService = inject(SleepService);
+  private developmentService = inject(DevelopmentService);
 
   // Folosim semnale pentru a monitoriza copiii și copilul activ
   children = signal<Child[]>(this.loadChildren());
@@ -53,11 +59,13 @@ export class StorageService {
       const childTeeth = this.teethingService.exportData();
       const feedings = this.feedingService.exportData();
       const formulas = this.formulaService.exportData();
+      const sleeps = this.sleepService.exportData();
+      const developments = this.developmentService.exportData();
       
       if (syncMode === 'sync' && isLoggedIn && children.length > 0) {
         // Debounce syncing to avoid excessive API calls
         const timeout = setTimeout(() => {
-          this.autoSyncToDrive(children, activeChildId, measurements, vaccineDoneMap, medicines, diapers, foods, childDiversificare, childTeeth, feedings, formulas);
+          this.autoSyncToDrive(children, activeChildId, measurements, vaccineDoneMap, medicines, diapers, foods, childDiversificare, childTeeth, feedings, formulas, sleeps, developments);
         }, 500);
         
         return () => clearTimeout(timeout);
@@ -74,7 +82,7 @@ export class StorageService {
     }
   }
 
-  private async autoSyncToDrive(children: Child[], activeChildId: string | null, measurements: Measurement[], vaccineDoneMap: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], feedings: FeedingEntry[], formulas: FormulaStock[]) {
+  private async autoSyncToDrive(children: Child[], activeChildId: string | null, measurements: Measurement[], vaccineDoneMap: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], feedings: FeedingEntry[], formulas: FormulaStock[], sleeps: SleepEntry[], developments: ChildMilestone[]) {
     try {
       const data = {
         children,
@@ -87,9 +95,11 @@ export class StorageService {
         childDiversificare,
         childTeeth,
         feedings,
-        formulas
+        formulas,
+        sleeps,
+        developments
       };
-      console.log('📤 Syncing to Google Drive...', { measurements: measurements.length, diapers: diapers.length, foods: foods.length, feedings: feedings.length });
+      console.log('📤 Syncing to Google Drive...', { measurements: measurements.length, diapers: diapers.length, foods: foods.length, feedings: feedings.length, sleeps: sleeps.length, developments: developments.length });
       await this.googleDrive.syncToDrive(data);
       console.log('✅ Sync completed successfully');
     } catch (err) {
@@ -263,5 +273,91 @@ export class StorageService {
 
   resetUsefulNumbers(): void {
     this.saveUsefulNumbers(DEFAULT_USEFUL_NUMBERS);
+  }
+
+  async loadFromDrive(): Promise<void> {
+    try {
+      const data = await this.googleDrive.loadFromDrive();
+      if (!data) {
+        console.log('Nu sunt date pe Drive');
+        return;
+      }
+
+      console.log('📥 Loading data from Google Drive...', { 
+        measurements: data.measurements?.length || 0,
+        diapers: data.diapers?.length || 0,
+        foods: data.foods?.length || 0,
+        feedings: data.feedings?.length || 0,
+        sleeps: data.sleeps?.length || 0,
+        developments: data.developments?.length || 0
+      });
+
+      // Load children and activeChildId
+      if (data.children && Array.isArray(data.children)) {
+        this.saveChildren(data.children);
+      }
+      if (data.activeChildId) {
+        this.setActiveChild(data.activeChildId);
+      }
+
+      // Load measurements
+      if (data.measurements && Array.isArray(data.measurements)) {
+        this.measurementService.setMeasurementsFromDrive(data.measurements);
+      }
+
+      // Load medicines
+      if (data.medicines && Array.isArray(data.medicines)) {
+        this.medicineService.setMedicinesFromDrive(data.medicines);
+      }
+
+      // Load diapers
+      if (data.diapers && Array.isArray(data.diapers)) {
+        this.diaperService.setDiapersFromDrive(data.diapers);
+      }
+
+      // Load diversificare foods
+      if (data.foods && Array.isArray(data.foods)) {
+        this.diversificareService.setFoodsFromDrive(data.foods);
+      }
+
+      // Load diversificare child records
+      if (data.childDiversificare && Array.isArray(data.childDiversificare)) {
+        this.diversificareService.setChildDiversificareFromDrive(data.childDiversificare);
+      }
+
+      // Load teething
+      if (data.childTeeth && Array.isArray(data.childTeeth)) {
+        this.teethingService.importData(data.childTeeth);
+      }
+
+      // Load feedings
+      if (data.feedings && Array.isArray(data.feedings)) {
+        this.feedingService.setFeedingsFromDrive(data.feedings);
+      }
+
+      // Load formulas
+      if (data.formulas && Array.isArray(data.formulas)) {
+        this.formulaService.setFormulaFromDrive(data.formulas);
+      }
+
+      // Load sleeps
+      if (data.sleeps && Array.isArray(data.sleeps)) {
+        this.sleepService.setFromDrive(data.sleeps);
+      }
+
+      // Load developments
+      if (data.developments && Array.isArray(data.developments)) {
+        this.developmentService.importData(data.developments);
+      }
+
+      // Load vaccine records
+      if (data.vaccineDoneMap && typeof data.vaccineDoneMap === 'object') {
+        localStorage.setItem('vaccines_done_by_child', JSON.stringify(data.vaccineDoneMap));
+      }
+
+      console.log('✅ Data loaded from Google Drive successfully');
+    } catch (err) {
+      console.error('❌ Failed to load from Drive:', err);
+    }
   }
 }

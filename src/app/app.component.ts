@@ -12,6 +12,8 @@ import { DiversificareService } from './services/diversificare.service';
 import { TeethingService } from './services/teething.service';
 import { FeedingService } from './services/feeding.service';
 import { FormulaService } from './services/formula.service';
+import { SleepService } from './services/sleep.service';
+import { DevelopmentService } from './services/development.service';
 import { AuthService } from './services/auth.service';
 import { ToastContainerComponent } from './components/toast-container/toast-container.component';
 import { Child } from './models/child.model';
@@ -22,6 +24,8 @@ import { FoodItem, ChildDiversificare } from './models/diversificare.model';
 import { ChildTooth } from './models/tooth.model';
 import { FeedingEntry } from './models/feeding.model';
 import { FormulaStock } from './models/formula.model';
+import { SleepEntry } from './models/sleep.model';
+import { ChildMilestone } from './models/development.model';
 import { filter, Subscription } from 'rxjs';
 
 @Component({
@@ -42,6 +46,8 @@ export class AppComponent implements OnInit, OnDestroy {
   teethingService = inject(TeethingService);
   feedingService = inject(FeedingService);
   formulaService = inject(FormulaService);
+  sleepService = inject(SleepService);
+  developmentService = inject(DevelopmentService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private auth = inject(AuthService);
@@ -62,11 +68,15 @@ export class AppComponent implements OnInit, OnDestroy {
   driveChildTeeth = signal<ChildTooth[]>([]);
   driveFeedings = signal<FeedingEntry[]>([]);
   driveFormulas = signal<FormulaStock[]>([]);
+  driveSleeps = signal<SleepEntry[]>([]);
+  driveDevelopments = signal<ChildMilestone[]>([]);
   private initialSyncResolved = false; // prevent repeated popups across navigations
   private readonly syncResolvedKey = 'drive_sync_resolved_v1';
 
   private driveDataListener = (event: any) => {
-    if (this.initialSyncResolved) return; // already handled once
+    // Nu mai face nimic dacă sincronizarea inițială s-a făcut deja
+    if (this.initialSyncResolved) return;
+    
     const detail = event.detail || {};
     this.driveChildren.set(detail.children || []);
     this.driveMeasurements.set((detail.measurements || []).map((m: any) => ({ ...m, date: new Date(m.date) })));
@@ -79,6 +89,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.driveChildTeeth.set(detail.childTeeth || []);
     this.driveFeedings.set(detail.feedings || []);
     this.driveFormulas.set(detail.formulas || []);
+    this.driveSleeps.set(detail.sleeps || []);
+    this.driveDevelopments.set(detail.developments || []);
 
     const localHasData =
       this.storage.children().length > 0 ||
@@ -90,8 +102,10 @@ export class AppComponent implements OnInit, OnDestroy {
       this.formulaService.exportData().length > 0;
 
     if (localHasData) {
-      this.modal.openSyncMode();
+      // Auto-merge când există și date locale și pe Drive
+      this.applySyncChoice('merge');
     } else {
+      // Auto-import când nu există date locale
       this.applySyncChoice('drive');
     }
   };
@@ -158,6 +172,8 @@ export class AppComponent implements OnInit, OnDestroy {
     const driveChildTeeth = this.driveChildTeeth();
     const driveFeedings = this.driveFeedings();
     const driveFormulas = this.driveFormulas();
+    const driveSleeps = this.driveSleeps();
+    const driveDevelopments = this.driveDevelopments();
 
     const localChildren = this.storage.children();
     const localMeasurements = this.measurementService.getAllMeasurements()();
@@ -169,6 +185,8 @@ export class AppComponent implements OnInit, OnDestroy {
     const localChildTeeth = this.teethingService.exportData();
     const localFeedings = this.feedingService.exportData();
     const localFormulas = this.formulaService.exportData();
+    const localSleeps = this.sleepService.exportData();
+    const localDevelopments = this.developmentService.exportData();
     const localActive = this.storage.activeChildId();
 
     const markDone = () => {
@@ -189,6 +207,8 @@ export class AppComponent implements OnInit, OnDestroy {
         driveChildTeeth,
         driveFormulas,
         driveFeedings,
+        driveSleeps,
+        driveDevelopments,
         driveActive ?? driveChildren[0]?.id ?? null
       );
       markDone();
@@ -207,6 +227,8 @@ export class AppComponent implements OnInit, OnDestroy {
         localChildTeeth,
         localFormulas,
         localFeedings,
+        localSleeps,
+        localDevelopments,
         localActive ?? localChildren[0]?.id ?? null
       );
       markDone();
@@ -243,6 +265,12 @@ export class AppComponent implements OnInit, OnDestroy {
     // Merge feedings by each item's lastModified
     const mergedFeedings = this.mergeFeedingsByRecency(localFeedings, driveFeedings);
 
+    // Merge sleeps by each item's createdAt
+    const mergedSleeps = this.mergeSleepsByRecency(localSleeps, driveSleeps);
+
+    // Merge developments by each item's completedAt
+    const mergedDevelopments = this.mergeDevelopmentsByRecency(localDevelopments, driveDevelopments);
+
     const mergedActive = localActive || driveActive || (mergedChildren[0]?.id ?? null);
     this.persistSyncResult(
       mergedChildren,
@@ -255,6 +283,8 @@ export class AppComponent implements OnInit, OnDestroy {
       mergedChildTeeth,
       mergedFormulas,
       mergedFeedings,
+      mergedSleeps,
+      mergedDevelopments,
       mergedActive
     );
     markDone();
@@ -295,7 +325,7 @@ export class AppComponent implements OnInit, OnDestroy {
     return { mergedChildren, winnerByChild };
   }
 
-  private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], formulas: FormulaStock[], feedings: FeedingEntry[], activeChildId: string | null) {
+  private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], formulas: FormulaStock[], feedings: FeedingEntry[], sleeps: SleepEntry[], developments: ChildMilestone[], activeChildId: string | null) {
     this.storage.saveChildren(children);
     this.measurementService.setMeasurementsFromDrive(measurements);
     localStorage.setItem('vaccines_done_by_child', JSON.stringify(vaccines));
@@ -306,6 +336,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.teethingService.importData(childTeeth);
     this.formulaService.setFormulaFromDrive(formulas);
     this.feedingService.setFeedingsFromDrive(feedings);
+    this.sleepService.setFromDrive(sleeps);
+    this.developmentService.importData(developments);
     if (activeChildId) {
       this.storage.setActiveChild(activeChildId);
     }
@@ -500,6 +532,42 @@ export class AppComponent implements OnInit, OnDestroy {
       const newTs = new Date(feeding.timestamp || 0).getTime();
       if (newTs > existingTs) {
         byId.set(feeding.id, feeding);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeSleepsByRecency(localSleeps: SleepEntry[], driveSleeps: SleepEntry[]): SleepEntry[] {
+    const byId = new Map<string, SleepEntry>();
+    const all = [...localSleeps, ...driveSleeps];
+    all.forEach(sleep => {
+      const existing = byId.get(sleep.id);
+      if (!existing) {
+        byId.set(sleep.id, sleep);
+        return;
+      }
+      const existingTs = new Date(existing.createdAt || 0).getTime();
+      const newTs = new Date(sleep.createdAt || 0).getTime();
+      if (newTs > existingTs) {
+        byId.set(sleep.id, sleep);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeDevelopmentsByRecency(localDev: ChildMilestone[], driveDev: ChildMilestone[]): ChildMilestone[] {
+    const byId = new Map<string, ChildMilestone>();
+    const all = [...localDev, ...driveDev];
+    all.forEach(dev => {
+      const existing = byId.get(dev.id);
+      if (!existing) {
+        byId.set(dev.id, dev);
+        return;
+      }
+      const existingTs = new Date(existing.completedAt || existing.createdAt || 0).getTime();
+      const newTs = new Date(dev.completedAt || dev.createdAt || 0).getTime();
+      if (newTs > existingTs) {
+        byId.set(dev.id, dev);
       }
     });
     return Array.from(byId.values());

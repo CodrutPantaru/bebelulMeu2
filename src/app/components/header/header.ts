@@ -8,6 +8,7 @@ import { PwaService } from '../../services/pwa.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { AuthService } from '../../services/auth.service';
 import { StripeService } from '../../services/stripe.service';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-header',
@@ -32,6 +33,7 @@ export class Header {
   auth = inject(AuthService);
   private router = inject(Router);
   private stripe = inject(StripeService);
+  private toast = inject(ToastService);
   private elementRef = inject(ElementRef);
   menuOpen = signal(false);
 
@@ -88,6 +90,7 @@ export class Header {
   }
 
   async loadChildrenFromDrive() {
+    this.googleDrive.isInitialSync.set(true);
     try {
       const data = await this.googleDrive.loadFromDrive();
       if (data && data.children && data.children.length > 0) {
@@ -103,17 +106,23 @@ export class Header {
             childTeeth: data.childTeeth || [],
             feedings: data.feedings || [],
             formulas: data.formulas || [],
+            sleeps: data.sleeps || [],
+            developments: data.developments || [],
             activeChildId: data.activeChildId || null
           }
         });
         window.dispatchEvent(event);
+        // Închidem loader-ul după ce primim datele
+        setTimeout(() => this.googleDrive.isInitialSync.set(false), 100);
       } else {
         this.googleDrive.syncMode.set('sync');
+        this.googleDrive.isInitialSync.set(false);
         this.showFeedback('Conectat. Sincronizarea automată este activă.', 'success');
       }
     } catch (error) {
       console.error('Error loading children from Drive:', error);
       this.googleDrive.syncMode.set('sync');
+      this.googleDrive.isInitialSync.set(false);
     }
   }
 

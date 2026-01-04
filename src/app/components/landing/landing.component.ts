@@ -9,8 +9,11 @@ import { DiversificareService } from "../../services/diversificare.service";
 import { MedicineService } from "../../services/medicine.service";
 import { DiaperService } from "../../services/diaper.service";
 import { FormulaService } from "../../services/formula.service";
+import { SleepService } from "../../services/sleep.service";
 import { Header } from "../header/header";
 import { AuthService } from "../../services/auth.service";
+import { ToastService } from "../../services/toast.service";
+import { DemoDataService } from "../../services/demo-data.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
 
 @Component({
@@ -27,6 +30,9 @@ export class LandingComponent implements OnInit {
   private medicineService = inject(MedicineService);
   private diaperService = inject(DiaperService);
   private formulaService = inject(FormulaService);
+  private sleepService = inject(SleepService);
+  private toast = inject(ToastService);
+  private demoData = inject(DemoDataService);
   auth = inject(AuthService);
 
   babyName = '';
@@ -79,6 +85,8 @@ export class LandingComponent implements OnInit {
     return list.some(f => f.stockCount > 0 && this.formulaService.calculateDaysUntilRestock(f.stockCount, f.avgDailyUsage) <= 3);
   });
 
+  isDemo = false;
+
   ngOnInit() {
     // Restore previously selected child from storage
     const activeChild = this.storage.activeChildId();
@@ -87,6 +95,19 @@ export class LandingComponent implements OnInit {
     }
     // Load useful numbers
     this.usefulNumbers.set(this.storage.getUsefulNumbers());
+
+    // Check for demo mode in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('demo') === 'true' && this.storage.children().length === 0) {
+      this.initializeDemo();
+    }
+  }
+
+  initializeDemo(): void {
+    this.demoData.initializeDemoData();
+    this.toast.success('Date demo încărcate! Explorează aplicația 🎉', 5000);
+    // Remove demo param from URL
+    window.history.replaceState({}, '', window.location.pathname);
   }
 
   selectChild(childId: string) {
@@ -170,6 +191,7 @@ export class LandingComponent implements OnInit {
       this.selectedChildId.set(null);
     }
     this.showDeleteChildModal.set(false);
+    this.showChildDrawer.set(false);
     this.childPendingDelete.set(null);
   }
 
@@ -248,6 +270,53 @@ export class LandingComponent implements OnInit {
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/feeding']);
+  }
+
+  navigateToSleeping() {
+    if (!this.auth.user()) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    if (!this.auth.hasProAccess()) {
+      this.router.navigate(['/upgrade'], { queryParams: { from: '/sleeping' } });
+      return;
+    }
+    const childId = this.selectedChildId();
+    if (!childId) return;
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/sleeping']);
+  }
+
+  isTrackingSleep(childId: string): boolean {
+    return this.sleepService.isTrackingSleep(childId);
+  }
+
+  getActiveSleepTracking(childId: string): { childId: string; startTime: string } | null {
+    return this.sleepService.getActiveTracking(childId);
+  }
+
+  toggleSleepTracking(childId: string, event: Event): void {
+    event.stopPropagation();
+    
+    if (!this.auth.user()) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    if (!this.auth.hasProAccess()) {
+      this.router.navigate(['/upgrade'], { queryParams: { from: '/sleeping' } });
+      return;
+    }
+
+    if (this.sleepService.isTrackingSleep(childId)) {
+      // Stop tracking
+      const entry = this.sleepService.stopSleepTracking(childId);
+      if (entry) {
+        this.toast.success(`Somn înregistrat: ${Math.floor(entry.duration / 60)}h ${entry.duration % 60}m`);
+      }
+    } else {
+      // Start tracking
+      this.sleepService.startSleepTracking(childId);
+    }
   }
 
   navigateToDevelopment() {
