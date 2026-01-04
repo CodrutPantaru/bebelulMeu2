@@ -5,13 +5,14 @@ import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
 import { TeethingService } from '../../services/teething.service';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PRIMARY_TEETH, Tooth, ChildTooth } from '../../models/tooth.model';
 import { buildAffiliateLink } from '../../config/affiliate.config';
 
 @Component({
   selector: 'app-teething',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent],
   templateUrl: './teething.component.html',
   styleUrl: './teething.component.css'
 })

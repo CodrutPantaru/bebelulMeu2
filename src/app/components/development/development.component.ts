@@ -5,6 +5,7 @@ import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
 import { DevelopmentService } from '../../services/development.service';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { DEVELOPMENT_PRODUCTS, MILESTONES } from '../../models/development.model';
 import { buildAffiliateLink } from '../../config/affiliate.config';
 
@@ -27,7 +28,7 @@ const AGE_RANGES: AgeRange[] = [
 @Component({
   selector: 'app-development',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent],
   templateUrl: './development.component.html',
   styleUrl: './development.component.css'
 })
