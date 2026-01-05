@@ -1,0 +1,106 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.6";
+
+serve(async (req) => {
+  try {
+    // Create Supabase client with service role
+    const supabase = createClient(
+      Deno.env.get('PROJECT_URL')!,
+      Deno.env.get('SERVICE_ROLE_KEY')!
+    );
+
+    // VAPID keys
+    const vapidPublicKey = Deno.env.get('VAPID_PUBLIC_KEY');
+    const vapidPrivateKey = Deno.env.get('VAPID_PRIVATE_KEY');
+    const vapidSubject = Deno.env.get('VAPID_SUBJECT') || 'mailto:admin@bebelu.app';
+
+    if (!vapidPublicKey || !vapidPrivateKey) {
+      throw new Error('VAPID keys not configured');
+    }
+
+    // Get active timers that haven't been notified
+    const { data: timers, error: queryError } = await supabase
+      .from('breastfeeding_timers')
+      .select('*')
+      .eq('notification_sent', false);
+
+    if (queryError) {
+      console.error('Query error:', queryError);
+      throw queryError;
+    }
+
+    console.log(`Found ${timers?.length || 0} active timers`);
+
+    if (!timers || timers.length === 0) {
+      return new Response(JSON.stringify({ message: 'No timers to process' }), {
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    const webpush = await import('npm:web-push@3.6.6');
+    webpush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey);
+
+    let sentCount = 0;
+    const now = new Date();
+
+    for (const timer of timers) {
+      const startTime = new Date(timer.start_time);
+      const elapsedMinutes = (now.getTime() - startTime.getTime()) / (1000 * 60);
+
+      // Check if notification interval has passed
+      if (elapsedMinutes >= timer.notification_interval_minutes) {
+        try {
+          const payload = JSON.stringify({
+            title: '👶 BebelulMeu',
+            body: `⏱️ Timer de alăptare rulează de ${timer.notification_interval_minutes} minute!`,
+            icon: '/icons/icon-192x192.png',
+            badge: '/icons/icon-192x192.png',
+            tag: `timer-${timer.id}`,
+            requireInteraction: false,
+          });
+
+          await webpush.sendNotification(timer.subscription, payload);
+
+          // Mark as sent
+          await supabase
+            .from('breastfeeding_timers')
+            .update({ notification_sent: true })
+            .eq('id', timer.id);
+
+          sentCount++;
+          console.log(`✅ Sent notification for timer ${timer.id}`);
+        } catch (error) {
+          console.error(`❌ Failed to send notification for timer ${timer.id}:`, error);
+          
+          // If subscription is invalid, delete the timer
+          if (error.statusCode === 410) {
+            await supabase
+              .from('breastfeeding_timers')
+              .delete()
+              .eq('id', timer.id);
+            console.log(`🗑️ Deleted expired subscription timer ${timer.id}`);
+          }
+        }
+      }
+    }
+
+    return new Response(
+      JSON.stringify({ 
+        success: true, 
+        processed: timers.length,
+        sent: sentCount 
+      }),
+      { headers: { 'Content-Type': 'application/json' } }
+    );
+  } catch (error) {
+    console.error('Error:', error);
+    return new Response(
+      JSON.stringify({ error: error.message }),
+      {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' }
+      }
+    );
+  }
+});

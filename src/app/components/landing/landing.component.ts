@@ -4,6 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { Router, RouterModule, ActivatedRoute } from "@angular/router";
 import { Location } from "@angular/common";
 import { StorageService } from "../../services/storage.service";
+import { SupabaseService } from "../../services/supabase.service";
 import { Child } from "../../models/child.model";
 import { UsefulNumber } from "../../models/useful-number.model";
 import { DiversificareService } from "../../services/diversificare.service";
@@ -18,6 +19,7 @@ import { AuthService } from "../../services/auth.service";
 import { ToastService } from "../../services/toast.service";
 import { ModalService } from "../../services/modal.service";
 import { DemoDataService } from "../../services/demo-data.service";
+import { PushNotificationService } from "../../services/push-notification.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
 
@@ -30,6 +32,7 @@ import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.compon
 })
 export class LandingComponent implements OnInit {
   private storage = inject(StorageService);
+  private supabase = inject(SupabaseService).getClient();
   private diversificareService = inject(DiversificareService);
   router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -42,6 +45,7 @@ export class LandingComponent implements OnInit {
   private sleepService = inject(SleepService);
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
+  private pushNotification = inject(PushNotificationService);
   auth = inject(AuthService);
   modal = inject(ModalService);
 
@@ -71,6 +75,7 @@ export class LandingComponent implements OnInit {
   leftBreastDuration = signal(0);
   rightBreastDuration = signal(0);
   breastfeedingNotificationInterval = signal(30);
+  breastfeedingTimerId: string | null = null;
   Math = Math;
   usefulNumbers = signal<UsefulNumber[]>([]);
   editingNumber = signal<UsefulNumber | null>(null);
@@ -284,13 +289,17 @@ export class LandingComponent implements OnInit {
     this.breastfeedingStartTime.set(Date.now());
     this.breastfeedingElapsed.set(0);
     this.breastfeedingCompleted.set(false);
+
+    // Save timer to database for cron job notifications
+    this.saveTimerToDatabase();
+
     this.breastfeedingTimer = setInterval(() => {
       const start = this.breastfeedingStartTime();
       if (start) {
         const elapsed = Math.floor((Date.now() - start) / 1000);
         this.breastfeedingElapsed.set(elapsed);
 
-        // Show notification at configured interval
+        // Show notification at configured interval (fallback if push fails)
         const notificationInterval = this.breastfeedingNotificationInterval() * 60; // Convert to seconds
         if (elapsed === notificationInterval) {
           this.showBreastfeedingNotification(`⏱️ Timer de alăptare rulează de ${this.breastfeedingNotificationInterval()} minute. ${this.getBreastfeedingDuration()} acumulat.`);
@@ -330,6 +339,9 @@ export class LandingComponent implements OnInit {
       clearInterval(this.breastfeedingTimer);
       this.breastfeedingTimer = null;
     }
+
+    // Delete timer from database
+    this.deleteTimerFromDatabase();
     
     // Save duration for current side
     const currentElapsed = this.breastfeedingElapsed();
@@ -371,6 +383,70 @@ export class LandingComponent implements OnInit {
     localStorage.removeItem('breastfeedingState');
   }
 
+  async saveTimerToDatabase() {
+    console.log('🔄 Attempting to save timer to database...');
+    
+    const subscription = this.pushNotification.getSubscription();
+    if (!subscription) {
+      console.warn('❌ No push subscription available - user needs to allow notifications first');
+      this.toast.warning('Activează notificările pentru alerte în background', 3000);
+      return;
+    }
+
+    console.log('✅ Push subscription found:', subscription.endpoint);
+
+    try {
+      const { data: { user } } = await this.supabase.auth.getUser();
+      if (!user) {
+        console.warn('❌ No user logged in - push notifications require authentication');
+        this.toast.warning('Loghează-te pentru notificări în background', 4000);
+        return;
+      }
+
+      console.log('✅ User logged in:', user.id);
+
+      const { data, error } = await this.supabase
+        .from('breastfeeding_timers')
+        .insert({
+          user_id: user.id,
+          subscription: subscription.toJSON(),
+          notification_interval_minutes: this.breastfeedingNotificationInterval()
+        })
+        .select()
+        .single();
+
+      if (error) {
+        console.error('❌ Failed to save timer to database:', error);
+      } else if (data) {
+        this.breastfeedingTimerId = data.id;
+        console.log('✅ Timer saved to database:', data.id);
+        console.log('⏰ Notification scheduled for', this.breastfeedingNotificationInterval(), 'minutes');
+      }
+    } catch (error) {
+      console.error('❌ Error saving timer:', error);
+    }
+  }
+
+  async deleteTimerFromDatabase() {
+    if (!this.breastfeedingTimerId) return;
+
+    try {
+      const { error } = await this.supabase
+        .from('breastfeeding_timers')
+        .delete()
+        .eq('id', this.breastfeedingTimerId);
+
+      if (error) {
+        console.error('Failed to delete timer from database:', error);
+      } else {
+        console.log('✅ Timer deleted from database');
+        this.breastfeedingTimerId = null;
+      }
+    } catch (error) {
+      console.error('Error deleting timer:', error);
+    }
+  }
+
   saveBreastfeedingState(): void {
     const state = {
       isActive: this.isBreastfeedingActive(),
@@ -378,7 +454,8 @@ export class LandingComponent implements OnInit {
       leftDuration: this.leftBreastDuration(),
       rightDuration: this.rightBreastDuration(),
       currentSide: this.breastSide(),
-      childId: this.childForQuickFeeding()
+      childId: this.childForQuickFeeding(),
+      lastNotificationTime: Date.now()
     };
     localStorage.setItem('breastfeedingState', JSON.stringify(state));
   }
@@ -397,6 +474,16 @@ export class LandingComponent implements OnInit {
       // Calculate elapsed time since app was closed
       const elapsed = Date.now() - state.startTime;
       const elapsedSeconds = Math.floor(elapsed / 1000);
+
+      // Check if notification interval was passed while app was closed
+      const notificationInterval = this.breastfeedingNotificationInterval() * 60; // Convert to seconds
+      const totalElapsed = (state.currentSide === 'left' ? state.leftDuration : state.rightDuration) + elapsedSeconds;
+      
+      if (totalElapsed >= notificationInterval && state.lastNotificationTime < state.startTime) {
+        // Show notification for missed interval
+        this.showBreastfeedingNotification(`⏱️ Timer de alăptare a depășit ${this.breastfeedingNotificationInterval()} minute în background!`);
+        this.toast.info(`⏱️ Timer de alăptare a depășit ${this.breastfeedingNotificationInterval()} minute în background!`, 5000);
+      }
 
       // Update durations based on which side was active
       if (state.currentSide === 'left') {
@@ -625,6 +712,9 @@ export class LandingComponent implements OnInit {
     if (savedInterval) {
       this.breastfeedingNotificationInterval.set(parseInt(savedInterval));
     }
+
+    // Initialize push notifications service
+    this.pushNotification.initialize().catch(console.error);
   }
 
   initializeDemo(): void {
