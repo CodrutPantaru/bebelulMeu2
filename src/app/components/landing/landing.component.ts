@@ -284,17 +284,28 @@ export class LandingComponent implements OnInit {
     this.breastfeedingStartTime.set(Date.now());
     this.breastfeedingElapsed.set(0);
     this.breastfeedingCompleted.set(false);
+    
+    // Schedule notification via Service Worker (will work even if app is closed)
+    const intervalMinutes = this.breastfeedingNotificationInterval();
+    this.scheduleNotification(
+      `⏱️ Timer de alăptare rulează de ${intervalMinutes} minute`,
+      intervalMinutes
+    );
+    
     this.breastfeedingTimer = setInterval(() => {
       const start = this.breastfeedingStartTime();
       if (start) {
         const elapsed = Math.floor((Date.now() - start) / 1000);
         this.breastfeedingElapsed.set(elapsed);
 
-        // Show notification at configured interval
-        const notificationInterval = this.breastfeedingNotificationInterval() * 60; // Convert to seconds
+        // Show notification at configured interval (if app is still open)
+        const intervalMinutes = this.breastfeedingNotificationInterval();
+        const notificationInterval = Math.floor(intervalMinutes * 60); // Convert to seconds
+        const displayText = intervalMinutes < 1 ? '5 secunde (test)' : `${intervalMinutes} minute`;
+        
         if (elapsed === notificationInterval) {
-          this.showBreastfeedingNotification(`⏱️ Timer de alăptare rulează de ${this.breastfeedingNotificationInterval()} minute. ${this.getBreastfeedingDuration()} acumulat.`);
-          this.toast.info(`⏱️ Timer de alăptare rulează de ${this.breastfeedingNotificationInterval()} minute. ${this.getBreastfeedingDuration()} acumulat.`, 5000);
+          this.showBreastfeedingNotification(`⏱️ Timer de alăptare rulează de ${displayText}. ${this.getBreastfeedingDuration()} acumulat.`);
+          this.toast.info(`⏱️ Timer de alăptare rulează de ${displayText}. ${this.getBreastfeedingDuration()} acumulat.`, 5000);
         }
 
         // Auto-stop at 3 hours (safety limit)
@@ -1109,13 +1120,44 @@ export class LandingComponent implements OnInit {
   private showBreastfeedingNotification(message: string) {
     // Check if Notifications API is available and permission granted
     if ('Notification' in window && Notification.permission === 'granted') {
-      new Notification('👶 BebelulMeu', {
+      // Try Service Worker notification first (works when app is closed)
+      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.ready.then(registration => {
+          registration.showNotification('👶 BebelulMeu', {
+            body: message,
+            icon: '/icons/icon-192x192.png',
+            badge: '/icons/icon-192x192.png',
+            tag: 'breastfeeding-timer',
+            requireInteraction: false
+          });
+        });
+      } else {
+        // Fallback to regular notification (only works when app is open)
+        new Notification('👶 BebelulMeu', {
+          body: message,
+          icon: '/icons/icon-192x192.png',
+          badge: '/icons/icon-192x192.png',
+          tag: 'breastfeeding-timer',
+          requireInteraction: false
+        });
+      }
+    }
+  }
+
+  // Schedule notification via Service Worker (works even when app is closed)
+  private scheduleNotification(message: string, delayMinutes: number) {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller && Notification.permission === 'granted') {
+      const timestamp = Date.now() + (delayMinutes * 60 * 1000);
+      
+      navigator.serviceWorker.controller.postMessage({
+        type: 'SCHEDULE_NOTIFICATION',
+        title: '👶 BebelulMeu - Timer alăptare',
         body: message,
-        icon: '/icons/icon-192x192.png',
-        badge: '/icons/icon-192x192.png',
-        tag: 'breastfeeding-timer',
-        requireInteraction: false
+        timestamp: timestamp,
+        tag: 'breastfeeding-scheduled'
       });
+      
+      console.log(`🔔 Scheduled notification in ${delayMinutes} minutes via Service Worker`);
     }
   }
 
@@ -1143,6 +1185,7 @@ export class LandingComponent implements OnInit {
   updateNotificationInterval(minutes: number) {
     this.breastfeedingNotificationInterval.set(minutes);
     localStorage.setItem('breastfeedingNotificationInterval', minutes.toString());
-    this.toast.success(`✅ Interval notificare: ${minutes} minute`, 3000);
+    const displayText = minutes < 1 ? '5 secunde (test)' : `${minutes} minute`;
+    this.toast.success(`✅ Interval notificare: ${displayText}`, 3000);
   }
 }

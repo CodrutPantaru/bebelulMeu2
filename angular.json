@@ -23,6 +23,7 @@
               "src/favicon.ico",
               "src/web.config",
               "src/assets",
+              "src/custom-sw.js",
               {
                 "glob": "CHANGELOG.md",
                 "input": "./",
