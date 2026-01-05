@@ -38,7 +38,7 @@ export class DiversificareService {
         this.childDiversificareSignal.set(JSON.parse(diversificareStored));
       }
     } catch (error) {
-      console.error('Error loading diversificare from storage:', error);
+      // Load failed
     }
   }
 

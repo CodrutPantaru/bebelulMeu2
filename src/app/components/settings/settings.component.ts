@@ -86,7 +86,6 @@ export class SettingsComponent {
       // Redirect to login
       this.router.navigate(['/login'], { replaceUrl: true });
     } catch (err: any) {
-      console.error('Eroare la ștergerea contului:', err);
       this.deleteError.set(
         err.message || 'A apărut o eroare la ștergerea contului. Încearcă din nou.'
       );
@@ -98,7 +97,6 @@ export class SettingsComponent {
     try {
       await this.stripe.openCustomerPortal();
     } catch (err: any) {
-      console.error('Eroare la deschiderea portalului:', err);
       this.modal.openError('Eroare plată', err?.message || 'Nu am putut deschide portalul de gestionare.');
     }
   }

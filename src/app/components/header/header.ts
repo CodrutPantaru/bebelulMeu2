@@ -79,7 +79,7 @@ export class Header {
       await this.auth.signOut();
       this.router.navigate(['/login']);
     } catch (err) {
-      console.error('Logout failed', err);
+      // Error handled silently
     } finally {
       this.closeMenu();
     }
@@ -90,7 +90,6 @@ export class Header {
     try {
       await this.stripe.openCustomerPortal();
     } catch (err) {
-      console.error('Portal failed', err);
       this.modal.openError('Eroare plată', 'Eroare la deschiderea portalului de gestionare. Te rugăm să încerci din nou.');
     } finally {
       this.menuOpen.set(false);
@@ -145,7 +144,6 @@ export class Header {
         this.showFeedback('Conectat. Sincronizarea automată este activă.', 'success');
       }
     } catch (error) {
-      console.error('Error loading children from Drive:', error);
       this.googleDrive.syncMode.set('sync');
       this.googleDrive.isInitialSync.set(false);
     }

@@ -44,8 +44,6 @@ export class DemoDataService {
     this.addDemoTeething(demoChild.id);
     this.addDemoVaccines(demoChild.id);
     this.addDemoDevelopment(demoChild.id);
-
-    console.log('✅ Date demo inițializate cu succes!');
   }
 
   private createDemoChild(): Child {
@@ -295,7 +293,7 @@ export class DemoDataService {
       map[childId] = doneIds;
       localStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
     } catch (err) {
-      console.error('Nu am putut seta vaccinurile demo', err);
+      // Failed to set vaccines
     }
 
     // Adaugă două vaccinuri opționale viitoare

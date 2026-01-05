@@ -25,7 +25,7 @@ export class TeethingService {
         this.childTeethSignal.set(JSON.parse(stored));
       }
     } catch (error) {
-      console.error('Error loading teeth from storage:', error);
+      // Load failed
     }
   }
 

@@ -148,7 +148,7 @@ export class VaccineService {
       // Trigger recomputation
       this.optionalVaccinesVersion.update(v => v + 1);
     } catch (e) {
-      console.error('Failed to add optional vaccine:', e);
+      // Add failed
     }
   }
 
@@ -165,7 +165,7 @@ export class VaccineService {
       // Trigger recomputation
       this.optionalVaccinesVersion.update(v => v + 1);
     } catch (e) {
-      console.error('Failed to remove optional vaccine:', e);
+      // Remove failed
     }
   }
 }

@@ -158,24 +158,38 @@ export class TimelineComponent implements OnInit {
     this.pendingCalendarItem.set(null);
   }
 
-  onTouchStart(e: TouchEvent) {
-    this.touchStartY = e.touches[0].clientY;
-  }
-
-  onTouchMove(e: TouchEvent) {
-    const currentY = e.touches[0].clientY;
-    const deltaY = currentY - this.touchStartY;
+  onDragStart(event: MouseEvent | TouchEvent) {
+    // Only start drag from the handle area (top of popup)
+    const target = event.target as HTMLElement;
+    if (!target.closest('.w-12.h-1')) return; // Only drag from handle
     
-    if (deltaY > 0) {
-      this.popupOffset.set(deltaY);
-    }
-  }
-
-  onTouchEnd() {
-    if (this.popupOffset() > 120) {
-      this.selectedVaccine.set(null);
-    }
-    this.popupOffset.set(0);
+    this.touchStartY = event instanceof MouseEvent ? event.clientY : event.touches[0].clientY;
+    
+    const onMove = (e: MouseEvent | TouchEvent) => {
+      const currentY = e instanceof MouseEvent ? e.clientY : e.touches[0].clientY;
+      const deltaY = currentY - this.touchStartY;
+      
+      if (deltaY > 0) {
+        this.popupOffset.set(deltaY);
+      }
+    };
+    
+    const onEnd = () => {
+      if (this.popupOffset() > 120) {
+        this.selectedVaccine.set(null);
+      }
+      this.popupOffset.set(0);
+      
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onEnd);
+      document.removeEventListener('touchmove', onMove);
+      document.removeEventListener('touchend', onEnd);
+    };
+    
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onEnd);
+    document.addEventListener('touchmove', onMove);
+    document.addEventListener('touchend', onEnd);
   }
 
   goBack() {

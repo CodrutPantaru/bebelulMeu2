@@ -38,8 +38,8 @@
             </button>
           } @else {
             <button (click)="onClose()"
-                    [disabled]="isLoading()"
-                    class="w-full py-3 bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 text-slate-700 rounded-xl font-black transition-all active:scale-95">
+                    [disabled]="isLoading() || isCloseDisabled()"
+                    class="flex-1 py-3 bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 disabled:cursor-not-allowed text-slate-700 rounded-xl font-black transition-all active:scale-95">
               {{ closeLabel() }}
             </button>
           }

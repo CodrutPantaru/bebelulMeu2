@@ -32,7 +32,6 @@ export class AnalyticsService {
 
   trackPageView(pagePath: string): void {
     if (!this.enabled) {
-      console.log('📊 [Analytics - Dev] Page View:', pagePath);
       return;
     }
 
@@ -48,13 +47,10 @@ export class AnalyticsService {
     if (typeof (window as any).plausible === 'function') {
       (window as any).plausible('pageview');
     }
-
-    console.log('📊 [Analytics] Page View:', pagePath);
   }
 
   trackEvent(event: AnalyticsEvent): void {
     if (!this.enabled) {
-      console.log('📊 [Analytics - Dev] Event:', event);
       return;
     }
 
@@ -78,8 +74,6 @@ export class AnalyticsService {
         },
       });
     }
-
-    console.log('📊 [Analytics] Event:', event);
   }
 
   trackUserAction(action: string, label?: string, metadata?: Record<string, any>): void {

@@ -114,7 +114,6 @@ export class UpgradeComponent implements OnInit {
     try {
       await this.auth.startTrial(10);
     } catch (error) {
-      console.error('Trial start error:', error);
       this.trialError = error instanceof Error ? error.message : 'Nu am putut porni trialul gratuit.';
     } finally {
       this.startingTrial = false;
@@ -143,7 +142,6 @@ export class UpgradeComponent implements OnInit {
       );
     } catch (error) {
       this.isLoading = false;
-      console.error('Checkout error:', error);
       this.modal.openError('Eroare plată', 'Eroare la inițierea plății. Te rugăm să încerci din nou.');
     }
   }

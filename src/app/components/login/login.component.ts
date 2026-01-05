@@ -126,7 +126,6 @@ export class LoginComponent {
       this.showToast('Cont creat. Verifică emailul pentru confirmare, apoi autentifică-te.', 'success');
       return;
     } catch (e: any) {
-      console.error('Auth error', e);
       this.error = this.mapAuthError(e);
       this.showToast(this.error, 'error');
     } finally {

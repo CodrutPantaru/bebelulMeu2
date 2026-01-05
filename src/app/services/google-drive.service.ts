@@ -68,11 +68,9 @@ export class GoogleDriveService {
         // Dacă avem ID în cache, returnează imediat
         const cached = this.cachedFileId();
         if (cached) {
-            console.log('[GoogleDrive] Using cached file ID:', cached);
             return cached;
         }
 
-        console.log('[GoogleDrive] No cache, fetching file ID from API...');
         if (!(await this.ensureToken())) return null;
         const token = this.accessToken();
         const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
@@ -91,12 +89,10 @@ export class GoogleDriveService {
             const fileId = (res.files && res.files.length > 0) ? res.files[0].id : null;
             // Cache the file ID for future requests
             if (fileId) {
-                console.log('[GoogleDrive] Caching file ID:', fileId);
                 this.cachedFileId.set(fileId);
             }
             return fileId;
         } catch (err) {
-            console.error('Eroare la căutarea fișierului (Q):', err);
             return null;
         }
     }
@@ -109,18 +105,15 @@ export class GoogleDriveService {
 
         this.isUploadingToDrive.set(true);
         try {
-            console.log('[GoogleDrive] Starting sync to Drive...');
             const fileId = await this.getFileId();
             const headers = new HttpHeaders({ Authorization: `Bearer ${this.accessToken()}` });
 
             if (fileId) {
                 // UPDATE (PATCH)
                 try {
-                    console.log('[GoogleDrive] Sending PUT request to update file:', fileId);
                     await firstValueFrom(this.http.patch(`${this.UPLOAD_URL}/${fileId}?uploadType=media`, data, { headers }));
-                    console.log('[GoogleDrive] Date actualizate în Google Drive!');
                 } catch (err) {
-                    console.error('Eroare la update:', err);
+                    // Update failed
                 }
             } else {
                 // CREATE (POST Multipart)
@@ -134,11 +127,9 @@ export class GoogleDriveService {
                 formData.append('file', new Blob([JSON.stringify(data)], { type: 'application/json' }));
 
                 try {
-                    console.log('[GoogleDrive] Sending POST request to create new file');
                     await firstValueFrom(this.http.post(`${this.UPLOAD_URL}?uploadType=multipart`, formData, { headers }));
-                    console.log('[GoogleDrive] Fișier nou creat în Google Drive!');
                 } catch (err) {
-                    console.error('Eroare la creare fișier:', err);
+                    // Create failed
                 }
             }
         } finally {
@@ -159,13 +150,11 @@ export class GoogleDriveService {
         const timeSinceLastLoad = now - this.lastLoadTime;
         
         if (this.lastLoadTime > 0 && timeSinceLastLoad < this.LOAD_CACHE_DURATION) {
-            console.log(`[GoogleDrive] Already loaded ${Math.round(timeSinceLastLoad / 1000)}s ago, cache valid for ${Math.round((this.LOAD_CACHE_DURATION - timeSinceLastLoad) / 1000)}s more`);
             return null;
         }
 
         // Previne apeluri multiple concurrent
         if (this.isLoadingInProgress) {
-            console.log('[GoogleDrive] Load already in progress, skipping...');
             return null;
         }
 
@@ -180,15 +169,12 @@ export class GoogleDriveService {
             const headers = new HttpHeaders({ Authorization: `Bearer ${this.accessToken()}` });
 
             // Folosim alt=media pentru a primi conținutul fișierului, nu metadatele
-            console.log('[GoogleDrive] Downloading file contents from Drive...');
             const data = await firstValueFrom(
                 this.http.get(`${this.DRIVE_URL}/${fileId}?alt=media`, { headers })
             );
-            console.log('[GoogleDrive] File downloaded successfully');
             this.lastLoadTime = Date.now();  // Update timestamp
             return data;
         } catch (err) {
-            console.error('Eroare la descărcarea datelor:', err);
             return null;
         } finally {
             // Asigură minim 800ms de loading state pentru UX mai bun
@@ -233,7 +219,6 @@ export class GoogleDriveService {
             this.reauthNeeded.set(false);
             this.persistToken(tokenResponse.access_token, expAt);
             this.scheduleRefresh(expAt);
-            console.log('Autentificare reușită!');
         }
     }
 
@@ -264,7 +249,6 @@ export class GoogleDriveService {
             });
             return true;
         } catch (err) {
-            console.warn('Silent refresh eșuat:', err);
             this.clearAuthState(true);
             return false;
         }

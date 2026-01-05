@@ -66,9 +66,6 @@ export class PwaService {
     if (this.promptEvent) {
       this.promptEvent.prompt();
       this.promptEvent.userChoice.then((choiceResult: any) => {
-        if (choiceResult.outcome === 'accepted') {
-          console.log('User accepted the install prompt');
-        }
         this.promptEvent = null;
       });
     }

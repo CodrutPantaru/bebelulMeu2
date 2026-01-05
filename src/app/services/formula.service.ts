@@ -4,7 +4,7 @@ import { FormulaStock } from '../models/formula.model';
 @Injectable({ providedIn: 'root' })
 export class FormulaService {
   private storageKey = 'formula_by_child';
-  private formulaSignal = signal<FormulaStock[]>([]);
+  formulaSignal = signal<FormulaStock[]>([]);
 
   allFormula = computed(() => this.formulaSignal());
 
@@ -23,7 +23,7 @@ export class FormulaService {
       const normalized = this.normalizeList(Array.isArray(parsed) ? parsed : this.flattenLegacy(parsed));
       this.formulaSignal.set(normalized);
     } catch (err) {
-      console.error('Error loading formula from storage', err);
+      // Load failed
     }
   }
 
@@ -173,7 +173,6 @@ export class FormulaService {
       const totalPortions = Object.values(dayGroups).reduce((sum, val) => sum + val, 0);
       return Math.round(totalPortions / uniqueDays);
     } catch (err) {
-      console.error('Error calculating average portions', err);
       return 0;
     }
   }

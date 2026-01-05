@@ -8,7 +8,7 @@ export class SupabaseService {
 
   constructor() {
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-      console.warn('Supabase URL or ANON KEY is missing. Please configure supabase.config.ts');
+      // Missing configuration
     }
     this.client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   }

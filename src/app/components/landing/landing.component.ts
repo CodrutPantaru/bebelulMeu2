@@ -48,6 +48,7 @@ export class LandingComponent implements OnInit {
   private pushNotification = inject(PushNotificationService);
   auth = inject(AuthService);
   modal = inject(ModalService);
+  Math = Math;
 
   babyName = '';
   birthDate = new Date().toISOString().split('T')[0];
@@ -76,8 +77,11 @@ export class LandingComponent implements OnInit {
   rightBreastDuration = signal(0);
   breastfeedingNotificationInterval = signal(30);
   breastfeedingTimerId: string | null = null;
-  Math = Math;
   usefulNumbers = signal<UsefulNumber[]>([]);
+  
+  // Drawer drag state
+  private dragStartY = 0;
+  private isDragging = false;
   editingNumber = signal<UsefulNumber | null>(null);
   newNumberTitle = '';
   newNumberPhone = '';
@@ -152,8 +156,10 @@ export class LandingComponent implements OnInit {
         : 0;
       const remainingPortions = Math.max(0, totalPortions - (f.consumedPortions || 0));
       const hasStock = remainingPortions > 0;
-      const notAssignedToThisChild = !f.usedBy || !f.usedBy.includes(childId);
-      return hasStock && notAssignedToThisChild;
+      const isAssignedToThisChild = f.usedBy && f.usedBy.includes(childId);
+      
+      // Show formulas with stock OR already assigned to this child
+      return hasStock || isAssignedToThisChild;
     });
   });
 
@@ -275,7 +281,16 @@ export class LandingComponent implements OnInit {
   closeQuickFeedingModal() {
     this.showQuickFeedingModal.set(false);
     this.childForQuickFeeding.set(null);
-    this.resetBreastfeedingTimer();
+    
+    // Full reset when closing modal
+    this.breastfeedingStartTime.set(null);
+    this.breastfeedingElapsed.set(0);
+    this.breastfeedingCompleted.set(false);
+    this.breastfeedingFinalDuration.set(0);
+    this.breastfeedingFinalVolume.set(0);
+    this.leftBreastDuration.set(0);
+    this.rightBreastDuration.set(0);
+    this.breastSide.set('left');
   }
 
   getFormulaPortions(formula: any): number {
@@ -364,17 +379,17 @@ export class LandingComponent implements OnInit {
     const additionalMinutes = Math.max(0, totalMinutes - 10);
     const totalVolume = (firstTenMinutes * 22) + (additionalMinutes * 10);
     
+    // Mark timer as completed instead of fully resetting
+    this.breastfeedingCompleted.set(true);
+    this.breastfeedingFinalDuration.set(totalDuration);
+    this.breastfeedingFinalVolume.set(totalVolume);
+    
     // Save feeding immediately
     this.saveBreastfeedingToFeeding(totalDuration, totalVolume);
     
-    // Reset everything
+    // Stop the elapsed counter and reset start time to enable buttons again
     this.breastfeedingStartTime.set(null);
     this.breastfeedingElapsed.set(0);
-    this.breastfeedingCompleted.set(false);
-    this.breastfeedingFinalDuration.set(0);
-    this.breastfeedingFinalVolume.set(0);
-    this.leftBreastDuration.set(0);
-    this.rightBreastDuration.set(0);
     this.breastSide.set('left');
     localStorage.removeItem('breastfeedingState');
   }
@@ -430,30 +445,21 @@ export class LandingComponent implements OnInit {
     });
 
     this.toast.success(`Alăptare salvată: ${volumeMl}ml`);
-    this.closeQuickFeedingModal();
   }
 
   async saveTimerToDatabase() {
-    console.log('🔄 Attempting to save timer to database...');
-    
     const subscription = this.pushNotification.getSubscription();
     if (!subscription) {
-      console.warn('❌ No push subscription available - user needs to allow notifications first');
       this.toast.warning('Activează notificările pentru alerte în background', 3000);
       return;
     }
 
-    console.log('✅ Push subscription found:', subscription.endpoint);
-
     try {
       const { data: { user } } = await this.supabase.auth.getUser();
       if (!user) {
-        console.warn('❌ No user logged in - push notifications require authentication');
         this.toast.warning('Loghează-te pentru notificări în background', 4000);
         return;
       }
-
-      console.log('✅ User logged in:', user.id);
 
       const { data, error } = await this.supabase
         .from('breastfeeding_timers')
@@ -466,14 +472,12 @@ export class LandingComponent implements OnInit {
         .single();
 
       if (error) {
-        console.error('❌ Failed to save timer to database:', error);
+        // Error handled silently
       } else if (data) {
         this.breastfeedingTimerId = data.id;
-        console.log('✅ Timer saved to database:', data.id);
-        console.log('⏰ Notification scheduled for', this.breastfeedingNotificationInterval(), 'minutes');
       }
     } catch (error) {
-      console.error('❌ Error saving timer:', error);
+      // Error handled silently
     }
   }
 
@@ -487,13 +491,12 @@ export class LandingComponent implements OnInit {
         .eq('id', this.breastfeedingTimerId);
 
       if (error) {
-        console.error('Failed to delete timer from database:', error);
+        // Error handled silently
       } else {
-        console.log('✅ Timer deleted from database');
         this.breastfeedingTimerId = null;
       }
     } catch (error) {
-      console.error('Error deleting timer:', error);
+      // Error handled silently
     }
   }
 
@@ -554,7 +557,6 @@ export class LandingComponent implements OnInit {
       // Show notification
       this.toast.info(`⏱️ Timer de alăptare reactivat. ${this.getBreastfeedingDuration()} acumulat.`, 5000);
     } catch (e) {
-      console.error('Eroare la restabilirea timer-ului:', e);
       localStorage.removeItem('breastfeedingState');
     }
   }
@@ -686,6 +688,23 @@ export class LandingComponent implements OnInit {
     this.showQuickFeedingModal.set(true);
   }
 
+  unassignFormulaFromChild() {
+    const childId = this.childForQuickFeeding();
+    if (!childId) return;
+    
+    const currentFormula = this.formulaService.getActiveFormulaByChild(childId)();
+    if (currentFormula) {
+      // Remove this child from the formula's usedBy array
+      this.formulaService.formulaSignal.update(list => list.map(item => {
+        if (item.id === currentFormula.id) {
+          const remaining = (item.usedBy || []).filter(cid => cid !== childId);
+          return { ...item, usedBy: remaining, lastModified: new Date().toISOString() };
+        }
+        return item;
+      }));
+    }
+  }
+
   assignFormulaToChild(formulaId: string) {
     const childId = this.childForQuickFeeding();
     if (!childId) return;
@@ -729,6 +748,7 @@ export class LandingComponent implements OnInit {
     this.route.queryParams.subscribe(params => {
       if (params['drawer'] === 'open' && activeChild) {
         this.showChildDrawer.set(true);
+        document.body.style.overflow = 'hidden';
         // Clean up query params after opening
         this.router.navigate([], {
           relativeTo: this.route,
@@ -738,6 +758,11 @@ export class LandingComponent implements OnInit {
         });
       }
     });
+    
+    // Disable scroll if drawer is already open when landing on page
+    if (this.showChildDrawer()) {
+      document.body.style.overflow = 'hidden';
+    }
     
     // Load useful numbers
     this.usefulNumbers.set(this.storage.getUsefulNumbers());
@@ -764,7 +789,7 @@ export class LandingComponent implements OnInit {
     }
 
     // Initialize push notifications service
-    this.pushNotification.initialize().catch(console.error);
+    this.pushNotification.initialize().catch(() => {});
   }
 
   initializeDemo(): void {
@@ -784,6 +809,7 @@ export class LandingComponent implements OnInit {
     this.selectedChildId.set(childId);
     this.storage.setActiveChild(childId);
     this.showChildDrawer.set(true);
+    document.body.style.overflow = 'hidden';
     });
 
   }
@@ -963,8 +989,56 @@ export class LandingComponent implements OnInit {
       this.showChildDrawer.set(false);
       this.selectedChildId.set(null);
       this.storage.setActiveChild(null);
+      document.body.style.overflow = '';
     });
 
+  }
+
+  startDrag(event: MouseEvent | TouchEvent) {
+    this.isDragging = true;
+    this.dragStartY = event instanceof MouseEvent ? event.clientY : event.touches[0].clientY;
+    
+    const onMove = (e: MouseEvent | TouchEvent) => {
+      if (!this.isDragging) return;
+      const currentY = e instanceof MouseEvent ? e.clientY : e.touches[0].clientY;
+      const deltaY = currentY - this.dragStartY;
+      
+      // Only allow dragging down
+      if (deltaY > 0) {
+        const drawer = document.querySelector('.child-drawer') as HTMLElement;
+        if (drawer) {
+          drawer.style.transform = `translateY(${deltaY}px)`;
+        }
+      }
+    };
+    
+    const onEnd = (e: MouseEvent | TouchEvent) => {
+      if (!this.isDragging) return;
+      this.isDragging = false;
+      
+      const currentY = e instanceof MouseEvent ? e.clientY : (e as TouchEvent).changedTouches[0].clientY;
+      const deltaY = currentY - this.dragStartY;
+      
+      const drawer = document.querySelector('.child-drawer') as HTMLElement;
+      if (drawer) {
+        // If dragged down more than 100px, close the drawer
+        if (deltaY > 100) {
+          this.closeChildDrawer();
+        }
+        // Reset transform
+        drawer.style.transform = '';
+      }
+      
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onEnd);
+      document.removeEventListener('touchmove', onMove);
+      document.removeEventListener('touchend', onEnd);
+    };
+    
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onEnd);
+    document.addEventListener('touchmove', onMove);
+    document.addEventListener('touchend', onEnd);
   }
 
   selectChildAndNavigate() {
@@ -1274,8 +1348,6 @@ export class LandingComponent implements OnInit {
   private checkNotificationPermission() {
     if ('Notification' in window) {
       const permission = Notification.permission;
-      // Log permission status for debugging
-      console.log(`🔔 Notification permission: ${permission}`);
     }
   }
 

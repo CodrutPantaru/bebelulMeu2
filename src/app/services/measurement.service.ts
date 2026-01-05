@@ -32,7 +32,7 @@ export class MeasurementService {
         this.measurements.set(converted);
       }
     } catch (error) {
-      console.error('Error loading measurements:', error);
+      // Load failed
     }
   }
 
@@ -99,7 +99,6 @@ export class MeasurementService {
         await this.updateMeasurementFile(accessToken, fileId, measurements);
       }
     } catch (error) {
-      console.error('Error syncing measurements to Google Drive:', error);
       throw error;
     }
   }
@@ -108,7 +107,6 @@ export class MeasurementService {
     try {
       const fileId = this.getMeasurementFileId();
       if (!fileId) {
-        console.log('No measurements file found on Google Drive');
         return;
       }
 
@@ -128,7 +126,6 @@ export class MeasurementService {
       }));
       this.measurements.set(converted);
     } catch (error) {
-      console.error('Error loading measurements from Google Drive:', error);
       throw error;
     }
   }

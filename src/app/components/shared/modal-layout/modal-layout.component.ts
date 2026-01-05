@@ -19,6 +19,7 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
   closeLabel = input<string>('Închide');
   isLoading = input<boolean>(false);
   isSaveDisabled = input<boolean>(false);
+  isCloseDisabled = input<boolean>(false);
   theme = input<'blue' | 'orange' | 'green' | 'purple' | 'amber' | 'emerald' | 'red'>('blue');
   
   save = output<void>();

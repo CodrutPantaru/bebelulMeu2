@@ -174,11 +174,6 @@ export class MeasurementsComponent implements OnInit {
     if (!child) {
       this.router.navigate(['/'], { replaceUrl: true });
     }
-    console.log('MeasurementsComponent initialized', {
-      activeChild: child,
-      allMeasurements: this.measurements(),
-      childMeasurements: child ? this.measurementService.getMeasurementsByChild(child.id)() : []
-    });
   }
 
   goBack(): void {

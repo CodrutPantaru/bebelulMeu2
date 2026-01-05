@@ -27,7 +27,7 @@ export class FeedingService {
       }));
       this.feedingsSignal.set(normalized);
     } catch (err) {
-      console.error('Failed to load feedings', err);
+      // Load failed
     }
   }
 

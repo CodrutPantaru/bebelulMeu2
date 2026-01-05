@@ -20,8 +20,6 @@ serve(async (req) => {
       throw new Error('VAPID keys not configured');
     }
 
-    console.log(`📝 Using VAPID subject: ${vapidSubject}`);
-
     // Get active timers that haven't been notified
     const { data: timers, error: queryError } = await supabase
       .from('breastfeeding_timers')
@@ -53,8 +51,6 @@ serve(async (req) => {
 
       // Check if notification interval has passed
       if (elapsedMinutes >= timer.notification_interval_minutes) {
-        console.log(`📤 Processing timer ${timer.id}: elapsed=${elapsedMinutes.toFixed(2)}min, interval=${timer.notification_interval_minutes}min`);
-        
         try {
           const notificationTag = `timer-${timer.id}-${Date.now()}`;
           const payload = JSON.stringify({
@@ -66,10 +62,6 @@ serve(async (req) => {
             requireInteraction: true,
           });
 
-          console.log(`📧 Sending notification with tag: ${notificationTag}`);
-          console.log(`📧 Subscription endpoint: ${timer.subscription.endpoint.substring(0, 50)}...`);
-          
-          // Send with TTL and topic for better Apple compatibility
           const options = {
             TTL: 60 * 60 * 24, // 24 hours
             vapidDetails: {
@@ -79,8 +71,7 @@ serve(async (req) => {
             }
           };
           
-          const result = await webpush.sendNotification(timer.subscription, payload, options);
-          console.log(`📧 Web push result:`, result);
+          await webpush.sendNotification(timer.subscription, payload, options);
 
           // Mark as sent
           await supabase
@@ -89,10 +80,8 @@ serve(async (req) => {
             .eq('id', timer.id);
 
           sentCount++;
-          console.log(`✅ Sent notification for timer ${timer.id}`);
         } catch (error) {
-          console.error(`❌ Failed to send notification for timer ${timer.id}:`, error);
-          console.error(`Error details: statusCode=${error.statusCode}, body=${error.body}`);
+          console.error(`Failed to send notification for timer ${timer.id}:`, error.message || error);
           
           // If subscription is invalid or expired, delete the timer
           if (error.statusCode === 410 || error.statusCode === 404) {
@@ -100,11 +89,6 @@ serve(async (req) => {
               .from('breastfeeding_timers')
               .delete()
               .eq('id', timer.id);
-            console.log(`🗑️ Deleted expired subscription timer ${timer.id}`);
-          }
-          // If Apple returns 403 (BadJwtToken), log but don't delete - might be temporary
-          else if (error.statusCode === 403) {
-            console.warn(`⚠️ Apple APNS authentication error for timer ${timer.id} - subscription may need refresh`);
           }
         }
       }

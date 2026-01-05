@@ -91,7 +91,6 @@ export class ExportPdfComponent implements OnInit {
       );
     } catch (err: any) {
       this.error.set(err.message || 'Eroare la generarea exportului');
-      console.error('Export error:', err);
     } finally {
       this.isLoading.set(false);
     }

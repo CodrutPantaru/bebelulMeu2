@@ -27,7 +27,7 @@ export class MedicineService {
         this.medicines.set(normalized);
       }
     } catch (err) {
-      console.error('Error loading medicines', err);
+      // Load failed
     }
   }
 

@@ -12,12 +12,6 @@ export class GlobalErrorHandler implements ErrorHandler {
     const errorMessage = error.message || error.toString();
     const stack = error.stack || '';
 
-    // Log to console in development
-    if (!environment.production) {
-      console.error('🔴 Global Error:', error);
-      console.error('Stack:', stack);
-    }
-
     // Track error in analytics
     this.analytics.trackError(errorMessage);
 
@@ -75,8 +69,6 @@ export class GlobalErrorHandler implements ErrorHandler {
       userAgent: navigator.userAgent,
       url: window.location.href,
     };
-    
-    console.error('📊 [Error Tracking]', errorData);
     
     // Could also send to custom endpoint:
     // fetch('/api/log-error', {

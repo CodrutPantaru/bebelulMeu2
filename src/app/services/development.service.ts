@@ -28,7 +28,7 @@ export class DevelopmentService {
         this.childMilestonesSignal.set(JSON.parse(stored));
       }
     } catch (error) {
-      console.error('Error loading milestones from storage:', error);
+      // Load failed
     }
   }
 

@@ -32,7 +32,7 @@ export class DiaperService {
       }));
       this.diapers.set(normalized);
     } catch (err) {
-      console.error('Error loading diapers from storage', err);
+      // Load failed
     }
   }
 

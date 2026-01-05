@@ -13,30 +13,26 @@ export class PushNotificationService {
 
   async initialize(): Promise<void> {
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-      console.warn('Push notifications not supported');
       return;
     }
 
     try {
       // Register service worker
       this.registration = await navigator.serviceWorker.register('/sw.js');
-      console.log('✅ Service Worker registered:', this.registration);
 
       // Check for existing subscription
       this.subscription = await this.registration.pushManager.getSubscription();
       
       if (!this.subscription) {
-        console.log('No existing subscription, attempting to subscribe...');
         // Auto-subscribe if permission already granted
         if (Notification.permission === 'granted') {
           this.subscription = await this.subscribe();
-          console.log('✅ Auto-subscribed to push notifications');
         }
       } else {
-        console.log('✅ Existing subscription found:', this.subscription.endpoint);
+        // Existing subscription found
       }
     } catch (error) {
-      console.error('Service Worker registration failed:', error);
+      // Service Worker registration failed
     }
   }
 
@@ -58,10 +54,8 @@ export class PushNotificationService {
         applicationServerKey: applicationServerKey as BufferSource
       });
 
-      console.log('Push subscription:', this.subscription);
       return this.subscription;
     } catch (error) {
-      console.error('Failed to subscribe to push notifications:', error);
       return null;
     }
   }
@@ -76,7 +70,6 @@ export class PushNotificationService {
       this.subscription = null;
       return true;
     } catch (error) {
-      console.error('Failed to unsubscribe:', error);
       return false;
     }
   }
@@ -109,10 +102,8 @@ export class PushNotificationService {
       }
 
       const result = await response.json();
-      console.log('Notification scheduled:', result);
       return true;
     } catch (error) {
-      console.error('Failed to schedule notification:', error);
       return false;
     }
   }

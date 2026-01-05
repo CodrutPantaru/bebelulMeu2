@@ -75,12 +75,25 @@
   [title]="'Alimentare rapidă'"
   [icon]="'🍼'"
   [theme]="'emerald'"
-  [closeLabel]="isBreastfeedingActive() ? '' : 'Anulează'"
-  [saveLabel]="(canSaveQuickFeeding() && !isBreastfeedingActive()) ? 'Adaugă' : ''"
+  [closeLabel]="'Anulează'"
+  [saveLabel]="'Adaugă'"
+  [showSaveButton]="!isBreastfeedingActive() && canSaveQuickFeeding()"
   [isSaveDisabled]="!canSaveQuickFeeding() || isBreastfeedingActive()"
+  [isCloseDisabled]="isBreastfeedingActive()"
   (close)="closeQuickFeedingModal()"
   (save)="saveQuickFeeding()">
   <div content class="space-y-4">
+    @if (breastfeedingCompleted()) {
+      <div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-4 flex items-start gap-3">
+        <span class="text-2xl">✅</span>
+        <div>
+          <p class="font-bold text-emerald-900">Alăptare salvată cu succes!</p>
+          <p class="text-sm text-emerald-700 mt-1">Volum estimat: <span class="font-bold">{{ breastfeedingFinalVolume() }}ml</span></p>
+          <p class="text-xs text-emerald-600 mt-2">Durata: {{ Math.floor(breastfeedingFinalDuration() / 60) }}:{{ (breastfeedingFinalDuration() % 60).toString().padStart(2, '0') }}</p>
+        </div>
+      </div>
+    }
+    
     <p class="text-slate-600 text-sm">Selectează tipul și cantitatea:</p>
     
     <!-- Type Selection -->
@@ -91,24 +104,24 @@
                 [disabled]="isBreastfeedingActive()"
                 (click)="updateQuickFeedingType('breastmilk')"
                 [class]="quickFeedingForm().type === 'breastmilk' 
-                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 disabled:opacity-50'
-                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 disabled:opacity-50'">
+                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500'
+                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100'">
           🤱 Matern
         </button>
         <button type="button" 
                 [disabled]="isBreastfeedingActive()"
                 (click)="updateQuickFeedingType('pumped')"
                 [class]="quickFeedingForm().type === 'pumped' 
-                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 disabled:opacity-50'
-                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 disabled:opacity-50'">
+                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500'
+                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100'">
           🍼 Muls
         </button>
         <button type="button" 
                 [disabled]="isBreastfeedingActive()"
                 (click)="updateQuickFeedingType('formula')"
                 [class]="quickFeedingForm().type === 'formula' 
-                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 disabled:opacity-50'
-                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 disabled:opacity-50'">
+                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500'
+                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100'">
           🍼 Formulă
         </button>
       </div>
@@ -116,104 +129,82 @@
 
     <!-- Breastfeeding Timer (only for direct breastmilk) -->
     @if (quickFeedingForm().type === 'breastmilk') {
-      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl p-4 sm:p-6 mt-4">
-        <div class="text-center space-y-5">
-          <!-- Header with notification settings -->
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-3 border-b border-blue-200">
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl p-4 mt-4">
+        
+        @if (!isBreastfeedingActive()) {
+          <!-- Inactive State - Compact -->
+          <div class="space-y-3 text-center">
             <p class="text-sm font-bold text-blue-700">⏱️ Cronometru alăptare</p>
             
-            <!-- Notification Interval Selector -->
-            <div class="flex items-center gap-2">
-              <label class="text-xs text-slate-600 whitespace-nowrap">🔔 Notificare:</label>
+            <!-- Breast Side Selector -->
+            <div class="flex gap-2 justify-center">
+              <button (click)="breastSide.set('left')" 
+                      [class]="breastSide() === 'left' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : 'px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-sm'">
+                ← Stâng
+              </button>
+              <button (click)="breastSide.set('right')" 
+                      [class]="breastSide() === 'right' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : 'px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-sm'">
+                Drept →
+              </button>
+            </div>
+            
+            <button (click)="startBreastfeedingTimer()" 
+                    class="w-full px-4 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
+              ▶️ Start alăptare
+            </button>
+            
+            <!-- Notification Interval -->
+            <div class="flex items-center justify-center gap-2 text-xs">
+              <label class="text-slate-600">🔔:</label>
               <select [(ngModel)]="breastfeedingNotificationInterval" 
                       (change)="updateNotificationInterval(breastfeedingNotificationInterval())"
-                      class="px-3 py-1.5 text-xs font-bold bg-white border-2 border-blue-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-sm">
-                <option [value]="1">🧪 1 min (test)</option>
-                <option [value]="15">15 min</option>
-                <option [value]="20">20 min</option>
-                <option [value]="30">30 min</option>
-                <option [value]="45">45 min</option>
-                <option [value]="60">60 min</option>
+                      class="px-2 py-1 text-xs font-bold bg-white border-2 border-blue-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+                <option [value]="1">1m</option>
+                <option [value]="15">15m</option>
+                <option [value]="30">30m</option>
+                <option [value]="60">60m</option>
               </select>
             </div>
           </div>
-          
-          @if (!isBreastfeedingActive()) {
-            <div class="space-y-4 pt-2">
-              <p class="text-xs text-slate-600">Selectează sânul și apasă Start</p>
-              
-              <!-- Breast Side Selector -->
-              <div class="flex gap-3 justify-center">
-                <button (click)="breastSide.set('left')" 
-                        [class]="breastSide() === 'left' ? 'px-5 py-2.5 bg-pink-500 text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-xl' : 'px-5 py-2.5 bg-white text-gray-700 border-2 border-gray-200 rounded-xl font-bold transition-all hover:border-pink-300'">
-                  ← Stâng
-                </button>
-                <button (click)="breastSide.set('right')" 
-                        [class]="breastSide() === 'right' ? 'px-5 py-2.5 bg-pink-500 text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-xl' : 'px-5 py-2.5 bg-white text-gray-700 border-2 border-gray-200 rounded-xl font-bold transition-all hover:border-pink-300'">
-                  Drept →
-                </button>
-              </div>
-              
-              <button (click)="startBreastfeedingTimer()" 
-                      class="w-full px-6 py-4 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-bold text-base transition-all active:scale-95 shadow-lg">
-                ▶️ Start alăptare
-              </button>
-            </div>
-          } @else if (isBreastfeedingActive()) {
-            <div class="space-y-4 pt-2">
-              <!-- Current Breast Indicator -->
-              <div class="flex items-center justify-center gap-3 text-sm font-bold">
-                <span [class]="breastSide() === 'left' ? 'text-pink-600' : 'text-gray-400'">← Stâng</span>
-                <span class="text-gray-400">|</span>
-                <span [class]="breastSide() === 'right' ? 'text-pink-600' : 'text-gray-400'">Drept →</span>
-              </div>
-              
-              <!-- Main Timer Display -->
-              <div class="text-5xl sm:text-6xl font-black text-blue-600 tabular-nums py-2">
+        } @else {
+          <!-- Active State - Compact Timer -->
+          <div class="space-y-3">
+            <!-- Timer Display -->
+            <div class="text-center">
+              <div class="text-5xl font-black text-blue-600 tabular-nums">
                 {{ getBreastfeedingDuration() }}
               </div>
-              <p class="text-xs text-slate-600">Sân curent: <span class="font-bold text-pink-600">{{ breastSide() === 'left' ? 'Stâng' : 'Drept' }}</span></p>
-              
-              <!-- Durations Display -->
-              <div class="bg-white rounded-xl p-4 space-y-2 text-sm shadow-sm">
-                <div class="flex justify-between items-center">
-                  <span class="text-gray-600 font-semibold">← Stâng:</span>
-                  <span class="font-mono font-bold text-gray-800 text-base">
-                    {{ Math.floor(leftBreastDuration() / 60) }}:{{ (leftBreastDuration() % 60).toString().padStart(2, '0') }}
-                    @if (breastSide() === 'left') {
-                      <span class="text-pink-600 text-sm"> + {{ getBreastfeedingDuration() }}</span>
-                    }
-                  </span>
-                </div>
-                <div class="h-px bg-gray-200"></div>
-                <div class="flex justify-between items-center">
-                  <span class="text-gray-600 font-semibold">Drept →</span>
-                  <span class="font-mono font-bold text-gray-800 text-base">
-                    {{ Math.floor(rightBreastDuration() / 60) }}:{{ (rightBreastDuration() % 60).toString().padStart(2, '0') }}
-                    @if (breastSide() === 'right') {
-                      <span class="text-pink-600 text-sm"> + {{ getBreastfeedingDuration() }}</span>
-                    }
-                  </span>
-                </div>
+              <p class="text-xs text-slate-600 mt-1">Sân curent: <span class="font-bold text-pink-600">{{ breastSide() === 'left' ? '← Stâng' : 'Drept →' }}</span></p>
+            </div>
+            
+            <!-- Quick Duration Summary -->
+            <div class="bg-white rounded-lg p-3 text-xs space-y-1 text-center">
+              <div class="flex justify-between items-center text-sm font-bold">
+                <span>← Stâng</span>
+                <span class="font-mono">{{ Math.floor(leftBreastDuration() / 60) }}:{{ (leftBreastDuration() % 60).toString().padStart(2, '0') }}</span>
               </div>
-              
-              <!-- Action Buttons -->
-              <div class="space-y-2 pt-2">
-                <button (click)="switchBreastSide(breastSide() === 'left' ? 'right' : 'left')" 
-                        class="w-full px-4 py-3 bg-purple-500 hover:bg-purple-600 text-white rounded-xl font-bold transition-all active:scale-95 shadow-md">
-                  🔄 Schimbă la {{ breastSide() === 'left' ? 'Drept' : 'Stâng' }}
-                </button>
-                
-                <button (click)="stopBreastfeedingTimer()" 
-                        class="w-full px-6 py-4 bg-red-500 hover:bg-red-600 text-white rounded-xl font-bold text-base transition-all active:scale-95 shadow-lg">
-                  ⏹️ Stop alăptare
-                </button>
+              <div class="flex justify-between items-center text-sm font-bold">
+                <span>Drept →</span>
+                <span class="font-mono">{{ Math.floor(rightBreastDuration() / 60) }}:{{ (rightBreastDuration() % 60).toString().padStart(2, '0') }}</span>
               </div>
             </div>
-          }
-          
-          <p class="text-xs text-slate-500 italic">Volumul este calculat orientativ bazat pe durata alăptării</p>
-        </div>
+            
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-2">
+              <button (click)="switchBreastSide(breastSide() === 'left' ? 'right' : 'left')" 
+                      class="px-3 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
+                🔄 Schimbă
+              </button>
+              
+              <button (click)="stopBreastfeedingTimer()" 
+                      class="px-3 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
+                ⏹️ Stop
+              </button>
+            </div>
+          </div>
+        }
+        
+        <p class="text-xs text-slate-500 italic text-center mt-2">Volum orientativ</p>
       </div>
     }
 
@@ -233,29 +224,8 @@
       </div>
     }
 
-    <!-- Need to assign formula first (if type is formula and no active formula) -->
-    @if (quickFeedingForm().type === 'formula' && !hasActiveFormula(childForQuickFeeding()!)) {
-      <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 space-y-3">
-        <p class="text-sm font-bold text-blue-700">📦 Selectează lotul de lapte praf:</p>
-        @if (availableFormulas().length > 0) {
-          <div class="space-y-2 max-h-48 overflow-y-auto">
-            @for (formula of availableFormulas(); track formula.id) {
-              <button type="button"
-                      (click)="assignFormulaAndContinue(formula.id)"
-                      class="w-full px-3 py-2 text-left rounded-lg bg-white border-2 border-blue-200 hover:border-blue-400 hover:bg-blue-50 transition-all text-sm">
-                <div class="font-bold text-blue-700">{{ getFormulaLabel(formula) }}</div>
-                <div class="text-xs text-blue-600">Stoc: {{ getFormulaPortions(formula) }} porții</div>
-              </button>
-            }
-          </div>
-        } @else {
-          <p class="text-xs text-blue-600">Niciun lot de lapte disponibil. Adaugă mai întâi un lot în pagina Lapte Praf.</p>
-        }
-      </div>
-    }
-
-    <!-- Portions Selection (only for formula type and have active formula) -->
-    @if (quickFeedingForm().type === 'formula' && hasActiveFormula(childForQuickFeeding()!)) {
+    <!-- Portions Selection (for formula type) -->
+    @if (quickFeedingForm().type === 'formula') {
       <div>
         <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Linguriți lapte praf (1-10) *</label>
         <div class="flex items-center gap-3">
@@ -275,6 +245,42 @@
             +
           </button>
         </div>
+      </div>
+    }
+
+    <!-- Optional Formula Lot Selection -->
+    @if (quickFeedingForm().type === 'formula') {
+      <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3 space-y-2">
+        <label class="text-xs font-bold text-blue-700 block">📦 Selectează lot (opțional):</label>
+        @if (availableFormulas().length > 0) {
+          <div class="space-y-2 max-h-32 overflow-y-auto">
+            <!-- No lot selected option -->
+            <button type="button"
+                    (click)="unassignFormulaFromChild()"
+                    [class]="!hasActiveFormula(childForQuickFeeding()!)
+                      ? 'w-full px-3 py-2 text-left rounded-lg bg-slate-300 text-slate-700 border-2 border-slate-400 text-sm font-bold'
+                      : 'w-full px-3 py-2 text-left rounded-lg bg-white border-2 border-blue-200 hover:border-blue-400 hover:bg-blue-50 transition-all text-sm text-blue-700'">
+              Fără lot selectat
+            </button>
+            
+            @for (formula of availableFormulas(); track formula.id) {
+              <button type="button"
+                      (click)="assignFormulaAndContinue(formula.id)"
+                      [class]="hasActiveFormula(childForQuickFeeding()!) && formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id
+                        ? 'w-full px-3 py-2 text-left rounded-lg bg-blue-500 text-white border-2 border-blue-600 text-sm font-bold'
+                        : 'w-full px-3 py-2 text-left rounded-lg bg-white border-2 border-blue-200 hover:border-blue-400 hover:bg-blue-50 transition-all text-sm'">
+                <div [class]="hasActiveFormula(childForQuickFeeding()!) && formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id ? 'text-white font-bold' : 'text-blue-700 font-bold'">
+                  {{ hasActiveFormula(childForQuickFeeding()!) && formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id ? '✓' : '○' }} {{ getFormulaLabel(formula) }}
+                </div>
+                <div [class]="hasActiveFormula(childForQuickFeeding()!) && formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id ? 'text-blue-100 text-xs' : 'text-blue-600 text-xs'">
+                  Stoc: {{ getFormulaPortions(formula) }} porții
+                </div>
+              </button>
+            }
+          </div>
+        } @else {
+          <p class="text-xs text-blue-600">Niciun lot de lapte disponibil. Adaugă mai întâi un lot în pagina Lapte Praf.</p>
+        }
       </div>
     }
 
@@ -513,12 +519,18 @@
   </footer>
 
   <!-- Child options drawer -->
-  <div *ngIf="showChildDrawer() && selectedChild() as currentChild" class="drawer-overlay" (click)="closeChildDrawer()">
+  <div *ngIf="showChildDrawer() && selectedChild() as currentChild" class="drawer-overlay">
     <div class="child-drawer" (click)="$event.stopPropagation()">
-      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100/60">
+      <!-- Drag Handle -->
+      <div class="flex justify-center py-2 cursor-grab active:cursor-grabbing"
+           (mousedown)="startDrag($event)"
+           (touchstart)="startDrag($event)">
+        <div class="w-12 h-1 bg-slate-300 rounded-full"></div>
+      </div>
+      
+      <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100/60">
         <div>
-          <p class="text-[11px] font-black text-slate-400 uppercase tracking-[0.12em]">Opțiuni pentru</p>
-          <div class="flex items-center gap-3 mt-2">
+          <div class="flex items-center gap-3">
             <div [class]="'w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-lg ' + (currentChild.sex === 'male' ? 'bg-gradient-to-br from-blue-100 to-blue-200 text-blue-800 shadow-blue-200/50' : 'bg-gradient-to-br from-pink-100 to-pink-200 text-pink-800 shadow-pink-200/50')">
               {{ currentChild.sex === 'male' ? '👦' : '👧' }}
             </div>
@@ -530,13 +542,17 @@
         </div>
         <div class="flex gap-2">
           <button type="button" class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 text-blue-600 flex items-center justify-center transition font-black shadow-lg shadow-blue-200/50" (click)="startEditingChildName(currentChild)" title="Editează profil">✏️</button>
-          <button type="button" class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 text-slate-600 flex items-center justify-center transition font-black shadow-lg shadow-slate-200/50" (click)="closeChildDrawer()">✕</button>
         </div>
       </div>
 
-      <div class="drawer-handle" aria-hidden="true"></div>
+      <!-- Options Separator -->
+      <div class="flex items-center gap-3 mt-1 mb-1">
+        <div class="flex-1 h-px bg-slate-200"></div>
+        <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">Opțiuni</span>
+        <div class="flex-1 h-px bg-slate-200"></div>
+      </div>
 
-      <div class="grid grid-cols-3 gap-2 mt-3">
+      <div class="grid grid-cols-3 gap-2">
         <button (click)="selectChildAndNavigate()" class="drawer-action">
           <span class="text-xl">💉</span>
           <span class="text-[10px] font-black text-blue-800 uppercase tracking-wide">Vaccinări</span>
@@ -588,8 +604,18 @@
             <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wide">Export</span>
           </button>
         </div>
-        <button type="button" class="drawer-action danger col-span-3" (click)="openDeleteChild(currentChild)">
-          <span class="text-[11px] font-black text-white uppercase tracking-wide">Șterge profilul</span>
+      </div>
+      
+      <!-- Bottom Actions -->
+      <div class="flex gap-2 mt-4 pt-4 border-t border-slate-100/60">
+        <button (click)="closeChildDrawer()"
+                class="inline-flex flex-col items-center justify-center gap-0.5 px-3 py-2 bg-gradient-to-r from-slate-100 to-slate-200 hover:from-slate-200 hover:to-slate-300 text-slate-700 rounded-xl font-black shadow-lg shadow-slate-200/50 transition-all active:scale-95 uppercase tracking-wide">
+          <span class="text-base">▼</span>
+          <span class="text-[8px]">Închide opțiuni</span>
+        </button>
+        
+        <button type="button" class="flex-1 flex flex-col items-center justify-center gap-1 px-4 py-3 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl font-black shadow-lg transition-all active:scale-95" (click)="openDeleteChild(currentChild)">
+          <span class="text-[11px] uppercase tracking-wide">Șterge profilul</span>
         </button>
       </div>
     </div>

@@ -29,7 +29,6 @@ export class ChangelogService {
       this.parseChangelog(text);
       this.isLoaded = true;
     } catch (error) {
-      console.error('Error loading changelog:', error);
       // Fallback to empty array
       this.changelogData.set([]);
     }

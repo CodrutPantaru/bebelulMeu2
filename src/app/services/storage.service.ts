@@ -99,11 +99,9 @@ export class StorageService {
         sleeps,
         developments
       };
-      console.log('📤 Syncing to Google Drive...', { measurements: measurements.length, diapers: diapers.length, foods: foods.length, feedings: feedings.length, sleeps: sleeps.length, developments: developments.length });
       await this.googleDrive.syncToDrive(data);
-      console.log('✅ Sync completed successfully');
     } catch (err) {
-      console.error('❌ Auto-sync failed:', err);
+      // Sync failed
     }
   }
 
@@ -196,7 +194,7 @@ export class StorageService {
         localStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
       }
     } catch (err) {
-      console.error('Failed to remove vaccines for child', err);
+      // Failed to remove vaccines
     }
   }
 
@@ -231,7 +229,6 @@ export class StorageService {
       }
       return DEFAULT_USEFUL_NUMBERS;
     } catch (err) {
-      console.error('Failed to load useful numbers', err);
       return DEFAULT_USEFUL_NUMBERS;
     }
   }
@@ -240,7 +237,7 @@ export class StorageService {
     try {
       localStorage.setItem('useful_numbers', JSON.stringify(numbers));
     } catch (err) {
-      console.error('Failed to save useful numbers', err);
+      // Failed to save
     }
   }
 
@@ -279,18 +276,8 @@ export class StorageService {
     try {
       const data = await this.googleDrive.loadFromDrive();
       if (!data) {
-        console.log('Nu sunt date pe Drive');
         return;
       }
-
-      console.log('📥 Loading data from Google Drive...', { 
-        measurements: data.measurements?.length || 0,
-        diapers: data.diapers?.length || 0,
-        foods: data.foods?.length || 0,
-        feedings: data.feedings?.length || 0,
-        sleeps: data.sleeps?.length || 0,
-        developments: data.developments?.length || 0
-      });
 
       // Load children and activeChildId
       if (data.children && Array.isArray(data.children)) {
@@ -354,10 +341,8 @@ export class StorageService {
       if (data.vaccineDoneMap && typeof data.vaccineDoneMap === 'object') {
         localStorage.setItem('vaccines_done_by_child', JSON.stringify(data.vaccineDoneMap));
       }
-
-      console.log('✅ Data loaded from Google Drive successfully');
     } catch (err) {
-      console.error('❌ Failed to load from Drive:', err);
+      // Failed to load from Drive
     }
   }
 }

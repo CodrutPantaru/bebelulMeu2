@@ -149,17 +149,15 @@
   </main>
 
   @if (selectedVaccine(); as v) {
-    <div class="fixed inset-0 z-[100] flex items-end justify-center bg-slate-900/60 backdrop-blur-sm transition-all"
-         (click)="selectedVaccine.set(null)">
+    <div class="fixed inset-0 z-[100] flex items-end justify-center bg-slate-900/60 backdrop-blur-sm transition-all">
       
       <div class="bg-white w-full max-w-md rounded-t-[3.5rem] p-8 shadow-2xl popup-container transform transition-transform"
            [style.transform]="'translateY(' + popupOffset() + 'px)'"
-           (touchstart)="onTouchStart($event)"
-           (touchmove)="onTouchMove($event)"
-           (touchend)="onTouchEnd()"
+           (mousedown)="onDragStart($event)"
+           (touchstart)="onDragStart($event)"
            (click)="$event.stopPropagation()">
         
-        <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8"></div>
+        <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8 cursor-grab active:cursor-grabbing"></div>
 
         <div class="flex justify-between items-start mb-6">
           <div class="pr-8">
