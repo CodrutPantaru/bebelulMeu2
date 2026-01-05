@@ -70,6 +70,7 @@ export class LandingComponent implements OnInit {
   breastSide = signal<'left' | 'right' | 'both'>('left');
   leftBreastDuration = signal(0);
   rightBreastDuration = signal(0);
+  breastfeedingNotificationInterval = signal(30);
   Math = Math;
   usefulNumbers = signal<UsefulNumber[]>([]);
   editingNumber = signal<UsefulNumber | null>(null);
@@ -289,10 +290,11 @@ export class LandingComponent implements OnInit {
         const elapsed = Math.floor((Date.now() - start) / 1000);
         this.breastfeedingElapsed.set(elapsed);
 
-        // Show notification at 30 minutes
-        if (elapsed === 5) { // 30 * 60 seconds
-          this.showBreastfeedingNotification(`⏱️ Timer de alăptare rulează de 30 de minute. ${this.getBreastfeedingDuration()} acumulat.`);
-          this.toast.info(`⏱️ Timer de alăptare rulează de 30 de minute. ${this.getBreastfeedingDuration()} acumulat.`, 5000);
+        // Show notification at configured interval
+        const notificationInterval = this.breastfeedingNotificationInterval() * 60; // Convert to seconds
+        if (elapsed === notificationInterval) {
+          this.showBreastfeedingNotification(`⏱️ Timer de alăptare rulează de ${this.breastfeedingNotificationInterval()} minute. ${this.getBreastfeedingDuration()} acumulat.`);
+          this.toast.info(`⏱️ Timer de alăptare rulează de ${this.breastfeedingNotificationInterval()} minute. ${this.getBreastfeedingDuration()} acumulat.`, 5000);
         }
 
         // Auto-stop at 3 hours (safety limit)
@@ -617,6 +619,12 @@ export class LandingComponent implements OnInit {
 
     // Check notification permission status at startup
     this.checkNotificationPermission();
+
+    // Load notification interval from localStorage
+    const savedInterval = localStorage.getItem('breastfeedingNotificationInterval');
+    if (savedInterval) {
+      this.breastfeedingNotificationInterval.set(parseInt(savedInterval));
+    }
   }
 
   initializeDemo(): void {
@@ -1129,5 +1137,12 @@ export class LandingComponent implements OnInit {
       // Log permission status for debugging
       console.log(`🔔 Notification permission: ${permission}`);
     }
+  }
+
+  // Update breastfeeding notification interval
+  updateNotificationInterval(minutes: number) {
+    this.breastfeedingNotificationInterval.set(minutes);
+    localStorage.setItem('breastfeedingNotificationInterval', minutes.toString());
+    this.toast.success(`✅ Interval notificare: ${minutes} minute`, 3000);
   }
 }
