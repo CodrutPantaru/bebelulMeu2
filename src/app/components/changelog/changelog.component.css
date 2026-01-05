@@ -1,0 +1,64 @@
+.changelog-entry {
+  border-left: 4px solid #3b82f6;
+  transition: all 0.3s ease;
+}
+
+.changelog-entry:hover {
+  box-shadow: 0 12px 24px rgba(59, 130, 246, 0.15);
+  transform: translateX(4px);
+}
+
+.changelog-entry.latest {
+  border-left-color: #10b981;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, transparent 100%);
+}
+
+.version-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: rgba(59, 130, 246, 0.1);
+  color: #1e40af;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-list li {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.feature-list li::before {
+  content: '+';
+  color: #3b82f6;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.fix-list li::before {
+  content: '✓';
+  color: #f59e0b;
+  font-weight: 900;
+}
+
+.technical-list li::before {
+  content: '◆';
+  color: #a855f7;
+  font-weight: 900;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

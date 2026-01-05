@@ -1,4 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { SafeHtml } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 
@@ -13,6 +14,8 @@ export class PageFooterComponent {
   @Input() backRoute: string = '/';
   @Input() backLabel: string = '← Înapoi';
   @Input() addLabel: string = '+ Adaugă';
+  @Input() addIcon: string = '+';
+  @Input() addIconSvg: SafeHtml | null = null;
   @Input() showAdd: boolean = true;
   @Input() addDisabled: boolean = false;
   @Input() isLoading: boolean = false;

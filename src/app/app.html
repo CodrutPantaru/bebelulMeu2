@@ -8,69 +8,6 @@
 <!-- Install Modal -->
 <app-install-modal [isOpen]="pwa.showInstallModal()"></app-install-modal>
 
-<!-- Add Child Modal -->
-<div *ngIf="modal.modalState().addChild" class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
-  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 animate-in zoom-in duration-300"
-       (click)="$event.stopPropagation()">
-    <div class="flex items-center justify-between mb-6">
-      <h3 class="text-2xl font-black text-slate-800">Adaugă copil</h3>
-      <button (click)="modal.closeAddChild()" 
-              class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
-        ✕
-      </button>
-    </div>
-    
-    <div class="space-y-5">
-      <div>
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cum îl cheamă?</label>
-        <input 
-          [(ngModel)]="newName"
-          type="text" 
-          placeholder="Ex: Luca sau Maria"
-          class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-      </div>
-
-      <div>
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Sex</label>
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button"
-                  (click)="newSex = 'male'"
-                  [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (newSex === 'male' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
-            👦 Băiat
-          </button>
-          <button type="button"
-                  (click)="newSex = 'female'"
-                  [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (newSex === 'female' ? 'bg-pink-500 text-white border-pink-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
-            👧 Fată
-          </button>
-        </div>
-      </div>
-
-      <div>
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Data nașterii</label>
-        <input 
-          [(ngModel)]="newBirthDate"
-          type="date" 
-          lang="ro"
-          class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-      </div>
-
-      <div class="grid grid-cols-2 gap-3 mt-6">
-        <button (click)="modal.closeAddChild()" 
-                class="py-3 rounded-xl font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-          Anulează
-        </button>
-        <button (click)="addChild()" 
-                class="py-3 rounded-xl font-bold text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg transition">
-          Salvează
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- Sync Choice Modal -->
 <div *ngIf="modal.modalState().syncMode" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999]">
   <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-md p-6">

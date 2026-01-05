@@ -13,8 +13,17 @@
             [disabled]="addDisabled || isLoading"
             [ngClass]="'bg-gradient-to-r ' + addButtonClass"
             class="flex-1 flex flex-col items-center justify-center gap-1 px-4 md:px-6 py-3 text-white rounded-2xl font-black shadow-lg hover:shadow-xl transition-all active:scale-95 disabled:cursor-not-allowed disabled:from-slate-400 disabled:to-slate-500 uppercase tracking-wide">
-      <span class="text-lg" *ngIf="!isLoading">+</span>
-      <span class="text-lg" *ngIf="isLoading">⏳</span>
+      <ng-container *ngIf="!isLoading; else loadingIcon">
+        <ng-container *ngIf="addIconSvg; else textIcon">
+          <span class="icon-svg" [innerHTML]="addIconSvg"></span>
+        </ng-container>
+        <ng-template #textIcon>
+          <span class="text-lg">{{ addIcon }}</span>
+        </ng-template>
+      </ng-container>
+      <ng-template #loadingIcon>
+        <span class="text-lg">⏳</span>
+      </ng-template>
       <span class="text-[10px] md:text-xs">{{ isLoading ? 'Se adaugă...' : addLabel }}</span>
     </button>
   </div>

@@ -8,6 +8,8 @@ import { MedicineService } from './medicine.service';
 import { DiversificareService } from './diversificare.service';
 import { FormulaService } from './formula.service';
 import { TeethingService } from './teething.service';
+import { VaccineService } from './vaccine.service';
+import { DevelopmentService } from './development.service';
 import { Child } from '../models/child.model';
 
 @Injectable({ providedIn: 'root' })
@@ -21,6 +23,8 @@ export class DemoDataService {
   private diversificareService = inject(DiversificareService);
   private formulaService = inject(FormulaService);
   private teethingService = inject(TeethingService);
+  private vaccineService = inject(VaccineService);
+  private developmentService = inject(DevelopmentService);
 
   initializeDemoData(): void {
     // Creează un copil demo
@@ -38,6 +42,8 @@ export class DemoDataService {
     this.addDemoDiversificare(demoChild.id);
     this.addDemoFormula(demoChild.id);
     this.addDemoTeething(demoChild.id);
+    this.addDemoVaccines(demoChild.id);
+    this.addDemoDevelopment(demoChild.id);
 
     console.log('✅ Date demo inițializate cu succes!');
   }
@@ -66,7 +72,7 @@ export class DemoDataService {
     
     const birthDate = new Date(child.birthDate);
     
-    // Măsurători lunare pentru ultimele 8 luni
+    // Măsurători lunare + o măsurătoare recentă intermediară
     const measurements = [
       { months: 0, type: 'weight' as const, value: 3.2 },
       { months: 0, type: 'height' as const, value: 49 },
@@ -87,6 +93,8 @@ export class DemoDataService {
       { months: 7, type: 'height' as const, value: 68 },
       { months: 8, type: 'weight' as const, value: 8.6 },
       { months: 8, type: 'height' as const, value: 70 },
+      { months: 8.5, type: 'weight' as const, value: 8.8 },
+      { months: 8.5, type: 'height' as const, value: 71 },
     ];
 
     measurements.forEach(m => {
@@ -107,19 +115,20 @@ export class DemoDataService {
   private addDemoFeeding(childId: string): void {
     const today = new Date();
     
-    // Înregistrări de hrănire pentru ultimele 3 zile
-    for (let day = 2; day >= 0; day--) {
+    // Înregistrări de hrănire pentru ultimele 5 zile
+    for (let day = 4; day >= 0; day--) {
       const date = new Date(today);
       date.setDate(date.getDate() - day);
       const dateStr = date.toISOString().split('T')[0];
       
-      // 5 mese pe zi
+      // 6 mese pe zi, cu variații de volum
       const meals = [
-        { time: '07:30', amount: 180 },
-        { time: '10:30', amount: 150 },
-        { time: '13:00', amount: 200 },
-        { time: '16:30', amount: 150 },
-        { time: '19:30', amount: 180 },
+        { time: '07:10', amount: 170 },
+        { time: '09:45', amount: 150 },
+        { time: '12:30', amount: 210 },
+        { time: '15:30', amount: 140 },
+        { time: '18:20', amount: 180 },
+        { time: '21:00', amount: 160 },
       ];
 
       meals.forEach(meal => {
@@ -128,7 +137,7 @@ export class DemoDataService {
           timestamp: new Date(`${dateStr}T${meal.time}`).toISOString(),
           volumeMl: meal.amount,
           type: 'formula' as const,
-          notes: day === 0 && meal.time === '07:30' ? 'Prima masă a zilei' : ''
+          notes: day === 0 && meal.time === '07:10' ? 'Prima masă a zilei' : ''
         });
       });
     }
@@ -159,19 +168,44 @@ export class DemoDataService {
 
   private addDemoSleep(childId: string): void {
     const today = new Date();
+
+    // Curățăm eventuale intrări anterioare pentru copilul demo ca să vedem clar seed-ul nou
+    const existing = this.sleepService.exportData();
+    const kept = existing.filter(e => e.childId !== childId);
+    this.sleepService.setFromDrive(kept);
+
+    const nightVariants = [
+      { start: '21:00', end: '06:30', quality: 'good' as const, notes: 'Somn nocturn' },
+      { start: '21:25', end: '06:40', quality: 'excellent' as const, notes: 'Somn nocturn lung' },
+      { start: '21:45', end: '06:10', quality: 'fair' as const, notes: 'Mică trezire la 3:00' }
+    ];
+
+    const napVariants = [
+      [
+        { start: '09:10', end: '10:20', quality: 'excellent' as const, notes: 'Somn dimineață' },
+        { start: '13:40', end: '15:20', quality: 'good' as const, notes: 'Somn după-amiază' },
+        { start: '17:35', end: '18:05', quality: 'fair' as const, notes: 'Pui de somn scurt' },
+      ],
+      [
+        { start: '09:25', end: '10:05', quality: 'fair' as const, notes: 'Somn dimineață' },
+        { start: '12:50', end: '14:40', quality: 'good' as const, notes: 'Somn după-amiază prelungit' },
+        { start: '17:10', end: '17:55', quality: 'fair' as const, notes: 'Mic pui de somn' },
+      ],
+      [
+        { start: '08:55', end: '10:05', quality: 'excellent' as const, notes: 'Somn devreme' },
+        { start: '14:00', end: '15:15', quality: 'good' as const, notes: 'Somn după-amiază' },
+        { start: '17:45', end: '18:20', quality: 'poor' as const, notes: 'Agitat dinți' },
+      ],
+    ];
     
-    // Înregistrări de somn pentru ultimele 5 zile
-    for (let day = 4; day >= 0; day--) {
+    // Înregistrări de somn pentru ultimele 10 zile, cu variații zilnice
+    for (let day = 9; day >= 0; day--) {
       const date = new Date(today);
       date.setDate(date.getDate() - day);
       const dateStr = date.toISOString().split('T')[0];
-      
-      // Somn nocturn + 2-3 somn de zi
-      const sleeps = [
-        { start: '21:30', end: '06:30', quality: 'good' as const, notes: 'Somn nocturn' },
-        { start: '09:00', end: '10:30', quality: 'excellent' as const, notes: 'Somn dimineață' },
-        { start: '14:00', end: '16:00', quality: 'good' as const, notes: 'Somn după-amiază' },
-      ];
+
+      const variant = day % nightVariants.length;
+      const sleeps = [nightVariants[variant], ...napVariants[variant]];
 
       sleeps.forEach(sleep => {
         this.sleepService.addSleep({
@@ -251,6 +285,58 @@ export class DemoDataService {
     teeth.forEach(tooth => {
       this.teethingService.toggleTooth(childId, tooth.number.toString(), 'Erupt normal');
     });
+  }
+
+  private addDemoVaccines(childId: string): void {
+    // Marchează vaccinuri obligatorii făcute până la 8 luni
+    const doneIds = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'];
+    try {
+      const map = JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
+      map[childId] = doneIds;
+      localStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
+    } catch (err) {
+      console.error('Nu am putut seta vaccinurile demo', err);
+    }
+
+    // Adaugă două vaccinuri opționale viitoare
+    const now = new Date();
+    const inOneMonth = new Date(now.getTime());
+    inOneMonth.setMonth(inOneMonth.getMonth() + 1);
+    const inTwoMonths = new Date(now.getTime());
+    inTwoMonths.setMonth(inTwoMonths.getMonth() + 2);
+
+    this.vaccineService.addOptionalVaccine({
+      id: 'opt_rsv',
+      childId,
+      name: 'RSV (profilaxie)',
+      ageInMonths: 9,
+      diseases: 'Virus respirator sincițial',
+      administration: 'Injecție',
+      sideEffects: ['Roșeață locală'],
+      location: 'Medic familie',
+      painLevel: 3,
+      dueDate: inOneMonth
+    });
+
+    this.vaccineService.addOptionalVaccine({
+      id: 'opt_varicela',
+      childId,
+      name: 'Varicelă',
+      ageInMonths: 10,
+      diseases: 'Varicelă (vărsat de vânt)',
+      administration: 'Injecție subcutanată',
+      sideEffects: ['Erupție ușoară'],
+      location: 'Medic familie',
+      painLevel: 3,
+      dueDate: inTwoMonths
+    });
+  }
+
+  private addDemoDevelopment(childId: string): void {
+    // Inițializează milestone-urile și marchează câteva atinse pentru un copil de ~8 luni
+    this.developmentService.initializeChildMilestones(childId);
+    const completed = ['mg_7_2', 'mf_7_2', 'lang_7_2', 'sc_7_2'];
+    completed.forEach(id => this.developmentService.toggleMilestone(childId, id, 'Atins în perioada demo'));
   }
 
   clearAllData(): void {

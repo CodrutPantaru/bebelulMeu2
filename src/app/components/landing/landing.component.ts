@@ -314,6 +314,21 @@ export class LandingComponent implements OnInit {
     this.router.navigate(['/development']);
   }
 
+  navigateToExport() {
+    if (!this.auth.user()) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    if (!this.auth.hasProAccess()) {
+      this.router.navigate(['/upgrade'], { queryParams: { from: '/export-pdf' } });
+      return;
+    }
+    const childId = this.selectedChildId();
+    if (!childId) return;
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/export-pdf'], { queryParams: { childId } });
+  }
+
   handleProNav(event: Event, route: string) {
     if (this.auth.hasProAccess()) return;
     event.preventDefault();

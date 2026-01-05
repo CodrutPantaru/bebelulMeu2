@@ -5,12 +5,13 @@ import { AuthService } from '../../services/auth.service';
 import { GoogleDriveService } from '../../services/google-drive.service';
 import { StripeService } from '../../services/stripe.service';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { APP_VERSION } from '../../version';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header],
+  imports: [CommonModule, RouterModule, Header, PageFooterComponent],
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.css']
 })

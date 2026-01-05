@@ -6,43 +6,26 @@ const projectUrl = Deno.env.get("PROJECT_URL");
 const anonKey = Deno.env.get("ANON_KEY");
 const serviceRoleKey = Deno.env.get("SERVICE_ROLE_KEY");
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+const allowedOrigins = (Deno.env.get("FRONTEND_ORIGINS") || projectUrl || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
 
-const logAudit = async (
-  client: ReturnType<typeof createClient>,
-  status: string,
-  payload: {
-    userId: string | null;
-    email: string | null;
-    ip?: string | null;
-    requestBody?: unknown;
-    message?: string | null;
-  },
-) => {
-  try {
-    await client.from("function_audit").insert([
-      {
-        function_name: "delete-account",
-        user_id: payload.userId,
-        email: payload.email,
-        ip: payload.ip ?? null,
-        request_body: payload.requestBody ? JSON.stringify(payload.requestBody) : null,
-        request_headers: JSON.stringify({ authorization: "[REDACTED]" }),
-        status,
-        error_message: payload.message ?? null,
-        created_at: new Date().toISOString(),
-      },
-    ]);
-  } catch (_e) {
-    // ignore audit failures
-  }
+const buildCorsHeaders = (origin: string | null) => {
+  const allowOrigin = origin && allowedOrigins.includes(origin)
+    ? origin
+    : allowedOrigins[0] || "";
+
+  return {
+    "Access-Control-Allow-Origin": allowOrigin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+  } as Record<string, string>;
 };
 
 serve(async (req) => {
+  const corsHeaders = buildCorsHeaders(req.headers.get("origin"));
+
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405, headers: corsHeaders });
 
@@ -81,13 +64,6 @@ serve(async (req) => {
   });
 
   if (userResp.status !== 200) {
-    await logAudit(adminClient, "unauthenticated", {
-      userId: null,
-      email: null,
-      ip: req.headers.get("x-forwarded-for") || null,
-      message: `auth_v1_user_status_${userResp.status}`,
-    });
-
     return new Response(JSON.stringify({ error: "Invalid authentication" }), {
       status: 401,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -106,51 +82,20 @@ serve(async (req) => {
   }
 
   if (requestedUserId && requestedUserId !== userId) {
-    await logAudit(adminClient, "forbidden", {
-      userId,
-      email,
-      ip: req.headers.get("x-forwarded-for") || null,
-      requestBody: { requestedUserId },
-      message: "userId mismatch",
-    });
-
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
 
-  // Audit attempt
-  await logAudit(adminClient, "attempt", {
-    userId,
-    email,
-    ip: req.headers.get("x-forwarded-for") || null,
-    requestBody: { requestedUserId: requestedUserId ?? userId },
-  });
-
   const { error: deleteError } = await adminClient.auth.admin.deleteUser(userId);
 
   if (deleteError) {
-    await logAudit(adminClient, "error", {
-      userId,
-      email,
-      ip: req.headers.get("x-forwarded-for") || null,
-      requestBody: { requestedUserId: requestedUserId ?? userId },
-      message: deleteError.message,
-    });
-
     return new Response(JSON.stringify({ error: deleteError.message || "Could not delete user" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-
-  await logAudit(adminClient, "success", {
-    userId,
-    email,
-    ip: req.headers.get("x-forwarded-for") || null,
-    requestBody: { requestedUserId: requestedUserId ?? userId },
-  });
 
   return new Response(JSON.stringify({ success: true }), {
     status: 200,

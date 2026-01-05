@@ -257,6 +257,12 @@
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
+        <div class="relative ribbon-wrap" *ngIf="auth.hasProAccess()">
+          <button (click)="navigateToExport()" class="drawer-action">
+            <span class="text-xl">📄</span>
+            <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wide">Export</span>
+          </button>
+        </div>
         <button type="button" class="drawer-action danger col-span-3" (click)="openDeleteChild(currentChild)">
           <span class="text-[11px] font-black text-white uppercase tracking-wide">Șterge profilul</span>
         </button>
@@ -301,8 +307,6 @@
           </button>
           <p class="text-xs text-center text-slate-500 mt-2 font-semibold">Vezi aplicația cu date precompletate</p>
         </div>
-
-        <div class="border-t border-slate-200 pt-4 mt-4"></div>
 
         <div>
           <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cum îl cheamă?</label>

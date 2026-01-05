@@ -6,13 +6,26 @@ const projectUrl = Deno.env.get("PROJECT_URL");
 const anonKey = Deno.env.get("ANON_KEY");
 const serviceRoleKey = Deno.env.get("SERVICE_ROLE_KEY");
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+const allowedOrigins = (Deno.env.get("FRONTEND_ORIGINS") || projectUrl || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+const buildCorsHeaders = (origin: string | null) => {
+  const allowOrigin = origin && allowedOrigins.includes(origin)
+    ? origin
+    : allowedOrigins[0] || "";
+
+  return {
+    "Access-Control-Allow-Origin": allowOrigin,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+  } as Record<string, string>;
 };
 
 serve(async (req) => {
+  const corsHeaders = buildCorsHeaders(req.headers.get("origin"));
+
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405, headers: corsHeaders });
 
@@ -45,23 +58,6 @@ serve(async (req) => {
     });
 
     if (userResp.status !== 200) {
-      // record audit attempt
-      try {
-        await adminClient.from("function_audit").insert([
-          {
-            function_name: "start-trial",
-            user_id: null,
-            email: null,
-            ip: req.headers.get("x-forwarded-for") || null,
-            request_body: JSON.stringify({ days }),
-            request_headers: JSON.stringify({ authorization: "[REDACTED]" }),
-            status: "unauthenticated",
-            error_message: `auth_v1_user_status_${userResp.status}`,
-            created_at: new Date().toISOString(),
-          },
-        ]);
-      } catch (_) {}
-
       return new Response(JSON.stringify({ error: "Invalid authentication" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
@@ -76,22 +72,6 @@ serve(async (req) => {
     const getUserError = getRes.error || null;
     const user = getRes.data?.user ?? getRes.user ?? getRes.data ?? null;
     if (getUserError || !user) {
-      try {
-        await adminClient.from("function_audit").insert([
-          {
-            function_name: "start-trial",
-            user_id: userId,
-            email: userJson?.email ?? null,
-            ip: req.headers.get("x-forwarded-for") || null,
-            request_body: JSON.stringify({ days }),
-            request_headers: JSON.stringify({ authorization: "[REDACTED]" }),
-            status: "auth_error",
-            error_message: getUserError?.message || String(getUserError || "no details"),
-            created_at: new Date().toISOString(),
-          },
-        ]);
-      } catch (_) {}
-
       return new Response(JSON.stringify({ error: "Invalid authentication" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
@@ -115,22 +95,6 @@ serve(async (req) => {
     const now = new Date();
     const endsAt = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
 
-    // Audit attempt
-    try {
-      await adminClient.from("function_audit").insert([
-        {
-          function_name: "start-trial",
-          user_id: userId,
-          email: userJson?.email ?? null,
-          ip: req.headers.get("x-forwarded-for") || null,
-          request_body: JSON.stringify({ days }),
-          request_headers: JSON.stringify({ authorization: "[REDACTED]" }),
-          status: "attempt",
-          created_at: now.toISOString(),
-        },
-      ]);
-    } catch (_) {}
-
     const { error: updateError } = await adminClient.auth.admin.updateUserById(userId, {
       user_metadata: {
         trial_started_at: now.toISOString(),
@@ -144,40 +108,8 @@ serve(async (req) => {
     });
 
     if (updateError) {
-      try {
-        await adminClient.from("function_audit").insert([
-          {
-            function_name: "start-trial",
-            user_id: userId,
-            email: userJson?.email ?? null,
-            ip: req.headers.get("x-forwarded-for") || null,
-            request_body: JSON.stringify({ days }),
-            request_headers: JSON.stringify({ authorization: "[REDACTED]" }),
-            status: "error",
-            error_message: updateError.message,
-            created_at: new Date().toISOString(),
-          },
-        ]);
-      } catch (_) {}
-
       return new Response(JSON.stringify({ error: updateError.message || "Nu am putut porni trialul." }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
-
-    try {
-      await adminClient.from("function_audit").insert([
-        {
-          function_name: "start-trial",
-          user_id: userId,
-          email: userJson?.email ?? null,
-          ip: req.headers.get("x-forwarded-for") || null,
-          request_body: JSON.stringify({ days }),
-          request_headers: JSON.stringify({ authorization: "[REDACTED]" }),
-          status: "success",
-          created_at: new Date().toISOString(),
-        },
-      ]);
-    } catch (_) {}
-
     return new Response(JSON.stringify({ trialEndsAt: endsAt.toISOString() }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   } catch (err) {
     return new Response(JSON.stringify({ error: String(err) }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });

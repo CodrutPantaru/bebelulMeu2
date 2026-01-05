@@ -1,0 +1,113 @@
+<div class="no-print">
+  <app-header
+    [showBack]="true"
+    backRoute="/settings"
+    title="Changelog"
+    subtitle="Vezi ce s-a schimbat"
+    icon="📝">
+  </app-header>
+</div>
+
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/20 to-purple-50/20 pb-20">
+  <div class="max-w-4xl mx-auto px-6 py-8">
+    
+    <!-- Current Version Badge -->
+    <div class="mb-8">
+      <div class="bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl shadow-lg p-6 text-white">
+        <p class="text-sm font-bold opacity-90 mb-1">Versiunea curentă</p>
+        <h1 class="text-4xl font-black">v{{ currentVersion }}</h1>
+      </div>
+    </div>
+
+    <!-- Changelog Entries -->
+    <div class="space-y-8">
+      @for (entry of changelog; track entry.version) {
+        <div class="bg-white rounded-2xl shadow-lg p-8 border-l-4 border-blue-500">
+          <!-- Version Header -->
+          <div class="flex items-start justify-between mb-6 pb-6 border-b border-slate-100">
+            <div>
+              <h2 class="text-2xl font-black text-slate-900">v{{ entry.version }}</h2>
+              <p class="text-sm text-slate-500 font-semibold">📅 {{ entry.date }}</p>
+            </div>
+            @if (entry.version === currentVersion) {
+              <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-black">LATEST</span>
+            }
+          </div>
+
+          <!-- Sections -->
+          <div class="space-y-6">
+            <!-- Features -->
+            @if (entry.features.length > 0) {
+              <div>
+                <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
+                  <span>{{ getIcon('features') }}</span>
+                  {{ getLabel('features') }}
+                </h3>
+                <ul class="space-y-2">
+                  @for (feature of entry.features; track feature) {
+                    <li class="flex gap-3 text-slate-700">
+                      <span class="text-blue-500 font-bold mt-0.5">+</span>
+                      <span>{{ feature }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <!-- Fixes -->
+            @if (entry.fixes.length > 0) {
+              <div>
+                <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
+                  <span>{{ getIcon('fixes') }}</span>
+                  {{ getLabel('fixes') }}
+                </h3>
+                <ul class="space-y-2">
+                  @for (fix of entry.fixes; track fix) {
+                    <li class="flex gap-3 text-slate-700">
+                      <span class="text-amber-500 font-bold mt-0.5">✓</span>
+                      <span>{{ fix }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <!-- Technical -->
+            @if (entry.technical.length > 0) {
+              <div>
+                <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
+                  <span>{{ getIcon('technical') }}</span>
+                  {{ getLabel('technical') }}
+                </h3>
+                <ul class="space-y-2">
+                  @for (tech of entry.technical; track tech) {
+                    <li class="flex gap-3 text-slate-700">
+                      <span class="text-purple-500 font-bold mt-0.5">◆</span>
+                      <span>{{ tech }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Footer Info -->
+    <div class="mt-12 bg-slate-100 rounded-2xl p-6 text-center">
+      <p class="text-sm text-slate-600 font-semibold">
+        Pentru mai multe detalii, accesează <a href="https://github.com/your-repo/blob/main/CHANGELOG.md" class="text-blue-600 hover:underline font-black">CHANGELOG.md</a>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<div class="no-print">
+  <app-page-footer
+    backRoute="/settings"
+    backLabel="Înapoi"
+    [showAdd]="false">
+  </app-page-footer>
+</div>

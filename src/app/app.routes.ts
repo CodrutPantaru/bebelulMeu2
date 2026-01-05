@@ -15,6 +15,8 @@ import { UpgradeComponent } from './components/upgrade/upgrade.component';
 import { SettingsComponent } from './components/settings/settings.component';
 import { PrivacyComponent } from './components/privacy/privacy.component';
 import { TermsComponent } from './components/terms/terms.component';
+import { ExportPdfComponent } from './components/export-pdf/export-pdf.component';
+import { ChangelogComponent } from './components/changelog/changelog.component';
 import { authGuard } from './guards/auth.guard';
 import { proGuard } from './guards/pro.guard';
 
@@ -25,6 +27,8 @@ export const routes: Routes = [
   { path: 'settings', component: SettingsComponent },
   { path: 'privacy', component: PrivacyComponent },
   { path: 'terms', component: TermsComponent },
+  { path: 'changelog', component: ChangelogComponent },
+  { path: 'export-pdf', component: ExportPdfComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline
   { path: 'measurements', component: MeasurementsComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'meds', component: MedsComponent }, // Free - medicine cabinet
