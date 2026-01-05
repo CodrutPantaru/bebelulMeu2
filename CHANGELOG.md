@@ -2,6 +2,17 @@
 
 Toate schimbările notabile ale proiectului sunt documentate în acest fișier.
 
+## [1.1.1] - 2026-01-05
+
+### Features
+- **Drawer Persistence** - Drawer-ul copilului rămâne deschis când revii din secțiuni (vaccinări, măsurători, etc.)
+
+### Fixes
+- Îmbunătățiri UX pentru navigare
+- Optimizări pentru flow-ul de utilizare
+
+---
+
 ## [1.1.0] - 2026-01-05
 
 ### Features

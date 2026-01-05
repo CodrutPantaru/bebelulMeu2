@@ -14,6 +14,18 @@ export interface ChangelogEntry {
 export class ChangelogService {
   private changelogData = signal<ChangelogEntry[]>([
     {
+      version: '1.1.1',
+      date: '2026-01-05',
+      features: [
+        'Drawer Persistence - Drawer-ul copilului rămâne deschis când revii din secțiuni (vaccinări, măsurători, etc.)',
+      ],
+      fixes: [
+        'Îmbunătățiri UX pentru navigare',
+        'Optimizări pentru flow-ul de utilizare'
+      ],
+      technical: []
+    },
+    {
       version: '1.1.0',
       date: '2026-01-05',
       features: [

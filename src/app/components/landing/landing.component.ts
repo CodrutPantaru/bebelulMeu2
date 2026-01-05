@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, signal, computed, OnInit } from "@angular/core";
+import { Component, inject, signal, computed, OnInit, HostListener } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { Router, RouterModule } from "@angular/router";
+import { Router, RouterModule, ActivatedRoute } from "@angular/router";
+import { Location } from "@angular/common";
 import { StorageService } from "../../services/storage.service";
 import { Child } from "../../models/child.model";
 import { UsefulNumber } from "../../models/useful-number.model";
@@ -28,6 +29,8 @@ export class LandingComponent implements OnInit {
   private storage = inject(StorageService);
   private diversificareService = inject(DiversificareService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private location = inject(Location);
   private medicineService = inject(MedicineService);
   private diaperService = inject(DiaperService);
   private formulaService = inject(FormulaService);
@@ -84,12 +87,37 @@ export class LandingComponent implements OnInit {
 
   isDemo = false;
 
+  @HostListener('window:popstate', ['$event'])
+  onBrowserBackButton(event: Event) {
+    // Prevent going back from landing page - push state forward again
+    event.preventDefault();
+    this.location.forward();
+  }
+
   ngOnInit() {
+    // Push a dummy state to prevent going back beyond landing
+    history.pushState(null, '', window.location.href);
+    
     // Restore previously selected child from storage
     const activeChild = this.storage.activeChildId();
     if (activeChild) {
       this.selectedChildId.set(activeChild);
     }
+    
+    // Check if drawer should be open from query params
+    this.route.queryParams.subscribe(params => {
+      if (params['drawer'] === 'open' && activeChild) {
+        this.showChildDrawer.set(true);
+        // Clean up query params after opening
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {},
+          queryParamsHandling: 'merge',
+          replaceUrl: true
+        });
+      }
+    });
+    
     // Load useful numbers
     this.usefulNumbers.set(this.storage.getUsefulNumbers());
 
@@ -108,9 +136,17 @@ export class LandingComponent implements OnInit {
   }
 
   selectChild(childId: string) {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { drawer: 'open' },
+      queryParamsHandling: 'merge',
+      replaceUrl: true
+    }).then(() => {
     this.selectedChildId.set(childId);
     this.storage.setActiveChild(childId);
     this.showChildDrawer.set(true);
+    });
+
   }
 
   isChildSelected(childId: string): boolean {
@@ -198,15 +234,18 @@ export class LandingComponent implements OnInit {
   }
 
   closeChildDrawer() {
-    this.showChildDrawer.set(false);
-    this.selectedChildId.set(null);
+    this.router.navigate(['/'], { queryParams: {} }).then(() => {
+      this.showChildDrawer.set(false);
+      this.selectedChildId.set(null);
+    });
+
   }
 
   selectChildAndNavigate() {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/timeline']);
+    this.router.navigate(['/timeline'], { queryParams: { drawer: 'open' } });
   }
 
   navigateToMeasurements() {
@@ -221,7 +260,7 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/measurements']);
+    this.router.navigate(['/measurements'], { queryParams: { drawer: 'open' } });
   }
 
   navigateToDiversificare() {
@@ -236,7 +275,7 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/diversificare']);
+    this.router.navigate(['/diversificare'], { queryParams: { drawer: 'open' } });
   }
 
   navigateToTeething() {
@@ -251,7 +290,7 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/teething']);
+    this.router.navigate(['/teething'], { queryParams: { drawer: 'open' } });
   }
 
   navigateToFeeding() {
@@ -266,14 +305,14 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/feeding']);
+    this.router.navigate(['/feeding'], { queryParams: { drawer: 'open' } });
   }
 
   navigateToSleeping() {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/sleeping']);
+    this.router.navigate(['/sleeping'], { queryParams: { drawer: 'open' } });
   }
 
   isTrackingSleep(childId: string): boolean {
@@ -311,7 +350,7 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/development']);
+    this.router.navigate(['/development'], { queryParams: { drawer: 'open' } });
   }
 
   navigateToExport() {
@@ -326,7 +365,7 @@ export class LandingComponent implements OnInit {
     const childId = this.selectedChildId();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/export-pdf'], { queryParams: { childId } });
+    this.router.navigate(['/export-pdf'], { queryParams: { childId, drawer: 'open' } });
   }
 
   handleProNav(event: Event, route: string) {

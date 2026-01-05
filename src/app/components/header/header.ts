@@ -89,6 +89,15 @@ export class Header {
     this.menuOpen.set(false);
   }
 
+  goBack() {
+    // Preserve drawer state when navigating back to landing
+    if (this.backRoute === '/') {
+      this.router.navigate([this.backRoute], { queryParams: { drawer: 'open' } });
+    } else {
+      this.router.navigate([this.backRoute]);
+    }
+  }
+
   async loadChildrenFromDrive() {
     this.googleDrive.isInitialSync.set(true);
     try {

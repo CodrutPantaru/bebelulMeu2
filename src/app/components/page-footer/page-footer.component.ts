@@ -30,7 +30,12 @@ export class PageFooterComponent {
   }
 
   onBack(): void {
-    this.router.navigate([this.backRoute]);
+    // Preserve drawer state when navigating back to landing
+    if (this.backRoute === '/') {
+      this.router.navigate([this.backRoute], { queryParams: { drawer: 'open' } });
+    } else {
+      this.router.navigate([this.backRoute]);
+    }
   }
 
   get addButtonClass(): string {
