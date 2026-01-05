@@ -76,7 +76,7 @@
           <div *ngIf="plan.savings" class="savings">{{ plan.savings }}</div>
         </div>
 
-        <div class="price-per-month">
+        <div class="price-per-month" *ngIf="plan.id !== 'lifetime'">
           <span class="amount">~{{ getPricePerMonth(plan) }} lei</span>
           <span class="text">/lună</span>
         </div>
