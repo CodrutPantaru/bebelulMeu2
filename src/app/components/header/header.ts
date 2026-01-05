@@ -42,7 +42,10 @@ export class Header {
   modal = inject(ModalService);
   menuOpen = signal(false);
   showNotificationBanner = signal(false);
+  showIOSInstallBanner = signal(false);
   notificationPermission = signal<NotificationPermission>('default');
+  isIOS = signal(false);
+  isPWA = signal(false);
 
   feedback = { message: '', type: '', visible: false };
 
@@ -63,6 +66,9 @@ export class Header {
         this.loadChildrenFromDrive();
       }
     });
+    
+    // Detect iOS and PWA mode
+    this.detectIOSAndPWA();
     
     // Check notification permission at startup
     this.checkNotificationStatus();
@@ -150,6 +156,30 @@ export class Header {
     setTimeout(() => {
       this.feedback.visible = false;
     }, 4000);
+  }
+
+  // Detect if user is on iOS and if running as PWA
+  private detectIOSAndPWA() {
+    const userAgent = window.navigator.userAgent.toLowerCase();
+    const isIOSDevice = /iphone|ipad|ipod/.test(userAgent);
+    const isInStandaloneMode = ('standalone' in window.navigator) && (window.navigator as any).standalone;
+    
+    this.isIOS.set(isIOSDevice);
+    this.isPWA.set(isInStandaloneMode || window.matchMedia('(display-mode: standalone)').matches);
+    
+    // Show iOS install banner if on iOS Safari and not in PWA mode
+    const dismissed = localStorage.getItem('iosInstallBannerDismissed');
+    if (isIOSDevice && !this.isPWA() && !dismissed) {
+      // Delay showing banner
+      setTimeout(() => {
+        this.showIOSInstallBanner.set(true);
+      }, 5000);
+    }
+  }
+
+  dismissIOSInstallBanner() {
+    this.showIOSInstallBanner.set(false);
+    localStorage.setItem('iosInstallBannerDismissed', 'true');
   }
 
   // Check notification status
