@@ -133,7 +133,7 @@ export const MILESTONES: Milestone[] = [
     ageMonths: 12,
     title: 'Prindere vârf degetelor',
     description: 'Apucă cu vârfurile degetelor, lovește două jucării între ele și le mută între mâini.',
-    tips: ['Oferă piese mici dar sigure (fără risc de înghițire) pentru mutat între mâini.']
+    tips: ['Oferă piese mici dar sigure (fără risc de înghițire) pentru a fi mutate între mâini.']
   },
 
   // Regina Maria inspirat 12-36 luni (sinteză pe intervale)
@@ -175,7 +175,7 @@ export const MILESTONES: Milestone[] = [
     ageMonths: 27,
     title: 'Trepte picior cu picior',
     description: 'Urcă/coboară trepte punând câte un picior pe fiecare treaptă (cu/fără sprijin).',
-    tips: ['Exersează pe trepte joase; ține mâna sau balustrada pentru siguranță.']
+    tips: ['Exersează-l să urce pe trepte joase; ține mâna sau balustrada pentru siguranță.']
   },
   {
     id: 'mg_rm_30',
@@ -319,7 +319,7 @@ export const MILESTONES: Milestone[] = [
     id: 'lang_rm_33',
     category: 'language',
     ageMonths: 33,
-    title: 'Întrebări „de ce”',
+    title: 'Întrebări \"de ce\"',
     description: 'Pune „de ce?”, fraze de 3-4 cuvinte, povestește scurt evenimente.',
     tips: ['Răspunde simplu și concret la „de ce”; folosește cărți cu povești scurte.']
   },
@@ -385,7 +385,7 @@ export const MILESTONES: Milestone[] = [
     category: 'social-cognitive',
     ageMonths: 33,
     title: 'Cooperare scurtă',
-    description: 'Joc cooperativ scurt, inventează scenarii, acceptă pe roluri simple.',
+    description: 'Joc cooperativ scurt, inventează scenarii, acceptă să joace roluri simple.',
     tips: ['Jocuri de echipă foarte scurte; schimbă rolurile (doctor/pacient) pentru flexibilitate.']
   },
   {
@@ -406,14 +406,14 @@ export const DEVELOPMENT_PRODUCTS: DevelopmentProduct[] = [
   { title: 'Cușcă muzicală', subtitle: 'Stimulare audio', searchQuery: 'cușcă muzicală bebeluș', icon: 'music', minAgeMonths: 0, maxAgeMonths: 12, category: ['social-cognitive'] },
 
   // 4-6 months
-  { title: 'Jucării de apucare', subtitle: 'Dezvoltare motor fine', searchQuery: 'jucării incizie bebeluș', icon: 'toys', minAgeMonths: 4, maxAgeMonths: 12, category: ['motor-fine'] },
-  { title: 'Oglindă sigurantă pentru bebeluș', subtitle: 'Explorare de sine', searchQuery: 'oglindă bebeluș', icon: 'mirror', minAgeMonths: 4, maxAgeMonths: 18, category: ['social-cognitive'] },
-  { title: 'Role și bale moi', subtitle: 'Motor gross și explorator', searchQuery: 'bale moi bebeluș', icon: 'ball', minAgeMonths: 4, maxAgeMonths: 12, category: ['motor-gross', 'motor-fine'] },
+  { title: 'Jucării de apucare cu textură', subtitle: 'Dezvoltare motor fine', searchQuery: 'jucării apucare bebeluș', icon: 'toys', minAgeMonths: 4, maxAgeMonths: 12, category: ['motor-fine'] },
+  { title: 'Oglindă sigură pentru bebeluș', subtitle: 'Explorare de sine', searchQuery: 'oglindă bebeluș', icon: 'mirror', minAgeMonths: 4, maxAgeMonths: 18, category: ['social-cognitive'] },
+  { title: 'Mingii și jucării de rostogolire moi', subtitle: 'Motor gross și explorator', searchQuery: 'mingii moi bebeluș', icon: 'ball', minAgeMonths: 4, maxAgeMonths: 12, category: ['motor-gross', 'motor-fine'] },
 
   // 7-12 months
   { title: 'Cuburi moi pentru stivuire', subtitle: 'Construire și coordonare', searchQuery: 'cuburi moi bebeluș', icon: 'toys', minAgeMonths: 6, maxAgeMonths: 18, category: ['motor-fine', 'social-cognitive'] },
   { title: 'Cărți cu imagini mari', subtitle: 'Dezvoltare limbaj', searchQuery: 'cărți bebeluș', icon: 'book', minAgeMonths: 6, maxAgeMonths: 18, category: ['language', 'social-cognitive'] },
-  { title: 'Jucării cu sunete și butoane', subtitle: 'Cauza și efect', searchQuery: 'jucării sunete bebeluș', icon: 'toys', minAgeMonths: 6, maxAgeMonths: 18, category: ['motor-fine', 'social-cognitive'] },
+  { title: 'Jucărie de împins cu sunete', subtitle: 'Cauza și efect', searchQuery: 'jucărie impins sunete bebeluș', icon: 'toys', minAgeMonths: 6, maxAgeMonths: 18, category: ['motor-fine', 'social-cognitive'] },
 
   // 13-24 months
   { title: 'Jucării de târâre', subtitle: 'Motor gross și explorator', searchQuery: 'jucării târâre copii', icon: 'toys', minAgeMonths: 12, maxAgeMonths: 24, category: ['motor-gross'] },

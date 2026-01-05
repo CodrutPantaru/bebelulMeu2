@@ -27,6 +27,8 @@ export class Header {
   @Input() showBack: boolean = false;
   @Input() backRoute: string = '/';
   @Input() bgGradient: string = 'from-blue-50 to-slate-50';
+  @Input() breastfeedingDuration: string = '';
+  @Input() isBreastfeedingActive: boolean = false;
 
   storage = inject(StorageService);
   googleDrive = inject(GoogleDriveService);
@@ -39,6 +41,8 @@ export class Header {
   private elementRef = inject(ElementRef);
   modal = inject(ModalService);
   menuOpen = signal(false);
+  showNotificationBanner = signal(false);
+  notificationPermission = signal<NotificationPermission>('default');
 
   feedback = { message: '', type: '', visible: false };
 
@@ -59,6 +63,9 @@ export class Header {
         this.loadChildrenFromDrive();
       }
     });
+    
+    // Check notification permission at startup
+    this.checkNotificationStatus();
   }
 
   async logout() {
@@ -143,5 +150,47 @@ export class Header {
     setTimeout(() => {
       this.feedback.visible = false;
     }, 4000);
+  }
+
+  // Check notification status
+  private checkNotificationStatus() {
+    if ('Notification' in window) {
+      this.notificationPermission.set(Notification.permission);
+      // Show banner if not granted and not dismissed
+      const dismissed = localStorage.getItem('notificationBannerDismissed');
+      if (Notification.permission === 'default' && !dismissed) {
+        setTimeout(() => this.showNotificationBanner.set(true), 2000);
+      }
+    }
+  }
+
+  // Request PWA Notifications Permission
+  requestNotificationPermission() {
+    if ('Notification' in window) {
+      if (Notification.permission === 'granted') {
+        this.showFeedback('✅ Notificări push deja activate!', 'success');
+      } else if (Notification.permission === 'default') {
+        Notification.requestPermission().then(permission => {
+          this.notificationPermission.set(permission);
+          if (permission === 'granted') {
+            this.toast.success('✅ Notificări push activate!', 3000);
+            this.showFeedback('✅ Notificări push activate!', 'success');
+            this.showNotificationBanner.set(false);
+          } else if (permission === 'denied') {
+            this.showFeedback('❌ Permisiunea pentru notificări a fost refuzată', 'error');
+          }
+          this.closeMenu();
+        });
+      } else if (Notification.permission === 'denied') {
+        this.showFeedback('❌ Notificările sunt dezactivate în setări. Activează-le în browser.', 'error');
+      }
+    } else {
+      this.showFeedback('⚠️ Notificările nu sunt suportate pe dispozitivul tău', 'error');
+    }
+  }
+
+  dismissNotificationBanner() {
+    this.showNotificationBanner.set(false);
+    localStorage.setItem('notificationBannerDismissed', 'true');
   }
 }

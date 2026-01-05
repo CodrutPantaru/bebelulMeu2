@@ -286,7 +286,21 @@ export class LandingComponent implements OnInit {
     this.breastfeedingTimer = setInterval(() => {
       const start = this.breastfeedingStartTime();
       if (start) {
-        this.breastfeedingElapsed.set(Math.floor((Date.now() - start) / 1000));
+        const elapsed = Math.floor((Date.now() - start) / 1000);
+        this.breastfeedingElapsed.set(elapsed);
+
+        // Show notification at 30 minutes
+        if (elapsed === 5) { // 30 * 60 seconds
+          this.showBreastfeedingNotification(`⏱️ Timer de alăptare rulează de 30 de minute. ${this.getBreastfeedingDuration()} acumulat.`);
+          this.toast.info(`⏱️ Timer de alăptare rulează de 30 de minute. ${this.getBreastfeedingDuration()} acumulat.`, 5000);
+        }
+
+        // Auto-stop at 3 hours (safety limit)
+        if (elapsed >= 10800) { // 3 * 60 * 60 seconds
+          this.showBreastfeedingNotification('⏰ Timer de alăptare a ajuns la 3 ore. Oprit automat pentru siguranță.');
+          this.toast.warning('⏰ Timer de alăptare a ajuns la 3 ore. Oprit automat pentru siguranță.', 5000);
+          this.stopBreastfeedingTimer();
+        }
       }
     }, 1000);
   }
@@ -351,6 +365,74 @@ export class LandingComponent implements OnInit {
     this.leftBreastDuration.set(0);
     this.rightBreastDuration.set(0);
     this.breastSide.set('left');
+    // Clear from localStorage
+    localStorage.removeItem('breastfeedingState');
+  }
+
+  saveBreastfeedingState(): void {
+    const state = {
+      isActive: this.isBreastfeedingActive(),
+      startTime: this.breastfeedingStartTime(),
+      leftDuration: this.leftBreastDuration(),
+      rightDuration: this.rightBreastDuration(),
+      currentSide: this.breastSide(),
+      childId: this.childForQuickFeeding()
+    };
+    localStorage.setItem('breastfeedingState', JSON.stringify(state));
+  }
+
+  restoreBreastfeedingTimer(): void {
+    const saved = localStorage.getItem('breastfeedingState');
+    if (!saved) return;
+
+    try {
+      const state = JSON.parse(saved);
+      if (!state.isActive) {
+        localStorage.removeItem('breastfeedingState');
+        return;
+      }
+
+      // Calculate elapsed time since app was closed
+      const elapsed = Date.now() - state.startTime;
+      const elapsedSeconds = Math.floor(elapsed / 1000);
+
+      // Update durations based on which side was active
+      if (state.currentSide === 'left') {
+        this.leftBreastDuration.set(state.leftDuration + elapsedSeconds);
+      } else if (state.currentSide === 'right') {
+        this.rightBreastDuration.set(state.rightDuration + elapsedSeconds);
+      }
+
+      // Restore state
+      this.childForQuickFeeding.set(state.childId);
+      this.breastSide.set(state.currentSide);
+      this.breastfeedingStartTime.set(Date.now()); // Set new start time for display
+      this.showQuickFeedingModal.set(true);
+
+      // Restart timer
+      this.startBreastfeedingTimer();
+
+      // Show notification
+      this.toast.info(`⏱️ Timer de alăptare reactivat. ${this.getBreastfeedingDuration()} acumulat.`, 5000);
+    } catch (e) {
+      console.error('Eroare la restabilirea timer-ului:', e);
+      localStorage.removeItem('breastfeedingState');
+    }
+  }
+
+  handleVisibilityChange(): void {
+    if (document.hidden) {
+      // App goes to background - save state
+      if (this.isBreastfeedingActive()) {
+        this.saveBreastfeedingState();
+      }
+    } else {
+      // App comes to foreground - verify timer still running
+      if (this.isBreastfeedingActive()) {
+        // Timer is already running, no need to do anything
+        return;
+      }
+    }
   }
 
   isBreastfeedingActive(): boolean {
@@ -526,6 +608,15 @@ export class LandingComponent implements OnInit {
     if (urlParams.get('demo') === 'true' && this.storage.children().length === 0) {
       this.initializeDemo();
     }
+
+    // Restore breastfeeding timer state from localStorage
+    this.restoreBreastfeedingTimer();
+
+    // Handle visibility changes (app goes to background/foreground)
+    document.addEventListener('visibilitychange', () => this.handleVisibilityChange());
+
+    // Check notification permission status at startup
+    this.checkNotificationPermission();
   }
 
   initializeDemo(): void {
@@ -1004,5 +1095,39 @@ export class LandingComponent implements OnInit {
     this.childEditingName.set(null);
     this.editChildNameValue = '';
     this.editChildBirthDate = '';
+  }
+
+  // PWA Push Notifications
+  private showBreastfeedingNotification(message: string) {
+    // Check if Notifications API is available and permission granted
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('👶 BebelulMeu', {
+        body: message,
+        icon: '/icons/icon-192x192.png',
+        badge: '/icons/icon-192x192.png',
+        tag: 'breastfeeding-timer',
+        requireInteraction: false
+      });
+    }
+  }
+
+  // Request notification permission
+  requestNotificationPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().then(permission => {
+        if (permission === 'granted') {
+          this.toast.success('✅ Notificări push activate!', 3000);
+        }
+      });
+    }
+  }
+
+  // Check notification permission at startup
+  private checkNotificationPermission() {
+    if ('Notification' in window) {
+      const permission = Notification.permission;
+      // Log permission status for debugging
+      console.log(`🔔 Notification permission: ${permission}`);
+    }
   }
 }

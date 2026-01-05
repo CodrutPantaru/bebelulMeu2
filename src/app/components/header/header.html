@@ -33,6 +33,14 @@
 
     <!-- Right: Actions -->
     <div class="actions flex items-center gap-2">
+      <!-- Breastfeeding Timer Badge -->
+      @if (isBreastfeedingActive && breastfeedingDuration) {
+        <div class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-rose-100 border-2 border-pink-300 rounded-full flex items-center gap-2 shadow-md">
+          <span class="text-lg animate-pulse">⏱️</span>
+          <span class="text-sm font-black text-pink-700">{{ breastfeedingDuration }}</span>
+        </div>
+      }
+
       <!-- Profile menu trigger -->
       <div class="relative">
         <button class="user-avatar-btn w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-purple-700 text-white shadow-lg shadow-purple-400/40 flex items-center justify-center font-black text-sm hover:shadow-xl hover:shadow-purple-500/50 hover:scale-110 active:scale-95 transition-all" (click)="toggleMenu()">
@@ -104,6 +112,13 @@
                   <span>Setări</span>
                 </div>
               </a>
+
+              <!-- Push Notifications -->
+              <button (click)="requestNotificationPermission()" 
+                      class="w-full px-4 py-2 text-left hover:bg-slate-50 transition-colors flex items-center gap-2.5 text-sm font-semibold text-slate-700">
+                <span class="text-base">🔔</span>
+                <span>Activează notificări</span>
+              </button>
 
               <div class="h-px bg-slate-100 my-1.5"></div>
 
@@ -181,6 +196,33 @@
      'bg-yellow-100 text-yellow-800 border border-yellow-300')">
     {{ feedback.message }}
   </div>
+
+  <!-- Notification Permission Banner -->
+  @if (showNotificationBanner()) {
+    <div class="fixed top-20 left-1/2 -translate-x-1/2 w-full max-w-md px-4 z-40 animate-fade-in">
+      <div class="bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-2xl shadow-2xl p-4 border-2 border-white/30">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl">🔔</span>
+          <div class="flex-1">
+            <h3 class="font-black text-base mb-1">Activează notificările</h3>
+            <p class="text-sm text-white/90 mb-3">Primește alerte pentru timer-ul de alăptare și alte evenimente importante.</p>
+            <div class="flex gap-2">
+              <button (click)="requestNotificationPermission()" 
+                      class="px-4 py-2 bg-white text-blue-600 rounded-xl font-bold text-sm hover:bg-blue-50 active:scale-95 transition-all shadow-lg">
+                Activează
+              </button>
+              <button (click)="dismissNotificationBanner()" 
+                      class="px-4 py-2 bg-white/20 text-white rounded-xl font-semibold text-sm hover:bg-white/30 active:scale-95 transition-all">
+                Mai târziu
+              </button>
+            </div>
+          </div>
+          <button (click)="dismissNotificationBanner()" 
+                  class="text-white/80 hover:text-white text-xl font-bold leading-none">×</button>
+        </div>
+      </div>
+    </div>
+  }
 </header>
 
 <app-modal-layout

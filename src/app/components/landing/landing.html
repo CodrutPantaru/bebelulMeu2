@@ -2,7 +2,9 @@
   [showBack]="false"
   title="Bebelul"
   subtitle="Tablou de bord"
-  logoSrc="assets/icons/appIcon-192.png">
+  logoSrc="assets/icons/appIcon-192.png"
+  [breastfeedingDuration]="getBreastfeedingDuration()"
+  [isBreastfeedingActive]="isBreastfeedingActive()">
 </app-header>
 
 <!-- Diaper Warning Modal -->
@@ -73,37 +75,40 @@
   [title]="'Alimentare rapidă'"
   [icon]="'🍼'"
   [theme]="'emerald'"
-  [closeLabel]="'Anulează'"
-  [saveLabel]="canSaveQuickFeeding() ? 'Adaugă' : ''"
-  [isSaveDisabled]="!canSaveQuickFeeding()"
+  [closeLabel]="isBreastfeedingActive() ? '' : 'Anulează'"
+  [saveLabel]="(canSaveQuickFeeding() && !isBreastfeedingActive()) ? 'Adaugă' : ''"
+  [isSaveDisabled]="!canSaveQuickFeeding() || isBreastfeedingActive()"
   (close)="closeQuickFeedingModal()"
   (save)="saveQuickFeeding()">
   <div content class="space-y-4">
     <p class="text-slate-600 text-sm">Selectează tipul și cantitatea:</p>
     
     <!-- Type Selection -->
-    <div>
+    <div [class.opacity-50]="isBreastfeedingActive() || breastfeedingCompleted()" [class.pointer-events-none]="isBreastfeedingActive() || breastfeedingCompleted()">
       <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Tip *</label>
       <div class="grid grid-cols-3 gap-2">
         <button type="button" 
+                [disabled]="isBreastfeedingActive() || breastfeedingCompleted()"
                 (click)="updateQuickFeedingType('breastmilk')"
                 [class]="quickFeedingForm().type === 'breastmilk' 
-                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600'
-                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300'">
+                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 disabled:opacity-50'
+                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 disabled:opacity-50'">
           🤱 Matern
         </button>
         <button type="button" 
+                [disabled]="isBreastfeedingActive() || breastfeedingCompleted()"
                 (click)="updateQuickFeedingType('pumped')"
                 [class]="quickFeedingForm().type === 'pumped' 
-                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600'
-                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300'">
+                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 disabled:opacity-50'
+                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 disabled:opacity-50'">
           🍼 Muls
         </button>
         <button type="button" 
+                [disabled]="isBreastfeedingActive() || breastfeedingCompleted()"
                 (click)="updateQuickFeedingType('formula')"
                 [class]="quickFeedingForm().type === 'formula' 
-                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600'
-                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300'">
+                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 disabled:opacity-50'
+                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 disabled:opacity-50'">
           🍼 Formulă
         </button>
       </div>
@@ -319,54 +324,16 @@
       </div>
     </section>
 
-    <!-- Premium Upsell -->
-    <section *ngIf="!auth.hasProAccess()" class="premium-card">
-      <div class="premium-main">
-        <div class="premium-pill">Premium</div>
-        <h3 class="premium-title">Totul la un loc, fără limitări</h3>
-        <p class="premium-copy">Exporturi PDF, plan de diversificare, statistici detaliate și backup în siguranță. Activează accesul complet și păstrează totul sincronizat.</p>
+    <!-- Premium Upsell - Subtle style -->
+    <section *ngIf="auth.user() && !auth.hasProAccess()" class="premium-card-subtle">
+      <div class="premium-main-subtle">
+        <div class="premium-pill-subtle">✨ Premium</div>
+        <h3 class="premium-title-subtle">Deblochează funcții avansate</h3>
+        <p class="premium-copy-subtle">Exporturi PDF, plan de diversificare, statistici detaliate și backup în siguranță.</p>
 
-        <div class="premium-tags">
-          <span class="premium-tag">PDF Jurnal</span>
-          <span class="premium-tag">Plan Diversificare</span>
-          <span class="premium-tag">Charts avansate</span>
-          <span class="premium-tag">Backup Drive</span>
-        </div>
-
-        <div class="premium-actions">
-          <button type="button" class="premium-btn" (click)="router.navigate(['/upgrade'], { queryParams: { from: '/landing' } })">Vezi planurile</button>
-          <button type="button" class="premium-btn ghost" (click)="router.navigate(['/upgrade'], { queryParams: { from: '/landing' } })">Detalii beneficii</button>
-        </div>
-      </div>
-
-      <div class="premium-perks">
-        <div class="perk">
-          <span class="perk-icon">📈</span>
-          <div>
-            <p class="perk-title">Statistici complete</p>
-            <p class="perk-copy">Istoric pe termen lung pentru greutate, alimentație, somn și dinți.</p>
-          </div>
-        </div>
-        <div class="perk">
-          <span class="perk-icon">🥕</span>
-          <div>
-            <p class="perk-title">Diversificare ghidată</p>
-            <p class="perk-copy">Idei de mese, progres și checklist-uri zilnice.</p>
-          </div>
-        </div>
-        <div class="perk">
-          <span class="perk-icon">🧾</span>
-          <div>
-            <p class="perk-title">Export PDF</p>
-            <p class="perk-copy">Trimite pediatrului rapoarte clare, gata de print.</p>
-          </div>
-        </div>
-        <div class="perk">
-          <span class="perk-icon">☁️</span>
-          <div>
-            <p class="perk-title">Backup & sincronizare</p>
-            <p class="perk-copy">Date sigure în Google Drive, accesibile pe orice device.</p>
-          </div>
+        <div class="premium-actions-subtle">
+          <button type="button" class="premium-btn-subtle" (click)="router.navigate(['/upgrade'], { queryParams: { from: '/landing' } })">Descoperă planurile</button>
+          <button type="button" class="premium-btn-subtle-secondary" (click)="router.navigate(['/upgrade'], { queryParams: { from: '/landing', tab: 'trial' } })">Încearcă gratuit</button>
         </div>
       </div>
     </section>
