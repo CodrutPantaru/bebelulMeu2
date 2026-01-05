@@ -2,6 +2,31 @@
 
 Toate schimbările notabile ale proiectului sunt documentate în acest fișier.
 
+## [1.3.1] - 2026-01-05
+
+### Optimizări Production
+- **Cleanup console logs** - Eliminate toate console.log, console.error, console.warn și console.info din întreaga aplicație pentru production readiness
+- **Silent error handling** - Păstrate try-catch blocks dar fără logging în consolă, pentru performanță îmbunătățită
+- **Global error handler** - Simplificat pentru production, fără debug output în consolă
+
+### Componente optimizate
+- Landing, Measurements, Header, Upgrade, Settings, Login, Export PDF
+- Timeline, Modal Layout
+
+### Servicii optimizate  
+- Push Notification Service - Eliminat logging pentru Service Worker și subscriptions
+- Storage Service - Eliminat logging pentru sincronizare și operații Drive
+- Google Drive Service - Eliminat logging pentru upload/download și cache operations
+- Formula, Vaccine, Teething, Medicine, Measurement, Feeding, Diversificare, Diaper, Development
+- Changelog, Demo Data, Analytics, Supabase, PWA Services
+- Global Error Handler - Eliminat console logging în development și production
+
+### Beneficii
+- ✅ Cod mai curat și profesional
+- ✅ Performanță îmbunătățită (fără overhead de logging)
+- ✅ Dimensiune bundle redusă
+- ✅ Production-ready pentru deployment
+
 ## [1.3.0] - 2026-01-05
 
 ### Noutăți
