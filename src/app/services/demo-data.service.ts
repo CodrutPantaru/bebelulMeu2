@@ -335,7 +335,7 @@ export class DemoDataService {
   private addDemoDevelopment(childId: string): void {
     // Inițializează milestone-urile și marchează câteva atinse pentru un copil de ~8 luni
     this.developmentService.initializeChildMilestones(childId);
-    const completed = ['mg_7_2', 'mf_7_2', 'lang_7_2', 'sc_7_2'];
+    const completed = ['mg_rm_6', 'mg_rm_7', 'mf_rm_9'];
     completed.forEach(id => this.developmentService.toggleMilestone(childId, id, 'Atins în perioada demo'));
   }
 

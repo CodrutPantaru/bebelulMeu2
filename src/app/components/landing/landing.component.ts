@@ -11,6 +11,7 @@ import { MedicineService } from "../../services/medicine.service";
 import { MeasurementService } from "../../services/measurement.service";
 import { DiaperService } from "../../services/diaper.service";
 import { FormulaService } from "../../services/formula.service";
+import { FeedingService } from "../../services/feeding.service";
 import { SleepService } from "../../services/sleep.service";
 import { Header } from "../header/header";
 import { AuthService } from "../../services/auth.service";
@@ -36,7 +37,8 @@ export class LandingComponent implements OnInit {
   private medicineService = inject(MedicineService);
   private measurementService = inject(MeasurementService);
   private diaperService = inject(DiaperService);
-  private formulaService = inject(FormulaService);
+  formulaService = inject(FormulaService);
+  private feedingService = inject(FeedingService);
   private sleepService = inject(SleepService);
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
@@ -56,6 +58,19 @@ export class LandingComponent implements OnInit {
   diaperWarningLink = signal('');
   showDiaperAssignModal = signal(false);
   childForDiaperAssign = signal<string | null>(null);
+  showQuickFeedingModal = signal(false);
+  childForQuickFeeding = signal<string | null>(null);
+  quickFeedingForm = signal({ type: 'breastmilk' as 'breastmilk' | 'pumped' | 'formula', portions: 1, pumpedVolume: 90 });
+  breastfeedingStartTime = signal<number | null>(null);
+  breastfeedingElapsed = signal(0);
+  breastfeedingCompleted = signal(false);
+  breastfeedingFinalDuration = signal(0);
+  breastfeedingFinalVolume = signal(0);
+  breastfeedingTimer: any = null;
+  breastSide = signal<'left' | 'right' | 'both'>('left');
+  leftBreastDuration = signal(0);
+  rightBreastDuration = signal(0);
+  Math = Math;
   usefulNumbers = signal<UsefulNumber[]>([]);
   editingNumber = signal<UsefulNumber | null>(null);
   newNumberTitle = '';
@@ -85,12 +100,25 @@ export class LandingComponent implements OnInit {
 
   diapersLowSoon = computed(() => {
     const list = this.diaperService.allDiapers();
-    return list.some(d => d.stockCount > 0 && this.diaperService.calculateDaysUntilRestock(d.stockCount, d.avgDailyUsage) <= 7);
+    return list.some(d => d.stockCount === 0 || (d.stockCount > 0 && this.diaperService.calculateDaysUntilRestock(d.stockCount, d.avgDailyUsage) <= 7));
   });
 
   formulaLowSoon = computed(() => {
     const list = this.formulaService.allFormula();
-    return list.some(f => f.stockCount > 0 && this.formulaService.calculateDaysUntilRestock(f.stockCount, f.avgDailyUsage) <= 3);
+    return list.some(f => {
+      const hasPackageInfo = (f.packageGrams || 0) > 0 && (f.doseMl || 0) > 0;
+      if (!hasPackageInfo) return false;
+
+      const totalPortions = Math.floor(((f.numberOfPackages || 1) * (f.packageGrams || 0)) / (f.doseMl || 1));
+      const remainingPortions = Math.max(0, totalPortions - (f.consumedPortions || 0));
+      if (remainingPortions <= 0) return true; // already out
+
+      const avgDaily = this.formulaService.calculateAveragePortionsPerDayFromFeedings(this.feedingService, f.id);
+      if (!avgDaily || avgDaily <= 0) return false;
+
+      const days = Math.ceil(remainingPortions / avgDaily);
+      return days <= 3;
+    });
   });
 
   availableDiapers = computed(() => {
@@ -106,10 +134,40 @@ export class LandingComponent implements OnInit {
     });
   });
 
+  availableFormulas = computed(() => {
+    const childId = this.childForQuickFeeding();
+    if (!childId) return [];
+    
+    const all = this.formulaService.allFormula();
+    return all.filter(f => {
+      // Calculate total portions from numberOfPackages * packageGrams / doseMl
+      const totalPortions = f.numberOfPackages && f.packageGrams && f.doseMl
+        ? Math.floor((f.numberOfPackages * f.packageGrams) / f.doseMl)
+        : 0;
+      const remainingPortions = Math.max(0, totalPortions - (f.consumedPortions || 0));
+      const hasStock = remainingPortions > 0;
+      const notAssignedToThisChild = !f.usedBy || !f.usedBy.includes(childId);
+      return hasStock && notAssignedToThisChild;
+    });
+  });
+
   isDemo = false;
 
   isAddChildFormValid(): boolean {
     return this.babyName.trim().length > 0 && this.birthDate.trim().length > 0;
+  }
+
+  private notifyIfHalfBoxOrLess(lotId: string) {
+    const lot = this.formulaService.allFormula().find(f => f.id === lotId);
+    if (!lot) return;
+
+    const perBoxPortions = Math.floor((lot.packageGrams || 0) / (lot.doseMl || 1));
+    const totalPortions = Math.floor(((lot.numberOfPackages || 1) * (lot.packageGrams || 0)) / (lot.doseMl || 1));
+    const remainingPortions = Math.max(0, totalPortions - (lot.consumedPortions || 0));
+
+    if (perBoxPortions > 0 && remainingPortions <= Math.ceil(perBoxPortions / 2)) {
+      this.toast.warning('⚠️ Mai ai aproximativ jumătate de cutie. Recomandare: comandă din timp ca să nu rămâi fără stoc.');
+    }
   }
 
   isEditChildFormValid(): boolean {
@@ -161,6 +219,263 @@ export class LandingComponent implements OnInit {
       'xlarge': 'Extra Mare (XL)'
     };
     return `${brandLabels[diaper.brand] || diaper.brand} - ${sizeLabels[diaper.size] || diaper.size}`;
+  }
+
+  canSaveQuickFeeding(): boolean {
+    const form = this.quickFeedingForm();
+    if (form.type === 'breastmilk' || form.type === 'pumped') return true;
+    if (form.type === 'formula') {
+      return !!this.formulaService.getActiveFormulaByChild(this.childForQuickFeeding()!)();
+    }
+    return false;
+  }
+
+  hasActiveFormula(childId: string): boolean {
+    return !!this.formulaService.getActiveFormulaByChild(childId)();
+  }
+
+  assignFormulaAndContinue(formulaId: string) {
+    const childId = this.childForQuickFeeding()!;
+    this.formulaService.addChildToFormula(formulaId, childId);
+    // Form will automatically update since we're using signals
+  }
+
+  getDefaultPortions(childId: string): number {
+    const child = this.storage.getChild(childId);
+    if (!child) return 3;
+    
+    const birth = new Date(child.birthDate);
+    const now = new Date();
+    const ageMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
+    
+    // Age-based default portions (scoops of 5g powder) per feeding
+    // Standard ratio: ~30ml water per 1 scoop (5g)
+    if (ageMonths < 1) return 2;      // 0-1 month: ~60ml → 2 scoops
+    if (ageMonths < 2) return 3;      // 1-2 months: ~90ml → 3 scoops
+    if (ageMonths < 4) return 4;      // 2-4 months: ~120ml → 4 scoops
+    if (ageMonths < 6) return 5;      // 4-6 months: ~150ml → 5 scoops
+    if (ageMonths < 12) return 5;     // 6-12 months: ~150-180ml → 5 scoops (starting solids)
+    return 4;                         // 12+ months: ~120-150ml → 4 scoops (mostly solids)
+  }
+
+  openQuickFeedingModal(childId: string, event?: Event) {
+    event?.stopPropagation();
+    this.childForQuickFeeding.set(childId);
+    const defaultPortions = this.getDefaultPortions(childId);
+    this.quickFeedingForm.set({ type: 'breastmilk', portions: defaultPortions, pumpedVolume: 90 });
+    this.showQuickFeedingModal.set(true);
+  }
+
+  closeQuickFeedingModal() {
+    this.showQuickFeedingModal.set(false);
+    this.childForQuickFeeding.set(null);
+    this.resetBreastfeedingTimer();
+  }
+
+  getFormulaPortions(formula: any): number {
+    if (!formula.numberOfPackages || !formula.packageGrams || !formula.doseMl) return 0;
+    const totalPortions = Math.floor((formula.numberOfPackages * formula.packageGrams) / formula.doseMl);
+    const consumed = formula.consumedPortions || 0;
+    return Math.max(0, totalPortions - consumed);
+  }
+
+  startBreastfeedingTimer() {
+    this.breastfeedingStartTime.set(Date.now());
+    this.breastfeedingElapsed.set(0);
+    this.breastfeedingCompleted.set(false);
+    this.breastfeedingTimer = setInterval(() => {
+      const start = this.breastfeedingStartTime();
+      if (start) {
+        this.breastfeedingElapsed.set(Math.floor((Date.now() - start) / 1000));
+      }
+    }, 1000);
+  }
+
+  switchBreastSide(side: 'left' | 'right' | 'both') {
+    const currentElapsed = this.breastfeedingElapsed();
+    
+    // Save duration for current side
+    if (this.breastSide() === 'left') {
+      this.leftBreastDuration.set(currentElapsed);
+    } else if (this.breastSide() === 'right') {
+      this.rightBreastDuration.set(currentElapsed);
+    }
+    
+    // Switch to new side
+    this.breastSide.set(side);
+    
+    // Reset timer for new side
+    this.breastfeedingStartTime.set(Date.now());
+    this.breastfeedingElapsed.set(0);
+  }
+
+  stopBreastfeedingTimer() {
+    if (this.breastfeedingTimer) {
+      clearInterval(this.breastfeedingTimer);
+      this.breastfeedingTimer = null;
+    }
+    
+    // Save duration for current side
+    const currentElapsed = this.breastfeedingElapsed();
+    if (this.breastSide() === 'left') {
+      this.leftBreastDuration.update(d => d + currentElapsed);
+    } else if (this.breastSide() === 'right') {
+      this.rightBreastDuration.update(d => d + currentElapsed);
+    } else if (this.breastSide() === 'both') {
+      // For 'both', split time between left and right
+      this.leftBreastDuration.update(d => d + Math.floor(currentElapsed / 2));
+      this.rightBreastDuration.update(d => d + Math.floor(currentElapsed / 2));
+    }
+    
+    // Calculate total duration and volume
+    const totalDuration = this.leftBreastDuration() + this.rightBreastDuration();
+    this.breastfeedingFinalDuration.set(totalDuration);
+    
+    // Calculate volume based on total duration
+    const totalMinutes = Math.floor(totalDuration / 60);
+    const firstTenMinutes = Math.min(totalMinutes, 10);
+    const additionalMinutes = Math.max(0, totalMinutes - 10);
+    const totalVolume = (firstTenMinutes * 22) + (additionalMinutes * 10);
+    this.breastfeedingFinalVolume.set(totalVolume);
+    
+    this.breastfeedingCompleted.set(true);
+    this.breastfeedingStartTime.set(null);
+  }
+
+  resetBreastfeedingTimer() {
+    this.stopBreastfeedingTimer();
+    this.breastfeedingElapsed.set(0);
+    this.breastfeedingCompleted.set(false);
+    this.breastfeedingFinalDuration.set(0);
+    this.breastfeedingFinalVolume.set(0);
+    this.leftBreastDuration.set(0);
+    this.rightBreastDuration.set(0);
+    this.breastSide.set('left');
+  }
+
+  isBreastfeedingActive(): boolean {
+    return this.breastfeedingStartTime() !== null;
+  }
+
+  getBreastfeedingDuration(): string {
+    const seconds = this.breastfeedingElapsed();
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  getFormattedFinalDuration(): string {
+    const seconds = this.breastfeedingFinalDuration();
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  calculateBreastmilkVolume(): number {
+    // Estimate: ~20-25ml per minute for first 10 minutes, then ~10ml per minute after
+    const totalMinutes = Math.floor(this.breastfeedingElapsed() / 60);
+    const firstTenMinutes = Math.min(totalMinutes, 10);
+    const additionalMinutes = Math.max(0, totalMinutes - 10);
+    return (firstTenMinutes * 22) + (additionalMinutes * 10);
+  }
+
+  updateQuickFeedingType(type: 'breastmilk' | 'pumped' | 'formula') {
+    this.quickFeedingForm.update(form => ({ ...form, type }));
+    // Reset breastfeeding timer when switching away from breastmilk
+    if (type !== 'breastmilk') {
+      this.resetBreastfeedingTimer();
+    }
+  }
+
+  updatePumpedVolume(volume: number) {
+    const v = Number(volume);
+    if (isNaN(v)) return;
+    const clamped = Math.max(10, Math.min(300, v));
+    this.quickFeedingForm.update(form => ({ ...form, pumpedVolume: clamped }));
+  }
+
+  updateQuickFeedingPortions(portions: number) {
+    this.quickFeedingForm.update(form => ({ ...form, portions: Math.max(1, Math.min(10, portions)) }));
+  }
+
+  saveQuickFeeding() {
+    const childId = this.childForQuickFeeding();
+    if (!childId) return;
+
+    const form = this.quickFeedingForm();
+    const activeFormula = this.formulaService.getActiveFormulaByChild(childId)();
+    
+    let volumeMl: number;
+    let notes: string;
+    
+    if (form.type === 'breastmilk') {
+      // Use calculated volume from breastfeeding timer
+      volumeMl = this.breastfeedingCompleted() ? this.breastfeedingFinalVolume() : this.calculateBreastmilkVolume();
+      const leftMins = Math.floor(this.leftBreastDuration() / 60);
+      const rightMins = Math.floor(this.rightBreastDuration() / 60);
+      const leftSecs = this.leftBreastDuration() % 60;
+      const rightSecs = this.rightBreastDuration() % 60;
+      
+      let breastInfo = '';
+      if (leftMins > 0 || leftSecs > 0) {
+        breastInfo += `Stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
+      }
+      if (rightMins > 0 || rightSecs > 0) {
+        if (breastInfo) breastInfo += ' | ';
+        breastInfo += `Drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
+      }
+      
+      notes = `Alăptare - ${breastInfo} (~${volumeMl}ml estimat)`;
+    } else if (form.type === 'pumped') {
+      volumeMl = form.pumpedVolume;
+      notes = `Alăptare - lapte muls (${volumeMl}ml)`;
+    } else {
+      // Formula: calculate volume based on scoops (linguriți) of powder
+      // Standard ratio: 30ml water per 1 scoop (5g powder)
+      volumeMl = form.portions * 30;
+      const scoops = form.portions;
+      notes = `Alimentare rapidă - ${scoops} linguriți (${scoops * 5}g praf)`;
+    }
+
+    // Add feeding record
+    this.feedingService.addFeeding({
+      childId,
+      volumeMl,
+      type: form.type,
+      timestamp: new Date().toISOString(),
+      notes,
+      formulaLotId: form.type === 'formula' && activeFormula ? activeFormula.id : undefined
+    });
+
+    // Consume scoops from formula lot stock if applicable
+    // stockCount is in scoops (măsuri/linguriți), so we consume the exact number used
+    if (form.type === 'formula' && activeFormula) {
+      const scoops = form.portions;
+      this.formulaService.consumePortionsFromLot(activeFormula.id, scoops);
+      this.notifyIfHalfBoxOrLess(activeFormula.id);
+    }
+
+    this.toast.success(`Alimentare adăugată: ${volumeMl}ml`);
+    this.closeQuickFeedingModal();
+  }
+
+  openFormulaAssignModal(childId: string, event?: Event) {
+    event?.stopPropagation();
+    this.childForQuickFeeding.set(childId);
+    this.showQuickFeedingModal.set(true);
+  }
+
+  assignFormulaToChild(formulaId: string) {
+    const childId = this.childForQuickFeeding();
+    if (!childId) return;
+    
+    this.formulaService.addChildToFormula(formulaId, childId);
+    this.toast.success('Lotul de lapte praf a fost asignat copilului!');
+    this.closeQuickFeedingModal();
+  }
+
+  getFormulaLabel(formula: any): string {
+    return `${formula.brand}${formula.variant ? ' - Variant ' + formula.variant : ''} - ${formula.doseMl}ml/porție`;
   }
 
   @HostListener('window:popstate', ['$event'])

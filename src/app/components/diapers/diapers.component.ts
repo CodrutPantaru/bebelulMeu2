@@ -390,7 +390,6 @@ export class DiapersComponent implements OnInit {
   getNumericSizeLabel(brand: DiaperBrand): string {
     const weight = this.getLatestWeightKg();
     const numeric = this.getNumericSizeByBrand(weight, brand);
-    const weightText = weight ? `${numeric.range} (greutate curentă ${weight} kg)` : numeric.range;
     return `${numeric.number}`;
   }
 

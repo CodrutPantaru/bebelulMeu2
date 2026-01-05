@@ -48,26 +48,42 @@
           
           <div content class="space-y-5">
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate (ml) <span class="text-red-600">*</span></label>
-              <input type="number" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" placeholder="ex: 120" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
-            </div>
-
-            <div>
               <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Tip <span class="text-red-600">*</span></label>
               <div class="grid grid-cols-3 gap-2">
                 <button type="button" (click)="toggleType('breastmilk')" [class]="typeButtonClass('breastmilk')">🤱 Matern</button>
+                <button type="button" (click)="toggleType('pumped')" [class]="typeButtonClass('pumped')">🍼 Muls</button>
                 <button type="button" (click)="toggleType('formula')" [class]="typeButtonClass('formula')">🍼 Formulă</button>
-                <button type="button" (click)="toggleType('mixed')" [class]="typeButtonClass('mixed')">➕ Mixt</button>
               </div>
             </div>
 
-            <div *ngIf="form().type === 'formula' || form().type === 'mixed'">
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Alege lotul de formulă</label>
-                <select [ngModel]="form().formulaLotId" (ngModelChange)="updateForm('formulaLotId', $event)"
-                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold bg-white">
-                  <option value="" disabled>Selecționează lotul</option>
+            <div *ngIf="form().type === 'breastmilk'">
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum lapte matern (ml) <span class="text-red-600">*</span></label>
+              <input type="number" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" placeholder="ex: 120" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+            </div>
+
+            <div *ngIf="form().type === 'pumped'">
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum lapte muls (ml) <span class="text-red-600">*</span></label>
+              <input type="number" min="0" step="10" [ngModel]="form().pumpedVolume" (ngModelChange)="updateForm('pumpedVolume', $event)" placeholder="ex: 110" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+            </div>
+
+            <div *ngIf="form().type === 'formula'">
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Lingurițe formulă (1-10) *</label>
+              <div class="flex items-center gap-3 mb-2">
+                <button type="button" (click)="updateForm('portions', Math.max(1, (form().portions || 1) - 1))" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">−</button>
+                <div class="flex-1 text-center">
+                  <span class="text-3xl font-black text-emerald-600">{{ form().portions || 1 }}</span>
+                  <span class="text-lg font-bold text-slate-400 ml-1">🥄</span>
+                  <p class="text-xs text-slate-500 mt-1">~{{ (form().portions || 1) * 30 }} ml ({{ (form().portions || 1) * 5 }}g praf)</p>
+                </div>
+                <button type="button" (click)="updateForm('portions', Math.min(10, (form().portions || 1) + 1))" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">+</button>
+              </div>
+
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2 mt-4">Alege lotul de formulă</label>
+              <select [ngModel]="form().formulaLotId" (ngModelChange)="updateForm('formulaLotId', $event)"
+                      class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold bg-white">
+                <option value="" disabled>Selecționează lotul</option>
                 <option *ngFor="let lot of formulaLots()" [value]="lot.id">
-                  {{ lot.brand }} • Var {{ lot.variant || '—' }} • {{ lot.packageGrams || '—' }} g • {{ lot.stockCount }} porții rămase
+                  {{ lot.brand }} • Var {{ lot.variant || '—' }} • {{ lot.packageGrams || '—' }} g • {{ getRemainingPortions(lot) }} porții rămase
                 </option>
               </select>
               <p class="text-[11px] text-slate-500 font-semibold mt-1">Scădem stocul din lotul selectat când salvezi hrănirea.</p>
@@ -132,11 +148,11 @@
           <div class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-white border shadow-sm">
               <span *ngIf="feed.type === 'breastmilk'">🤱</span>
+              <span *ngIf="feed.type === 'pumped'">🍼</span>
               <span *ngIf="feed.type === 'formula'">🍼</span>
-              <span *ngIf="feed.type === 'mixed'">➕</span>
             </div>
             <div>
-              <p class="text-sm font-black text-slate-800">{{ feed.volumeMl }} ml • {{ feed.type === 'breastmilk' ? 'Lapte matern' : feed.type === 'formula' ? 'Formulă' : 'Mixt' }}</p>
+              <p class="text-sm font-black text-slate-800">{{ feed.volumeMl }} ml • {{ feed.type === 'breastmilk' ? 'Lapte matern' : feed.type === 'pumped' ? 'Lapte muls' : 'Formulă' }}</p>
               <p class="text-[12px] text-slate-500 font-semibold">{{ feed.timestamp | date:'dd MMM, HH:mm' }}</p>
               <p *ngIf="feed.notes" class="text-[12px] text-slate-600">{{ feed.notes }}</p>
             </div>

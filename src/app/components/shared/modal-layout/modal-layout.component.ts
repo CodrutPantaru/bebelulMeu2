@@ -19,7 +19,7 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
   closeLabel = input<string>('Închide');
   isLoading = input<boolean>(false);
   isSaveDisabled = input<boolean>(false);
-  theme = input<'blue' | 'orange' | 'green' | 'purple' | 'amber' | 'emerald'>('blue');
+  theme = input<'blue' | 'orange' | 'green' | 'purple' | 'amber' | 'emerald' | 'red'>('blue');
   
   save = output<void>();
   close = output<void>();
@@ -31,7 +31,8 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
       green: 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700',
       purple: 'bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700',
       amber: 'bg-gradient-to-r from-amber-600 to-yellow-500 hover:from-amber-700 hover:to-yellow-600',
-      emerald: 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700'
+      emerald: 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700',
+      red: 'bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800'
     };
     return themes[this.theme()] || themes['blue'];
   }

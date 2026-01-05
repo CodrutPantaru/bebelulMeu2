@@ -3,7 +3,10 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { FormulaService } from '../../services/formula.service';
+import { FeedingService } from '../../services/feeding.service';
 import { ModalService } from '../../services/modal.service';
+import { StorageService } from '../../services/storage.service';
+import { Child } from '../../models/child.model';
 import { FormulaStock } from '../../models/formula.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -20,6 +23,8 @@ import { buildAffiliateLink } from '../../config/affiliate.config';
 })
 export class FormulaComponent implements OnInit {
   private formulaService = inject(FormulaService);
+  private feedingService = inject(FeedingService);
+  private storageService = inject(StorageService);
   modal = inject(ModalService);
   protected readonly Infinity = Infinity;
   readonly Math = Math;
@@ -28,12 +33,20 @@ export class FormulaComponent implements OnInit {
   private readonly statusLow = 7;
 
   formulas = computed(() => this.formulaService.allFormula());
+  children = computed(() => this.storageService.children());
 
   editingId = signal<string | null>(null);
+  deleteConfirmId = signal<string | null>(null);
+
+  // Assignment modal state
+  assignModalOpenId = signal<string | null>(null);
+  assignSelection = signal<string[]>([]);
+  assignModalOptions = signal<Child[]>([]);
 
   form = signal({
     brand: '',
     variant: '1',
+    numberOfPackages: '1',
     packageOption: '400',
     otherGrams: '',
     doseMl: '5',
@@ -46,18 +59,21 @@ export class FormulaComponent implements OnInit {
     const f = this.form();
     const dailyMeals = parseFloat(f.avgDailyUsage);
     const portionGrams = parseFloat(f.doseMl);
+    const numPackages = parseInt(f.numberOfPackages) || 0;
     const hasValidPackage = f.packageOption !== 'other' || (f.otherGrams && parseFloat(f.otherGrams) > 0);
     return f.brand.trim().length > 0 && 
            dailyMeals > 0 && !isNaN(dailyMeals) &&
            portionGrams > 0 && !isNaN(portionGrams) &&
+           numPackages > 0 &&
            hasValidPackage;
   });
 
   get calculatedPortions(): number {
     const packageGrams = this.getPackageGrams();
+    const numPackages = parseInt(this.form().numberOfPackages) || 1;
     const portionGrams = this.getPortionGrams();
     if (!packageGrams || !portionGrams) return 0;
-    return Math.floor(packageGrams / portionGrams);
+    return Math.floor((packageGrams * numPackages) / portionGrams);
   }
 
   private getPackageGrams(): number {
@@ -88,6 +104,44 @@ export class FormulaComponent implements OnInit {
 
   ngOnInit(): void {}
 
+  openAssignModal(formula: FormulaStock) {
+    const allFormulas = this.formulaService.allFormula();
+    const assignedToOtherFormulas = new Set<string>();
+    
+    allFormulas.forEach(f => {
+      if (f.id !== formula.id && f.usedBy) {
+        f.usedBy.forEach(childId => assignedToOtherFormulas.add(childId));
+      }
+    });
+    
+    const availableChildren = this.children().filter(child => 
+      !assignedToOtherFormulas.has(child.id)
+    );
+    
+    this.assignModalOptions.set(availableChildren);
+    this.assignSelection.set(formula.usedBy ? [...formula.usedBy] : []);
+    this.assignModalOpenId.set(formula.id);
+  }
+
+  cancelAssignModal() {
+    this.assignModalOpenId.set(null);
+    this.assignSelection.set([]);
+    this.assignModalOptions.set([]);
+  }
+
+  toggleAssignChild(childId: string) {
+    const sel = new Set(this.assignSelection());
+    if (sel.has(childId)) sel.delete(childId); else sel.add(childId);
+    this.assignSelection.set(Array.from(sel));
+  }
+
+  saveAssignModal() {
+    const id = this.assignModalOpenId();
+    if (!id) return;
+    this.formulaService.assignChildrenToFormula(id, this.assignSelection());
+    this.cancelAssignModal();
+  }
+
   toggleForm(item?: FormulaStock) {
     if (item) {
       // Edit mode - load existing item
@@ -95,6 +149,7 @@ export class FormulaComponent implements OnInit {
       this.form.set({
         brand: item.brand,
         variant: item.variant || '1',
+        numberOfPackages: (item.numberOfPackages || 1).toString(),
         packageOption: item.packageGrams ? item.packageGrams.toString() : '400',
         otherGrams: '',
         doseMl: item.doseMl.toString(),
@@ -114,6 +169,7 @@ export class FormulaComponent implements OnInit {
     this.form.set({
       brand: '',
       variant: '1',
+      numberOfPackages: '1',
       packageOption: '400',
       otherGrams: '',
       doseMl: '5',
@@ -123,7 +179,7 @@ export class FormulaComponent implements OnInit {
     });
   }
 
-  updateForm(field: 'brand' | 'variant' | 'packageOption' | 'otherGrams' | 'doseMl' | 'stockCount' | 'avgDailyUsage' | 'notes', value: string) {
+  updateForm(field: 'brand' | 'variant' | 'numberOfPackages' | 'packageOption' | 'otherGrams' | 'doseMl' | 'stockCount' | 'avgDailyUsage' | 'notes', value: string) {
     this.form.update(f => ({ ...f, [field]: value }));
   }
 
@@ -141,6 +197,7 @@ export class FormulaComponent implements OnInit {
     const payload = {
       brand: this.form().brand || 'Formula',
       variant: this.form().variant || undefined,
+      numberOfPackages: Number(this.form().numberOfPackages) || 1,
       packageGrams: this.resolvePackageGrams(),
       doseMl: Number(this.form().doseMl) || 150,
       stockCount: Number(this.form().stockCount) || 0,
@@ -150,14 +207,30 @@ export class FormulaComponent implements OnInit {
     };
 
     if (this.editingId()) {
-      const { brand, doseMl, stockCount, avgDailyUsage, notes, lastRestockDate } = payload;
-      this.formulaService.updateFormula(this.editingId()!, { brand, doseMl, stockCount, avgDailyUsage, notes, lastRestockDate });
+      const { brand, doseMl, stockCount, avgDailyUsage, notes, lastRestockDate, numberOfPackages } = payload;
+      this.formulaService.updateFormula(this.editingId()!, { brand, doseMl, stockCount, avgDailyUsage, notes, lastRestockDate, numberOfPackages });
     } else {
       this.formulaService.addFormula(payload);
     }
     this.editingId.set(null);
     this.resetForm();
     this.modal.toggleAddFormula();
+  }
+
+  showDeleteConfirm(id: string) {
+    this.deleteConfirmId.set(id);
+  }
+
+  cancelDelete() {
+    this.deleteConfirmId.set(null);
+  }
+
+  confirmDelete() {
+    const id = this.deleteConfirmId();
+    if (id) {
+      this.formulaService.deleteFormula(id);
+      this.deleteConfirmId.set(null);
+    }
   }
 
   delete(id: string) {
@@ -169,12 +242,34 @@ export class FormulaComponent implements OnInit {
   }
 
   getStatus(item: FormulaStock): 'critical' | 'low' | 'ok' | 'unknown' {
-    if (!item.avgDailyUsage || item.avgDailyUsage <= 0) return 'unknown';
-    if (!item.stockCount || item.stockCount <= 0) return 'critical';
-    const days = this.daysUntilRestock(item);
+    const avgDaily = this.getCalculatedAvgDailyUsage(item.id);
+    const hasPackageInfo = (item.packageGrams || 0) > 0 && (item.doseMl || 0) > 0;
+    if (!hasPackageInfo) return 'unknown';
+    if (!avgDaily || avgDaily <= 0) return 'unknown';
+    
+    // Calculate remaining portions
+    const totalPortions = Math.floor(((item.numberOfPackages || 1) * (item.packageGrams || 0)) / (item.doseMl || 1));
+    const remainingPortions = Math.max(0, totalPortions - (item.consumedPortions || 0));
+    
+    if (remainingPortions <= 0) return 'critical';
+    
+    const days = this.getCalculatedDaysUntilRestock(item);
     if (days <= this.statusCritical) return 'critical';
     if (days <= this.statusLow) return 'low';
     return 'ok';
+  }
+
+  getFormulaStatus(item: FormulaStock): 'critical' | 'low' | 'ok' {
+    const status = this.getStatus(item);
+    return status === 'unknown' ? 'ok' : status;
+  }
+
+  isHalfBoxOrLess(item: FormulaStock): boolean {
+    const perBoxPortions = Math.floor((item.packageGrams || 0) / (item.doseMl || 1));
+    const totalPortions = Math.floor(((item.numberOfPackages || 1) * (item.packageGrams || 0)) / (item.doseMl || 1));
+    const remainingPortions = Math.max(0, totalPortions - (item.consumedPortions || 0));
+    if (perBoxPortions <= 0) return false;
+    return remainingPortions <= Math.ceil(perBoxPortions / 2);
   }
 
   getStatusBadge(item: FormulaStock): { bg: string; text: string; label: string } {
@@ -202,5 +297,26 @@ export class FormulaComponent implements OnInit {
   getAffiliateLink(item: FormulaStock) {
     const query = `lapte praf ${item.brand || 'bebelus'}`;
     return buildAffiliateLink(query);
+  }
+
+  addPackage(id: string) {
+    const item = this.formulas().find(f => f.id === id);
+    if (!item) return;
+    const newPackageCount = (item.numberOfPackages || 1) + 1;
+    this.formulaService.updateFormula(id, { numberOfPackages: newPackageCount });
+  }
+
+  getCalculatedAvgDailyUsage(formulaLotId: string): number {
+    return this.formulaService.calculateAveragePortionsPerDayFromFeedings(this.feedingService, formulaLotId);
+  }
+
+  getCalculatedDaysUntilRestock(item: FormulaStock): number {
+    const hasPackageInfo = (item.packageGrams || 0) > 0 && (item.doseMl || 0) > 0;
+    if (!hasPackageInfo) return Infinity;
+    const avgDaily = this.getCalculatedAvgDailyUsage(item.id);
+    const totalPortions = Math.floor(((item.numberOfPackages || 1) * (item.packageGrams || 0)) / (item.doseMl || 1));
+    const remainingPortions = Math.max(0, totalPortions - (item.consumedPortions || 0));
+    if (!avgDaily || avgDaily <= 0) return Infinity;
+    return Math.ceil(remainingPortions / avgDaily);
   }
 }

@@ -1,4 +1,4 @@
-export type FeedingType = 'breastmilk' | 'formula' | 'mixed';
+export type FeedingType = 'breastmilk' | 'pumped' | 'formula';
 
 export interface FeedingEntry {
   id: string;
@@ -8,6 +8,7 @@ export interface FeedingEntry {
   timestamp: string; // ISO string
   notes?: string;
   source?: 'bottle' | 'breast' | 'other';
+  formulaLotId?: string; // Reference to formula lot used
 }
 
 export interface DailyFeedingTotal {

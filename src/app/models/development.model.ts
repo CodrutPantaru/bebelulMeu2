@@ -38,157 +38,364 @@ export const DEVELOPMENT_CATEGORIES: { type: DevelopmentCategory; label: string;
 ];
 
 export const MILESTONES: Milestone[] = [
-  // 0-3 months - Motor Gross
-  { id: 'mg_0_1', category: 'motor-gross', ageMonths: 0, title: 'Reflexe la naștere', description: 'Reflexele newborn sunt prezente', tips: ['Normal la naștere'] },
-  { id: 'mg_0_2', category: 'motor-gross', ageMonths: 1, title: 'Ridică ușor capul', description: 'Ridică capul scurt timp când e pe burtă', tips: ['La 1 lună'] },
-  { id: 'mg_0_3', category: 'motor-gross', ageMonths: 2, title: 'Ține capul cu sprijin', description: 'Ține capul cu sprijin minimal', tips: ['Se întăresc mușchii gâtului'] },
-  { id: 'mg_0_4', category: 'motor-gross', ageMonths: 3, title: 'Ține capul stabil', description: 'Ține capul stabilit chiar și pe spate', tips: ['Control crescut al capului'] },
+  // Regina Maria 0-12 luni (sinteză)
+  {
+    id: 'mg_rm_0_2',
+    category: 'motor-gross',
+    ageMonths: 1,
+    title: 'Recuperează greutatea inițială',
+    description: 'În primele 2 săptămâni poate pierde 5-10% din greutatea de la naștere și o recuperează; suptul și somnul domină.',
+    tips: ['Monitorizează greutatea și hidratarea; cere sfat medical dacă pierderea depășește 10%.']
+  },
+  {
+    id: 'mg_rm_2',
+    category: 'motor-gross',
+    ageMonths: 2,
+    title: 'Cap sus pe burtică câteva secunde',
+    description: 'Ține capul scurt pe burtică, mișcă mai des membrele și duce mâinile la gură.',
+    tips: ['Tummy time supravegheat de câteva ori pe zi pe suprafață fermă.']
+  },
+  {
+    id: 'mg_rm_3',
+    category: 'motor-gross',
+    ageMonths: 3,
+    title: 'Cap sus în șezut',
+    description: 'Susține capul în plan vertical (reflex tonic cervical); creștere medie ~25 g/zi.',
+    tips: ['Sprijină scurt bebelușul pe umărul tău; evită statul prelungit în scaune înclinate.']
+  },
+  {
+    id: 'mg_rm_4_gross',
+    category: 'motor-gross',
+    ageMonths: 4,
+    title: 'Rostogolire și cap stabil',
+    description: 'Se rostogolește pe spate, ridică capul la 90° pe burtă, balansul capului dispare.',
+    tips: ['Pune jucării lateral pentru a încuraja rostogolirea; timp zilnic pe burtă.']
+  },
+  {
+    id: 'mf_rm_4_fine',
+    category: 'motor-fine',
+    ageMonths: 4,
+    title: 'Prinde cu toată palma',
+    description: 'Ține un obiect, îl duce la gură și se joacă scurt cu el (prehensiune palmară).',
+    tips: ['Oferă jucării ușoare, sigure de băgat în gură, cu texturi diferite.']
+  },
+  {
+    id: 'mg_rm_5',
+    category: 'motor-gross',
+    ageMonths: 5,
+    title: 'Șezut cu sprijin',
+    description: 'Stă în șezut cu sprijin (scaun de masă, scaun auto rabatabil).',
+    tips: ['Folosește sprijin lateral/pernuțe, supravegheat; limitează timpul în scaune rigide.']
+  },
+  {
+    id: 'mg_rm_6',
+    category: 'motor-gross',
+    ageMonths: 6,
+    title: 'Șezut fără sprijin și rostogoliri',
+    description: 'Se întoarce de pe spate pe burtă și invers; stă în șezut fără sprijin și se mișcă în pat în mai multe direcții.',
+    tips: ['Creează un spațiu moale și sigur; încurajează întoarcerea cu jucării așezate lateral.']
+  },
+  {
+    id: 'mg_rm_7',
+    category: 'motor-gross',
+    ageMonths: 7,
+    title: 'Ridicări pe genunchi',
+    description: 'Încearcă să se ridice în genunchi cu sprijin și se balansează ca la flotări.',
+    tips: ['Oferă mobilă joasă, stabilă; pune jucării ușor mai sus pentru a-l motiva.']
+  },
+  {
+    id: 'mg_rm_9',
+    category: 'motor-gross',
+    ageMonths: 9,
+    title: 'Se ridică în picioare',
+    description: 'Se cațără și ajunge fără sprijin în picioare; are reflexul „parașută” când se apleacă.',
+    tips: ['Asigură mobilă ancorată; lasă spațiu liber pentru ridicări și coborâri controlate.']
+  },
+  {
+    id: 'mf_rm_9',
+    category: 'motor-fine',
+    ageMonths: 9,
+    title: 'Prindere fină și auto-hrănire',
+    description: 'Apucă cu police și index (pincer grip), lovește și aruncă obiecte, se poate hrăni cu bucățele.',
+    tips: ['Oferă bucățele moi/sigure pentru auto-hrănire; jocuri de pus-scuturat pentru dexteritate.']
+  },
+  {
+    id: 'mg_rm_12',
+    category: 'motor-gross',
+    ageMonths: 12,
+    title: 'Pași și stat în picioare',
+    description: 'Stă în picioare fără sprijin scurt, face pași singur sau ținut de mână; greutate ~triplă și lungime cu ~50% peste cea de la naștere.',
+    tips: ['Pantofi moi/flexibili; mers desculț în casă pe suprafețe sigure pentru echilibru.']
+  },
+  {
+    id: 'mf_rm_12',
+    category: 'motor-fine',
+    ageMonths: 12,
+    title: 'Prindere vârf degetelor',
+    description: 'Apucă cu vârfurile degetelor, lovește două jucării între ele și le mută între mâini.',
+    tips: ['Oferă piese mici dar sigure (fără risc de înghițire) pentru mutat între mâini.']
+  },
 
-  // 0-3 months - Motor Fine
-  { id: 'mf_0_1', category: 'motor-fine', ageMonths: 0, title: 'Grijă involuntară', description: 'Strânge degetele involuntar', tips: ['Reflex palmar'] },
-  { id: 'mf_0_2', category: 'motor-fine', ageMonths: 1, title: 'Urmărește obiecte', description: 'Urmărește cu privirea obiecte în mișcare', tips: ['Vision se dezvoltă'] },
-  { id: 'mf_0_3', category: 'motor-fine', ageMonths: 2, title: 'Ține obiecte scurt', description: 'Poate ține scurt timp un obiect pus în mână', tips: ['Grip voluntar se dezvoltă'] },
-  { id: 'mf_0_4', category: 'motor-fine', ageMonths: 3, title: 'Deschide și închide mâinile', description: 'Deschide și închide voluntar mâinile', tips: ['Control crescut'] },
+  // Regina Maria inspirat 12-36 luni (sinteză pe intervale)
+  {
+    id: 'mg_rm_15',
+    category: 'motor-gross',
+    ageMonths: 15,
+    title: 'Mers independent și trepte cu sprijin',
+    description: 'Merge singur, se ridică în picioare fără ajutor, urcă 1-2 trepte cu sprijin.',
+    tips: ['Folosește balustradă/jucării de împins; protejează colțurile și scările.']
+  },
+  {
+    id: 'mg_rm_18',
+    category: 'motor-gross',
+    ageMonths: 18,
+    title: 'Alergare începută și împinge/tractează',
+    description: 'Alergarea devine vizibilă; împinge sau trage jucării pe roți, se cațără pe mobilier jos.',
+    tips: ['Oferă trasee sigure pentru împins/tras; evită mobilierul instabil pentru cățărat.']
+  },
+  {
+    id: 'mg_rm_21',
+    category: 'motor-gross',
+    ageMonths: 21,
+    title: 'Trepte cu balustradă și șut la minge',
+    description: 'Urcă/coboară trepte cu balustradă, dă cu piciorul în minge, mai mult control în cățărare.',
+    tips: ['Exersează trepte cu sprijin; jocuri cu minge ușoară pentru coordonare.']
+  },
+  {
+    id: 'mg_rm_24',
+    category: 'motor-gross',
+    ageMonths: 24,
+    title: 'Alergare stabilă și sărit pe loc',
+    description: 'Aleargă mai stabil, sare cu ambele picioare pe loc, lovește mingea cu mai mult control.',
+    tips: ['Jocuri de sărit pe linie/marcaje; mingii moi pentru șuturi.']
+  },
+  {
+    id: 'mg_rm_27',
+    category: 'motor-gross',
+    ageMonths: 27,
+    title: 'Trepte picior cu picior',
+    description: 'Urcă/coboară trepte punând câte un picior pe fiecare treaptă (cu/fără sprijin).',
+    tips: ['Exersează pe trepte joase; ține mâna sau balustrada pentru siguranță.']
+  },
+  {
+    id: 'mg_rm_30',
+    category: 'motor-gross',
+    ageMonths: 30,
+    title: 'Sărituri scurte și lovit în mers',
+    description: 'Sare de pe o treaptă mică, lovește mingea în mers, echilibru tot mai bun.',
+    tips: ['Saltele/jocuri de hop; curse scurte cu șut la minge.']
+  },
+  {
+    id: 'mg_rm_33',
+    category: 'motor-gross',
+    ageMonths: 33,
+    title: 'Pedalează tricicleta (început)',
+    description: 'Încearcă/pedalează pe tricicletă cu ajutor, coordonare mai bună.',
+    tips: ['Tricicletă cu ghidon stabil; împinge ușor la start până prinde pedalatul.']
+  },
+  {
+    id: 'mg_rm_36',
+    category: 'motor-gross',
+    ageMonths: 36,
+    title: 'Sare și stă pe un picior scurt',
+    description: 'Sare pe ambele picioare la distanță scurtă, stă câteva secunde pe un picior.',
+    tips: ['Jocuri de echilibru pe o linie; sărituri pe marcaje tip „șotron”.']
+  },
 
-  // 0-3 months - Language
-  { id: 'lang_0_1', category: 'language', ageMonths: 0, title: 'Plânsul comunicativ', description: 'Plânsul ca formă de comunicare', tips: ['Instinctiv'] },
-  { id: 'lang_0_2', category: 'language', ageMonths: 1, title: 'Sunete vocale', description: 'Emite sunete vocale (cooing)', tips: ['Primele vocalizări'] },
-  { id: 'lang_0_3', category: 'language', ageMonths: 2, title: 'Răspunde la sunete', description: 'Se oprește și ascultă sunete', tips: ['Răspuns auditiv'] },
-  { id: 'lang_0_4', category: 'language', ageMonths: 3, title: 'Vorbește în bule', description: 'Face sunete de "bule" și "gla gla"', tips: ['Babbling începe'] },
+  {
+    id: 'mf_rm_15',
+    category: 'motor-fine',
+    ageMonths: 15,
+    title: 'Pune și scoate obiecte',
+    description: 'Pune și scoate obiecte din cutii, răstoarnă, începe să folosească lingura cu mici vărsări.',
+    tips: ['Cutii cu capace mari, joc de umplere/golire; lingură cu bol adânc.']
+  },
+  {
+    id: 'mf_rm_18',
+    category: 'motor-fine',
+    ageMonths: 18,
+    title: 'Turn 3-4 cuburi și capace',
+    description: 'Construiește turn de 3-4 cuburi, deschide/închide capace, folosește lingura mai curat.',
+    tips: ['Cuburi moi/lemn ușor; borcane cu capace simple de închis/deschis.']
+  },
+  {
+    id: 'mf_rm_21',
+    category: 'motor-fine',
+    ageMonths: 21,
+    title: 'Linii simple și transfer recipiente',
+    description: 'Desenează linii simple, mută obiecte între recipiente, coordonare mai precisă.',
+    tips: ['Creioane groase; jocuri de transfer cu boabe mari/figuri sigure.']
+  },
+  {
+    id: 'mf_rm_24',
+    category: 'motor-fine',
+    ageMonths: 24,
+    title: 'Turn 5-6 cuburi și forme simple',
+    description: 'Construiește turn 5-6 cuburi, potrivește forme simple, răsfoiește pagini una câte una.',
+    tips: ['Jocuri de sortat forme; cărți cartonate pentru răsfoit singur.']
+  },
+  {
+    id: 'mf_rm_27',
+    category: 'motor-fine',
+    ageMonths: 27,
+    title: 'Linii verticale/orizontale și furculiță',
+    description: 'Imită linii verticale/orizontale, folosește furculița, mărgele mari pe șnur scurt.',
+    tips: ['Hârtie fixată și creioane scurte; mărgele mari/șnur gros sub supraveghere.']
+  },
+  {
+    id: 'mf_rm_30',
+    category: 'motor-fine',
+    ageMonths: 30,
+    title: 'Puzzle simplu și turn 6+',
+    description: 'Puzzle 3-6 piese, turn mai înalt, controlează mai bine uneltele de masă.',
+    tips: ['Puzzle cu piese mari/ghidaje; tacâmuri ușoare pentru exersat.']
+  },
+  {
+    id: 'mf_rm_33',
+    category: 'motor-fine',
+    ageMonths: 33,
+    title: 'Cercuri imitate și foarfecă sigură',
+    description: 'Imită cercuri, decupează grosier cu foarfecă de siguranță, coordonare bimanuală mai bună.',
+    tips: ['Foarfecă cu vârf rotunjit; hârtie subțire ușor de tăiat.']
+  },
+  {
+    id: 'mf_rm_36',
+    category: 'motor-fine',
+    ageMonths: 36,
+    title: 'Prindere corectă de creion',
+    description: 'Ține creionul mai corect, face puzzle-uri simple și manevrează piese mici cu precizie.',
+    tips: ['Creioane triunghiulare scurte; puzzle-uri cu piese mici sub supraveghere.']
+  },
 
-  // 0-3 months - Social Cognitive
-  { id: 'sc_0_1', category: 'social-cognitive', ageMonths: 0, title: 'Contactul inițial', description: 'Contactul ochilor incipient', tips: ['Se dezvoltă treptat'] },
-  { id: 'sc_0_2', category: 'social-cognitive', ageMonths: 1, title: 'Zâmbetul reflex', description: 'Zâmbet involuntar', tips: ['Reflex la naștere'] },
-  { id: 'sc_0_3', category: 'social-cognitive', ageMonths: 2, title: 'Zâmbet social', description: 'Zâmbește în răspuns la zâmbete', tips: ['Dezvoltare socială'] },
-  { id: 'sc_0_4', category: 'social-cognitive', ageMonths: 3, title: 'Urmărește fețe', description: 'Urmărește și se concentrează pe fețe', tips: ['Interes în oameni'] },
+  {
+    id: 'lang_rm_15',
+    category: 'language',
+    ageMonths: 15,
+    title: 'Primele 3-5 cuvinte',
+    description: 'Folosește 3-5 cuvinte cu sens, arată la cerere obiecte familiare, înțelege comenzi simple.',
+    tips: ['Vorbește simplu și repetat; numește obiectele când le oferi.']
+  },
+  {
+    id: 'lang_rm_18',
+    category: 'language',
+    ageMonths: 18,
+    title: '10-20 cuvinte și gesturi',
+    description: 'Extinde vocabularul, combină gesturi cu cuvinte, folosește „nu”/„da” intențional.',
+    tips: ['Citește zilnic cărți scurte; oferă alegeri cu 2 opțiuni pentru a răspunde verbal.']
+  },
+  {
+    id: 'lang_rm_21',
+    category: 'language',
+    ageMonths: 21,
+    title: 'Combinații de 2 cuvinte',
+    description: '20-50 cuvinte, combină 2 cuvinte („mama apa”), denumește obiecte familiare.',
+    tips: ['Modelează fraze de 2 cuvinte („vrei apă”); întreabă „ce este?” arătând obiecte.']
+  },
+  {
+    id: 'lang_rm_24',
+    category: 'language',
+    ageMonths: 24,
+    title: 'Propoziții scurte și pronume',
+    description: 'Propoziții de 2-3 cuvinte, întrebări simple „ce e asta?”, folosește eu/tu.',
+    tips: ['Extinde răspunsurile copilului („da, mașină roșie”); numește acțiuni zilnice.']
+  },
+  {
+    id: 'lang_rm_27',
+    category: 'language',
+    ageMonths: 27,
+    title: 'Vocabular în expansiune',
+    description: '50-200 cuvinte, propoziții mai clare, începe pluralul și verbe la prezent, urmează comenzi în 2 pași.',
+    tips: ['Dă instrucțiuni în doi pași; repetă corect, nu critica pronunția.']
+  },
+  {
+    id: 'lang_rm_30',
+    category: 'language',
+    ageMonths: 30,
+    title: 'Fraze mai lungi',
+    description: 'Fraze de 3 cuvinte, povestește foarte scurt ce a făcut, inteligibilitate în creștere.',
+    tips: ['Pune întrebări deschise („ce ai făcut?”); încurajează povestirea de imagini.']
+  },
+  {
+    id: 'lang_rm_33',
+    category: 'language',
+    ageMonths: 33,
+    title: 'Întrebări „de ce”',
+    description: 'Pune „de ce?”, fraze de 3-4 cuvinte, povestește scurt evenimente.',
+    tips: ['Răspunde simplu și concret la „de ce”; folosește cărți cu povești scurte.']
+  },
+  {
+    id: 'lang_rm_36',
+    category: 'language',
+    ageMonths: 36,
+    title: 'Povești scurte inteligibile',
+    description: 'Relatează scurt activități, inteligibil >75% pentru străini, folosește propoziții de 4+ cuvinte.',
+    tips: ['Încurajează povestiri zilnice („ce ai făcut azi?”); corectează bland prin reformulare.']
+  },
 
-  // 4-6 months - Motor Gross
-  { id: 'mg_4_1', category: 'motor-gross', ageMonths: 4, title: 'Rasturnare - spate la lateral', description: 'Se rotește de pe spate pe lateral', tips: ['Creștere forță'] },
-  { id: 'mg_4_2', category: 'motor-gross', ageMonths: 5, title: 'Stă pe spate fără sprijin', description: 'Stă pe spate fără ajutor', tips: ['Control trunchiului'] },
-  { id: 'mg_4_3', category: 'motor-gross', ageMonths: 6, title: 'Rasturnare bidirecțională', description: 'Se rasturnă într-ambele direcții', tips: ['Îndemânare din ce în ce mai mare'] },
-
-  // 4-6 months - Motor Fine
-  { id: 'mf_4_1', category: 'motor-fine', ageMonths: 4, title: 'Prinde obiectele în mână', description: 'Prinde cu o mână obiecte oferite', tips: ['Grasp voluntar'] },
-  { id: 'mf_4_2', category: 'motor-fine', ageMonths: 5, title: 'Trece obiecte mână la mână', description: 'Ia obiecte cu ambele mâini și le trece', tips: ['Coordonare bilaterală'] },
-  { id: 'mf_4_3', category: 'motor-fine', ageMonths: 6, title: 'Ia obiecte cu degetele', description: 'Ia obiecte usando degetele', tips: ['Pincer grip incipient'] },
-
-  // 4-6 months - Language
-  { id: 'lang_4_1', category: 'language', ageMonths: 4, title: 'Bubuituri repetate', description: 'Bubuituri și cooing repetate', tips: ['Babbling continuă'] },
-  { id: 'lang_4_2', category: 'language', ageMonths: 5, title: 'Vorbește silvelor', description: 'Vorbește silvele (ba ba ba)', tips: ['Combinații de sunete'] },
-  { id: 'lang_4_3', category: 'language', ageMonths: 6, title: 'Răspunde la nume', description: 'Se răsuceește când aude numele', tips: ['Recunoaștere numelui'] },
-
-  // 4-6 months - Social Cognitive
-  { id: 'sc_4_1', category: 'social-cognitive', ageMonths: 4, title: 'Recunoaște părinți', description: 'Recunoaște și răspunde diferit părinților', tips: ['Atașament crescut'] },
-  { id: 'sc_4_2', category: 'social-cognitive', ageMonths: 5, title: 'Joacă cu obiecte', description: 'Manipulează și explorează obiecte', tips: ['Curiozitate crescută'] },
-  { id: 'sc_4_3', category: 'social-cognitive', ageMonths: 6, title: 'Anxietate de străini', description: 'Poate fi timid în fața străinilor', tips: ['Normal la această vârstă'] },
-
-  // 7-9 months - Motor Gross
-  { id: 'mg_7_1', category: 'motor-gross', ageMonths: 7, title: 'Târâie pe burtă', description: 'Se târâie pe burtă folosind brațele', tips: ['Târâire începe'] },
-  { id: 'mg_7_2', category: 'motor-gross', ageMonths: 8, title: 'Stă în șezut', description: 'Stă singur în șezut pentru scurt timp', tips: ['Prea mult timp fără sprijin'] },
-  { id: 'mg_7_3', category: 'motor-gross', ageMonths: 9, title: 'Se târâie pe patru', description: 'Târâie pe patru membri', tips: ['Mobilitate crescută'] },
-
-  // 7-9 months - Motor Fine
-  { id: 'mf_7_1', category: 'motor-fine', ageMonths: 7, title: 'Apucă cu degetul arătător', description: 'Pune degetul arătător în obiecte mici', tips: ['Curiositate'] },
-  { id: 'mf_7_2', category: 'motor-fine', ageMonths: 8, title: 'Pincer grip', description: 'Ia obiecte mici cu degetele', tips: ['Dezvoltare motorie fină'] },
-  { id: 'mf_7_3', category: 'motor-fine', ageMonths: 9, title: 'Ia și dă obiecte', description: 'Poate lua și da obiecte la cerere', tips: ['Cooperare crescută'] },
-
-  // 7-9 months - Language
-  { id: 'lang_7_1', category: 'language', ageMonths: 7, title: 'Vorbește consoane duble', description: 'Cuvinte cu consoane duble (ma-ma)', tips: ['Babbling avansat'] },
-  { id: 'lang_7_2', category: 'language', ageMonths: 8, title: 'Primii cuvinte', description: 'Înțelege cuvinte simple ca "nu"', tips: ['Înțelegere crește'] },
-  { id: 'lang_7_3', category: 'language', ageMonths: 9, title: 'Spune "mama" și "tata"', description: 'Spune aceste cuvinte (chiar dacă neintențional)', tips: ['Limbaj se dezvoltă'] },
-
-  // 7-9 months - Social Cognitive
-  { id: 'sc_7_1', category: 'social-cognitive', ageMonths: 7, title: 'Joacă cu părinți', description: 'Joacă și interacționează cu părinți', tips: ['Atașament puternic'] },
-  { id: 'sc_7_2', category: 'social-cognitive', ageMonths: 8, title: 'Imită gesturi', description: 'Imită plausul și alte gesturi', tips: ['Învățare prin imitație'] },
-  { id: 'sc_7_3', category: 'social-cognitive', ageMonths: 9, title: 'Anxietate de separare', description: 'Plânge când și pleacă părinții', tips: ['Normal și sănătos'] },
-
-  // 10-12 months - Motor Gross
-  { id: 'mg_10_1', category: 'motor-gross', ageMonths: 10, title: 'Stă singur fără sprijin', description: 'Se ține pe verticală cu mici echilibre', tips: ['Pregătire pentru mers'] },
-  { id: 'mg_10_2', category: 'motor-gross', ageMonths: 11, title: 'Stă și în picior cu sprijin', description: 'Stă în picior ținând ceva', tips: ['Forță în picioare'] },
-  { id: 'mg_10_3', category: 'motor-gross', ageMonths: 12, title: 'Primii pași', description: 'Face primii pași cu ajutor sau independent', tips: ['Milestone major'] },
-
-  // 10-12 months - Motor Fine
-  { id: 'mf_10_1', category: 'motor-fine', ageMonths: 10, title: 'Apasă butoane', description: 'Apasă butoane și obiecte', tips: ['Forță crescută'] },
-  { id: 'mf_10_2', category: 'motor-fine', ageMonths: 11, title: 'Răstoarn cărți', description: 'Răstoarnă cărți și obiecte intențional', tips: ['Explorator'] },
-  { id: 'mf_10_3', category: 'motor-fine', ageMonths: 12, title: 'Pune în și ia din containere', description: 'Pune și scoate obiecte din cutii', tips: ['Concepte spațiale'] },
-
-  // 10-12 months - Language
-  { id: 'lang_10_1', category: 'language', ageMonths: 10, title: 'Spune cuvinte', description: 'Spune 1-2 cuvinte în afară de mama/tata', tips: ['Vocabular se dezvoltă'] },
-  { id: 'lang_10_2', category: 'language', ageMonths: 11, title: 'Înțelege comenzi simple', description: 'Înțelege "Da" și "Nu"', tips: ['Obediență incepe'] },
-  { id: 'lang_10_3', category: 'language', ageMonths: 12, title: 'Vocabular de 3-5 cuvinte', description: 'Cunoaște și spune 3-5 cuvinte', tips: ['Limbaj se accelerează'] },
-
-  // 10-12 months - Social Cognitive
-  { id: 'sc_10_1', category: 'social-cognitive', ageMonths: 10, title: 'Joacă pe deasupra', description: 'Joacă "coo-coo" și alte jocuri', tips: ['Inteligență socială'] },
-  { id: 'sc_10_2', category: 'social-cognitive', ageMonths: 11, title: 'Demonstrează afecțiune', description: 'Dă îmbrățișări și sărutări', tips: ['Emoții exprimate'] },
-  { id: 'sc_10_3', category: 'social-cognitive', ageMonths: 12, title: 'Interes în alți copii', description: 'Se interesează de alți copii', tips: ['Socialitate crește'] },
-
-  // 13-18 months
-  { id: 'mg_13_1', category: 'motor-gross', ageMonths: 13, title: 'Merge încet cu sprijin', description: 'Merge ținând ceva', tips: ['Dezvoltare în curs'] },
-  { id: 'mg_13_2', category: 'motor-gross', ageMonths: 15, title: 'Merge independent', description: 'Merge singur fără sprijin', tips: ['Milestone major'] },
-  { id: 'mg_13_3', category: 'motor-gross', ageMonths: 18, title: 'Merge și se întinde', description: 'Merge și încearcă să se curveze', tips: ['Creștere echilibru'] },
-
-  { id: 'mf_13_1', category: 'motor-fine', ageMonths: 13, title: 'Folosește pincer grip', description: 'Folosește pincer grip pentru obiecte mici', tips: ['Dexteritate crescută'] },
-  { id: 'mf_13_2', category: 'motor-fine', ageMonths: 15, title: 'Ține creion și desenează', description: 'Ține creion și desenează pe hârtie', tips: ['Creativitate'] },
-  { id: 'mf_13_3', category: 'motor-fine', ageMonths: 18, title: 'Construiește turnuri cu cuburi', description: 'Stivuiește 2-3 cuburi', tips: ['Concepte spațiale'] },
-
-  { id: 'lang_13_1', category: 'language', ageMonths: 13, title: 'Vocabular de 4-6 cuvinte', description: 'Spune 4-6 cuvinte', tips: ['Limbaj în creștere'] },
-  { id: 'lang_13_2', category: 'language', ageMonths: 15, title: 'Arată obiecte când spui numele', description: 'Înțelege și arată obiecte', tips: ['Înțelegere crește'] },
-  { id: 'lang_13_3', category: 'language', ageMonths: 18, title: 'Spune 10-20 cuvinte', description: 'Vocabular în creștere rapidă', tips: ['Explozie de limbaj'] },
-
-  { id: 'sc_13_1', category: 'social-cognitive', ageMonths: 13, title: 'Imită activități adulți', description: 'Pretinde să bea și să mănânce', tips: ['Joc imaginativ incepe'] },
-  { id: 'sc_13_2', category: 'social-cognitive', ageMonths: 15, title: 'Arată obiecte cu entuziasm', description: 'Arată lucruri interesante', tips: ['Partajare de experiențe'] },
-  { id: 'sc_13_3', category: 'social-cognitive', ageMonths: 18, title: 'Asistență cu sarcinile zilei', description: 'Ajută la îmbrăcare, spălare', tips: ['Cooperare crescută'] },
-
-  // 19-24 months
-  { id: 'mg_19_1', category: 'motor-gross', ageMonths: 19, title: 'Merge și fuge incepator', description: 'Merge și încearcă să fugă', tips: ['Viteză crește'] },
-  { id: 'mg_19_2', category: 'motor-gross', ageMonths: 21, title: 'Urcă scări cu ajutor', description: 'Urca trepte ținând mâna', tips: ['Curaj crește'] },
-  { id: 'mg_19_3', category: 'motor-gross', ageMonths: 24, title: 'Sare cu ambele picioare', description: 'Incearcă să sară', tips: ['Control motor avansat'] },
-
-  { id: 'mf_19_1', category: 'motor-fine', ageMonths: 19, title: 'Sorteaza piesele puzzle', description: 'Sorteaza obiecte în forme', tips: ['Gândire logică'] },
-  { id: 'mf_19_2', category: 'motor-fine', ageMonths: 21, title: 'Mânânc singur cu lingură', description: 'Ține lingură și mănâncă', tips: ['Independență crește'] },
-  { id: 'mf_19_3', category: 'motor-fine', ageMonths: 24, title: 'Scrie linii și cercuri', description: 'Desenează linii și cercuri simple', tips: ['Pre-scris'] },
-
-  { id: 'lang_19_1', category: 'language', ageMonths: 19, title: 'Spune 20-50 cuvinte', description: 'Vocabular în creștere rapidă', tips: ['Limbaj se accelerează'] },
-  { id: 'lang_19_2', category: 'language', ageMonths: 21, title: 'Propoziții cu 2 cuvinte', description: 'Spune fraze de 2 cuvinte (papă gata)', tips: ['Gramatică incepe'] },
-  { id: 'lang_19_3', category: 'language', ageMonths: 24, title: 'Spune 50-100 cuvinte', description: 'Vocabular semnificativ crește', tips: ['Comunicare mai bună'] },
-
-  { id: 'sc_19_1', category: 'social-cognitive', ageMonths: 19, title: 'Joacă lângă copii', description: 'Joacă în apropiere dar nu în interacțiune', tips: ['Joc paralel'] },
-  { id: 'sc_19_2', category: 'social-cognitive', ageMonths: 21, title: 'Arată emoții și drăgi', description: 'Demonstrează drăgi și frustrare', tips: ['Control emoțional incipient'] },
-  { id: 'sc_19_3', category: 'social-cognitive', ageMonths: 24, title: 'Recunoaște sine în oglindă', description: 'Arată recunoașterea de sine', tips: ['Conștiință de sine'] },
-
-  // 25-30 months
-  { id: 'mg_25_1', category: 'motor-gross', ageMonths: 25, title: 'Stă pe un picior', description: 'Stă pe un picior scurt timp', tips: ['Echilibru excelent'] },
-  { id: 'mg_25_2', category: 'motor-gross', ageMonths: 27, title: 'Sare pe ambele picioare', description: 'Sare cu control', tips: ['Putere și control'] },
-  { id: 'mg_25_3', category: 'motor-gross', ageMonths: 30, title: 'Merge în spate', description: 'Merge în spate cu ușă', tips: ['Orientare spațială avansată'] },
-
-  { id: 'mf_25_1', category: 'motor-fine', ageMonths: 25, title: 'Construiește turnuri de 4-6 cuburi', description: 'Stivuiește cuburi mai stabil', tips: ['Precizie crește'] },
-  { id: 'mf_25_2', category: 'motor-fine', ageMonths: 27, title: 'Copia linii verticale', description: 'Copia linii desenate', tips: ['Pre-scris avansat'] },
-  { id: 'mf_25_3', category: 'motor-fine', ageMonths: 30, title: 'Folosește furculiță și cuțit de jucărie', description: 'Mănâncă cu unelte multiple', tips: ['Independență crescută'] },
-
-  { id: 'lang_25_1', category: 'language', ageMonths: 25, title: 'Spune 100-200 cuvinte', description: 'Vocabular semnificativ', tips: ['Expunere cuvinte'] },
-  { id: 'lang_25_2', category: 'language', ageMonths: 27, title: 'Propoziții cu 2-3 cuvinte', description: 'Structuri de propoziții simple', tips: ['Gramatică se dezvoltă'] },
-  { id: 'lang_25_3', category: 'language', ageMonths: 30, title: 'Înțelege pronume simple', description: 'Înțelege eu, tu, el', tips: ['Abstracție incepe'] },
-
-  { id: 'sc_25_1', category: 'social-cognitive', ageMonths: 25, title: 'Joacă corect cu jucării', description: 'Folosește jucăriile cum trebuie', tips: ['Înțelegere funcțională'] },
-  { id: 'sc_25_2', category: 'social-cognitive', ageMonths: 27, title: 'Ascultă cu atenție povești', description: 'Se concentrează pe povești', tips: ['Atenție crește'] },
-  { id: 'sc_25_3', category: 'social-cognitive', ageMonths: 30, title: 'Joacă jocuri interactive', description: 'Joacă jocuri cu reguli simple', tips: ['Joc social crește'] },
-
-  // 31-36 months
-  { id: 'mg_31_1', category: 'motor-gross', ageMonths: 31, title: 'Urcă și coboară scări singur', description: 'Navigheaza scările cu ușă', tips: ['Încredere în mișcare'] },
-  { id: 'mg_31_2', category: 'motor-gross', ageMonths: 33, title: 'Merge pe triciclu', description: 'Pedalează pe triciclu cu ajutor', tips: ['Coordonare avansată'] },
-  { id: 'mg_31_3', category: 'motor-gross', ageMonths: 36, title: 'Fuge ușor, nu cade des', description: 'Mișcări motoare foarte bune', tips: ['Controlul se perfecționează'] },
-
-  { id: 'mf_31_1', category: 'motor-fine', ageMonths: 31, title: 'Copia cercuri și cruci', description: 'Copia forme simple', tips: ['Pre-scris avansat'] },
-  { id: 'mf_31_2', category: 'motor-fine', ageMonths: 33, title: 'Puzzle cu piese mai mici', description: 'Face puzzle cu 4-6 piese', tips: ['Problem solving'] },
-  { id: 'mf_31_3', category: 'motor-fine', ageMonths: 36, title: 'Ține creion cum trebuie', description: 'Grip maturing pentru scris', tips: ['Pregătire pentru scris'] },
-
-  { id: 'lang_31_1', category: 'language', ageMonths: 31, title: 'Spune 200-300 cuvinte', description: 'Vocabular vorbitor fluent', tips: ['Expunere continuă'] },
-  { id: 'lang_31_2', category: 'language', ageMonths: 33, title: 'Propoziții cu 3-4 cuvinte', description: 'Fraze mai complexe', tips: ['Gramatică mai bună'] },
-  { id: 'lang_31_3', category: 'language', ageMonths: 36, title: 'Încearcă cântece și ritmuri', description: 'Repetă versuri și melodii', tips: ['Memorie și limbaj'] },
-
-  { id: 'sc_31_1', category: 'social-cognitive', ageMonths: 31, title: 'Pune întrebări "de ce"', description: 'Curiozitate expandată', tips: ['Gândire analitică'] },
-  { id: 'sc_31_2', category: 'social-cognitive', ageMonths: 33, title: 'Joacă imaginativ deschis', description: 'Pretinde și creează povești', tips: ['Creativitate avansat'] },
-  { id: 'sc_31_3', category: 'social-cognitive', ageMonths: 36, title: 'Recunoaște emoții în alții', description: 'Înțelege și răspunde la emoții', tips: ['Empatie incepe'] }
+  {
+    id: 'sc_rm_15',
+    category: 'social-cognitive',
+    ageMonths: 15,
+    title: 'Salută și imită gesturi',
+    description: 'Face „pa”, salută, imită gesturi simple, joacă umplu/golesc.',
+    tips: ['Încurajează salutul și „pa” în rutină; jocuri de umplere/golire supravegheată.']
+  },
+  {
+    id: 'sc_rm_18',
+    category: 'social-cognitive',
+    ageMonths: 18,
+    title: 'Imită activități casnice',
+    description: 'Aduce obiecte la cerere, imită activități casnice, joacă dă-și-ia.',
+    tips: ['Include-l în rutine simple (șters masă, pus jucării); laudă imitația.']
+  },
+  {
+    id: 'sc_rm_21',
+    category: 'social-cognitive',
+    ageMonths: 21,
+    title: 'Joc paralel și rol simplu',
+    description: 'Joacă paralel lângă copii, imită acțiuni cu păpuși/figurine, recunoaște părți ale corpului.',
+    tips: ['Numește părțile corpului; joacă „hrănește păpușa” pentru roluri simple.']
+  },
+  {
+    id: 'sc_rm_24',
+    category: 'social-cognitive',
+    ageMonths: 24,
+    title: 'Joc simbolic simplu',
+    description: 'Hrănește păpușa, așteaptă scurt la rând, arată interesul pentru obiecte/activități.',
+    tips: ['Exersează așteptarea cu minute scurte; jocuri de rol cu obiecte reale mici.']
+  },
+  {
+    id: 'sc_rm_27',
+    category: 'social-cognitive',
+    ageMonths: 27,
+    title: 'Joc imaginativ mai bogat',
+    description: 'Urmează rutine simple, identifică emoții de bază (fericit/trist), joc imaginativ mai elaborat.',
+    tips: ['Denumește emoții în contexte zilnice; oferă recuzită simplă pentru joc de rol.']
+  },
+  {
+    id: 'sc_rm_30',
+    category: 'social-cognitive',
+    ageMonths: 30,
+    title: 'Împarte și respectă reguli simple',
+    description: 'Tolerează mai bine împărțirea jucăriilor, urmează reguli simple de joc.',
+    tips: ['Introduce jocuri cu reguli clare și scurte; modeleză împărțirea și laudă cooperarea.']
+  },
+  {
+    id: 'sc_rm_33',
+    category: 'social-cognitive',
+    ageMonths: 33,
+    title: 'Cooperare scurtă',
+    description: 'Joc cooperativ scurt, inventează scenarii, acceptă pe roluri simple.',
+    tips: ['Jocuri de echipă foarte scurte; schimbă rolurile (doctor/pacient) pentru flexibilitate.']
+  },
+  {
+    id: 'sc_rm_36',
+    category: 'social-cognitive',
+    ageMonths: 36,
+    title: 'Reguli și empatie incipientă',
+    description: 'Înțelege reguli de bază, recunoaște emoții la alții, participă mai mult în jocuri cu reguli.',
+    tips: ['Discută reguli înainte de joc; întreabă „cum crezi că se simte?” pentru a exersa empatia.']
+  }
 ];
 
 export const DEVELOPMENT_PRODUCTS: DevelopmentProduct[] = [

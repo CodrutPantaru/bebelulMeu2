@@ -1,1 +1,130 @@
-/* Styles now come from shared utilities in src/styles.css */
+.info-tile {
+	border-radius: 16px;
+	border: 1px solid rgba(16, 185, 129, 0.15);
+	background: rgba(255, 255, 255, 0.7);
+	padding: 12px 16px;
+	box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+	backdrop-filter: blur(6px);
+}
+
+.info-label {
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	font-weight: 900;
+	color: #94a3b8; /* slate-400 */
+}
+
+.info-value {
+	font-size: 1rem;
+	font-weight: 700;
+	color: #1f2937; /* slate-800 */
+}
+
+.chip-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	border-radius: 999px;
+	border: 1px solid #e2e8f0; /* slate-200 */
+	background: rgba(255, 255, 255, 0.8);
+	padding: 8px 12px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #334155; /* slate-700 */
+	box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+	transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.chip-button:hover {
+	border-color: rgba(16, 185, 129, 0.35);
+	color: #047857; /* emerald-700 */
+	background-color: rgba(16, 185, 129, 0.08);
+}
+
+.chip-button:active {
+	transform: scale(0.97);
+}
+
+.chip-primary {
+	border-color: rgba(16, 185, 129, 0.45);
+	background: #059669; /* emerald-600 */
+	color: #fff;
+	box-shadow: 0 8px 18px rgba(16, 185, 129, 0.2);
+}
+
+.chip-primary:hover {
+	background: #047857; /* emerald-700 */
+	color: #fff;
+}
+
+.chip-ghost {
+	border-color: rgba(251, 191, 36, 0.45); /* amber-400-ish */
+	background: rgba(254, 243, 199, 0.8); /* amber-100 */
+	color: #92400e; /* amber-800 */
+}
+
+.chip-ghost:hover {
+	background: rgba(252, 211, 77, 0.9); /* amber-300-ish */
+}
+
+.diaper-card {
+	border-radius: 24px;
+	border: 1px solid rgba(16, 185, 129, 0.2);
+	background: #ffffff;
+	box-shadow: 0 18px 40px rgba(16, 185, 129, 0.18);
+	backdrop-filter: blur(2px);
+	isolation: isolate;
+}
+
+.diaper-card .card-overlay {
+	background: linear-gradient(135deg, rgba(236, 253, 245, 0.9), rgba(255, 255, 255, 0.95), rgba(209, 250, 229, 0.7));
+	pointer-events: none;
+}
+
+.diaper-card.card-critical {
+	border-color: rgba(248, 113, 113, 0.4);
+	box-shadow: 0 18px 42px rgba(248, 113, 113, 0.22);
+}
+
+.diaper-card.card-critical .card-overlay {
+	background: linear-gradient(135deg, rgba(254, 242, 242, 0.95), rgba(255, 255, 255, 0.95), rgba(254, 215, 215, 0.9));
+}
+
+.diaper-card.card-low {
+	border-color: rgba(250, 204, 21, 0.35);
+	box-shadow: 0 18px 38px rgba(250, 204, 21, 0.18);
+}
+
+.diaper-card.card-low .card-overlay {
+	background: linear-gradient(135deg, rgba(255, 251, 235, 0.95), rgba(255, 255, 255, 0.95), rgba(254, 243, 199, 0.9));
+}
+
+.diaper-card.card-ok {
+	border-color: rgba(16, 185, 129, 0.2);
+	box-shadow: 0 18px 40px rgba(16, 185, 129, 0.18);
+}
+
+.diaper-card.card-ok .card-overlay {
+	background: linear-gradient(135deg, rgba(236, 253, 245, 0.9), rgba(255, 255, 255, 0.95), rgba(209, 250, 229, 0.7));
+}
+
+@media (max-width: 640px) {
+	.diaper-card {
+		border-radius: 20px;
+		box-shadow: 0 12px 26px rgba(16, 185, 129, 0.16);
+	}
+
+	.info-tile {
+		padding: 10px 12px;
+	}
+
+	.info-value {
+		font-size: 0.95rem;
+	}
+
+	.chip-button {
+		width: 100%;
+		justify-content: center;
+	}
+}

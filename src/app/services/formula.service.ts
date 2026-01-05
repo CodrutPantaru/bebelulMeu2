@@ -47,7 +47,8 @@ export class FormulaService {
       stockCount: Number(item.stockCount) || 0,
       avgDailyUsage: Number(item.avgDailyUsage) || 0,
       lastRestockDate: typeof item.lastRestockDate === 'string' ? item.lastRestockDate : new Date(item.lastRestockDate).toISOString(),
-      lastModified: typeof item.lastModified === 'string' ? item.lastModified : new Date(item.lastModified || Date.now()).toISOString()
+      lastModified: typeof item.lastModified === 'string' ? item.lastModified : new Date(item.lastModified || Date.now()).toISOString(),
+      usedBy: Array.isArray(item.usedBy) ? item.usedBy : []
     }));
   }
 
@@ -98,7 +99,12 @@ export class FormulaService {
     this.formulaSignal.update(list =>
       list.map(item =>
         item.id === lotId
-          ? { ...item, stockCount: Math.max(0, (item.stockCount || 0) - portions), lastModified: now }
+          ? { 
+              ...item, 
+              consumedPortions: (item.consumedPortions || 0) + portions,
+              stockCount: Math.max(0, (item.stockCount || 0) - portions), 
+              lastModified: now 
+            }
           : item
       )
     );
@@ -137,6 +143,67 @@ export class FormulaService {
   calculateDaysUntilRestock(stockCount: number, avgDailyUsage: number): number {
     if (!avgDailyUsage || avgDailyUsage <= 0) return Infinity;
     return Math.ceil(stockCount / avgDailyUsage);
+  }
+
+  calculateAveragePortionsPerDayFromFeedings(feedingService: any, formulaLotId: string, days: number = 7): number {
+    try {
+      const allFeedings = feedingService.allFeedings();
+      const now = new Date();
+      const startDate = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+      
+      // Filter feedings for this formula lot in the last N days
+      const relevantFeedings = allFeedings.filter((f: any) => {
+        const feedDate = new Date(f.timestamp);
+        return f.formulaLotId === formulaLotId && feedDate >= startDate && feedDate <= now;
+      });
+      
+      if (relevantFeedings.length === 0) return 0;
+      
+      // Group by day and count portions (assuming 1 portion = roughly 30ml)
+      const dayGroups: { [key: string]: number } = {};
+      relevantFeedings.forEach((f: any) => {
+        const date = new Date(f.timestamp).toISOString().split('T')[0];
+        const portions = Math.ceil((f.volumeMl || 0) / 30); // Estimate portions from ml
+        dayGroups[date] = (dayGroups[date] || 0) + portions;
+      });
+      
+      const uniqueDays = Object.keys(dayGroups).length;
+      if (uniqueDays === 0) return 0;
+      
+      const totalPortions = Object.values(dayGroups).reduce((sum, val) => sum + val, 0);
+      return Math.round(totalPortions / uniqueDays);
+    } catch (err) {
+      console.error('Error calculating average portions', err);
+      return 0;
+    }
+  }
+
+  // Assign children to a formula lot
+  assignChildrenToFormula(id: string, childIds: string[]) {
+    this.formulaSignal.update(list => list.map(item => {
+      if (item.id === id) {
+        return { ...item, usedBy: [...childIds], lastModified: new Date().toISOString() };
+      }
+      // Remove these children from other lots
+      const remaining = (item.usedBy || []).filter(cid => !childIds.includes(cid));
+      return { ...item, usedBy: remaining };
+    }));
+  }
+
+  addChildToFormula(id: string, childId: string) {
+    this.formulaSignal.update(list => list.map(item => {
+      if (item.id === id) {
+        const next = Array.from(new Set([...(item.usedBy || []), childId]));
+        return { ...item, usedBy: next, lastModified: new Date().toISOString() };
+      }
+      // Remove child from other lots
+      const remaining = (item.usedBy || []).filter(cid => cid !== childId);
+      return { ...item, usedBy: remaining };
+    }));
+  }
+
+  getActiveFormulaByChild(childId: string) {
+    return computed(() => this.formulaSignal().find(f => (f.usedBy || []).includes(childId)) ?? null);
   }
 
   setFormulaFromDrive(items: FormulaStock[]) {

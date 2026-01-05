@@ -9,6 +9,10 @@ Toate schimbările notabile ale proiectului sunt documentate în acest fișier.
 - **Asignare simplificată** - Modal elegant pentru asignarea rapidă a loturilor de scutece copiilor
 - **Alertă stoc scăzut** - Notificări automate când stocul de scutece ajunge la 20 sau mai puțin
 - **Link afiliat inteligent** - Redirectare automată către magazin când scutecele se termină
+- **Design premium pentru carduri stoc** - Carduri de scutece și lapte praf redesenate cu stil modern și elegant
+- **Status vizual prin culoare** - Cardurile își schimbă culoarea în funcție de stare (critic/roșu, scăzut/galben, ok/verde)
+- **Secțiune copii asignați** - Badge full-width cu emoji 👶 și dropdown pentru gestionarea copiilor asignați
+- **Recomandări milestone** - Adăugate sugestii practice pentru toate etapele de dezvoltare (0-36 luni)
 
 ### Îmbunătățiri funcționale
 - **Buton contextual în Landing** - Buton "Scade 1 scutec din stoc" când există lot asignat sau "Asignează un lot de scutece" când nu există
@@ -16,6 +20,21 @@ Toate schimbările notabile ale proiectului sunt documentate în acest fișier.
 - **Modal avertizare stoc epuizat** - Popup cu opțiune de cumpărare când ajungi la 0 scutece
 - **Restricție asignare unică** - Un copil poate fi asignat doar unui singur lot activ de scutece
 - **Modal "Folosit de"** - Interfață îmbunătățită pentru vizualizarea și gestionarea copiilor asignați unui lot
+- **Asignare copii lapte praf** - Modal pentru selectarea copiilor care folosesc fiecare lot de lapte praf
+- **Timeline vaccinuri** - Eliminat clopotelul de reminder pentru vaccinurile deja efectuate
+- **Calcule stoc îmbunătățite** - Afișare doar a intervalului de greutate fără etichete textuale redundante
+- **Children badge prominent** - Număr de copii afișat clar cu opțiune de gestionare rapidă
+
+### Îmbunătățiri design
+- **Gradient glass effect** - Carduri cu fundal translucid și gradient overlay pentru aspect premium
+- **Header simplificat** - Format "Brand - Greutate" fără pill-uri redundante
+- **Butoane subtile** - Acțiuni cu fundal alb și borduri colorate pentru aspect mai curat
+- **Info tiles** - Date organizate în tile-uri cu icon, label și valoare pentru claritate maximă
+- **Status integrat** - Eliminat pill-ul de status separat, culoarea cardului indică starea stocului
+- **Carduri scutece** - Design complet renovat cu status color-coding și informații organizate
+- **Carduri lapte praf** - Același stil premium ca scutecele pentru consistență vizuală
+- **Acțiuni carduri** - Butoane "Adaugă stoc" și "Șterge" cu design minimal și elegant
+- **Badge copii** - Secțiune dedicată full-width sub header pentru vizibilitate maximă
 
 ### Îmbunătățiri UX
 - **Oprire propagare evenimente** - Click pe butoane de acțiune nu mai deschide drawer-ul copilului
@@ -23,10 +42,20 @@ Toate schimbările notabile ale proiectului sunt documentate în acest fișier.
 - **Feedback vizual** - Toast messages pentru success, warning și erori
 - **Design consistent** - Toate butoanele și modalele folosesc tema vizuală a aplicației
 
+### Eliminări
+- ❌ Butoane +/- din carduri scutece - Simplificare interfață
+- ❌ Etichete mărime textuale - Păstrat doar intervalul de greutate numeric
+- ❌ Secțiuni sugestii/recomandări - Informații redundante eliminate din carduri
+- ❌ Status pill separat - Înlocuit cu culoarea cardului
+- ❌ Clopotel reminder vaccinuri efectuate - Afișat doar pentru vaccinuri viitoare
+
 ### Fixes
 - Corectată problema unde click pe "Folosește scutec" deschidea drawer-ul copilului
 - Rezolvată afișarea modalului "Folosit de" care era poziționat incorect în structura HTML
 - Corectată logica de afișare a loturilor disponibile în modalul de asignare
+- Corectată duplicarea modalului de ștergere în componenta lapte praf
+- Rezolvată problema cu proprietățile Child model în modalul de asignare
+- Corectată denumirea signal-ului assignSelection în formula component
 
 ---
 

@@ -44,6 +44,8 @@ export class FeedingComponent implements OnInit {
   form = signal({
     volumeMl: '',
     type: 'breastmilk' as FeedingType,
+    portions: 3,
+    pumpedVolume: 90,
     time: new Date().toISOString().slice(0, 16),
     notes: '',
     formulaLotId: ''
@@ -51,14 +53,34 @@ export class FeedingComponent implements OnInit {
 
   formulaLots = computed(() => this.formulaService.allFormula());
 
+  activeFormulaLot = computed(() => {
+    const child = this.activeChild();
+    if (!child) return null;
+    return this.formulaLots().find(lot => (lot.usedBy || []).includes(child.id)) ?? null;
+  });
+
   isFeedingFormValid = computed(() => {
     const volume = parseFloat(this.form().volumeMl);
-    const hasBasics = !isNaN(volume) && volume > 0 && this.form().time.trim().length > 0;
-    const isFormulaType = this.form().type === 'formula' || this.form().type === 'mixed';
-    const lots = this.formulaLots();
-    const needLot = isFormulaType && lots.length > 0;
-    const hasLot = !needLot || !!this.form().formulaLotId;
-    return hasBasics && hasLot;
+    const pumped = parseFloat(String(this.form().pumpedVolume));
+    const portions = Number(this.form().portions);
+    const hasTime = this.form().time.trim().length > 0;
+
+    if (this.form().type === 'breastmilk') {
+      return !isNaN(volume) && volume > 0 && hasTime;
+    }
+
+    if (this.form().type === 'pumped') {
+      return !isNaN(pumped) && pumped > 0 && hasTime;
+    }
+
+    if (this.form().type === 'formula') {
+      const lots = this.formulaLots();
+      const needLot = lots.length > 0;
+      const hasLot = !needLot || !!this.form().formulaLotId;
+      return portions > 0 && hasLot && hasTime;
+    }
+
+    return false;
   });
 
   get childAgeMonths(): number | null {
@@ -162,10 +184,17 @@ export class FeedingComponent implements OnInit {
   }
 
   toggleType(type: FeedingType) {
-    this.form.update(f => ({ ...f, type }));
+    this.form.update(f => {
+      const next = { ...f, type };
+      if (type === 'formula' && !next.formulaLotId) {
+        const lot = this.activeFormulaLot();
+        if (lot) next.formulaLotId = lot.id;
+      }
+      return next;
+    });
   }
 
-  updateForm(field: 'volumeMl' | 'time' | 'notes' | 'formulaLotId', value: any) {
+  updateForm(field: 'volumeMl' | 'time' | 'notes' | 'formulaLotId' | 'portions' | 'pumpedVolume', value: any) {
     this.form.update(f => ({ ...f, [field]: value }));
   }
 
@@ -177,6 +206,8 @@ export class FeedingComponent implements OnInit {
     this.form.set({
       volumeMl: '',
       type: 'breastmilk',
+      portions: 3,
+      pumpedVolume: 90,
       time: new Date().toISOString().slice(0, 16),
       notes: '',
       formulaLotId: ''
@@ -187,37 +218,56 @@ export class FeedingComponent implements OnInit {
     const child = this.activeChild();
     if (!child) return;
 
-    const volume = Number(this.form().volumeMl);
-    if (!volume || volume <= 0) return;
+    const form = this.form();
+    let volume = 0;
+    let portions = 0;
 
-    const rawDate = this.form().time ? new Date(this.form().time) : new Date();
+    if (form.type === 'breastmilk') {
+      volume = Number(form.volumeMl);
+      if (!volume || volume <= 0) return;
+    } else if (form.type === 'pumped') {
+      volume = Number(form.pumpedVolume);
+      if (!volume || volume <= 0) return;
+    } else {
+      portions = Number(form.portions);
+      if (!portions || portions <= 0) return;
+      volume = portions * 30;
+    }
+
+    const rawDate = form.time ? new Date(form.time) : new Date();
     const timestamp = isNaN(rawDate.getTime()) ? new Date() : rawDate;
 
     this.feedingService.addFeeding({
       childId: child.id,
       volumeMl: volume,
-      type: this.form().type,
+      type: form.type,
       timestamp: timestamp.toISOString(),
-      notes: this.form().notes?.trim()
+      notes: form.notes?.trim(),
+      formulaLotId: form.type === 'formula' && form.formulaLotId ? form.formulaLotId : undefined
     });
 
-    this.autoDecrementFormulaStock(volume, this.form().type, this.form().formulaLotId);
+    if (form.type === 'formula') {
+      this.autoDecrementFormulaStock(portions, form.formulaLotId);
+    }
 
     this.resetForm();
     this.modal.closeAddFeeding();
   }
 
-  private autoDecrementFormulaStock(volumeMl: number, type: FeedingType, lotId?: string) {
-    const usesFormula = type === 'formula' || type === 'mixed';
-    if (!usesFormula) return;
-    // Assume 1 măsură ~ 30 ml; mixed considerăm 50% formulă
-    const ratio = type === 'mixed' ? 0.5 : 1;
-    const estimatedScoops = Math.max(1, Math.ceil((volumeMl * ratio) / 30));
+  private autoDecrementFormulaStock(portions: number, lotId?: string) {
+    if (!portions || portions <= 0) return;
     if (lotId) {
-      this.formulaService.consumePortionsFromLot(lotId, estimatedScoops);
+      this.formulaService.consumePortionsFromLot(lotId, portions);
     } else {
-      this.formulaService.consumePortions(estimatedScoops);
+      this.formulaService.consumePortions(portions);
     }
+  }
+
+  getRemainingPortions(lot: any): number {
+    const totalPortions = lot.numberOfPackages && lot.packageGrams && lot.doseMl
+      ? Math.floor((lot.numberOfPackages * lot.packageGrams) / lot.doseMl)
+      : 0;
+    return Math.max(0, totalPortions - (lot.consumedPortions || 0));
   }
 
   pendingDeleteId = signal<string | null>(null);
