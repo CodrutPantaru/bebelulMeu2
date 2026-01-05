@@ -436,17 +436,17 @@ export class LandingComponent implements OnInit {
     const additionalMinutes = Math.max(0, totalMinutes - 10);
     const totalVolume = (firstTenMinutes * 22) + (additionalMinutes * 10);
     
-    // Mark timer as completed instead of fully resetting
-    this.breastfeedingCompleted.set(true);
-    this.breastfeedingFinalDuration.set(totalDuration);
-    this.breastfeedingFinalVolume.set(totalVolume);
-    
     // Save feeding immediately
     this.saveBreastfeedingToFeeding(totalDuration, totalVolume);
     
-    // Stop the elapsed counter and reset start time to enable buttons again
+    // Reset all breastfeeding state
     this.breastfeedingStartTime.set(null);
     this.breastfeedingElapsed.set(0);
+    this.breastfeedingCompleted.set(false);
+    this.breastfeedingFinalDuration.set(0);
+    this.breastfeedingFinalVolume.set(0);
+    this.leftBreastDuration.set(0);
+    this.rightBreastDuration.set(0);
     this.breastSide.set('left');
     localStorage.removeItem('breastfeedingState');
   }
@@ -484,11 +484,11 @@ export class LandingComponent implements OnInit {
     
     let breastInfo = '';
     if (leftMins > 0 || leftSecs > 0) {
-      breastInfo += `Stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
+      breastInfo += `Sân stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
     }
     if (rightMins > 0 || rightSecs > 0) {
       if (breastInfo) breastInfo += ' | ';
-      breastInfo += `Drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
+      breastInfo += `Sân drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
     }
     
     const notes = `Alăptare - ${breastInfo} (~${volumeMl}ml estimat)`;
@@ -698,11 +698,11 @@ export class LandingComponent implements OnInit {
       
       let breastInfo = '';
       if (leftMins > 0 || leftSecs > 0) {
-        breastInfo += `Stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
+        breastInfo += `Sân stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
       }
       if (rightMins > 0 || rightSecs > 0) {
         if (breastInfo) breastInfo += ' | ';
-        breastInfo += `Drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
+        breastInfo += `Sân drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
       }
       
       notes = `Alăptare - ${breastInfo} (~${volumeMl}ml estimat)`;
