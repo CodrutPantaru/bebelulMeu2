@@ -182,3 +182,18 @@
     {{ feedback.message }}
   </div>
 </header>
+
+<app-modal-layout
+  *ngIf="modal.modalState().errorModal"
+  [title]="modal.errorTitle()"
+  [icon]="'⚠️'"
+  [theme]="'orange'"
+  [closeLabel]="'Închide'"
+  [saveLabel]="'OK'"
+  [isSaveDisabled]="false"
+  (close)="modal.closeError()"
+  (save)="modal.closeError()">
+  <div content class="space-y-3">
+    <p class="text-slate-700 font-semibold">{{ modal.errorMessage() }}</p>
+  </div>
+</app-modal-layout>

@@ -21,12 +21,14 @@
               <div class="flex-1">
                 <div class="flex items-center gap-3 mb-2">
                   <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-orange-100 to-orange-200 text-orange-700 font-black text-base leading-none shadow-inner">
-                    <span class="text-center leading-none">{{ item.doseMl }} ml</span>
+                    <span class="text-center leading-none">{{ item.stockCount }}
+                      <small class="block text-[9px] font-extrabold text-orange-600 leading-tight">porții</small>
+                    </span>
                   </div>
                   <div>
                     <h3 class="text-xl font-bold text-slate-900">{{ item.brand }}</h3>
                     <p class="text-xs text-slate-500 font-semibold">
-                      Var {{ item.variant || '—' }} • {{ item.packageGrams || 400 }} g • Porții: {{ item.stockCount }}
+                      Var {{ item.variant || '—' }} • Cutie {{ item.packageGrams || '—' }} g • Porții rămase: {{ item.stockCount }}
                     </p>
                   </div>
                 </div>
@@ -36,7 +38,7 @@
               </div>
               <div class="text-right">
                 <p class="text-3xl font-black text-blue-600">{{ item.avgDailyUsage || '—' }}</p>
-                <p class="text-xs text-slate-400">Consum/zi</p>
+                <p class="text-xs text-slate-400">Porții (măsuri)/zi</p>
               </div>
             </div>
 
@@ -44,23 +46,23 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 p-4 bg-slate-50 rounded-xl text-sm font-bold text-slate-700">
               <div>
                 <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Zile rămase</span>
-                <p class="text-sm font-bold text-slate-700">{{ days === Infinity ? '∞' : days }}</p>
+                <p class="text-sm font-bold text-slate-700">{{ (item.avgDailyUsage || 0) > 0 ? (days === Infinity ? '—' : days) : 'Setează mese/zi' }}</p>
               </div>
               <div>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Porții rămase</span>
+                <p class="text-sm font-bold text-slate-700">{{ item.stockCount }}</p>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Gramaj porție</span>
+                <p class="text-sm font-bold text-slate-700">{{ item.doseMl || '—' }} g</p>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Țintă mese/zi</span>
+                <p class="text-sm font-bold text-slate-700">{{ item.avgDailyUsage || '—' }}</p>
+              </div>
+              <div class="md:col-span-2">
                 <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Ultima restocare</span>
                 <p class="text-sm font-bold text-slate-700">{{ item.lastRestockDate | date:'dd MMM' }}</p>
-              </div>
-              <div>
-                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Țintă ml/zi</span>
-                <p class="text-sm font-bold text-slate-700">~{{ getMlTargetPerDay(item) | number:'1.0-0' }} ml</p>
-              </div>
-              <div>
-                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Sugestie biberoane</span>
-                <p class="text-sm font-bold text-slate-700">~{{ recommendedBottlesPerDay }} / zi</p>
-              </div>
-              <div>
-                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Pachete uzuale</span>
-                <p class="text-sm font-bold text-slate-700">400 g și 800 g</p>
               </div>
               @if (item.notes) {
                 <div class="md:col-span-2">
@@ -69,6 +71,7 @@
                 </div>
               }
             </div>
+            <p class="text-[11px] md:text-xs text-slate-500 font-semibold mb-2">Porții (măsuri)/zi = câte măsuri de lapte folosești zilnic (ex: un biberon cu 3 măsuri = 3 porții). Folosim această valoare ca să estimăm zilele rămase din stoc.</p>
 
             <!-- Quick Actions -->
             <div class="space-y-2 py-3 border-t border-slate-100">
@@ -76,17 +79,18 @@
               <div class="grid grid-cols-3 gap-2">
                 <button (click)="decrementStock(item.id, 1)"
                         class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
-                  ➖ -1
+                  ➖ -1 porție
                 </button>
                 <button (click)="decrementStock(item.id, 5)"
                         class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
-                  ➖ -5
+                  ➖ -5 porții
                 </button>
                 <button (click)="incrementStock(item.id, 20)"
                         class="px-3 py-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-lg text-xs md:text-sm font-bold transition-all active:scale-95">
-                  ✅ +20
+                  ✅ +20 porții
                 </button>
               </div>
+              <p class="text-[11px] md:text-xs text-slate-500 font-semibold mt-1">Ajustează porțiile (măsuri) rămase. O porție = o măsură (~5 g). +20 adaugă 20 măsuri la stoc.</p>
               <!-- Action Row -->
               <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
                 <a [href]="getAffiliateLink(item)" target="_blank" rel="noopener"
@@ -154,14 +158,14 @@
             <div class="grid grid-cols-4 gap-2">
               <button *ngFor="let v of ['1','2','3','4']"
                       (click)="updateForm('variant', v)"
-                      [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().variant === v ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">>
+                      [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().variant === v ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
                 {{ v }}
               </button>
             </div>
           </div>
 
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Conținut cutie <span class="text-red-600">*</span></label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Gramaj cutie <span class="text-red-600">*</span></label>
             <div class="grid grid-cols-3 gap-2 mb-3">
               <button (click)="updateForm('packageOption', '400')"
                       [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().packageOption === '400' ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
@@ -185,26 +189,26 @@
             }
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum/porție (ml) <span class="text-red-600">*</span></label>
-              <input type="number" 
-                     [ngModel]="form().doseMl"
-                     (ngModelChange)="updateForm('doseMl', $event)"
-                     class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
-            </div>
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Gramaj per porție (g) <span class="text-red-600">*</span></label>
+            <input type="number" 
+                   [ngModel]="form().doseMl"
+                   (ngModelChange)="updateForm('doseMl', $event)"
+                   placeholder="Ex: 5"
+                   class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
           </div>
 
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Consum estimat / zi <span class="text-red-600">*</span></label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Țintă mese zilnică <span class="text-red-600">*</span></label>
             <input type="number" 
                    [ngModel]="form().avgDailyUsage"
                    (ngModelChange)="updateForm('avgDailyUsage', $event)"
+                   placeholder="Ex: 6"
                    class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
             <div class="mt-3 p-3 bg-orange-50 border-2 border-orange-100 rounded-lg">
               <p class="text-xs font-bold text-orange-700 mb-1">📊 Estimare cutie:</p>
-              <p class="text-sm text-orange-700">• {{ calculatedPortions }} porții (5g/porție)</p>
-              <p class="text-xs text-orange-600 mt-1">≈ {{ Math.floor(calculatedPortions / 3.5) }}-{{ Math.floor(calculatedPortions / 3) }} mese (3-4 porții/masă)</p>
+              <p class="text-sm text-orange-700">• {{ calculatedPortions }} porții (măsuri) pe cutie</p>
+              <p class="text-xs text-orange-600 mt-1">≈ {{ Math.floor(calculatedPortions / 3.5) }}-{{ Math.floor(calculatedPortions / 3) }} biberoane dacă folosești 3-4 măsuri/masă</p>
             </div>
           </div>
 

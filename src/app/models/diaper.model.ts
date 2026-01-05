@@ -11,6 +11,7 @@ export interface Diaper {
   avgDailyUsage: number; // media de scutece pe zi (ex: 8, 6, 4)
   lastRestockDate: Date | string; // ISO string
   notes?: string;
+  usedBy?: string[]; // child IDs that use this lot
   lastModified: Date | string; // ISO string pentru sincronizare
 }
 

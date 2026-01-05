@@ -209,7 +209,7 @@ export class MeasurementsComponent implements OnInit {
     const value = parseFloat(form.value);
     
     if (!value || value <= 0 || !form.date) {
-      alert('Introduceți o valoare validă');
+      this.modal.openError('Eroare', 'Introduceți o valoare validă');
       return;
     }
 
@@ -241,10 +241,22 @@ export class MeasurementsComponent implements OnInit {
     this.modal.closeAddMeasurement();
   }
 
-  deleteMeasurement(id: string, event: Event): void {
+  pendingDeleteId = signal<string | null>(null);
+
+  confirmDelete(id: string, event: Event): void {
     event.stopPropagation();
-    if (confirm('Sigur doriți să ștergeți această măsurare?')) {
+    this.pendingDeleteId.set(id);
+  }
+
+  cancelDelete(): void {
+    this.pendingDeleteId.set(null);
+  }
+
+  doDelete(): void {
+    const id = this.pendingDeleteId();
+    if (id) {
       this.measurementService.deleteMeasurement(id);
+      this.pendingDeleteId.set(null);
     }
   }
 

@@ -23,8 +23,7 @@ export class FormulaComponent implements OnInit {
   modal = inject(ModalService);
   protected readonly Infinity = Infinity;
   readonly Math = Math;
-
-  private readonly defaultDailyMl = 750;
+  private readonly defaultMealsPerDay = 6;
   private readonly statusCritical = 3;
   private readonly statusLow = 7;
 
@@ -37,7 +36,7 @@ export class FormulaComponent implements OnInit {
     variant: '1',
     packageOption: '400',
     otherGrams: '',
-    doseMl: '150',
+    doseMl: '5',
     stockCount: '',
     avgDailyUsage: '',
     notes: ''
@@ -45,25 +44,20 @@ export class FormulaComponent implements OnInit {
 
   isFormValid = computed(() => {
     const f = this.form();
-    const daily = parseFloat(f.avgDailyUsage);
-    const dose = parseFloat(f.doseMl);
+    const dailyMeals = parseFloat(f.avgDailyUsage);
+    const portionGrams = parseFloat(f.doseMl);
     const hasValidPackage = f.packageOption !== 'other' || (f.otherGrams && parseFloat(f.otherGrams) > 0);
     return f.brand.trim().length > 0 && 
-           daily > 0 && !isNaN(daily) &&
-           dose > 0 && !isNaN(dose) &&
+           dailyMeals > 0 && !isNaN(dailyMeals) &&
+           portionGrams > 0 && !isNaN(portionGrams) &&
            hasValidPackage;
   });
 
-  get recommendedBottlesPerDay(): number {
-    const dose = Number(this.form().doseMl) || 150;
-    return Math.max(1, Math.round(this.defaultDailyMl / dose));
-  }
-
   get calculatedPortions(): number {
     const packageGrams = this.getPackageGrams();
-    if (!packageGrams) return 0;
-    // 5g per portion
-    return Math.floor(packageGrams / 5);
+    const portionGrams = this.getPortionGrams();
+    if (!packageGrams || !portionGrams) return 0;
+    return Math.floor(packageGrams / portionGrams);
   }
 
   private getPackageGrams(): number {
@@ -74,6 +68,12 @@ export class FormulaComponent implements OnInit {
       return parseFloat(f.otherGrams) || 0;
     }
     return 0;
+  }
+
+  private getPortionGrams(): number {
+    const f = this.form();
+    const grams = parseFloat(f.doseMl);
+    return Number.isFinite(grams) && grams > 0 ? grams : 0;
   }
 
   sortedFormulas = computed(() => {
@@ -116,9 +116,9 @@ export class FormulaComponent implements OnInit {
       variant: '1',
       packageOption: '400',
       otherGrams: '',
-      doseMl: '150',
+      doseMl: '5',
       stockCount: '',
-      avgDailyUsage: this.recommendedBottlesPerDay.toString(),
+      avgDailyUsage: this.defaultMealsPerDay.toString(),
       notes: ''
     });
   }
@@ -168,7 +168,9 @@ export class FormulaComponent implements OnInit {
     return this.formulaService.calculateDaysUntilRestock(item.stockCount, item.avgDailyUsage);
   }
 
-  getStatus(item: FormulaStock): 'critical' | 'low' | 'ok' {
+  getStatus(item: FormulaStock): 'critical' | 'low' | 'ok' | 'unknown' {
+    if (!item.avgDailyUsage || item.avgDailyUsage <= 0) return 'unknown';
+    if (!item.stockCount || item.stockCount <= 0) return 'critical';
     const days = this.daysUntilRestock(item);
     if (days <= this.statusCritical) return 'critical';
     if (days <= this.statusLow) return 'low';
@@ -179,6 +181,7 @@ export class FormulaComponent implements OnInit {
     const status = this.getStatus(item);
     if (status === 'critical') return { bg: 'bg-red-100', text: 'text-red-700', label: '⚠️ Urgent' };
     if (status === 'low') return { bg: 'bg-yellow-100', text: 'text-yellow-700', label: '📉 Mic' };
+    if (status === 'unknown') return { bg: 'bg-slate-100', text: 'text-slate-600', label: 'ℹ️ Setează mese/zi' };
     return { bg: 'bg-green-100', text: 'text-green-700', label: '✓ OK' };
   }
 
@@ -194,12 +197,6 @@ export class FormulaComponent implements OnInit {
     if (!item) return;
     const newCount = item.stockCount + amount;
     this.formulaService.updateFormula(id, { stockCount: newCount });
-  }
-
-  getMlTargetPerDay(item: FormulaStock): number {
-    const dose = item.doseMl || 150;
-    const bottles = Math.max(1, Math.round(this.defaultDailyMl / dose));
-    return bottles * dose;
   }
 
   getAffiliateLink(item: FormulaStock) {

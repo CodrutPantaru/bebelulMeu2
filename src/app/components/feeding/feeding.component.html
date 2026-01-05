@@ -33,17 +33,6 @@
     </section>
 
     <section class="grid lg:grid-cols-2 gap-6">
-      <div class="card">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <p class="eyebrow">Înregistrează alimentație</p>
-          </div>
-          <span class="pill pill-blue">🍼 Lapte</span>
-        </div>
-        <div class="space-y-4">
-          <p class="text-sm text-slate-600">Folosește butonul + din colț pentru a adăuga rapid o masă.</p>
-        </div>
-      </div>
 
       <!-- Modal -->
       <div *ngIf="modal.modalState().addFeeding">
@@ -70,6 +59,18 @@
                 <button type="button" (click)="toggleType('formula')" [class]="typeButtonClass('formula')">🍼 Formulă</button>
                 <button type="button" (click)="toggleType('mixed')" [class]="typeButtonClass('mixed')">➕ Mixt</button>
               </div>
+            </div>
+
+            <div *ngIf="form().type === 'formula' || form().type === 'mixed'">
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Alege lotul de formulă</label>
+                <select [ngModel]="form().formulaLotId" (ngModelChange)="updateForm('formulaLotId', $event)"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold bg-white">
+                  <option value="" disabled>Selecționează lotul</option>
+                <option *ngFor="let lot of formulaLots()" [value]="lot.id">
+                  {{ lot.brand }} • Var {{ lot.variant || '—' }} • {{ lot.packageGrams || '—' }} g • {{ lot.stockCount }} porții rămase
+                </option>
+              </select>
+              <p class="text-[11px] text-slate-500 font-semibold mt-1">Scădem stocul din lotul selectat când salvezi hrănirea.</p>
             </div>
 
             <div>
@@ -140,7 +141,22 @@
               <p *ngIf="feed.notes" class="text-[12px] text-slate-600">{{ feed.notes }}</p>
             </div>
           </div>
-          <button class="pill pill-danger" (click)="deleteFeeding(feed.id)">Șterge</button>
+          <button class="pill pill-danger" (click)="confirmDelete(feed.id)">Șterge</button>
+        <!-- Confirm Delete Modal -->
+        <app-modal-layout
+          *ngIf="pendingDeleteId()"
+          [title]="'Confirmare ștergere'"
+          [icon]="'🗑️'"
+          [theme]="'orange'"
+          [closeLabel]="'Anulează'"
+          [saveLabel]="'Șterge'"
+          [isSaveDisabled]="false"
+          (close)="cancelDelete()"
+          (save)="doDelete()">
+          <div content class="space-y-3">
+            <p class="text-slate-700 font-semibold">Sigur doriți să ștergeți această alimentație?</p>
+          </div>
+        </app-modal-layout>
         </div>
       </div>
       <ng-template #emptyState>

@@ -92,6 +92,48 @@ export class FormulaService {
     this.formulaSignal.update(list => list.filter(item => item.id !== id));
   }
 
+  consumePortionsFromLot(lotId: string, portions: number) {
+    if (!lotId || !portions || portions <= 0) return;
+    const now = new Date().toISOString();
+    this.formulaSignal.update(list =>
+      list.map(item =>
+        item.id === lotId
+          ? { ...item, stockCount: Math.max(0, (item.stockCount || 0) - portions), lastModified: now }
+          : item
+      )
+    );
+  }
+
+  consumePortions(portions: number) {
+    if (!portions || portions <= 0) return;
+    const now = new Date().toISOString();
+
+    this.formulaSignal.update(list => {
+      let remaining = portions;
+      // Use the most recent restock first (assumed cana deschisă)
+      const ordered = list
+        .map((item, idx) => ({ item, idx }))
+        .sort((a, b) => new Date(b.item.lastRestockDate).getTime() - new Date(a.item.lastRestockDate).getTime());
+
+      for (const entry of ordered) {
+        if (remaining <= 0) break;
+        const current = Math.max(0, entry.item.stockCount);
+        if (current <= 0) continue;
+        const toRemove = Math.min(current, remaining);
+        entry.item.stockCount = current - toRemove;
+        entry.item.lastModified = now;
+        remaining -= toRemove;
+      }
+
+      // Rebuild list in original order with updated items
+      const updated = [...list];
+      for (const entry of ordered) {
+        updated[entry.idx] = entry.item;
+      }
+      return updated;
+    });
+  }
+
   calculateDaysUntilRestock(stockCount: number, avgDailyUsage: number): number {
     if (!avgDailyUsage || avgDailyUsage <= 0) return Infinity;
     return Math.ceil(stockCount / avgDailyUsage);

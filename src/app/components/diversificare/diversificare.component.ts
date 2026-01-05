@@ -196,7 +196,7 @@ export class DiversificareComponent implements OnInit {
 
     const f = this.form();
     if (!f.name || !f.category) {
-      alert('Introduceți nume și categorie');
+      this.modal.openError('Eroare', 'Introduceți nume și categorie');
       return;
     }
 
@@ -224,9 +224,21 @@ export class DiversificareComponent implements OnInit {
     this.editingId.set(null);
   }
 
-  delete(id: string): void {
-    if (confirm('Sigur doriți să ștergeți această înregistrare?')) {
+  pendingDeleteId = signal<string | null>(null);
+
+  confirmDelete(id: string): void {
+    this.pendingDeleteId.set(id);
+  }
+
+  cancelDelete(): void {
+    this.pendingDeleteId.set(null);
+  }
+
+  doDelete(): void {
+    const id = this.pendingDeleteId();
+    if (id) {
       this.diversificareService.deleteFood(id);
+      this.pendingDeleteId.set(null);
     }
   }
 

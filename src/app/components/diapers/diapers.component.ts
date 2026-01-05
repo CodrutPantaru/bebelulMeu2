@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { signal, computed } from '@angular/core';
 import { StorageService } from '../../services/storage.service';
+import { Child } from '../../models/child.model';
 import { DiaperService } from '../../services/diaper.service';
 import { ToastService } from '../../services/toast.service';
 import { MeasurementService } from '../../services/measurement.service';
@@ -29,12 +30,73 @@ export class DiapersComponent implements OnInit {
   private measurementService = inject(MeasurementService);
   private router = inject(Router);
   modal = inject(ModalService);
+  // expose service to template for direct actions like assignChildrenToDiaper
+  diaperServiceRef = this.diaperService;
+
+  children = computed(() => this.storageService.children());
+
+  getAssignedChildren(diaper: Diaper): Child[] {
+    const ids = diaper.usedBy || [];
+    return ids.map(id => this.storageService.getChild(id)).filter((c): c is Child => !!c);
+  }
+
+  // Assignment modal state
+  assignModalOpenId = signal<string | null>(null);
+  assignSelection = signal<string[]>([]);
+  assignModalOptions = signal<Child[]>([]);
+
+  openAssignModal(diaper: Diaper) {
+    // Show only unassigned children + children already assigned to THIS diaper
+    const allDiapers = this.diaperService.allDiapers();
+    const assignedToOtherDiapers = new Set<string>();
+    
+    allDiapers.forEach(d => {
+      if (d.id !== diaper.id && d.usedBy) {
+        d.usedBy.forEach(childId => assignedToOtherDiapers.add(childId));
+      }
+    });
+    
+    const availableChildren = this.children().filter(child => 
+      !assignedToOtherDiapers.has(child.id)
+    );
+    
+    this.assignModalOptions.set(availableChildren);
+    this.assignSelection.set(diaper.usedBy ? [...diaper.usedBy] : []);
+    this.assignModalOpenId.set(diaper.id);
+  }
+
+  cancelAssignModal() {
+    this.assignModalOpenId.set(null);
+    this.assignSelection.set([]);
+    this.assignModalOptions.set([]);
+  }
+
+  toggleAssignChild(childId: string) {
+    const sel = new Set(this.assignSelection());
+    if (sel.has(childId)) sel.delete(childId); else sel.add(childId);
+    this.assignSelection.set(Array.from(sel));
+  }
+
+  saveAssignModal() {
+    const id = this.assignModalOpenId();
+    if (!id) return;
+    this.diaperService.assignChildrenToDiaper(id, this.assignSelection());
+    this.cancelAssignModal();
+  }
+
+  getAssignableChildren() {
+    const assigned = new Set(this.diaperService.allDiapers().flatMap((d: Diaper) => d.usedBy || []));
+    return this.children().filter(c => !assigned.has(c.id));
+  }
+
+  onAssignChange(diaperId: string, selectedOptions: any) {
+    const values = Array.from(selectedOptions).map((o: any) => o.value as string);
+    this.diaperService.assignChildrenToDiaper(diaperId, values);
+  }
 
   activeChild = computed(() => this.storageService.getActiveChild());
-  diapers = computed(() => {
-    // Scutecele sunt globale, nu depind de un copil anume
-    return this.diaperService.allDiapers();
-  });
+  // Scutecele sunt globale, nu depind de un copil anume
+  diapers = this.diaperService.allDiapers;
 
   editingId = signal<string | null>(null);
 
@@ -232,7 +294,7 @@ export class DiapersComponent implements OnInit {
     const avgDailyUsage = parseFloat(form.avgDailyUsage);
 
     if (!form.stockCount || !form.avgDailyUsage || stockCount < 0 || avgDailyUsage <= 0) {
-      alert('Introduceți valori valide');
+      this.modal.openError('Eroare', 'Introduceți valori valide');
       return;
     }
 
@@ -263,9 +325,21 @@ export class DiapersComponent implements OnInit {
     this.modal.closeAddDiaper();
   }
 
-  delete(id: string): void {
-    if (confirm('Sigur doriți să ștergeți această înregistrare?')) {
+  pendingDeleteId = signal<string | null>(null);
+
+  confirmDelete(id: string): void {
+    this.pendingDeleteId.set(id);
+  }
+
+  cancelDelete(): void {
+    this.pendingDeleteId.set(null);
+  }
+
+  doDelete(): void {
+    const id = this.pendingDeleteId();
+    if (id) {
       this.diaperService.deleteDiaper(id);
+      this.pendingDeleteId.set(null);
     }
   }
 

@@ -1,3 +1,18 @@
+<!-- Confirm Delete Modal -->
+<app-modal-layout
+  *ngIf="pendingDeleteId()"
+  [title]="'Confirmare ștergere'"
+  [icon]="'🗑️'"
+  [theme]="'orange'"
+  [closeLabel]="'Anulează'"
+  [saveLabel]="'Șterge'"
+  [isSaveDisabled]="false"
+  (close)="cancelDelete()"
+  (save)="doDelete()">
+  <div content class="space-y-3">
+    <p class="text-slate-700 font-semibold">Sigur doriți să ștergeți această măsurare?</p>
+  </div>
+</app-modal-layout>
 <app-header
   [showBack]="true"
   backRoute="/"
@@ -149,7 +164,7 @@
                 <p class="text-xs text-slate-600 italic pl-12">{{ measurement.notes }}</p>
               }
             </div>
-            <button (click)="deleteMeasurement(measurement.id, $event)"
+            <button (click)="confirmDelete(measurement.id, $event)"
                     class="ml-4 p-3 bg-red-50 text-red-600 rounded-xl opacity-0 group-hover:opacity-100 transition-all hover:bg-red-100 active:scale-90">
               🗑️
             </button>

@@ -8,6 +8,7 @@ import { Child } from "../../models/child.model";
 import { UsefulNumber } from "../../models/useful-number.model";
 import { DiversificareService } from "../../services/diversificare.service";
 import { MedicineService } from "../../services/medicine.service";
+import { MeasurementService } from "../../services/measurement.service";
 import { DiaperService } from "../../services/diaper.service";
 import { FormulaService } from "../../services/formula.service";
 import { SleepService } from "../../services/sleep.service";
@@ -29,10 +30,11 @@ import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.compon
 export class LandingComponent implements OnInit {
   private storage = inject(StorageService);
   private diversificareService = inject(DiversificareService);
-  private router = inject(Router);
+  router = inject(Router);
   private route = inject(ActivatedRoute);
   private location = inject(Location);
   private medicineService = inject(MedicineService);
+  private measurementService = inject(MeasurementService);
   private diaperService = inject(DiaperService);
   private formulaService = inject(FormulaService);
   private sleepService = inject(SleepService);
@@ -42,14 +44,19 @@ export class LandingComponent implements OnInit {
   modal = inject(ModalService);
 
   babyName = '';
-  birthDate = '';
+  birthDate = new Date().toISOString().split('T')[0];
   babySex: 'male' | 'female' = 'male';
   showChildDrawer = signal(false);
   selectedChildId = signal<string | null>(null);
   childPendingDelete = signal<Child | null>(null);
   childEditingName = signal<Child | null>(null);
   editChildNameValue = '';
-  editChildBirthDate = '';  usefulNumbers = signal<UsefulNumber[]>([]);
+  editChildBirthDate = '';
+  showDiaperWarningModal = signal(false);
+  diaperWarningLink = signal('');
+  showDiaperAssignModal = signal(false);
+  childForDiaperAssign = signal<string | null>(null);
+  usefulNumbers = signal<UsefulNumber[]>([]);
   editingNumber = signal<UsefulNumber | null>(null);
   newNumberTitle = '';
   newNumberPhone = '';
@@ -86,19 +93,75 @@ export class LandingComponent implements OnInit {
     return list.some(f => f.stockCount > 0 && this.formulaService.calculateDaysUntilRestock(f.stockCount, f.avgDailyUsage) <= 3);
   });
 
-  isAddChildFormValid = computed(() => {
-    return this.babyName.trim().length > 0 && this.birthDate.trim().length > 0;
-  });
-
-  isEditChildFormValid = computed(() => {
-    return this.editChildNameValue.trim().length > 0 && this.editChildBirthDate.trim().length > 0;
-  });
-
-  isNumberFormValid = computed(() => {
-    return this.newNumberTitle.trim().length > 0 && this.newNumberPhone.trim().length > 0;
+  availableDiapers = computed(() => {
+    const childId = this.childForDiaperAssign();
+    if (!childId) return [];
+    
+    const all = this.diaperService.allDiapers();
+    // Show diapers that have stock and don't already have this child assigned
+    return all.filter(d => {
+      const hasStock = d.stockCount > 0;
+      const notAssignedToThisChild = !d.usedBy || !d.usedBy.includes(childId);
+      return hasStock && notAssignedToThisChild;
+    });
   });
 
   isDemo = false;
+
+  isAddChildFormValid(): boolean {
+    return this.babyName.trim().length > 0 && this.birthDate.trim().length > 0;
+  }
+
+  isEditChildFormValid(): boolean {
+    return this.editChildNameValue.trim().length > 0 && this.editChildBirthDate.trim().length > 0;
+  }
+
+  isNumberFormValid(): boolean {
+    return this.newNumberTitle.trim().length > 0 && this.newNumberPhone.trim().length > 0;
+  }
+
+  hasActiveDiaper(childId: string): boolean {
+    return !!this.diaperService.getActiveDiaperByChild(childId)();
+  }
+
+  openDiaperAssignModal(childId: string, event?: Event) {
+    event?.stopPropagation();
+    this.childForDiaperAssign.set(childId);
+    this.showDiaperAssignModal.set(true);
+  }
+
+  closeDiaperAssignModal() {
+    this.showDiaperAssignModal.set(false);
+    this.childForDiaperAssign.set(null);
+  }
+
+  assignDiaperToChild(diaperId: string) {
+    const childId = this.childForDiaperAssign();
+    if (!childId) return;
+    
+    this.diaperService.addChildToDiaper(diaperId, childId);
+    this.toast.success('Lotul de scutece a fost asignat copilului!');
+    this.closeDiaperAssignModal();
+  }
+
+  getDiaperLabel(diaper: any): string {
+    const brandLabels: Record<string, string> = {
+      'pampers': 'Pampers',
+      'pampers-premium': 'Pampers Premium',
+      'huggies': 'Huggies',
+      'libero': 'Libero',
+      'lillydoo': 'Lillydoo',
+      'other': 'Altele'
+    };
+    const sizeLabels: Record<string, string> = {
+      'newborn': 'Nou născut',
+      'small': 'Mic (S)',
+      'medium': 'Mediu (M)',
+      'large': 'Mare (L)',
+      'xlarge': 'Extra Mare (XL)'
+    };
+    return `${brandLabels[diaper.brand] || diaper.brand} - ${sizeLabels[diaper.size] || diaper.size}`;
+  }
 
   @HostListener('window:popstate', ['$event'])
   onBrowserBackButton(event: Event) {
@@ -171,6 +234,92 @@ export class LandingComponent implements OnInit {
 
   }
 
+  // Use the active diaper lot for the child and decrement stock by 1
+  useActiveDiaper(childId: string, event?: Event) {
+    event?.stopPropagation();
+    
+    // Check if there's an active diaper first
+    const activeDiaper = this.diaperService.getActiveDiaperByChild(childId)();
+    if (!activeDiaper) {
+      this.toast.info('Nu există un lot de scutece activ. Marchează unul în pagina Scutece.');
+      return;
+    }
+    
+    // Check if stock is already at 0
+    if (activeDiaper.stockCount <= 0) {
+      const link = this.buildAffiliateLink(activeDiaper);
+      this.diaperWarningLink.set(link);
+      this.showDiaperWarningModal.set(true);
+      return;
+    }
+    
+    // Decrement the stock
+    const res = this.diaperService.decrementActiveDiaper(childId, 1);
+    if (res) {
+      const remainingStock = res.stockCount;
+      
+      if (remainingStock === 0) {
+        const link = this.buildAffiliateLink(activeDiaper);
+        this.diaperWarningLink.set(link);
+        this.showDiaperWarningModal.set(true);
+      } else if (remainingStock <= 20) {
+        this.toast.warning(`⚠️ Atenție! Mai ai doar ${remainingStock} scutece rămase. Ia în considerare să cumperi în curând.`);
+      } else {
+        this.toast.success('Am scăzut 1 scutec din lotul activ.');
+      }
+    }
+  }
+
+  closeDiaperWarningModal() {
+    this.showDiaperWarningModal.set(false);
+    this.diaperWarningLink.set('');
+  }
+
+  buyDiapersNow() {
+    const link = this.diaperWarningLink();
+    if (link) {
+      window.open(link, '_blank');
+    }
+    this.closeDiaperWarningModal();
+  }
+
+  private buildAffiliateLink(diaper: any): string {
+    const brandLabels: Record<string, string> = {
+      'pampers': 'Pampers',
+      'pampers-premium': 'Pampers Premium Care',
+      'huggies': 'Huggies',
+      'libero': 'Libero',
+      'lillydoo': 'Lillydoo',
+      'other': 'scutece'
+    };
+    
+    const brandLabel = brandLabels[diaper.brand] || 'scutece';
+    const child = this.storage.getActiveChild();
+    let numericSize = '';
+    
+    if (child) {
+      const weights = this.measurementService.getMeasurementsByType(child.id, 'weight')();
+      if (weights.length > 0) {
+        const sorted = [...weights].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+        const weightKg = sorted[0].value;
+        
+        // Simple size estimation based on weight
+        if (weightKg <= 5) numericSize = '1';
+        else if (weightKg <= 8) numericSize = '2';
+        else if (weightKg <= 10) numericSize = '3';
+        else if (weightKg <= 14) numericSize = '4';
+        else if (weightKg <= 16) numericSize = '5';
+        else numericSize = '6';
+      }
+    }
+    
+    const query = `scutece ${brandLabel} ${numericSize}`.trim();
+    const encodedQuery = encodeURIComponent(query);
+    const emagTarget = `https://www.emag.ro/search/${encodedQuery}`;
+    const redirectBase = 'https://l.profitshare.ro/l/15240075';
+    return `${redirectBase}?redirect=${encodeURIComponent(emagTarget)}`;
+  }
+
   isChildSelected(childId: string): boolean {
     return this.selectedChildId() === childId;
   }
@@ -225,7 +374,7 @@ export class LandingComponent implements OnInit {
       this.storage.addChild(child);
       this.storage.setActiveChild(child.id);
       this.babyName = '';
-      this.birthDate = '';
+      this.birthDate = new Date().toISOString().split('T')[0];
       this.babySex = 'male';
       this.modal.closeAddChild();
       // No automatic redirect - user stays on landing page to choose action

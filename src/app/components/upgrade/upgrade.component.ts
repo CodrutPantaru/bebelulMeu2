@@ -5,6 +5,7 @@ import { StripeService } from '../../services/stripe.service';
 import { AuthService } from '../../services/auth.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
+import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-upgrade',
@@ -77,6 +78,7 @@ export class UpgradeComponent implements OnInit {
     private router: Router,
     private stripe: StripeService,
     public auth: AuthService,
+    public modal: ModalService,
   ) {
     this.from = this.route.snapshot.queryParamMap.get('from') ?? '';
   }
@@ -142,7 +144,7 @@ export class UpgradeComponent implements OnInit {
     } catch (error) {
       this.isLoading = false;
       console.error('Checkout error:', error);
-      alert('Eroare la inițierea plății. Te rugăm să încerci din nou.');
+      this.modal.openError('Eroare plată', 'Eroare la inițierea plății. Te rugăm să încerci din nou.');
     }
   }
   

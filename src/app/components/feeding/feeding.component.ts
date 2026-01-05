@@ -9,6 +9,7 @@ import { FeedingService } from '../../services/feeding.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { ModalService } from '../../services/modal.service';
 import { FeedingType, recommendedDailyIntake } from '../../models/feeding.model';
+import { FormulaService } from '../../services/formula.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
@@ -27,6 +28,7 @@ export class FeedingComponent implements OnInit {
   private storage = inject(StorageService);
   private feedingService = inject(FeedingService);
   private measurementService = inject(MeasurementService);
+  private formulaService = inject(FormulaService);
   private router = inject(Router);
   modal = inject(ModalService);
   protected readonly Math = Math;
@@ -43,12 +45,20 @@ export class FeedingComponent implements OnInit {
     volumeMl: '',
     type: 'breastmilk' as FeedingType,
     time: new Date().toISOString().slice(0, 16),
-    notes: ''
+    notes: '',
+    formulaLotId: ''
   });
+
+  formulaLots = computed(() => this.formulaService.allFormula());
 
   isFeedingFormValid = computed(() => {
     const volume = parseFloat(this.form().volumeMl);
-    return !isNaN(volume) && volume > 0 && this.form().time.trim().length > 0;
+    const hasBasics = !isNaN(volume) && volume > 0 && this.form().time.trim().length > 0;
+    const isFormulaType = this.form().type === 'formula' || this.form().type === 'mixed';
+    const lots = this.formulaLots();
+    const needLot = isFormulaType && lots.length > 0;
+    const hasLot = !needLot || !!this.form().formulaLotId;
+    return hasBasics && hasLot;
   });
 
   get childAgeMonths(): number | null {
@@ -155,7 +165,7 @@ export class FeedingComponent implements OnInit {
     this.form.update(f => ({ ...f, type }));
   }
 
-  updateForm(field: 'volumeMl' | 'time' | 'notes', value: any) {
+  updateForm(field: 'volumeMl' | 'time' | 'notes' | 'formulaLotId', value: any) {
     this.form.update(f => ({ ...f, [field]: value }));
   }
 
@@ -168,7 +178,8 @@ export class FeedingComponent implements OnInit {
       volumeMl: '',
       type: 'breastmilk',
       time: new Date().toISOString().slice(0, 16),
-      notes: ''
+      notes: '',
+      formulaLotId: ''
     });
   }
 
@@ -190,12 +201,41 @@ export class FeedingComponent implements OnInit {
       notes: this.form().notes?.trim()
     });
 
+    this.autoDecrementFormulaStock(volume, this.form().type, this.form().formulaLotId);
+
     this.resetForm();
     this.modal.closeAddFeeding();
   }
 
-  deleteFeeding(id: string) {
-    this.feedingService.deleteFeeding(id);
+  private autoDecrementFormulaStock(volumeMl: number, type: FeedingType, lotId?: string) {
+    const usesFormula = type === 'formula' || type === 'mixed';
+    if (!usesFormula) return;
+    // Assume 1 măsură ~ 30 ml; mixed considerăm 50% formulă
+    const ratio = type === 'mixed' ? 0.5 : 1;
+    const estimatedScoops = Math.max(1, Math.ceil((volumeMl * ratio) / 30));
+    if (lotId) {
+      this.formulaService.consumePortionsFromLot(lotId, estimatedScoops);
+    } else {
+      this.formulaService.consumePortions(estimatedScoops);
+    }
+  }
+
+  pendingDeleteId = signal<string | null>(null);
+
+  confirmDelete(id: string) {
+    this.pendingDeleteId.set(id);
+  }
+
+  cancelDelete() {
+    this.pendingDeleteId.set(null);
+  }
+
+  doDelete() {
+    const id = this.pendingDeleteId();
+    if (id) {
+      this.feedingService.deleteFeeding(id);
+      this.pendingDeleteId.set(null);
+    }
   }
 
   get deficitText(): string {

@@ -9,11 +9,13 @@ import { MeasurementService } from '../../services/measurement.service';
 import { AuthService } from '../../services/auth.service';
 import { StripeService } from '../../services/stripe.service';
 import { ToastService } from '../../services/toast.service';
+import { ModalService } from '../../services/modal.service';
+import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, ModalLayoutComponent],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
@@ -35,6 +37,7 @@ export class Header {
   private stripe = inject(StripeService);
   private toast = inject(ToastService);
   private elementRef = inject(ElementRef);
+  modal = inject(ModalService);
   menuOpen = signal(false);
 
   feedback = { message: '', type: '', visible: false };
@@ -75,7 +78,7 @@ export class Header {
       await this.stripe.openCustomerPortal();
     } catch (err) {
       console.error('Portal failed', err);
-      alert('Eroare la deschiderea portalului de gestionare. Te rugăm să încerci din nou.');
+      this.modal.openError('Eroare plată', 'Eroare la deschiderea portalului de gestionare. Te rugăm să încerci din nou.');
     } finally {
       this.menuOpen.set(false);
     }

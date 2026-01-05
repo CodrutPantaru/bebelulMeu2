@@ -20,6 +20,7 @@ export interface ModalState {
   phoneNumbers: boolean;
   editPhoneNumbers: boolean;
   showProgressModal: boolean;
+  errorModal: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -43,8 +44,12 @@ export class ModalService {
     deleteChild: false,
     phoneNumbers: false,
     editPhoneNumbers: false,
-    showProgressModal: false
+    showProgressModal: false,
+    errorModal: false
   });
+
+  errorTitle = signal('Eroare');
+  errorMessage = signal('');
 
   constructor() {
     // Listen to navigation events to close modals when user navigates
@@ -89,7 +94,8 @@ export class ModalService {
       deleteChild: false,
       phoneNumbers: false,
       editPhoneNumbers: false,
-      showProgressModal: false
+      showProgressModal: false,
+      errorModal: false
     });
 
     // Open the requested modal based on URL param
@@ -125,7 +131,8 @@ export class ModalService {
       deleteChild: false,
       phoneNumbers: false,
       editPhoneNumbers: false,
-      showProgressModal: false
+      showProgressModal: false,
+      errorModal: false
     });
   }
 
@@ -231,6 +238,18 @@ export class ModalService {
   toggleAddSleep() { this.toggleModal('addSleep'); }
   openAddSleep() { this.openModal('addSleep'); }
   closeAddSleep() { this.closeModal('addSleep'); }
+
+  openError(title: string, message: string) {
+    this.errorTitle.set(title || 'Eroare');
+    this.errorMessage.set(message || 'A apărut o eroare.');
+    this.modalState.update(state => ({ ...state, errorModal: true }));
+  }
+
+  closeError() {
+    this.errorTitle.set('Eroare');
+    this.errorMessage.set('');
+    this.modalState.update(state => ({ ...state, errorModal: false }));
+  }
 
   // App-level modals
   openSyncMode() { this.openModal('syncMode'); }

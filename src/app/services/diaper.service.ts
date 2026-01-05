@@ -41,7 +41,8 @@ export class DiaperService {
     this.diapers.set(diapers.map(d => ({
       ...d,
       lastModified: d.lastModified || new Date().toISOString(),
-      lastRestockDate: typeof d.lastRestockDate === 'string' ? d.lastRestockDate : d.lastRestockDate.toISOString()
+      lastRestockDate: typeof d.lastRestockDate === 'string' ? d.lastRestockDate : d.lastRestockDate.toISOString(),
+      usedBy: Array.isArray((d as any).usedBy) ? (d as any).usedBy : []
     })));
   }
 
@@ -63,7 +64,8 @@ export class DiaperService {
       avgDailyUsage,
       lastRestockDate: new Date().toISOString(),
       notes,
-      lastModified: new Date().toISOString()
+      lastModified: new Date().toISOString(),
+      usedBy: []
     };
     
     this.diapers.update(current => [...current, newDiaper]);
@@ -83,6 +85,51 @@ export class DiaperService {
           : d
       )
     );
+  }
+
+  // Assign a set of children to a diaper lot (replacing previous assignments for those children)
+  assignChildrenToDiaper(id: string, childIds: string[]) {
+    // Ensure each child is only assigned to a single lot: remove them from other lots
+    this.diapers.update(current => current.map(d => {
+      if (d.id === id) {
+        return { ...d, usedBy: [...childIds], lastModified: new Date().toISOString() };
+      }
+      const remaining = (d.usedBy || []).filter(cid => !childIds.includes(cid));
+      return { ...d, usedBy: remaining };
+    }));
+  }
+
+  addChildToDiaper(id: string, childId: string) {
+    const target = this.diapers().find(d => d.id === id);
+    if (!target) return;
+    // Remove child from other lots first
+    this.diapers.update(current => current.map(d => {
+      if (d.id === id) {
+        const next = Array.from(new Set([...(d.usedBy || []), childId]));
+        return { ...d, usedBy: next, lastModified: new Date().toISOString() };
+      }
+      const remaining = (d.usedBy || []).filter(cid => cid !== childId);
+      return { ...d, usedBy: remaining };
+    }));
+  }
+
+  removeChildFromDiaper(id: string, childId: string) {
+    this.diapers.update(current => current.map(d => d.id === id ? { ...d, usedBy: (d.usedBy || []).filter(cid => cid !== childId), lastModified: new Date().toISOString() } : d));
+  }
+
+  // Get the active diaper for a child
+  getActiveDiaperByChild(childId: string) {
+    return computed(() => this.diapers().find(d => (d.usedBy || []).includes(childId)) ?? null);
+  }
+
+  // Decrement the active diaper stock for a given child by amount (default 1)
+  decrementActiveDiaper(childId: string, amount: number = 1): Diaper | null {
+    const current = this.diapers();
+    const active = current.find(d => (d.usedBy || []).includes(childId));
+    if (!active) return null;
+    const newCount = Math.max(0, active.stockCount - amount);
+    this.updateDiaper(active.id, { stockCount: newCount });
+    return { ...active, stockCount: newCount };
   }
 
   // Delete diaper record

@@ -1,3 +1,42 @@
+<!-- Confirm Delete Modal -->
+<app-modal-layout
+  *ngIf="pendingDeleteId()"
+  [title]="'Confirmare ștergere'"
+  [icon]="'🗑️'"
+  [theme]="'orange'"
+  [closeLabel]="'Anulează'"
+  [saveLabel]="'Șterge'"
+  [isSaveDisabled]="false"
+  (close)="cancelDelete()"
+  (save)="doDelete()">
+  <div content class="space-y-3">
+    <p class="text-slate-700 font-semibold">Sigur doriți să ștergeți această înregistrare?</p>
+  </div>
+</app-modal-layout>
+
+<!-- Assign Children Modal -->
+<app-modal-layout
+  *ngIf="assignModalOpenId()"
+  [title]="'Atribuie scutece copiilor'"
+  [icon]="'👶'"
+  [theme]="'green'"
+  [closeLabel]="'Anulează'"
+  [saveLabel]="'Salvează'"
+  [isSaveDisabled]="false"
+  (close)="cancelAssignModal()"
+  (save)="saveAssignModal()">
+  <div content class="space-y-4">
+    <p class="text-sm text-slate-600">Selectați copiii care folosesc acest lot de scutece.</p>
+    <div class="grid gap-2">
+      <label *ngFor="let child of assignModalOptions()" class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer">
+        <input type="checkbox" [checked]="assignSelection().includes(child.id)" (change)="toggleAssignChild(child.id)" class="w-4 h-4" />
+        <span class="text-sm font-bold">{{ child.name }} <span class="text-xs text-slate-500">• {{ child.birthDate | date:'MMM yyyy' }}</span></span>
+      </label>
+    </div>
+    <p *ngIf="assignModalOptions().length === 0" class="text-sm text-slate-500 italic">Nu există copii disponibili. Adaugă un copil mai întâi.</p>
+  </div>
+</app-modal-layout>
+
 <app-header
   [showBack]="true"
   backRoute="/"
@@ -32,6 +71,14 @@
                 <span [class]="'inline-block text-xs font-bold px-3 py-2 rounded-lg ' + badge.bg + ' ' + badge.text">
                   {{ badge.label }}
                 </span>
+              </div>
+              <div class="mt-2">
+                <div class="mb-2 flex items-center gap-2">
+                  <span class="text-xs font-black text-slate-500">Folosit de:</span>
+                  <button (click)="openAssignModal(diaper)" class="px-3 py-1 rounded-full bg-green-100 hover:bg-green-200 text-green-700 text-xs font-bold transition-all active:scale-95 cursor-pointer">
+                    {{ (diaper.usedBy || []).length }} copii ▾
+                  </button>
+                </div>
               </div>
               <div class="text-right">
                 <p class="text-3xl font-black text-green-600">{{ diaper.stockCount }}</p>
@@ -95,7 +142,7 @@
                 <button (click)="toggleForm(diaper)" class="btn btn-secondary text-xs md:text-sm">
                   ✏️ Editează
                 </button>
-                <button (click)="delete(diaper.id)" class="btn btn-danger text-xs md:text-sm col-span-2 md:col-span-1">
+                <button (click)="confirmDelete(diaper.id)" class="btn btn-danger text-xs md:text-sm col-span-2 md:col-span-1">
                   🗑️ Șterge
                 </button>
               </div>

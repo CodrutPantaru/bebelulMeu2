@@ -7,6 +7,7 @@ import { StripeService } from '../../services/stripe.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { APP_VERSION } from '../../version';
+import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-settings',
@@ -20,6 +21,7 @@ export class SettingsComponent {
   private googleDrive = inject(GoogleDriveService);
   private stripe = inject(StripeService);
   private router = inject(Router);
+  modal = inject(ModalService);
 
   user = this.auth.user;
   syncMode = this.googleDrive.syncMode;
@@ -97,7 +99,7 @@ export class SettingsComponent {
       await this.stripe.openCustomerPortal();
     } catch (err: any) {
       console.error('Eroare la deschiderea portalului:', err);
-      alert(err.message || 'Nu am putut deschide portalul de gestionare.');
+      this.modal.openError('Eroare plată', err?.message || 'Nu am putut deschide portalul de gestionare.');
     }
   }
 }
