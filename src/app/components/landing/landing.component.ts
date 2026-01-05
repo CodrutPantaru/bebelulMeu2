@@ -94,9 +94,18 @@ export class LandingComponent implements OnInit {
     this.location.forward();
   }
 
+  private clearNavigationHistory() {
+    // Replace current URL without query params
+    const cleanUrl = window.location.pathname;
+    history.replaceState(null, '', cleanUrl);
+    
+    // Push a new state to act as a barrier
+    history.pushState(null, '', cleanUrl);
+  }
+
   ngOnInit() {
-    // Push a dummy state to prevent going back beyond landing
-    history.pushState(null, '', window.location.href);
+    // Clear navigation history - replace all previous entries with landing
+    this.clearNavigationHistory();
     
     // Restore previously selected child from storage
     const activeChild = this.storage.activeChildId();
@@ -237,6 +246,7 @@ export class LandingComponent implements OnInit {
     this.router.navigate(['/'], { queryParams: {} }).then(() => {
       this.showChildDrawer.set(false);
       this.selectedChildId.set(null);
+      this.storage.setActiveChild(null);
     });
 
   }
