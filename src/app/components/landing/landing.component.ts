@@ -357,21 +357,18 @@ export class LandingComponent implements OnInit {
     
     // Calculate total duration and volume
     const totalDuration = this.leftBreastDuration() + this.rightBreastDuration();
-    this.breastfeedingFinalDuration.set(totalDuration);
     
     // Calculate volume based on total duration
     const totalMinutes = Math.floor(totalDuration / 60);
     const firstTenMinutes = Math.min(totalMinutes, 10);
     const additionalMinutes = Math.max(0, totalMinutes - 10);
     const totalVolume = (firstTenMinutes * 22) + (additionalMinutes * 10);
-    this.breastfeedingFinalVolume.set(totalVolume);
     
-    this.breastfeedingCompleted.set(true);
+    // Save feeding immediately
+    this.saveBreastfeedingToFeeding(totalDuration, totalVolume);
+    
+    // Reset everything
     this.breastfeedingStartTime.set(null);
-  }
-
-  resetBreastfeedingTimer() {
-    this.stopBreastfeedingTimer();
     this.breastfeedingElapsed.set(0);
     this.breastfeedingCompleted.set(false);
     this.breastfeedingFinalDuration.set(0);
@@ -379,8 +376,61 @@ export class LandingComponent implements OnInit {
     this.leftBreastDuration.set(0);
     this.rightBreastDuration.set(0);
     this.breastSide.set('left');
-    // Clear from localStorage
     localStorage.removeItem('breastfeedingState');
+  }
+
+  resetBreastfeedingTimer() {
+    // Stop timer if running
+    if (this.breastfeedingTimer) {
+      clearInterval(this.breastfeedingTimer);
+      this.breastfeedingTimer = null;
+    }
+    
+    // Delete timer from database without saving
+    this.deleteTimerFromDatabase();
+    
+    // Clear all state
+    this.breastfeedingStartTime.set(null);
+    this.breastfeedingElapsed.set(0);
+    this.breastfeedingCompleted.set(false);
+    this.breastfeedingFinalDuration.set(0);
+    this.breastfeedingFinalVolume.set(0);
+    this.leftBreastDuration.set(0);
+    this.rightBreastDuration.set(0);
+    this.breastSide.set('left');
+    localStorage.removeItem('breastfeedingState');
+  }
+
+  private saveBreastfeedingToFeeding(totalDuration: number, volumeMl: number) {
+    const childId = this.childForQuickFeeding();
+    if (!childId) return;
+
+    const leftMins = Math.floor(this.leftBreastDuration() / 60);
+    const rightMins = Math.floor(this.rightBreastDuration() / 60);
+    const leftSecs = this.leftBreastDuration() % 60;
+    const rightSecs = this.rightBreastDuration() % 60;
+    
+    let breastInfo = '';
+    if (leftMins > 0 || leftSecs > 0) {
+      breastInfo += `Stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
+    }
+    if (rightMins > 0 || rightSecs > 0) {
+      if (breastInfo) breastInfo += ' | ';
+      breastInfo += `Drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
+    }
+    
+    const notes = `Alăptare - ${breastInfo} (~${volumeMl}ml estimat)`;
+
+    this.feedingService.addFeeding({
+      childId,
+      volumeMl,
+      type: 'breastmilk',
+      timestamp: new Date().toISOString(),
+      notes
+    });
+
+    this.toast.success(`Alăptare salvată: ${volumeMl}ml`);
+    this.closeQuickFeedingModal();
   }
 
   async saveTimerToDatabase() {

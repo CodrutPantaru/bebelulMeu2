@@ -3,16 +3,18 @@ self.addEventListener('push', (event) => {
   if (!event.data) return;
 
   const data = event.data.json();
+  const notificationTag = data.tag || `notification-${Date.now()}`;
   const options = {
     body: data.body,
     icon: data.icon || '/icons/icon-192x192.png',
     badge: data.badge || '/icons/icon-192x192.png',
-    tag: data.tag || 'notification',
-    requireInteraction: data.requireInteraction || false,
+    tag: notificationTag,
+    requireInteraction: data.requireInteraction !== undefined ? data.requireInteraction : true,
     vibrate: [200, 100, 200],
     data: {
       dateOfArrival: Date.now(),
-      primaryKey: 1
+      primaryKey: 1,
+      url: data.url || '/'
     }
   };
 

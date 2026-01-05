@@ -50,17 +50,24 @@ serve(async (req) => {
 
       // Check if notification interval has passed
       if (elapsedMinutes >= timer.notification_interval_minutes) {
+        console.log(`📤 Processing timer ${timer.id}: elapsed=${elapsedMinutes.toFixed(2)}min, interval=${timer.notification_interval_minutes}min`);
+        
         try {
+          const notificationTag = `timer-${timer.id}-${Date.now()}`;
           const payload = JSON.stringify({
             title: '👶 BebelulMeu',
             body: `⏱️ Timer de alăptare rulează de ${timer.notification_interval_minutes} minute!`,
             icon: '/icons/icon-192x192.png',
             badge: '/icons/icon-192x192.png',
-            tag: `timer-${timer.id}`,
-            requireInteraction: false,
+            tag: notificationTag,
+            requireInteraction: true,
           });
 
-          await webpush.sendNotification(timer.subscription, payload);
+          console.log(`📧 Sending notification with tag: ${notificationTag}`);
+          console.log(`📧 Subscription endpoint: ${timer.subscription.endpoint.substring(0, 50)}...`);
+          
+          const result = await webpush.sendNotification(timer.subscription, payload);
+          console.log(`📧 Web push result:`, result);
 
           // Mark as sent
           await supabase
