@@ -8,7 +8,7 @@ import { ModalService } from '../../services/modal.service';
 import { SleepEntry, getRecommendedSleep, SLEEP_QUALITY_LABELS } from '../../models/sleep.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
-import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
+import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, BarElement, Title, Tooltip, Legend, BarController } from 'chart.js';
 
@@ -17,7 +17,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, BarElement, Title, Tool
 @Component({
   selector: 'app-sleeping',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalFooterComponent, BaseChartDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, BaseChartDirective],
   templateUrl: './sleeping.component.html',
   styleUrl: './sleeping.component.css'
 })
@@ -49,6 +49,11 @@ export class SleepingComponent implements OnInit {
     endTime: '08:00',
     quality: 'good',
     notes: ''
+  });
+
+  isSleepFormValid = computed(() => {
+    const f = this.form();
+    return f.date.trim().length > 0 && f.startTime.trim().length > 0 && f.endTime.trim().length > 0;
   });
 
   childAgeMonths = computed(() => {

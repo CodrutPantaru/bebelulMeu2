@@ -220,69 +220,57 @@
 
   <!-- Add Vaccine Modal -->
   @if (modal.modalState().addVaccine) {
-    <div class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
-         (click)="modal.toggleAddVaccine()">
+    <app-modal-layout
+      title="Vaccin Opțional"
+      [icon]="'💉'"
+      [theme]="'purple'"
+      [closeLabel]="'Închide'"
+      [saveLabel]="'Salvează'"
+      [isSaveDisabled]="!isVaccineFormValid()"
+      (save)="addOptionalVaccine()"
+      (close)="modal.toggleAddVaccine()">
       
-      <div class="bg-white w-full max-w-md rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300"
-           (click)="$event.stopPropagation()">
-        
-        <div class="flex items-center justify-between mb-6">
-          <h3 class="text-2xl font-black text-slate-800">Vaccin Opțional</h3>
-          <button (click)="modal.toggleAddVaccine()" 
-                  class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
-            ✕
-          </button>
+      <div content class="space-y-5">
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume vaccin <span class="text-red-600">*</span></label>
+          <input 
+            [(ngModel)]="newVaccineName"
+            type="text" 
+            placeholder="Ex: Rotavirus, Varicelă"
+            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
         </div>
 
-        <div class="space-y-5">
-          <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume vaccin</label>
-            <input 
-              [(ngModel)]="newVaccineName"
-              type="text" 
-              placeholder="Ex: Rotavirus, Varicelă"
-              class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
-          </div>
-
-          <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Data programării</label>
-            <input 
-              [(ngModel)]="newVaccineDate"
-              type="date" 
-              lang="ro" 
-              class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
-          </div>
-
-          <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Protejează împotriva (opțional)</label>
-            <input 
-              [(ngModel)]="newVaccineDiseases"
-              type="text" 
-              placeholder="Ex: Gastroenterită"
-              class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
-          </div>
-
-          <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Locație</label>
-            <select 
-              [(ngModel)]="newVaccineLocation"
-              class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
-              <option value="Medic familie">Medic familie</option>
-              <option value="Clinică privată">Clinică privată</option>
-              <option value="Spital">Spital</option>
-              <option value="Cabinet pediatrie">Cabinet pediatrie</option>
-            </select>
-          </div>
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Data programării <span class="text-red-600">*</span></label>
+          <input 
+            [(ngModel)]="newVaccineDate"
+            type="date" 
+            lang="ro" 
+            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
         </div>
 
-        <app-modal-footer 
-          theme="purple"
-          saveLabel="Salvează"
-          (save)="addOptionalVaccine()"
-          (close)="modal.toggleAddVaccine()">
-        </app-modal-footer>
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Protejează împotriva (opțional)</label>
+          <input 
+            [(ngModel)]="newVaccineDiseases"
+            type="text" 
+            placeholder="Ex: Gastroenterită"
+            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+        </div>
+
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Locație</label>
+          <select 
+            [(ngModel)]="newVaccineLocation"
+            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+            <option value="Medic familie">Medic familie</option>
+            <option value="Clinică privată">Clinică privată</option>
+            <option value="Spital">Spital</option>
+            <option value="Cabinet pediatrie">Cabinet pediatrie</option>
+          </select>
+        </div>
       </div>
-    </div>
+    </app-modal-layout>
   }
 
   <!-- Calendar Confirmation Modal -->

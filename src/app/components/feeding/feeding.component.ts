@@ -11,14 +11,14 @@ import { ModalService } from '../../services/modal.service';
 import { FeedingType, recommendedDailyIntake } from '../../models/feeding.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
-import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
+import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
 
 @Component({
   selector: 'app-feeding',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header, PageFooterComponent, ModalFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header, PageFooterComponent, ModalLayoutComponent],
   templateUrl: './feeding.component.html',
   styleUrl: './feeding.component.css'
 })
@@ -44,6 +44,11 @@ export class FeedingComponent implements OnInit {
     type: 'breastmilk' as FeedingType,
     time: new Date().toISOString().slice(0, 16),
     notes: ''
+  });
+
+  isFeedingFormValid = computed(() => {
+    const volume = parseFloat(this.form().volumeMl);
+    return !isNaN(volume) && volume > 0 && this.form().time.trim().length > 0;
   });
 
   get childAgeMonths(): number | null {

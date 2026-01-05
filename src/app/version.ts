@@ -1,3 +1,3 @@
 ﻿// Auto-generated version file
 // Update this manually or via build script when package.json version changes
-export const APP_VERSION = '1.1.1';
+export const APP_VERSION = '1.2.0';

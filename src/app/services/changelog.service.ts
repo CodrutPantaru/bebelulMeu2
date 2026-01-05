@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { APP_VERSION } from '../version';
 
 export interface ChangelogEntry {
@@ -8,69 +9,92 @@ export interface ChangelogEntry {
   features: string[];
   fixes: string[];
   technical: string[];
+  uiImprovements: string[];
+  components: string[];
 }
 
 @Injectable({ providedIn: 'root' })
 export class ChangelogService {
-  private changelogData = signal<ChangelogEntry[]>([
-    {
-      version: '1.1.1',
-      date: '2026-01-05',
-      features: [
-        'Drawer Persistence - Drawer-ul copilului rămâne deschis când revii din secțiuni (vaccinări, măsurători, etc.)',
-      ],
-      fixes: [
-        'Îmbunătățiri UX pentru navigare',
-        'Optimizări pentru flow-ul de utilizare'
-      ],
-      technical: []
-    },
-    {
-      version: '1.1.0',
-      date: '2026-01-05',
-      features: [
-        'PDF Export Page - Interfață completă pentru export rapoarte PDF cu preview pe desktop/tabletă',
-        'Mobile Summary Cards - Afișare rezumat pe dispozitive mobile (măsurători, somn, mese, vaccinări)',
-        'Desktop Full Preview - Preview complet cu tabele și detalii pe tabletă/desktop',
-        'Dynamic Filters - Selectare perioadă și secțiuni de inclus în raport',
-        'Export Statistics - Statistici calculate: greutate/zi, ore somn/noapte, mese în interval',
-        'Print to PDF - Buton de export direct în PDF cu layout profesional'
-      ],
-      fixes: [
-        'Îmbunătățiri de stabilitate în interfață',
-        'Optimizări de performanță',
-        'Corectări ale bug-urilor de afișare',
-        'Fixes pentru date invalide'
-      ],
-      technical: []
-    },
-    {
-      version: '1.0.0',
-      date: '2025-12-01',
-      features: [
-        'Multi-child Support - Aplicație pentru gestionarea mai multor copii',
-        'Measurements Tracking - Înregistrare greutate, înălțime, perimetru cap',
-        'Sleep Tracking - Urmărire somn cu durata și calitate',
-        'Feeding Log - Jurnal alimentație cu tip și volum',
-        'Vaccine Schedule - Calendar vaccinări cu status',
-        'Teething Tracker - Tracking dinți cu dată',
-        'Development Milestones - Înregistrare etape dezvoltare',
-        'Google Drive Sync - Sincronizare automată date',
-        'Medicine Reminder - Notificări pentru medicamente',
-        'Diaper Tracking - Jurnal scutece',
-        'Formula Stock - Inventar lapte praf',
-        'Diversification - Introducere alimente',
-        'PWA Support - Aplicație instalabilă offline',
-        'Dark Mode - Suport mod noapte',
-        'Onboarding - Ghid configurare inițială',
-        'Demo Mode - Date de demo pentru testare'
-      ],
-      fixes: [
-        'Bug fixes și optimizări performance'
-      ],
-      technical: []
+  private http = inject(HttpClient);
+  private changelogData = signal<ChangelogEntry[]>([]);
+  private isLoaded = false;
+
+  constructor() {
+    this.loadChangelog();
+  }
+
+  private async loadChangelog() {
+    try {
+      const text = await fetch('/CHANGELOG.md').then(r => r.text());
+      this.parseChangelog(text);
+      this.isLoaded = true;
+    } catch (error) {
+      console.error('Error loading changelog:', error);
+      // Fallback to empty array
+      this.changelogData.set([]);
     }
-  ]);
+  }
+
+  private parseChangelog(text: string) {
+    const entries: ChangelogEntry[] = [];
+    const versionBlocks = text.split(/## \[/g).filter(block => block.trim());
+
+    for (const block of versionBlocks) {
+      const lines = block.split('\n');
+      const firstLine = lines[0];
+      
+      // Extract version and date: "1.2.0] - 2026-01-05"
+      const versionMatch = firstLine.match(/^([\d.]+)\]\s*-\s*(\d{4}-\d{2}-\d{2})/);
+      if (!versionMatch) continue;
+
+      const version = versionMatch[1];
+      const date = versionMatch[2];
+
+      const entry: ChangelogEntry = {
+        version,
+        date,
+        features: [],
+        fixes: [],
+        technical: [],
+        uiImprovements: [],
+        components: []
+      };
+
+      let currentSection: keyof ChangelogEntry | null = null;
+
+      for (let i = 1; i < lines.length; i++) {
+        const line = lines[i].trim();
+        
+        // Detect section headers
+        if (line.startsWith('### Noutăți') || line.startsWith('### Features')) {
+          currentSection = 'features';
+        } else if (line.startsWith('### Fixes') || line.startsWith('### Bug Fixes')) {
+          currentSection = 'fixes';
+        } else if (line.startsWith('### Technical')) {
+          currentSection = 'technical';
+        } else if (line.startsWith('### Îmbunătățiri interfață') || line.startsWith('### UI/UX Improvements')) {
+          currentSection = 'uiImprovements';
+        } else if (line.startsWith('### Secțiuni actualizate') || line.startsWith('### Components Updated')) {
+          currentSection = 'components';
+        } else if (line.startsWith('---') || line.startsWith('##')) {
+          break; // End of this version block
+        } else if (line.startsWith('-') && currentSection) {
+          // Extract bullet point content
+          const content = line.substring(1).trim();
+          if (content) {
+            const section = entry[currentSection];
+            if (Array.isArray(section)) {
+              section.push(content);
+            }
+          }
+        }
+      }
+
+      entries.push(entry);
+    }
+
+    this.changelogData.set(entries);
+  }
 
   getChangelog() {
     return this.changelogData();

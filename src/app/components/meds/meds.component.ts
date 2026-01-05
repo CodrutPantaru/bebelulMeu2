@@ -8,6 +8,7 @@ import { Medicine } from '../../models/medicine.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
+import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 
 type FormState = {
   name: string;
@@ -21,7 +22,7 @@ type FormState = {
 @Component({
   selector: 'app-meds',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent],
   templateUrl: './meds.component.html',
   styleUrls: ['./meds.component.css']
 })
@@ -39,6 +40,11 @@ export class MedsComponent {
   };
   editingId = signal<string | null>(null);
   form = signal<FormState>({ ...this.defaultForm });
+
+  isFormValid = computed(() => {
+    const f = this.form();
+    return f.name.trim().length > 0 && f.shelfLifeDays > 0;
+  });
 
   allMeds = this.meds.getAll();
 

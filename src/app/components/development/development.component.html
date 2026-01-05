@@ -181,103 +181,84 @@
   </main>
 
   <!-- Progress Modal -->
-  <div *ngIf="modal.modalState().showProgressModal" 
-    class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto"
-      (click)="$event.stopPropagation()">
+  <app-modal-layout
+    *ngIf="modal.modalState().showProgressModal"
+    title="Progres Dezvoltare"
+    icon="📊"
+    theme="purple"
+    [showFooter]="true"
+    [showSaveButton]="false"
+    closeLabel="Închide"
+    [maxWidth]="'max-w-lg'"
+    (close)="modal.closeShowProgressModal()">
+    
+    <div content class="space-y-6">
       
-      <!-- Modal Header -->
-      <div class="sticky top-0 bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 text-white p-6 flex items-center justify-between">
-        <h2 class="text-2xl font-black flex items-center gap-2">
-          <span>📊</span> Progres Dezvoltare
-        </h2>
-        <button
-          (click)="modal.closeShowProgressModal()"
-          class="text-white hover:bg-white/20 rounded-lg p-2 transition-colors"
-        >
-          ✕
-        </button>
-      </div>
-
-      <!-- Modal Content -->
-      <div class="p-6 space-y-6">
+      <!-- Overall Progress -->
+      <section class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-6 border-2 border-purple-200">
+        <div class="flex justify-between items-center mb-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.15em] font-black text-purple-600 mb-2">Progres Total</p>
+            <p class="text-3xl font-black text-purple-900">
+              {{ progress().completed }} / {{ progress().total }}
+            </p>
+          </div>
+          <div class="text-5xl">🧠</div>
+        </div>
         
-        <!-- Overall Progress -->
-        <section class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-6 border-2 border-purple-200">
-          <div class="flex justify-between items-center mb-4">
-            <div>
-              <p class="text-xs uppercase tracking-[0.15em] font-black text-purple-600 mb-2">Progres Total</p>
-              <p class="text-3xl font-black text-purple-900">
-                {{ progress().completed }} / {{ progress().total }}
-              </p>
-            </div>
-            <div class="text-5xl">🧠</div>
-          </div>
-          
-          <div class="w-full h-4 bg-purple-200 rounded-full overflow-hidden mb-3">
-            <div class="h-full bg-gradient-to-r from-purple-500 to-blue-600 transition-all duration-1000"
-              [style.width.%]="progress().percentage"></div>
-          </div>
-          <p class="text-center text-lg font-black text-purple-700">{{ progress().percentage }}% Complet</p>
-        </section>
-
-        <!-- Age and Interval Info -->
-        <div class="grid grid-cols-2 gap-3">
-          <div class="bg-gradient-to-br from-purple-100 to-purple-50 rounded-xl p-4 text-center border border-purple-200">
-            <p class="text-xs font-bold text-purple-600 uppercase mb-1">Vârsta Actuală</p>
-            <p class="text-2xl font-black text-purple-900">{{ childAgeMonths() }} luni</p>
-          </div>
-          <div class="bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl p-4 text-center border border-blue-200">
-            <p class="text-xs font-bold text-blue-600 uppercase mb-1">Interval Selectat</p>
-            <p class="text-lg font-black text-blue-900">{{ selectedAgeRange().label }}</p>
-          </div>
+        <div class="w-full h-4 bg-purple-200 rounded-full overflow-hidden mb-3">
+          <div class="h-full bg-gradient-to-r from-purple-500 to-blue-600 transition-all duration-1000"
+            [style.width.%]="progress().percentage"></div>
         </div>
+        <p class="text-center text-lg font-black text-purple-700">{{ progress().percentage }}% Complet</p>
+      </section>
 
-        <!-- Range Progress -->
-        <section class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 border-2 border-blue-200">
-          <p class="text-xs uppercase tracking-[0.15em] font-black text-blue-600 mb-3">Progres Interval</p>
-          <p class="text-xl font-black text-blue-900 mb-4">{{ selectedAgeRange().label }}</p>
-          
-          <div class="flex items-center gap-4 mb-4">
-            <div class="flex-1">
-              <div class="w-full h-4 bg-blue-200 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-blue-500 to-cyan-600 transition-all duration-500"
-                  [style.width.%]="rangeProgress().percentage"></div>
-              </div>
-            </div>
-            <div class="text-right">
-              <p class="text-2xl font-black text-cyan-600">{{ rangeProgress().percentage }}%</p>
-              <p class="text-xs text-slate-600">{{ rangeProgress().completed }}/{{ rangeProgress().total }}</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Summary Stats -->
-        <div class="grid grid-cols-2 gap-3">
-          <div class="bg-green-100 rounded-xl p-4 text-center border border-green-200">
-            <p class="text-xs font-bold text-green-600 uppercase">Completate</p>
-            <p class="text-2xl font-black text-green-700">{{ progress().completed }}</p>
-          </div>
-          <div class="bg-amber-100 rounded-xl p-4 text-center border border-amber-200">
-            <p class="text-xs font-bold text-amber-600 uppercase">Rămas</p>
-            <p class="text-2xl font-black text-amber-700">{{ progress().total - progress().completed }}</p>
-          </div>
+      <!-- Age and Interval Info -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-gradient-to-br from-purple-100 to-purple-50 rounded-xl p-4 text-center border border-purple-200">
+          <p class="text-xs font-bold text-purple-600 uppercase mb-1">Vârsta Actuală</p>
+          <p class="text-2xl font-black text-purple-900">{{ childAgeMonths() }} luni</p>
         </div>
-
+        <div class="bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl p-4 text-center border border-blue-200">
+          <p class="text-xs font-bold text-blue-600 uppercase mb-1">Interval Selectat</p>
+          <p class="text-lg font-black text-blue-900">{{ selectedAgeRange().label }}</p>
+        </div>
       </div>
 
-      <!-- Modal Footer -->
-      <div class="bg-slate-50 border-t p-4 flex justify-end">
-        <button
-          (click)="modal.closeShowProgressModal()"
-          class="px-6 py-2 rounded-lg font-bold text-white bg-gradient-to-r from-purple-500 to-blue-500 hover:shadow-lg transition-all"
-        >
-          Închide
-        </button>
+      <!-- Range Progress -->
+      <section class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 border-2 border-blue-200">
+        <p class="text-xs uppercase tracking-[0.15em] font-black text-blue-600 mb-3">Progres Interval</p>
+        <p class="text-xl font-black text-blue-900 mb-4">{{ selectedAgeRange().label }}</p>
+        
+        <div class="flex items-center gap-4 mb-4">
+          <div class="flex-1">
+            <div class="w-full h-4 bg-blue-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-500 to-cyan-600 transition-all duration-500"
+                [style.width.%]="rangeProgress().percentage"></div>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-2xl font-black text-cyan-600">{{ rangeProgress().percentage }}%</p>
+            <p class="text-xs text-slate-600">{{ rangeProgress().completed }}/{{ rangeProgress().total }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary Stats -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-green-100 rounded-xl p-4 text-center border border-green-200">
+          <p class="text-xs font-bold text-green-600 uppercase">Completate</p>
+          <p class="text-2xl font-black text-green-700">{{ progress().completed }}</p>
+        </div>
+        <div class="bg-amber-100 rounded-xl p-4 text-center border border-amber-200">
+          <p class="text-xs font-bold text-amber-600 uppercase">Rămas</p>
+          <p class="text-2xl font-black text-amber-700">{{ progress().total - progress().completed }}</p>
+        </div>
       </div>
 
     </div>
-  </div>
+
+  </app-modal-layout>
 </div>
 <!-- Page Footer -->
 <app-page-footer 

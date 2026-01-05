@@ -13,7 +13,7 @@ import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
-import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
+import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 
 // Register required Chart.js components once for this standalone component
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
@@ -21,7 +21,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 @Component({
   selector: 'app-measurements',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, PageFooterComponent, ModalFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, PageFooterComponent, ModalLayoutComponent],
   templateUrl: './measurements.component.html',
   styleUrl: './measurements.component.css'
 })
@@ -52,6 +52,11 @@ export class MeasurementsComponent implements OnInit {
     value: '',
     date: new Date().toISOString().split('T')[0],
     notes: ''
+  });
+
+  isMeasurementFormValid = computed(() => {
+    const value = parseFloat(this.formData().value);
+    return !isNaN(value) && value > 0 && this.formData().date.trim().length > 0;
   });
 
   measurementCategories = MEASUREMENT_CATEGORIES;

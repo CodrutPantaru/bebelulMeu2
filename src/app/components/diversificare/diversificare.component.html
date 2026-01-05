@@ -194,87 +194,79 @@
 
   <!-- Modal Form -->
   @if (modal.modalState().addFood) {
-    <div class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
-      <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] p-8 overflow-y-auto animate-in zoom-in duration-300">
-        <div class="flex items-center justify-between mb-6">
-          <h2 class="text-2xl font-black text-slate-800">{{ editingId() ? 'Editează' : 'Adaugă' }} Mâncare</h2>
-          <button (click)="modal.closeAddFood()"
-                  class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
-            ✕
-          </button>
+    <app-modal-layout
+      [title]="(editingId() ? 'Editează' : 'Adaugă') + ' Mâncare'"
+      [icon]="'🥕'"
+      [theme]="'amber'"
+      [closeLabel]="'Închide'"
+      [saveLabel]="'Salvează'"
+      [isSaveDisabled]="!isFormValid()"
+      (save)="save()"
+      (close)="modal.closeAddFood()">
+      
+      <div content class="space-y-5">
+        <!-- Name -->
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume <span class="text-red-600">*</span></label>
+          <input type="text"
+                 [value]="form().name"
+                 (input)="onFormChange('name', $any($event.target).value)"
+                 placeholder="Ex: Morcov"
+                 class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
         </div>
 
-        <div class="space-y-5">
-          <!-- Name -->
-          <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume <span class="text-red-600">*</span></label>
-            <input type="text"
-                   [value]="form().name"
-                   (input)="onFormChange('name', $any($event.target).value)"
-                   placeholder="Ex: Morcov"
-                   class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
+        <!-- Category -->
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Categorie <span class="text-red-600">*</span></label>
+          <div class="grid grid-cols-2 gap-2">
+            @for (cat of food_categories; track cat.label) {
+              <button (click)="onFormChange('category', cat.label)"
+                      [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + 
+                               (form().category === cat.label ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                {{ cat.emoji }} {{ cat.label }}
+              </button>
+            }
           </div>
+        </div>
 
-          <!-- Category -->
-          <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Categorie <span class="text-red-600">*</span></label>
-            <div class="grid grid-cols-2 gap-2">
-              @for (cat of food_categories; track cat.label) {
-                <button (click)="onFormChange('category', cat.label)"
-                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + 
-                                 (form().category === cat.label ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
-                  {{ cat.emoji }} {{ cat.label }}
-                </button>
-              }
-            </div>
+        <!-- Stage -->
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Etapa <span class="text-red-600">*</span></label>
+          <div class="grid grid-cols-2 gap-2">
+            @for (stage of food_stages; track stage.value) {
+              <button (click)="onFormChange('stage', stage.value)"
+                      [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + 
+                               (form().stage === stage.value ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                {{ stage.label }}
+              </button>
+            }
           </div>
+        </div>
 
-          <!-- Stage -->
-          <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Etapa <span class="text-red-600">*</span></label>
-            <div class="grid grid-cols-2 gap-2">
-              @for (stage of food_stages; track stage.value) {
-                <button (click)="onFormChange('stage', stage.value)"
-                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + 
-                                 (form().stage === stage.value ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
-                  {{ stage.label }}
-                </button>
-              }
-            </div>
+        <!-- Allergens -->
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Alergen potențial</label>
+          <div class="grid grid-cols-2 gap-2">
+            @for (allergen of ['gluten', 'lactoză', 'nuci', 'ouă', 'pește', 'soia']; track allergen) {
+              <button (click)="toggleAllergen(allergen)"
+                      [class]="'px-3 py-2 rounded-lg text-xs font-bold transition-all ' + 
+                               (form().allergens.includes(allergen) ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                {{ allergen }}
+              </button>
+            }
           </div>
+        </div>
 
-          <!-- Allergens -->
-          <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Alergen potențial</label>
-            <div class="grid grid-cols-2 gap-2">
-              @for (allergen of ['gluten', 'lactoză', 'nuci', 'ouă', 'pește', 'soia']; track allergen) {
-                <button (click)="toggleAllergen(allergen)"
-                        [class]="'px-3 py-2 rounded-lg text-xs font-bold transition-all ' + 
-                                 (form().allergens.includes(allergen) ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
-                  {{ allergen }}
-                </button>
-              }
-            </div>
-          </div>
-
-          <!-- Notes -->
-          <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Note</label>
-            <textarea [value]="form().notes"
-                      (input)="onFormChange('notes', $any($event.target).value)"
-                      placeholder="Ex: cum reacționează copilul, textură, preferință"
-                      class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold resize-none"
-                      rows="2"></textarea>
-          </div>
-
-          <!-- Buttons -->
-          <app-modal-footer 
-            theme="amber"
-            (save)="save()"
-            (close)="modal.closeAddFood()">
-          </app-modal-footer>
+        <!-- Notes -->
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Note</label>
+          <textarea [value]="form().notes"
+                    (input)="onFormChange('notes', $any($event.target).value)"
+                    placeholder="Ex: cum reacționează copilul, textură, preferință"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold resize-none"
+                    rows="2"></textarea>
         </div>
       </div>
-    </div>
+    </app-modal-layout>
   }
 </div>

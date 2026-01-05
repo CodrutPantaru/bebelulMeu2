@@ -46,45 +46,43 @@
       </div>
 
       <!-- Modal -->
-      <div *ngIf="modal.modalState().addFeeding" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-        <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-md p-6" (click)="$event.stopPropagation()">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="font-bold text-lg">Adaugă alimentație</h3>
-            <button class="text-slate-400" (click)="closeModal()">✕</button>
-          </div>
-          <div class="space-y-4">
+      <div *ngIf="modal.modalState().addFeeding">
+        <app-modal-layout
+          title="Adaugă alimentație"
+          [icon]="'🍼'"
+          [theme]="'emerald'"
+          [closeLabel]="'Închide'"
+          [saveLabel]="'Salvează'"
+          [isSaveDisabled]="!isFeedingFormValid()"
+          (save)="addFeeding(); closeModal()"
+          (close)="closeModal()">
+          
+          <div content class="space-y-5">
             <div>
-              <label class="label">Cantitate (ml)</label>
-              <input type="number" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" class="input" placeholder="ex: 120" />
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate (ml) <span class="text-red-600">*</span></label>
+              <input type="number" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" placeholder="ex: 120" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
             </div>
 
             <div>
-              <label class="label">Tip</label>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Tip <span class="text-red-600">*</span></label>
               <div class="grid grid-cols-3 gap-2">
-                <button type="button" (click)="toggleType('breastmilk')" [class]="typeButtonClass('breastmilk')">🤱 Lapte matern</button>
+                <button type="button" (click)="toggleType('breastmilk')" [class]="typeButtonClass('breastmilk')">🤱 Matern</button>
                 <button type="button" (click)="toggleType('formula')" [class]="typeButtonClass('formula')">🍼 Formulă</button>
                 <button type="button" (click)="toggleType('mixed')" [class]="typeButtonClass('mixed')">➕ Mixt</button>
               </div>
             </div>
 
-            <div class="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label class="label">Dată și oră</label>
-                <input type="datetime-local" [ngModel]="form().time" (ngModelChange)="updateForm('time', $event)" class="input" />
-              </div>
-              <div>
-                <label class="label">Notițe (opțional)</label>
-                <input type="text" [ngModel]="form().notes" (ngModelChange)="updateForm('notes', $event)" class="input" placeholder="somn, apetit, etc" />
-              </div>
+            <div>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Dată și oră <span class="text-red-600">*</span></label>
+              <input type="datetime-local" [ngModel]="form().time" (ngModelChange)="updateForm('time', $event)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold" />
             </div>
 
-            <app-modal-footer
-              theme="emerald"
-              (save)="addFeeding(); closeModal()"
-              (close)="closeModal()">
-            </app-modal-footer>
+            <div>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Notițe (opțional)</label>
+              <input type="text" [ngModel]="form().notes" (ngModelChange)="updateForm('notes', $event)" placeholder="somn, apetit, etc" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold" />
+            </div>
           </div>
-        </div>
+        </app-modal-layout>
       </div>
 
       <div class="card">

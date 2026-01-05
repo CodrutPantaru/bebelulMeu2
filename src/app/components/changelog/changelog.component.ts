@@ -21,16 +21,20 @@ export class ChangelogComponent {
     const icons: Record<string, string> = {
       'features': '✨',
       'fixes': '🐛',
-      'technical': '⚙️'
+      'technical': '⚙️',
+      'uiImprovements': '🎨',
+      'components': '📦'
     };
     return icons[section] || '•';
   }
 
   getLabel(section: string): string {
     const labels: Record<string, string> = {
-      'features': 'Features',
-      'fixes': 'Bug Fixes',
-      'technical': 'Technical Changes'
+      'features': 'Noutăți',
+      'fixes': 'Corecții',
+      'technical': 'Îmbunătățiri Tehnice',
+      'uiImprovements': 'Îmbunătățiri Interfață',
+      'components': 'Secțiuni Actualizate'
     };
     return labels[section] || section;
   }

@@ -7,13 +7,13 @@ import { StorageService } from '../../services/storage.service';
 import { ModalService } from '../../services/modal.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
-import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
+import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { VaccineItem } from '../../models/vaccine-item.model';
 
 @Component({
   selector: 'app-timeline',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header, FormsModule, PageFooterComponent, ModalFooterComponent],
+  imports: [CommonModule, RouterModule, Header, FormsModule, PageFooterComponent, ModalLayoutComponent],
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.css']
 })
@@ -31,6 +31,10 @@ export class TimelineComponent implements OnInit {
   newVaccineDate = signal('');
   newVaccineDiseases = signal('');
   newVaccineLocation = signal('Medic familie');
+  
+  isVaccineFormValid = computed(() => {
+    return this.newVaccineName().trim().length > 0 && this.newVaccineDate().trim().length > 0;
+  });
   
   showCalendarConfirm = signal(false);
   pendingCalendarItem = signal<any>(null);

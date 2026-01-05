@@ -271,95 +271,87 @@
   </div>
 
   <!-- Add Child Modal -->
-  <div *ngIf="modal.modalState().addChild" 
-       class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 animate-in zoom-in duration-300"
-         (click)="$event.stopPropagation()">
-      <div class="flex items-center justify-between mb-6">
-        <h3 class="text-2xl font-black text-slate-800">
-          {{ hasChildren ? 'Adaugă alt copil' : 'Adaugă copilul tău' }}
-        </h3>
-        <button (click)="modal.closeAddChild()" 
-                class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
-          ✕
-        </button>
+  <app-modal-layout
+    *ngIf="modal.modalState().addChild"
+    [title]="hasChildren ? 'Adaugă alt copil' : 'Adaugă copilul tău'"
+    icon="👶"
+    theme="blue"
+    [showFooter]="true"
+    [showSaveButton]="true"
+    saveLabel="Salvează"
+    closeLabel="Anulează"
+    [isSaveDisabled]="!isAddChildFormValid()"
+    [maxWidth]="'max-w-md'"
+    (close)="modal.closeAddChild()"
+    (save)="startJourney()">
+    
+    <div content class="space-y-5">
+      <div *ngIf="isDemo">
+        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">
+          Cum îl cheamă? <span class="text-red-600">*</span>
+        </label>
+        <input 
+          [(ngModel)]="babyName"
+          type="text" 
+          placeholder="Ex: Maria" 
+          class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
       </div>
-      
-      <div class="space-y-5">
-        <div *ngIf="isDemo">
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cum îl cheamă?</label>
-          <input 
-            [(ngModel)]="babyName"
-            type="text" 
-            placeholder="Ex: Maria" 
-            class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-        </div>
 
-        <!-- Demo Button (only show when no children exist) -->
-        <div *ngIf="isDemo" class="relative">
-          <div class="absolute inset-0 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-xl blur-sm opacity-30"></div>
-          <button 
-            type="button"
-            (click)="initializeDemo()"
-            class="relative w-full py-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl font-black shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3">
-            <span class="text-xl">🎨</span>
-            <span>Încarcă Date Demo</span>
+      <!-- Demo Button (only show when no children exist) -->
+      <div *ngIf="isDemo" class="relative">
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-xl blur-sm opacity-30"></div>
+        <button 
+          type="button"
+          (click)="initializeDemo()"
+          class="relative w-full py-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl font-black shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3">
+          <span class="text-xl">🎨</span>
+          <span>Încarcă Date Demo</span>
+        </button>
+        <p class="text-xs text-center text-slate-500 mt-2 font-semibold">Vezi aplicația cu date precompletate</p>
+      </div>
+
+      <div>
+        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">
+          Cum îl cheamă? <span class="text-red-600">*</span>
+        </label>
+        <input 
+          [(ngModel)]="babyName"
+          type="text" 
+          placeholder="Ex: Luca sau Maria"
+          class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+      </div>
+
+      <div>
+        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Sex</label>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button"
+                  (click)="babySex = 'male'"
+                  [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
+                           (babySex === 'male' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+            👦 Băiat
           </button>
-          <p class="text-xs text-center text-slate-500 mt-2 font-semibold">Vezi aplicația cu date precompletate</p>
-        </div>
-
-        <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cum îl cheamă?</label>
-          <input 
-            [(ngModel)]="babyName"
-            type="text" 
-            placeholder="Ex: Luca sau Maria"
-            class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-        </div>
-
-        <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Sex</label>
-          <div class="grid grid-cols-2 gap-3">
-            <button type="button"
-                    (click)="babySex = 'male'"
-                    [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                             (babySex === 'male' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
-              👦 Băiat
-            </button>
-            <button type="button"
-                    (click)="babySex = 'female'"
-                    [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                             (babySex === 'female' ? 'bg-pink-500 text-white border-pink-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
-              👧 Fată
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Când s-a născut?</label>
-          <input 
-            [(ngModel)]="birthDate"
-            type="date" 
-            lang="ro" 
-            class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-        </div>
-
-        <div class="flex gap-3 pt-2">
-          <button 
-            (click)="modal.closeAddChild()"
-            class="flex-1 py-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-black transition-all">
-            Anulează
-          </button>
-          <button 
-            (click)="startJourney()"
-            [disabled]="!babyName || !birthDate"
-            class="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-4 rounded-xl font-black shadow-lg hover:shadow-xl disabled:opacity-40 disabled:cursor-not-allowed transition-all">
-            Salvează
+          <button type="button"
+                  (click)="babySex = 'female'"
+                  [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
+                           (babySex === 'female' ? 'bg-pink-500 text-white border-pink-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+            👧 Fată
           </button>
         </div>
+      </div>
+
+      <div>
+        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">
+          Când s-a născut? <span class="text-red-600">*</span>
+        </label>
+        <input 
+          [(ngModel)]="birthDate"
+          type="date" 
+          lang="ro" 
+          class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
       </div>
     </div>
-  </div>
+
+  </app-modal-layout>
 
   <!-- Delete Child Modal -->
   <div *ngIf="modal.modalState().deleteChild"
@@ -434,25 +426,32 @@
   </div>
 
   <!-- Edit Useful Numbers Modal -->
-  <div *ngIf="modal.modalState().editPhoneNumbers"
-       class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10001] p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl p-7 space-y-5 animate-in zoom-in duration-200 my-auto"
-         (click)="$event.stopPropagation()">
-      <div>
-        <p class="text-xs font-black uppercase tracking-[0.14em] text-blue-500">Editare</p>
-        <h3 class="text-2xl font-black text-slate-900">Gestionează Numere Utile</h3>
-      </div>
-
+  <app-modal-layout
+    *ngIf="modal.modalState().editPhoneNumbers"
+    title="Gestionează Numere Utile"
+    icon="📞"
+    theme="blue"
+    [showFooter]="true"
+    [showSaveButton]="false"
+    closeLabel="Gata"
+    [maxWidth]="'max-w-2xl'"
+    (close)="closeEditNumbersModal()">
+    
+    <div content class="space-y-5">
       <!-- Add/Edit Form -->
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 md:p-5 space-y-4">
         <div>
-          <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">Titlu</label>
+          <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">
+            Titlu <span class="text-red-600">*</span>
+          </label>
           <input type="text" [(ngModel)]="newNumberTitle" placeholder="Ex: Urgențe Medicale" 
                  class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </div>
 
         <div>
-          <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">Număr de telefon</label>
+          <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">
+            Număr de telefon <span class="text-red-600">*</span>
+          </label>
           <input type="text" [(ngModel)]="newNumberPhone" placeholder="Ex: 112 sau 0219421"
                  class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </div>
@@ -483,7 +482,7 @@
 
         <div class="flex flex-col md:flex-row gap-2">
           <button (click)="saveNumber()"
-                  [disabled]="!newNumberTitle.trim() || !newNumberPhone.trim()"
+                  [disabled]="!isNumberFormValid()"
                   class="flex-1 py-3 md:py-2.5 text-sm md:text-base rounded-lg font-black text-white bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition">
             {{ editingNumber() ? 'Actualizează' : 'Adaugă' }}
           </button>
@@ -540,49 +539,42 @@
               class="w-full py-2.5 rounded-lg font-black text-slate-600 bg-slate-100 hover:bg-slate-200 transition text-sm">
         Resetează la valorile implicite
       </button>
-
-      <button (click)="closeEditNumbersModal()"
-              class="w-full py-3 rounded-xl font-black text-slate-700 bg-slate-200 hover:bg-slate-300 active:scale-95 transition">
-        Gata
-      </button>
     </div>
-  </div>
+
+  </app-modal-layout>
 
   <!-- Edit Child Name Modal -->
-  <div *ngIf="modal.modalState().editChild"
-       class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10001] p-4">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200"
-         (click)="$event.stopPropagation()">
+  <app-modal-layout
+    *ngIf="modal.modalState().editChild"
+    title="Modifică informațiile"
+    icon="✏️"
+    theme="blue"
+    [showFooter]="true"
+    [showSaveButton]="true"
+    saveLabel="Salvează"
+    closeLabel="Anulează"
+    [isSaveDisabled]="!isEditChildFormValid()"
+    [maxWidth]="'max-w-md'"
+    (close)="closeEditChildNameModal()"
+    (save)="saveChildName()">
+    
+    <div content class="space-y-4">
       <div>
-        <p class="text-xs font-black uppercase tracking-[0.14em] text-blue-500">Editare profil</p>
-        <h3 class="text-2xl font-black text-slate-900">Modifică informațiile</h3>
+        <label class="block text-sm font-black text-slate-700 mb-2">
+          Nume <span class="text-red-600">*</span>
+        </label>
+        <input type="text" [(ngModel)]="editChildNameValue" placeholder="Ex: Andrei"
+               class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold">
       </div>
 
-      <div class="space-y-4">
-        <div>
-          <label class="block text-sm font-black text-slate-700 mb-2">Nume</label>
-          <input type="text" [(ngModel)]="editChildNameValue" placeholder="Ex: Andrei"
-                 class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold">
-        </div>
-
-        <div>
-          <label class="block text-sm font-black text-slate-700 mb-2">Data nașterii</label>
-          <input type="date" [(ngModel)]="editChildBirthDate"
-                 class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold">
-        </div>
-
-        <div class="flex gap-3">
-          <button (click)="saveChildName()"
-                  [disabled]="!editChildNameValue.trim() || !editChildBirthDate.trim()"
-                  class="flex-1 py-3 rounded-lg font-black text-white bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition">
-            Salvează
-          </button>
-          <button (click)="closeEditChildNameModal()"
-                  class="flex-1 py-3 rounded-lg font-black text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-            Anulează
-          </button>
-        </div>
+      <div>
+        <label class="block text-sm font-black text-slate-700 mb-2">
+          Data nașterii <span class="text-red-600">*</span>
+        </label>
+        <input type="date" [(ngModel)]="editChildBirthDate"
+               class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold">
       </div>
     </div>
-  </div>
+
+  </app-modal-layout>
 </div>

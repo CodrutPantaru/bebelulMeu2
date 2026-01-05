@@ -49,7 +49,22 @@
     </div>
 
     <div *ngIf="sortedMeds().length === 0" class="card text-center text-slate-500">
-      <p>Nu ai adăugat încă medicamente.</p>
+      <div class="w-24 h-24 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left red half of capsule -->
+          <ellipse cx="9" cy="12" rx="4.5" ry="6" fill="#ef4444"/>
+          <!-- Right white/cream half of capsule -->
+          <ellipse cx="15" cy="12" rx="4.5" ry="6" fill="#fef3c7"/>
+          <!-- Center line -->
+          <line x1="12" y1="6" x2="12" y2="18" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Highlight on left -->
+          <ellipse cx="8" cy="9" rx="1.5" ry="2" fill="rgba(255,255,255,0.4)"/>
+          <!-- Highlight on right -->
+          <ellipse cx="16" cy="9" rx="1.5" ry="2" fill="rgba(0,0,0,0.1)"/>
+        </svg>
+      </div>
+      <p class="font-bold">Nu ai adăugat medicamente încă</p>
+      <p class="text-sm mt-1">Apasă pe butonul din dreapta jos pentru a adăuga primul medicament</p>
     </div>
   </div>
 
@@ -64,20 +79,17 @@
 
   <!-- Modal Form -->
   @if (modal.modalState().addMedicine) {
-    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
-      <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] p-8 overflow-y-auto animate-in zoom-in duration-300">
-        <div class="flex items-center justify-between mb-6">
-          <h2 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-            <span class="text-2xl">💊</span>
-            {{ editingId() ? 'Editează' : 'Adaugă' }} Medicament
-          </h2>
-          <button (click)="modal.closeAddMedicine()"
-                  class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
-            ✕
-          </button>
-        </div>
-
-        <div class="space-y-5">
+    <app-modal-layout
+      [title]="(editingId() ? 'Editează' : 'Adaugă') + ' Medicament'"
+      [icon]="'💊'"
+      [theme]="'emerald'"
+      [closeLabel]="'Închide'"
+      [saveLabel]="'Salvează'"
+      [isSaveDisabled]="!isFormValid()"
+      (save)="save()"
+      (close)="modal.closeAddMedicine()">
+      
+      <div content class="space-y-5">
           <div>
             <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume <span class="text-red-600">*</span></label>
             <input type="text"
@@ -133,13 +145,7 @@
                       rows="2"></textarea>
           </div>
 
-          <app-modal-footer 
-            theme="blue"
-            (save)="save()"
-            (close)="modal.closeAddMedicine()">
-          </app-modal-footer>
-        </div>
       </div>
-    </div>
+    </app-modal-layout>
   }
 </div>

@@ -8,12 +8,13 @@ import { FormulaStock } from '../../models/formula.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
+import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { buildAffiliateLink } from '../../config/affiliate.config';
 
 @Component({
   selector: 'app-formula',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent],
   templateUrl: './formula.component.html',
   styleUrl: './formula.component.css'
 })
@@ -21,6 +22,7 @@ export class FormulaComponent implements OnInit {
   private formulaService = inject(FormulaService);
   modal = inject(ModalService);
   protected readonly Infinity = Infinity;
+  readonly Math = Math;
 
   private readonly defaultDailyMl = 750;
   private readonly statusCritical = 3;
@@ -41,9 +43,37 @@ export class FormulaComponent implements OnInit {
     notes: ''
   });
 
+  isFormValid = computed(() => {
+    const f = this.form();
+    const daily = parseFloat(f.avgDailyUsage);
+    const dose = parseFloat(f.doseMl);
+    const hasValidPackage = f.packageOption !== 'other' || (f.otherGrams && parseFloat(f.otherGrams) > 0);
+    return f.brand.trim().length > 0 && 
+           daily > 0 && !isNaN(daily) &&
+           dose > 0 && !isNaN(dose) &&
+           hasValidPackage;
+  });
+
   get recommendedBottlesPerDay(): number {
     const dose = Number(this.form().doseMl) || 150;
     return Math.max(1, Math.round(this.defaultDailyMl / dose));
+  }
+
+  get calculatedPortions(): number {
+    const packageGrams = this.getPackageGrams();
+    if (!packageGrams) return 0;
+    // 5g per portion
+    return Math.floor(packageGrams / 5);
+  }
+
+  private getPackageGrams(): number {
+    const f = this.form();
+    if (f.packageOption === '400') return 400;
+    if (f.packageOption === '800') return 800;
+    if (f.packageOption === 'other' && f.otherGrams) {
+      return parseFloat(f.otherGrams) || 0;
+    }
+    return 0;
   }
 
   sortedFormulas = computed(() => {

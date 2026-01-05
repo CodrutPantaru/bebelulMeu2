@@ -1,14 +1,14 @@
-<header class="sticky top-0 z-50 app-header bg-white/95 backdrop-blur-xl shadow-2xl rounded-b-3xl p-5 border-b border-white/20">
+<header class="sticky top-0 z-50 app-header bg-white/95 backdrop-blur-xl shadow-lg rounded-b-2xl px-4 py-3 border-b border-white/20">
   <div class="header-inner max-w-6xl mx-auto flex items-center justify-between">
     <!-- Left: Brand or Back Button + Title -->
-    <div class="brand flex items-center gap-3">
+    <div class="brand flex items-center gap-2.5">
       <ng-template #logoAvatar>
         <div class="logo-box">
           <img [src]="logoSrc" alt="Logo" class="logo-img" />
         </div>
       </ng-template>
       <ng-template #iconAvatar>
-        <div class="avatar w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 flex items-center justify-center text-2xl text-white shadow-xl shadow-blue-400/40 hover:shadow-2xl hover:shadow-blue-500/50 transition-all">
+        <div class="avatar w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 flex items-center justify-center text-xl text-white shadow-lg shadow-blue-400/40 hover:shadow-xl hover:shadow-blue-500/50 transition-all">
           {{ icon }}
         </div>
       </ng-template>
@@ -19,14 +19,14 @@
           </ng-container>
         </a>
         <div class="brand-info">
-          <div class="app-title text-lg font-extrabold text-slate-800">{{ title }}</div>
+          <div class="app-title text-base font-extrabold text-slate-800">{{ title }}</div>
         </div>
       } @else {
         <ng-container *ngIf="logoSrc; else iconAvatar">
           <ng-container *ngTemplateOutlet="logoAvatar"></ng-container>
         </ng-container>
         <div class="brand-info">
-          <div class="app-title text-lg font-extrabold text-slate-800">{{ title }} <span class="text-blue-500">Meu</span></div>
+          <div class="app-title text-base font-extrabold text-slate-800">{{ title }} <span class="text-blue-500">Meu</span></div>
         </div>
       }
     </div>
@@ -35,7 +35,7 @@
     <div class="actions flex items-center gap-2">
       <!-- Profile menu trigger -->
       <div class="relative">
-        <button class="user-avatar-btn w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-purple-700 text-white shadow-xl shadow-purple-400/40 flex items-center justify-center font-black text-sm hover:shadow-2xl hover:shadow-purple-500/50 hover:scale-110 active:scale-95 transition-all" (click)="toggleMenu()">
+        <button class="user-avatar-btn w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-purple-700 text-white shadow-lg shadow-purple-400/40 flex items-center justify-center font-black text-sm hover:shadow-xl hover:shadow-purple-500/50 hover:scale-110 active:scale-95 transition-all" (click)="toggleMenu()">
           <span *ngIf="auth.user(); else anon">{{ (auth.user()?.email || '')[0]?.toUpperCase() || 'U' }}</span>
           <ng-template #anon>👤</ng-template>
         </button>
@@ -52,103 +52,120 @@
         </div>
 
         @if (menuOpen()) {
-          <div class="absolute right-0 mt-3 w-80 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-100/50 p-5 z-50 menu-dropdown" (mouseleave)="closeMenu()">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-purple-700 text-white flex items-center justify-center text-sm font-black shadow-lg shadow-purple-400/40">{{ (auth.user()?.email || '')[0]?.toUpperCase() || 'U' }}</div>
-              <div class="flex-1">
-                <div class="text-sm font-black text-slate-800 truncate">{{ auth.user()?.email || 'Neautentificat' }}</div>
-                <div class="text-[11px] uppercase tracking-[0.1em] text-slate-400 flex items-center gap-2">
-                  <span>Profil</span>
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black" [class]="auth.isPro() ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : auth.isTrialActive() ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-500 border border-slate-200'">
-                    <span>{{ auth.isPro() ? 'PRO' : auth.isTrialActive() ? 'TRIAL' : 'FREE' }}</span>
-                  </span>
+          <div class="absolute right-0 mt-3 w-72 bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-100/50 overflow-hidden z-50 menu-dropdown" (mouseleave)="closeMenu()">
+            <!-- User Info -->
+            <div class="px-4 py-3 bg-gradient-to-br from-slate-50/80 to-blue-50/40 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-purple-600 text-white flex items-center justify-center text-sm font-black shadow-lg">
+                  {{ (auth.user()?.email || '')[0]?.toUpperCase() || 'U' }}
                 </div>
-                <div *ngIf="auth.isTrialActive()" class="mt-1 text-[11px] font-semibold text-amber-700">
-                  Trial activ · {{ auth.trialDaysLeft() }} zile rămase
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-bold text-slate-800 truncate">{{ auth.user()?.email || 'Vizitator' }}</div>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wide" 
+                          [class]="auth.isPro() ? 'bg-emerald-100 text-emerald-700' : auth.isTrialActive() ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-600'">
+                      {{ auth.isPro() ? '⭐ PRO' : auth.isTrialActive() ? '🎁 TRIAL' : '🌟 FREE' }}
+                    </span>
+                    <span *ngIf="auth.isTrialActive()" class="text-[10px] font-semibold text-amber-600">
+                      {{ auth.trialDaysLeft() }}d
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="space-y-2">
-              <ng-container *ngIf="auth.isPro() && auth.planStatus() === 'active' && auth.user()">
-                <button (click)="openPortal()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-black text-slate-700 flex items-center gap-2 transition-all hover:translate-x-1">
-                  <span class="text-lg">⚙️</span>
+            <!-- Menu Items -->
+            <div class="py-1.5">
+              <!-- Upgrade CTA -->
+              <ng-container *ngIf="!auth.isPro() && auth.user()">
+                <a routerLink="/upgrade" (click)="closeMenu()" 
+                   class="mx-2 mb-1.5 flex items-center gap-2.5 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">
+                  <span class="text-base">⭐</span>
+                  <span>Upgrade la Pro</span>
+                </a>
+              </ng-container>
+
+              <!-- Manage Subscription -->
+              <ng-container *ngIf="auth.isPro() && auth.planStatus() === 'active'">
+                <button (click)="openPortal()" 
+                        class="w-full px-4 py-2 text-left hover:bg-slate-50 transition-colors flex items-center gap-2.5 text-sm font-semibold text-slate-700">
+                  <span class="text-base">💳</span>
                   <span>Gestionează abonament</span>
                 </button>
-                <div class="h-px bg-slate-100"></div>
               </ng-container>
-              <ng-container *ngIf="!auth.isPro() && auth.user()">
-                <a routerLink="/upgrade" (click)="closeMenu()" class="w-full block text-left px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-rose-500 text-white text-sm font-black shadow-lg hover:shadow-xl hover:shadow-amber-500/40 active:scale-95 transition-all hover:-translate-y-1 flex items-center gap-2">
-                  <span class="text-lg">⭐</span>
-                  <span>Îmbunătățește la Pro</span>
-                </a>
-                <div class="h-px bg-slate-200/60"></div>
-              </ng-container>
-              <ng-container *ngIf="auth.user(); else loginItem">
-                <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-red-50/60 text-sm font-black text-slate-700 hover:text-red-600 flex items-center gap-2 transition-all hover:translate-x-1" (click)="logout()">
-                  <span class="text-lg">🚪</span>
-                  <span>Deconectare</span>
-                </button>
-              </ng-container>
-              <ng-template #loginItem>
-                <a routerLink="/login" (click)="closeMenu()" class="block px-3 py-2 rounded-xl hover:bg-blue-50/60 text-sm font-black text-blue-600 hover:text-blue-700 flex items-center gap-2 transition-all hover:translate-x-1">
-                  <span class="text-lg">🔑</span>
-                  <span>Autentificare / Creează cont</span>
-                </a>
-              </ng-template>
 
-              <div class="h-px bg-slate-100 my-2"></div>
+              <div class="h-px bg-slate-100 my-1.5"></div>
 
-              <a routerLink="/settings" (click)="closeMenu()" class="w-full block text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 flex items-center gap-2">
-                <span class="text-lg">⚙️</span>
-                <span>Setări</span>
+              <!-- Settings -->
+              <a routerLink="/settings" (click)="closeMenu()" 
+                 class="block px-4 py-2 hover:bg-slate-50 transition-colors">
+                <div class="flex items-center gap-2.5 text-sm font-semibold text-slate-700">
+                  <span class="text-base">⚙️</span>
+                  <span>Setări</span>
+                </div>
               </a>
 
-              <div class="h-px bg-slate-100 my-2"></div>
+              <div class="h-px bg-slate-100 my-1.5"></div>
 
-              <ng-container *ngIf="googleDrive.reauthNeeded(); else driveStatus">
-                <div class="px-3 py-3 rounded-xl bg-amber-50 border border-amber-200 text-sm font-semibold text-amber-800 flex items-start gap-3">
-                  <div class="mt-0.5">⚠️</div>
-                  <div class="flex-1 space-y-1">
-                    <div>Reautentificare necesară pentru Google Drive.</div>
-                    <button class="inline-flex items-center gap-2 text-xs font-black px-3 py-1.5 rounded-lg bg-amber-600 text-white hover:bg-amber-700 active:scale-95 transition" (click)="googleDrive.login(); closeMenu()">
-                      <span class="text-sm">🔁</span>
-                      <span>Reautorizează</span>
-                    </button>
+              <!-- Google Drive Status -->
+              <ng-container *ngIf="googleDrive.reauthNeeded()">
+                <div class="mx-2 mb-1.5 px-2.5 py-2 rounded-xl bg-amber-50 border border-amber-200">
+                  <div class="flex items-start gap-2 text-xs">
+                    <span class="text-base mt-0.5">⚠️</span>
+                    <div class="flex-1">
+                      <p class="font-bold text-amber-800 mb-1">Reautentificare necesară</p>
+                      <button class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 transition active:scale-95"
+                              (click)="googleDrive.login(); closeMenu()">
+                        Reautorizează
+                      </button>
+                    </div>
                   </div>
                 </div>
               </ng-container>
-              <ng-template #driveStatus>
-                <ng-container *ngIf="googleDrive.isLoggedIn(); else gLogin">
-                  <div *ngIf="googleDrive.isLoadingFromDrive()" class="px-3 py-2 rounded-xl bg-blue-50 border border-blue-100 text-sm font-semibold text-blue-700 flex items-center gap-2">
-                    <svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24" aria-hidden="true">
-                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
-                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    <span>Se sincronizează...</span>
-                  </div>
-                  <div *ngIf="!googleDrive.isLoadingFromDrive()" class="px-3 py-2 rounded-xl bg-green-50 border border-green-100 text-sm font-semibold text-green-700 flex items-center gap-2">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-                      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-                      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                    </svg>
-                    <span class="dot-pulse"></span>
-                    <span>Sincronizat cu Google Drive</span>
+              
+              <ng-container *ngIf="!googleDrive.reauthNeeded()">
+                <ng-container *ngIf="googleDrive.isLoggedIn(); else driveLogin">
+                  <div class="px-4 py-2">
+                    <div class="flex items-center gap-2 text-xs font-semibold"
+                         [class]="googleDrive.isLoadingFromDrive() ? 'text-blue-600' : 'text-green-600'">
+                      <div class="w-2 h-2 rounded-full" 
+                           [class]="googleDrive.isLoadingFromDrive() ? 'bg-blue-500 animate-pulse' : 'bg-green-500'"></div>
+                      <span>{{ googleDrive.isLoadingFromDrive() ? 'Sincronizare...' : 'Google Drive conectat' }}</span>
+                    </div>
                   </div>
                 </ng-container>
-              </ng-template>
-              <ng-template #gLogin>
-                <button class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 text-sm font-semibold text-slate-700 flex items-center gap-2" (click)="googleDrive.login(); closeMenu()">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+              </ng-container>
+              <ng-template #driveLogin>
+                <button (click)="googleDrive.login(); closeMenu()" 
+                        class="w-full px-4 py-2 text-left hover:bg-slate-50 transition-colors flex items-center gap-2.5 text-sm font-semibold text-slate-700">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                     <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
                     <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
                     <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                   </svg>
-                  <span>Conectează Google Drive</span>
+                  <span>Conectează Drive</span>
                 </button>
+              </ng-template>
+
+              <div class="h-px bg-slate-100 my-1.5"></div>
+
+              <!-- Login/Logout -->
+              <ng-container *ngIf="auth.user(); else loginBtn">
+                <button (click)="logout()" 
+                        class="w-full px-4 py-2 text-left hover:bg-red-50 transition-colors flex items-center gap-2.5 text-sm font-semibold text-slate-700 hover:text-red-600">
+                  <span class="text-base">🚪</span>
+                  <span>Deconectare</span>
+                </button>
+              </ng-container>
+              <ng-template #loginBtn>
+                <a routerLink="/login" (click)="closeMenu()" 
+                   class="block px-4 py-2 hover:bg-blue-50 transition-colors">
+                  <div class="flex items-center gap-2.5 text-sm font-bold text-blue-600">
+                    <span class="text-base">🔐</span>
+                    <span>Conectează-te</span>
+                  </div>
+                </a>
               </ng-template>
             </div>
           </div>

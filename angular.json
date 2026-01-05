@@ -24,6 +24,11 @@
               "src/web.config",
               "src/assets",
               {
+                "glob": "CHANGELOG.md",
+                "input": "./",
+                "output": "/"
+              },
+              {
                 "glob": "**/*",
                 "input": "public"
               }

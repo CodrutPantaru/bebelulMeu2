@@ -1,0 +1,50 @@
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-4 overflow-hidden overscroll-contain">
+  <div [class]="'bg-white rounded-3xl shadow-2xl w-full max-h-[90vh] overflow-hidden animate-in zoom-in duration-300 ' + maxWidth()">
+    
+    <!-- Header -->
+    <div class="flex items-center justify-between px-5 pt-4 pb-3 bg-gradient-to-r from-slate-50 to-slate-100/50 border-b border-slate-200">
+      <h2 class="text-lg font-black text-slate-900 flex items-center gap-2">
+        @if (icon()) {
+          <span class="text-lg">{{ icon() }}</span>
+        }
+        {{ title() }}
+      </h2>
+      <button (click)="onClose()"
+              class="w-7 h-7 bg-white hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-700 transition-all hover:rotate-90 duration-300 shadow-sm hover:shadow text-xs">
+        ✕
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="modal-content px-8 py-6 overflow-y-auto bg-white">
+      <ng-content select="[content]"></ng-content>
+    </div>
+
+    <!-- Footer -->
+    @if (showFooter()) {
+      <div class="px-8 py-3 border-t-2 border-slate-200 bg-gradient-to-br from-slate-100 to-slate-50 shadow-inner">
+        <div class="flex gap-3">
+          @if (showSaveButton()) {
+            <button (click)="onClose()"
+                    [disabled]="isLoading()"
+                    class="flex-1 py-3 bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 text-slate-700 rounded-xl font-black transition-all active:scale-95">
+              {{ closeLabel() }}
+            </button>
+            <button (click)="onSave()"
+                    [disabled]="isLoading() || isSaveDisabled()"
+                    [ngClass]="saveButtonClass"
+                    class="flex-1 py-3 text-white rounded-xl font-black shadow-lg transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+              {{ isLoading() ? '⏳ ' : '💾 ' }}{{ saveLabel() }}
+            </button>
+          } @else {
+            <button (click)="onClose()"
+                    [disabled]="isLoading()"
+                    class="w-full py-3 bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 text-slate-700 rounded-xl font-black transition-all active:scale-95">
+              {{ closeLabel() }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

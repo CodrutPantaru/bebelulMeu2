@@ -128,19 +128,19 @@
 
   <!-- Modal Form -->
   @if (modal.modalState().addFormula) {
-    <div class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
-      <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] p-8 overflow-y-auto animate-in zoom-in duration-300">
-        <div class="flex items-center justify-between mb-6">
-          <h2 class="text-2xl font-black text-slate-800">{{ editingId() ? 'Editează' : 'Adaugă' }} lot</h2>
-          <button (click)="toggleForm()"
-                  class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">
-            ✕
-          </button>
-        </div>
-
-        <div class="space-y-5">
+    <app-modal-layout
+      [title]="(editingId() ? 'Editează' : 'Adaugă') + ' lot'"
+      [icon]="'🍼'"
+      [theme]="'orange'"
+      [closeLabel]="'Închide'"
+      [saveLabel]="'Salvează'"
+      [isSaveDisabled]="!isFormValid()"
+      (save)="save()"
+      (close)="toggleForm()">
+      
+      <div content class="space-y-5">
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume lapte</label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume lapte <span class="text-red-600">*</span></label>
             <input 
               [ngModel]="form().brand"
               (ngModelChange)="updateForm('brand', $event)"
@@ -150,7 +150,7 @@
           </div>
 
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Variantă (1-4)</label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Variantă (1-4) <span class="text-red-600">*</span></label>
             <div class="grid grid-cols-4 gap-2">
               <button *ngFor="let v of ['1','2','3','4']"
                       (click)="updateForm('variant', v)"
@@ -161,7 +161,7 @@
           </div>
 
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Conținut cutie</label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Conținut cutie <span class="text-red-600">*</span></label>
             <div class="grid grid-cols-3 gap-2 mb-3">
               <button (click)="updateForm('packageOption', '400')"
                       [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().packageOption === '400' ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
@@ -187,28 +187,25 @@
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum/porție (ml)</label>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum/porție (ml) <span class="text-red-600">*</span></label>
               <input type="number" 
                      [ngModel]="form().doseMl"
                      (ngModelChange)="updateForm('doseMl', $event)"
                      class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
             </div>
-            <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Porții disponibile</label>
-              <input type="number" 
-                     [ngModel]="form().stockCount"
-                     (ngModelChange)="updateForm('stockCount', $event)"
-                     class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
-            </div>
           </div>
 
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Consum estimat / zi</label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Consum estimat / zi <span class="text-red-600">*</span></label>
             <input type="number" 
                    [ngModel]="form().avgDailyUsage"
                    (ngModelChange)="updateForm('avgDailyUsage', $event)"
                    class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
-            <p class="text-xs text-slate-500 mt-2">💡 Sugestie: {{ recommendedBottlesPerDay }} biberoane/zi</p>
+            <div class="mt-3 p-3 bg-orange-50 border-2 border-orange-100 rounded-lg">
+              <p class="text-xs font-bold text-orange-700 mb-1">📊 Estimare cutie:</p>
+              <p class="text-sm text-orange-700">• {{ calculatedPortions }} porții (5g/porție)</p>
+              <p class="text-xs text-orange-600 mt-1">≈ {{ Math.floor(calculatedPortions / 3.5) }}-{{ Math.floor(calculatedPortions / 3) }} mese (3-4 porții/masă)</p>
+            </div>
           </div>
 
           <div>
@@ -221,13 +218,7 @@
               rows="2"></textarea>
           </div>
 
-          <app-modal-footer 
-            theme="orange"
-            (save)="save()"
-            (close)="toggleForm()">
-          </app-modal-footer>
-        </div>
       </div>
-    </div>
+    </app-modal-layout>
   }
 </div>

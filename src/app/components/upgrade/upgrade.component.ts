@@ -25,7 +25,7 @@ export class UpgradeComponent implements OnInit {
       name: 'Lunar',
       price: 10,
       interval: 'lună',
-      priceId: 'price_1SlrKD6PcxpZDP11uaCMy7ff',
+      priceId: 'price_1Sm9mR6PcxpZDP11WIAEHAjx',
       popular: false,
       savings: null,
       discount: 0
@@ -35,8 +35,8 @@ export class UpgradeComponent implements OnInit {
       name: '3 Luni',
       price: 28,
       interval: '3 luni',
-      priceId: 'price_1SlrKD6PcxpZDP11IYYE2R2r',
-      popular: true,
+      priceId: 'price_1Sm9z96PcxpZDP11ALyhpf4G',
+      popular: false,
       savings: '7% economie',
       discount: 7
     },
@@ -45,7 +45,7 @@ export class UpgradeComponent implements OnInit {
       name: '6 Luni',
       price: 53,
       interval: '6 luni',
-      priceId: 'price_1SlrKD6PcxpZDP11ukg35F64',
+      priceId: 'price_1Sm9o46PcxpZDP11PsLvIzXb',
       popular: false,
       savings: '12% economie',
       discount: 12
@@ -55,8 +55,8 @@ export class UpgradeComponent implements OnInit {
       name: 'Anual',
       price: 100,
       interval: 'an',
-      priceId: 'price_1SlrKD6PcxpZDP1121oX8mDb',
-      popular: false,
+      priceId: 'price_1Sm9zp6PcxpZDP11wP8SMAdB',
+      popular: true,
       savings: '17% economie',
       discount: 17
     },
@@ -65,7 +65,7 @@ export class UpgradeComponent implements OnInit {
       name: 'Permanent',
       price: 200,
       interval: 'o dată',
-      priceId: 'price_1SlrKD6PcxpZDP11ZtsQZdzv',
+      priceId: 'price_1Sm9le6PcxpZDP11rcBoWlNv',
       popular: false,
       savings: 'Acces pe viață',
       discount: null

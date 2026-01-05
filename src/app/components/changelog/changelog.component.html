@@ -72,6 +72,42 @@
               </div>
             }
 
+            <!-- UI/UX Improvements -->
+            @if (entry.uiImprovements && entry.uiImprovements.length > 0) {
+              <div>
+                <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
+                  <span>{{ getIcon('uiImprovements') }}</span>
+                  {{ getLabel('uiImprovements') }}
+                </h3>
+                <ul class="space-y-2">
+                  @for (item of entry.uiImprovements; track item) {
+                    <li class="flex gap-3 text-slate-700">
+                      <span class="text-pink-500 font-bold mt-0.5">●</span>
+                      <span>{{ item }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <!-- Components Updated -->
+            @if (entry.components && entry.components.length > 0) {
+              <div>
+                <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
+                  <span>{{ getIcon('components') }}</span>
+                  {{ getLabel('components') }}
+                </h3>
+                <ul class="space-y-2">
+                  @for (comp of entry.components; track comp) {
+                    <li class="flex gap-3 text-slate-700">
+                      <span class="text-green-500 font-bold mt-0.5">✓</span>
+                      <span>{{ comp }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
             <!-- Technical -->
             @if (entry.technical.length > 0) {
               <div>

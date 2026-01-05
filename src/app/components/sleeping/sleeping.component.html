@@ -131,18 +131,20 @@
   </app-page-footer>
 
   <!-- Add/Edit Modal -->
-  <div *ngIf="modal.modalState().addSleep" class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8" (click)="$event.stopPropagation()">
-      <div class="flex items-center justify-between mb-6">
-        <h3 class="text-2xl font-black text-slate-800">
-          {{ editingId() ? '✏️ Editează' : '➕ Adaugă' }} Somn
-        </h3>
-        <button (click)="closeModal()" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition">✕</button>
-      </div>
-
-      <div class="space-y-5">
+  <div *ngIf="modal.modalState().addSleep">
+    <app-modal-layout
+      [title]="(editingId() ? 'Editează' : 'Adaugă') + ' Somn'"
+      [icon]="'😴'"
+      [theme]="'blue'"
+      [closeLabel]="'Închide'"
+      [saveLabel]="'Salvează'"
+      [isSaveDisabled]="!isSleepFormValid()"
+      (save)="saveSleep()"
+      (close)="closeModal()">
+      
+      <div content class="space-y-5">
         <div>
-          <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Data</label>
+          <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Data <span class="text-red-600">*</span></label>
           <input type="date"
                  [value]="form().date"
                  (change)="updateFormDate($any($event.target).value)"
@@ -151,14 +153,14 @@
 
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Ora start</label>
+            <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Ora start <span class="text-red-600">*</span></label>
             <input type="time"
                    [value]="form().startTime"
                    (change)="updateFormStartTime($any($event.target).value)"
                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
           </div>
           <div>
-            <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Ora final</label>
+            <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Ora final <span class="text-red-600">*</span></label>
             <input type="time"
                    [value]="form().endTime"
                    (change)="updateFormEndTime($any($event.target).value)"
@@ -186,14 +188,8 @@
                     class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold resize-none"
                     rows="2"></textarea>
         </div>
-
-        <app-modal-footer
-          theme="blue"
-          (save)="saveSleep()"
-          (close)="closeModal()">
-        </app-modal-footer>
       </div>
-    </div>
+    </app-modal-layout>
   </div>
 
   <!-- Full-screen Chart Modal -->

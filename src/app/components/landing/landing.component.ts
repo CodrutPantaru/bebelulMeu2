@@ -17,11 +17,12 @@ import { ToastService } from "../../services/toast.service";
 import { ModalService } from "../../services/modal.service";
 import { DemoDataService } from "../../services/demo-data.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
+import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header],
+  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css']
 })
@@ -83,6 +84,18 @@ export class LandingComponent implements OnInit {
   formulaLowSoon = computed(() => {
     const list = this.formulaService.allFormula();
     return list.some(f => f.stockCount > 0 && this.formulaService.calculateDaysUntilRestock(f.stockCount, f.avgDailyUsage) <= 3);
+  });
+
+  isAddChildFormValid = computed(() => {
+    return this.babyName.trim().length > 0 && this.birthDate.trim().length > 0;
+  });
+
+  isEditChildFormValid = computed(() => {
+    return this.editChildNameValue.trim().length > 0 && this.editChildBirthDate.trim().length > 0;
+  });
+
+  isNumberFormValid = computed(() => {
+    return this.newNumberTitle.trim().length > 0 && this.newNumberPhone.trim().length > 0;
   });
 
   isDemo = false;

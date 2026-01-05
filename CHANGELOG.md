@@ -2,6 +2,35 @@
 
 Toate schimbările notabile ale proiectului sunt documentate în acest fișier.
 
+## [1.2.0] - 2026-01-05
+
+### Noutăți
+- **Ferestre redesenate** - Toate ferestrele de dialog au acum un aspect uniform și elegant
+- **Validare îmbunătățită** - Câmpurile obligatorii sunt marcate cu (*) și butonul de salvare se activează doar când toate datele sunt completate corect
+- **Interfață mai rafinată** - Design mai curat și mai modern pentru toate formularele
+- **Experiență consistentă** - Toate secțiunile aplicației folosesc același stil vizual
+
+### Îmbunătățiri interfață
+- **Anteturi mai compacte** - Antetele ferestrelor și aplicației ocupă mai puțin spațiu pentru mai mult conținut vizibil
+- **Design mai fin** - Aspect mai rafinat și mai profesional
+- **Blocare derulare** - Când o fereastră este deschisă, fundalul nu mai poate fi derulat accidental
+- **Spațiere optimizată** - Elementele sunt mai bine aranjate pentru o navigare mai plăcută
+
+### Secțiuni actualizate
+- ✅ Medicamente - Validare automată pentru nume și termen de valabilitate
+- ✅ Scutece - Verificare completitudine date (mărime, brand, stoc)
+- ✅ Lapte Praf - Calculare automată a porțiilor disponibile din greutatea cutiei
+- ✅ Vaccinări - Asigurare că numele și data sunt completate
+- ✅ Măsurări - Verificare tip, valoare și dată
+- ✅ Alimentație - Control cantitate și oră
+- ✅ Diversificare - Validare nume aliment, categorie și etapă
+- ✅ Somn - Verificare dată și ore de somn
+- ✅ Progres Dezvoltare - Afișare statistici clare și ușor de înțeles
+- ✅ Adăugare/Editare Copil - Câmpuri verificate pentru nume și dată nașterii
+- ✅ Numere Utile - Gestionare completă cu adăugare, editare și organizare
+
+---
+
 ## [1.1.1] - 2026-01-05
 
 ### Features

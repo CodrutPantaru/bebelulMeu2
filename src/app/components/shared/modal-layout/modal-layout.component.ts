@@ -1,0 +1,54 @@
+import { Component, input, output, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-modal-layout',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './modal-layout.component.html',
+  styleUrls: ['./modal-layout.component.css']
+})
+export class ModalLayoutComponent implements OnInit, OnDestroy {
+  title = input.required<string>();
+  icon = input<string>('');
+  maxWidth = input<string>('max-w-md');
+  showFooter = input<boolean>(true);
+  showSaveButton = input<boolean>(true);
+  
+  saveLabel = input<string>('Salvează');
+  closeLabel = input<string>('Închide');
+  isLoading = input<boolean>(false);
+  isSaveDisabled = input<boolean>(false);
+  theme = input<'blue' | 'orange' | 'green' | 'purple' | 'amber' | 'emerald'>('blue');
+  
+  save = output<void>();
+  close = output<void>();
+
+  get saveButtonClass(): string {
+    const themes: { [key: string]: string } = {
+      blue: 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800',
+      orange: 'bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600',
+      green: 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700',
+      purple: 'bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700',
+      amber: 'bg-gradient-to-r from-amber-600 to-yellow-500 hover:from-amber-700 hover:to-yellow-600',
+      emerald: 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700'
+    };
+    return themes[this.theme()] || themes['blue'];
+  }
+
+  onClose() {
+    this.close.emit();
+  }
+
+  onSave() {
+    this.save.emit();
+  }
+
+  ngOnInit() {
+    document.body.style.overflow = 'hidden';
+  }
+
+  ngOnDestroy() {
+    document.body.style.overflow = '';
+  }
+}
