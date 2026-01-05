@@ -291,7 +291,7 @@ export class DemoDataService {
     try {
       const map = JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
       map[childId] = doneIds;
-      localStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
+      this.storage.saveVaccineDoneMap(map);
     } catch (err) {
       // Failed to set vaccines
     }

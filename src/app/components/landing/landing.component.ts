@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { Component, inject, signal, computed, OnInit, HostListener } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { Router, RouterModule, ActivatedRoute } from "@angular/router";
+import { Router, RouterModule, ActivatedRoute, NavigationEnd } from "@angular/router";
 import { Location } from "@angular/common";
 import { StorageService } from "../../services/storage.service";
 import { SupabaseService } from "../../services/supabase.service";
@@ -14,6 +14,7 @@ import { DiaperService } from "../../services/diaper.service";
 import { FormulaService } from "../../services/formula.service";
 import { FeedingService } from "../../services/feeding.service";
 import { SleepService } from "../../services/sleep.service";
+import { DevelopmentService } from "../../services/development.service";
 import { Header } from "../header/header";
 import { AuthService } from "../../services/auth.service";
 import { ToastService } from "../../services/toast.service";
@@ -22,6 +23,7 @@ import { DemoDataService } from "../../services/demo-data.service";
 import { PushNotificationService } from "../../services/push-notification.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
+import { filter } from "rxjs";
 
 @Component({
   selector: 'app-landing',
@@ -39,10 +41,11 @@ export class LandingComponent implements OnInit {
   private location = inject(Location);
   private medicineService = inject(MedicineService);
   private measurementService = inject(MeasurementService);
-  private diaperService = inject(DiaperService);
+  diaperService = inject(DiaperService);
   formulaService = inject(FormulaService);
   private feedingService = inject(FeedingService);
   private sleepService = inject(SleepService);
+  private developmentService = inject(DevelopmentService);
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
   private pushNotification = inject(PushNotificationService);
@@ -63,9 +66,13 @@ export class LandingComponent implements OnInit {
   diaperWarningLink = signal('');
   showDiaperAssignModal = signal(false);
   childForDiaperAssign = signal<string | null>(null);
+  showQuickDiaperModal = signal(false);
+  childForQuickDiaper = signal<string | null>(null);
   showQuickFeedingModal = signal(false);
   childForQuickFeeding = signal<string | null>(null);
   quickFeedingForm = signal({ type: 'breastmilk' as 'breastmilk' | 'pumped' | 'formula', portions: 1, pumpedVolume: 90 });
+  consumeFormulaFromStock = signal(true);
+  consumeDiaperFromStock = signal(true);
   breastfeedingStartTime = signal<number | null>(null);
   breastfeedingElapsed = signal(0);
   breastfeedingCompleted = signal(false);
@@ -163,6 +170,20 @@ export class LandingComponent implements OnInit {
     });
   });
 
+  availableDiapersForQuick = computed(() => {
+    const childId = this.childForQuickDiaper();
+    if (!childId) return [];
+    
+    const all = this.diaperService.allDiapers();
+    return all.filter(d => {
+      const hasStock = d.stockCount > 0;
+      const isAssignedToThisChild = d.usedBy && d.usedBy.includes(childId);
+      
+      // Show diapers with stock OR already assigned to this child
+      return hasStock || isAssignedToThisChild;
+    });
+  });
+
   isDemo = false;
 
   isAddChildFormValid(): boolean {
@@ -200,6 +221,18 @@ export class LandingComponent implements OnInit {
     this.showDiaperAssignModal.set(true);
   }
 
+  openQuickDiaperModal(childId: string, event?: Event) {
+    event?.stopPropagation();
+    this.childForQuickDiaper.set(childId);
+    this.consumeDiaperFromStock.set(true);
+    this.showQuickDiaperModal.set(true);
+  }
+
+  closeQuickDiaperModal() {
+    this.showQuickDiaperModal.set(false);
+    this.childForQuickDiaper.set(null);
+  }
+
   closeDiaperAssignModal() {
     this.showDiaperAssignModal.set(false);
     this.childForDiaperAssign.set(null);
@@ -212,6 +245,20 @@ export class LandingComponent implements OnInit {
     this.diaperService.addChildToDiaper(diaperId, childId);
     this.toast.success('Lotul de scutece a fost asignat copilului!');
     this.closeDiaperAssignModal();
+  }
+
+  assignDiaperAndContinue(diaperId: string) {
+    const childId = this.childForQuickDiaper();
+    if (!childId) return;
+    
+    // Assign diaper to child if not already assigned
+    const diaper = this.diaperService.allDiapers().find(d => d.id === diaperId);
+    if (diaper && (!diaper.usedBy || !diaper.usedBy.includes(childId))) {
+      this.diaperService.addChildToDiaper(diaperId, childId);
+    }
+    
+    // Enable stock consumption by default when selecting
+    this.consumeDiaperFromStock.set(true);
   }
 
   getDiaperLabel(diaper: any): string {
@@ -235,10 +282,20 @@ export class LandingComponent implements OnInit {
 
   canSaveQuickFeeding(): boolean {
     const form = this.quickFeedingForm();
-    if (form.type === 'breastmilk' || form.type === 'pumped') return true;
-    if (form.type === 'formula') {
-      return !!this.formulaService.getActiveFormulaByChild(this.childForQuickFeeding()!)();
+    
+    // Pentru alăptare directă, trebuie să fie completă (oprit cronometrul)
+    if (form.type === 'breastmilk') {
+      return this.breastfeedingCompleted();
     }
+    
+    // Pentru lapte muls, oricând e valid
+    if (form.type === 'pumped') return true;
+    
+    // Pentru formulă, permitem întotdeauna salvarea (cu sau fără lot)
+    if (form.type === 'formula') {
+      return true;
+    }
+    
     return false;
   }
 
@@ -672,7 +729,7 @@ export class LandingComponent implements OnInit {
 
     // Consume scoops from formula lot stock if applicable
     // stockCount is in scoops (măsuri/linguriți), so we consume the exact number used
-    if (form.type === 'formula' && activeFormula) {
+    if (form.type === 'formula' && activeFormula && this.consumeFormulaFromStock()) {
       const scoops = form.portions;
       this.formulaService.consumePortionsFromLot(activeFormula.id, scoops);
       this.notifyIfHalfBoxOrLess(activeFormula.id);
@@ -745,17 +802,27 @@ export class LandingComponent implements OnInit {
     }
     
     // Check if drawer should be open from query params
-    this.route.queryParams.subscribe(params => {
-      if (params['drawer'] === 'open' && activeChild) {
+    // this.route.queryParams.subscribe(params => {
+    //   if (params['drawer'] === 'open' && activeChild) {
+    //     this.showChildDrawer.set(true);
+    //     document.body.style.overflow = 'hidden';
+    //     // Clean up query params after opening
+    //     this.router.navigate([], {
+    //       relativeTo: this.route,
+    //       queryParams: {},
+    //       queryParamsHandling: 'merge',
+    //       replaceUrl: true
+    //     });
+    //   }
+    // });
+
+    this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e) => {
+      if(e.urlAfterRedirects.includes('drawer=open') && activeChild) {
         this.showChildDrawer.set(true);
         document.body.style.overflow = 'hidden';
-        // Clean up query params after opening
-        this.router.navigate([], {
-          relativeTo: this.route,
-          queryParams: {},
-          queryParamsHandling: 'merge',
-          replaceUrl: true
-        });
+      } else {
+        this.showChildDrawer.set(false);
+        document.body.style.overflow = 'auto';
       }
     });
     
@@ -792,6 +859,10 @@ export class LandingComponent implements OnInit {
     this.pushNotification.initialize().catch(() => {});
   }
 
+  ngOnDestroy() {
+  
+  }
+
   initializeDemo(): void {
     this.demoData.initializeDemoData();
     this.toast.success('Date demo încărcate! Explorează aplicația 🎉', 5000);
@@ -815,13 +886,22 @@ export class LandingComponent implements OnInit {
   }
 
   // Use the active diaper lot for the child and decrement stock by 1
-  useActiveDiaper(childId: string, event?: Event) {
-    event?.stopPropagation();
+  useActiveDiaper() {
+    const childId = this.childForQuickDiaper();
+    if (!childId) return;
+
+    // If user doesn't want to consume from stock, just close modal
+    if (!this.consumeDiaperFromStock()) {
+      this.toast.success('Scutec înregistrat (fără consum din stoc).');
+      this.closeQuickDiaperModal();
+      return;
+    }
     
-    // Check if there's an active diaper first
+    // Check if there's an active diaper
     const activeDiaper = this.diaperService.getActiveDiaperByChild(childId)();
     if (!activeDiaper) {
-      this.toast.info('Nu există un lot de scutece activ. Marchează unul în pagina Scutece.');
+      this.toast.warning('Nu există un lot de scutece asignat. Stocul nu va fi afectat.');
+      this.closeQuickDiaperModal();
       return;
     }
     
@@ -830,6 +910,7 @@ export class LandingComponent implements OnInit {
       const link = this.buildAffiliateLink(activeDiaper);
       this.diaperWarningLink.set(link);
       this.showDiaperWarningModal.set(true);
+      this.closeQuickDiaperModal();
       return;
     }
     
@@ -848,6 +929,7 @@ export class LandingComponent implements OnInit {
         this.toast.success('Am scăzut 1 scutec din lotul activ.');
       }
     }
+    this.closeQuickDiaperModal();
   }
 
   closeDiaperWarningModal() {
@@ -971,6 +1053,11 @@ export class LandingComponent implements OnInit {
     const child = this.childPendingDelete();
     if (!child) return;
     this.storage.deleteChild(child.id);
+    
+    // Delete all related data
+    this.sleepService.deleteByChild(child.id);
+    this.developmentService.deleteByChild(child.id);
+    
     if (this.selectedChildId() === child.id) {
       this.selectedChildId.set(null);
     }

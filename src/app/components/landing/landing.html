@@ -69,6 +69,101 @@
   </div>
 </app-modal-layout>
 
+<!-- Quick Diaper Modal -->
+<app-modal-layout
+  *ngIf="showQuickDiaperModal()"
+  [title]="'Scutec folosit'"
+  [icon]="'🧷'"
+  [theme]="'green'"
+  [closeLabel]="'Anulează'"
+  [saveLabel]="'Folosește'"
+  [isSaveDisabled]="false"
+  (close)="closeQuickDiaperModal()"
+  (save)="useActiveDiaper()">
+  <div content class="space-y-4">
+    <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 space-y-3">
+      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">📦 Lot scutece</label>
+      
+      @if (availableDiapersForQuick().length > 0) {
+        <div class="space-y-2 relative">
+          <!-- Selected diaper first -->
+          @for (diaper of availableDiapersForQuick(); track diaper.id) {
+            @if (hasActiveDiaper(childForQuickDiaper()!) && diaperService.getActiveDiaperByChild(childForQuickDiaper()!)()?.id === diaper.id) {
+              <!-- Selected diaper with toggle -->
+              <div class="w-full rounded-xl bg-gradient-to-br from-green-500 to-green-600 border-2 border-green-700 p-4 space-y-3 shadow-lg animate-[slideUp_0.5s_ease-out]"
+                   style="animation: slideUp 0.5s ease-out;">
+                <button type="button"
+                        (click)="assignDiaperAndContinue(diaper.id)"
+                        class="w-full text-left">
+                  <div class="flex items-start gap-3">
+                    <span class="text-xl">✓</span>
+                    <div class="flex-1">
+                      <div class="text-white font-bold text-sm">
+                        {{ getDiaperLabel(diaper) }}
+                      </div>
+                      <div class="text-green-100 text-xs mt-1">
+                        Stoc disponibil: {{ diaper.stockCount }} scutece
+                      </div>
+                    </div>
+                  </div>
+                </button>
+                
+                <!-- Toggle pentru consum din stoc -->
+                <div class="flex items-center gap-3 p-3 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                  <button 
+                    type="button"
+                    (click)="consumeDiaperFromStock.set(!consumeDiaperFromStock())"
+                    [class]="consumeDiaperFromStock() 
+                      ? 'w-12 h-6 bg-white rounded-full relative transition-all flex-shrink-0'
+                      : 'w-12 h-6 bg-green-300 rounded-full relative transition-all flex-shrink-0'">
+                    <span 
+                      [class]="consumeDiaperFromStock() 
+                        ? 'absolute top-0.5 right-0.5 w-5 h-5 bg-green-600 rounded-full transition-all shadow-sm'
+                        : 'absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-all shadow-sm'">
+                    </span>
+                  </button>
+                  <div class="flex-1">
+                    <p class="text-xs font-bold text-white">Scade din stoc</p>
+                    <p class="text-[10px] text-green-100">{{ consumeDiaperFromStock() ? 'Stocul va scădea cu 1' : 'Nu afectează stocul' }}</p>
+                  </div>
+                </div>
+              </div>
+            }
+          }
+          
+          <!-- Unselected diapers -->
+          @for (diaper of availableDiapersForQuick(); track diaper.id) {
+            @if (!(hasActiveDiaper(childForQuickDiaper()!) && diaperService.getActiveDiaperByChild(childForQuickDiaper()!)()?.id === diaper.id)) {
+              <!-- Unselected diaper -->
+              <button type="button"
+                      (click)="assignDiaperAndContinue(diaper.id)"
+                      class="w-full px-4 py-3 text-left rounded-xl bg-white border-2 border-slate-200 hover:border-green-400 hover:bg-green-50 transition-all duration-200 animate-[slideDown_0.5s_ease-out]"
+                      style="animation: slideDown 0.5s ease-out;">
+                <div class="flex items-start gap-3">
+                  <span class="text-lg text-slate-400">○</span>
+                  <div class="flex-1">
+                    <div class="text-green-700 font-bold text-sm">
+                      {{ getDiaperLabel(diaper) }}
+                    </div>
+                    <div class="text-green-600 text-xs mt-1">
+                      Stoc: {{ diaper.stockCount }} scutece
+                    </div>
+                  </div>
+                </div>
+              </button>
+            }
+          }
+        </div>
+      } @else {
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-center">
+          <p class="text-sm text-slate-600">Nu ai loturi de scutece disponibile.</p>
+          <p class="text-xs text-slate-500 mt-1">Creează un lot nou în secțiunea Scutece.</p>
+        </div>
+      }
+    </div>
+  </div>
+</app-modal-layout>
+
 <!-- Quick Feeding Modal -->
 <app-modal-layout
   *ngIf="showQuickFeedingModal()"
@@ -76,8 +171,8 @@
   [icon]="'🍼'"
   [theme]="'emerald'"
   [closeLabel]="'Anulează'"
-  [saveLabel]="'Adaugă'"
-  [showSaveButton]="!isBreastfeedingActive() && canSaveQuickFeeding()"
+  [saveLabel]="'Hrănește'"
+  [showSaveButton]="quickFeedingForm().type !== 'breastmilk' && !isBreastfeedingActive() && canSaveQuickFeeding()"
   [isSaveDisabled]="!canSaveQuickFeeding() || isBreastfeedingActive()"
   [isCloseDisabled]="isBreastfeedingActive()"
   (close)="closeQuickFeedingModal()"
@@ -248,51 +343,87 @@
       </div>
     }
 
-    <!-- Optional Formula Lot Selection -->
+    <!-- Formula Lot Selection -->
     @if (quickFeedingForm().type === 'formula') {
-      <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3 space-y-2">
-        <label class="text-xs font-bold text-blue-700 block">📦 Selectează lot (opțional):</label>
-        @if (availableFormulas().length > 0) {
-          <div class="space-y-2 max-h-32 overflow-y-auto">
-            <!-- No lot selected option -->
-            <button type="button"
-                    (click)="unassignFormulaFromChild()"
-                    [class]="!hasActiveFormula(childForQuickFeeding()!)
-                      ? 'w-full px-3 py-2 text-left rounded-lg bg-slate-300 text-slate-700 border-2 border-slate-400 text-sm font-bold'
-                      : 'w-full px-3 py-2 text-left rounded-lg bg-white border-2 border-blue-200 hover:border-blue-400 hover:bg-blue-50 transition-all text-sm text-blue-700'">
-              Fără lot selectat
-            </button>
-            
-            @for (formula of availableFormulas(); track formula.id) {
-              <button type="button"
-                      (click)="assignFormulaAndContinue(formula.id)"
-                      [class]="hasActiveFormula(childForQuickFeeding()!) && formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id
-                        ? 'w-full px-3 py-2 text-left rounded-lg bg-blue-500 text-white border-2 border-blue-600 text-sm font-bold'
-                        : 'w-full px-3 py-2 text-left rounded-lg bg-white border-2 border-blue-200 hover:border-blue-400 hover:bg-blue-50 transition-all text-sm'">
-                <div [class]="hasActiveFormula(childForQuickFeeding()!) && formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id ? 'text-white font-bold' : 'text-blue-700 font-bold'">
-                  {{ hasActiveFormula(childForQuickFeeding()!) && formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id ? '✓' : '○' }} {{ getFormulaLabel(formula) }}
-                </div>
-                <div [class]="hasActiveFormula(childForQuickFeeding()!) && formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id ? 'text-blue-100 text-xs' : 'text-blue-600 text-xs'">
-                  Stoc: {{ getFormulaPortions(formula) }} porții
-                </div>
-              </button>
-            }
-          </div>
-        } @else {
-          <p class="text-xs text-blue-600">Niciun lot de lapte disponibil. Adaugă mai întâi un lot în pagina Lapte Praf.</p>
-        }
-      </div>
-    }
-
-    <!-- Formula Info -->
-    @if (quickFeedingForm().type === 'formula' && hasActiveFormula(childForQuickFeeding()!)) {
-      <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3">
-        <p class="text-xs font-bold text-emerald-700">
-          📦 {{ getFormulaLabel(formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()!) }}
-        </p>
-        <p class="text-xs text-emerald-600 mt-1">
-          Stoc: {{ getFormulaPortions(formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()!) }} porții
-        </p>
+      <div class="space-y-3">
+        <!-- Lot Selection -->
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 space-y-3">
+          <label class="text-xs font-black uppercase tracking-widest text-blue-700 block">📦 Lot lapte praf</label>
+          
+          @if (availableFormulas().length > 0) {
+            <div class="space-y-2 relative">
+              <!-- Selected formula first -->
+              @for (formula of availableFormulas(); track formula.id) {
+                @if (hasActiveFormula(childForQuickFeeding()!) && formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id) {
+                  <!-- Selected formula with toggle -->
+                  <div class="w-full rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 border-2 border-blue-700 p-4 space-y-3 shadow-lg animate-[slideUp_0.5s_ease-out]"
+                       style="animation: slideUp 0.5s ease-out;">
+                    <button type="button"
+                            (click)="assignFormulaAndContinue(formula.id)"
+                            class="w-full text-left">
+                      <div class="flex items-start gap-3">
+                        <span class="text-xl">✓</span>
+                        <div class="flex-1">
+                          <div class="text-white font-bold text-sm">
+                            {{ getFormulaLabel(formula) }}
+                          </div>
+                          <div class="text-blue-100 text-xs mt-1">
+                            Stoc disponibil: {{ getFormulaPortions(formula) }} porții
+                          </div>
+                        </div>
+                      </div>
+                    </button>
+                    
+                    <!-- Toggle pentru consum din stoc -->
+                    <div class="flex items-center gap-3 p-3 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                      <button 
+                        type="button"
+                        (click)="consumeFormulaFromStock.set(!consumeFormulaFromStock())"
+                        [class]="consumeFormulaFromStock() 
+                          ? 'w-12 h-6 bg-white rounded-full relative transition-all flex-shrink-0'
+                          : 'w-12 h-6 bg-blue-300 rounded-full relative transition-all flex-shrink-0'">
+                        <span 
+                          [class]="consumeFormulaFromStock() 
+                            ? 'absolute top-0.5 right-0.5 w-5 h-5 bg-blue-600 rounded-full transition-all shadow-sm'
+                            : 'absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-all shadow-sm'">
+                        </span>
+                      </button>
+                      <div class="flex-1">
+                        <p class="text-xs font-bold text-white">Scade din stoc</p>
+                        <p class="text-[10px] text-blue-100">{{ consumeFormulaFromStock() ? 'Stocul va scădea' : 'Nu afectează stocul' }}</p>
+                      </div>
+                    </div>
+                  </div>
+                }
+              }
+              
+              <!-- Unselected formulas -->
+              @for (formula of availableFormulas(); track formula.id) {
+                @if (!(hasActiveFormula(childForQuickFeeding()!) && formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id)) {
+                  <!-- Unselected formula -->
+                  <button type="button"
+                          (click)="assignFormulaAndContinue(formula.id)"
+                          class="w-full px-4 py-3 text-left rounded-xl bg-white border-2 border-slate-200 hover:border-blue-400 hover:bg-blue-50 transition-all duration-200 animate-[slideDown_0.5s_ease-out]"
+                          style="animation: slideDown 0.5s ease-out;">
+                    <div class="flex items-start gap-3">
+                      <span class="text-lg text-slate-400">○</span>
+                      <div class="flex-1">
+                        <div class="text-blue-700 font-bold text-sm">
+                          {{ getFormulaLabel(formula) }}
+                        </div>
+                        <div class="text-blue-600 text-xs mt-1">
+                          Stoc: {{ getFormulaPortions(formula) }} porții
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                }
+              }
+            </div>
+          } @else {
+            <p class="text-xs text-blue-600">Niciun lot de lapte disponibil. Poți adăuga alimentare oricum sau creează un lot în pagina Lapte Praf.</p>
+          }
+        </div>
       </div>
     }
   </div>
@@ -417,21 +548,13 @@
 
             <!-- Quick diaper-use button -->
             <div class="mt-3">
-              @if (hasActiveDiaper(child.id)) {
-                <button (click)="useActiveDiaper(child.id, $event)" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl p-3 shadow-lg hover:shadow-xl transition-all active:scale-95 border-2 border-emerald-300">
-                  <div class="flex items-center justify-center gap-2">
-                    <span class="text-xl">🧷</span>
-                    <span class="text-xs font-black">Scade 1 scutec din stoc</span>
-                  </div>
-                </button>
-              } @else {
-                <button (click)="openDiaperAssignModal(child.id, $event)" class="w-full bg-gradient-to-r from-slate-100 to-slate-50 hover:from-green-50 hover:to-emerald-50 text-slate-700 hover:text-green-700 rounded-xl p-3 shadow-sm hover:shadow-md transition-all active:scale-95 border-2 border-slate-200 hover:border-green-200">
-                  <div class="flex items-center justify-center gap-2">
-                    <span class="text-xl">📦</span>
-                    <span class="text-xs font-black">Asignează un lot de scutece</span>
-                  </div>
-                </button>
-              }
+              <button (click)="openQuickDiaperModal(child.id, $event)" 
+                      class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl p-3 shadow-lg hover:shadow-xl transition-all active:scale-95 border-2 border-emerald-300">
+                <div class="flex items-center justify-center gap-2">
+                  <span class="text-xl">🧷</span>
+                  <span class="text-xs font-black">Folosește scutec</span>
+                </div>
+              </button>
             </div>
 
             <!-- Quick feeding button -->
@@ -440,7 +563,7 @@
                       class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl p-3 shadow-lg hover:shadow-xl transition-all active:scale-95 border-2 border-blue-300">
                 <div class="flex items-center justify-center gap-2">
                   <span class="text-xl">🍼</span>
-                  <span class="text-xs font-black">Alimentare rapidă</span>
+                  <span class="text-xs font-black">Hrănește</span>
                 </div>
               </button>
             </div>

@@ -223,4 +223,17 @@ export class SleepService {
     this.sleepEntries.set(entries);
     this.saveToStorage();
   }
+
+  deleteByChild(childId: string): void {
+    this.sleepEntries.update(entries => entries.filter(e => e.childId !== childId));
+    
+    // Clear active tracking if it's for this child
+    const tracking = this.activeSleepTracking();
+    if (tracking && tracking.childId === childId) {
+      this.activeSleepTracking.set(null);
+      this.saveActiveTracking();
+    }
+    
+    this.saveToStorage();
+  }
 }

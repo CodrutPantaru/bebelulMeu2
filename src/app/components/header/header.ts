@@ -41,6 +41,7 @@ export class Header {
   private elementRef = inject(ElementRef);
   modal = inject(ModalService);
   menuOpen = signal(false);
+  isLoggingOut = signal(false);
   showNotificationBanner = signal(false);
   showIOSInstallBanner = signal(false);
   notificationPermission = signal<NotificationPermission>('default');
@@ -75,18 +76,33 @@ export class Header {
   }
 
   async logout() {
+    this.isLoggingOut.set(true);
     try {
+      // Deconectare de la Google Drive
+      this.googleDrive.signOut();
+      // Așteaptă un pic pentru a finaliza cleanup-ul
+      await new Promise(resolve => setTimeout(resolve, 300));
+      // Deconectare de la Supabase
       await this.auth.signOut();
       this.router.navigate(['/login']);
     } catch (err) {
       // Error handled silently
     } finally {
+      this.isLoggingOut.set(false);
       this.closeMenu();
     }
   }
 
   async openPortal() {
     this.closeMenu();
+    
+    // Dacă utilizatorul nu este lifetime, redirectează către pagina de planuri
+    if (this.auth.planStatus() !== 'lifetime') {
+      this.router.navigate(['/upgrade']);
+      return;
+    }
+    
+    // Doar utilizatorii lifetime pot accesa portalul Stripe
     try {
       await this.stripe.openCustomerPortal();
     } catch (err) {
@@ -114,39 +130,10 @@ export class Header {
   }
 
   async loadChildrenFromDrive() {
-    this.googleDrive.isInitialSync.set(true);
-    try {
-      const data = await this.googleDrive.loadFromDrive();
-      if (data && data.children && data.children.length > 0) {
-        const event = new CustomEvent('driveSyncData', {
-          detail: {
-            children: data.children,
-            measurements: data.measurements || [],
-            vaccineDoneMap: data.vaccineDoneMap || {},
-            medicines: data.medicines || [],
-            diapers: data.diapers || [],
-            foods: data.foods || [],
-            childDiversificare: data.childDiversificare || [],
-            childTeeth: data.childTeeth || [],
-            feedings: data.feedings || [],
-            formulas: data.formulas || [],
-            sleeps: data.sleeps || [],
-            developments: data.developments || [],
-            activeChildId: data.activeChildId || null
-          }
-        });
-        window.dispatchEvent(event);
-        // Închidem loader-ul după ce primim datele
-        setTimeout(() => this.googleDrive.isInitialSync.set(false), 100);
-      } else {
-        this.googleDrive.syncMode.set('sync');
-        this.googleDrive.isInitialSync.set(false);
-        this.showFeedback('Conectat. Sincronizarea automată este activă.', 'success');
-      }
-    } catch (error) {
-      this.googleDrive.syncMode.set('sync');
-      this.googleDrive.isInitialSync.set(false);
-    }
+    // Activează imediat sync mode - datele locale vor suprascrie Drive-ul
+    this.googleDrive.syncMode.set('sync');
+    this.googleDrive.isInitialSync.set(false);
+    this.showFeedback('Conectat la Google Drive. Datele tale vor fi sincronizate automat.', 'success');
   }
 
   private showFeedback(message: string, type: 'success' | 'error' | 'warning') {

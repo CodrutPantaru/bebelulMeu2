@@ -209,16 +209,21 @@ export class GoogleDriveService {
         return await this.silentRefresh();
     }
 
-    private handleTokenResponse(tokenResponse: any) {
+    private handleTokenResponse(tokenResponse: any, isSilentRefresh: boolean = false) {
         if (tokenResponse?.access_token) {
             const expiresInSec = tokenResponse.expires_in ?? 3600;
             const expAt = Date.now() + expiresInSec * 1000;
             this.accessToken.set(tokenResponse.access_token);
             this.expiresAt.set(expAt);
-            this.isLoggedIn.set(true);
             this.reauthNeeded.set(false);
             this.persistToken(tokenResponse.access_token, expAt);
             this.scheduleRefresh(expAt);
+        } else {
+            this.reauthNeeded.set(true);
+        }
+
+        if(!isSilentRefresh) {
+            this.isLoggedIn.set(!!tokenResponse?.access_token);
         }
     }
 
@@ -239,7 +244,7 @@ export class GoogleDriveService {
                     prompt: '',
                     callback: (res: any) => {
                         if (res?.access_token) {
-                            this.handleTokenResponse(res);
+                            this.handleTokenResponse(res, true);
                             resolve();
                         } else {
                             reject(new Error('Fără access_token'));

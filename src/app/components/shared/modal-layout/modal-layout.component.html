@@ -34,7 +34,7 @@
                     [disabled]="isLoading() || isSaveDisabled()"
                     [ngClass]="saveButtonClass"
                     class="flex-1 py-3 text-white rounded-xl font-black shadow-lg transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
-              {{ isLoading() ? '⏳ ' : '💾 ' }}{{ saveLabel() }}
+              {{ isLoading() ? '⏳ ' : '' }}{{ saveLabel() }}
             </button>
           } @else {
             <button (click)="onClose()"

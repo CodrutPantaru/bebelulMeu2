@@ -42,6 +42,7 @@ export class StorageService {
   // Folosim semnale pentru a monitoriza copiii și copilul activ
   children = signal<Child[]>(this.loadChildren());
   activeChildId = signal<string | null>(this.loadActiveChildId());
+  vaccineDoneMap = signal<Record<string, string[]>>(this.loadVaccineDoneMap());
 
   constructor() {
     // Auto-sync to Drive when in sync mode and data changes
@@ -49,24 +50,23 @@ export class StorageService {
       const syncMode = this.googleDrive.syncMode();
       const isLoggedIn = this.googleDrive.isLoggedIn();
       const children = this.children();
-      const activeChildId = this.activeChildId();
       const measurements = this.measurementService.getAllMeasurements()();
-      const vaccineDoneMap = this.getVaccineDoneMap();
+      const vaccineDoneMap = this.vaccineDoneMap();
       const medicines = this.medicineService.getAll()();
       const diapers = this.diaperService.allDiapers();
       const foods = this.diversificareService.getFoods()();
       const childDiversificare = this.diversificareService.getChildDiversificare()();
-      const childTeeth = this.teethingService.exportData();
-      const feedings = this.feedingService.exportData();
-      const formulas = this.formulaService.exportData();
-      const sleeps = this.sleepService.exportData();
-      const developments = this.developmentService.exportData();
-      
-      if (syncMode === 'sync' && isLoggedIn && children.length > 0) {
+      const childTeeth = this.teethingService.getAllChildTeeth();
+      const feedings = this.feedingService.allFeedings();
+      const formulas = this.formulaService.allFormula();
+      const sleeps = this.sleepService.getAllSleep();
+      const developments = this.developmentService.getAllDevelopments();
+      console.log('StorageService effect triggered for auto-sync', syncMode);
+      if (syncMode === 'sync' && isLoggedIn) {
         // Debounce syncing to avoid excessive API calls
         const timeout = setTimeout(() => {
-          this.autoSyncToDrive(children, activeChildId, measurements, vaccineDoneMap, medicines, diapers, foods, childDiversificare, childTeeth, feedings, formulas, sleeps, developments);
-        }, 500);
+          this.autoSyncToDrive(children, measurements, vaccineDoneMap, medicines, diapers, foods, childDiversificare, childTeeth, feedings, formulas, sleeps, developments);
+        }, 1500);
         
         return () => clearTimeout(timeout);
       }
@@ -75,18 +75,26 @@ export class StorageService {
   }
 
   private getVaccineDoneMap(): Record<string, string[]> {
+    return this.vaccineDoneMap();
+  }
+  
+  private loadVaccineDoneMap(): Record<string, string[]> {
     try {
       return JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
     } catch {
       return {};
     }
   }
+  
+  saveVaccineDoneMap(map: Record<string, string[]>) {
+    localStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
+    this.vaccineDoneMap.set(map);
+  }
 
-  private async autoSyncToDrive(children: Child[], activeChildId: string | null, measurements: Measurement[], vaccineDoneMap: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], feedings: FeedingEntry[], formulas: FormulaStock[], sleeps: SleepEntry[], developments: ChildMilestone[]) {
+  private async autoSyncToDrive(children: Child[], measurements: Measurement[], vaccineDoneMap: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], feedings: FeedingEntry[], formulas: FormulaStock[], sleeps: SleepEntry[], developments: ChildMilestone[]) {
     try {
       const data = {
         children,
-        activeChildId,
         measurements,
         vaccineDoneMap,
         medicines,
@@ -191,7 +199,7 @@ export class StorageService {
       const map = this.getVaccineDoneMap();
       if (map[childId]) {
         delete map[childId];
-        localStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
+        this.saveVaccineDoneMap(map);
       }
     } catch (err) {
       // Failed to remove vaccines
@@ -339,7 +347,7 @@ export class StorageService {
 
       // Load vaccine records
       if (data.vaccineDoneMap && typeof data.vaccineDoneMap === 'object') {
-        localStorage.setItem('vaccines_done_by_child', JSON.stringify(data.vaccineDoneMap));
+        this.saveVaccineDoneMap(data.vaccineDoneMap);
       }
     } catch (err) {
       // Failed to load from Drive
