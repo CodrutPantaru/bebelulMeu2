@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, signal, computed, OnInit, HostListener } from "@angular/core";
+import { Component, inject, signal, computed, OnInit, HostListener, effect } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterModule, ActivatedRoute, NavigationEnd } from "@angular/router";
 import { Location } from "@angular/common";
@@ -60,6 +60,15 @@ export class LandingComponent implements OnInit {
   babySex: 'male' | 'female' = 'male';
   showChildDrawer = signal(false);
   selectedChildId = signal<string | null>(null);
+  
+  // Manage body overflow based on drawer state
+  private overflowEffect = effect(() => {
+    if (this.showChildDrawer()) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  });
   childPendingDelete = signal<Child | null>(null);
   childEditingName = signal<Child | null>(null);
   editChildNameValue = '';
@@ -804,36 +813,18 @@ export class LandingComponent implements OnInit {
     }
     
     // Check if drawer should be open from query params
-    // this.route.queryParams.subscribe(params => {
-    //   if (params['drawer'] === 'open' && activeChild) {
-    //     this.showChildDrawer.set(true);
-    //     document.body.style.overflow = 'hidden';
-    //     // Clean up query params after opening
-
-    // });
-
-    this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e) => {
-      if(e.urlAfterRedirects.includes('drawer=open') && activeChild) {
+    this.route.queryParams.subscribe(params => {
+      if (params['drawer'] === 'open' && activeChild) {
         this.showChildDrawer.set(true);
-        document.body.style.overflow = 'hidden';
-                this.router.navigate([], {
+        // Clean up query params after opening
+        this.router.navigate([], {
           relativeTo: this.route,
           queryParams: {},
           queryParamsHandling: 'merge',
           replaceUrl: true
         });
-      } else {
-        setTimeout(() => {
-        this.showChildDrawer.set(false);
-        document.body.style.overflow = 'auto';
-        });
       }
     });
-    
-    // Disable scroll if drawer is already open when landing on page
-    if (this.showChildDrawer()) {
-      document.body.style.overflow = 'hidden';
-    }
     
     // Load useful numbers
     this.usefulNumbers.set(this.storage.getUsefulNumbers());
@@ -883,12 +874,10 @@ export class LandingComponent implements OnInit {
       queryParamsHandling: 'merge',
       replaceUrl: true
     }).then(() => {
-    this.selectedChildId.set(childId);
-    this.storage.setActiveChild(childId);
-    this.showChildDrawer.set(true);
-    document.body.style.overflow = 'hidden';
+      this.selectedChildId.set(childId);
+      this.storage.setActiveChild(childId);
+      this.showChildDrawer.set(true);
     });
-
   }
 
   // Use the active diaper lot for the child and decrement stock by 1
@@ -1083,9 +1072,7 @@ export class LandingComponent implements OnInit {
       this.showChildDrawer.set(false);
       this.selectedChildId.set(null);
       this.storage.setActiveChild(null);
-      document.body.style.overflow = '';
     });
-
   }
 
   startDrag(event: MouseEvent | TouchEvent) {
