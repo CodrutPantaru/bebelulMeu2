@@ -106,24 +106,24 @@
           @for (group of groupedTreatments(); track group.condition) {
             <div class="bg-white rounded-2xl md:rounded-3xl overflow-hidden border-2 border-slate-200 shadow-lg md:shadow-xl">
               <!-- Condition Header - Big and Bold -->
-              <div class="bg-gradient-to-r from-purple-500 via-purple-600 to-pink-600 px-5 md:px-7 py-4 md:py-6">
-                <div class="flex items-center justify-between gap-4">
+              <div class="bg-gradient-to-r from-purple-500 via-purple-600 to-pink-600 px-4 md:px-7 py-4 md:py-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4">
                   <div class="flex-1 min-w-0">
-                    <div class="flex items-center gap-3 mb-2">
-                      <span class="text-3xl md:text-4xl">🏥</span>
-                      <h3 class="text-xl md:text-2xl lg:text-3xl font-black text-white truncate">{{ group.condition }}</h3>
+                    <div class="flex items-center gap-2 md:gap-3 mb-2">
+                      <span class="text-2xl md:text-3xl lg:text-4xl">🏥</span>
+                      <h3 class="text-lg md:text-2xl lg:text-3xl font-black text-white truncate">{{ group.condition }}</h3>
                     </div>
-                    <p class="text-white/90 text-sm md:text-base font-bold ml-12">
+                    <p class="text-white/90 text-xs md:text-base font-bold ml-9 md:ml-12">
                       {{ group.treatments.length }} medicament{{ group.treatments.length > 1 ? 'e' : '' }} activ{{ group.treatments.length > 1 ? 'e' : '' }}
                     </p>
                   </div>
                   <div class="flex gap-2 flex-shrink-0">
                     <button (click)="openTreatmentModalWithCondition(group.condition)"
-                            class="px-3 md:px-5 py-2 md:py-3 bg-white hover:bg-slate-100 text-purple-700 rounded-xl font-black text-sm md:text-base transition-all active:scale-95 shadow-lg whitespace-nowrap">
+                            class="flex-1 md:flex-none px-3 md:px-5 py-2 md:py-3 bg-white hover:bg-slate-100 text-purple-700 rounded-xl font-black text-xs md:text-base transition-all active:scale-95 shadow-lg whitespace-nowrap">
                       + Medicament
                     </button>
                     <button (click)="markConditionAsHealed(group.condition)"
-                            class="px-3 md:px-5 py-2 md:py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-black text-sm md:text-base transition-all active:scale-95 shadow-lg whitespace-nowrap">
+                            class="flex-1 md:flex-none px-3 md:px-5 py-2 md:py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-black text-xs md:text-base transition-all active:scale-95 shadow-lg whitespace-nowrap">
                       ✓ Vindecată
                     </button>
                   </div>
