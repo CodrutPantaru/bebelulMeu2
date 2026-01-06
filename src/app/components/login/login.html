@@ -5,6 +5,38 @@
     </div>
   </div>
 
+    <!-- Terms Modal (Login scope) -->
+    <app-modal-layout
+      *ngIf="modal.modalState().terms"
+      [title]="'Termeni și Condiții'"
+      [icon]="'⚖️'"
+      [showFooter]="true"
+      [showSaveButton]="false"
+      [closeLabel]="'Închide'"
+      [contentPaddingTop]="'pt-2'"
+      [maxWidth]="'max-w-3xl'"
+      (close)="modal.closeTerms()">
+      <div content>
+        <app-terms [inModal]="true"></app-terms>
+      </div>
+    </app-modal-layout>
+
+    <!-- Privacy Modal (Login scope) -->
+    <app-modal-layout
+      *ngIf="modal.modalState().privacy"
+      [title]="'Politică de Confidențialitate'"
+      [icon]="'🔐'"
+      [showFooter]="true"
+      [showSaveButton]="false"
+      [closeLabel]="'Închide'"
+      [contentPaddingTop]="'pt-2'"
+      [maxWidth]="'max-w-3xl'"
+      (close)="modal.closePrivacy()">
+      <div content>
+        <app-privacy [inModal]="true"></app-privacy>
+      </div>
+    </app-modal-layout>
+
   <div class="w-full max-w-md card">
     <div class="text-center mb-8">
       <div class="w-20 h-20 rounded-3xl bg-white flex items-center justify-center mx-auto overflow-hidden">
@@ -29,22 +61,22 @@
 
       <!-- T&C Checkbox - só para registro -->
       @if (mode === 'register') {
-        <div class="flex items-start gap-3 p-4 bg-blue-50 border border-blue-200 rounded-xl">
+        <div class="flex items-center gap-3 p-4 bg-blue-50 border border-blue-200 rounded-xl">
           <input 
             type="checkbox" 
             id="terms" 
             [(ngModel)]="agreedToTerms" 
             name="agreedToTerms"
-            class="w-5 h-5 mt-0.5 rounded border-slate-300 cursor-pointer">
+            class="w-5 h-5 rounded border-slate-300 cursor-pointer">
           <label for="terms" class="text-xs font-semibold text-slate-700 cursor-pointer flex-1">
             Accept
-            <a routerLink="/terms" target="_blank" class="text-blue-600 hover:text-blue-700 font-black underline">
+            <button type="button" (click)="openTerms()" class="text-blue-600 hover:text-blue-700 font-black underline">
               Termenii și Condițiile
-            </a>
+            </button>
             și
-            <a routerLink="/privacy" target="_blank" class="text-blue-600 hover:text-blue-700 font-black underline">
+            <button type="button" (click)="openPrivacy()" class="text-blue-600 hover:text-blue-700 font-black underline">
               Politica de Confidențialitate
-            </a>
+            </button>
           </label>
         </div>
       }

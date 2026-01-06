@@ -14,6 +14,7 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
   maxWidth = input<string>('max-w-md');
   showFooter = input<boolean>(true);
   showSaveButton = input<boolean>(true);
+  contentPaddingTop = input<string>('pt-6');
   
   saveLabel = input<string>('Salvează');
   closeLabel = input<string>('Închide');

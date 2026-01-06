@@ -3,6 +3,8 @@ import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
 export interface ModalState {
+  terms: boolean;
+  privacy: boolean;
   addChild: boolean;
   syncMode: boolean;
   selectDriveChildren: boolean;
@@ -29,6 +31,8 @@ export class ModalService {
   private router = inject(Router);
   
   modalState = signal<ModalState>({
+    terms: false,
+    privacy: false,
     addChild: false,
     syncMode: false,
     selectDriveChildren: false,
@@ -80,6 +84,8 @@ export class ModalService {
   private handleModalParam(url: string) {
     // Reset all modals
     this.modalState.set({
+      terms: false,
+      privacy: false,
       addChild: false,
       syncMode: false,
       selectDriveChildren: false,
@@ -118,6 +124,8 @@ export class ModalService {
 
   private closeAllModals() {
     this.modalState.set({
+      terms: false,
+      privacy: false,
       addChild: false,
       syncMode: false,
       selectDriveChildren: false,
@@ -190,6 +198,13 @@ export class ModalService {
   }
 
   // Landing modals
+  toggleTerms() { this.toggleModal('terms'); }
+  openTerms() { this.openModal('terms'); }
+  closeTerms() { this.closeModal('terms'); }
+
+  togglePrivacy() { this.toggleModal('privacy'); }
+  openPrivacy() { this.openModal('privacy'); }
+  closePrivacy() { this.closeModal('privacy'); }
   toggleAddChild() { this.toggleModal('addChild'); }
   openAddChild() { this.openModal('addChild'); }
   closeAddChild() { this.closeModal('addChild'); }

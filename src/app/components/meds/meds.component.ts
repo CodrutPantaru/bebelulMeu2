@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, signal, inject } from '@angular/core';
+import { Component, OnInit, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { MedicineService } from '../../services/medicine.service';
+import { StorageService } from '../../services/storage.service';
 import { ModalService } from '../../services/modal.service';
 import { Medicine } from '../../models/medicine.model';
 import { Header } from '../header/header';
@@ -30,10 +31,15 @@ type FormState = {
   templateUrl: './meds.component.html',
   styleUrls: ['./meds.component.css']
 })
-export class MedsComponent {
+export class MedsComponent implements OnInit {
   private meds = inject(MedicineService);
+    private storage = inject(StorageService);
   modal = inject(ModalService);
   private sanitizer = inject(DomSanitizer);
+
+  ngOnInit() {
+    this.storage.setActiveChild(null);
+  }
 
   private readonly defaultForm: FormState = {
     name: '',

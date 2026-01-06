@@ -13,7 +13,7 @@
     <p class="lede">Timeline avansat, măsurători detaliate, diversificare și rețete, hrănire, erupții dentare și mai mult. Sincronizarea Google Drive rămâne gratuită.</p>
 
     <!-- Free Trial CTA -->
-    @if (auth.isTrialActive()) {
+    @if (!auth.isPro() && auth.isTrialActive()) {
       <div class="trial-card">
         <div class="trial-row">
           <div class="trial-copy">
@@ -26,7 +26,7 @@
           </div>
         </div>
       </div>
-    } @else if (auth.hasUsedTrial()) {
+    } @else if (!auth.isPro() && auth.hasUsedTrial()) {
       <div class="trial-card muted">
         <div class="trial-row">
           <div class="trial-copy">
@@ -36,7 +36,7 @@
           </div>
         </div>
       </div>
-    } @else {
+    } @else if (!auth.isPro()) {
       <div class="trial-card muted">
         <div class="trial-row">
           <div class="trial-copy">

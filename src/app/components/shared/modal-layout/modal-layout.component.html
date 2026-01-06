@@ -16,7 +16,7 @@
     </div>
 
     <!-- Content -->
-    <div class="modal-content px-8 py-6 overflow-y-auto bg-white">
+    <div [class]="'modal-content px-8 ' + contentPaddingTop() + ' pb-6 overflow-y-auto bg-white'">
       <ng-content select="[content]"></ng-content>
     </div>
 

@@ -1,13 +1,23 @@
-<app-header
-  [showBack]="true"
-  backRoute="/"
-  title="Politică de Confidențialitate"
-  subtitle="Protecția datelor tale"
-  icon="🔐">
-</app-header>
+@if (!inModal) {
+  <header class="sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/icons/appHeader.png" alt="Bebelul Meu" class="h-8 w-8 rounded-md shadow-sm" />
+        <div>
+          <h1 class="text-sm font-black text-slate-800">Politică de Confidențialitate</h1>
+          <p class="text-xs text-slate-500">Protecția datelor tale</p>
+        </div>
+      </div>
+      <button type="button" (click)="closeWindow()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100">
+        <span class="text-lg">✕</span>
+        <span class="text-sm font-medium">Închide</span>
+      </button>
+    </div>
+    </header>
+}
 
 <div class="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50/30 pb-20 font-sans">
-  <div class="max-w-3xl mx-auto px-6 py-8 space-y-6">
+  <div class="max-w-3xl mx-auto px-6 py-2 space-y-6">
 
     <!-- Last Updated -->
     <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">

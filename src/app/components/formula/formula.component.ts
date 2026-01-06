@@ -32,6 +32,10 @@ export class FormulaComponent implements OnInit {
   private readonly statusCritical = 3;
   private readonly statusLow = 7;
 
+  ngOnInit() {
+    this.storageService.setActiveChild(null);
+  }
+
   formulas = computed(() => this.formulaService.allFormula());
   children = computed(() => this.storageService.children());
 
@@ -101,8 +105,6 @@ export class FormulaComponent implements OnInit {
     });
     return list;
   });
-
-  ngOnInit(): void {}
 
   openAssignModal(formula: FormulaStock) {
     const allFormulas = this.formulaService.allFormula();

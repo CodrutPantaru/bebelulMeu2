@@ -83,7 +83,7 @@
       </div>
     </button>
 
-    <button (click)="applySyncChoice('local')" class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition flex items-start gap-3">
+    <button (click)="confirmLocalOverwrite()" class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition flex items-start gap-3">
       <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-lg shadow-inner">📦</div>
       <div class="flex-1">
         <div class="font-black text-slate-900">Păstrez ce am pe dispozitiv</div>
@@ -109,6 +109,32 @@
   </div>
 </app-modal-layout>
 
+<!-- Local Overwrite Confirmation Modal -->
+<app-modal-layout
+  *ngIf="showLocalOverwriteConfirm()"
+  [title]="'⚠️ Înlocuire date Drive'"
+  [icon]="'📦'"
+  [theme]="'orange'"
+  [closeLabel]="'Anulează'"
+  [saveLabel]="'Da, înlocuiesc'"
+  [isSaveDisabled]="false"
+  (close)="cancelLocalOverwrite()"
+  (save)="proceedWithLocalOverwrite()">
+  <div content class="space-y-4">
+    <div class="rounded-xl bg-orange-50 border border-orange-200 p-4">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl">⚠️</span>
+        <div class="flex-1 text-sm">
+          <p class="font-bold text-orange-900 mb-2">Datele de pe dispozitivul tău vor înlocui tot ce ai salvat în Google Drive!</p>
+          <p class="text-orange-800">Dacă ai informații importante doar în Drive (de exemplu, de pe alt telefon sau calculator), acestea vor fi pierdute definitiv.</p>
+        </div>
+      </div>
+    </div>
+    
+    <p class="text-slate-700 text-sm font-semibold">Ești sigur că vrei să continui?</p>
+  </div>
+</app-modal-layout>
+
 <!-- Pro Success Modal -->
 <div *ngIf="modal.modalState().proSuccess" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999]">
   <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-md p-8 text-center">
@@ -124,3 +150,5 @@
     </button>
   </div>
 </div>
+
+<!-- Terms/Privacy modals rendered within specific pages (e.g., Login) -->

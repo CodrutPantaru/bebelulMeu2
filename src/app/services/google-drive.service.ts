@@ -92,7 +92,12 @@ export class GoogleDriveService {
                 this.cachedFileId.set(fileId);
             }
             return fileId;
-        } catch (err) {
+        } catch (err: any) {
+            // Detectare 401 - token invalid sau expirat
+            if (err?.status === 401 || err?.error?.error?.code === 401) {
+                this.reauthNeeded.set(true);
+                this.clearAuthState(true);
+            }
             return null;
         }
     }
@@ -112,8 +117,12 @@ export class GoogleDriveService {
                 // UPDATE (PATCH)
                 try {
                     await firstValueFrom(this.http.patch(`${this.UPLOAD_URL}/${fileId}?uploadType=media`, data, { headers }));
-                } catch (err) {
-                    // Update failed
+                } catch (err: any) {
+                    // Detectare 401 - token invalid
+                    if (err?.status === 401 || err?.error?.error?.code === 401) {
+                        this.reauthNeeded.set(true);
+                        this.clearAuthState(true);
+                    }
                 }
             } else {
                 // CREATE (POST Multipart)
@@ -128,8 +137,12 @@ export class GoogleDriveService {
 
                 try {
                     await firstValueFrom(this.http.post(`${this.UPLOAD_URL}?uploadType=multipart`, formData, { headers }));
-                } catch (err) {
-                    // Create failed
+                } catch (err: any) {
+                    // Detectare 401 - token invalid
+                    if (err?.status === 401 || err?.error?.error?.code === 401) {
+                        this.reauthNeeded.set(true);
+                        this.clearAuthState(true);
+                    }
                 }
             }
         } finally {
@@ -174,7 +187,13 @@ export class GoogleDriveService {
             );
             this.lastLoadTime = Date.now();  // Update timestamp
             return data;
-        } catch (err) {
+        } catch (err: any) {
+            // Detectare 401 - token invalid sau expirat
+            if (err?.status === 401 || err?.error?.error?.code === 401) {
+                this.reauthNeeded.set(true);
+                this.clearAuthState(true);
+                throw new Error('AUTH_EXPIRED');
+            }
             return null;
         } finally {
             // Asigură minim 800ms de loading state pentru UX mai bun

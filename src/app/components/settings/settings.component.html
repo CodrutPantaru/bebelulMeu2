@@ -138,30 +138,32 @@
           <span class="text-sm font-black text-slate-700 uppercase tracking-wide">Versiune</span>
           <span class="text-sm font-black text-blue-600 bg-blue-50/70 px-3 py-1 rounded-lg">v{{ appVersion }}</span>
         </div>
-        <a routerLink="/changelog" class="block p-4 bg-gradient-to-br from-blue-50/60 to-blue-100/60 hover:from-blue-100/60 hover:to-blue-100 rounded-2xl border border-blue-200/60 font-black text-slate-800 transition-all shadow-sm hover:shadow-md hover:bg-blue-100/80">
+        <button (click)="goToChangelog()" class="w-full text-left p-4 bg-gradient-to-br from-blue-50/60 to-blue-100/60 hover:from-blue-100/60 hover:to-blue-100 rounded-2xl border border-blue-200/60 font-black text-slate-800 transition-all shadow-sm hover:shadow-md hover:bg-blue-100/80">
           📝 Ce-i Nou - Changelog
-        </a>
+        </button>
         <a routerLink="/privacy" class="block p-4 bg-gradient-to-br from-slate-50/60 to-slate-100/60 hover:from-slate-100/60 hover:to-slate-100 rounded-2xl border border-slate-200/60 font-black text-slate-800 transition-all shadow-sm hover:shadow-md hover:bg-slate-100/80">
           📋 Politică de Confidențialitate
         </a>
       </div>
     </div>
 
-    <!-- Danger Zone Section -->
-    <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-red-200/50 p-8 transition-all hover:shadow-3xl">
-      <h2 class="text-2xl font-black text-red-600 mb-2 flex items-center gap-3">
-        <span class="text-3xl">⚠️</span>
-        <span>Ștergere Cont</span>
-      </h2>
-      <p class="text-sm text-slate-600 font-medium mb-6 ml-12 leading-relaxed">
-        Ștergerea contului tău este permanentă și nu poate fi anulată. Toate datele tale vor fi șterse.
-      </p>
+    <!-- Danger Zone Section (only if user is logged in) -->
+    @if (user()) {
+      <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-red-200/50 p-8 transition-all hover:shadow-3xl">
+        <h2 class="text-2xl font-black text-red-600 mb-2 flex items-center gap-3">
+          <span class="text-3xl">⚠️</span>
+          <span>Ștergere Cont</span>
+        </h2>
+        <p class="text-sm text-slate-600 font-medium mb-6 ml-12 leading-relaxed">
+          Ștergerea contului tău este permanentă și nu poate fi anulată. Toate datele tale vor fi șterse.
+        </p>
 
-      <button (click)="openDeleteConfirm()"
-              class="w-full py-4 bg-gradient-to-r from-red-500 via-red-600 to-rose-600 hover:from-red-600 hover:via-red-700 hover:to-rose-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg">
-        🗑️ Șterge Contul Permanent
-      </button>
-    </div>
+        <button (click)="openDeleteConfirm()"
+                class="w-full py-4 bg-gradient-to-r from-red-500 via-red-600 to-rose-600 hover:from-red-600 hover:via-red-700 hover:to-rose-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg">
+          🗑️ Șterge Contul Permanent
+        </button>
+      </div>
+    }
 
   </div>
 </div>

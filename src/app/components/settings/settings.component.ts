@@ -57,6 +57,10 @@ export class SettingsComponent {
     this.router.navigate(['/'], { replaceUrl: true });
   }
 
+  goToChangelog(): void {
+    this.router.navigate(['/changelog']);
+  }
+
   openDeleteConfirm(): void {
     this.showDeleteConfirm.set(true);
     this.deleteError.set(null);

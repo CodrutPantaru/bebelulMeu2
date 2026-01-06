@@ -1,1 +1,6 @@
-/* No additional styles needed - using Tailwind utilities */
+/* No additional styles needed - using Tailwind utilities
+:host{
+    & > div > div {
+        padding-top: 0 !important;
+    }
+} */

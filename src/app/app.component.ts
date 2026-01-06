@@ -82,6 +82,7 @@ export class AppComponent implements OnInit, OnDestroy {
   driveData = signal<any | null>(null);
   syncFetchInProgress = signal<boolean>(false);
   syncFetchError = signal<string | null>(null);
+  showLocalOverwriteConfirm = signal<boolean>(false);
   private readonly driveReminderKey = 'drive_reminder_last_seen_v1';
   private readonly syncPromptDismissedKey = 'sync_prompt_dismissed_v1';
   private readonly driveReminderIntervalMs = 24 * 60 * 60 * 1000; // 24h
@@ -204,7 +205,13 @@ export class AppComponent implements OnInit, OnDestroy {
       this.driveData.set(data);
       this.buildDriveSummary(data);
     } catch (err: any) {
-      this.syncFetchError.set('Nu am putut încărca datele din Drive. Încearcă din nou.');
+      // Detectare eroare de autentificare
+      if (err?.message === 'AUTH_EXPIRED' || err?.message?.includes('401') || err?.message?.includes('Unauthorized')) {
+        this.syncFetchError.set('Sesiunea Google a expirat. Reîmprospătează pagina și relogează-te.');
+        this.modal.closeSyncMode();
+      } else {
+        this.syncFetchError.set('Nu am putut încărca datele din Drive. Încearcă din nou.');
+      }
     } finally {
       this.syncFetchInProgress.set(false);
     }
@@ -339,6 +346,19 @@ export class AppComponent implements OnInit, OnDestroy {
       this.newBirthDate = '';
       this.newSex = 'male';
     }
+  }
+
+  confirmLocalOverwrite() {
+    this.showLocalOverwriteConfirm.set(true);
+  }
+
+  cancelLocalOverwrite() {
+    this.showLocalOverwriteConfirm.set(false);
+  }
+
+  proceedWithLocalOverwrite() {
+    this.showLocalOverwriteConfirm.set(false);
+    this.applySyncChoice('local');
   }
 
   applySyncChoice(choice: 'drive' | 'local' | 'merge') {

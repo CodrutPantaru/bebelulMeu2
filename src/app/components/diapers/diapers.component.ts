@@ -33,6 +33,10 @@ export class DiapersComponent implements OnInit {
   // expose service to template for direct actions like assignChildrenToDiaper
   diaperServiceRef = this.diaperService;
 
+  ngOnInit() {
+    this.storageService.setActiveChild(null);
+  }
+
   children = computed(() => this.storageService.children());
 
   getAssignedChildren(diaper: Diaper): Child[] {
@@ -249,10 +253,6 @@ export class DiapersComponent implements OnInit {
     });
     return sorted;
   });
-
-  ngOnInit(): void {
-    // Scutecele sunt globale - nu navigează dacă nu exista copil
-  }
 
   goBack(): void {
     this.router.navigate(['/'], { replaceUrl: true });

@@ -188,25 +188,28 @@
                 [disabled]="isBreastfeedingActive()"
                 (click)="updateQuickFeedingType('breastmilk')"
                 [class]="quickFeedingForm().type === 'breastmilk' 
-                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500'
-                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100'">
-          🤱 Matern
+                  ? 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-1'
+                  : 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-1'">
+          <span class="text-xl">🤱</span>
+          <span>Matern</span>
         </button>
         <button type="button" 
                 [disabled]="isBreastfeedingActive()"
                 (click)="updateQuickFeedingType('pumped')"
                 [class]="quickFeedingForm().type === 'pumped' 
-                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500'
-                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100'">
-          🍼 Muls
+                  ? 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-1'
+                  : 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-1'">
+          <span class="text-xl">🍼</span>
+          <span>Muls</span>
         </button>
         <button type="button" 
                 [disabled]="isBreastfeedingActive()"
                 (click)="updateQuickFeedingType('formula')"
                 [class]="quickFeedingForm().type === 'formula' 
-                  ? 'px-3 py-2 rounded-lg font-bold text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500'
-                  : 'px-3 py-2 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100'">
-          🍼 Formulă
+                  ? 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-1'
+                  : 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-1'">
+          <span class="text-xl">🍼</span>
+          <span>Formulă</span>
         </button>
       </div>
     </div>

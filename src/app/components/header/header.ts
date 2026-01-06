@@ -6,6 +6,15 @@ import { GoogleDriveService } from '../../services/google-drive.service';
 import { StorageService } from '../../services/storage.service';
 import { PwaService } from '../../services/pwa.service';
 import { MeasurementService } from '../../services/measurement.service';
+import { MedicineService } from '../../services/medicine.service';
+import { DiaperService } from '../../services/diaper.service';
+import { DiversificareService } from '../../services/diversificare.service';
+import { TeethingService } from '../../services/teething.service';
+import { FeedingService } from '../../services/feeding.service';
+import { FormulaService } from '../../services/formula.service';
+import { SleepService } from '../../services/sleep.service';
+import { DevelopmentService } from '../../services/development.service';
+import { TreatmentService } from '../../services/treatment.service';
 import { AuthService } from '../../services/auth.service';
 import { StripeService } from '../../services/stripe.service';
 import { ToastService } from '../../services/toast.service';
@@ -23,7 +32,7 @@ export class Header {
   @Input() title: string = 'Bebelul Meu';
   @Input() subtitle: string = 'Monitorizare dezvoltare bebe';
   @Input() icon: string = '👶';
-  @Input() logoSrc: string = 'assets/icons/appIcon-192.png';
+  @Input() logoSrc: string = 'assets/icons/appHeader.png';
   @Input() showBack: boolean = false;
   @Input() backRoute: string = '/';
   @Input() bgGradient: string = 'from-blue-50 to-slate-50';
@@ -33,6 +42,15 @@ export class Header {
   storage = inject(StorageService);
   googleDrive = inject(GoogleDriveService);
   measurementService = inject(MeasurementService);
+  medicineService = inject(MedicineService);
+  diaperService = inject(DiaperService);
+  diversificareService = inject(DiversificareService);
+  teethingService = inject(TeethingService);
+  feedingService = inject(FeedingService);
+  formulaService = inject(FormulaService);
+  sleepService = inject(SleepService);
+  developmentService = inject(DevelopmentService);
+  treatmentService = inject(TreatmentService);
   pwa = inject(PwaService);
   auth = inject(AuthService);
   private router = inject(Router);
@@ -93,13 +111,12 @@ export class Header {
   async openPortal() {
     this.closeMenu();
     
-    // Dacă utilizatorul nu este lifetime, redirectează către pagina de planuri
-    if (this.auth.planStatus() !== 'lifetime') {
-      this.router.navigate(['/upgrade']);
+    // Doar utilizatorii Pro cu subscripție pot accesa portalul Stripe
+    // (lifetime nu are nevoie, free/trial trebuie să facă upgrade)
+    if (!this.auth.isPro() || this.auth.planStatus() === 'lifetime') {
       return;
     }
     
-    // Doar utilizatorii lifetime pot accesa portalul Stripe
     try {
       await this.stripe.openCustomerPortal();
     } catch (err) {
@@ -129,6 +146,46 @@ export class Header {
   async loadChildrenFromDrive() {
     // Doar inițiază conectarea; alegerea modului de sincronizare se face în modalul dedicat
     this.googleDrive.login();
+  }
+
+  async manualSync() {
+    this.closeMenu();
+    if (!this.googleDrive.isLoggedIn()) {
+      this.toast.error('Nu ești conectat la Google Drive');
+      return;
+    }
+    
+    this.toast.info('Sincronizare în curs...', 2000);
+    try {
+      // Colectăm toate datele
+      const data = {
+        children: this.storage.children(),
+        measurements: this.measurementService.getAllMeasurements()(),
+        vaccineDoneMap: this.storage.vaccineDoneMap(),
+        medicines: this.medicineService.getAll()(),
+        diapers: this.diaperService.allDiapers(),
+        foods: this.diversificareService.getFoods()(),
+        childDiversificare: this.diversificareService.getChildDiversificare()(),
+        childTeeth: this.teethingService.exportData(),
+        feedings: this.feedingService.exportData(),
+        formulas: this.formulaService.exportData(),
+        sleeps: this.sleepService.exportData(),
+        developments: this.developmentService.exportData(),
+        treatments: this.treatmentService.allTreatments(),
+        treatmentDoses: this.treatmentService.allDoses()
+      };
+      await this.googleDrive.syncToDrive(data);
+      this.toast.success('✅ Sincronizare reușită!', 3000);
+    } catch (err) {
+      this.toast.error('❌ Eroare la sincronizare');
+    }
+  }
+
+  logoutFromDrive() {
+    this.closeMenu();
+    this.googleDrive.signOut();
+    localStorage.removeItem('sync_prompt_dismissed_v1');
+    this.toast.success('Deconectat de la Google Drive', 2000);
   }
 
   private showFeedback(message: string, type: 'success' | 'error' | 'warning') {
