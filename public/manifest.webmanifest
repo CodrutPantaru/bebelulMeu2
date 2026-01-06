@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#3b82f6",
-  "description": "Aplicație PWA pentru urmărirea vaccinurilor copilului tău. Sincronizare automată cu Google Drive.",
+  "description": "Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.",
   "categories": ["health", "medical", "lifestyle"],
   "lang": "ro",
   "dir": "ltr",
