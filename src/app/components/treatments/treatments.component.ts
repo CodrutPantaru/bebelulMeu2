@@ -232,8 +232,20 @@ export class TreatmentsComponent {
     const conditionName = this.newConditionName().trim();
     if (!conditionName) return;
     
-    this.closeConditionModal();
+    // Add to saved conditions if not already present
+    if (!this.savedConditions().includes(conditionName)) {
+      this.savedConditions.update(conditions => [...conditions, conditionName]);
+    }
+    
+    this.showConditionModal.set(false);
+    this.newConditionName.set('');
     this.openTreatmentModalWithCondition(conditionName);
+  }
+
+  selectConditionAndOpenTreatment(condition: string) {
+    this.showConditionModal.set(false);
+    this.newConditionName.set('');
+    this.openTreatmentModalWithCondition(condition);
   }
 
   saveTreatment() {
