@@ -704,7 +704,7 @@
           </button>
         </div>
         <div class="relative">
-          <button (click)="navigateToTreatments()" class="drawer-action">
+          <button (click)="navigateToTreatments()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">💊</span>
             <span class="text-[10px] font-black text-purple-800 uppercase tracking-wide">Tratamente</span>
           </button>
@@ -716,7 +716,7 @@
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
-        <div class="relative ribbon-wrap" *ngIf="auth.hasProAccess()">
+        <div class="relative ribbon-wrap" [class.locked]="!auth.hasProAccess()">
           <button (click)="navigateToExport()" class="drawer-action">
             <span class="text-xl">📄</span>
             <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wide">Export</span>

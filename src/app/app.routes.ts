@@ -40,6 +40,6 @@ export const routes: Routes = [
   { path: 'teething', component: TeethingComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'development', component: DevelopmentComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'sleeping', component: SleepingComponent }, // Free - sleep tracking
-  { path: 'treatments', component: TreatmentsComponent }, // Free - treatments tracking
+  { path: 'treatments', component: TreatmentsComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: '**', redirectTo: '' }
 ];
