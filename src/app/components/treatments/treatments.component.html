@@ -3,27 +3,85 @@
 <div class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 pb-24">
   <div class="container mx-auto px-4 md:px-6 py-4 md:py-6 max-w-4xl">
     
-    <!-- Header Section -->
-    <div class="header-section bg-white p-5 md:p-6 mb-4 md:mb-6">
-      <div class="header-grid">
-        <div>
-          <h1 class="text-2xl md:text-3xl lg:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
-            💊 Tratamente
-          </h1>
-          @if (currentChild()) {
-            <p class="text-slate-600 text-xs md:text-sm mt-1 md:mt-2">
-              Tratamente pentru <span class="font-bold">{{ currentChild()!.name }}</span>
-            </p>
+    <!-- Combined Header & Notification Section -->
+    <div class="bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600 rounded-2xl md:rounded-3xl p-4 md:p-6 mb-4 md:mb-6 shadow-xl relative overflow-hidden">
+      <!-- Decorative background elements -->
+      <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+      <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full blur-2xl -ml-12 -mb-12"></div>
+      
+      <div class="relative z-10 space-y-4">
+        <!-- Page Header -->
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex-1">
+            <h1 class="text-xl md:text-2xl font-black text-white flex items-center gap-2">
+              <span>💊</span>
+              <span>Tratamente</span>
+            </h1>
+            @if (currentChild()) {
+              <p class="text-blue-50 text-xs mt-1">
+                Tratamente pentru <span class="font-bold">{{ currentChild()!.name }}</span>
+              </p>
+            }
+          </div>
+
+          @if (activeTreatments().length > 0) {
+            <div class="px-3 py-1.5 bg-white/20 backdrop-blur-md border border-white/30 rounded-lg flex-shrink-0">
+              <p class="text-xs font-bold text-white">
+                ✅ {{ activeTreatments().length }} activ{{ activeTreatments().length > 1 ? 'e' : '' }}
+              </p>
+            </div>
           }
         </div>
 
-        @if (activeTreatments().length > 0) {
-          <div class="p-3 md:p-4 bg-green-50 border-2 border-green-200 rounded-xl self-start md:self-auto">
-            <p class="text-xs md:text-sm font-bold text-green-800">
-              ✅ {{ activeTreatments().length }} tratament{{ activeTreatments().length > 1 ? 'e' : '' }} activ{{ activeTreatments().length > 1 ? 'e' : '' }}
+        <!-- Divider -->
+        <div class="h-px bg-white/20"></div>
+
+        <!-- Notifications Settings -->
+        <!-- Header -->
+        <div class="flex items-start gap-3">
+          <button (click)="notificationPermissionGranted() ? toggleMedicationNotifications() : requestMedicationNotificationPermission()"
+                  [class]="medicationNotificationsEnabled() 
+                    ? 'w-10 h-10 bg-green-400 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg cursor-pointer hover:scale-110 transition-all' 
+                    : 'w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center flex-shrink-0 cursor-pointer hover:bg-white/30 transition-all hover:scale-110'">
+            <span class="text-xl">🔔</span>
+          </button>
+          <div class="flex-1">
+            <h3 class="font-bold text-white text-sm md:text-base">Notificări pentru medicamente</h3>
+            <p class="text-xs text-blue-50 mt-0.5">
+              @if (!notificationPermissionGranted()) {
+                <span>Click pe clopotel pentru a activa</span>
+              } @else if (medicationNotificationsEnabled()) {
+                <span>Primești reamintiri automate pentru doze</span>
+              } @else {
+                <span>Dezactivate - click pe clopotel pentru a activa</span>
+              }
             </p>
           </div>
-        }
+        </div>
+
+        <!-- Settings (shown only when enabled) -->
+        @if (notificationPermissionGranted() && medicationNotificationsEnabled()) {
+              <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-3 space-y-3">
+                <div>
+                  <label class="text-xs font-bold uppercase tracking-wider text-blue-100 block mb-2">⏱️ Reamintire:</label>
+                  <div class="grid grid-cols-5 gap-1.5">
+                    @for (minutes of [1, 5, 10, 15, 30]; track minutes) {
+                      <button (click)="setMedicationNotificationBefore(minutes)"
+                              [class.ring-2]="medicationNotificationMinutesBefore() === minutes"
+                              [class]="medicationNotificationMinutesBefore() === minutes 
+                                ? 'px-2 py-2 bg-green-400 text-white rounded-lg font-bold text-xs ring-white ring-offset-1 shadow-lg scale-105' 
+                                : 'px-2 py-2 bg-white/20 text-white rounded-lg font-bold text-xs hover:bg-white/30 backdrop-blur-sm transition-all hover:scale-105'">
+                        {{ minutes }}<span class="hidden sm:inline">m</span>
+                      </button>
+                    }
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-blue-100 pt-2 border-t border-white/20">
+                  <span>💡</span>
+                  <span>Notificare cu {{ medicationNotificationMinutesBefore() }} min înainte</span>
+                </div>
+              </div>
+            }
       </div>
     </div>
 
@@ -43,139 +101,137 @@
           <p class="text-slate-600 text-sm md:text-base">Adaugă primul tratament pentru {{ currentChild()!.name }}</p>
         </div>
       } @else {
-        <!-- Grouped by condition -->
-        <div class="treatment-grid">
+        <!-- Grouped by condition - New Design -->
+        <div class="space-y-4 md:space-y-6">
           @for (group of groupedTreatments(); track group.condition) {
-            <div class="space-y-2 md:space-y-3">
-              <!-- Condition Header -->
-              <div class="condition-header">
-                <span class="text-xl md:text-2xl">🏥</span>
-                <div class="flex-1 min-w-0">
-                  <h3 class="text-base md:text-lg font-black text-purple-900 truncate">{{ group.condition }}</h3>
-                  <p class="text-xs text-purple-700">{{ group.treatments.length }} tratament{{ group.treatments.length > 1 ? 'e' : '' }}</p>
-                </div>
-                <div class="buttons-container">
-                  <button (click)="markConditionAsHealed(group.condition)"
-                          class="px-3 md:px-4 py-1.5 md:py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-lg whitespace-nowrap">
-                    ✓ Vindecată
-                  </button>
-                  <button (click)="openTreatmentModalWithCondition(group.condition)"
-                          class="px-3 md:px-4 py-1.5 md:py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-lg whitespace-nowrap">
-                    + Medicament
-                  </button>
+            <div class="bg-white rounded-2xl md:rounded-3xl overflow-hidden border-2 border-slate-200 shadow-lg md:shadow-xl">
+              <!-- Condition Header - Big and Bold -->
+              <div class="bg-gradient-to-r from-purple-500 via-purple-600 to-pink-600 px-5 md:px-7 py-4 md:py-6">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-3 mb-2">
+                      <span class="text-3xl md:text-4xl">🏥</span>
+                      <h3 class="text-xl md:text-2xl lg:text-3xl font-black text-white truncate">{{ group.condition }}</h3>
+                    </div>
+                    <p class="text-white/90 text-sm md:text-base font-bold ml-12">
+                      {{ group.treatments.length }} medicament{{ group.treatments.length > 1 ? 'e' : '' }} activ{{ group.treatments.length > 1 ? 'e' : '' }}
+                    </p>
+                  </div>
+                  <div class="flex gap-2 flex-shrink-0">
+                    <button (click)="openTreatmentModalWithCondition(group.condition)"
+                            class="px-3 md:px-5 py-2 md:py-3 bg-white hover:bg-slate-100 text-purple-700 rounded-xl font-black text-sm md:text-base transition-all active:scale-95 shadow-lg whitespace-nowrap">
+                      + Medicament
+                    </button>
+                    <button (click)="markConditionAsHealed(group.condition)"
+                            class="px-3 md:px-5 py-2 md:py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-black text-sm md:text-base transition-all active:scale-95 shadow-lg whitespace-nowrap">
+                      ✓ Vindecată
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <!-- Treatments in this group -->
-              <div class="space-y-2 md:space-y-3">
+              <!-- Treatments List under condition -->
+              <div class="divide-y divide-slate-100">
                 @for (treatment of group.treatments; track treatment.id) {
-                  <div class="treatment-card relative overflow-hidden">
-                    <div class="absolute inset-0 card-overlay"></div>
-                    <div class="relative p-4 md:p-5 lg:p-6">
-                      <!-- Header -->
-                      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3 md:gap-4 mb-3 md:mb-4">
-                        <div class="flex-1 min-w-0">
-                          <h3 class="text-base md:text-lg lg:text-xl font-black text-slate-900 truncate">{{ treatment.medicineName }}</h3>
-                          <p class="text-xs md:text-sm text-slate-600 mt-1">{{ treatment.dosage }} • {{ getFrequencyLabel(treatment.frequency) }}</p>
-                          <!-- Stock indicator -->
-                          @if (getMedicineStock(treatment.medicineName); as stock) {
-                            <p class="text-xs text-slate-500 mt-2">
-                              Stoc: <span [ngClass]="stock.quantity! <= 0 ? 'text-red-600 font-bold' : stock.quantity! <= (stock.initialQuantity! * 0.2) ? 'text-orange-600 font-bold' : 'text-green-600 font-bold'">
-                                {{ stock.quantity }} {{ stock.unit }}
-                              </span>
-                            </p>
-                          }
+                  <div class="p-4 md:p-6 hover:bg-slate-50/50 transition-colors border-l-4 border-purple-300">
+                    <!-- Medicine Header -->
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
+                      <div class="flex-1 min-w-0">
+                        <h4 class="text-lg md:text-xl font-black text-slate-900">{{ treatment.medicineName }}</h4>
+                        <p class="text-sm md:text-base text-slate-600 mt-1 font-bold">{{ treatment.dosage }} • {{ getFrequencyLabel(treatment.frequency) }}</p>
+                      </div>
+                      <span [class]="'px-3 md:px-4 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-black whitespace-nowrap ' + getStatusColor(treatment.status)">
+                        {{ getStatusLabel(treatment.status) }}
+                      </span>
+                    </div>
+
+                    <!-- Medicine Details Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 pb-4 border-b border-slate-100">
+                      <!-- Stock Indicator -->
+                      @if (getMedicineStock(treatment.medicineName); as stock) {
+                        <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
+                          <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">Stoc</p>
+                          <p [ngClass]="stock.quantity! <= 0 ? 'text-red-600' : stock.quantity! <= (stock.initialQuantity! * 0.2) ? 'text-orange-600' : 'text-green-600'"
+                             class="text-lg font-black">
+                            {{ stock.quantity }} {{ stock.unit }}
+                          </p>
                         </div>
-                        <span [class]="'status-badge px-2 md:px-3 py-1 rounded-full text-xs font-bold border-2 ' + getStatusColor(treatment.status)">
-                          {{ getStatusLabel(treatment.status) }}
-                        </span>
+                      }
+                      
+                      <!-- Start Date -->
+                      <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
+                        <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">Început</p>
+                        <p class="text-base font-black text-slate-900">{{ treatment.startDate | date:'dd MMM' }}</p>
                       </div>
 
-                      <!-- Info Grid -->
-                      <div class="treatment-info-grid mb-3 md:mb-4">
-                        <div class="info-tile">
-                          <p class="info-label">Început</p>
-                          <p class="info-value">{{ treatment.startDate | date:'dd MMM' }}</p>
-                        </div>
-                        @if (treatment.durationDays) {
-                          <div class="info-tile">
-                            <p class="info-label">Durata</p>
-                            <p class="info-value">
-                              {{ treatment.durationDays }}<small class="text-xs font-bold block">zile</small>
-                              @if (treatment.status === 'active' && getDaysRemaining(treatment) !== null) {
-                                <span class="text-xs text-purple-600">({{ getDaysRemaining(treatment) }} r.)</span>
-                              }
-                            </p>
-                          </div>
-                        }
-                      </div>
-
-                      @if (treatment.notes) {
-                        <div class="bg-blue-50 rounded-lg p-2 md:p-3 mb-3 md:mb-4 border-l-4 border-blue-200">
-                          <p class="text-xs text-blue-700 font-bold mb-1">Notițe:</p>
-                          <p class="text-xs md:text-sm text-blue-900">{{ treatment.notes }}</p>
+                      <!-- Next Dose Timer -->
+                      @if (getNextDoseTime(treatment); as nextDose) {
+                        <div [class]="'rounded-xl p-3 ' + (formatTimeUntilDose(nextDose) === '🔴 Acum!' ? 'bg-gradient-to-br from-red-50 to-red-100 border-2 border-red-300 animate-pulse' : 'bg-gradient-to-br from-blue-50 to-blue-100')">
+                          <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">Urm. Doză</p>
+                          <p [class]="formatTimeUntilDose(nextDose) === '🔴 Acum!' ? 'text-red-600 text-base font-black' : 'text-blue-600 text-base font-black'">
+                            {{ formatTimeUntilDose(nextDose) }}
+                          </p>
                         </div>
                       }
 
-                      <!-- Doses -->
-                      <div class="mb-3 md:mb-4">
-                        <p class="text-xs font-black text-slate-500 uppercase tracking-wider mb-2">
-                          Doze ({{ getTreatmentDoses(treatment.id)().length }})
-                        </p>
-                        @if (getTreatmentDoses(treatment.id)().length === 0) {
-                          <p class="text-xs md:text-sm text-slate-500 italic">Nicio doză înregistrată</p>
-                        } @else {
-                          <div class="space-y-1 md:space-y-2 max-h-40 md:max-h-48 overflow-y-auto">
-                            @for (dose of getTreatmentDoses(treatment.id)().slice(0, 5); track dose.id) {
-                              <div [class]="'p-2 rounded-lg border text-xs ' + (dose.skipped ? 'bg-yellow-50 border-yellow-200' : 'bg-green-50 border-green-200')">
-                                <div class="flex items-center justify-between gap-2">
-                                  <span class="font-bold whitespace-nowrap" [class]="dose.skipped ? 'text-yellow-800' : 'text-green-800'">
-                                    {{ dose.skipped ? '⊘ Sărită' : '✓ Admin.' }}
-                                  </span>
-                                  <span class="text-xs text-slate-600 text-right">
-                                    {{ dose.takenAt | date:'dd MMM, HH:mm' }}
-                                  </span>
-                                </div>
-                                @if (dose.notes) {
-                                  <p class="text-xs text-slate-600 mt-1">{{ dose.notes }}</p>
-                                }
-                              </div>
-                            }
-                          </div>
-                        }
-                      </div>
+                      <!-- Duration -->
+                      @if (treatment.durationDays) {
+                        <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
+                          <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">Durată</p>
+                          <p class="text-base font-black text-slate-900">
+                            {{ treatment.durationDays }}<span class="text-xs font-bold ml-1">zile</span>
+                          </p>
+                          @if (treatment.status === 'active' && getDaysRemaining(treatment) !== null) {
+                            <p class="text-xs text-purple-600 font-bold mt-1">({{ getDaysRemaining(treatment) }} r.)</p>
+                          }
+                        </div>
+                      }
 
-                      <!-- Actions -->
-                      <div class="flex flex-wrap gap-1 md:gap-2 pt-3 md:pt-4 border-t border-slate-200">
-                        @if (treatment.status === 'active') {
-                          <button (click)="openDoseModal(treatment)"
-                                  class="flex-1 min-w-[100px] px-2 md:px-4 py-1.5 md:py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95">
-                            ✓ Doză
-                          </button>
-                          <button (click)="updateTreatmentStatus(treatment.id, 'completed')"
-                                  class="px-2 md:px-4 py-1.5 md:py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
-                            Final.
-                          </button>
-                          <button (click)="updateTreatmentStatus(treatment.id, 'paused')"
-                                  class="px-2 md:px-4 py-1.5 md:py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
-                            Pauză
-                          </button>
-                        }
-                        @if (treatment.status === 'paused') {
-                          <button (click)="updateTreatmentStatus(treatment.id, 'active')"
-                                  class="flex-1 min-w-[100px] px-2 md:px-4 py-1.5 md:py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95">
-                            Reia
-                          </button>
-                        }
-                        <button (click)="openTreatmentModal(treatment)"
-                                class="px-2 md:px-4 py-1.5 md:py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95">
-                          ✏️
-                        </button>
-                        <button (click)="confirmDeleteTreatment(treatment.id)"
-                                class="px-2 md:px-4 py-1.5 md:py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95">
-                          🗑️
-                        </button>
+                      <!-- Frequency -->
+                      <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
+                        <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">Frecvență</p>
+                        <p class="text-base font-black text-slate-900">{{ getFrequencyLabel(treatment.frequency) }}</p>
                       </div>
+                    </div>
+
+                    <!-- Notes if present -->
+                    @if (treatment.notes) {
+                      <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3 mb-4">
+                        <p class="text-xs font-black text-blue-700 uppercase tracking-widest mb-1">📝 Notițe</p>
+                        <p class="text-sm text-blue-900">{{ treatment.notes }}</p>
+                      </div>
+                    }
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap gap-2">
+                      @if (treatment.status === 'active') {
+                        <button (click)="openDoseModal(treatment)"
+                                class="flex-1 min-w-[120px] px-3 md:px-4 py-2 md:py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95 shadow-lg">
+                          ✓ Doză
+                        </button>
+                        <button (click)="updateTreatmentStatus(treatment.id, 'completed')"
+                                class="flex-1 min-w-[120px] px-3 md:px-4 py-2 md:py-3 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95 shadow-lg">
+                          Completat
+                        </button>
+                        <button (click)="updateTreatmentStatus(treatment.id, 'paused')"
+                                class="flex-1 min-w-[120px] px-3 md:px-4 py-2 md:py-3 bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95 shadow-lg">
+                          Pauză
+                        </button>
+                      }
+                      @if (treatment.status === 'paused') {
+                        <button (click)="updateTreatmentStatus(treatment.id, 'active')"
+                                class="flex-1 px-3 md:px-4 py-2 md:py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95 shadow-lg">
+                          Reia
+                        </button>
+                      }
+                      <button (click)="openTreatmentModal(treatment)"
+                              class="px-3 md:px-4 py-2 md:py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-black text-xs md:text-sm transition-all active:scale-95">
+                        ✏️ Editează
+                      </button>
+                      <button (click)="confirmDeleteTreatment(treatment.id)"
+                              class="px-3 md:px-4 py-2 md:py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95">
+                        🗑️
+                      </button>
                     </div>
                   </div>
                 }
@@ -200,34 +256,117 @@
   (close)="closeTreatmentModal()"
   (save)="saveTreatment()">
   <div content class="space-y-3 md:space-y-4">
+    <!-- Selectie medicament: Nou vs Existent -->
     <div>
       <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Medicament *</label>
-      @if (availableMedicines().length > 0) {
-        <div class="space-y-2">
-          <select [(ngModel)]="formMedicineName"
-                  (ngModelChange)="onMedicineSelected($event)"
-                  class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none font-bold bg-white text-sm md:text-base">
-            <option value="">Selectează sau scrie manual</option>
-            @for (med of availableMedicines(); track med.id) {
-              <option [value]="med.name">{{ med.name }}</option>
-            }
-          </select>
-          <p class="text-xs text-slate-500">sau scrie manual un medicament nou</p>
-        </div>
-      } @else {
-        <input type="text"
-               [(ngModel)]="formMedicineName"
-               class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none font-bold text-sm md:text-base"
-               placeholder="Ex: Paracetamol">
-      }
+      <select #medicineSelect (change)="onMedicineSelected(medicineSelect.value)"
+              [value]="medicineInputMode() === 'manual' ? 'manual' : formMedicineName"
+              class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none font-bold bg-white text-sm md:text-base">
+        <option value="manual" selected>📝 Medicament Nou</option>
+        @for (med of availableMedicines(); track med.id) {
+          <option [value]="med.name">{{ med.name }}</option>
+        }
+      </select>
     </div>
 
+    <!-- Nume medicament - editabil doar pentru medicament nou -->
+    @if (medicineInputMode() === 'select' && formMedicineName) {
+      <div>
+        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume medicament</label>
+        <input type="text"
+               [value]="formMedicineName"
+               disabled
+               class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-300 focus:outline-none font-bold text-sm md:text-base bg-slate-100 text-slate-600 cursor-not-allowed">
+      </div>
+    }
+
+    <!-- Detalii medicament nou -->
+    @if (medicineInputMode() === 'manual') {
+      <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3 md:p-4 space-y-3">
+        <p class="text-xs font-black text-blue-700 uppercase tracking-widest">Detalii medicament nou</p>
+
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume <span class="text-red-600">*</span></label>
+          <input type="text"
+                 [(ngModel)]="formMedicineName"
+                 placeholder="Ex: Nurofen"
+                 class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-sm md:text-base bg-white">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate <span class="text-red-600">*</span></label>
+            <input type="number"
+                   min="0"
+                   step="0.1"
+                   [(ngModel)]="formMedicineQuantity"
+                   class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-sm md:text-base">
+          </div>
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Unitate <span class="text-red-600">*</span></label>
+            <select [(ngModel)]="formMedicineUnit"
+                    class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-sm md:text-base bg-white">
+              <option value="ml">ml</option>
+              <option value="comprimate">comprimate</option>
+              <option value="capsule">capsule</option>
+              <option value="plicuri">plicuri</option>
+              <option value="doze">doze</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border-2 border-slate-200 hover:border-blue-300 transition-colors bg-white">
+            <input type="checkbox"
+                   [(ngModel)]="formMedicineIsOpened"
+                   class="w-5 h-5 rounded border-2 border-slate-300">
+            <span class="text-sm font-black text-slate-700">📦 Medicamentul este deschis</span>
+          </label>
+        </div>
+
+        @if (formMedicineIsOpened) {
+          <div>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Deschis la <span class="text-red-600">*</span></label>
+            <input type="date"
+                   lang="ro"
+                   [(ngModel)]="formMedicineOpenedAt"
+                   class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-sm md:text-base">
+          </div>
+        }
+
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Valabil (zile) <span class="text-red-600">*</span></label>
+          <input type="number"
+                 min="1"
+                 [(ngModel)]="formMedicineShelfLifeDays"
+                 class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-sm md:text-base">
+        </div>
+
+        <div>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Note</label>
+          <textarea [(ngModel)]="formMedicineNotes"
+                    placeholder="Ex: lot, prescripție"
+                    class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-sm md:text-base resize-none"
+                    rows="2"></textarea>
+        </div>
+      </div>
+    }
+
     <div>
-      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Dozaj *</label>
-      <input type="text"
-             [(ngModel)]="formDosage"
-             class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none font-bold text-sm md:text-base"
-             [placeholder]="dosagePlaceholder()">
+      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Dozaj per administrare *</label>
+      <div class="flex gap-2 items-end">
+        <div class="flex-1">
+          <input type="number"
+                 min="0"
+                 step="0.1"
+                 [(ngModel)]="formDosage"
+                 class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none font-bold text-sm md:text-base"
+                 placeholder="Ex: 5">
+        </div>
+        <div class="px-3 md:px-4 py-2 md:py-3 rounded-xl bg-slate-100 border-2 border-slate-200 font-bold text-sm md:text-base text-slate-700 whitespace-nowrap">
+          {{ medicineInputMode() === 'manual' ? formMedicineUnit : (getMedicineStock(formMedicineName)?.unit || 'unități') }}
+        </div>
+      </div>
     </div>
 
     <div>
@@ -235,17 +374,28 @@
       <select [(ngModel)]="formFrequency"
               class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none font-bold text-sm md:text-base">
         <option value="once">O singură dată</option>
-        <option value="daily">Zilnic</option>
-        <option value="twice-daily">2x/zi</option>
-        <option value="three-times-daily">3x/zi</option>
-        <option value="four-times-daily">4x/zi</option>
-        <option value="every-6h">La 6 ore</option>
-        <option value="every-8h">La 8 ore</option>
-        <option value="every-12h">La 12 ore</option>
+        <option value="daily">Zilnic (1x/zi)</option>
+        <option value="twice-daily">2x/zi (la 12h)</option>
+        <option value="three-times-daily">3x/zi (la 8h)</option>
+        <option value="four-times-daily">4x/zi (la 6h)</option>
         <option value="weekly">Săptămânal</option>
+        <option value="custom">⚙️ Custom (la X minute)</option>
         <option value="as-needed">La nevoie</option>
       </select>
     </div>
+
+    <!-- Custom frequency minutes -->
+    @if (formFrequency === 'custom') {
+      <div>
+        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Interval (minute) *</label>
+        <input type="number"
+               [(ngModel)]="formCustomMinutes"
+               min="1"
+               placeholder="Ex: 30, 60, 90"
+               class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none font-bold text-sm md:text-base bg-purple-50">
+        <p class="text-xs text-purple-600 mt-1">💡 Numărul de minute între doze</p>
+      </div>
+    }
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
       <div>
@@ -256,12 +406,19 @@
       </div>
 
       <div>
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Durată (zile) *</label>
-        <input type="number"
-               [(ngModel)]="formDurationDays"
-               min="1"
+        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Ora început</label>
+        <input type="time"
+               [(ngModel)]="formStartTime"
                class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none font-bold text-sm md:text-base">
       </div>
+    </div>
+
+    <div>
+      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Durată (zile) *</label>
+      <input type="number"
+             [(ngModel)]="formDurationDays"
+             min="1"
+             class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none font-bold text-sm md:text-base">
     </div>
 
     <div>

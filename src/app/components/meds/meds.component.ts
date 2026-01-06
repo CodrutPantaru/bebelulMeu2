@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { MedicineService } from '../../services/medicine.service';
 import { ModalService } from '../../services/modal.service';
 import { Medicine } from '../../models/medicine.model';
@@ -15,6 +16,7 @@ type FormState = {
   producer: string;
   dosage: number;
   openedAt: string;
+  isOpened: boolean;
   shelfLifeDays: number;
   quantity: number;
   unit: 'ml' | 'comprimate' | 'capsule' | 'plicuri' | 'doze';
@@ -31,12 +33,14 @@ type FormState = {
 export class MedsComponent {
   private meds = inject(MedicineService);
   modal = inject(ModalService);
+  private sanitizer = inject(DomSanitizer);
 
   private readonly defaultForm: FormState = {
     name: '',
     producer: '',
     dosage: 0,
     openedAt: new Date().toISOString().split('T')[0],
+    isOpened: false,
     shelfLifeDays: 30,
     quantity: 100,
     unit: 'ml',
@@ -92,7 +96,8 @@ export class MedsComponent {
         name: editMed.name,
         producer: editMed.producer,
         dosage: editMed.dosage,
-        openedAt: editMed.openedAt.split('T')[0],
+        openedAt: editMed.openedAt ? editMed.openedAt.split('T')[0] : new Date().toISOString().split('T')[0],
+        isOpened: !!editMed.openedAt,
         shelfLifeDays: editMed.shelfLifeDays,
         quantity: editMed.quantity,
         unit: editMed.unit,
@@ -110,32 +115,23 @@ export class MedsComponent {
     const f = this.form();
     if (!f.name) return;
 
+    const medicineData = {
+      name: f.name,
+      producer: f.producer,
+      dosage: f.dosage,
+      openedAt: f.isOpened ? f.openedAt : '',
+      shelfLifeDays: Number(f.shelfLifeDays),
+      quantity: Number(f.quantity),
+      initialQuantity: Number(f.quantity),
+      unit: f.unit,
+      notes: f.notes,
+      price: 0
+    };
+
     if (this.editingId()) {
-      this.meds.updateMedicine(this.editingId()!, {
-        name: f.name,
-        producer: f.producer,
-        dosage: f.dosage,
-        openedAt: f.openedAt,
-        shelfLifeDays: Number(f.shelfLifeDays),
-        quantity: Number(f.quantity),
-        initialQuantity: Number(f.quantity),
-        unit: f.unit,
-        notes: f.notes,
-        price: 0
-      });
+      this.meds.updateMedicine(this.editingId()!, medicineData);
     } else {
-      this.meds.addMedicine({
-        name: f.name,
-        producer: f.producer,
-        dosage: f.dosage,
-        openedAt: f.openedAt,
-        shelfLifeDays: Number(f.shelfLifeDays),
-        quantity: Number(f.quantity),
-        initialQuantity: Number(f.quantity),
-        unit: f.unit,
-        notes: f.notes,
-        price: 0
-      });
+      this.meds.addMedicine(medicineData);
     }
 
     this.modal.closeAddMedicine();
@@ -175,5 +171,84 @@ export class MedsComponent {
     if (days === 0) return 'Expiră azi';
     if (days === 1) return 'Expiră mâine';
     return `În ${days} zile`;
+  }
+
+  getCardStatus(med: Medicine & { expiresIn: number }): 'critical' | 'low' | 'ok' {
+    if (med.status === 'discarded' || med.status === 'expired' || med.expiresIn < 0) {
+      return 'critical';
+    }
+    if (med.expiresIn <= 7) {
+      return 'low';
+    }
+    return 'ok';
+  }
+
+  getUnitIcon(unit: string): string {
+    const icons: { [key: string]: string } = {
+      'ml': '💧',
+      'comprimate': '⭕',
+      'capsule': '💊',
+      'plicuri': '🔖',
+      'doze': '🥄'
+    };
+    return icons[unit] || '💊';
+  }
+
+  getUnitIconSVG(unit: string): SafeHtml {
+    const svgs: { [key: string]: string } = {
+      'ml': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;">
+        <defs>
+          <linearGradient id="liquidGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:currentColor;stop-opacity:0.3" />
+            <stop offset="100%" style="stop-color:currentColor;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <path d="M7 2h10c0.55 0 1 0.45 1 1v3c0 0.55-0.45 1-1 1H8c-0.55 0-1-0.45-1-1V3c0-0.55 0.45-1 1-1Z" fill="currentColor" opacity="0.4"/>
+        <path d="M8 6c-0.55 0-1 0.45-1 1v10c0 1.66 1.34 3 3 3h4c1.66 0 3-1.34 3-3V7c0-0.55-0.45-1-1-1H8Z" fill="url(#liquidGradient)"/>
+        <path d="M10 10h4M10 13h4" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+      </svg>`,
+      'comprimate': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;">
+        <rect x="3" y="3" width="18" height="18" rx="2.5" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+        <circle cx="12" cy="8" r="1.8" fill="currentColor"/>
+        <circle cx="16" cy="8" r="1.8" fill="currentColor"/>
+        <circle cx="8" cy="12" r="1.8" fill="currentColor"/>
+        <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+        <circle cx="16" cy="12" r="1.8" fill="currentColor"/>
+        <circle cx="8" cy="16" r="1.8" fill="currentColor"/>
+        <circle cx="12" cy="16" r="1.8" fill="currentColor"/>
+        <circle cx="16" cy="16" r="1.8" fill="currentColor"/>
+      </svg>`,
+      'capsule': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;">
+        <defs>
+          <linearGradient id="capsuleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:currentColor;stop-opacity:0.6" />
+            <stop offset="50%" style="stop-color:currentColor;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:currentColor;stop-opacity:0.6" />
+          </linearGradient>
+        </defs>
+        <path d="M5 11c0-1.66 1.34-3 3-3h8c1.66 0 3 1.34 3 3s-1.34 3-3 3H8c-1.66 0-3-1.34-3-3Z" fill="url(#capsuleGradient)"/>
+        <ellipse cx="8" cy="11" rx="1.5" ry="2.5" fill="currentColor" opacity="0.3"/>
+      </svg>`,
+      'plicuri': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;">
+        <g transform="translate(12, 12) rotate(-25) translate(-12, -12)">
+          <rect x="4" y="7" width="16" height="10" rx="1" ry="1" fill="currentColor" opacity="0.8"/>
+          <path d="M4 7l8 5 8-5" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+      'doze': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;">
+        <defs>
+          <linearGradient id="spoonGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:currentColor;stop-opacity:0.5" />
+            <stop offset="100%" style="stop-color:currentColor;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <path d="M6 9c0-1.5 1.34-2.7 3-2.7 1.66 0 3 1.2 3 2.7s-1.34 2.7-3 2.7c-1.66 0-3-1.2-3-2.7Z" fill="url(#spoonGradient)"/>
+        <path d="M9 12v7c0 0.55-0.45 1-1 1s-1-0.45-1-1v-7h2Z" fill="currentColor" opacity="0.6"/>
+        <circle cx="9" cy="8.5" r="0.6" fill="white" opacity="0.4"/>
+      </svg>`
+    };
+    const svg = svgs[unit] || `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;"><circle cx="7" cy="8" r="3"/><path d="M17 8c0-1.66-1.34-3-3-3-1.65 0-3 1.34-3 3 0 1.66 1.35 3 3 3 1.66 0 3-1.34 3-3zM10 12H5c-2.76 0-5 2.24-5 5v7h20v-7c0-2.76-2.24-5-5-5h-5z"/></svg>`;
+    return this.sanitizer.bypassSecurityTrustHtml(svg);
   }
 }

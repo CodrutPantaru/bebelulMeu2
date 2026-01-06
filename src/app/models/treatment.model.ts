@@ -1,13 +1,15 @@
 export type TreatmentStatus = 'active' | 'completed' | 'paused' | 'cancelled' | 'healed';
-export type TreatmentFrequency = 'once' | 'daily' | 'twice-daily' | 'three-times-daily' | 'four-times-daily' | 'every-6h' | 'every-8h' | 'every-12h' | 'weekly' | 'as-needed';
+export type TreatmentFrequency = 'once' | 'daily' | 'twice-daily' | 'three-times-daily' | 'four-times-daily' | 'every-6h' | 'every-8h' | 'every-12h' | 'weekly' | 'custom' | 'as-needed';
 
 export interface Treatment {
   id: string;
   childId: string;
   condition?: string; // Afecțiune/boală: "Răceală", "Febră", etc.
   medicineName: string;
+  medicineId?: string; // ID-ul medicamentului (relație cu Medicine)
   dosage: string; // "5ml", "1 comprimat", etc.
   frequency: TreatmentFrequency;
+  customMinutes?: number; // For custom frequency only
   startDate: string; // ISO date
   endDate?: string; // ISO date - optional pentru tratamente pe termen lung
   durationDays?: number; // Alternative to endDate

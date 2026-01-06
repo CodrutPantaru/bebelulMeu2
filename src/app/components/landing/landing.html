@@ -223,11 +223,11 @@
             <!-- Breast Side Selector -->
             <div class="flex gap-2 justify-center">
               <button (click)="breastSide.set('left')" 
-                      [class]="breastSide() === 'left' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : 'px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-sm'">
+                      [class]="breastSide() === 'left' ? 'px-2 md:px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-xs md:text-sm' : 'px-2 md:px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-xs md:text-sm'">
                 ← Sân stâng
               </button>
               <button (click)="breastSide.set('right')" 
-                      [class]="breastSide() === 'right' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : 'px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-sm'">
+                      [class]="breastSide() === 'right' ? 'px-2 md:px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-xs md:text-sm' : 'px-2 md:px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-xs md:text-sm'">
                 Sân drept →
               </button>
             </div>
@@ -238,17 +238,19 @@
             </button>
             
             <!-- Notification Interval -->
-            <div class="flex items-center justify-center gap-2 text-xs">
-              <label class="text-slate-600">🔔:</label>
-              <select [(ngModel)]="breastfeedingNotificationInterval" 
-                      (change)="updateNotificationInterval(breastfeedingNotificationInterval())"
-                      class="px-2 py-1 text-xs font-bold bg-white border-2 border-blue-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
-                <option [value]="1">1m</option>
-                <option [value]="15">15m</option>
-                <option [value]="30">30m</option>
-                <option [value]="60">60m</option>
-              </select>
-            </div>
+            @if (notificationPermissionGranted()) {
+              <div class="flex items-center justify-center gap-2 text-xs">
+                <label class="text-slate-600">🔔:</label>
+                <select [(ngModel)]="breastfeedingNotificationInterval" 
+                        (change)="updateNotificationInterval(breastfeedingNotificationInterval())"
+                        class="px-2 py-1 text-xs font-bold bg-white border-2 border-blue-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  <option [value]="1">1m</option>
+                  <option [value]="15">15m</option>
+                  <option [value]="30">30m</option>
+                  <option [value]="60">60m</option>
+                </select>
+              </div>
+            }
           </div>
         } @else {
           <!-- Active State - Compact Timer -->
@@ -556,6 +558,42 @@
                 </div>
               </button>
             </div>
+
+            <!-- Next Medication Dose Button -->
+            @if (getNextMedicationDose(child.id)) {
+              <div class="mt-3 relative">
+                <button (click)="openDoseModal(child.id, $event)"
+                        [disabled]="!auth.hasProAccess()"
+                        [ngClass]="auth.hasProAccess() && formatTimeUntilDose(getNextMedicationDose(child.id)!.nextDoseTime) === 'Acum!' 
+                          ? 'enabled:bg-gradient-to-br enabled:from-red-500 enabled:via-red-600 enabled:to-rose-600 enabled:border-red-400 enabled:animate-pulse'
+                          : 'enabled:bg-gradient-to-br enabled:from-purple-500 enabled:via-purple-600 enabled:to-pink-600 enabled:border-purple-400'"
+                        class="w-full text-white rounded-2xl p-3 shadow-xl hover:shadow-2xl transition-all active:scale-95 border-2 group hover:scale-[1.02] relative overflow-hidden disabled:opacity-40 disabled:cursor-not-allowed bg-gradient-to-br from-slate-400 to-slate-500 border-slate-400">
+                  <!-- Subtle background pattern -->
+                  <div class="absolute inset-0 bg-white/5 backdrop-blur-sm"></div>
+                  
+                  <div class="relative flex items-center justify-between gap-2">
+                    <!-- Left: Action text -->
+                    <div class="min-w-0 text-left">
+                      <div class="text-xs font-black">Administreaza doza</div>
+                      <div class="text-[10px] opacity-90 mt-0.5 font-bold">de medicament</div>
+                    </div>
+                    
+                    <!-- Right: Time info -->
+                    <div class="flex-shrink-0 text-right">
+                      <div class="text-[10px] opacity-90 font-bold">Timp rămas</div>
+                      <div class="text-xs font-black leading-tight">{{ formatTimeUntilDose(getNextMedicationDose(child.id)!.nextDoseTime) }}</div>
+                    </div>
+                  </div>
+                </button>
+                
+                <!-- PRO Badge -->
+                @if (!auth.hasProAccess()) {
+                  <div class="absolute -top-2 -right-2 bg-gradient-to-br from-amber-400 to-orange-500 text-white px-2 py-1 rounded-full text-xs font-black shadow-lg border-2 border-amber-300">
+                    PRO
+                  </div>
+                }
+              </div>
+            }
 
           </div>
         </div>
@@ -1045,5 +1083,73 @@
       </div>
     </div>
 
+  </app-modal-layout>
+
+  <!-- Medication Dose Modal -->
+  <app-modal-layout
+    *ngIf="selectedDoseInfo()"
+    [title]="'Administrează doză'"
+    [icon]="'💊'"
+    [theme]="'purple'"
+    [closeLabel]="'Anulează'"
+    [saveLabel]="'✓ Administrează'"
+    (close)="closeDoseModal()"
+    (save)="administreDose()">
+    <div content class="space-y-4">
+      @if (selectedDoseInfo()) {
+        <!-- Medicine Info Card -->
+        <div class="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-200 rounded-xl md:rounded-2xl p-4 md:p-6">
+          <!-- Medicine Name + Dosage -->
+          <div class="flex items-center gap-3 mb-4 pb-4 border-b-2 border-purple-200">
+            <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-purple-100 flex items-center justify-center flex-shrink-0 shadow-md" [innerHTML]="getUnitIconSVGForDose(selectedDoseInfo()!.medicineUnit || 'doze')">
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-base md:text-lg font-black text-purple-900 truncate">{{ selectedDoseInfo()!.treatment.medicineName }}</p>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-xs md:text-sm">📏</span>
+                <p class="text-xs md:text-sm font-bold text-purple-600">Doză:</p>
+                <p class="text-sm md:text-base font-black text-purple-700">
+                  {{ selectedDoseInfo()!.treatment.dosage }}
+                  @if (selectedDoseInfo()!.medicineUnit) {
+                    <span class="text-xs md:text-sm font-bold text-purple-600 ml-1">{{ selectedDoseInfo()!.medicineUnit }}</span>
+                  }
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Details -->
+          <div class="space-y-3">
+            @if (selectedDoseInfo()!.treatment.condition) {
+              <div class="flex items-start gap-2">
+                <span class="text-lg md:text-xl flex-shrink-0">🏥</span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-black text-purple-600 uppercase tracking-wider mb-1">Afecțiune</p>
+                  <p class="text-sm md:text-base font-bold text-purple-900">{{ selectedDoseInfo()!.treatment.condition }}</p>
+                </div>
+              </div>
+            }
+
+            @if (selectedDoseInfo()!.treatment.notes) {
+              <div class="flex items-start gap-2 pt-3 border-t border-purple-200">
+                <span class="text-lg md:text-xl flex-shrink-0">📝</span>
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-black text-purple-600 uppercase tracking-wider mb-1">Notițe</p>
+                  <p class="text-sm md:text-base text-purple-800 leading-relaxed">{{ selectedDoseInfo()!.treatment.notes }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Info Message -->
+        <div class="bg-green-50 border-2 border-green-200 rounded-xl p-3 md:p-4 flex items-start gap-2 md:gap-3">
+          <span class="text-lg md:text-xl flex-shrink-0">✓</span>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs md:text-sm font-bold text-green-800 leading-relaxed">Doza va fi înregistrată și stocul va fi actualizat automat.</p>
+          </div>
+        </div>
+      }
+    </div>
   </app-modal-layout>
 </div>

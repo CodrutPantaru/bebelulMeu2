@@ -3,6 +3,7 @@ import { Component, inject, signal, computed, OnInit, HostListener, effect } fro
 import { FormsModule } from "@angular/forms";
 import { Router, RouterModule, ActivatedRoute, NavigationEnd } from "@angular/router";
 import { Location } from "@angular/common";
+import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import { StorageService } from "../../services/storage.service";
 import { SupabaseService } from "../../services/supabase.service";
 import { Child } from "../../models/child.model";
@@ -53,6 +54,7 @@ export class LandingComponent implements OnInit {
   private pushNotification = inject(PushNotificationService);
   auth = inject(AuthService);
   modal = inject(ModalService);
+  private sanitizer = inject(DomSanitizer);
   Math = Math;
 
   babyName = '';
@@ -125,6 +127,13 @@ export class LandingComponent implements OnInit {
       .getAll()()
       .some(m => m.status !== 'expired' && this.medicineService.expiresInDays(m) <= 3)
   );
+
+  notificationPermissionGranted = computed(() => {
+    if (this.auth.user() && typeof window !== 'undefined' && 'Notification' in window) {
+      return Notification.permission === 'granted';
+    }
+    return false;
+  });
 
   diapersLowSoon = computed(() => {
     const list = this.diaperService.allDiapers();
@@ -852,6 +861,28 @@ export class LandingComponent implements OnInit {
 
     // Initialize push notifications service
     this.pushNotification.initialize().catch(() => {});
+
+    // Start real-time clock for medication countdown
+    setInterval(() => {
+      this.currentTime.set(new Date());
+    }, 1000);
+
+    // Start medication notification check if permission is already granted
+    if ('Notification' in window && Notification.permission === 'granted') {
+      this.startMedicationNotificationCheck();
+    }
+
+    // Load saved notification preference
+    const savedMinutesBefore = localStorage.getItem('medicationNotificationMinutesBefore');
+    if (savedMinutesBefore) {
+      this.medicationNotificationMinutesBefore.set(parseInt(savedMinutesBefore));
+    }
+
+    // Load saved medication notifications enabled state
+    const savedEnabled = localStorage.getItem('medicationNotificationsEnabled');
+    if (savedEnabled !== null) {
+      this.medicationNotificationsEnabled.set(savedEnabled === 'true');
+    }
   }
 
   ngOnDestroy() {
@@ -1444,5 +1475,264 @@ export class LandingComponent implements OnInit {
     this.breastfeedingNotificationInterval.set(minutes);
     localStorage.setItem('breastfeedingNotificationInterval', minutes.toString());
     this.toast.success(`✅ Interval notificare: ${minutes} minute`, 3000);
+  }
+
+  // Medication dose tracking
+  currentTime = signal(new Date());
+  selectedDoseInfo = signal<{
+    childId: string;
+    childName: string;
+    treatment: any;
+    nextDoseTime: Date;
+    medicineUnit?: string;
+  } | null>(null);
+
+  getNextMedicationDose(childId: string) {
+    const treatments = this.treatmentService.getTreatmentsByChild(childId)();
+    const activeTreatments = treatments.filter(t => t.status === 'active');
+    
+    if (activeTreatments.length === 0) return null;
+
+    let nextDose: { treatment: any; nextDoseTime: Date } | null = null;
+
+    for (const treatment of activeTreatments) {
+      const nextDoseTime = this.calculateNextDoseTime(treatment);
+      if (nextDoseTime && (!nextDose || nextDoseTime < nextDose.nextDoseTime)) {
+        nextDose = { treatment, nextDoseTime };
+      }
+    }
+
+    if (!nextDose) return null;
+
+    const medicine = this.medicineService.getAll()().find(m => m.name === nextDose.treatment.medicineName);
+    const medicineUnit = medicine?.unit || 'doze';
+
+    return {
+      medicineName: nextDose.treatment.medicineName,
+      dosage: nextDose.treatment.dosage,
+      condition: nextDose.treatment.condition,
+      medicineUnit: medicineUnit,
+      nextDoseTime: nextDose.nextDoseTime,
+      treatment: nextDose.treatment
+    };
+  }
+
+  calculateNextDoseTime(treatment: any): Date | null {
+    const doses = this.treatmentService.getDosesByTreatment(treatment.id)();
+    const lastDose = doses.length > 0 
+      ? doses.sort((a, b) => new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime())[0]
+      : null;
+
+    const baseTime = lastDose ? new Date(lastDose.takenAt) : new Date(treatment.startDate);
+    const nextDose = new Date(baseTime);
+
+    switch (treatment.frequency) {
+      case 'once':
+        return null;
+      case 'daily':
+        nextDose.setDate(nextDose.getDate() + 1);
+        break;
+      case 'twice-daily':
+        nextDose.setHours(nextDose.getHours() + 12);
+        break;
+      case 'three-times-daily':
+        nextDose.setHours(nextDose.getHours() + 8);
+        break;
+      case 'four-times-daily':
+        nextDose.setHours(nextDose.getHours() + 6);
+        break;
+      case 'every-6h':
+        nextDose.setHours(nextDose.getHours() + 6);
+        break;
+      case 'every-8h':
+        nextDose.setHours(nextDose.getHours() + 8);
+        break;
+      case 'every-12h':
+        nextDose.setHours(nextDose.getHours() + 12);
+        break;
+      case 'weekly':
+        nextDose.setDate(nextDose.getDate() + 7);
+        break;
+      case 'custom':
+        if (treatment.customMinutes) {
+          nextDose.setMinutes(nextDose.getMinutes() + treatment.customMinutes);
+        } else {
+          return null;
+        }
+        break;
+      case 'as-needed':
+        return null;
+      default:
+        return null;
+    }
+
+    return nextDose;
+  }
+
+  formatTimeUntilDose(nextDoseTime: Date): string {
+    const now = this.currentTime();
+    const diff = nextDoseTime.getTime() - now.getTime();
+
+    if (diff <= 0) return 'Acum!';
+
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+    if (hours > 0) {
+      return `în ${hours}h ${minutes}m`;
+    } else {
+      return `în ${minutes}m`;
+    }
+  }
+
+  openDoseModal(childId: string, event: Event) {
+    event.stopPropagation();
+    const child = this.children.find((c: Child) => c.id === childId);
+    const doseInfo = this.getNextMedicationDose(childId);
+    
+    if (child && doseInfo) {
+      // Get medicine unit
+      const medicine = this.medicineService.getAll()().find(m => m.name === doseInfo.treatment.medicineName);
+      const unit = medicine?.unit || '';
+      
+      this.selectedDoseInfo.set({
+        childId: child.id,
+        childName: child.name,
+        treatment: doseInfo.treatment,
+        nextDoseTime: doseInfo.nextDoseTime,
+        medicineUnit: unit
+      });
+    }
+  }
+
+  closeDoseModal() {
+    this.selectedDoseInfo.set(null);
+  }
+
+  administreDose() {
+    const info = this.selectedDoseInfo();
+    if (!info) return;
+
+    // Get the date when the dose will be recorded (now)
+    const doseDateTime = new Date().toISOString();
+
+    // Check and update medicine opening date
+    if (info.treatment.medicineId) {
+      const medicine = this.medicineService.getAll()().find(m => m.id === info.treatment.medicineId);
+      if (medicine) {
+        let medicineOpenedAt = medicine.openedAt;
+        
+        // If medicine is not opened yet, mark it as opened when this first dose is taken
+        if (!medicine.openedAt) {
+          medicineOpenedAt = doseDateTime;
+          this.medicineService.updateMedicine(medicine.id, { openedAt: medicineOpenedAt });
+        }
+
+        // Check if medicine is expired
+        if (medicineOpenedAt) {
+          const expirationDate = new Date(medicineOpenedAt);
+          expirationDate.setDate(expirationDate.getDate() + medicine.shelfLifeDays);
+          
+          if (new Date() > expirationDate) {
+            this.toast.error('❌ Medicamentul a expirat! Nu poate fi administrat.');
+            return;
+          }
+        }
+      }
+    }
+
+    this.treatmentService.addDose({
+      treatmentId: info.treatment.id,
+      childId: info.childId,
+      takenAt: doseDateTime,
+      dosage: info.treatment.dosage,
+      notes: '',
+      skipped: false
+    });
+
+    // Update medicine stock by medicineId
+    if (info.treatment.medicineId) {
+      const medicine = this.medicineService.getAll()().find(m => m.id === info.treatment.medicineId);
+      if (medicine && medicine.quantity > 0) {
+        this.medicineService.updateMedicine(medicine.id, { quantity: medicine.quantity - 1 });
+      }
+    }
+
+    this.toast.success('✅ Doză administrată!');
+    this.closeDoseModal();
+  }
+
+  // Medication dose notifications
+  private medicationCheckInterval: any = null;
+  medicationNotificationMinutesBefore = signal(5); // Notificare 5 minute înainte
+  medicationNotificationsEnabled = signal(true);
+
+  private startMedicationNotificationCheck() {
+    // Check every minute for upcoming doses
+    this.medicationCheckInterval = setInterval(() => {
+      this.checkAndNotifyUpcomingDoses();
+    }, 60000); // Check every minute
+  }
+
+  private checkAndNotifyUpcomingDoses() {
+    // Don't check if notifications are disabled
+    if (!this.medicationNotificationsEnabled()) return;
+
+    const children = this.children;
+    
+    children.forEach(child => {
+      const nextDose = this.getNextMedicationDose(child.id);
+      if (!nextDose) return;
+
+      const now = this.currentTime();
+      const minutesBefore = this.medicationNotificationMinutesBefore();
+      const notificationTime = new Date(nextDose.nextDoseTime.getTime() - minutesBefore * 60000);
+
+      // If current time is within 1 minute before notification time and haven't notified yet
+      if (now >= notificationTime && now < new Date(nextDose.nextDoseTime.getTime() + 60000)) {
+        this.sendMedicationNotification(child.name, nextDose);
+      }
+    });
+  }
+
+  private sendMedicationNotification(childName: string, doseInfo: any) {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('💊 Medicament pentru ' + childName, {
+        body: `${doseInfo.medicineName} - ${doseInfo.dosage}`,
+        icon: '/icons/icon-192x192.png',
+        badge: '/icons/icon-192x192.png',
+        tag: `medication-${doseInfo.treatment.id}`,
+        requireInteraction: true
+      });
+    }
+  }
+
+  requestMedicationNotificationPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().then(permission => {
+        if (permission === 'granted') {
+          this.toast.success('✅ Notificări pentru medicamente activate!', 3000);
+          this.startMedicationNotificationCheck();
+        }
+      });
+    }
+  }
+
+  setMedicationNotificationBefore(minutes: number) {
+    this.medicationNotificationMinutesBefore.set(minutes);
+    localStorage.setItem('medicationNotificationMinutesBefore', minutes.toString());
+    this.toast.success(`✅ Notificări setate pentru ${minutes} minute înainte`, 3000);
+  }
+
+  getUnitIconSVGForDose(unit: string): SafeHtml {
+    const svgs: { [key: string]: string } = {
+      'ml': `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto; color: #7e22ce;"><defs><linearGradient id="liquidGradient2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#7e22ce;stop-opacity:0.3" /><stop offset="100%" style="stop-color:#7e22ce;stop-opacity:1" /></linearGradient></defs><path d="M7 2h10c0.55 0 1 0.45 1 1v3c0 0.55-0.45 1-1 1H8c-0.55 0-1-0.45-1-1V3c0-0.55 0.45-1 1-1Z" fill="#7e22ce" opacity="0.4"/><path d="M8 6c-0.55 0-1 0.45-1 1v10c0 1.66 1.34 3 3 3h4c1.66 0 3-1.34 3-3V7c0-0.55-0.45-1-1-1H8Z" fill="url(#liquidGradient2)"/><path d="M10 10h4M10 13h4" stroke="#7e22ce" stroke-width="0.8" opacity="0.5"/></svg>`,
+      'comprimate': `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><rect x="3" y="3" width="18" height="18" rx="2.5" ry="2.5" fill="none" stroke="#7e22ce" stroke-width="1.2"/><circle cx="8" cy="8" r="1.8" fill="#7e22ce"/><circle cx="12" cy="8" r="1.8" fill="#7e22ce"/><circle cx="16" cy="8" r="1.8" fill="#7e22ce"/><circle cx="8" cy="12" r="1.8" fill="#7e22ce"/><circle cx="12" cy="12" r="1.8" fill="#7e22ce"/><circle cx="16" cy="12" r="1.8" fill="#7e22ce"/><circle cx="8" cy="16" r="1.8" fill="#7e22ce"/><circle cx="12" cy="16" r="1.8" fill="#7e22ce"/><circle cx="16" cy="16" r="1.8" fill="#7e22ce"/></svg>`,
+      'capsule': `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><defs><linearGradient id="capsuleGradient2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#7e22ce;stop-opacity:0.6" /><stop offset="50%" style="stop-color:#7e22ce;stop-opacity:1" /><stop offset="100%" style="stop-color:#7e22ce;stop-opacity:0.6" /></linearGradient></defs><path d="M5 11c0-1.66 1.34-3 3-3h8c1.66 0 3 1.34 3 3s-1.34 3-3 3H8c-1.66 0-3-1.34-3-3Z" fill="url(#capsuleGradient2)"/><ellipse cx="8" cy="11" rx="1.5" ry="2.5" fill="#7e22ce" opacity="0.3"/></svg>`,
+      'plicuri': `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><g transform="translate(12, 12) rotate(-25) translate(-12, -12)"><rect x="4" y="7" width="16" height="10" rx="1" ry="1" fill="#7e22ce" opacity="0.8"/><path d="M4 7l8 5 8-5" stroke="#7e22ce" stroke-width="1" fill="none" stroke-linecap="round"/></g></svg>`,
+      'doze': `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><defs><linearGradient id="spoonGradient2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#7e22ce;stop-opacity:0.5" /><stop offset="100%" style="stop-color:#7e22ce;stop-opacity:1" /></linearGradient></defs><path d="M6 9c0-1.5 1.34-2.7 3-2.7 1.66 0 3 1.2 3 2.7s-1.34 2.7-3 2.7c-1.66 0-3-1.2-3-2.7Z" fill="url(#spoonGradient2)"/><path d="M9 12v7c0 0.55-0.45 1-1 1s-1-0.45-1-1v-7h2Z" fill="#7e22ce" opacity="0.6"/><circle cx="9" cy="8.5" r="0.6" fill="#7e22ce" opacity="0.4"/></svg>`
+    };
+    const svg = svgs[unit] || `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><circle cx="7" cy="8" r="3" fill="#7e22ce"/><path d="M17 8c0-1.66-1.34-3-3-3-1.65 0-3 1.34-3 3 0 1.66 1.35 3 3 3 1.66 0 3-1.34 3-3zM10 12H5c-2.76 0-5 2.24-5 5v7h20v-7c0-2.76-2.24-5-5-5h-5z" fill="#7e22ce"/>`;
+    return this.sanitizer.bypassSecurityTrustHtml(svg);
   }
 }

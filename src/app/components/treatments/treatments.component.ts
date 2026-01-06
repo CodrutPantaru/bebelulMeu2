@@ -2,12 +2,14 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { TreatmentService } from '../../services/treatment.service';
 import { StorageService } from '../../services/storage.service';
 import { MedicineService } from '../../services/medicine.service';
 import { ModalService } from '../../services/modal.service';
 import { ToastService } from '../../services/toast.service';
 import { Treatment, TreatmentDose, TreatmentStatus, TreatmentFrequency } from '../../models/treatment.model';
+import { MedicineUnit } from '../../models/medicine.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
@@ -15,6 +17,7 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
 type TreatmentFormState = {
   condition: string;
   medicineName: string;
+  medicineId?: string;
   dosage: string;
   frequency: TreatmentFrequency;
   startDate: string;
@@ -42,6 +45,7 @@ export class TreatmentsComponent {
   medicineService = inject(MedicineService);
   modal = inject(ModalService);
   toast = inject(ToastService);
+  private sanitizer = inject(DomSanitizer);
 
   Math = Math;
 
@@ -76,6 +80,7 @@ export class TreatmentsComponent {
   private readonly defaultTreatmentForm: TreatmentFormState = {
     condition: '',
     medicineName: '',
+    medicineId: undefined,
     dosage: '',
     frequency: 'daily',
     startDate: new Date().toISOString().split('T')[0],
@@ -95,6 +100,36 @@ export class TreatmentsComponent {
   doseForm = signal<DoseFormState>({ ...this.defaultDoseForm });
   selectedTreatmentForDose = signal<Treatment | null>(null);
   medicineUnit = signal<string | null>(null);
+  medicineInputMode = signal<'manual' | 'select'>('manual');
+
+  // Start time for treatments (separate from startDate)
+  private _formStartTime = new Date().toTimeString().slice(0, 5); // Default to current time
+  get formStartTime() { return this._formStartTime; }
+  set formStartTime(value: string) { this._formStartTime = value; }
+
+  // Custom frequency minutes
+  formCustomMinutes = 30; // Default 30 minutes
+
+  // New medicine form fields
+  formMedicineProducer = '';
+  formMedicineUnit: MedicineUnit = 'doze';
+  formMedicineQuantity = 0;
+  formMedicineShelfLifeDays = 365;
+  formMedicineNotes = '';
+  formMedicineIsOpened = false;
+  formMedicineOpenedAt = '';
+
+  // Real-time timer for next dose display
+  currentTime = signal(new Date());
+
+  // Notification settings
+  notificationPermissionGranted = computed(() => {
+    if (typeof window !== 'undefined' && 'Notification' in window) {
+      return Notification.permission === 'granted';
+    }
+    return false;
+  });
+
   showHealConfirm = signal(false);
   conditionToHeal = signal<string | null>(null);
 
@@ -175,10 +210,27 @@ export class TreatmentsComponent {
         durationDays: treatment.durationDays || 7,
         notes: treatment.notes || ''
       });
+      this.medicineInputMode.set('select');
+      this.formMedicineProducer = '';
+      this.formMedicineUnit = 'doze';
+      this.formMedicineQuantity = 0;
+      this.formMedicineShelfLifeDays = 365;
+      this.formMedicineNotes = '';
+      this.formMedicineIsOpened = false;
+      this.formMedicineOpenedAt = '';
       this.conditionLocked.set(false);
     } else {
       this.editingTreatmentId.set(null);
       this.treatmentForm.set({ ...this.defaultTreatmentForm });
+      this.medicineInputMode.set('manual');
+      this.formMedicineProducer = '';
+      this.formMedicineUnit = 'doze';
+      this.formMedicineQuantity = 0;
+      this.formMedicineShelfLifeDays = 365;
+      this.formMedicineNotes = '';
+      this.formMedicineIsOpened = false;
+      this.formMedicineOpenedAt = '';
+      this._formStartTime = new Date().toTimeString().slice(0, 5);
       this.conditionLocked.set(false);
     }
     this.showTreatmentModal.set(true);
@@ -190,6 +242,15 @@ export class TreatmentsComponent {
       ...this.defaultTreatmentForm,
       condition: condition === 'Fără afecțiune specificată' ? '' : condition
     });
+    this.medicineInputMode.set('manual');
+    this.formMedicineProducer = '';
+    this.formMedicineUnit = 'doze';
+    this.formMedicineQuantity = 0;
+    this.formMedicineShelfLifeDays = 365;
+    this.formMedicineNotes = '';
+    this.formMedicineIsOpened = false;
+    this.formMedicineOpenedAt = '';
+    this._formStartTime = new Date().toTimeString().slice(0, 5);
     this.conditionLocked.set(true);
     this.showTreatmentModal.set(true);
   }
@@ -198,16 +259,52 @@ export class TreatmentsComponent {
     this.showTreatmentModal.set(false);
     this.editingTreatmentId.set(null);
     this.treatmentForm.set({ ...this.defaultTreatmentForm });
+    this.medicineInputMode.set('select');
+    this.formMedicineProducer = '';
+    this.formMedicineUnit = 'doze';
+    this.formMedicineQuantity = 0;
+    this.formMedicineShelfLifeDays = 365;
+    this.formMedicineNotes = '';
+    this.formMedicineIsOpened = false;
+    this.formMedicineOpenedAt = '';
     this.conditionLocked.set(false);
     this.medicineUnit.set(null);
   }
 
   onMedicineSelected(medicineName: string) {
-    const medicine = this.availableMedicines().find(m => m.name === medicineName);
-    if (medicine) {
-      // Convert medicine dosage (number) to string for treatment form
-      this.treatmentForm.update(f => ({ ...f, dosage: medicine.dosage.toString() }));
-      this.medicineUnit.set(medicine.unit);
+    if (medicineName === 'manual') {
+      // User selected "Medicament Nou"
+      this.medicineInputMode.set('manual');
+      this.treatmentForm.update(f => ({ 
+        ...f, 
+        medicineName: '',
+        medicineId: undefined,
+        dosage: ''
+      }));
+      this.medicineUnit.set(null);
+    } else if (medicineName === '') {
+      // Clear selection
+      this.medicineInputMode.set('select');
+      this.treatmentForm.update(f => ({ 
+        ...f, 
+        medicineName: '',
+        medicineId: undefined,
+        dosage: ''
+      }));
+      this.medicineUnit.set(null);
+    } else {
+      // User selected an existing medicine
+      const medicine = this.availableMedicines().find(m => m.name === medicineName);
+      if (medicine) {
+        this.medicineInputMode.set('select');
+        this.treatmentForm.update(f => ({ 
+          ...f, 
+          medicineName: medicine.name,
+          medicineId: medicine.id,
+          dosage: medicine.dosage.toString()
+        }));
+        this.medicineUnit.set(medicine.unit);
+      }
     }
   }
 
@@ -255,25 +352,57 @@ export class TreatmentsComponent {
     const form = this.treatmentForm();
     const editingId = this.editingTreatmentId();
 
+    // Combine date and time for startDate
+    const startDateTime = this.formStartTime 
+      ? `${form.startDate}T${this.formStartTime}:00`
+      : `${form.startDate}T00:00:00`;
+
     if (editingId) {
       this.treatmentService.updateTreatment(editingId, {
         condition: form.condition,
         medicineName: form.medicineName,
+        medicineId: form.medicineId,
         dosage: form.dosage,
         frequency: form.frequency,
-        startDate: form.startDate,
+        customMinutes: form.frequency === 'custom' ? this.formCustomMinutes : undefined,
+        startDate: startDateTime,
         durationDays: form.durationDays,
         notes: form.notes
       });
       this.toast.success('Tratament actualizat!');
     } else {
+      let medicineIdToUse = form.medicineId;
+
+      // Create medicine first if in manual mode
+      if (this.medicineInputMode() === 'manual' && form.medicineName) {
+        const openedAt = this.formMedicineIsOpened && this.formMedicineOpenedAt
+          ? new Date(this.formMedicineOpenedAt).toISOString()
+          : '';
+
+        const createdMedicine = this.medicineService.addMedicine({
+          name: form.medicineName,
+          producer: this.formMedicineProducer,
+          unit: this.formMedicineUnit,
+          dosage: 0, // Dosage per unit - can be set later
+          openedAt: openedAt,
+          quantity: this.formMedicineQuantity,
+          initialQuantity: this.formMedicineQuantity,
+          shelfLifeDays: this.formMedicineShelfLifeDays,
+          price: 0,
+          notes: this.formMedicineNotes
+        });
+        medicineIdToUse = createdMedicine.id;
+      }
+
       this.treatmentService.addTreatment({
         childId: child.id,
         condition: form.condition,
         medicineName: form.medicineName,
+        medicineId: medicineIdToUse,
         dosage: form.dosage,
         frequency: form.frequency,
-        startDate: form.startDate,
+        customMinutes: form.frequency === 'custom' ? this.formCustomMinutes : undefined,
+        startDate: startDateTime,
         durationDays: form.durationDays,
         notes: form.notes,
         status: 'active'
@@ -405,6 +534,7 @@ export class TreatmentsComponent {
       'every-8h': 'La 8 ore',
       'every-12h': 'La 12 ore',
       'weekly': 'Săptămânal',
+      'custom': 'Custom',
       'as-needed': 'La nevoie'
     };
     return labels[frequency];
@@ -449,8 +579,11 @@ export class TreatmentsComponent {
   get formMedicineName() { return this.treatmentForm().medicineName; }
   set formMedicineName(value: string) { this.treatmentForm.update(f => ({ ...f, medicineName: value })); }
   
-  get formDosage() { return this.treatmentForm().dosage; }
-  set formDosage(value: string) { this.treatmentForm.update(f => ({ ...f, dosage: value })); }
+  get formDosage() { return this.treatmentForm().dosage ? parseFloat(this.treatmentForm().dosage) : ''; }
+  set formDosage(value: string | number) { 
+    const numValue = typeof value === 'number' ? value.toString() : value;
+    this.treatmentForm.update(f => ({ ...f, dosage: numValue })); 
+  }
   
   get formFrequency() { return this.treatmentForm().frequency; }
   set formFrequency(value: TreatmentFrequency) { this.treatmentForm.update(f => ({ ...f, frequency: value })); }
@@ -475,4 +608,135 @@ export class TreatmentsComponent {
   
   get doseFormSkipped() { return this.doseForm().skipped; }
   set doseFormSkipped(value: boolean) { this.doseForm.update(f => ({ ...f, skipped: value })); }
+
+  // Notification methods
+  medicationNotificationMinutesBefore = signal(5);
+  medicationNotificationsEnabled = signal(true);
+
+  requestMedicationNotificationPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().then(permission => {
+        if (permission === 'granted') {
+          this.toast.success('✅ Notificări pentru medicamente activate!', 3000);
+        }
+      });
+    }
+  }
+
+  setMedicationNotificationBefore(minutes: number) {
+    this.medicationNotificationMinutesBefore.set(minutes);
+    localStorage.setItem('medicationNotificationMinutesBefore', minutes.toString());
+    this.toast.success(`✅ Notificări setate pentru ${minutes} minute înainte`, 3000);
+  }
+
+  toggleMedicationNotifications() {
+    const newValue = !this.medicationNotificationsEnabled();
+    this.medicationNotificationsEnabled.set(newValue);
+    localStorage.setItem('medicationNotificationsEnabled', newValue.toString());
+    this.toast.success(newValue ? '✅ Notificări pentru medicamente activate!' : '❌ Notificări pentru medicamente dezactivate!', 3000);
+  }
+
+  ngOnInit() {
+    // Load notification preferences from localStorage
+    const savedMinutes = localStorage.getItem('medicationNotificationMinutesBefore');
+    if (savedMinutes) {
+      this.medicationNotificationMinutesBefore.set(parseInt(savedMinutes, 10));
+    }
+    
+    const savedEnabled = localStorage.getItem('medicationNotificationsEnabled');
+    if (savedEnabled !== null) {
+      this.medicationNotificationsEnabled.set(savedEnabled === 'true');
+    }
+
+    // Start real-time timer for dose countdown
+    setInterval(() => {
+      this.currentTime.set(new Date());
+    }, 1000);
+  }
+
+  // Calculate next dose time for a treatment
+  getNextDoseTime(treatment: Treatment): Date | null {
+    if (!treatment || treatment.status !== 'active') return null;
+
+    const lastDose = this.getTreatmentDoses(treatment.id)().sort((a, b) => 
+      new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime()
+    )[0];
+
+    const lastDoseTime = lastDose ? new Date(lastDose.takenAt) : new Date(treatment.startDate);
+    const frequency = treatment.frequency;
+    let nextDoseTime = new Date(lastDoseTime);
+
+    switch (frequency) {
+      case 'once':
+        nextDoseTime.setDate(nextDoseTime.getDate() + 1);
+        break;
+      case 'daily':
+        nextDoseTime.setDate(nextDoseTime.getDate() + 1);
+        break;
+      case 'twice-daily':
+        nextDoseTime.setHours(nextDoseTime.getHours() + 12);
+        break;
+      case 'three-times-daily':
+        nextDoseTime.setHours(nextDoseTime.getHours() + 8);
+        break;
+      case 'four-times-daily':
+        nextDoseTime.setHours(nextDoseTime.getHours() + 6);
+        break;
+      case 'every-6h':
+        nextDoseTime.setHours(nextDoseTime.getHours() + 6);
+        break;
+      case 'every-8h':
+        nextDoseTime.setHours(nextDoseTime.getHours() + 8);
+        break;
+      case 'every-12h':
+        nextDoseTime.setHours(nextDoseTime.getHours() + 12);
+        break;
+      case 'weekly':
+        nextDoseTime.setDate(nextDoseTime.getDate() + 7);
+        break;
+      case 'custom':
+        if (treatment.customMinutes) {
+          nextDoseTime.setMinutes(nextDoseTime.getMinutes() + treatment.customMinutes);
+        }
+        break;
+      case 'as-needed':
+        return null; // As-needed doesn't have scheduled times
+    }
+
+    return nextDoseTime;
+  }
+
+  // Format time until next dose
+  formatTimeUntilDose(nextDoseTime: Date | null): string {
+    if (!nextDoseTime) return '—';
+
+    const now = this.currentTime();
+    const diff = nextDoseTime.getTime() - now.getTime();
+
+    if (diff <= 0) return '🔴 Acum!';
+
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    if (hours > 0) {
+      return `în ${hours}h ${minutes}m`;
+    } else if (minutes > 0) {
+      return `în ${minutes}m ${seconds}s`;
+    } else {
+      return `în ${seconds}s`;
+    }
+  }
+
+  getUnitIconSVG(unit: string): SafeHtml {
+    const svgs: { [key: string]: string } = {
+      'ml': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;"><defs><linearGradient id="liquidGradient" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:currentColor;stop-opacity:0.3" /><stop offset="100%" style="stop-color:currentColor;stop-opacity:1" /></linearGradient></defs><path d="M7 2h10c0.55 0 1 0.45 1 1v3c0 0.55-0.45 1-1 1H8c-0.55 0-1-0.45-1-1V3c0-0.55 0.45-1 1-1Z" fill="currentColor" opacity="0.4"/><path d="M8 6c-0.55 0-1 0.45-1 1v10c0 1.66 1.34 3 3 3h4c1.66 0 3-1.34 3-3V7c0-0.55-0.45-1-1-1H8Z" fill="url(#liquidGradient)"/><path d="M10 10h4M10 13h4" stroke="currentColor" stroke-width="0.8" opacity="0.5"/></svg>`,
+      'comprimate': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;"><rect x="3" y="3" width="18" height="18" rx="2.5" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/><circle cx="12" cy="8" r="1.8" fill="currentColor"/><circle cx="16" cy="8" r="1.8" fill="currentColor"/><circle cx="8" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="16" cy="12" r="1.8" fill="currentColor"/><circle cx="8" cy="16" r="1.8" fill="currentColor"/><circle cx="12" cy="16" r="1.8" fill="currentColor"/><circle cx="16" cy="16" r="1.8" fill="currentColor"/></svg>`,
+      'capsule': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;"><defs><linearGradient id="capsuleGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:currentColor;stop-opacity:0.6" /><stop offset="50%" style="stop-color:currentColor;stop-opacity:1" /><stop offset="100%" style="stop-color:currentColor;stop-opacity:0.6" /></linearGradient></defs><path d="M5 11c0-1.66 1.34-3 3-3h8c1.66 0 3 1.34 3 3s-1.34 3-3 3H8c-1.66 0-3-1.34-3-3Z" fill="url(#capsuleGradient)"/><ellipse cx="8" cy="11" rx="1.5" ry="2.5" fill="currentColor" opacity="0.3"/></svg>`,
+      'plicuri': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;"><g transform="translate(12, 12) rotate(-25) translate(-12, -12)"><rect x="4" y="7" width="16" height="10" rx="1" ry="1" fill="currentColor" opacity="0.8"/><path d="M4 7l8 5 8-5" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/></g></svg>`,
+      'doze': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;"><defs><linearGradient id="spoonGradient" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:currentColor;stop-opacity:0.5" /><stop offset="100%" style="stop-color:currentColor;stop-opacity:1" /></linearGradient></defs><path d="M6 9c0-1.5 1.34-2.7 3-2.7 1.66 0 3 1.2 3 2.7s-1.34 2.7-3 2.7c-1.66 0-3-1.2-3-2.7Z" fill="url(#spoonGradient)"/><path d="M9 12v7c0 0.55-0.45 1-1 1s-1-0.45-1-1v-7h2Z" fill="currentColor" opacity="0.6"/><circle cx="9" cy="8.5" r="0.6" fill="white" opacity="0.4"/></svg>`
+    };
+    const svg = svgs[unit] || `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;"><circle cx="7" cy="8" r="3"/><path d="M17 8c0-1.66-1.34-3-3-3-1.65 0-3 1.34-3 3 0 1.66 1.35 3 3 3 1.66 0 3-1.34 3-3zM10 12H5c-2.76 0-5 2.24-5 5v7h20v-7c0-2.76-2.24-5-5-5h-5z"/></svg>`;
+    return this.sanitizer.bypassSecurityTrustHtml(svg);
+  }
 }
