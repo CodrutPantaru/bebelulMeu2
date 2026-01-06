@@ -703,6 +703,12 @@
             <span class="text-[10px] font-black text-indigo-800 uppercase tracking-wide">Somn</span>
           </button>
         </div>
+        <div class="relative">
+          <button (click)="navigateToTreatments()" class="drawer-action">
+            <span class="text-xl">💊</span>
+            <span class="text-[10px] font-black text-purple-800 uppercase tracking-wide">Tratamente</span>
+          </button>
+        </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToDevelopment()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">🧠</span>

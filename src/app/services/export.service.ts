@@ -4,9 +4,11 @@ import { MeasurementService } from './measurement.service';
 import { SleepService } from './sleep.service';
 import { FeedingService } from './feeding.service';
 import { VaccineService } from './vaccine.service';
+import { TreatmentService } from './treatment.service';
 import { Measurement } from '../models/measurement.model';
 import { SleepEntry } from '../models/sleep.model';
 import { FeedingEntry } from '../models/feeding.model';
+import { Treatment, TreatmentDose } from '../models/treatment.model';
 
 export interface ExportData {
   child: any;
@@ -15,6 +17,8 @@ export interface ExportData {
   sleepEntries: SleepEntry[];
   feedingEntries: FeedingEntry[];
   vaccinations: any[];
+  treatments: Treatment[];
+  treatmentDoses: TreatmentDose[];
   stats: ExportStats;
 }
 
@@ -47,6 +51,7 @@ export class ExportService {
   private sleepService = inject(SleepService);
   private feedingService = inject(FeedingService);
   private vaccineService = inject(VaccineService);
+  private treatmentService = inject(TreatmentService);
 
   /**
    * Get export data for a child in date range
@@ -97,6 +102,28 @@ export class ExportService {
       )
       .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
+    // Get treatments and doses
+    const allTreatments = this.treatmentService.allTreatments();
+    const allDoses = this.treatmentService.allDoses();
+
+    const treatments = allTreatments
+      .filter((t: Treatment) =>
+        t.childId === childId &&
+        new Date(t.startDate) <= endDate &&
+        (t.status === 'active' || new Date(t.lastModified) >= startDate)
+      )
+      .sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
+
+    const treatmentIds = treatments.map(t => t.id);
+    const treatmentDoses = allDoses
+      .filter((d: TreatmentDose) =>
+        d.childId === childId &&
+        treatmentIds.includes(d.treatmentId) &&
+        new Date(d.takenAt) >= startDate &&
+        new Date(d.takenAt) <= endDate
+      )
+      .sort((a, b) => new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime());
+
     const vaccinations = doneVaccineIds.map((vaccineId: string) => {
       const meta = VACCINE_SCHEDULE[vaccineId];
       const optional = this.getOptionalVaccine(childId, vaccineId);
@@ -125,6 +152,8 @@ export class ExportService {
       sleepEntries,
       feedingEntries,
       vaccinations,
+      treatments,
+      treatmentDoses,
       stats
     };
   }

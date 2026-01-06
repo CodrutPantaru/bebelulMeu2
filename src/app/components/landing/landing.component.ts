@@ -15,6 +15,7 @@ import { FormulaService } from "../../services/formula.service";
 import { FeedingService } from "../../services/feeding.service";
 import { SleepService } from "../../services/sleep.service";
 import { DevelopmentService } from "../../services/development.service";
+import { TreatmentService } from "../../services/treatment.service";
 import { Header } from "../header/header";
 import { AuthService } from "../../services/auth.service";
 import { ToastService } from "../../services/toast.service";
@@ -46,6 +47,7 @@ export class LandingComponent implements OnInit {
   private feedingService = inject(FeedingService);
   private sleepService = inject(SleepService);
   private developmentService = inject(DevelopmentService);
+  private treatmentService = inject(TreatmentService);
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
   private pushNotification = inject(PushNotificationService);
@@ -807,22 +809,24 @@ export class LandingComponent implements OnInit {
     //     this.showChildDrawer.set(true);
     //     document.body.style.overflow = 'hidden';
     //     // Clean up query params after opening
-    //     this.router.navigate([], {
-    //       relativeTo: this.route,
-    //       queryParams: {},
-    //       queryParamsHandling: 'merge',
-    //       replaceUrl: true
-    //     });
-    //   }
+
     // });
 
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe((e) => {
       if(e.urlAfterRedirects.includes('drawer=open') && activeChild) {
         this.showChildDrawer.set(true);
         document.body.style.overflow = 'hidden';
+                this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {},
+          queryParamsHandling: 'merge',
+          replaceUrl: true
+        });
       } else {
+        setTimeout(() => {
         this.showChildDrawer.set(false);
         document.body.style.overflow = 'auto';
+        });
       }
     });
     
@@ -860,7 +864,9 @@ export class LandingComponent implements OnInit {
   }
 
   ngOnDestroy() {
-  
+   setTimeout(() => {
+     document.body.style.overflow = 'auto';
+   }, 100);
   }
 
   initializeDemo(): void {
@@ -1057,6 +1063,7 @@ export class LandingComponent implements OnInit {
     // Delete all related data
     this.sleepService.deleteByChild(child.id);
     this.developmentService.deleteByChild(child.id);
+    this.treatmentService.deleteByChild(child.id);
     
     if (this.selectedChildId() === child.id) {
       this.selectedChildId.set(null);
@@ -1200,6 +1207,13 @@ export class LandingComponent implements OnInit {
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/sleeping'], { queryParams: { drawer: 'open' } });
+  }
+
+  navigateToTreatments() {
+    const childId = this.selectedChildId();
+    if (!childId) return;
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/treatments'], { queryParams: { drawer: 'open' } });
   }
 
   isTrackingSleep(childId: string): boolean {

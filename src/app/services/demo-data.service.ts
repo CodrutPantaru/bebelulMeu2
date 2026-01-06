@@ -223,9 +223,12 @@ export class DemoDataService {
     const medicineId = this.medicineService.addMedicine({
       name: 'Vitamina D3',
       producer: 'Generă',
-      dosage: '400 IU',
+      dosage: 1,
       openedAt: new Date().toISOString(),
       shelfLifeDays: 1095,
+      quantity: 100,
+      initialQuantity: 100,
+      unit: 'doze',
       notes: 'O picătură pe zi',
       price: 0
     });

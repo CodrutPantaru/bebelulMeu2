@@ -31,6 +31,7 @@ export class ExportPdfComponent implements OnInit {
   includeSleep = signal(true);
   includeFeeding = signal(true);
   includeVaccines = signal(true);
+  includeTreatments = signal(true);
 
   pdfIconSvg = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -161,5 +162,43 @@ export class ExportPdfComponent implements OnInit {
 
   getTodayDate(): string {
     return this.exportService.formatDate(new Date());
+  }
+
+  getTreatmentDoses(treatmentId: string, allDoses: any[]): any[] {
+    return allDoses
+      .filter(d => d.treatmentId === treatmentId)
+      .sort((a, b) => new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime());
+  }
+
+  getStatusLabel(status: string): string {
+    const labels: Record<string, string> = {
+      'active': 'Activ',
+      'completed': 'Finalizat',
+      'paused': 'Pauzat',
+      'cancelled': 'Anulat'
+    };
+    return labels[status] || status;
+  }
+
+  getStatusClass(status: string): string {
+    const classes: Record<string, string> = {
+      'active': 'pill-green',
+      'completed': 'pill-blue',
+      'paused': 'pill-amber',
+      'cancelled': 'pill-red'
+    };
+    return classes[status] || 'pill-gray';
+  }
+
+  formatTreatmentDate(dateString: string): string {
+    return this.exportService.formatDate(new Date(dateString));
+  }
+
+  formatDoseDateTime(dateString: string): { date: string, time: string } {
+    const date = new Date(dateString);
+    return {
+      date: this.exportService.formatDate(date),
+      time: this.exportService.formatTime(date)
+    };
   }
 }

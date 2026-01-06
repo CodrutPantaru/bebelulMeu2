@@ -131,9 +131,9 @@ export class Header {
 
   async loadChildrenFromDrive() {
     // Activează imediat sync mode - datele locale vor suprascrie Drive-ul
+    // Nu mai afișăm toastul aici, pentru că se apelează la fiecare navigare
     this.googleDrive.syncMode.set('sync');
     this.googleDrive.isInitialSync.set(false);
-    this.showFeedback('Conectat la Google Drive. Datele tale vor fi sincronizate automat.', 'success');
   }
 
   private showFeedback(message: string, type: 'success' | 'error' | 'warning') {

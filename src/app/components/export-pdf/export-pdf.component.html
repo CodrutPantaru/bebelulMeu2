@@ -65,6 +65,10 @@
                 <input type="checkbox" [ngModel]="includeVaccines()" (ngModelChange)="includeVaccines.set($event); generateExport()" class="w-5 h-5">
                 <span class="font-bold text-slate-700">💉 Vaccinări</span>
               </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" [ngModel]="includeTreatments()" (ngModelChange)="includeTreatments.set($event); generateExport()" class="w-5 h-5">
+                <span class="font-bold text-slate-700">💊 Tratamente</span>
+              </label>
             </div>
           </div>
         </div>
@@ -290,6 +294,68 @@
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        }
+
+        <!-- Treatments Section -->
+        @if (includeTreatments() && data.treatments.length) {
+          <div class="section-card page-break">
+            <div class="section-head tone-purple">
+              <div class="section-title">💊 Tratamente</div>
+              <div class="section-meta">{{ data.treatments.length }} înregistrate</div>
+            </div>
+            <div class="space-y-4">
+              @for (treatment of data.treatments; track treatment.id) {
+                <div class="p-4 bg-purple-50 rounded-xl border-2 border-purple-200">
+                  <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                      @if (treatment.condition) {
+                        <p class="text-xs font-bold text-purple-700 uppercase tracking-wide mb-1">🏥 {{ treatment.condition }}</p>
+                      }
+                      <p class="font-black text-slate-900 text-lg">{{ treatment.medicineName }}</p>
+                      <p class="text-sm text-slate-600 mt-1">{{ treatment.dosage }}</p>
+                    </div>
+                    <span class="pill" [ngClass]="getStatusClass(treatment.status)">{{ getStatusLabel(treatment.status) }}</span>
+                  </div>
+                  
+                  <div class="grid grid-cols-2 gap-3 mb-3">
+                    <div class="bg-white rounded-lg p-2">
+                      <p class="text-xs text-slate-500 font-bold">Început</p>
+                      <p class="text-sm font-bold text-slate-800">{{ formatTreatmentDate(treatment.startDate) }}</p>
+                    </div>
+                    @if (treatment.durationDays) {
+                      <div class="bg-white rounded-lg p-2">
+                        <p class="text-xs text-slate-500 font-bold">Durata</p>
+                        <p class="text-sm font-bold text-slate-800">{{ treatment.durationDays }} zile</p>
+                      </div>
+                    }
+                  </div>
+
+                  @if (treatment.notes) {
+                    <div class="bg-blue-50 rounded-lg p-2 mb-3">
+                      <p class="text-xs text-blue-700 font-bold">Notițe:</p>
+                      <p class="text-sm text-blue-900">{{ treatment.notes }}</p>
+                    </div>
+                  }
+
+                  <!-- Doses for this treatment -->
+                  @if (getTreatmentDoses(treatment.id, data.treatmentDoses).length > 0) {
+                    <div class="border-t border-purple-200 pt-3">
+                      <p class="text-xs font-bold text-purple-700 uppercase tracking-wide mb-2">Doze administrate ({{ getTreatmentDoses(treatment.id, data.treatmentDoses).length }})</p>
+                      <div class="space-y-1">
+                        @for (dose of getTreatmentDoses(treatment.id, data.treatmentDoses).slice(0, 5); track dose.id) {
+                          @let doseDateTime = formatDoseDateTime(dose.takenAt);
+                          <div class="flex items-center justify-between text-xs p-2 rounded" [ngClass]="dose.skipped ? 'bg-yellow-50 text-yellow-800' : 'bg-green-50 text-green-800'">
+                            <span class="font-bold">{{ dose.skipped ? '⊘ Sărită' : '✓ Administrată' }}</span>
+                            <span class="text-slate-600">{{ doseDateTime.date }} • {{ doseDateTime.time }}</span>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
             </div>
           </div>
         }

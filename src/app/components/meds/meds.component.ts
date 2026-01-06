@@ -13,9 +13,11 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
 type FormState = {
   name: string;
   producer: string;
-  dosage: string;
+  dosage: number;
   openedAt: string;
   shelfLifeDays: number;
+  quantity: number;
+  unit: 'ml' | 'comprimate' | 'capsule' | 'plicuri' | 'doze';
   notes: string;
 };
 
@@ -33,9 +35,11 @@ export class MedsComponent {
   private readonly defaultForm: FormState = {
     name: '',
     producer: '',
-    dosage: '',
+    dosage: 0,
     openedAt: new Date().toISOString().split('T')[0],
     shelfLifeDays: 30,
+    quantity: 100,
+    unit: 'ml',
     notes: ''
   };
   editingId = signal<string | null>(null);
@@ -44,6 +48,24 @@ export class MedsComponent {
   isFormValid = computed(() => {
     const f = this.form();
     return f.name.trim().length > 0 && f.shelfLifeDays > 0;
+  });
+
+  dosagePlaceholder = computed(() => {
+    const unit = this.form().unit;
+    switch (unit) {
+      case 'ml':
+        return 'Ex: 5, 10';
+      case 'comprimate':
+        return 'Ex: 1, 2';
+      case 'capsule':
+        return 'Ex: 1, 2';
+      case 'plicuri':
+        return 'Ex: 1, 2';
+      case 'doze':
+        return 'Ex: 1, 2';
+      default:
+        return 'Introducere doza';
+    }
   });
 
   allMeds = this.meds.getAll();
@@ -72,6 +94,8 @@ export class MedsComponent {
         dosage: editMed.dosage,
         openedAt: editMed.openedAt.split('T')[0],
         shelfLifeDays: editMed.shelfLifeDays,
+        quantity: editMed.quantity,
+        unit: editMed.unit,
         notes: editMed.notes || ''
       });
       this.modal.openAddMedicine();
@@ -93,6 +117,9 @@ export class MedsComponent {
         dosage: f.dosage,
         openedAt: f.openedAt,
         shelfLifeDays: Number(f.shelfLifeDays),
+        quantity: Number(f.quantity),
+        initialQuantity: Number(f.quantity),
+        unit: f.unit,
         notes: f.notes,
         price: 0
       });
@@ -103,6 +130,9 @@ export class MedsComponent {
         dosage: f.dosage,
         openedAt: f.openedAt,
         shelfLifeDays: Number(f.shelfLifeDays),
+        quantity: Number(f.quantity),
+        initialQuantity: Number(f.quantity),
+        unit: f.unit,
         notes: f.notes,
         price: 0
       });
