@@ -39,6 +39,18 @@ export class TreatmentService {
     this.dosesSignal.set(doses);
   }
 
+  setTreatmentsFromDrive(treatments: Treatment[]) {
+    const normalized = treatments.map(t => ({
+      ...t,
+      lastModified: t.lastModified || t.createdAt || new Date().toISOString()
+    }));
+    this.saveTreatments(normalized);
+  }
+
+  setDosesFromDrive(doses: TreatmentDose[]) {
+    this.saveDoses(doses);
+  }
+
   getTreatmentsByChild(childId: string) {
     return computed(() => 
       this.allTreatments().filter(t => t.childId === childId)

@@ -1,4 +1,4 @@
-import { Component, signal, inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, signal, inject, OnInit, OnDestroy, effect } from '@angular/core';
 import { RouterOutlet, Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +18,7 @@ import { AuthService } from './services/auth.service';
 import { PwaService } from './services/pwa.service';
 import { ToastContainerComponent } from './components/toast-container/toast-container.component';
 import { InstallModalComponent } from './components/install-modal/install-modal.component';
+import { ModalLayoutComponent } from './components/shared/modal-layout/modal-layout.component';
 import { Child } from './models/child.model';
 import { Measurement } from './models/measurement.model';
 import { Medicine } from './models/medicine.model';
@@ -28,11 +29,13 @@ import { FeedingEntry } from './models/feeding.model';
 import { FormulaStock } from './models/formula.model';
 import { SleepEntry } from './models/sleep.model';
 import { ChildMilestone } from './models/development.model';
+import { Treatment, TreatmentDose } from './models/treatment.model';
 import { filter, Subscription } from 'rxjs';
+import { TreatmentService } from './services/treatment.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, InstallModalComponent],
+  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, InstallModalComponent, ModalLayoutComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
@@ -51,6 +54,7 @@ export class AppComponent implements OnInit, OnDestroy {
   formulaService = inject(FormulaService);
   sleepService = inject(SleepService);
   developmentService = inject(DevelopmentService);
+  treatmentService = inject(TreatmentService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private auth = inject(AuthService);
@@ -73,13 +77,37 @@ export class AppComponent implements OnInit, OnDestroy {
   driveFormulas = signal<FormulaStock[]>([]);
   driveSleeps = signal<SleepEntry[]>([]);
   driveDevelopments = signal<ChildMilestone[]>([]);
-  private initialSyncResolved = false; // prevent repeated popups across navigations
-  private readonly syncResolvedKey = 'drive_sync_resolved_v1';
+  driveSummary = signal<{ local: any; drive: any } | null>(null);
+  syncPromptDismissed = signal<boolean>(false);
+  driveData = signal<any | null>(null);
+  syncFetchInProgress = signal<boolean>(false);
+  syncFetchError = signal<string | null>(null);
+  private readonly driveReminderKey = 'drive_reminder_last_seen_v1';
+  private readonly syncPromptDismissedKey = 'sync_prompt_dismissed_v1';
+  private readonly driveReminderIntervalMs = 24 * 60 * 60 * 1000; // 24h
+  private driveReminderEffect = effect(() => {
+    const logged = this.googleDrive.isLoggedIn();
+    if (!logged) {
+      this.syncPromptDismissed.set(false);
+      localStorage.removeItem(this.syncPromptDismissedKey);
+      this.driveData.set(null);
+      this.driveSummary.set(null);
+      this.showDriveReminderIfNeeded();
+    } else {
+      this.modal.closeDriveReminder();
+    }
+  });
+  private syncPromptEffect = effect(() => {
+    const logged = this.googleDrive.isLoggedIn();
+    const syncModalOpen = this.modal.modalState().syncMode;
+    const reauthNeeded = this.googleDrive.reauthNeeded();
+    if (logged && !syncModalOpen && !this.syncPromptDismissed() && !reauthNeeded) {
+      this.fetchDrivePreview();
+      this.modal.openSyncMode();
+    }
+  });
 
   private driveDataListener = (event: any) => {
-    // Nu mai face nimic dacă sincronizarea inițială s-a făcut deja
-    if (this.initialSyncResolved) return;
-    
     const detail = event.detail || {};
     this.driveChildren.set(detail.children || []);
     this.driveMeasurements.set((detail.measurements || []).map((m: any) => ({ ...m, date: new Date(m.date) })));
@@ -113,7 +141,17 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   };
 
+  private driveSummaryListener = (event: any) => {
+    this.driveSummary.set(event.detail || null);
+  };
+
   ngOnInit() {
+    // Restore sync prompt dismissed state from localStorage
+    const dismissed = localStorage.getItem(this.syncPromptDismissedKey);
+    if (dismissed === 'true') {
+      this.syncPromptDismissed.set(true);
+    }
+
     // Set default birth date to today
     const today = new Date();
     const year = today.getFullYear();
@@ -124,13 +162,18 @@ export class AppComponent implements OnInit, OnDestroy {
     // Check if user just returned from Stripe checkout
     this.checkUpgradeStatus();
 
-    // Restore sync-resolved flag to avoid popup on every refresh
-    const storedResolved = localStorage.getItem(this.syncResolvedKey);
-    if (storedResolved === 'true') {
-      this.initialSyncResolved = true;
-    }
-
     window.addEventListener('driveSyncData', this.driveDataListener);
+    window.addEventListener('driveDataSummary', this.driveSummaryListener);
+      // Fallback: re-check after initial render in case signals were not ready
+      setTimeout(() => {
+        if (!this.googleDrive.isLoggedIn()) {
+          this.showDriveReminderIfNeeded();
+        }
+      }, 500);
+
+    // Prompt to keep data safe in Drive if not logged in
+    this.showDriveReminderIfNeeded();
+
     // Scroll to top on every route change
     this.routerSub = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -139,8 +182,140 @@ export class AppComponent implements OnInit, OnDestroy {
       });
   }
 
+  private showDriveReminderIfNeeded() {
+    const lastSeen = Number(localStorage.getItem(this.driveReminderKey) || '0');
+    const now = Date.now();
+    const shouldShow = !this.googleDrive.isLoggedIn() && now - lastSeen > this.driveReminderIntervalMs;
+
+    if (shouldShow) {
+      this.modal.openDriveReminder();
+    }
+  }
+
+  private markDriveReminderSeen() {
+    localStorage.setItem(this.driveReminderKey, Date.now().toString());
+  }
+
+  private async fetchDrivePreview() {
+    this.syncFetchError.set(null);
+    this.syncFetchInProgress.set(true);
+    try {
+      const data = await this.storage.loadDriveDataOnly();
+      this.driveData.set(data);
+      this.buildDriveSummary(data);
+    } catch (err: any) {
+      this.syncFetchError.set('Nu am putut încărca datele din Drive. Încearcă din nou.');
+    } finally {
+      this.syncFetchInProgress.set(false);
+    }
+  }
+
+  connectGoogleDriveFromReminder() {
+    this.markDriveReminderSeen();
+    this.modal.closeDriveReminder();
+    this.googleDrive.login();
+  }
+
+  snoozeDriveReminder() {
+    this.markDriveReminderSeen();
+    this.modal.closeDriveReminder();
+  }
+
+  private buildDriveSummary(data: any) {
+    if (!data) {
+      this.driveSummary.set(null);
+      return;
+    }
+    const localSummary = {
+      children: this.storage.children().length,
+      measurements: this.measurementService.getAllMeasurements()().length,
+      vaccines: Object.keys(this.storage.vaccineDoneMap()).length,
+      medicines: this.medicineService.getAll()().length,
+      treatments: this.treatmentService.allTreatments().length,
+      treatmentDoses: this.treatmentService.allDoses().length,
+      diapers: this.diaperService.allDiapers().length,
+      foods: this.diversificareService.getFoods()().length,
+      childDiversificare: this.diversificareService.getChildDiversificare()().length,
+      childTeeth: this.teethingService.exportData().length,
+      feedings: this.feedingService.exportData().length,
+      formulas: this.formulaService.exportData().length,
+      sleeps: this.sleepService.exportData().length,
+      developments: this.developmentService.exportData().length,
+      lastUpdated: this.latestTimestampFromArrays(
+        this.storage.children(),
+        this.measurementService.getAllMeasurements()(),
+        this.medicineService.getAll()(),
+        this.treatmentService.allTreatments(),
+        this.treatmentService.allDoses(),
+        this.diaperService.allDiapers(),
+        this.diversificareService.getFoods()(),
+        this.diversificareService.getChildDiversificare()(),
+        this.teethingService.exportData(),
+        this.feedingService.exportData(),
+        this.formulaService.exportData(),
+        this.sleepService.exportData(),
+        this.developmentService.exportData()
+      )
+    };
+
+    const driveSummary = {
+      children: (data.children || []).length,
+      measurements: (data.measurements || []).length,
+      vaccines: data.vaccineDoneMap ? Object.keys(data.vaccineDoneMap).length : 0,
+      medicines: (data.medicines || []).length,
+      treatments: (data.treatments || []).length,
+      treatmentDoses: (data.treatmentDoses || []).length,
+      diapers: (data.diapers || []).length,
+      foods: (data.foods || []).length,
+      childDiversificare: (data.childDiversificare || []).length,
+      childTeeth: (data.childTeeth || []).length,
+      feedings: (data.feedings || []).length,
+      formulas: (data.formulas || []).length,
+      sleeps: (data.sleeps || []).length,
+      developments: (data.developments || []).length,
+      lastUpdated: this.latestTimestampFromArrays(
+        data.children || [],
+        data.measurements || [],
+        data.medicines || [],
+        data.treatments || [],
+        data.treatmentDoses || [],
+        data.diapers || [],
+        data.foods || [],
+        data.childDiversificare || [],
+        data.childTeeth || [],
+        data.feedings || [],
+        data.formulas || [],
+        data.sleeps || [],
+        data.developments || []
+      )
+    };
+
+    this.driveSummary.set({ local: localSummary, drive: driveSummary });
+  }
+
+  private latestTimestampFromArrays(...arrays: any[][]): string | null {
+    let latest = 0;
+    arrays.forEach(arr => {
+      arr.forEach(item => {
+        const ts = this.extractTimestamp(item);
+        if (ts && ts > latest) {
+          latest = ts;
+        }
+      });
+    });
+    return latest > 0 ? new Date(latest).toISOString() : null;
+  }
+
+  private extractTimestamp(item: any): number | null {
+    if (!item) return null;
+    const candidate = item.lastModified || item.updatedAt || item.completedAt || item.takenAt || item.date || item.createdAt || item.id;
+    const ts = candidate ? new Date(candidate).getTime() : NaN;
+    return Number.isFinite(ts) ? ts : null;
+  }
+
   ngOnDestroy() {
     window.removeEventListener('driveSyncData', this.driveDataListener);
+    window.removeEventListener('driveDataSummary', this.driveSummaryListener);
     if (this.routerSub) {
       this.routerSub.unsubscribe();
       this.routerSub = null;
@@ -167,23 +342,28 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   applySyncChoice(choice: 'drive' | 'local' | 'merge') {
-    if (this.initialSyncResolved) {
-      this.modal.closeSyncMode();
+    const driveData = this.driveData();
+
+    // Protejează împotriva acțiunilor înainte ca datele din Drive să fie încărcate
+    if (choice !== 'local' && (this.syncFetchInProgress() || !driveData)) {
+      this.syncFetchError.set('Așteaptă să se încarce datele din Drive.');
       return;
     }
-    const driveChildren = this.driveChildren();
-    const driveMeasurements = this.driveMeasurements();
-    const driveVaccines = this.driveVaccineDoneMap();
-    const driveMedicines = this.driveMedicines();
-    const driveDiapers = this.driveDiapers();
-    const driveActive = this.driveActiveChildId();
-    const driveFoods = this.driveFoods();
-    const driveChildDiversificare = this.driveChildDiversificare();
-    const driveChildTeeth = this.driveChildTeeth();
-    const driveFeedings = this.driveFeedings();
-    const driveFormulas = this.driveFormulas();
-    const driveSleeps = this.driveSleeps();
-    const driveDevelopments = this.driveDevelopments();
+    const driveChildren = driveData?.children ?? [];
+    const driveMeasurements = driveData?.measurements ?? [];
+    const driveVaccines = driveData?.vaccineDoneMap ?? {};
+    const driveMedicines = driveData?.medicines ?? [];
+    const driveDiapers = driveData?.diapers ?? [];
+    const driveActive = driveData?.activeChildId ?? null;
+    const driveFoods = driveData?.foods ?? [];
+    const driveChildDiversificare = driveData?.childDiversificare ?? [];
+    const driveChildTeeth = driveData?.childTeeth ?? [];
+    const driveFeedings = driveData?.feedings ?? [];
+    const driveFormulas = driveData?.formulas ?? [];
+    const driveSleeps = driveData?.sleeps ?? [];
+    const driveDevelopments = driveData?.developments ?? [];
+    const driveTreatments = driveData?.treatments ?? [];
+    const driveTreatmentDoses = driveData?.treatmentDoses ?? [];
 
     const localChildren = this.storage.children();
     const localMeasurements = this.measurementService.getAllMeasurements()();
@@ -197,13 +377,9 @@ export class AppComponent implements OnInit, OnDestroy {
     const localFormulas = this.formulaService.exportData();
     const localSleeps = this.sleepService.exportData();
     const localDevelopments = this.developmentService.exportData();
+    const localTreatments = this.treatmentService.allTreatments();
+    const localTreatmentDoses = this.treatmentService.allDoses();
     const localActive = this.storage.activeChildId();
-
-    const markDone = () => {
-      this.initialSyncResolved = true;
-      this.modal.closeSyncMode();
-      localStorage.setItem(this.syncResolvedKey, 'true');
-    };
 
     if (choice === 'drive') {
       this.persistSyncResult(
@@ -219,9 +395,13 @@ export class AppComponent implements OnInit, OnDestroy {
         driveFeedings,
         driveSleeps,
         driveDevelopments,
+        driveTreatments,
+        driveTreatmentDoses,
         driveActive ?? driveChildren[0]?.id ?? null
       );
-      markDone();
+      this.syncPromptDismissed.set(true);
+      localStorage.setItem(this.syncPromptDismissedKey, 'true');
+      this.modal.closeSyncMode();
       return;
     }
 
@@ -239,9 +419,13 @@ export class AppComponent implements OnInit, OnDestroy {
         localFeedings,
         localSleeps,
         localDevelopments,
+        localTreatments,
+        localTreatmentDoses,
         localActive ?? localChildren[0]?.id ?? null
       );
-      markDone();
+      this.syncPromptDismissed.set(true);
+      localStorage.setItem(this.syncPromptDismissedKey, 'true');
+      this.modal.closeSyncMode();
       return;
     }
 
@@ -281,6 +465,9 @@ export class AppComponent implements OnInit, OnDestroy {
     // Merge developments by each item's completedAt
     const mergedDevelopments = this.mergeDevelopmentsByRecency(localDevelopments, driveDevelopments);
 
+    const mergedTreatments = this.mergeTreatmentsByRecency(localTreatments, driveTreatments);
+    const mergedTreatmentDoses = this.mergeTreatmentDosesByRecency(localTreatmentDoses, driveTreatmentDoses);
+
     const mergedActive = localActive || driveActive || (mergedChildren[0]?.id ?? null);
     this.persistSyncResult(
       mergedChildren,
@@ -295,9 +482,13 @@ export class AppComponent implements OnInit, OnDestroy {
       mergedFeedings,
       mergedSleeps,
       mergedDevelopments,
+      mergedTreatments,
+      mergedTreatmentDoses,
       mergedActive
     );
-    markDone();
+    this.syncPromptDismissed.set(true);
+    localStorage.setItem(this.syncPromptDismissedKey, 'true');
+    this.modal.closeSyncMode();
   }
 
   private mergeChildrenByRecency(localChildren: Child[], driveChildren: Child[]) {
@@ -335,7 +526,7 @@ export class AppComponent implements OnInit, OnDestroy {
     return { mergedChildren, winnerByChild };
   }
 
-  private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], formulas: FormulaStock[], feedings: FeedingEntry[], sleeps: SleepEntry[], developments: ChildMilestone[], activeChildId: string | null) {
+  private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], formulas: FormulaStock[], feedings: FeedingEntry[], sleeps: SleepEntry[], developments: ChildMilestone[], treatments: Treatment[], treatmentDoses: TreatmentDose[], activeChildId: string | null) {
     this.storage.saveChildren(children);
     this.measurementService.setMeasurementsFromDrive(measurements);
     this.storage.saveVaccineDoneMap(vaccines);
@@ -348,6 +539,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.feedingService.setFeedingsFromDrive(feedings);
     this.sleepService.setFromDrive(sleeps);
     this.developmentService.importData(developments);
+    this.treatmentService.setTreatmentsFromDrive(treatments);
+    this.treatmentService.setDosesFromDrive(treatmentDoses);
     if (activeChildId) {
       this.storage.setActiveChild(activeChildId);
     }
@@ -368,6 +561,40 @@ export class AppComponent implements OnInit, OnDestroy {
       const incomingTs = new Date(med.lastModified || med.openedAt).getTime();
       if (incomingTs > currentTs) {
         byId.set(med.id, med);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeTreatmentsByRecency(local: Treatment[], drive: Treatment[]) {
+    const byId = new Map<string, Treatment>();
+    [...local, ...drive].forEach(item => {
+      const existing = byId.get(item.id);
+      if (!existing) {
+        byId.set(item.id, item);
+        return;
+      }
+      const currentTs = new Date(existing.lastModified || existing.createdAt).getTime();
+      const incomingTs = new Date(item.lastModified || item.createdAt).getTime();
+      if (incomingTs > currentTs) {
+        byId.set(item.id, item);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeTreatmentDosesByRecency(local: TreatmentDose[], drive: TreatmentDose[]) {
+    const byId = new Map<string, TreatmentDose>();
+    [...local, ...drive].forEach(item => {
+      const existing = byId.get(item.id);
+      if (!existing) {
+        byId.set(item.id, item);
+        return;
+      }
+      const currentTs = new Date(existing.createdAt).getTime();
+      const incomingTs = new Date(item.createdAt).getTime();
+      if (incomingTs > currentTs) {
+        byId.set(item.id, item);
       }
     });
     return Array.from(byId.values());

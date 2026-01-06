@@ -7,6 +7,7 @@ export interface ModalState {
   syncMode: boolean;
   selectDriveChildren: boolean;
   proSuccess: boolean;
+  driveReminder: boolean;
   addMeasurement: boolean;
   addMedicine: boolean;
   addFeeding: boolean;
@@ -32,6 +33,7 @@ export class ModalService {
     syncMode: false,
     selectDriveChildren: false,
     proSuccess: false,
+    driveReminder: false,
     addMeasurement: false,
     addMedicine: false,
     addFeeding: false,
@@ -82,6 +84,7 @@ export class ModalService {
       syncMode: false,
       selectDriveChildren: false,
       proSuccess: false,
+      driveReminder: false,
       addMeasurement: false,
       addMedicine: false,
       addFeeding: false,
@@ -119,6 +122,7 @@ export class ModalService {
       syncMode: false,
       selectDriveChildren: false,
       proSuccess: false,
+      driveReminder: false,
       addMeasurement: false,
       addMedicine: false,
       addFeeding: false,
@@ -260,6 +264,10 @@ export class ModalService {
 
   openProSuccess() { this.openModal('proSuccess'); }
   closeProSuccess() { this.closeModal('proSuccess'); }
+
+  // Drive reminder modal
+  openDriveReminder() { this.openModal('driveReminder'); }
+  closeDriveReminder() { this.closeModal('driveReminder'); }
 
   toggleShowProgressModal() { this.toggleModal('showProgressModal'); }
   openShowProgressModal() { this.openModal('showProgressModal'); }

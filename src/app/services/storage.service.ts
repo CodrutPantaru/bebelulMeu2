@@ -9,6 +9,7 @@ import { FeedingEntry } from '../models/feeding.model';
 import { FormulaStock } from '../models/formula.model';
 import { SleepEntry } from '../models/sleep.model';
 import { ChildMilestone } from '../models/development.model';
+import { Treatment, TreatmentDose } from '../models/treatment.model';
 import { UsefulNumber, DEFAULT_USEFUL_NUMBERS } from '../models/useful-number.model';
 import { GoogleDriveService } from './google-drive.service';
 import { MeasurementService } from './measurement.service';
@@ -95,7 +96,7 @@ export class StorageService {
     this.vaccineDoneMap.set(map);
   }
 
-  private async autoSyncToDrive(children: Child[], measurements: Measurement[], vaccineDoneMap: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], feedings: FeedingEntry[], formulas: FormulaStock[], sleeps: SleepEntry[], developments: ChildMilestone[], treatments: any[], treatmentDoses: any[]) {
+  private async autoSyncToDrive(children: Child[], measurements: Measurement[], vaccineDoneMap: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], feedings: FeedingEntry[], formulas: FormulaStock[], sleeps: SleepEntry[], developments: ChildMilestone[], treatments: Treatment[], treatmentDoses: TreatmentDose[]) {
     try {
       const data = {
         children,
@@ -286,9 +287,35 @@ export class StorageService {
     this.saveUsefulNumbers(DEFAULT_USEFUL_NUMBERS);
   }
 
+  async loadDriveDataOnly(): Promise<any | null> {
+    try {
+      const data = await this.googleDrive.loadFromDrive(true);
+      return data;
+    } catch (_err) {
+      return null;
+    }
+  }
+
   async loadFromDrive(): Promise<void> {
     try {
-      const data = await this.googleDrive.loadFromDrive();
+      const localSummary = {
+        children: this.children().length,
+        measurements: this.measurementService.getAllMeasurements()().length,
+        medicines: this.medicineService.getAll()().length,
+        treatments: this.treatmentService.allTreatments().length,
+        treatmentDoses: this.treatmentService.allDoses().length,
+        diapers: this.diaperService.allDiapers().length,
+        foods: this.diversificareService.getFoods()().length,
+        childDiversificare: this.diversificareService.getChildDiversificare()().length,
+        childTeeth: this.teethingService.exportData().length,
+        feedings: this.feedingService.exportData().length,
+        formulas: this.formulaService.exportData().length,
+        sleeps: this.sleepService.exportData().length,
+        developments: this.developmentService.exportData().length,
+        vaccines: Object.keys(this.getVaccineDoneMap()).length
+      };
+
+      const data = await this.googleDrive.loadFromDrive(true);
       if (!data) {
         return;
       }
@@ -309,6 +336,14 @@ export class StorageService {
       // Load medicines
       if (data.medicines && Array.isArray(data.medicines)) {
         this.medicineService.setMedicinesFromDrive(data.medicines);
+      }
+
+      if (data.treatments && Array.isArray(data.treatments)) {
+        this.treatmentService.setTreatmentsFromDrive(data.treatments);
+      }
+
+      if (data.treatmentDoses && Array.isArray(data.treatmentDoses)) {
+        this.treatmentService.setDosesFromDrive(data.treatmentDoses);
       }
 
       // Load diapers
@@ -355,6 +390,25 @@ export class StorageService {
       if (data.vaccineDoneMap && typeof data.vaccineDoneMap === 'object') {
         this.saveVaccineDoneMap(data.vaccineDoneMap);
       }
+
+      const driveSummary = {
+        children: (data.children || []).length,
+        measurements: (data.measurements || []).length,
+        medicines: (data.medicines || []).length,
+        treatments: (data.treatments || []).length,
+        treatmentDoses: (data.treatmentDoses || []).length,
+        diapers: (data.diapers || []).length,
+        foods: (data.foods || []).length,
+        childDiversificare: (data.childDiversificare || []).length,
+        childTeeth: (data.childTeeth || []).length,
+        feedings: (data.feedings || []).length,
+        formulas: (data.formulas || []).length,
+        sleeps: (data.sleeps || []).length,
+        developments: (data.developments || []).length,
+        vaccines: data.vaccineDoneMap ? Object.keys(data.vaccineDoneMap).length : 0
+      };
+
+      window.dispatchEvent(new CustomEvent('driveDataSummary', { detail: { local: localSummary, drive: driveSummary } }));
     } catch (err) {
       // Failed to load from Drive
     }

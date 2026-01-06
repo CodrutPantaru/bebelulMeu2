@@ -39,6 +39,8 @@ export class SettingsComponent {
   appVersion = APP_VERSION;
 
   logout(): void {
+    // Șterge starea de sincronizare salvată
+    localStorage.removeItem('sync_prompt_dismissed_v1');
     this.auth.signOut();
     this.router.navigate(['/login'], { replaceUrl: true });
   }

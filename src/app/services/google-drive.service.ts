@@ -144,12 +144,12 @@ export class GoogleDriveService {
      * Descarcă datele din Drive (util la prima logare pe un dispozitiv nou)
      * IMPORTANT: Se cache-uiesc datele timp de 5 minute, apoi pot fi reîncărcate
      */
-    async loadFromDrive(): Promise<any | null> {
+    async loadFromDrive(force: boolean = false): Promise<any | null> {
         // Verifică dacă am încărcat datele în ultimele 5 minute
         const now = Date.now();
         const timeSinceLastLoad = now - this.lastLoadTime;
         
-        if (this.lastLoadTime > 0 && timeSinceLastLoad < this.LOAD_CACHE_DURATION) {
+        if (!force && this.lastLoadTime > 0 && timeSinceLastLoad < this.LOAD_CACHE_DURATION) {
             return null;
         }
 
@@ -192,7 +192,7 @@ export class GoogleDriveService {
      */
 
     /**
-     * Se asigură că avem un token valid; face silent refresh dacă expiră curând
+     * Se asigură că avem un token valid
      */
     private async ensureToken(): Promise<boolean> {
         const token = this.accessToken();
@@ -201,12 +201,13 @@ export class GoogleDriveService {
         if (!token || !exp) return false;
 
         const now = Date.now();
-        const fiveMinutes = 5 * 60 * 1000;
 
-        if (exp - now > fiveMinutes) return true;
+        // Dacă token-ul e valid, returnăm true
+        if (exp > now) return true;
 
-        // Încearcă refresh silențios dacă suntem aproape de expirare
-        return await this.silentRefresh();
+        // Token expirat - marcăm că e nevoie de reautentificare și returnăm false
+        this.reauthNeeded.set(true);
+        return false;
     }
 
     private handleTokenResponse(tokenResponse: any, isSilentRefresh: boolean = false) {
@@ -241,20 +242,25 @@ export class GoogleDriveService {
             this.ensureTokenClient();
             await new Promise<void>((resolve, reject) => {
                 this.tokenClient.requestAccessToken({
-                    prompt: '',
+                    prompt: 'none', // Încearcă fără UI
                     callback: (res: any) => {
                         if (res?.access_token) {
                             this.handleTokenResponse(res, true);
                             resolve();
                         } else {
-                            reject(new Error('Fără access_token'));
+                            // Dacă eșuează, setăm că e nevoie de reautentificare
+                            // dar nu ștergem token-ul vechi - îl păstrăm pentru a arăta că user-ul a fost logat
+                            this.reauthNeeded.set(true);
+                            reject(new Error('Silent refresh failed'));
                         }
                     }
                 });
             });
             return true;
         } catch (err) {
-            this.clearAuthState(true);
+            // Nu ștergem starea de autentificare, doar marcăm că e nevoie de reauth
+            this.reauthNeeded.set(true);
+            console.warn('Silent refresh failed, reauth needed:', err);
             return false;
         }
     }
@@ -267,7 +273,8 @@ export class GoogleDriveService {
         const now = Date.now();
         const refreshIn = Math.max(expAtMs - now - 5 * 60 * 1000, 30_000); // cu 5 min înainte, minim 30s
         this.refreshTimer = setTimeout(() => {
-            this.silentRefresh();
+            // Nu mai facem silent refresh automat - doar marcăm că e nevoie de reautentificare
+            this.reauthNeeded.set(true);
         }, refreshIn);
     }
 
@@ -276,16 +283,25 @@ export class GoogleDriveService {
             const raw = localStorage.getItem(this.TOKEN_KEY);
             if (!raw) return;
             const parsed = JSON.parse(raw) as { token: string; exp: number };
-            if (parsed?.token && parsed?.exp && parsed.exp > Date.now()) {
+            if (parsed?.token && parsed?.exp) {
+                // Acceptăm token-ul chiar dacă a expirat - vom încerca silent refresh când e necesar
                 this.accessToken.set(parsed.token);
                 this.expiresAt.set(parsed.exp);
                 this.isLoggedIn.set(true);
-                this.reauthNeeded.set(false);
-                this.scheduleRefresh(parsed.exp);
+                
+                // Dacă token-ul e încă valid, programăm refresh
+                if (parsed.exp > Date.now()) {
+                    this.reauthNeeded.set(false);
+                    this.scheduleRefresh(parsed.exp);
+                } else {
+                    // Token expirat - marcăm că e nevoie de reautentificare, dar nu forțăm popup
+                    this.reauthNeeded.set(true);
+                }
             } else {
                 localStorage.removeItem(this.TOKEN_KEY);
             }
-        } catch {
+        } catch (err) {
+            console.error('[GoogleDrive] Error restoring token:', err);
             localStorage.removeItem(this.TOKEN_KEY);
         }
     }

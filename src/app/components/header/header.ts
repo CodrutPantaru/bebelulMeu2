@@ -61,12 +61,7 @@ export class Header {
   }
 
   constructor() {
-    // Monitor login status and fetch children after login
-    effect(() => {
-      if (this.googleDrive.isLoggedIn()) {
-        this.loadChildrenFromDrive();
-      }
-    });
+    // Effect removed - sync modal in AppComponent handles Drive connection flow
     
     // Detect iOS and PWA mode
     this.detectIOSAndPWA();
@@ -80,6 +75,8 @@ export class Header {
     try {
       // Deconectare de la Google Drive
       this.googleDrive.signOut();
+      // Șterge starea de sincronizare salvată
+      localStorage.removeItem('sync_prompt_dismissed_v1');
       // Așteaptă un pic pentru a finaliza cleanup-ul
       await new Promise(resolve => setTimeout(resolve, 300));
       // Deconectare de la Supabase
@@ -130,10 +127,8 @@ export class Header {
   }
 
   async loadChildrenFromDrive() {
-    // Activează imediat sync mode - datele locale vor suprascrie Drive-ul
-    // Nu mai afișăm toastul aici, pentru că se apelează la fiecare navigare
-    this.googleDrive.syncMode.set('sync');
-    this.googleDrive.isInitialSync.set(false);
+    // Doar inițiază conectarea; alegerea modului de sincronizare se face în modalul dedicat
+    this.googleDrive.login();
   }
 
   private showFeedback(message: string, type: 'success' | 'error' | 'warning') {
