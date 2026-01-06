@@ -19,3 +19,9 @@
 .toast-container.toast-closing {
 	animation: toast-slide-down 300ms ease forwards;
 }
+
+/* Circle mask to hide square image background around the logo */
+.circle-mask {
+	-webkit-mask-image: radial-gradient(circle, #000 99%, transparent 100%);
+	mask-image: radial-gradient(circle, #000 99%, transparent 100%);
+}

@@ -66,7 +66,6 @@ export class StorageService {
       const developments = this.developmentService.getAllDevelopments();
       const treatments = this.treatmentService.allTreatments();
       const treatmentDoses = this.treatmentService.allDoses();
-      console.log('StorageService effect triggered for auto-sync', syncMode);
       if (syncMode === 'sync' && isLoggedIn) {
         // Debounce syncing to avoid excessive API calls
         const timeout = setTimeout(() => {

@@ -2,7 +2,6 @@
   [showBack]="false"
   title="Bebelul"
   subtitle="Tablou de bord"
-  logoSrc="assets/icons/appIcon-192.png"
   [breastfeedingDuration]="getBreastfeedingDuration()"
   [isBreastfeedingActive]="isBreastfeedingActive()">
 </app-header>
@@ -757,11 +756,13 @@
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
-        <div class="relative ribbon-wrap" [class.locked]="!auth.hasProAccess()">
-          <button (click)="navigateToExport()" class="drawer-action">
+        <div class="relative ribbon-wrap" >
+          <button (click)="navigateToExport()" class="drawer-action" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">📄</span>
             <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wide">Export</span>
           </button>
+                    <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
+
         </div>
       </div>
       

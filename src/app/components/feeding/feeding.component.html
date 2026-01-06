@@ -158,27 +158,28 @@
             </div>
           </div>
           <button class="pill pill-danger" (click)="confirmDelete(feed.id)">Șterge</button>
-        <!-- Confirm Delete Modal -->
-        <app-modal-layout
-          *ngIf="pendingDeleteId()"
-          [title]="'Confirmare ștergere'"
-          [icon]="'🗑️'"
-          [theme]="'orange'"
-          [closeLabel]="'Anulează'"
-          [saveLabel]="'Șterge'"
-          [isSaveDisabled]="false"
-          (close)="cancelDelete()"
-          (save)="doDelete()">
-          <div content class="space-y-3">
-            <p class="text-slate-700 font-semibold">Sigur doriți să ștergeți această alimentație?</p>
-          </div>
-        </app-modal-layout>
         </div>
       </div>
       <ng-template #emptyState>
         <div class="text-center py-8 text-sm text-slate-500 font-semibold">Nu există înregistrări încă.</div>
       </ng-template>
     </section>
+
+    <!-- Confirm Delete Modal (global, not inside list) -->
+    <app-modal-layout
+      *ngIf="pendingDeleteId()"
+      [title]="'Confirmare ștergere'"
+      [icon]="'🗑️'"
+      [theme]="'orange'"
+      [closeLabel]="'Anulează'"
+      [saveLabel]="'Șterge'"
+      [isSaveDisabled]="false"
+      (close)="cancelDelete()"
+      (save)="doDelete()">
+      <div content class="space-y-3">
+        <p class="text-slate-700 font-semibold">Sigur doriți să ștergeți această alimentație?</p>
+      </div>
+    </app-modal-layout>
 
   </div>
 

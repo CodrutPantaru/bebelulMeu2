@@ -36,6 +36,7 @@ export class SleepingComponent implements OnInit {
 
   editingId = signal<string | null>(null);
   fullScreenChartOpen = signal(false);
+  pendingDeleteId = signal<string | null>(null);
 
   form = signal<{
     date: string;
@@ -207,9 +208,19 @@ export class SleepingComponent implements OnInit {
     }
   }
 
-  deleteSleep(id: string): void {
-    if (confirm('Ești sigur că vrei să ștergi această intrare?')) {
+  confirmDelete(id: string) {
+    this.pendingDeleteId.set(id);
+  }
+
+  cancelDelete() {
+    this.pendingDeleteId.set(null);
+  }
+
+  doDelete() {
+    const id = this.pendingDeleteId();
+    if (id) {
       this.sleepService.deleteSleep(id);
+      this.pendingDeleteId.set(null);
     }
   }
 
