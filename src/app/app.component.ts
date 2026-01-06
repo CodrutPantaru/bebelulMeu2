@@ -338,7 +338,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], formulas: FormulaStock[], feedings: FeedingEntry[], sleeps: SleepEntry[], developments: ChildMilestone[], activeChildId: string | null) {
     this.storage.saveChildren(children);
     this.measurementService.setMeasurementsFromDrive(measurements);
-    localStorage.setItem('vaccines_done_by_child', JSON.stringify(vaccines));
+    this.storage.saveVaccineDoneMap(vaccines);
     this.medicineService.setMedicinesFromDrive(medicines);
     this.diaperService.setDiapersFromDrive(diapers);
     this.diversificareService.setFoodsFromDrive(foods);

@@ -7,6 +7,9 @@ import { ChildMilestone, MILESTONES } from '../models/development.model';
 export class DevelopmentService {
   private childMilestonesSignal = signal<ChildMilestone[]>([]);
   private storageKey = 'child_milestones';
+  
+  // Public computed signal for reactive access
+  getAllDevelopments = computed(() => this.childMilestonesSignal());
 
   constructor() {
     this.loadFromStorage();

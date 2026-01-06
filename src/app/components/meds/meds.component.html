@@ -26,6 +26,12 @@
             <p class="text-sm font-semibold text-slate-700">{{ med.dosage }}</p>
           </div>
           <div>
+            <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Cantitate</span>
+            <p class="text-sm font-semibold" [ngClass]="med.quantity <= 0 ? 'text-red-600' : med.quantity <= med.initialQuantity * 0.2 ? 'text-orange-600' : 'text-slate-700'">
+              {{ med.quantity }} {{ med.unit }}
+            </p>
+          </div>
+          <div>
             <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Deschis la</span>
             <p class="text-sm font-semibold text-slate-700">{{ med.openedAt | date:'dd MMM yyyy' }}</p>
           </div>
@@ -109,12 +115,38 @@
           </div>
 
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Dozaj</label>
-            <input type="text"
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Doza <span class="text-red-600">*</span></label>
+            <input type="number"
+                   min="0"
+                   step="0.1"
                    [value]="form().dosage"
                    (input)="onFormChange('dosage', $any($event.target).value)"
-                   placeholder="Ex: 5 ml/zi"
+                   [placeholder]="dosagePlaceholder()"
                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate <span class="text-red-600">*</span></label>
+              <input type="number"
+                     min="0"
+                     step="0.1"
+                     [value]="form().quantity"
+                     (input)="onFormChange('quantity', $any($event.target).value)"
+                     class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
+            </div>
+            <div>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Unitate <span class="text-red-600">*</span></label>
+              <select [value]="form().unit"
+                      (change)="onFormChange('unit', $any($event.target).value)"
+                      class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg bg-white">
+                <option value="ml">ml</option>
+                <option value="comprimate">comprimate</option>
+                <option value="capsule">capsule</option>
+                <option value="plicuri">plicuri</option>
+                <option value="doze">doze</option>
+              </select>
+            </div>
           </div>
 
           <div class="grid md:grid-cols-2 gap-4">

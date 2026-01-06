@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, signal, computed, OnInit, HostListener } from "@angular/core";
+import { Component, inject, signal, computed, OnInit, HostListener, effect } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { Router, RouterModule, ActivatedRoute } from "@angular/router";
+import { Router, RouterModule, ActivatedRoute, NavigationEnd } from "@angular/router";
 import { Location } from "@angular/common";
 import { StorageService } from "../../services/storage.service";
 import { SupabaseService } from "../../services/supabase.service";
@@ -14,6 +14,8 @@ import { DiaperService } from "../../services/diaper.service";
 import { FormulaService } from "../../services/formula.service";
 import { FeedingService } from "../../services/feeding.service";
 import { SleepService } from "../../services/sleep.service";
+import { DevelopmentService } from "../../services/development.service";
+import { TreatmentService } from "../../services/treatment.service";
 import { Header } from "../header/header";
 import { AuthService } from "../../services/auth.service";
 import { ToastService } from "../../services/toast.service";
@@ -22,6 +24,7 @@ import { DemoDataService } from "../../services/demo-data.service";
 import { PushNotificationService } from "../../services/push-notification.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
+import { filter } from "rxjs";
 
 @Component({
   selector: 'app-landing',
@@ -39,10 +42,12 @@ export class LandingComponent implements OnInit {
   private location = inject(Location);
   private medicineService = inject(MedicineService);
   private measurementService = inject(MeasurementService);
-  private diaperService = inject(DiaperService);
+  diaperService = inject(DiaperService);
   formulaService = inject(FormulaService);
   private feedingService = inject(FeedingService);
   private sleepService = inject(SleepService);
+  private developmentService = inject(DevelopmentService);
+  private treatmentService = inject(TreatmentService);
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
   private pushNotification = inject(PushNotificationService);
@@ -55,6 +60,15 @@ export class LandingComponent implements OnInit {
   babySex: 'male' | 'female' = 'male';
   showChildDrawer = signal(false);
   selectedChildId = signal<string | null>(null);
+  
+  // Manage body overflow based on drawer state
+  private overflowEffect = effect(() => {
+    if (this.showChildDrawer()) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  });
   childPendingDelete = signal<Child | null>(null);
   childEditingName = signal<Child | null>(null);
   editChildNameValue = '';
@@ -63,9 +77,13 @@ export class LandingComponent implements OnInit {
   diaperWarningLink = signal('');
   showDiaperAssignModal = signal(false);
   childForDiaperAssign = signal<string | null>(null);
+  showQuickDiaperModal = signal(false);
+  childForQuickDiaper = signal<string | null>(null);
   showQuickFeedingModal = signal(false);
   childForQuickFeeding = signal<string | null>(null);
   quickFeedingForm = signal({ type: 'breastmilk' as 'breastmilk' | 'pumped' | 'formula', portions: 1, pumpedVolume: 90 });
+  consumeFormulaFromStock = signal(true);
+  consumeDiaperFromStock = signal(true);
   breastfeedingStartTime = signal<number | null>(null);
   breastfeedingElapsed = signal(0);
   breastfeedingCompleted = signal(false);
@@ -163,6 +181,20 @@ export class LandingComponent implements OnInit {
     });
   });
 
+  availableDiapersForQuick = computed(() => {
+    const childId = this.childForQuickDiaper();
+    if (!childId) return [];
+    
+    const all = this.diaperService.allDiapers();
+    return all.filter(d => {
+      const hasStock = d.stockCount > 0;
+      const isAssignedToThisChild = d.usedBy && d.usedBy.includes(childId);
+      
+      // Show diapers with stock OR already assigned to this child
+      return hasStock || isAssignedToThisChild;
+    });
+  });
+
   isDemo = false;
 
   isAddChildFormValid(): boolean {
@@ -200,6 +232,18 @@ export class LandingComponent implements OnInit {
     this.showDiaperAssignModal.set(true);
   }
 
+  openQuickDiaperModal(childId: string, event?: Event) {
+    event?.stopPropagation();
+    this.childForQuickDiaper.set(childId);
+    this.consumeDiaperFromStock.set(true);
+    this.showQuickDiaperModal.set(true);
+  }
+
+  closeQuickDiaperModal() {
+    this.showQuickDiaperModal.set(false);
+    this.childForQuickDiaper.set(null);
+  }
+
   closeDiaperAssignModal() {
     this.showDiaperAssignModal.set(false);
     this.childForDiaperAssign.set(null);
@@ -212,6 +256,20 @@ export class LandingComponent implements OnInit {
     this.diaperService.addChildToDiaper(diaperId, childId);
     this.toast.success('Lotul de scutece a fost asignat copilului!');
     this.closeDiaperAssignModal();
+  }
+
+  assignDiaperAndContinue(diaperId: string) {
+    const childId = this.childForQuickDiaper();
+    if (!childId) return;
+    
+    // Assign diaper to child if not already assigned
+    const diaper = this.diaperService.allDiapers().find(d => d.id === diaperId);
+    if (diaper && (!diaper.usedBy || !diaper.usedBy.includes(childId))) {
+      this.diaperService.addChildToDiaper(diaperId, childId);
+    }
+    
+    // Enable stock consumption by default when selecting
+    this.consumeDiaperFromStock.set(true);
   }
 
   getDiaperLabel(diaper: any): string {
@@ -235,10 +293,20 @@ export class LandingComponent implements OnInit {
 
   canSaveQuickFeeding(): boolean {
     const form = this.quickFeedingForm();
-    if (form.type === 'breastmilk' || form.type === 'pumped') return true;
-    if (form.type === 'formula') {
-      return !!this.formulaService.getActiveFormulaByChild(this.childForQuickFeeding()!)();
+    
+    // Pentru alăptare directă, trebuie să fie completă (oprit cronometrul)
+    if (form.type === 'breastmilk') {
+      return this.breastfeedingCompleted();
     }
+    
+    // Pentru lapte muls, oricând e valid
+    if (form.type === 'pumped') return true;
+    
+    // Pentru formulă, permitem întotdeauna salvarea (cu sau fără lot)
+    if (form.type === 'formula') {
+      return true;
+    }
+    
     return false;
   }
 
@@ -379,17 +447,17 @@ export class LandingComponent implements OnInit {
     const additionalMinutes = Math.max(0, totalMinutes - 10);
     const totalVolume = (firstTenMinutes * 22) + (additionalMinutes * 10);
     
-    // Mark timer as completed instead of fully resetting
-    this.breastfeedingCompleted.set(true);
-    this.breastfeedingFinalDuration.set(totalDuration);
-    this.breastfeedingFinalVolume.set(totalVolume);
-    
     // Save feeding immediately
     this.saveBreastfeedingToFeeding(totalDuration, totalVolume);
     
-    // Stop the elapsed counter and reset start time to enable buttons again
+    // Reset all breastfeeding state
     this.breastfeedingStartTime.set(null);
     this.breastfeedingElapsed.set(0);
+    this.breastfeedingCompleted.set(false);
+    this.breastfeedingFinalDuration.set(0);
+    this.breastfeedingFinalVolume.set(0);
+    this.leftBreastDuration.set(0);
+    this.rightBreastDuration.set(0);
     this.breastSide.set('left');
     localStorage.removeItem('breastfeedingState');
   }
@@ -427,11 +495,11 @@ export class LandingComponent implements OnInit {
     
     let breastInfo = '';
     if (leftMins > 0 || leftSecs > 0) {
-      breastInfo += `Stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
+      breastInfo += `Sân stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
     }
     if (rightMins > 0 || rightSecs > 0) {
       if (breastInfo) breastInfo += ' | ';
-      breastInfo += `Drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
+      breastInfo += `Sân drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
     }
     
     const notes = `Alăptare - ${breastInfo} (~${volumeMl}ml estimat)`;
@@ -641,11 +709,11 @@ export class LandingComponent implements OnInit {
       
       let breastInfo = '';
       if (leftMins > 0 || leftSecs > 0) {
-        breastInfo += `Stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
+        breastInfo += `Sân stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
       }
       if (rightMins > 0 || rightSecs > 0) {
         if (breastInfo) breastInfo += ' | ';
-        breastInfo += `Drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
+        breastInfo += `Sân drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
       }
       
       notes = `Alăptare - ${breastInfo} (~${volumeMl}ml estimat)`;
@@ -672,7 +740,7 @@ export class LandingComponent implements OnInit {
 
     // Consume scoops from formula lot stock if applicable
     // stockCount is in scoops (măsuri/linguriți), so we consume the exact number used
-    if (form.type === 'formula' && activeFormula) {
+    if (form.type === 'formula' && activeFormula && this.consumeFormulaFromStock()) {
       const scoops = form.portions;
       this.formulaService.consumePortionsFromLot(activeFormula.id, scoops);
       this.notifyIfHalfBoxOrLess(activeFormula.id);
@@ -748,7 +816,6 @@ export class LandingComponent implements OnInit {
     this.route.queryParams.subscribe(params => {
       if (params['drawer'] === 'open' && activeChild) {
         this.showChildDrawer.set(true);
-        document.body.style.overflow = 'hidden';
         // Clean up query params after opening
         this.router.navigate([], {
           relativeTo: this.route,
@@ -758,11 +825,6 @@ export class LandingComponent implements OnInit {
         });
       }
     });
-    
-    // Disable scroll if drawer is already open when landing on page
-    if (this.showChildDrawer()) {
-      document.body.style.overflow = 'hidden';
-    }
     
     // Load useful numbers
     this.usefulNumbers.set(this.storage.getUsefulNumbers());
@@ -792,6 +854,12 @@ export class LandingComponent implements OnInit {
     this.pushNotification.initialize().catch(() => {});
   }
 
+  ngOnDestroy() {
+   setTimeout(() => {
+     document.body.style.overflow = 'auto';
+   }, 100);
+  }
+
   initializeDemo(): void {
     this.demoData.initializeDemoData();
     this.toast.success('Date demo încărcate! Explorează aplicația 🎉', 5000);
@@ -806,22 +874,29 @@ export class LandingComponent implements OnInit {
       queryParamsHandling: 'merge',
       replaceUrl: true
     }).then(() => {
-    this.selectedChildId.set(childId);
-    this.storage.setActiveChild(childId);
-    this.showChildDrawer.set(true);
-    document.body.style.overflow = 'hidden';
+      this.selectedChildId.set(childId);
+      this.storage.setActiveChild(childId);
+      this.showChildDrawer.set(true);
     });
-
   }
 
   // Use the active diaper lot for the child and decrement stock by 1
-  useActiveDiaper(childId: string, event?: Event) {
-    event?.stopPropagation();
+  useActiveDiaper() {
+    const childId = this.childForQuickDiaper();
+    if (!childId) return;
+
+    // If user doesn't want to consume from stock, just close modal
+    if (!this.consumeDiaperFromStock()) {
+      this.toast.success('Scutec înregistrat (fără consum din stoc).');
+      this.closeQuickDiaperModal();
+      return;
+    }
     
-    // Check if there's an active diaper first
+    // Check if there's an active diaper
     const activeDiaper = this.diaperService.getActiveDiaperByChild(childId)();
     if (!activeDiaper) {
-      this.toast.info('Nu există un lot de scutece activ. Marchează unul în pagina Scutece.');
+      this.toast.warning('Nu există un lot de scutece asignat. Stocul nu va fi afectat.');
+      this.closeQuickDiaperModal();
       return;
     }
     
@@ -830,6 +905,7 @@ export class LandingComponent implements OnInit {
       const link = this.buildAffiliateLink(activeDiaper);
       this.diaperWarningLink.set(link);
       this.showDiaperWarningModal.set(true);
+      this.closeQuickDiaperModal();
       return;
     }
     
@@ -848,6 +924,7 @@ export class LandingComponent implements OnInit {
         this.toast.success('Am scăzut 1 scutec din lotul activ.');
       }
     }
+    this.closeQuickDiaperModal();
   }
 
   closeDiaperWarningModal() {
@@ -971,6 +1048,12 @@ export class LandingComponent implements OnInit {
     const child = this.childPendingDelete();
     if (!child) return;
     this.storage.deleteChild(child.id);
+    
+    // Delete all related data
+    this.sleepService.deleteByChild(child.id);
+    this.developmentService.deleteByChild(child.id);
+    this.treatmentService.deleteByChild(child.id);
+    
     if (this.selectedChildId() === child.id) {
       this.selectedChildId.set(null);
     }
@@ -989,9 +1072,7 @@ export class LandingComponent implements OnInit {
       this.showChildDrawer.set(false);
       this.selectedChildId.set(null);
       this.storage.setActiveChild(null);
-      document.body.style.overflow = '';
     });
-
   }
 
   startDrag(event: MouseEvent | TouchEvent) {
@@ -1113,6 +1194,13 @@ export class LandingComponent implements OnInit {
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/sleeping'], { queryParams: { drawer: 'open' } });
+  }
+
+  navigateToTreatments() {
+    const childId = this.selectedChildId();
+    if (!childId) return;
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/treatments'], { queryParams: { drawer: 'open' } });
   }
 
   isTrackingSleep(childId: string): boolean {

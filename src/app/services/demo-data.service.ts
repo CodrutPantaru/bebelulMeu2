@@ -223,9 +223,12 @@ export class DemoDataService {
     const medicineId = this.medicineService.addMedicine({
       name: 'Vitamina D3',
       producer: 'Generă',
-      dosage: '400 IU',
+      dosage: 1,
       openedAt: new Date().toISOString(),
       shelfLifeDays: 1095,
+      quantity: 100,
+      initialQuantity: 100,
+      unit: 'doze',
       notes: 'O picătură pe zi',
       price: 0
     });
@@ -291,7 +294,7 @@ export class DemoDataService {
     try {
       const map = JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
       map[childId] = doneIds;
-      localStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
+      this.storage.saveVaccineDoneMap(map);
     } catch (err) {
       // Failed to set vaccines
     }

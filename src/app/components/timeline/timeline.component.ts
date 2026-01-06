@@ -55,7 +55,7 @@ export class TimelineComponent implements OnInit {
   constructor() {
     // Persist doneMap whenever it changes
     effect(() => {
-      localStorage.setItem('vaccines_done_by_child', JSON.stringify(this.doneMap()));
+      this.storage.saveVaccineDoneMap(this.doneMap());
     });
 
     effect(() => {

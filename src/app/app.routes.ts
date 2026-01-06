@@ -10,6 +10,7 @@ import { FeedingComponent } from './components/feeding/feeding.component';
 import { FormulaComponent } from './components/formula/formula.component';
 import { DevelopmentComponent } from './components/development/development.component';
 import { SleepingComponent } from './components/sleeping/sleeping.component';
+import { TreatmentsComponent } from './components/treatments/treatments.component';
 import { LoginComponent } from './components/login/login.component';
 import { UpgradeComponent } from './components/upgrade/upgrade.component';
 import { SettingsComponent } from './components/settings/settings.component';
@@ -39,5 +40,6 @@ export const routes: Routes = [
   { path: 'teething', component: TeethingComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'development', component: DevelopmentComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'sleeping', component: SleepingComponent }, // Free - sleep tracking
+  { path: 'treatments', component: TreatmentsComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: '**', redirectTo: '' }
 ];

@@ -7,6 +7,9 @@ import { ChildTooth, PRIMARY_TEETH, Tooth } from '../models/tooth.model';
 export class TeethingService {
   private childTeethSignal = signal<ChildTooth[]>([]);
   private storageKey = 'child_teeth';
+  
+  // Public computed signal for reactive access
+  getAllChildTeeth = computed(() => this.childTeethSignal());
 
   constructor() {
     this.loadFromStorage();
