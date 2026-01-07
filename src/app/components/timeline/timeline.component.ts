@@ -23,8 +23,8 @@ export class TimelineComponent implements OnInit {
   public modal = inject(ModalService);
   private router = inject(Router);
 
-  // Map of childId -> array of vaccine ids marked done
-  doneMap = signal<Record<string, string[]>>(JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}'));
+  // Map of childId -> array of vaccine ids marked done (scoped per user via StorageService)
+  doneMap = this.storage.vaccineDoneMap;
   currentFilter = signal<'toate' | 'viitoare' | 'efectuate' | any>('toate');
   selectedVaccine = signal<any | null>(null);
   newVaccineName = signal('');

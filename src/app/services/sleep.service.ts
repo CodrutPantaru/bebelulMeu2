@@ -1,21 +1,29 @@
-import { Injectable } from '@angular/core';
-import { signal, computed } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { signal, computed, effect } from '@angular/core';
 import { SleepEntry, DailySleepSummary } from '../models/sleep.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SleepService {
+  private scopedStorage = inject(UserScopedStorageService);
   private sleepEntries = signal<SleepEntry[]>(this.loadFromStorage());
   private activeSleepTracking = signal<{ childId: string; startTime: string } | null>(this.loadActiveTracking());
 
   getAllSleep = computed(() => this.sleepEntries());
 
-  constructor() {}
+  constructor() {
+    effect(() => {
+      this.scopedStorage.scope();
+      this.sleepEntries.set(this.loadFromStorage());
+      this.activeSleepTracking.set(this.loadActiveTracking());
+    });
+  }
 
   private loadFromStorage(): SleepEntry[] {
     try {
-      const stored = localStorage.getItem('sleep_entries');
+      const stored = this.scopedStorage.getItem('sleep_entries');
       return stored ? JSON.parse(stored) : [];
     } catch {
       return [];
@@ -23,12 +31,12 @@ export class SleepService {
   }
 
   private saveToStorage(): void {
-    localStorage.setItem('sleep_entries', JSON.stringify(this.sleepEntries()));
+    this.scopedStorage.setItem('sleep_entries', JSON.stringify(this.sleepEntries()));
   }
 
   private loadActiveTracking(): { childId: string; startTime: string } | null {
     try {
-      const stored = localStorage.getItem('active_sleep_tracking');
+      const stored = this.scopedStorage.getItem('active_sleep_tracking');
       return stored ? JSON.parse(stored) : null;
     } catch {
       return null;
@@ -38,9 +46,9 @@ export class SleepService {
   private saveActiveTracking(): void {
     const tracking = this.activeSleepTracking();
     if (tracking) {
-      localStorage.setItem('active_sleep_tracking', JSON.stringify(tracking));
+      this.scopedStorage.setItem('active_sleep_tracking', JSON.stringify(tracking));
     } else {
-      localStorage.removeItem('active_sleep_tracking');
+      this.scopedStorage.removeItem('active_sleep_tracking');
     }
   }
 

@@ -57,7 +57,7 @@ export class AppComponent implements OnInit, OnDestroy {
   treatmentService = inject(TreatmentService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private auth = inject(AuthService);
+  protected auth = inject(AuthService);
   private routerSub: Subscription | null = null;
 
   newName = '';
@@ -83,30 +83,7 @@ export class AppComponent implements OnInit, OnDestroy {
   syncFetchInProgress = signal<boolean>(false);
   syncFetchError = signal<string | null>(null);
   showLocalOverwriteConfirm = signal<boolean>(false);
-  private readonly driveReminderKey = 'drive_reminder_last_seen_v1';
   private readonly syncPromptDismissedKey = 'sync_prompt_dismissed_v1';
-  private readonly driveReminderIntervalMs = 24 * 60 * 60 * 1000; // 24h
-  private driveReminderEffect = effect(() => {
-    const logged = this.googleDrive.isLoggedIn();
-    if (!logged) {
-      this.syncPromptDismissed.set(false);
-      localStorage.removeItem(this.syncPromptDismissedKey);
-      this.driveData.set(null);
-      this.driveSummary.set(null);
-      this.showDriveReminderIfNeeded();
-    } else {
-      this.modal.closeDriveReminder();
-    }
-  });
-  private syncPromptEffect = effect(() => {
-    const logged = this.googleDrive.isLoggedIn();
-    const syncModalOpen = this.modal.modalState().syncMode;
-    const reauthNeeded = this.googleDrive.reauthNeeded();
-    if (logged && !syncModalOpen && !this.syncPromptDismissed() && !reauthNeeded) {
-      this.fetchDrivePreview();
-      this.modal.openSyncMode();
-    }
-  });
 
   private driveDataListener = (event: any) => {
     const detail = event.detail || {};
@@ -147,12 +124,6 @@ export class AppComponent implements OnInit, OnDestroy {
   };
 
   ngOnInit() {
-    // Restore sync prompt dismissed state from localStorage
-    const dismissed = localStorage.getItem(this.syncPromptDismissedKey);
-    if (dismissed === 'true') {
-      this.syncPromptDismissed.set(true);
-    }
-
     // Set default birth date to today
     const today = new Date();
     const year = today.getFullYear();
@@ -165,15 +136,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
     window.addEventListener('driveSyncData', this.driveDataListener);
     window.addEventListener('driveDataSummary', this.driveSummaryListener);
-      // Fallback: re-check after initial render in case signals were not ready
-      setTimeout(() => {
-        if (!this.googleDrive.isLoggedIn()) {
-          this.showDriveReminderIfNeeded();
-        }
-      }, 500);
-
-    // Prompt to keep data safe in Drive if not logged in
-    this.showDriveReminderIfNeeded();
 
     // Scroll to top on every route change
     this.routerSub = this.router.events
@@ -181,20 +143,6 @@ export class AppComponent implements OnInit, OnDestroy {
       .subscribe(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
-  }
-
-  private showDriveReminderIfNeeded() {
-    const lastSeen = Number(localStorage.getItem(this.driveReminderKey) || '0');
-    const now = Date.now();
-    const shouldShow = !this.googleDrive.isLoggedIn() && now - lastSeen > this.driveReminderIntervalMs;
-
-    if (shouldShow) {
-      this.modal.openDriveReminder();
-    }
-  }
-
-  private markDriveReminderSeen() {
-    localStorage.setItem(this.driveReminderKey, Date.now().toString());
   }
 
   private async fetchDrivePreview() {
@@ -217,16 +165,6 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
-  connectGoogleDriveFromReminder() {
-    this.markDriveReminderSeen();
-    this.modal.closeDriveReminder();
-    this.googleDrive.login();
-  }
-
-  snoozeDriveReminder() {
-    this.markDriveReminderSeen();
-    this.modal.closeDriveReminder();
-  }
 
   private buildDriveSummary(data: any) {
     if (!data) {

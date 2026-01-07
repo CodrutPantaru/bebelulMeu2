@@ -24,6 +24,7 @@ export interface ModalState {
   editPhoneNumbers: boolean;
   showProgressModal: boolean;
   errorModal: boolean;
+  confirmModal: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -51,11 +52,18 @@ export class ModalService {
     phoneNumbers: false,
     editPhoneNumbers: false,
     showProgressModal: false,
-    errorModal: false
+    errorModal: false,
+    confirmModal: false
   });
 
   errorTitle = signal('Eroare');
   errorMessage = signal('');
+
+  confirmTitle = signal('');
+  confirmMessage = signal('');
+  confirmYesLabel = signal('Da');
+  confirmNoLabel = signal('Nu');
+  private confirmResolver: ((value: boolean) => void) | null = null;
 
   constructor() {
     // Listen to navigation events to close modals when user navigates
@@ -104,7 +112,8 @@ export class ModalService {
       phoneNumbers: false,
       editPhoneNumbers: false,
       showProgressModal: false,
-      errorModal: false
+      errorModal: false,
+      confirmModal: false
     });
 
     // Open the requested modal based on URL param
@@ -144,7 +153,8 @@ export class ModalService {
       phoneNumbers: false,
       editPhoneNumbers: false,
       showProgressModal: false,
-      errorModal: false
+      errorModal: false,
+      confirmModal: false
     });
   }
 
@@ -268,6 +278,46 @@ export class ModalService {
     this.errorTitle.set('Eroare');
     this.errorMessage.set('');
     this.modalState.update(state => ({ ...state, errorModal: false }));
+  }
+
+  openConfirm(title: string, message: string, yesLabel = 'Da', noLabel = 'Nu'): Promise<boolean> {
+    this.confirmTitle.set(title);
+    this.confirmMessage.set(message);
+    this.confirmYesLabel.set(yesLabel);
+    this.confirmNoLabel.set(noLabel);
+    this.modalState.update(state => ({ ...state, confirmModal: true }));
+
+    return new Promise<boolean>((resolve) => {
+      this.confirmResolver = resolve;
+    });
+  }
+
+  confirmYes() {
+    if (this.confirmResolver) {
+      this.confirmResolver(true);
+      this.confirmResolver = null;
+    }
+    this.closeConfirm();
+  }
+
+  confirmNo() {
+    if (this.confirmResolver) {
+      this.confirmResolver(false);
+      this.confirmResolver = null;
+    }
+    this.closeConfirm();
+  }
+
+  closeConfirm() {
+    if (this.confirmResolver) {
+      this.confirmResolver(false);
+      this.confirmResolver = null;
+    }
+    this.confirmTitle.set('');
+    this.confirmMessage.set('');
+    this.confirmYesLabel.set('Da');
+    this.confirmNoLabel.set('Nu');
+    this.modalState.update(state => ({ ...state, confirmModal: false }));
   }
 
   // App-level modals

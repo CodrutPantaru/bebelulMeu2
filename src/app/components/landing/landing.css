@@ -605,31 +605,65 @@
 	justify-content: center;
 	gap: 8px;
 	padding: 12px 20px;
-	background: linear-gradient(135deg, #3b82f6, #2563eb);
+	background: linear-gradient(135deg, #a855f7, #7c3aed); /* purple */
 	color: white;
 	border: none;
 	border-radius: 16px;
 	font-size: 14px;
 	font-weight: 800;
 	cursor: pointer;
-	box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+	box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
 	transition: all 140ms ease;
 	white-space: nowrap;
 }
 
 .hero-phone-btn:hover {
 	transform: translateY(-2px);
-	box-shadow: 0 14px 35px rgba(37, 99, 235, 0.4);
-	background: linear-gradient(135deg, #2563eb, #1d4ed8);
+	box-shadow: 0 14px 35px rgba(124, 58, 237, 0.4);
+	background: linear-gradient(135deg, #7c3aed, #6d28d9);
 }
 
 .hero-phone-btn:active {
 	transform: translateY(0);
-	box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+	box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+}
+
+.hero-google-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px 20px;
+	background: linear-gradient(135deg, #06b6d4, #0891b2); /* cyan */
+	color: white;
+	border: none;
+	border-radius: 16px;
+	font-size: 14px;
+	font-weight: 800;
+	cursor: pointer;
+	box-shadow: 0 10px 25px rgba(8, 145, 178, 0.3);
+	transition: all 140ms ease;
+	white-space: nowrap;
+}
+
+.hero-google-btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 35px rgba(8, 145, 178, 0.4);
+	background: linear-gradient(135deg, #0891b2, #0e7490);
+}
+
+.hero-google-btn:active {
+	transform: translateY(0);
+	box-shadow: 0 8px 20px rgba(8, 145, 178, 0.25);
 }
 
 @media (max-width: 768px) {
 	.hero-phone-btn {
+		padding: 10px 16px;
+		font-size: 13px;
+	}
+
+	.hero-google-btn {
 		padding: 10px 16px;
 		font-size: 13px;
 	}

@@ -9,6 +9,7 @@ import { Measurement } from '../models/measurement.model';
 import { SleepEntry } from '../models/sleep.model';
 import { FeedingEntry } from '../models/feeding.model';
 import { Treatment, TreatmentDose } from '../models/treatment.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 export interface ExportData {
   child: any;
@@ -52,6 +53,7 @@ export class ExportService {
   private feedingService = inject(FeedingService);
   private vaccineService = inject(VaccineService);
   private treatmentService = inject(TreatmentService);
+  private scopedStorage = inject(UserScopedStorageService);
 
   /**
    * Get export data for a child in date range
@@ -160,7 +162,7 @@ export class ExportService {
 
   private getVaccineDoneMap(): Record<string, string[]> {
     try {
-      return JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
+      return JSON.parse(this.scopedStorage.getItem('vaccines_done_by_child') || '{}');
     } catch {
       return {};
     }
@@ -168,7 +170,7 @@ export class ExportService {
 
   private getOptionalVaccine(childId: string, vaccineId: string): any | null {
     try {
-      const stored = localStorage.getItem('optional_vaccines');
+      const stored = this.scopedStorage.getItem('optional_vaccines');
       if (!stored) return null;
       const allOptional = JSON.parse(stored) as any[];
       const found = allOptional.find(v => v.id === vaccineId && v.childId === childId);

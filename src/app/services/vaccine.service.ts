@@ -1,14 +1,23 @@
-import { Injectable, inject, computed, signal } from '@angular/core';
+import { Injectable, inject, computed, signal, effect } from '@angular/core';
 import { StorageService } from './storage.service';
 import { VaccineItem } from '../models/vaccine-item.model';
 import { Child } from '../models/child.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class VaccineService {
   private storage = inject(StorageService);
+  private scopedStorage = inject(UserScopedStorageService);
   private optionalVaccinesVersion = signal(0);
+
+  constructor() {
+    effect(() => {
+      this.scopedStorage.scope();
+      this.optionalVaccinesVersion.update(v => v + 1);
+    });
+  }
 
   /**
    * Datele brute conform Calendarului Național de Vaccinare din România.
@@ -108,8 +117,10 @@ export class VaccineService {
     
     try {
       const stored = localStorage.getItem('optional_vaccines');
-      if (!stored) return [];
-      const allOptional: VaccineItem[] = JSON.parse(stored);
+      const storedScoped = this.scopedStorage.getItem('optional_vaccines');
+      const payload = storedScoped || stored;
+      if (!payload) return [];
+      const allOptional: VaccineItem[] = JSON.parse(payload);
       return allOptional.filter(v => v.childId === activeChild.id).map(v => ({
         ...v,
         dueDate: new Date(v.dueDate)
@@ -124,7 +135,8 @@ export class VaccineService {
    */
   getOptionalVaccines(childId: string): VaccineItem[] {
     try {
-      const stored = localStorage.getItem('optional_vaccines');
+      const storedScoped = this.scopedStorage.getItem('optional_vaccines');
+      const stored = storedScoped || localStorage.getItem('optional_vaccines');
       if (!stored) return [];
       const allOptional: VaccineItem[] = JSON.parse(stored);
       return allOptional.filter(v => v.childId === childId).map(v => ({
@@ -141,10 +153,10 @@ export class VaccineService {
    */
   addOptionalVaccine(vaccine: VaccineItem): void {
     try {
-      const stored = localStorage.getItem('optional_vaccines');
+      const stored = this.scopedStorage.getItem('optional_vaccines') || localStorage.getItem('optional_vaccines');
       const allOptional: VaccineItem[] = stored ? JSON.parse(stored) : [];
       allOptional.push(vaccine);
-      localStorage.setItem('optional_vaccines', JSON.stringify(allOptional));
+      this.scopedStorage.setItem('optional_vaccines', JSON.stringify(allOptional));
       // Trigger recomputation
       this.optionalVaccinesVersion.update(v => v + 1);
     } catch (e) {
@@ -157,11 +169,11 @@ export class VaccineService {
    */
   removeOptionalVaccine(vaccineId: string, childId: string): void {
     try {
-      const stored = localStorage.getItem('optional_vaccines');
+      const stored = this.scopedStorage.getItem('optional_vaccines') || localStorage.getItem('optional_vaccines');
       if (!stored) return;
       const allOptional: VaccineItem[] = JSON.parse(stored);
       const filtered = allOptional.filter(v => !(v.id === vaccineId && v.childId === childId));
-      localStorage.setItem('optional_vaccines', JSON.stringify(filtered));
+      this.scopedStorage.setItem('optional_vaccines', JSON.stringify(filtered));
       // Trigger recomputation
       this.optionalVaccinesVersion.update(v => v + 1);
     } catch (e) {

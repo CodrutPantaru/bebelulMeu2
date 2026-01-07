@@ -1,0 +1,221 @@
+<div class="min-h-screen pb-20 pt-2 px-4 md:px-6 bg-gradient-to-br from-slate-50 via-blue-50/30 to-emerald-50/20">
+  <app-header 
+    [title]="'Salvarea datelor în Google Drive'"
+    [subtitle]="'Salvează sau recuperează datele bebelusului tau din Google Drive când ai nevoie.'"
+    [icon]="'☁️'"
+    [showBack]="true"
+    [backRoute]="'/'"
+  ></app-header>
+
+  <!-- Loading Overlay -->
+  <div *ngIf="fullPageLoading()" class="fixed inset-0 bg-white/60 backdrop-blur-xl flex items-center justify-center z-40 animate-fade-in">
+    <div class="bg-white/95 backdrop-blur-2xl border border-slate-200/80 rounded-3xl p-6 md:p-8 shadow-2xl shadow-slate-900/10 flex items-center gap-4 animate-slide-up">
+      <svg class="w-11 h-11 animate-spin" viewBox="0 0 48 48" role="status" aria-live="polite">
+        <path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/>
+      </svg>
+      <p class="text-base md:text-lg font-black text-slate-900 tracking-tight">{{ fullPageMessage() || 'Se procesează cererea...' }}</p>
+    </div>
+  </div>
+
+  
+
+  <!-- Action Panels -->
+  <div class="max-w-6xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Upload Panel -->
+    <div class="bg-white/95 backdrop-blur-2xl border border-slate-200/60 rounded-3xl shadow-xl shadow-slate-900/5 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-900/10 group">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      
+      <div class="flex items-start gap-3.5 p-6 border-b border-slate-100/80">
+        <span class="text-[38px] leading-none drop-shadow-sm">⬆️</span>
+        <div class="flex-1">
+          <h2 class="text-xl font-black text-slate-900 tracking-tight">Trimite datele în Drive</h2>
+        </div>
+      </div>
+      
+      <div class="p-6 space-y-3">
+        <p class="text-[15px] font-semibold text-slate-600 leading-relaxed tracking-tight">Salvează toate informațiile despre bebelusul tău în Google Drive.</p>
+        <p class="text-sm text-slate-500 leading-relaxed">Vor fi salvate toate datele: copii, măsurători, tratamente, somn, alimentație, diversificare, scutece și vaccinuri. Dacă ai salvat date anterior, acestea vor fi actualizate.</p>
+      </div>
+      
+      <div class="p-6 pt-5 border-t border-slate-100/80">
+        <button 
+          [disabled]="fullPageLoading()" 
+          (click)="openUploadConfirm()"
+          class="w-full py-4 rounded-2xl font-black text-base tracking-tight text-white bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/30 transition-all duration-250 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none relative overflow-hidden group">
+          <span class="relative z-10">Salvează în Drive</span>
+          <div class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-250"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Download Panel -->
+    <div class="bg-white/95 backdrop-blur-2xl border border-slate-200/60 rounded-3xl shadow-xl shadow-slate-900/5 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-900/10 group">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      
+      <div class="flex items-start gap-3.5 p-6 border-b border-slate-100/80">
+        <span class="text-[38px] leading-none drop-shadow-sm">⬇️</span>
+        <div class="flex-1">
+          <h2 class="text-xl font-black text-slate-900 tracking-tight">Descarcă din Drive</h2>
+        </div>
+      </div>
+      
+      <div class="p-6 space-y-3">
+        <p class="text-[15px] font-semibold text-slate-600 leading-relaxed tracking-tight">Recuperează datele salvate anterior în Google Drive.</p>
+        <p class="text-sm text-slate-500 leading-relaxed">Datele din Drive vor fi combinate cu cele de pe telefon, păstrând mereu informațiile cele mai recente.</p>
+      </div>
+      
+      <div class="p-6 pt-5 border-t border-slate-100/80">
+        <button 
+          [disabled]="fullPageLoading()" 
+          (click)="openDownloadConfirm()"
+          class="w-full py-4 rounded-2xl font-black text-base tracking-tight text-white bg-gradient-to-r from-sky-500 to-sky-600 shadow-lg shadow-sky-500/25 hover:shadow-xl hover:shadow-sky-500/30 transition-all duration-250 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none relative overflow-hidden group">
+          <span class="relative z-10">Recuperează din Drive</span>
+          <div class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-250"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Confirmation Modal -->
+  <app-modal-layout *ngIf="showUploadConfirm()" 
+    [title]="'Salvează în Drive'" 
+    [icon]="'⬆️'" 
+    [theme]="'green'"
+    [closeLabel]="'Anulează'" 
+    [saveLabel]="'Salvează'"
+    [isSaveDisabled]="checkingDrive()"
+    (close)="showUploadConfirm.set(false)" 
+    (save)="uploadToDrive()">
+    <div content class="flex flex-col gap-4">
+      <p class="text-sm font-semibold text-slate-600">Selectează copiii pentru care vrei să salvezi datele:</p>
+      
+      <!-- Section 1: Children found locally -->
+      <div class="bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 rounded-2xl p-4">
+        <h4 class="flex items-center gap-2.5 text-[15px] font-black text-slate-900 tracking-tight mb-3.5">
+          <span class="text-xl drop-shadow-sm">📱</span>
+          Copii de pe telefon
+        </h4>
+        <div class="flex flex-col gap-2.5">
+          <div *ngFor="let child of children()" 
+               (click)="toggleLocal(child.id)"
+               class="flex items-center gap-3 p-3 md:p-3.5 bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 cursor-pointer transition-all duration-200 hover:border-slate-300 hover:bg-white hover:translate-x-1 hover:shadow-md"
+               [class.border-blue-500]="isLocalSelected(child.id)"
+               [class.bg-blue-50]="isLocalSelected(child.id)"
+               [class.shadow-lg]="isLocalSelected(child.id)"
+               [class.shadow-blue-500/15]="isLocalSelected(child.id)">
+            <input type="checkbox" 
+                   [checked]="isLocalSelected(child.id)"
+                   (click)="$event.stopPropagation()"
+                   (change)="toggleLocal(child.id)"
+                   class="w-5 h-5 rounded cursor-pointer accent-blue-500 transition-transform hover:scale-110">
+            <span class="text-3xl leading-none drop-shadow-sm">{{ child.sex === 'male' ? '👦' : '👧' }}</span>
+            <div class="flex-1 min-w-0">
+              <p class="text-base font-black text-slate-900 tracking-tight truncate">{{ child.name }}</p>
+            </div>
+            <p class="text-[13px] font-semibold text-slate-500 whitespace-nowrap">{{ child.birthDate | date:'dd MMM yyyy' }}</p>
+          </div>
+          <p *ngIf="children().length === 0" class="text-center text-sm font-semibold text-slate-400 py-6">Nu există copii local.</p>
+        </div>
+      </div>
+
+      <!-- Section 2: Children found in Drive -->
+      <div *ngIf="driveChildren().length > 0" class="bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 rounded-2xl p-4">
+        <h4 class="flex items-center gap-2.5 text-[15px] font-black text-slate-900 tracking-tight mb-3.5">
+          <span class="text-xl drop-shadow-sm">☁️</span>
+          Copii din Drive
+        </h4>
+        <div class="flex flex-col gap-2.5">
+          <div *ngFor="let child of driveChildren()" 
+               class="child-item" 
+               [class.selected]="isDriveSelected(child.id)"
+               (click)="toggleDrive(child.id)"
+               class="flex items-center gap-3 p-3 md:p-3.5 bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 cursor-pointer transition-all duration-200 hover:border-slate-300 hover:bg-white hover:translate-x-1 hover:shadow-md"
+               [class.border-blue-500]="isDriveSelected(child.id)"
+               [class.bg-blue-50]="isDriveSelected(child.id)"
+               [class.shadow-lg]="isDriveSelected(child.id)"
+               [class.shadow-blue-500/15]="isDriveSelected(child.id)">
+            <input type="checkbox" 
+                   [checked]="isDriveSelected(child.id)"
+                   (click)="$event.stopPropagation()"
+                   (change)="toggleDrive(child.id)"
+                   class="w-5 h-5 rounded cursor-pointer accent-blue-500 transition-transform hover:scale-110">
+            <span class="text-3xl leading-none drop-shadow-sm">{{ child.sex === 'male' ? '👦' : '👧' }}</span>
+            <div class="flex-1 min-w-0">
+              <p class="text-base font-black text-slate-900 tracking-tight truncate">{{ child.name }}</p>
+            </div>
+            <p class="text-[13px] font-semibold text-slate-500 whitespace-nowrap">{{ child.birthDate | date:'dd MMM yyyy' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warning banner -->
+      <div class="flex items-start gap-3 p-4 bg-gradient-to-br from-amber-50 to-amber-100/80 border border-amber-300 rounded-2xl shadow-md shadow-amber-500/10">
+        <span class="text-2xl leading-none drop-shadow-sm flex-shrink-0">⚠️</span>
+        <p class="text-sm text-amber-900 leading-relaxed flex-1 font-semibold tracking-tight">
+          <strong class="font-black">Important:</strong> Doar datele copiilor bifați vor fi salvate în Drive.
+          <br><br>
+          <strong class="font-black">ℹ️ Combinare automată:</strong> Dacă bifeți un copil și de pe telefon și din Drive, datele vor fi combinate automat, păstrându-se mereu cele mai recente informații.
+        </p>
+      </div>
+    </div>
+  </app-modal-layout>
+
+  <!-- Download Confirmation Modal -->
+  <app-modal-layout *ngIf="showDownloadConfirm()" 
+    [title]="'Recuperează din Drive'" 
+    [icon]="'⬇️'" 
+    [theme]="'blue'"
+    [closeLabel]="'Anulează'" 
+    [saveLabel]="'Recuperează'"
+    [isSaveDisabled]="checkingDrive() || !driveFileDetected()"
+    (close)="showDownloadConfirm.set(false)" 
+    (save)="downloadFromDrive()">
+    <div content class="flex flex-col gap-4">
+      <p class="text-sm font-semibold text-slate-600" *ngIf="!driveFileDetected() && !checkingDrive()">Nu există date salvate în Drive.</p>
+      <p class="text-sm font-semibold text-slate-600" *ngIf="driveChildren().length === 0 && driveFileDetected()">Am găsit date în Drive, dar nu conțin copii.</p>
+      <p class="text-sm font-semibold text-slate-600" *ngIf="checkingDrive()">⏳ Verificăm ce date sunt salvate...</p>
+
+      <!-- Section 2: Children found in Drive -->
+      <div *ngIf="driveChildren().length > 0" class="bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 rounded-2xl p-4">
+        <h4 class="flex items-center gap-2.5 text-[15px] font-black text-slate-900 tracking-tight mb-3.5">
+          <span class="text-xl drop-shadow-sm">☁️</span>
+          Copii din Drive
+        </h4>
+        <div class="flex flex-col gap-2.5">
+          <div *ngFor="let child of driveChildren()" 
+               (click)="toggleDrive(child.id)"
+               class="flex items-center gap-3 p-3 md:p-3.5 bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 cursor-pointer transition-all duration-200 hover:border-slate-300 hover:bg-white hover:translate-x-1 hover:shadow-md"
+               [class.border-blue-500]="isDriveSelected(child.id)"
+               [class.bg-blue-50]="isDriveSelected(child.id)"
+               [class.shadow-lg]="isDriveSelected(child.id)"
+               [class.shadow-blue-500/15]="isDriveSelected(child.id)">
+            <input type="checkbox" 
+                   [checked]="isDriveSelected(child.id)"
+                   (click)="$event.stopPropagation()"
+                   (change)="toggleDrive(child.id)"
+                   class="w-5 h-5 rounded cursor-pointer accent-blue-500 transition-transform hover:scale-110">
+            <span class="text-3xl leading-none drop-shadow-sm">{{ child.sex === 'male' ? '👦' : '👧' }}</span>
+            <div class="flex-1 min-w-0">
+              <p class="text-base font-black text-slate-900 tracking-tight truncate">{{ child.name }}</p>
+            </div>
+            <p class="text-[13px] font-semibold text-slate-500 whitespace-nowrap">{{ child.birthDate | date:'dd MMM yyyy' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warning banner -->
+      <div *ngIf="driveFileDetected()" class="flex items-start gap-3 p-4 bg-gradient-to-br from-amber-50 to-amber-100/80 border border-amber-300 rounded-2xl shadow-md shadow-amber-500/10">
+        <span class="text-2xl leading-none drop-shadow-sm flex-shrink-0">⚠️</span>
+        <p class="text-sm text-amber-900 leading-relaxed flex-1 font-semibold tracking-tight">
+          <strong class="font-black">Important:</strong> Doar datele copiilor bifați vor fi recuperate din Drive.
+        </p>
+      </div>
+    </div>
+  </app-modal-layout>
+
+  <app-page-footer
+    [backRoute]="'/'"
+    [backLabel]="'Acasă'"
+    [showAdd]="false"
+  ></app-page-footer>
+</div>

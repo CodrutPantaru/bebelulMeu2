@@ -1,9 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-import { GoogleDriveService } from '../../services/google-drive.service';
 import { StripeService } from '../../services/stripe.service';
+import { StorageService } from '../../services/storage.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { APP_VERSION } from '../../version';
@@ -12,21 +13,18 @@ import { ModalService } from '../../services/modal.service';
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header, PageFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent],
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.css']
 })
 export class SettingsComponent {
   private auth = inject(AuthService);
-  private googleDrive = inject(GoogleDriveService);
   private stripe = inject(StripeService);
   private router = inject(Router);
+  private storage = inject(StorageService);
   modal = inject(ModalService);
 
   user = this.auth.user;
-  syncMode = this.googleDrive.syncMode;
-  isLoggedIn = this.googleDrive.isLoggedIn;
-  reauthNeeded = this.googleDrive.reauthNeeded;
   hasProAccess = this.auth.hasProAccess;
   hasPaidPlan = this.auth.isPro; // Only paid plans, not trial
   accessLabel = this.auth.accessLabel;
@@ -38,19 +36,64 @@ export class SettingsComponent {
   deleteError = signal<string | null>(null);
   appVersion = APP_VERSION;
 
+  // Notifications (centralized)
+  breastfeedingNotificationInterval = signal(30);
+  medicationNotificationMinutesBefore = signal(5);
+  medicationNotificationsEnabled = signal(true);
+
+  notificationPermissionGranted = computed(() => {
+    if (typeof window !== 'undefined' && 'Notification' in window) {
+      return Notification.permission === 'granted';
+    }
+    return false;
+  });
+
+  constructor() {
+    // Clear active child when entering settings
+    this.storage.setActiveChild(null);
+
+    // Load saved preferences
+    const savedBreastfeeding = localStorage.getItem('breastfeedingNotificationInterval');
+    if (savedBreastfeeding) {
+      this.breastfeedingNotificationInterval.set(parseInt(savedBreastfeeding, 10));
+    }
+
+    const savedMinutes = localStorage.getItem('medicationNotificationMinutesBefore');
+    if (savedMinutes) {
+      this.medicationNotificationMinutesBefore.set(parseInt(savedMinutes, 10));
+    }
+
+    const savedEnabled = localStorage.getItem('medicationNotificationsEnabled');
+    if (savedEnabled !== null) {
+      this.medicationNotificationsEnabled.set(savedEnabled === 'true');
+    }
+  }
+
+  updateBreastfeedingNotificationInterval(minutes: number) {
+    this.breastfeedingNotificationInterval.set(minutes);
+    localStorage.setItem('breastfeedingNotificationInterval', minutes.toString());
+  }
+
+  setMedicationNotificationBefore(minutes: number) {
+    this.medicationNotificationMinutesBefore.set(minutes);
+    localStorage.setItem('medicationNotificationMinutesBefore', minutes.toString());
+  }
+
+  toggleMedicationNotifications() {
+    const newValue = !this.medicationNotificationsEnabled();
+    this.medicationNotificationsEnabled.set(newValue);
+    localStorage.setItem('medicationNotificationsEnabled', newValue.toString());
+  }
+
+  requestNotificationPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }
+
   logout(): void {
-    // Șterge starea de sincronizare salvată
-    localStorage.removeItem('sync_prompt_dismissed_v1');
     this.auth.signOut();
     this.router.navigate(['/login'], { replaceUrl: true });
-  }
-
-  signOutGoogle(): void {
-    this.googleDrive.signOut();
-  }
-
-  loginGoogle(): void {
-    this.googleDrive.login();
   }
 
   goBack(): void {
@@ -77,10 +120,6 @@ export class SettingsComponent {
 
     try {
       await this.auth.deleteAccount();
-
-      try {
-        this.googleDrive.signOut();
-      } catch (_e) {}
 
       try {
         localStorage.clear();

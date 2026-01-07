@@ -1,21 +1,27 @@
-import { Injectable, signal, computed, effect } from '@angular/core';
+import { Injectable, signal, computed, effect, inject } from '@angular/core';
 import { Medicine, MedicineStatus } from '../models/medicine.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 @Injectable({ providedIn: 'root' })
 export class MedicineService {
   private storageKey = 'medicines_cabinet';
   private medicines = signal<Medicine[]>([]);
+  private scopedStorage = inject(UserScopedStorageService);
 
   constructor() {
     this.load();
     effect(() => {
-      localStorage.setItem(this.storageKey, JSON.stringify(this.medicines()));
+      this.scopedStorage.scope();
+      this.load();
+    });
+    effect(() => {
+      this.scopedStorage.setItem(this.storageKey, JSON.stringify(this.medicines()));
     });
   }
 
   private load() {
     try {
-      const stored = localStorage.getItem(this.storageKey);
+      const stored = this.scopedStorage.getItem(this.storageKey);
       if (stored) {
         const parsed = JSON.parse(stored);
         const normalized: Medicine[] = parsed.map((m: any) => ({

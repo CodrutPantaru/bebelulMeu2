@@ -14,6 +14,7 @@ import { TreatmentsComponent } from './components/treatments/treatments.componen
 import { LoginComponent } from './components/login/login.component';
 import { UpgradeComponent } from './components/upgrade/upgrade.component';
 import { SettingsComponent } from './components/settings/settings.component';
+import { DataBackupComponent } from './components/data-backup/data-backup.component';
 import { PrivacyComponent } from './components/privacy/privacy.component';
 import { TermsComponent } from './components/terms/terms.component';
 import { ExportPdfComponent } from './components/export-pdf/export-pdf.component';
@@ -26,6 +27,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'upgrade', component: UpgradeComponent },
   { path: 'settings', component: SettingsComponent },
+  { path: 'data-backup', component: DataBackupComponent, canActivate: [authGuard] },
   { path: 'privacy', component: PrivacyComponent },
   { path: 'terms', component: TermsComponent },
   { path: 'changelog', component: ChangelogComponent },

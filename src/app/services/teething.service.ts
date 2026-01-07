@@ -1,5 +1,6 @@
-import { Injectable, signal, computed, effect } from '@angular/core';
+import { Injectable, signal, computed, effect, inject } from '@angular/core';
 import { ChildTooth, PRIMARY_TEETH, Tooth } from '../models/tooth.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 @Injectable({
   providedIn: 'root'
@@ -7,6 +8,7 @@ import { ChildTooth, PRIMARY_TEETH, Tooth } from '../models/tooth.model';
 export class TeethingService {
   private childTeethSignal = signal<ChildTooth[]>([]);
   private storageKey = 'child_teeth';
+  private scopedStorage = inject(UserScopedStorageService);
   
   // Public computed signal for reactive access
   getAllChildTeeth = computed(() => this.childTeethSignal());
@@ -14,16 +16,21 @@ export class TeethingService {
   constructor() {
     this.loadFromStorage();
     
+    effect(() => {
+      this.scopedStorage.scope();
+      this.loadFromStorage();
+    });
+
     // Auto-save to localStorage when teeth signal changes
     effect(() => {
       const data = this.childTeethSignal();
-      localStorage.setItem(this.storageKey, JSON.stringify(data));
+      this.scopedStorage.setItem(this.storageKey, JSON.stringify(data));
     });
   }
 
   private loadFromStorage() {
     try {
-      const stored = localStorage.getItem(this.storageKey);
+      const stored = this.scopedStorage.getItem(this.storageKey);
       if (stored) {
         this.childTeethSignal.set(JSON.parse(stored));
       }

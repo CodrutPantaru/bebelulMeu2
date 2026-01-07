@@ -1,28 +1,35 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { signal, computed, effect } from '@angular/core';
 import { Measurement } from '../models/measurement.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MeasurementService {
-  
+  private scopedStorage = inject(UserScopedStorageService);
   private measurements = signal<Measurement[]>([]);
   private storageKey = 'measurements_by_child';
 
   constructor() {
     this.loadMeasurements();
+
+    // Reload when user scope changes
+    effect(() => {
+      this.scopedStorage.scope();
+      this.loadMeasurements();
+    });
     
-    // Auto-save to localStorage
+    // Auto-save to scoped localStorage
     effect(() => {
       const data = this.measurements();
-      localStorage.setItem(this.storageKey, JSON.stringify(data));
+      this.scopedStorage.setItem(this.storageKey, JSON.stringify(data));
     });
   }
 
   private loadMeasurements(): void {
     try {
-      const stored = localStorage.getItem(this.storageKey);
+      const stored = this.scopedStorage.getItem(this.storageKey);
       if (stored) {
         const parsed = JSON.parse(stored);
         const converted = parsed.map((m: any) => ({

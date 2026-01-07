@@ -8,6 +8,7 @@ import { ModalService } from '../../services/modal.service';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { TermsComponent } from '../terms/terms.component';
 import { PrivacyComponent } from '../privacy/privacy.component';
+import { StorageService } from '../../services/storage.service';
 
 @Component({
   selector: 'app-login',
@@ -20,6 +21,7 @@ export class LoginComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private storage = inject(StorageService);
   modal = inject(ModalService);
 
   email = '';
@@ -37,6 +39,132 @@ export class LoginComponent {
 
   constructor() {
     this.selectedPlan = this.route.snapshot.queryParamMap.get('plan');
+  }
+
+  private hasGuestData(): boolean {
+    // Check for meaningful guest data in localStorage
+    const guestKeys = Object.keys(localStorage).filter(key => key.endsWith('__guest'));
+    for (const guestKey of guestKeys) {
+      const raw = localStorage.getItem(guestKey);
+      if (!raw) continue;
+
+      try {
+        const parsed = JSON.parse(raw);
+        // baby_app_data: ensure at least one child
+        if (guestKey.includes('baby_app_data')) {
+          const children = Array.isArray(parsed?.children) ? parsed.children : [];
+          if (children.length > 0) return true;
+          continue;
+        }
+        // Arrays: must have elements
+        if (Array.isArray(parsed) && parsed.length > 0) return true;
+        // Objects: non-empty keys
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) return true;
+      } catch {
+        // Fallback: non-empty string
+        if (raw.trim().length > 0) return true;
+      }
+    }
+    return false;
+  }
+
+  private async mergeGuestDataWithUser() {
+    try {
+      // Get all guest keys
+      const guestKeys = Object.keys(localStorage).filter(key => key.endsWith('__guest'));
+      let userId: string | undefined = this.auth.user()?.id;
+
+      if (!userId) {
+        // Try to refresh session to ensure we have the user id
+        await this.auth.refreshSession().catch(() => {});
+        userId = this.auth.user()?.id;
+      }
+
+      if (!userId) return;
+
+      // For each guest key, merge with user data
+      for (const guestKey of guestKeys) {
+        const baseKey = guestKey.slice(0, -'__guest'.length); // remove the suffix only
+        const userKey = `${baseKey}__${userId}`;
+        
+        const guestData = localStorage.getItem(guestKey);
+        const userData = localStorage.getItem(userKey);
+        
+        if (!guestData) continue;
+
+        try {
+          const guestJson = JSON.parse(guestData);
+
+          if (userData) {
+            const userJson = JSON.parse(userData);
+
+            // Special case: baby_app_data (children + activeChildId)
+            if (baseKey.includes('baby_app_data') && typeof guestJson === 'object' && typeof userJson === 'object') {
+              const guestChildren = Array.isArray(guestJson.children) ? guestJson.children : [];
+              const userChildren = Array.isArray(userJson.children) ? userJson.children : [];
+              const mergedChildren = [...userChildren];
+              for (const child of guestChildren) {
+                if (child.id && !mergedChildren.some((c: any) => c.id === child.id)) {
+                  mergedChildren.push(child);
+                }
+              }
+              const merged = {
+                ...guestJson,
+                ...userJson,
+                children: mergedChildren,
+                activeChildId: userJson.activeChildId ?? guestJson.activeChildId ?? null
+              };
+              localStorage.setItem(userKey, JSON.stringify(merged));
+              continue;
+            }
+
+            // Both arrays: merge unique by id if present, else by value
+            if (Array.isArray(guestJson) && Array.isArray(userJson)) {
+              const merged = [...userJson];
+              for (const item of guestJson) {
+                if (item && typeof item === 'object' && 'id' in item) {
+                  if (!merged.some((m: any) => m && m.id === (item as any).id)) {
+                    merged.push(item);
+                  }
+                } else if (!merged.some((m: any) => JSON.stringify(m) === JSON.stringify(item))) {
+                  merged.push(item);
+                }
+              }
+              localStorage.setItem(userKey, JSON.stringify(merged));
+              continue;
+            }
+
+            // Both plain objects: shallow merge, user wins, but keep guest keys
+            if (!Array.isArray(guestJson) && !Array.isArray(userJson) && typeof guestJson === 'object' && typeof userJson === 'object') {
+              const merged = { ...guestJson, ...userJson };
+              localStorage.setItem(userKey, JSON.stringify(merged));
+              continue;
+            }
+
+            // Different shapes: keep user data
+            localStorage.setItem(userKey, userData);
+          } else {
+            // No user data exists, just copy guest data
+            localStorage.setItem(userKey, guestData);
+          }
+        } catch {
+          // Not JSON, just copy as string if user key missing
+          if (!userData) {
+            localStorage.setItem(userKey, guestData);
+          }
+        }
+      }
+
+      // Delete all guest data
+      for (const guestKey of guestKeys) {
+        localStorage.removeItem(guestKey);
+      }
+
+      // Reload storage to reflect merged data
+      this.storage.reloadFromScopedStorage();
+    } catch (e) {
+      console.error('Error merging guest data:', e);
+    }
   }
 
   private mapAuthError(e: any): string {
@@ -106,6 +234,32 @@ export class LoginComponent {
           this.showToast(this.error, 'error');
           return;
         }
+
+        // Check for guest data and offer to merge (App modal layout)
+        if (this.hasGuestData()) {
+          const confirmed = await this.modal.openConfirm(
+            'Date guest detectate',
+            `Ai date salvate ca guest. Le adăugăm în contul tău (${this.auth.user()?.email || 'autentificat'})?`,
+            'Da, adaugă în cont',
+            'Nu, șterge guest'
+          );
+
+          if (confirmed) {
+            await this.mergeGuestDataWithUser();
+            this.storage.reloadFromScopedStorage();
+            this.showToast('Datele guest au fost unite cu contul tău!', 'success', 3000);
+            // Reload app so all scoped services re-read user data
+            setTimeout(() => window.location.reload(), 200);
+          } else {
+            // Delete guest data
+            const guestKeys = Object.keys(localStorage).filter(key => key.endsWith('__guest'));
+            for (const key of guestKeys) {
+              localStorage.removeItem(key);
+            }
+            this.showToast('Datele guest au fost șterse.', 'success', 2000);
+          }
+        }
+
         const redirectTo = this.route.snapshot.queryParamMap.get('redirectTo') || '/';
         this.router.navigateByUrl(redirectTo, { replaceUrl: true });
         return;

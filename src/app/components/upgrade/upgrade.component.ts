@@ -6,6 +6,7 @@ import { AuthService } from '../../services/auth.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalService } from '../../services/modal.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-upgrade',
@@ -26,7 +27,7 @@ export class UpgradeComponent implements OnInit {
       name: 'Lunar',
       price: 10,
       interval: 'pe lună',
-      priceId: 'price_1Sm9mR6PcxpZDP11WIAEHAjx',
+      priceId: environment.stripe.priceIds.monthly,
       popular: false,
       savings: null,
       discount: 0
@@ -36,7 +37,7 @@ export class UpgradeComponent implements OnInit {
       name: '3 Luni',
       price: 28,
       interval: 'la 3 luni',
-      priceId: 'price_1Sm9z96PcxpZDP11ALyhpf4G',
+      priceId: environment.stripe.priceIds.quarterly,
       popular: false,
       savings: '7% economie',
       discount: 7
@@ -46,7 +47,7 @@ export class UpgradeComponent implements OnInit {
       name: '6 Luni',
       price: 53,
       interval: 'la 6 luni',
-      priceId: 'price_1Sm9o46PcxpZDP11PsLvIzXb',
+      priceId: environment.stripe.priceIds.biannual,
       popular: false,
       savings: '12% economie',
       discount: 12
@@ -56,7 +57,7 @@ export class UpgradeComponent implements OnInit {
       name: 'Anual',
       price: 100,
       interval: 'pe an',
-      priceId: 'price_1Sm9zp6PcxpZDP11wP8SMAdB',
+      priceId: environment.stripe.priceIds.annual,
       popular: true,
       savings: '17% economie',
       discount: 17
@@ -66,7 +67,7 @@ export class UpgradeComponent implements OnInit {
       name: 'Permanent',
       price: 200,
       interval: 'o dată',
-      priceId: 'price_1Sm9le6PcxpZDP11rcBoWlNv',
+      priceId: environment.stripe.priceIds.lifetime,
       popular: false,
       savings: 'Acces pe viață',
       discount: null
