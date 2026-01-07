@@ -24,6 +24,7 @@ export class GoogleDriveService {
     public isLoadingFromDrive = signal<boolean>(false);
     public isUploadingToDrive = signal<boolean>(false);
     public isInitialSync = signal<boolean>(false);
+    public initialized = signal<boolean>(false);
     private accessToken = signal<string | null>(null);
     private expiresAt = signal<number | null>(null);
     private cachedFileId = signal<string | null>(null);
@@ -330,6 +331,9 @@ export class GoogleDriveService {
         } catch (err) {
             console.error('[GoogleDrive] Error restoring token:', err);
             this.secureStorage.removeItem(this.TOKEN_KEY);
+        } finally {
+            // Mark service ready so UI logic can evaluate stable auth state
+            this.initialized.set(true);
         }
     }
 

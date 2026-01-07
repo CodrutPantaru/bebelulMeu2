@@ -1,4 +1,55 @@
 <main>
+  <!-- Drive Sync Alert Banner -->
+  <div *ngIf="auth.user() && !googleDrive.isLoggedIn() && !dismissedSyncBanner()" 
+       class="bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 border-b-2 border-amber-300 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-xl shadow-lg flex-shrink-0">
+            ⚠️
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-black text-amber-900 text-sm md:text-base">Sincronizarea nu e pornită!</p>
+            <p class="text-xs md:text-sm text-amber-800">Conectează Google Drive ca să nu pierzi datele când schimbi telefonul.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button (click)="googleDrive.login()" 
+                  class="px-3 md:px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white text-xs md:text-sm font-bold rounded-lg shadow-md active:scale-95 transition whitespace-nowrap">
+            Conectează
+          </button>
+          <button (click)="dismissSyncBanner()" 
+                  class="w-8 h-8 flex items-center justify-center text-amber-600 hover:bg-amber-100 rounded-lg transition"
+                  aria-label="Închide">
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reauth Alert Banner -->
+  <div *ngIf="auth.user() && googleDrive.isLoggedIn() && googleDrive.reauthNeeded()" 
+       class="bg-gradient-to-r from-rose-50 via-pink-50 to-rose-50 border-b-2 border-rose-300 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center text-xl shadow-lg flex-shrink-0 animate-pulse">
+            🔐
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-black text-rose-900 text-sm md:text-base">Sincronizarea e oprită!</p>
+            <p class="text-xs md:text-sm text-rose-800">Token-ul Google Drive a expirat. Reautorizează pentru a continua salvarea datelor.</p>
+          </div>
+        </div>
+        <button (click)="googleDrive.login()" 
+                class="px-3 md:px-4 py-2 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white text-xs md:text-sm font-bold rounded-lg shadow-md active:scale-95 transition whitespace-nowrap flex-shrink-0">
+          Reautorizează
+        </button>
+      </div>
+    </div>
+  </div>
+
   <router-outlet></router-outlet>
 </main>
 

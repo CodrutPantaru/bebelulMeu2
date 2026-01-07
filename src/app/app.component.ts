@@ -57,7 +57,7 @@ export class AppComponent implements OnInit, OnDestroy {
   treatmentService = inject(TreatmentService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private auth = inject(AuthService);
+  protected auth = inject(AuthService);
   private routerSub: Subscription | null = null;
 
   newName = '';
@@ -87,10 +87,12 @@ export class AppComponent implements OnInit, OnDestroy {
   private readonly syncPromptDismissedKey = 'sync_prompt_dismissed_v1';
   private readonly driveReminderIntervalMs = 24 * 60 * 60 * 1000; // 24h
   private driveReminderEffect = effect(() => {
+    // Wait for Drive service to initialize its restored state
+    if (!this.googleDrive.initialized()) {
+      return;
+    }
     const logged = this.googleDrive.isLoggedIn();
     if (!logged) {
-      this.syncPromptDismissed.set(false);
-      localStorage.removeItem(this.syncPromptDismissedKey);
       this.driveData.set(null);
       this.driveSummary.set(null);
       this.showDriveReminderIfNeeded();
@@ -98,12 +100,40 @@ export class AppComponent implements OnInit, OnDestroy {
       this.modal.closeDriveReminder();
     }
   });
+  
+  // Banner state
+  dismissedSyncBanner = signal<boolean>(false);
+  private readonly syncBannerDismissedKey = 'sync_banner_dismissed_v1';
+  
+  dismissSyncBanner() {
+    this.dismissedSyncBanner.set(true);
+    localStorage.setItem(this.syncBannerDismissedKey, 'true');
+  }
   private syncPromptEffect = effect(() => {
+    // Wait for Drive service to initialize its restored state
+    if (!this.googleDrive.initialized()) {
+      return;
+    }
     const logged = this.googleDrive.isLoggedIn();
     const syncModalOpen = this.modal.modalState().syncMode;
     const reauthNeeded = this.googleDrive.reauthNeeded();
-    if (logged && !syncModalOpen && !this.syncPromptDismissed() && !reauthNeeded) {
-      this.fetchDrivePreview();
+    if (!logged || syncModalOpen || this.syncPromptDismissed() || reauthNeeded) {
+      return;
+    }
+
+    const summary = this.driveSummary();
+    // If we don't have a summary yet and not currently fetching, start a preview fetch
+    if (!summary) {
+      if (!this.syncFetchInProgress()) {
+        this.fetchDrivePreview();
+      }
+      return;
+    }
+
+    const localTs = summary?.local?.lastUpdated ?? null;
+    const driveTs = summary?.drive?.lastUpdated ?? null;
+    const shouldPrompt = !localTs || !driveTs || localTs !== driveTs;
+    if (shouldPrompt) {
       this.modal.openSyncMode();
     }
   });
@@ -151,6 +181,12 @@ export class AppComponent implements OnInit, OnDestroy {
     const dismissed = localStorage.getItem(this.syncPromptDismissedKey);
     if (dismissed === 'true') {
       this.syncPromptDismissed.set(true);
+    }
+    
+    // Restore banner dismissed state
+    const bannerDismissed = localStorage.getItem(this.syncBannerDismissedKey);
+    if (bannerDismissed === 'true') {
+      this.dismissedSyncBanner.set(true);
     }
 
     // Set default birth date to today
