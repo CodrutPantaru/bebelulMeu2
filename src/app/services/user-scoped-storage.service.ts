@@ -1,11 +1,24 @@
-import { Injectable, computed, inject } from '@angular/core';
-import { AuthService } from './auth.service';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { SupabaseService } from './supabase.service';
 
 @Injectable({ providedIn: 'root' })
 export class UserScopedStorageService {
-  private auth = inject(AuthService);
+  private supabase = inject(SupabaseService).getClient();
+  private userId = signal<string | null>(null);
 
-  scope = computed(() => this.auth.user()?.id ?? 'guest');
+  constructor() {
+    // Prime with current session
+    this.supabase.auth.getSession().then(({ data }) => {
+      this.userId.set(data.session?.user?.id ?? null);
+    });
+
+    // React to auth changes
+    this.supabase.auth.onAuthStateChange((_event, session) => {
+      this.userId.set(session?.user?.id ?? null);
+    });
+  }
+
+  scope = computed(() => this.userId() ?? 'guest');
 
   scopeKey(base: string): string {
     return `${base}__${this.scope()}`;
