@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { GoogleDriveService } from '../../services/google-drive.service';
@@ -33,6 +33,7 @@ export class DataBackupComponent {
   driveChildren = signal<any[]>([]);
   selectedChildrenForUpload = signal<Set<string>>(new Set());
   selectedChildrenForDownload = signal<Set<string>>(new Set());
+  pendingAction = signal<'upload' | 'download' | null>(null);
   
   // Categories for upload modal
   childrenInBoth = signal<any[]>([]);
@@ -50,15 +51,32 @@ export class DataBackupComponent {
   isUploading = this.drive.isUploadingToDrive;
   isLoading = this.drive.isLoadingFromDrive;
 
+  constructor() {
+    // Dacă user-ul se autentifică în fereastra Google, reluăm acțiunea cerută
+    effect(() => {
+      const logged = this.isLoggedIn();
+      const needsReauth = this.reauthNeeded();
+      const pending = this.pendingAction();
+      if (logged && !needsReauth && pending) {
+        this.pendingAction.set(null);
+        if (pending === 'upload') {
+          this.openUploadConfirm();
+        } else if (pending === 'download') {
+          this.openDownloadConfirm();
+        }
+      }
+    });
+  }
+
   async openUploadConfirm(): Promise<void> {
     if (!this.isLoggedIn()) {
-      this.toast.warning('Conectează-te la Google Drive pentru a încărca datele.');
+      this.pendingAction.set('upload');
       this.drive.login();
       return;
     }
 
     if (this.reauthNeeded()) {
-      this.toast.warning('Reautentifică-te în Google Drive.');
+      this.pendingAction.set('upload');
       this.drive.login();
       return;
     }
@@ -117,13 +135,13 @@ export class DataBackupComponent {
 
   async openDownloadConfirm(): Promise<void> {
     if (!this.isLoggedIn()) {
-      this.toast.warning('Conectează-te la Google Drive pentru a descărca datele.');
+      this.pendingAction.set('download');
       this.drive.login();
       return;
     }
 
     if (this.reauthNeeded()) {
-      this.toast.warning('Reautentifică-te în Google Drive.');
+      this.pendingAction.set('download');
       this.drive.login();
       return;
     }

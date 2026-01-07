@@ -2,7 +2,6 @@ import { Injectable, signal, inject } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { SecureStorageService } from './secure-storage.service';
 
 // Declarăm variabila globală google (din scriptul gsi/client adăugat în index.html)
 declare var google: any;
@@ -12,7 +11,6 @@ declare var google: any;
 })
 export class GoogleDriveService {
     private http = inject(HttpClient);
-    private secureStorage = inject(SecureStorageService);
 
     private tokenClient: any = null;
     private refreshTimer: any = null;
@@ -37,10 +35,10 @@ export class GoogleDriveService {
     private readonly UPLOAD_URL = 'https://www.googleapis.com/upload/drive/v3/files';
     private readonly FILE_NAME = 'bebelu_data.json';
 
-    private readonly TOKEN_KEY = 'gdrive_token';
 
     constructor() {
-        this.restoreTokenFromStorage();
+        // Without token persistence, we consider the service ready immediately
+        this.initialized.set(true);
     }
 
     /**
@@ -246,7 +244,6 @@ export class GoogleDriveService {
             this.accessToken.set(tokenResponse.access_token);
             this.expiresAt.set(expAt);
             this.reauthNeeded.set(false);
-            this.persistToken(tokenResponse.access_token, expAt);
             this.scheduleRefresh(expAt);
         } else {
             this.reauthNeeded.set(true);
@@ -307,40 +304,6 @@ export class GoogleDriveService {
         }, refreshIn);
     }
 
-    private async restoreTokenFromStorage() {
-        try {
-            const parsed = await this.secureStorage.getItem<{ token: string; exp: number }>(this.TOKEN_KEY);
-            if (!parsed) return;
-            if (parsed?.token && parsed?.exp) {
-                // Acceptăm token-ul chiar dacă a expirat - vom încerca silent refresh când e necesar
-                this.accessToken.set(parsed.token);
-                this.expiresAt.set(parsed.exp);
-                this.isLoggedIn.set(true);
-                
-                // Dacă token-ul e încă valid, programăm refresh
-                if (parsed.exp > Date.now()) {
-                    this.reauthNeeded.set(false);
-                    this.scheduleRefresh(parsed.exp);
-                } else {
-                    // Token expirat - marcăm că e nevoie de reautentificare, dar nu forțăm popup
-                    this.reauthNeeded.set(true);
-                }
-            } else {
-                this.secureStorage.removeItem(this.TOKEN_KEY);
-            }
-        } catch (err) {
-            console.error('[GoogleDrive] Error restoring token:', err);
-            this.secureStorage.removeItem(this.TOKEN_KEY);
-        } finally {
-            // Mark service ready so UI logic can evaluate stable auth state
-            this.initialized.set(true);
-        }
-    }
-
-    private async persistToken(token: string, exp: number) {
-        await this.secureStorage.setItem(this.TOKEN_KEY, { token, exp });
-    }
-
     private clearAuthState(requireReauth: boolean = false) {
         this.accessToken.set(null);
         this.expiresAt.set(null);
@@ -349,7 +312,6 @@ export class GoogleDriveService {
         this.cachedFileId.set(null);
         this.isLoadingInProgress = false;
         this.lastLoadTime = 0;  // Reset cache on logout
-        this.secureStorage.removeItem(this.TOKEN_KEY);
         if (this.refreshTimer) {
             clearTimeout(this.refreshTimer);
             this.refreshTimer = null;

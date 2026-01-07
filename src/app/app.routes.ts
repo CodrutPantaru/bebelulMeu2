@@ -27,7 +27,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'upgrade', component: UpgradeComponent },
   { path: 'settings', component: SettingsComponent },
-  { path: 'data-backup', component: DataBackupComponent, canActivate: [authGuard] },
+  { path: 'data-backup', component: DataBackupComponent },
   { path: 'privacy', component: PrivacyComponent },
   { path: 'terms', component: TermsComponent },
   { path: 'changelog', component: ChangelogComponent },
