@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { StripeService } from '../../services/stripe.service';
@@ -20,6 +20,8 @@ export class UpgradeComponent implements OnInit {
   isLoading = false;
   startingTrial = false;
   trialError = '';
+  trialCountdown = signal<string>('');
+  private countdownTimer: any = null;
   
   plans = [
     {
@@ -82,6 +84,17 @@ export class UpgradeComponent implements OnInit {
     public modal: ModalService,
   ) {
     this.from = this.route.snapshot.queryParamMap.get('from') ?? '';
+
+    // Pornește/oprește timer-ul când statusul trialului se schimbă
+    effect(() => {
+      const active = this.auth.isTrialActive();
+      if (active) {
+        this.startCountdown();
+      } else {
+        this.stopCountdown();
+        this.trialCountdown.set('');
+      }
+    });
   }
 
   async ngOnInit() {
@@ -92,6 +105,10 @@ export class UpgradeComponent implements OnInit {
     } catch (e) {
       // ignore refresh errors
     }
+  }
+
+  ngOnDestroy(): void {
+    this.stopCountdown();
   }
 
   async startTrial() {
@@ -142,8 +159,10 @@ export class UpgradeComponent implements OnInit {
         mode
       );
     } catch (error) {
-      this.isLoading = false;
       this.modal.openError('Eroare plată', 'Eroare la inițierea plății. Te rugăm să încerci din nou.');
+    } finally {
+      // Resetăm butoanele chiar dacă fereastra Stripe este închisă fără plată
+      this.isLoading = false;
     }
   }
   
@@ -154,5 +173,40 @@ export class UpgradeComponent implements OnInit {
     if (plan.id === 'annual') return Math.round(plan.price / 12);
     if (plan.id === 'lifetime') return Math.round(plan.price / 24); // ~8 lei/lună pentru 2 ani
     return plan.price;
+  }
+
+  private startCountdown(): void {
+    this.stopCountdown();
+    const endsAt = this.auth.trialEndsAt();
+    if (!endsAt) return;
+
+    const update = () => {
+      const diffMs = endsAt.getTime() - Date.now();
+      if (diffMs <= 0) {
+        this.trialCountdown.set('expirat');
+        this.stopCountdown();
+        return;
+      }
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      const pad = (n: number) => n.toString().padStart(2, '0');
+      const dayPart = days > 0 ? `${days}d ` : '';
+      this.trialCountdown.set(`${dayPart}${pad(hours)}:${pad(minutes)}:${pad(seconds)}`);
+    };
+
+    update();
+    this.countdownTimer = setInterval(update, 1000);
+  }
+
+  private stopCountdown(): void {
+    if (this.countdownTimer) {
+      clearInterval(this.countdownTimer);
+      this.countdownTimer = null;
+    }
   }
 }

@@ -18,7 +18,7 @@
         <div class="trial-row">
           <div class="trial-copy">
             <div class="pill success">Perioadă de probă activă</div>
-            <div class="trial-title">Ai acces Pro gratuit încă {{ auth.trialDaysLeft() }} zile.</div>
+            <div class="trial-title">Expiră în {{ trialCountdown() }}</div>
             <p class="trial-desc">Îmbunătățește acum și continuă cu Pro după trial.</p>
           </div>
           <div class="trial-actions">
@@ -122,9 +122,6 @@
       </div>
     </div>
 
-    <div class="cta">
-      <a class="btn-secondary" routerLink="/" queryParamsHandling="preserve">Înapoi la acasă</a>
-    </div>
     <p class="note">Planurile se aplică per cont. Drive, vaccinări, scutece și lapte praf rămân gratuite.</p>
   </div>
 </section>

@@ -402,7 +402,7 @@
     <!-- Premium Upsell - Subtle style -->
     <section *ngIf="auth.user() && !auth.hasProAccess()" class="premium-card-subtle">
       <div class="premium-main-subtle">
-        <div class="premium-pill-subtle">✨ Premium</div>
+        <div class="premium-pill-subtle">✨ Premium/Trial Gratuit</div>
         <h3 class="premium-title-subtle">Deblochează funcții avansate</h3>
         <p class="premium-copy-subtle">Exporturi PDF, plan de diversificare, statistici detaliate și backup în
           siguranță.</p>
@@ -410,9 +410,6 @@
         <div class="premium-actions-subtle">
           <button type="button" class="premium-btn-subtle"
             (click)="router.navigate(['/upgrade'], { queryParams: { from: '/landing' } })">Descoperă planurile</button>
-          <button type="button" class="premium-btn-subtle-secondary"
-            (click)="router.navigate(['/upgrade'], { queryParams: { from: '/landing', tab: 'trial' } })">Încearcă
-            gratuit</button>
         </div>
       </div>
     </section>
