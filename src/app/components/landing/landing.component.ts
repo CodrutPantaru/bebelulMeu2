@@ -206,6 +206,10 @@ export class LandingComponent implements OnInit {
 
   isDemo = false;
 
+  goToDataBackup(): void {
+    this.router.navigate(['/data-backup']);
+  }
+
   isAddChildFormValid(): boolean {
     return this.babyName.trim().length > 0 && this.birthDate.trim().length > 0;
   }

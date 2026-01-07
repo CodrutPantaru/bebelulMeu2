@@ -1,55 +1,4 @@
 <main>
-  <!-- Drive Sync Alert Banner -->
-  <div *ngIf="auth.user() && !googleDrive.isLoggedIn() && !dismissedSyncBanner()" 
-       class="bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 border-b-2 border-amber-300 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 flex-1">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-xl shadow-lg flex-shrink-0">
-            ⚠️
-          </div>
-          <div class="flex-1 min-w-0">
-            <p class="font-black text-amber-900 text-sm md:text-base">Sincronizarea nu e pornită!</p>
-            <p class="text-xs md:text-sm text-amber-800">Conectează Google Drive ca să nu pierzi datele când schimbi telefonul.</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <button (click)="googleDrive.login()" 
-                  class="px-3 md:px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white text-xs md:text-sm font-bold rounded-lg shadow-md active:scale-95 transition whitespace-nowrap">
-            Conectează
-          </button>
-          <button (click)="dismissSyncBanner()" 
-                  class="w-8 h-8 flex items-center justify-center text-amber-600 hover:bg-amber-100 rounded-lg transition"
-                  aria-label="Închide">
-            ✕
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Reauth Alert Banner -->
-  <div *ngIf="auth.user() && googleDrive.isLoggedIn() && googleDrive.reauthNeeded()" 
-       class="bg-gradient-to-r from-rose-50 via-pink-50 to-rose-50 border-b-2 border-rose-300 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 flex-1">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center text-xl shadow-lg flex-shrink-0 animate-pulse">
-            🔐
-          </div>
-          <div class="flex-1 min-w-0">
-            <p class="font-black text-rose-900 text-sm md:text-base">Sincronizarea e oprită!</p>
-            <p class="text-xs md:text-sm text-rose-800">Token-ul Google Drive a expirat. Reautorizează pentru a continua salvarea datelor.</p>
-          </div>
-        </div>
-        <button (click)="googleDrive.login()" 
-                class="px-3 md:px-4 py-2 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white text-xs md:text-sm font-bold rounded-lg shadow-md active:scale-95 transition whitespace-nowrap flex-shrink-0">
-          Reautorizează
-        </button>
-      </div>
-    </div>
-  </div>
-
   <router-outlet></router-outlet>
 </main>
 
@@ -58,39 +7,6 @@
 
 <!-- Install Modal -->
 <app-install-modal [isOpen]="pwa.showInstallModal()"></app-install-modal>
-
-<!-- Drive Reminder Modal -->
-<div *ngIf="modal.modalState().driveReminder" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999] px-4">
-  <div class="modal bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 md:p-7 space-y-4">
-    <div class="flex items-center gap-3">
-      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-2xl text-white shadow-lg">🔒</div>
-      <div>
-        <h3 class="font-black text-lg text-slate-900">Ține datele în siguranță</h3>
-        <p class="text-sm text-slate-600">Conectează Google Drive ca să nu pierzi jurnalul bebelușului.</p>
-      </div>
-    </div>
-
-    <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 text-sm text-slate-700">
-      <div class="font-semibold mb-1">Ce se sincronizează</div>
-      <ul class="list-disc list-inside space-y-1">
-        <li>Tratamente, medicamente și notificări</li>
-        <li>Alăptare, biberoane, scutece, somn</li>
-        <li>Măsurători și progres de dezvoltare</li>
-      </ul>
-    </div>
-
-    <div class="space-y-2">
-      <button (click)="connectGoogleDriveFromReminder()"
-              class="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 shadow-lg active:scale-95 transition">
-        Conectează Google Drive
-      </button>
-      <button (click)="snoozeDriveReminder()"
-              class="w-full py-2.5 rounded-xl font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 active:scale-95 transition">
-        Mai târziu
-      </button>
-    </div>
-  </div>
-</div>
 
 <!-- Sync Choice Modal (common layout) -->
 <app-modal-layout

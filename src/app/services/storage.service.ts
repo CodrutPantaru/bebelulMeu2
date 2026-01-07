@@ -58,34 +58,13 @@ export class StorageService {
       this.vaccineDoneMap.set(this.loadVaccineDoneMap());
     });
 
-    // Auto-sync to Drive when in sync mode and data changes
-    effect(() => {
-      const syncMode = this.googleDrive.syncMode();
-      const isLoggedIn = this.googleDrive.isLoggedIn();
-      const children = this.children();
-      const measurements = this.measurementService.getAllMeasurements()();
-      const vaccineDoneMap = this.vaccineDoneMap();
-      const medicines = this.medicineService.getAll()();
-      const diapers = this.diaperService.allDiapers();
-      const foods = this.diversificareService.getFoods()();
-      const childDiversificare = this.diversificareService.getChildDiversificare()();
-      const childTeeth = this.teethingService.getAllChildTeeth();
-      const feedings = this.feedingService.allFeedings();
-      const formulas = this.formulaService.allFormula();
-      const sleeps = this.sleepService.getAllSleep();
-      const developments = this.developmentService.getAllDevelopments();
-      const treatments = this.treatmentService.allTreatments();
-      const treatmentDoses = this.treatmentService.allDoses();
-      if (syncMode === 'sync' && isLoggedIn) {
-        // Debounce syncing to avoid excessive API calls
-        const timeout = setTimeout(() => {
-          this.autoSyncToDrive(children, measurements, vaccineDoneMap, medicines, diapers, foods, childDiversificare, childTeeth, feedings, formulas, sleeps, developments, treatments, treatmentDoses);
-        }, 1500);
-        
-        return () => clearTimeout(timeout);
-      }
-      return () => {};
-    });
+  }
+
+  // Exposed refresh for cases when data is merged externally (e.g., guest -> user)
+  reloadFromScopedStorage() {
+    this.children.set(this.loadChildren());
+    this.activeChildId.set(this.loadActiveChildId());
+    this.vaccineDoneMap.set(this.loadVaccineDoneMap());
   }
 
   private getVaccineDoneMap(): Record<string, string[]> {
@@ -105,29 +84,6 @@ export class StorageService {
     this.vaccineDoneMap.set(map);
   }
 
-  private async autoSyncToDrive(children: Child[], measurements: Measurement[], vaccineDoneMap: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], feedings: FeedingEntry[], formulas: FormulaStock[], sleeps: SleepEntry[], developments: ChildMilestone[], treatments: Treatment[], treatmentDoses: TreatmentDose[]) {
-    try {
-      const data = {
-        children,
-        measurements,
-        vaccineDoneMap,
-        medicines,
-        diapers,
-        foods,
-        childDiversificare,
-        childTeeth,
-        feedings,
-        formulas,
-        sleeps,
-        developments,
-        treatments,
-        treatmentDoses
-      };
-      await this.googleDrive.syncToDrive(data);
-    } catch (err) {
-      // Sync failed
-    }
-  }
 
   private loadChildren(): Child[] {
     const raw = this.scopedStorage.getItem('baby_app_data') || '{"children":[],"activeChildId":null}';
@@ -303,6 +259,27 @@ export class StorageService {
     this.saveUsefulNumbers(DEFAULT_USEFUL_NUMBERS);
   }
 
+  exportAllDataForDrive(): any {
+    return {
+      children: this.children(),
+      activeChildId: this.activeChildId(),
+      measurements: this.measurementService.getAllMeasurements()(),
+      medicines: this.medicineService.getAll()(),
+      treatments: this.treatmentService.allTreatments(),
+      treatmentDoses: this.treatmentService.allDoses(),
+      diapers: this.diaperService.allDiapers(),
+      foods: this.diversificareService.getFoods()(),
+      childDiversificare: this.diversificareService.getChildDiversificare()(),
+      childTeeth: this.teethingService.exportData(),
+      feedings: this.feedingService.exportData(),
+      formulas: this.formulaService.exportData(),
+      sleeps: this.sleepService.exportData(),
+      developments: this.developmentService.exportData(),
+      vaccineDoneMap: this.vaccineDoneMap(),
+      exportedAt: new Date().toISOString()
+    };
+  }
+
   async loadDriveDataOnly(): Promise<any | null> {
     try {
       const data = await this.googleDrive.loadFromDrive(true);
@@ -427,6 +404,126 @@ export class StorageService {
       window.dispatchEvent(new CustomEvent('driveDataSummary', { detail: { local: localSummary, drive: driveSummary } }));
     } catch (err) {
       // Failed to load from Drive
+    }
+  }
+
+  async loadFromDriveFiltered(selectedChildIds: string[]): Promise<void> {
+    try {
+      const data = await this.googleDrive.loadFromDrive(true);
+      if (!data) {
+        return;
+      }
+
+      // Filter children
+      const filteredChildren = (data.children || []).filter((c: any) => selectedChildIds.includes(c.id));
+      
+      // Load filtered children
+      if (filteredChildren.length > 0) {
+        // Merge with existing children (keep those not in Drive)
+        const existingChildren = this.children();
+        const mergedChildren = [...existingChildren];
+        
+        for (const driveChild of filteredChildren) {
+          const existingIndex = mergedChildren.findIndex(c => c.id === driveChild.id);
+          if (existingIndex >= 0) {
+            mergedChildren[existingIndex] = driveChild;
+          } else {
+            mergedChildren.push(driveChild);
+          }
+        }
+        
+        this.saveChildren(mergedChildren);
+      }
+
+      // Load activeChildId if it's in selected children
+      if (data.activeChildId && selectedChildIds.includes(data.activeChildId)) {
+        this.setActiveChild(data.activeChildId);
+      }
+
+      // Load and filter measurements
+      if (data.measurements && Array.isArray(data.measurements)) {
+        const filtered = data.measurements.filter((m: any) => selectedChildIds.includes(m.childId));
+        this.measurementService.setMeasurementsFromDrive(filtered);
+      }
+
+      // Medicines are not child-specific, load all
+      if (data.medicines && Array.isArray(data.medicines)) {
+        this.medicineService.setMedicinesFromDrive(data.medicines);
+      }
+
+      // Load and filter treatments
+      if (data.treatments && Array.isArray(data.treatments)) {
+        const filtered = data.treatments.filter((t: any) => selectedChildIds.includes(t.childId));
+        this.treatmentService.setTreatmentsFromDrive(filtered);
+      }
+
+      // Load and filter treatment doses
+      if (data.treatmentDoses && Array.isArray(data.treatmentDoses)) {
+        const filtered = data.treatmentDoses.filter((d: any) => selectedChildIds.includes(d.childId));
+        this.treatmentService.setDosesFromDrive(filtered);
+      }
+
+      // Load and filter diapers
+      if (data.diapers && Array.isArray(data.diapers)) {
+        const filtered = data.diapers.filter((d: any) => selectedChildIds.includes(d.childId));
+        this.diaperService.setDiapersFromDrive(filtered);
+      }
+
+      // Foods are not child-specific, load all
+      if (data.foods && Array.isArray(data.foods)) {
+        this.diversificareService.setFoodsFromDrive(data.foods);
+      }
+
+      // Load and filter child diversificare
+      if (data.childDiversificare && Array.isArray(data.childDiversificare)) {
+        const filtered = data.childDiversificare.filter((cd: any) => selectedChildIds.includes(cd.childId));
+        this.diversificareService.setChildDiversificareFromDrive(filtered);
+      }
+
+      // Load and filter teething
+      if (data.childTeeth && Array.isArray(data.childTeeth)) {
+        const filtered = data.childTeeth.filter((ct: any) => selectedChildIds.includes(ct.childId));
+        this.teethingService.importData(filtered);
+      }
+
+      // Load and filter feedings
+      if (data.feedings && Array.isArray(data.feedings)) {
+        const filtered = data.feedings.filter((f: any) => selectedChildIds.includes(f.childId));
+        this.feedingService.setFeedingsFromDrive(filtered);
+      }
+
+      // Formulas are not child-specific, load all
+      if (data.formulas && Array.isArray(data.formulas)) {
+        this.formulaService.setFormulaFromDrive(data.formulas);
+      }
+
+      // Load and filter sleeps
+      if (data.sleeps && Array.isArray(data.sleeps)) {
+        const filtered = data.sleeps.filter((s: any) => selectedChildIds.includes(s.childId));
+        this.sleepService.setFromDrive(filtered);
+      }
+
+      // Load and filter developments
+      if (data.developments && Array.isArray(data.developments)) {
+        const filtered = data.developments.filter((d: any) => selectedChildIds.includes(d.childId));
+        this.developmentService.importData(filtered);
+      }
+
+      // Load and filter vaccine records
+      if (data.vaccineDoneMap && typeof data.vaccineDoneMap === 'object') {
+        const filteredVaccineMap: Record<string, any> = {};
+        for (const childId of selectedChildIds) {
+          if (data.vaccineDoneMap[childId]) {
+            filteredVaccineMap[childId] = data.vaccineDoneMap[childId];
+          }
+        }
+        if (Object.keys(filteredVaccineMap).length > 0) {
+          this.saveVaccineDoneMap(filteredVaccineMap);
+        }
+      }
+
+    } catch (err) {
+      throw err;
     }
   }
 }

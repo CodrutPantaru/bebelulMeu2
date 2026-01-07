@@ -201,20 +201,11 @@
           ▶️ Începe alăptarea
         </button>
 
-        <!-- Notification Interval -->
-        @if (notificationPermissionGranted()) {
-        <div class="flex items-center justify-center gap-2 text-xs">
-          <label class="text-slate-600">🔔:</label>
-          <select [(ngModel)]="breastfeedingNotificationInterval"
-            (change)="updateNotificationInterval(breastfeedingNotificationInterval())"
-            class="px-2 py-1 text-xs font-bold bg-white border-2 border-blue-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-400">
-            <option [value]="1">1m</option>
-            <option [value]="15">15m</option>
-            <option [value]="30">30m</option>
-            <option [value]="60">60m</option>
-          </select>
+        <!-- Notificări mutate în Setări -->
+        <div class="flex items-center justify-center gap-2 text-xs text-slate-600">
+          <span>🔔</span>
+          <a routerLink="/settings" class="hover:text-slate-800 font-bold">Setări</a>
         </div>
-        }
       </div>
       } @else {
       <!-- Active State - Compact Timer -->
@@ -395,10 +386,16 @@
           <p class="hero-sub">Urmărește dezvoltarea, sănătatea și progresul zilnic al copilului tău într-un singur loc.
           </p>
         </div>
-        <button type="button" class="hero-phone-btn md:flex-shrink-0" (click)="modal.openPhoneNumbers()">
-          <span class="text-lg md:text-xl">📞</span>
-          <span>Numere Utile</span>
-        </button>
+        <div class="flex flex-col sm:flex-row gap-3 md:flex-shrink-0">
+          <button type="button" class="hero-phone-btn" (click)="modal.openPhoneNumbers()">
+            <span class="text-lg md:text-xl">📞</span>
+            <span>Numere Utile</span>
+          </button>
+          <button type="button" class="hero-google-btn" (click)="goToDataBackup()" title="Deschide pagina de Backup & Recuperare Google Drive">
+            <span class="text-lg md:text-xl">☁️</span>
+            <span>Backup & Recuperare Google Drive</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -445,8 +442,8 @@
 
             <!-- Header with avatar -->
             <div class="flex items-start justify-between mb-4">
-              <div class="flex-1">
-                <h3 class="text-xl font-black text-slate-900 mb-1 tracking-tight">{{ child.name }}</h3>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-xl font-black text-slate-900 mb-1 tracking-tight truncate">{{ child.name }}</h3>
                 <p class="text-xs font-semibold text-slate-500">📅 {{ child.birthDate | date:'dd MMMM yyyy' }}</p>
               </div>
               <div
@@ -661,15 +658,15 @@
       </div>
 
       <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100/60">
-        <div>
+        <div class="flex-1 min-w-0">
           <div class="flex items-center gap-3">
             <div
               [class]="'w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-lg ' + (currentChild.sex === 'male' ? 'bg-gradient-to-br from-blue-100 to-blue-200 text-blue-800 shadow-blue-200/50' : 'bg-gradient-to-br from-pink-100 to-pink-200 text-pink-800 shadow-pink-200/50')">
               {{ currentChild.sex === 'male' ? '👦' : '👧' }}
             </div>
-            <div>
-              <h3 class="text-lg font-black text-slate-900 leading-tight">{{ currentChild.name }}</h3>
-              <p class="text-xs font-black text-slate-500 uppercase tracking-wider">Născut: {{ currentChild.birthDate |
+            <div class="flex-1 min-w-0">
+              <h3 class="text-lg font-black text-slate-900 leading-tight truncate">{{ currentChild.name }}</h3>
+              <p class="text-xs font-black text-slate-500 uppercase tracking-wider truncate">Născut: {{ currentChild.birthDate |
                 date:'dd MMMM yyyy' }}</p>
             </div>
           </div>
@@ -848,7 +845,7 @@
 
       <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 text-sm text-slate-700"
         *ngIf="childPendingDelete() as child">
-        <div class="font-black text-slate-900">{{ child.name }}</div>
+        <div class="font-black text-slate-900 truncate">{{ child.name }}</div>
         <div class="text-xs text-slate-500">Născut: {{ child.birthDate | date:'dd MMMM yyyy' }}</div>
       </div>
 

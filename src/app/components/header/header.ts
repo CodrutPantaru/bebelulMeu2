@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, effect, Input, signal, HostListener, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { GoogleDriveService } from '../../services/google-drive.service';
 import { StorageService } from '../../services/storage.service';
 import { PwaService } from '../../services/pwa.service';
 import { MeasurementService } from '../../services/measurement.service';
@@ -40,7 +39,6 @@ export class Header {
   @Input() isBreastfeedingActive: boolean = false;
 
   storage = inject(StorageService);
-  googleDrive = inject(GoogleDriveService);
   measurementService = inject(MeasurementService);
   medicineService = inject(MedicineService);
   diaperService = inject(DiaperService);
@@ -91,12 +89,6 @@ export class Header {
   async logout() {
     this.isLoggingOut.set(true);
     try {
-      // Deconectare de la Google Drive
-      this.googleDrive.signOut();
-      // Șterge starea de sincronizare salvată
-      localStorage.removeItem('sync_prompt_dismissed_v1');
-      // Așteaptă un pic pentru a finaliza cleanup-ul
-      await new Promise(resolve => setTimeout(resolve, 300));
       // Deconectare de la Supabase
       await this.auth.signOut();
       this.router.navigate(['/login']);
@@ -141,51 +133,6 @@ export class Header {
     } else {
       this.router.navigate([this.backRoute]);
     }
-  }
-
-  async loadChildrenFromDrive() {
-    // Doar inițiază conectarea; alegerea modului de sincronizare se face în modalul dedicat
-    this.googleDrive.login();
-  }
-
-  async manualSync() {
-    this.closeMenu();
-    if (!this.googleDrive.isLoggedIn()) {
-      this.toast.error('Nu ești conectat la Google Drive');
-      return;
-    }
-    
-    this.toast.info('Sincronizare în curs...', 2000);
-    try {
-      // Colectăm toate datele
-      const data = {
-        children: this.storage.children(),
-        measurements: this.measurementService.getAllMeasurements()(),
-        vaccineDoneMap: this.storage.vaccineDoneMap(),
-        medicines: this.medicineService.getAll()(),
-        diapers: this.diaperService.allDiapers(),
-        foods: this.diversificareService.getFoods()(),
-        childDiversificare: this.diversificareService.getChildDiversificare()(),
-        childTeeth: this.teethingService.exportData(),
-        feedings: this.feedingService.exportData(),
-        formulas: this.formulaService.exportData(),
-        sleeps: this.sleepService.exportData(),
-        developments: this.developmentService.exportData(),
-        treatments: this.treatmentService.allTreatments(),
-        treatmentDoses: this.treatmentService.allDoses()
-      };
-      await this.googleDrive.syncToDrive(data);
-      this.toast.success('✅ Sincronizare reușită!', 3000);
-    } catch (err) {
-      this.toast.error('❌ Eroare la sincronizare');
-    }
-  }
-
-  logoutFromDrive() {
-    this.closeMenu();
-    this.googleDrive.signOut();
-    localStorage.removeItem('sync_prompt_dismissed_v1');
-    this.toast.success('Deconectat de la Google Drive', 2000);
   }
 
   private showFeedback(message: string, type: 'success' | 'error' | 'warning') {
