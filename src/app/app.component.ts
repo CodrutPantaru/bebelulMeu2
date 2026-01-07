@@ -158,7 +158,7 @@ export class AppComponent implements OnInit, OnDestroy {
         this.syncFetchError.set('Sesiunea Google a expirat. Reîmprospătează pagina și relogează-te.');
         this.modal.closeSyncMode();
       } else {
-        this.syncFetchError.set('Nu am putut încărca datele din Drive. Încearcă din nou.');
+        this.syncFetchError.set('Nu am putut încărca datele din Drive.');
       }
     } finally {
       this.syncFetchInProgress.set(false);

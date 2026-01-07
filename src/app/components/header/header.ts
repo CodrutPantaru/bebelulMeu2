@@ -102,6 +102,12 @@ export class Header {
 
   async openPortal() {
     this.closeMenu();
+
+    // Trial users should go to plan selection instead of the Stripe portal
+    if (this.auth.isTrialActive() || this.auth.planStatus() === 'trialing') {
+      this.router.navigate(['/upgrade'], { queryParams: { from: 'manage' } });
+      return;
+    }
     
     // Doar utilizatorii Pro cu subscripție pot accesa portalul Stripe
     // (lifetime nu are nevoie, free/trial trebuie să facă upgrade)
@@ -112,7 +118,7 @@ export class Header {
     try {
       await this.stripe.openCustomerPortal();
     } catch (err) {
-      this.modal.openError('Eroare plată', 'Eroare la deschiderea portalului de gestionare. Te rugăm să încerci din nou.');
+      this.modal.openError('Eroare plată', 'Eroare la deschiderea portalului de gestionare.');
     } finally {
       this.menuOpen.set(false);
     }

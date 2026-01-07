@@ -13,12 +13,13 @@
     <p class="lede">Timeline avansat, măsurători detaliate, diversificare și rețete, hrănire, erupții dentare și mai mult. Sincronizarea Google Drive rămâne gratuită.</p>
 
     <!-- Free Trial CTA -->
-    @if (!auth.isPro() && auth.isTrialActive()) {
+    @if (auth.isTrialActive()) {
       <div class="trial-card">
         <div class="trial-row">
           <div class="trial-copy">
             <div class="pill success">Perioadă de probă activă</div>
             <div class="trial-title">Expiră în {{ trialCountdown() }}</div>
+            <div class="trial-desc text-slate-600">Valabil până la {{ auth.trialEndsAt() | date:'d MMMM yyyy, HH:mm' }}</div>
             <p class="trial-desc">Îmbunătățește acum și continuă cu Pro după trial.</p>
           </div>
           <div class="trial-actions">

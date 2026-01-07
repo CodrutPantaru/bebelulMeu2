@@ -4,6 +4,7 @@ import Stripe from "https://esm.sh/stripe@13.5.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.6";
 
 const stripeSecret = Deno.env.get("STRIPE_SECRET_KEY");
+const portalConfigurationId = Deno.env.get("PORTAL_CONFIGURATION_ID");
 const projectUrl = Deno.env.get("PROJECT_URL");
 const anonKey = Deno.env.get("ANON_KEY");
 
@@ -111,10 +112,26 @@ serve(async (req) => {
   }
 
   try {
-    const session = await stripe.billingPortal.sessions.create({
+    const params: Stripe.BillingPortal.SessionCreateParams = {
       customer: customerId,
       return_url: returnUrl,
-    });
+    };
+    if (portalConfigurationId) {
+      // Use a pre-configured Customer Portal configuration to ensure upgrade options are visible
+      (params as any).configuration = portalConfigurationId;
+    } else {
+      // Fallback: pick the first available configuration
+      try {
+        const configs = await stripe.billingPortal.configurations.list({ limit: 1 });
+        if (configs.data.length > 0) {
+          (params as any).configuration = configs.data[0].id as string;
+        }
+      } catch (_e) {
+        // If listing fails, proceed with default configuration
+      }
+    }
+
+    const session = await stripe.billingPortal.sessions.create(params);
 
     return new Response(JSON.stringify({ url: session.url }), {
       status: 200,

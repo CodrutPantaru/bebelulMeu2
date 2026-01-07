@@ -7,7 +7,13 @@ export class StripeService {
   private supabase = inject(SupabaseService).getClient();
   private auth = inject(AuthService);
 
-  async startCheckout(priceId: string, successUrl?: string, cancelUrl?: string, mode: 'subscription' | 'payment' = 'subscription') {
+  async startCheckout(
+    priceId: string,
+    successUrl?: string,
+    cancelUrl?: string,
+    mode: 'subscription' | 'payment' = 'subscription',
+    options?: { trialEnd?: number }
+  ) {
     const user = this.auth.user();
     if (!user) throw new Error('Trebuie să fii autentificat pentru upgrade.');
 
@@ -16,9 +22,11 @@ export class StripeService {
         priceId,
         supabaseUid: user.id,
         userEmail: user.email,
+        stripeCustomerId: this.auth.stripeCustomerId(),
         mode,
         successUrl: successUrl || `${window.location.origin}/?upgraded=1`,
         cancelUrl: cancelUrl || window.location.href,
+        trialEnd: options?.trialEnd,
       },
     });
 
@@ -46,5 +54,22 @@ export class StripeService {
     if (error) throw error;
     if (!data?.url) throw new Error('Nu am primit URL de portal.');
     window.location.href = data.url;
+  }
+
+  async schedulePlanChange(priceId: string) {
+    const user = this.auth.user();
+    if (!user) throw new Error('Trebuie să fii autentificat pentru a programa schimbarea planului.');
+
+    const { data, error } = await this.supabase.functions.invoke('schedule-plan-change', {
+      body: {
+        priceId,
+        supabaseUid: user.id,
+        userEmail: user.email,
+        stripeCustomerId: this.auth.stripeCustomerId(),
+      },
+    });
+
+    if (error) throw error;
+    return data;
   }
 }

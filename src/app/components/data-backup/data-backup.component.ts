@@ -362,7 +362,7 @@ export class DataBackupComponent {
     } catch (err: any) {
       this.uploadState.set('error');
       this.lastMessage.set(err?.message || 'Nu am putut încărca datele.');
-      this.toast.error('Nu am putut încărca datele. Încearcă din nou.');
+      this.toast.error('Nu am putut încărca datele.');
     }
     this.fullPageLoading.set(false);
     this.fullPageMessage.set('');

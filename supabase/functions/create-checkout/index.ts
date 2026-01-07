@@ -88,7 +88,7 @@ serve(async (req) => {
     return new Response("Method not allowed", { status: 405, headers: corsHeaders });
   }
 
-  let body: { priceId?: string; quantity?: number; successUrl?: string; cancelUrl?: string; supabaseUid?: string; userEmail?: string; mode?: string };
+  let body: { priceId?: string; quantity?: number; successUrl?: string; cancelUrl?: string; supabaseUid?: string; userEmail?: string; mode?: string; trialEnd?: number; stripeCustomerId?: string };
   try {
     body = await req.json();
   } catch (_err) {
@@ -99,9 +99,11 @@ serve(async (req) => {
   const quantity = body.quantity ?? 1;
   const supabaseUid = body.supabaseUid;
   const userEmail = body.userEmail;
+  let customerId = body.stripeCustomerId;
   const mode = body.mode || 'subscription'; // 'subscription' or 'payment'
   const successUrl = body.successUrl || "https://example.com/success";
   const cancelUrl = body.cancelUrl || "https://example.com/cancel";
+  const trialEnd = body.trialEnd;
 
   if (!priceId) return new Response("Missing priceId", { status: 400, headers: corsHeaders });
   if (!supabaseUid) return new Response("Missing supabaseUid", { status: 400, headers: corsHeaders });
@@ -129,27 +131,36 @@ serve(async (req) => {
       sessionParams.subscription_data = {
         metadata: { supabase_uid: supabaseUid },
       };
+
+      // If the client passes a trial end timestamp, defer billing until then
+      if (trialEnd && Number.isFinite(trialEnd) && trialEnd > Math.floor(Date.now() / 1000)) {
+        sessionParams.subscription_data.trial_end = trialEnd;
+      }
     }
 
-    // Try to find or create customer by email
-    if (userEmail) {
+    // Try to find or create customer
+    if (!customerId && userEmail) {
       try {
         const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
         if (customers.data.length > 0) {
           // Use existing customer
-          sessionParams.customer = customers.data[0].id;
+          customerId = customers.data[0].id;
         } else {
           // Create new customer
           const customer = await stripe.customers.create({
             email: userEmail,
             metadata: { supabase_uid: supabaseUid },
           });
-          sessionParams.customer = customer.id;
+          customerId = customer.id;
         }
       } catch (customerErr) {
         console.error("Customer lookup/creation failed, using customer_email:", customerErr);
         sessionParams.customer_email = userEmail;
       }
+    }
+
+    if (customerId) {
+      sessionParams.customer = customerId;
     }
 
     const session = await stripe.checkout.sessions.create(sessionParams);

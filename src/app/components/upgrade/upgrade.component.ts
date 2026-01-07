@@ -1,8 +1,9 @@
-import { Component, OnInit, OnDestroy, effect, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, effect, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { StripeService } from '../../services/stripe.service';
 import { AuthService } from '../../services/auth.service';
+import { ToastService } from '../../services/toast.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalService } from '../../services/modal.service';
@@ -22,6 +23,7 @@ export class UpgradeComponent implements OnInit {
   trialError = '';
   trialCountdown = signal<string>('');
   private countdownTimer: any = null;
+  private toast = inject(ToastService);
   
   plans = [
     {
@@ -150,16 +152,67 @@ export class UpgradeComponent implements OnInit {
       return;
     }
     
+    // Dacă utilizatorul este în trial (nivel aplicație), pornim checkout cu trial_end
+    if (this.auth.isTrialActive()) {
+      this.isLoading = true;
+      try {
+        const trialEnds = this.auth.trialEndsAt();
+        const trialEndUnix = trialEnds ? Math.floor(trialEnds.getTime() / 1000) : undefined;
+        await this.stripe.startCheckout(
+          priceId,
+          `${window.location.origin}/?upgraded=1`,
+          window.location.href,
+          mode,
+          { trialEnd: mode === 'subscription' ? trialEndUnix : undefined }
+        );
+      } catch (error) {
+        this.modal.openError('Eroare plată', 'Eroare la inițierea plății.');
+      } finally {
+        this.isLoading = false;
+      }
+      return;
+    }
+
+    // Dacă utilizatorul are deja un abonament activ, programăm schimbarea planului la finalul perioadei curente
+    if (this.auth.isPro() && this.auth.planStatus() !== 'lifetime') {
+      try {
+        this.isLoading = true;
+        const result: any = await this.stripe.schedulePlanChange(priceId);
+
+        const end = result?.currentPeriodEnd ? new Date(result.currentPeriodEnd * 1000) : null;
+        const endLabel = end ? end.toLocaleString('ro-RO', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+
+        if (result?.unchanged) {
+          this.toast.info('Planul este deja activ.');
+        } else {
+          const scheduledMsg = result?.reused
+            ? 'Schimbarea de plan era deja programată; am actualizat programarea pentru finalul perioadei curente.'
+            : 'Planul va fi schimbat la finalul perioadei curente.';
+          const withDate = endLabel ? `${scheduledMsg} Intră în vigoare după ${endLabel}.` : scheduledMsg;
+          this.toast.success(withDate);
+        }
+      } catch (_err) {
+        this.modal.openError('Eroare plan', 'Nu am putut programa schimbarea planului.');
+      } finally {
+        this.isLoading = false;
+      }
+      return;
+    }
+
     this.isLoading = true;
     try {
+      const trialEnds = this.auth.trialEndsAt();
+      const trialEndUnix = this.auth.isTrialActive() && trialEnds ? Math.floor(trialEnds.getTime() / 1000) : undefined;
+
       await this.stripe.startCheckout(
         priceId, 
         `${window.location.origin}/?upgraded=1`, 
         window.location.href,
-        mode
+        mode,
+        { trialEnd: mode === 'subscription' ? trialEndUnix : undefined }
       );
     } catch (error) {
-      this.modal.openError('Eroare plată', 'Eroare la inițierea plății. Te rugăm să încerci din nou.');
+      this.modal.openError('Eroare plată', 'Eroare la inițierea plății.');
     } finally {
       // Resetăm butoanele chiar dacă fereastra Stripe este închisă fără plată
       this.isLoading = false;
@@ -195,7 +248,7 @@ export class UpgradeComponent implements OnInit {
       const seconds = totalSeconds % 60;
 
       const pad = (n: number) => n.toString().padStart(2, '0');
-      const dayPart = days > 0 ? `${days}d ` : '';
+      const dayPart = days > 0 ? `${days} ${days === 1 ? 'zi' : 'zile'} ` : '';
       this.trialCountdown.set(`${dayPart}${pad(hours)}:${pad(minutes)}:${pad(seconds)}`);
     };
 

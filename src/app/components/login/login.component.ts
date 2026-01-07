@@ -175,9 +175,9 @@ export class LoginComponent {
       return 'Email sau parolă incorecte, sau contul nu a fost confirmat. Verifică emailul pentru link-ul de confirmare.';
     }
     if (message.includes('network') || message.includes('fetch')) {
-      return 'Nu te-am putut conecta. Verifică conexiunea la internet și încearcă din nou.';
+      return 'Nu te-am putut conecta. Verifică conexiunea la internet.';
     }
-    return e?.message || 'A apărut o eroare. Te rugăm să încerci din nou.';
+    return e?.message || 'A apărut o eroare.';
   }
 
   private showToast(message: string, kind: 'success' | 'error' = 'error', durationMs = 5000) {
@@ -230,7 +230,7 @@ export class LoginComponent {
       if (this.mode === 'login') {
         await this.auth.signIn(this.email, this.password);
         if (!this.auth.user()) {
-          this.error = 'Autentificare eșuată. Încearcă din nou.';
+          this.error = 'Autentificare eșuată.';
           this.showToast(this.error, 'error');
           return;
         }

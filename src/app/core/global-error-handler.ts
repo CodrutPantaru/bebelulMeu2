@@ -79,12 +79,12 @@ export class GlobalErrorHandler implements ErrorHandler {
 
   private showUserError(error: Error): void {
     // Customize message based on error type
-    let userMessage = 'A apărut o eroare. Te rugăm să încerci din nou.';
+    let userMessage = 'A apărut o eroare.';
     
     if (error.message?.includes('NetworkError') || error.message?.includes('Failed to fetch')) {
       userMessage = 'Eroare de conexiune. Verifică conexiunea la internet.';
     } else if (error.message?.includes('timeout')) {
-      userMessage = 'Cererea a expirat. Te rugăm să încerci din nou.';
+      userMessage = 'Cererea a expirat.';
     } else if (error.message?.includes('Unauthorized') || error.message?.includes('401')) {
       userMessage = 'Sesiune expirată. Te rugăm să te autentifici din nou.';
     } else if (error.message?.includes('403') || error.message?.includes('Forbidden')) {

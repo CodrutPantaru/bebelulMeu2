@@ -132,7 +132,7 @@ export class SettingsComponent {
       this.router.navigate(['/login'], { replaceUrl: true });
     } catch (err: any) {
       this.deleteError.set(
-        err.message || 'A apărut o eroare la ștergerea contului. Încearcă din nou.'
+        err.message || 'A apărut o eroare la ștergerea contului.'
       );
       this.isDeleting.set(false);
     }
