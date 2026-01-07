@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { signal, computed, effect } from '@angular/core';
 import { FoodItem, FoodStage, ChildDiversificare, FOOD_STAGES } from '../models/diversificare.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,30 +11,35 @@ export class DiversificareService {
   private childDiversificareSignal = signal<ChildDiversificare[]>([]);
   private foodsStorageKey = 'diversificare_foods';
   private diversificareStorageKey = 'diversificare_records';
+  private scopedStorage = inject(UserScopedStorageService);
 
   constructor() {
     this.loadFromStorage();
+    effect(() => {
+      this.scopedStorage.scope();
+      this.loadFromStorage();
+    });
     
     // Auto-save to localStorage when foods change
     effect(() => {
       const foods = this.foodsSignal();
-      localStorage.setItem(this.foodsStorageKey, JSON.stringify(foods));
+      this.scopedStorage.setItem(this.foodsStorageKey, JSON.stringify(foods));
     });
     
     // Auto-save to localStorage when diversificare records change
     effect(() => {
       const diversificare = this.childDiversificareSignal();
-      localStorage.setItem(this.diversificareStorageKey, JSON.stringify(diversificare));
+      this.scopedStorage.setItem(this.diversificareStorageKey, JSON.stringify(diversificare));
     });
   }
 
   private loadFromStorage(): void {
     try {
-      const foodsStored = localStorage.getItem(this.foodsStorageKey);
+      const foodsStored = this.scopedStorage.getItem(this.foodsStorageKey);
       if (foodsStored) {
         this.foodsSignal.set(JSON.parse(foodsStored));
       }
-      const diversificareStored = localStorage.getItem(this.diversificareStorageKey);
+      const diversificareStored = this.scopedStorage.getItem(this.diversificareStorageKey);
       if (diversificareStored) {
         this.childDiversificareSignal.set(JSON.parse(diversificareStored));
       }

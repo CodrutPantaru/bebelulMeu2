@@ -1,23 +1,29 @@
-import { Injectable, signal, computed, effect } from '@angular/core';
+import { Injectable, signal, computed, effect, inject } from '@angular/core';
 import { FormulaStock } from '../models/formula.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 @Injectable({ providedIn: 'root' })
 export class FormulaService {
   private storageKey = 'formula_by_child';
   formulaSignal = signal<FormulaStock[]>([]);
+  private scopedStorage = inject(UserScopedStorageService);
 
   allFormula = computed(() => this.formulaSignal());
 
   constructor() {
     this.loadFromStorage();
     effect(() => {
-      localStorage.setItem(this.storageKey, JSON.stringify(this.formulaSignal()));
+      this.scopedStorage.scope();
+      this.loadFromStorage();
+    });
+    effect(() => {
+      this.scopedStorage.setItem(this.storageKey, JSON.stringify(this.formulaSignal()));
     });
   }
 
   private loadFromStorage() {
     try {
-      const stored = localStorage.getItem(this.storageKey);
+      const stored = this.scopedStorage.getItem(this.storageKey);
       if (!stored) return;
       const parsed = JSON.parse(stored);
       const normalized = this.normalizeList(Array.isArray(parsed) ? parsed : this.flattenLegacy(parsed));

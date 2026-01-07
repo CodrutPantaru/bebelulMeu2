@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { signal, computed, effect } from '@angular/core';
 import { Diaper, DiaperSize, DiaperBrand, DiaperStatus } from '../models/diaper.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 @Injectable({
   providedIn: 'root'
@@ -8,6 +9,7 @@ import { Diaper, DiaperSize, DiaperBrand, DiaperStatus } from '../models/diaper.
 export class DiaperService {
   private storageKey = 'diapers_by_child';
   private diapers = signal<Diaper[]>([]);
+  private scopedStorage = inject(UserScopedStorageService);
   
   allDiapers = computed(() => this.diapers());
 
@@ -15,14 +17,18 @@ export class DiaperService {
     this.loadFromStorage();
     // Persist changes locally for offline use and sync
     effect(() => {
+      this.scopedStorage.scope();
+      this.loadFromStorage();
+    });
+    effect(() => {
       const data = this.diapers();
-      localStorage.setItem(this.storageKey, JSON.stringify(data));
+      this.scopedStorage.setItem(this.storageKey, JSON.stringify(data));
     });
   }
 
   private loadFromStorage() {
     try {
-      const stored = localStorage.getItem(this.storageKey);
+      const stored = this.scopedStorage.getItem(this.storageKey);
       if (!stored) return;
       const parsed = JSON.parse(stored) as Diaper[];
       const normalized = parsed.map(d => ({

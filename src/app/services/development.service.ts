@@ -1,5 +1,6 @@
-import { Injectable, signal, computed, effect } from '@angular/core';
+import { Injectable, signal, computed, effect, inject } from '@angular/core';
 import { ChildMilestone, MILESTONES } from '../models/development.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 @Injectable({
   providedIn: 'root'
@@ -7,17 +8,22 @@ import { ChildMilestone, MILESTONES } from '../models/development.model';
 export class DevelopmentService {
   private childMilestonesSignal = signal<ChildMilestone[]>([]);
   private storageKey = 'child_milestones';
+  private scopedStorage = inject(UserScopedStorageService);
   
   // Public computed signal for reactive access
   getAllDevelopments = computed(() => this.childMilestonesSignal());
 
   constructor() {
     this.loadFromStorage();
+    effect(() => {
+      this.scopedStorage.scope();
+      this.loadFromStorage();
+    });
     
     // Auto-save to localStorage when milestones signal changes
     effect(() => {
       const data = this.childMilestonesSignal();
-      localStorage.setItem(this.storageKey, JSON.stringify(data));
+      this.scopedStorage.setItem(this.storageKey, JSON.stringify(data));
     });
 
     // Initialize milestones for new children on load
@@ -26,7 +32,7 @@ export class DevelopmentService {
 
   private loadFromStorage() {
     try {
-      const stored = localStorage.getItem(this.storageKey);
+      const stored = this.scopedStorage.getItem(this.storageKey);
       if (stored) {
         this.childMilestonesSignal.set(JSON.parse(stored));
       }

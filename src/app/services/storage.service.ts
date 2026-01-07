@@ -22,6 +22,7 @@ import { FormulaService } from './formula.service';
 import { SleepService } from './sleep.service';
 import { DevelopmentService } from './development.service';
 import { TreatmentService } from './treatment.service';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 export interface StorageData {
   children: Child[];
@@ -41,6 +42,7 @@ export class StorageService {
   private sleepService = inject(SleepService);
   private developmentService = inject(DevelopmentService);
   private treatmentService = inject(TreatmentService);
+  private scopedStorage = inject(UserScopedStorageService);
 
   // Folosim semnale pentru a monitoriza copiii și copilul activ
   children = signal<Child[]>(this.loadChildren());
@@ -48,6 +50,14 @@ export class StorageService {
   vaccineDoneMap = signal<Record<string, string[]>>(this.loadVaccineDoneMap());
 
   constructor() {
+    // Reload user-scoped data whenever auth scope changes
+    effect(() => {
+      this.scopedStorage.scope();
+      this.children.set(this.loadChildren());
+      this.activeChildId.set(this.loadActiveChildId());
+      this.vaccineDoneMap.set(this.loadVaccineDoneMap());
+    });
+
     // Auto-sync to Drive when in sync mode and data changes
     effect(() => {
       const syncMode = this.googleDrive.syncMode();
@@ -84,14 +94,14 @@ export class StorageService {
   
   private loadVaccineDoneMap(): Record<string, string[]> {
     try {
-      return JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
+      return JSON.parse(this.scopedStorage.getItem('vaccines_done_by_child') || '{}');
     } catch {
       return {};
     }
   }
   
   saveVaccineDoneMap(map: Record<string, string[]>) {
-    localStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
+    this.scopedStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
     this.vaccineDoneMap.set(map);
   }
 
@@ -120,7 +130,8 @@ export class StorageService {
   }
 
   private loadChildren(): Child[] {
-    const data = JSON.parse(localStorage.getItem('baby_app_data') || '{"children":[],"activeChildId":null}') as StorageData;
+    const raw = this.scopedStorage.getItem('baby_app_data') || '{"children":[],"activeChildId":null}';
+    const data = JSON.parse(raw) as StorageData;
     const now = new Date().toISOString();
     return (data.children || []).map(child => ({
       ...child,
@@ -129,7 +140,8 @@ export class StorageService {
   }
 
   private loadActiveChildId(): string | null {
-    const data = JSON.parse(localStorage.getItem('baby_app_data') || '{"children":[],"activeChildId":null}') as StorageData;
+    const raw = this.scopedStorage.getItem('baby_app_data') || '{"children":[],"activeChildId":null}';
+    const data = JSON.parse(raw) as StorageData;
     return data.activeChildId || null;
   }
 
@@ -141,7 +153,7 @@ export class StorageService {
     }));
     const data = this.getData();
     data.children = normalized;
-    localStorage.setItem('baby_app_data', JSON.stringify(data));
+    this.scopedStorage.setItem('baby_app_data', JSON.stringify(data));
     this.children.set(normalized);
   }
 
@@ -187,7 +199,7 @@ export class StorageService {
   setActiveChild(childId: string | null) {
     const data = this.getData();
     data.activeChildId = childId;
-    localStorage.setItem('baby_app_data', JSON.stringify(data));
+    this.scopedStorage.setItem('baby_app_data', JSON.stringify(data));
     this.activeChildId.set(childId);
   }
 
@@ -197,7 +209,8 @@ export class StorageService {
   }
 
   private getData(): StorageData {
-    return JSON.parse(localStorage.getItem('baby_app_data') || '{"children":[],"activeChildId":null}') as StorageData;
+    const raw = this.scopedStorage.getItem('baby_app_data') || '{"children":[],"activeChildId":null}';
+    return JSON.parse(raw) as StorageData;
   }
 
   private removeVaccinesForChild(childId: string) {
@@ -237,6 +250,10 @@ export class StorageService {
   // Useful Numbers Management
   getUsefulNumbers(): UsefulNumber[] {
     try {
+      const storedScoped = this.scopedStorage.getItem('useful_numbers');
+      if (storedScoped) {
+        return JSON.parse(storedScoped);
+      }
       const stored = localStorage.getItem('useful_numbers');
       if (stored) {
         return JSON.parse(stored);
@@ -249,7 +266,7 @@ export class StorageService {
 
   saveUsefulNumbers(numbers: UsefulNumber[]): void {
     try {
-      localStorage.setItem('useful_numbers', JSON.stringify(numbers));
+      this.scopedStorage.setItem('useful_numbers', JSON.stringify(numbers));
     } catch (err) {
       // Failed to save
     }

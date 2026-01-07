@@ -1,5 +1,6 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject, effect } from '@angular/core';
 import { Treatment, TreatmentDose, TreatmentStatus, TreatmentFrequency } from '../models/treatment.model';
+import { UserScopedStorageService } from './user-scoped-storage.service';
 
 @Injectable({
   providedIn: 'root'
@@ -7,13 +8,22 @@ import { Treatment, TreatmentDose, TreatmentStatus, TreatmentFrequency } from '.
 export class TreatmentService {
   private treatmentsSignal = signal<Treatment[]>(this.loadTreatments());
   private dosesSignal = signal<TreatmentDose[]>(this.loadDoses());
+  private scopedStorage = inject(UserScopedStorageService);
 
   allTreatments = computed(() => this.treatmentsSignal());
   allDoses = computed(() => this.dosesSignal());
 
+  constructor() {
+    effect(() => {
+      this.scopedStorage.scope();
+      this.treatmentsSignal.set(this.loadTreatments());
+      this.dosesSignal.set(this.loadDoses());
+    });
+  }
+
   private loadTreatments(): Treatment[] {
     try {
-      const data = localStorage.getItem('treatments');
+      const data = this.scopedStorage.getItem('treatments');
       return data ? JSON.parse(data) : [];
     } catch {
       return [];
@@ -22,7 +32,7 @@ export class TreatmentService {
 
   private loadDoses(): TreatmentDose[] {
     try {
-      const data = localStorage.getItem('treatment_doses');
+      const data = this.scopedStorage.getItem('treatment_doses');
       return data ? JSON.parse(data) : [];
     } catch {
       return [];
@@ -30,12 +40,12 @@ export class TreatmentService {
   }
 
   private saveTreatments(treatments: Treatment[]) {
-    localStorage.setItem('treatments', JSON.stringify(treatments));
+    this.scopedStorage.setItem('treatments', JSON.stringify(treatments));
     this.treatmentsSignal.set(treatments);
   }
 
   private saveDoses(doses: TreatmentDose[]) {
-    localStorage.setItem('treatment_doses', JSON.stringify(doses));
+    this.scopedStorage.setItem('treatment_doses', JSON.stringify(doses));
     this.dosesSignal.set(doses);
   }
 
