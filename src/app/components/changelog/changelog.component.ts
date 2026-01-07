@@ -20,6 +20,7 @@ export class ChangelogComponent {
   getIcon(section: string): string {
     const icons: Record<string, string> = {
       'features': '✨',
+      'proFeatures': '⭐',
       'fixes': '🐛',
       'technical': '⚙️',
       'uiImprovements': '🎨',
@@ -31,6 +32,7 @@ export class ChangelogComponent {
   getLabel(section: string): string {
     const labels: Record<string, string> = {
       'features': 'Noutăți',
+      'proFeatures': 'Funcționalități Pro',
       'fixes': 'Corecții',
       'technical': 'Îmbunătățiri Tehnice',
       'uiImprovements': 'Îmbunătățiri Interfață',

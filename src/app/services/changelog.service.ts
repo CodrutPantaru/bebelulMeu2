@@ -8,6 +8,7 @@ export interface ChangelogEntry {
   version: string;
   date: string;
   features: string[];
+  proFeatures: string[];
   fixes: string[];
   technical: string[];
   uiImprovements: string[];
@@ -54,6 +55,7 @@ export class ChangelogService {
         version,
         date,
         features: [],
+        proFeatures: [],
         fixes: [],
         technical: [],
         uiImprovements: [],
@@ -69,6 +71,8 @@ export class ChangelogService {
         if (line.startsWith('###')) {
           if (line.startsWith('### Noutăți') || line.startsWith('### Features')) {
             currentSection = 'features';
+          } else if (line.startsWith('### Funcționalități Pro') || line.startsWith('### Pro')) {
+            currentSection = 'proFeatures';
           } else if (line.startsWith('### Fixes') || line.startsWith('### Bug Fixes')) {
             currentSection = 'fixes';
           } else if (line.startsWith('### Technical')) {
