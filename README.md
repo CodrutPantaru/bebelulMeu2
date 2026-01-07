@@ -1,6 +1,61 @@
-# BebelulMeu2
+# Bebelul Meu 👶
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+Aplicație PWA pentru monitorizarea dezvoltării bebelușilor, cu funcționalități de tracking pentru vaccinuri, măsurători, hrănire, tratamente și multe altele.
+
+## 🔒 Securitate
+
+Această aplicație implementează măsuri avansate de securitate pentru protejarea datelor medicale sensibile:
+
+- ✅ Criptare AES-GCM pentru localStorage
+- ✅ Environment variables pentru chei API
+- ✅ Content Security Policy strict
+- ✅ Rate limiting pe Edge Functions
+- ✅ CSRF protection
+- ✅ HTTPS obligatoriu
+- ✅ Row Level Security în Supabase
+
+**📚 Pentru detalii complete:** [SECURITY.md](SECURITY.md)
+
+## 🚀 Quick Start
+
+### Prerequisite
+
+- Node.js 18+ și npm
+- Angular CLI 21+
+- Supabase CLI (pentru Edge Functions)
+- Git
+
+### Instalare
+
+```bash
+# Clone repository
+git clone https://github.com/your-username/bebelul-meu.git
+cd bebelulMeu2
+
+# Instalează dependențe
+npm install
+
+# Configurare environment (IMPORTANT!)
+cp .env.example .env.local
+# Editează .env.local cu valorile tale
+
+# Build și rulare
+npm start
+```
+
+### Setup Rapid cu Script
+
+```powershell
+# Windows PowerShell
+.\setup-security.ps1
+```
+
+Acest script va:
+1. ✅ Verifica prerequisite
+2. ✅ Instala dependențe
+3. ✅ Crea .env.local
+4. ✅ Configura Supabase secrets
+5. ✅ Deploy Edge Functions
 
 ## Development server
 

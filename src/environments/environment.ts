@@ -1,15 +1,25 @@
+import { EnvConfig } from '../app/config/env.config';
+
 export const environment = {
   production: true,
   supabase: {
-    url: 'https://onpmkgcrxyfkwpkdqxep.supabase.co',
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ucG1rZ2NyeHlma3dwa2RxeGVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjcyMjY3MDYsImV4cCI6MjA4MjgwMjcwNn0.J9ajU7qKb7TSp4WFp63tvHAsopbrizPJExyaOiJS6RQ',
+    url: EnvConfig.supabaseUrl,
+    anonKey: EnvConfig.supabaseAnonKey,
   },
   stripe: {
-    // Setează din env vars în CI/CD
-    priceId: 'price_xxx', // Price ID pentru subscription
+    priceId: EnvConfig.stripePriceId, // Legacy
+    priceIds: {
+      monthly: EnvConfig.stripePriceIdMonthly,
+      quarterly: EnvConfig.stripePriceIdQuarterly,
+      biannual: EnvConfig.stripePriceIdBiannual,
+      annual: EnvConfig.stripePriceIdAnnual,
+      lifetime: EnvConfig.stripePriceIdLifetime,
+    },
+    getPriceId: (period: 'monthly' | 'quarterly' | 'biannual' | 'annual' | 'lifetime') => EnvConfig.getStripePriceId(period),
   },
+  googleClientId: EnvConfig.googleClientId,
   features: {
-    enableAnalytics: true,
-    enableErrorTracking: true,
+    enableAnalytics: EnvConfig.enableAnalytics,
+    enableErrorTracking: EnvConfig.enableErrorTracking,
   },
 };

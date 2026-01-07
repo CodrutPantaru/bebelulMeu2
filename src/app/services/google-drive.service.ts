@@ -1,6 +1,8 @@
 import { Injectable, signal, inject } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { SecureStorageService } from './secure-storage.service';
 
 // Declarăm variabila globală google (din scriptul gsi/client adăugat în index.html)
 declare var google: any;
@@ -10,6 +12,7 @@ declare var google: any;
 })
 export class GoogleDriveService {
     private http = inject(HttpClient);
+    private secureStorage = inject(SecureStorageService);
 
     private tokenClient: any = null;
     private refreshTimer: any = null;
@@ -29,7 +32,6 @@ export class GoogleDriveService {
     private readonly LOAD_CACHE_DURATION = 5 * 60 * 1000;  // 5 minutes
 
     // CONFIGURARE GOOGLE
-    private readonly CLIENT_ID = '319311387708-4r6fbfqktsrr9stf3dpo5k1o2kmj8jpi.apps.googleusercontent.com';
     private readonly DRIVE_URL = 'https://www.googleapis.com/drive/v3/files';
     private readonly UPLOAD_URL = 'https://www.googleapis.com/upload/drive/v3/files';
     private readonly FILE_NAME = 'bebelu_data.json';
@@ -38,6 +40,13 @@ export class GoogleDriveService {
 
     constructor() {
         this.restoreTokenFromStorage();
+    }
+
+    /**
+     * Get Google Client ID from environment
+     */
+    private getGoogleClientId(): string {
+        return environment.googleClientId;
     }
 
     /**
@@ -250,7 +259,7 @@ export class GoogleDriveService {
     private ensureTokenClient() {
         if (this.tokenClient) return;
         this.tokenClient = google.accounts.oauth2.initTokenClient({
-            client_id: this.CLIENT_ID,
+            client_id: this.getGoogleClientId(),
             scope: 'https://www.googleapis.com/auth/drive.appdata',
             callback: (tokenResponse: any) => this.handleTokenResponse(tokenResponse),
         });
@@ -297,11 +306,10 @@ export class GoogleDriveService {
         }, refreshIn);
     }
 
-    private restoreTokenFromStorage() {
+    private async restoreTokenFromStorage() {
         try {
-            const raw = localStorage.getItem(this.TOKEN_KEY);
-            if (!raw) return;
-            const parsed = JSON.parse(raw) as { token: string; exp: number };
+            const parsed = await this.secureStorage.getItem<{ token: string; exp: number }>(this.TOKEN_KEY);
+            if (!parsed) return;
             if (parsed?.token && parsed?.exp) {
                 // Acceptăm token-ul chiar dacă a expirat - vom încerca silent refresh când e necesar
                 this.accessToken.set(parsed.token);
@@ -317,16 +325,16 @@ export class GoogleDriveService {
                     this.reauthNeeded.set(true);
                 }
             } else {
-                localStorage.removeItem(this.TOKEN_KEY);
+                this.secureStorage.removeItem(this.TOKEN_KEY);
             }
         } catch (err) {
             console.error('[GoogleDrive] Error restoring token:', err);
-            localStorage.removeItem(this.TOKEN_KEY);
+            this.secureStorage.removeItem(this.TOKEN_KEY);
         }
     }
 
-    private persistToken(token: string, exp: number) {
-        localStorage.setItem(this.TOKEN_KEY, JSON.stringify({ token, exp }));
+    private async persistToken(token: string, exp: number) {
+        await this.secureStorage.setItem(this.TOKEN_KEY, { token, exp });
     }
 
     private clearAuthState(requireReauth: boolean = false) {
@@ -337,7 +345,7 @@ export class GoogleDriveService {
         this.cachedFileId.set(null);
         this.isLoadingInProgress = false;
         this.lastLoadTime = 0;  // Reset cache on logout
-        localStorage.removeItem(this.TOKEN_KEY);
+        this.secureStorage.removeItem(this.TOKEN_KEY);
         if (this.refreshTimer) {
             clearTimeout(this.refreshTimer);
             this.refreshTimer = null;

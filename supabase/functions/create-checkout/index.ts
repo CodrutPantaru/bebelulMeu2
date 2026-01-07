@@ -2,6 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@13.5.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.6";
+import { checkRateLimit, getRequestIdentifier, createRateLimitResponse } from "../_shared/rate-limit.ts";
 
 const stripeSecret = Deno.env.get("STRIPE_SECRET_KEY");
 const defaultPriceId = Deno.env.get("STRIPE_PRICE_ID");
@@ -35,6 +36,13 @@ serve(async (req) => {
 
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
+  }
+
+  // Rate limiting check (5 requests per minute per IP)
+  const identifier = getRequestIdentifier(req);
+  const rateLimit = checkRateLimit(identifier, { maxRequests: 5, windowMs: 60 * 1000 });
+  if (!rateLimit.allowed) {
+    return createRateLimitResponse(rateLimit.resetTime, corsHeaders);
   }
 
   // Verify user is authenticated
