@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { signal } from '@angular/core';
+import { Signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { APP_VERSION } from '../version';
 
@@ -64,20 +65,29 @@ export class ChangelogService {
       for (let i = 1; i < lines.length; i++) {
         const line = lines[i].trim();
         
-        // Detect section headers
-        if (line.startsWith('### Noutăți') || line.startsWith('### Features')) {
-          currentSection = 'features';
-        } else if (line.startsWith('### Fixes') || line.startsWith('### Bug Fixes')) {
-          currentSection = 'fixes';
-        } else if (line.startsWith('### Technical')) {
-          currentSection = 'technical';
-        } else if (line.startsWith('### Îmbunătățiri interfață') || line.startsWith('### UI/UX Improvements')) {
-          currentSection = 'uiImprovements';
-        } else if (line.startsWith('### Secțiuni actualizate') || line.startsWith('### Components Updated')) {
-          currentSection = 'components';
-        } else if (line.startsWith('---') || line.startsWith('##')) {
+        // Detect section headers; default unknown headings to features
+        if (line.startsWith('###')) {
+          if (line.startsWith('### Noutăți') || line.startsWith('### Features')) {
+            currentSection = 'features';
+          } else if (line.startsWith('### Fixes') || line.startsWith('### Bug Fixes')) {
+            currentSection = 'fixes';
+          } else if (line.startsWith('### Technical')) {
+            currentSection = 'technical';
+          } else if (line.startsWith('### Îmbunătățiri interfață') || line.startsWith('### UI/UX Improvements')) {
+            currentSection = 'uiImprovements';
+          } else if (line.startsWith('### Secțiuni actualizate') || line.startsWith('### Components Updated')) {
+            currentSection = 'components';
+          } else {
+            currentSection = 'features';
+          }
+          continue;
+        }
+
+        if (line.startsWith('---') || line.startsWith('##')) {
           break; // End of this version block
-        } else if (line.startsWith('-') && currentSection) {
+        }
+
+        if (line.startsWith('-') && currentSection) {
           // Extract bullet point content
           const content = line.substring(1).trim();
           if (content) {
@@ -95,8 +105,8 @@ export class ChangelogService {
     this.changelogData.set(entries);
   }
 
-  getChangelog() {
-    return this.changelogData();
+  getChangelog(): Signal<ChangelogEntry[]> {
+    return this.changelogData.asReadonly();
   }
 
   getCurrentVersion(): string {
