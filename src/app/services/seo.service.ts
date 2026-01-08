@@ -16,7 +16,7 @@ interface SeoMetaTags {
 })
 export class SeoService {
   private defaultTitle = 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
-  private defaultDescription = 'Aplicație PWA pentru urmărirea vaccinării, măsurărilor și dezvoltării copilului tău. Sincronizare cu Google Drive, grafice WHO, statistici complete.';
+  private defaultDescription = 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.';
   private defaultImage = '/assets/icons/appIcon-512.png';
   private baseUrl = 'https://bebelulmeu.ro';
 
@@ -281,7 +281,7 @@ export class SeoService {
       'contactPoint': {
         '@type': 'ContactPoint',
         'contactType': 'Customer Support',
-        'email': 'pantaru.codrut94@gmail.com'
+        'email': 'bebelulmeu.ro@gmail.com'
       }
     };
 

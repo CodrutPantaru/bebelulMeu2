@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const slowMoEnv = 500;
+
 export default defineConfig({
   testDir: './e2e/playwright',
   fullyParallel: true,
@@ -12,6 +14,9 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'on',  // Always record video for demo purposes
+    launchOptions: {
+      slowMo: Number.isFinite(slowMoEnv) ? slowMoEnv : 0,
+    },
   },
 
   projects: [

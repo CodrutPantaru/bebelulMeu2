@@ -1,0 +1,196 @@
+# Page snapshot
+
+```yaml
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic "Vaccinări" [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - generic [ref=e8]:
+            - generic "Înapoi la început" [ref=e9] [cursor=pointer]:
+              - img "Logo" [ref=e11]
+            - generic [ref=e13]: Vaccinări
+          - button "D" [ref=e16]:
+            - generic [ref=e17]: D
+        - generic [ref=e18]:
+          - button "✕" [ref=e19]
+          - generic [ref=e21]:
+            - generic [ref=e22]: 📱
+            - generic [ref=e23]:
+              - heading "Instalează aplicația pentru notificări complete!" [level=3] [ref=e24]
+              - paragraph [ref=e25]: "Pentru a primi notificări chiar și când aplicația e închisă:"
+              - generic [ref=e26]:
+                - generic [ref=e27]:
+                  - generic [ref=e28]: "1."
+                  - generic [ref=e29]:
+                    - text: Apasă butonul
+                    - strong [ref=e30]: Share
+                    - img [ref=e31]
+                - generic [ref=e33]:
+                  - generic [ref=e34]: "2."
+                  - generic [ref=e35]:
+                    - text: Selectează
+                    - strong [ref=e36]: "\"Add to Home Screen\""
+                - generic [ref=e37]:
+                  - generic [ref=e38]: "3."
+                  - generic [ref=e39]: Deschide aplicația de pe Home Screen
+    - generic [ref=e40]:
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - paragraph [ref=e45]: Grad de protecție
+          - paragraph [ref=e46]: 0%
+        - generic [ref=e47]: 💪
+      - navigation [ref=e49]:
+        - button "toate" [ref=e50]
+        - button "viitoare" [ref=e51]
+        - button "efectuate" [ref=e52]
+      - main [ref=e53]:
+        - generic [ref=e55]:
+          - generic [ref=e56]:
+            - generic [ref=e59]:
+              - generic [ref=e60]: "0"
+              - generic [ref=e61]: luni
+            - generic [ref=e62]:
+              - button "🔔" [ref=e64]:
+                - generic [ref=e65]: 🔔
+              - generic [ref=e66] [cursor=pointer]:
+                - generic [ref=e68]: 📅 15 iunie 2023
+                - heading "HepB (Hepatitic B)" [level=3] [ref=e69]
+                - paragraph [ref=e70]: 🛡️ Hepatita B
+              - generic [ref=e71]:
+                - generic [ref=e72]: ⏳ PROGRAMEAZĂ
+                - button [ref=e73]
+          - generic [ref=e75]:
+            - generic [ref=e78]:
+              - generic [ref=e79]: "0"
+              - generic [ref=e80]: luni
+            - generic [ref=e81]:
+              - button "🔔" [ref=e83]:
+                - generic [ref=e84]: 🔔
+              - generic [ref=e85] [cursor=pointer]:
+                - generic [ref=e87]: 📅 15 iunie 2023
+                - heading "BCG (Tuberculoză)" [level=3] [ref=e88]
+                - paragraph [ref=e89]: 🛡️ Tuberculoza (forme grave)
+              - generic [ref=e90]:
+                - generic [ref=e91]: ⏳ PROGRAMEAZĂ
+                - button [ref=e92]
+          - generic [ref=e94]:
+            - generic [ref=e97]:
+              - generic [ref=e98]: "2"
+              - generic [ref=e99]: luni
+            - generic [ref=e100]:
+              - button "🔔" [ref=e102]:
+                - generic [ref=e103]: 🔔
+              - generic [ref=e104] [cursor=pointer]:
+                - generic [ref=e106]: 📅 15 august 2023
+                - heading "Hexavalent 1 (DTPa-VPI-Hib-HepB)" [level=3] [ref=e107]
+                - paragraph [ref=e108]: 🛡️ Difterie, Tetanos, Pertussis, Polio, Hib, HepB
+              - generic [ref=e109]:
+                - generic [ref=e110]: ⏳ PROGRAMEAZĂ
+                - button [ref=e111]
+          - generic [ref=e113]:
+            - generic [ref=e116]:
+              - generic [ref=e117]: "2"
+              - generic [ref=e118]: luni
+            - generic [ref=e119]:
+              - button "🔔" [ref=e121]:
+                - generic [ref=e122]: 🔔
+              - generic [ref=e123] [cursor=pointer]:
+                - generic [ref=e125]: 📅 15 august 2023
+                - heading "Pneumococic 1" [level=3] [ref=e126]
+                - paragraph [ref=e127]: 🛡️ Pneumonii, Otite, Meningite pneumococice
+              - generic [ref=e128]:
+                - generic [ref=e129]: ⏳ PROGRAMEAZĂ
+                - button [ref=e130]
+          - generic [ref=e132]:
+            - generic [ref=e135]:
+              - generic [ref=e136]: "4"
+              - generic [ref=e137]: luni
+            - generic [ref=e138]:
+              - button "🔔" [ref=e140]:
+                - generic [ref=e141]: 🔔
+              - generic [ref=e142] [cursor=pointer]:
+                - generic [ref=e144]: 📅 15 octombrie 2023
+                - heading "Hexavalent 2" [level=3] [ref=e145]
+                - paragraph [ref=e146]: 🛡️ Difterie, Tetanos, Pertussis, Polio, Hib, HepB
+              - generic [ref=e147]:
+                - generic [ref=e148]: ⏳ PROGRAMEAZĂ
+                - button [ref=e149]
+          - generic [ref=e151]:
+            - generic [ref=e154]:
+              - generic [ref=e155]: "4"
+              - generic [ref=e156]: luni
+            - generic [ref=e157]:
+              - button "🔔" [ref=e159]:
+                - generic [ref=e160]: 🔔
+              - generic [ref=e161] [cursor=pointer]:
+                - generic [ref=e163]: 📅 15 octombrie 2023
+                - heading "Pneumococic 2" [level=3] [ref=e164]
+                - paragraph [ref=e165]: 🛡️ Rapel pneumococic
+              - generic [ref=e166]:
+                - generic [ref=e167]: ⏳ PROGRAMEAZĂ
+                - button [ref=e168]
+          - generic [ref=e170]:
+            - generic [ref=e173]:
+              - generic [ref=e174]: "11"
+              - generic [ref=e175]: luni
+            - generic [ref=e176]:
+              - button "🔔" [ref=e178]:
+                - generic [ref=e179]: 🔔
+              - generic [ref=e180] [cursor=pointer]:
+                - generic [ref=e182]: 📅 15 mai 2024
+                - heading "Hexavalent 3" [level=3] [ref=e183]
+                - paragraph [ref=e184]: 🛡️ Rapel final hexavalent
+              - generic [ref=e185]:
+                - generic [ref=e186]: ⏳ PROGRAMEAZĂ
+                - button [ref=e187]
+          - generic [ref=e189]:
+            - generic [ref=e192]:
+              - generic [ref=e193]: "11"
+              - generic [ref=e194]: luni
+            - generic [ref=e195]:
+              - button "🔔" [ref=e197]:
+                - generic [ref=e198]: 🔔
+              - generic [ref=e199] [cursor=pointer]:
+                - generic [ref=e201]: 📅 15 mai 2024
+                - heading "Pneumococic 3" [level=3] [ref=e202]
+                - paragraph [ref=e203]: 🛡️ Rapel final pneumococic
+              - generic [ref=e204]:
+                - generic [ref=e205]: ⏳ PROGRAMEAZĂ
+                - button [ref=e206]
+          - generic [ref=e208]:
+            - generic [ref=e211]:
+              - generic [ref=e212]: "12"
+              - generic [ref=e213]: luni
+            - generic [ref=e214]:
+              - button "🔔" [ref=e216]:
+                - generic [ref=e217]: 🔔
+              - generic [ref=e218] [cursor=pointer]:
+                - generic [ref=e220]: 📅 15 iunie 2024
+                - heading "ROR 1 (Rujeolă-Oreion-Rubeolă)" [level=3] [ref=e221]
+                - paragraph [ref=e222]: 🛡️ Rujeolă, Oreion, Rubeolă
+              - generic [ref=e223]:
+                - generic [ref=e224]: ⏳ PROGRAMEAZĂ
+                - button [ref=e225]
+          - generic [ref=e227]:
+            - generic [ref=e230]:
+              - generic [ref=e231]: "60"
+              - generic [ref=e232]: luni
+            - generic [ref=e233]:
+              - button "🔔" [ref=e235]:
+                - generic [ref=e236]: 🔔
+              - generic [ref=e237] [cursor=pointer]:
+                - generic [ref=e239]: 📅 15 iunie 2028
+                - heading "DTPa 1 (Tetravalent)" [level=3] [ref=e240]
+                - paragraph [ref=e241]: 🛡️ Difterie, Tetanos, Pertussis, Polio
+              - generic [ref=e242]:
+                - generic [ref=e243]: ⏳ PROGRAMEAZĂ
+                - button [ref=e244]
+      - generic [ref=e247]:
+        - button "← Înapoi" [ref=e248]:
+          - generic [ref=e249]: ←
+          - generic [ref=e250]: Înapoi
+        - button "+ Vaccinări" [ref=e251]:
+          - generic [ref=e252]: +
+          - generic [ref=e253]: Vaccinări
+```
