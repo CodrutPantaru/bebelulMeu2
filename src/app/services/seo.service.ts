@@ -103,7 +103,7 @@ export class SeoService {
   setHomePage(): void {
     this.updateMetaTags({
       title: 'Bebelul Meu - Monitorizare Dezvoltare Bebe',
-      description: 'Aplicație PWA gratuită pentru urmărirea vaccinării, măsurărilor și dezvoltării copilului. Sincronizare automată cu Google Drive. Disponibil pe telefon și desktop.',
+      description: 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.',
       keywords: 'vaccin, copil, bebeluș, calendar vaccinare, măsurări, dezvoltare, PWA, România, aplicație mobil',
       type: 'website',
       url: `${this.baseUrl}/`
