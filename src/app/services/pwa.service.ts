@@ -53,7 +53,7 @@ export class PwaService {
         const accepted = await this.modal.openConfirm(
           'Actualizare disponibilă',
           'Echipa bebelulmeu.ro a adăugat funcționalități noi. Dorești să reîncarci pentru a beneficia de ele?<br/><br/>' +
-          'Vezi noutățile în <a href="/changelog" target="_blank" rel="noopener" style="color: #2563eb; text-decoration: underline; font-weight: 600;">Changelog</a>.',
+          'Vezi noutățile în <a href="/changelog" target="_blank" rel="noopener">Changelog</a>.',
           'Reîncarcă acum',
           'Mai târziu'
         );
