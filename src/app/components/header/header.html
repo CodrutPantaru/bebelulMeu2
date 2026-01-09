@@ -34,7 +34,7 @@
     <!-- Right: Actions -->
     <div class="actions flex items-center gap-2">
       <!-- PWA Install Button (header CTA) -->
-      @if (pwa.showInstallCta() || true) {
+      @if (pwa.showInstallCta()) {
         <button (click)="pwa.installPwa()"
                 class="px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 text-white text-sm font-black shadow-md hover:shadow-lg active:scale-95 transition flex items-center gap-1.5">
           <span>📲</span>
