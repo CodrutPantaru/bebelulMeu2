@@ -46,6 +46,7 @@ export class FeedingComponent implements OnInit {
     type: 'breastmilk' as FeedingType,
     portions: 3,
     pumpedVolume: 90,
+    consumedVolume: '',
     time: new Date().toISOString().slice(0, 16),
     notes: '',
     formulaLotId: ''
@@ -63,6 +64,7 @@ export class FeedingComponent implements OnInit {
     const volume = parseFloat(this.form().volumeMl);
     const pumped = parseFloat(String(this.form().pumpedVolume));
     const portions = Number(this.form().portions);
+    const consumed = parseFloat(String(this.form().consumedVolume));
     const hasTime = this.form().time.trim().length > 0;
 
     if (this.form().type === 'breastmilk') {
@@ -77,7 +79,9 @@ export class FeedingComponent implements OnInit {
       const lots = this.formulaLots();
       const needLot = lots.length > 0;
       const hasLot = !needLot || !!this.form().formulaLotId;
-      return portions > 0 && hasLot && hasTime;
+      const preparedVolume = portions > 0 ? portions * 30 : 0;
+      const consumedVolume = isNaN(consumed) || consumed <= 0 ? preparedVolume : consumed;
+      return portions > 0 && hasLot && hasTime && preparedVolume > 0 && consumedVolume > 0 && consumedVolume <= preparedVolume + 1e-6;
     }
 
     return false;
@@ -176,11 +180,58 @@ export class FeedingComponent implements OnInit {
   }
 
   openModal() {
+    this.editingId.set(null);
     this.modal.openAddFeeding();
   }
 
   closeModal() {
     this.modal.closeAddFeeding();
+    this.editingId.set(null);
+  }
+
+  startEdit(feed: any) {
+    this.editingId.set(feed.id);
+    
+    // Populate form with existing data
+    const timestamp = new Date(feed.timestamp).toISOString().slice(0, 16);
+    
+    if (feed.type === 'breastmilk') {
+      this.form.set({
+        volumeMl: String(feed.volumeMl),
+        type: 'breastmilk',
+        portions: 3,
+        pumpedVolume: 90,
+        consumedVolume: '',
+        time: timestamp,
+        notes: feed.notes || '',
+        formulaLotId: ''
+      });
+    } else if (feed.type === 'pumped') {
+      this.form.set({
+        volumeMl: '',
+        type: 'pumped',
+        portions: 3,
+        pumpedVolume: feed.volumeMl,
+        consumedVolume: '',
+        time: timestamp,
+        notes: feed.notes || '',
+        formulaLotId: ''
+      });
+    } else {
+      const portions = feed.preparedPortions || Math.round(feed.volumeMl / 30);
+      this.form.set({
+        volumeMl: '',
+        type: 'formula',
+        portions: portions,
+        pumpedVolume: 90,
+        consumedVolume: String(feed.volumeMl),
+        time: timestamp,
+        notes: feed.notes || '',
+        formulaLotId: feed.formulaLotId || ''
+      });
+    }
+    
+    this.modal.openAddFeeding();
   }
 
   toggleType(type: FeedingType) {
@@ -190,12 +241,29 @@ export class FeedingComponent implements OnInit {
         const lot = this.activeFormulaLot();
         if (lot) next.formulaLotId = lot.id;
       }
+      if (type === 'formula') {
+        const prepared = (Number(next.portions) || 0) * 30;
+        next.consumedVolume = next.consumedVolume || (prepared > 0 ? String(prepared) : '');
+      }
       return next;
     });
   }
 
-  updateForm(field: 'volumeMl' | 'time' | 'notes' | 'formulaLotId' | 'portions' | 'pumpedVolume', value: any) {
+  updateForm(field: 'volumeMl' | 'time' | 'notes' | 'formulaLotId' | 'portions' | 'pumpedVolume' | 'consumedVolume', value: any) {
+    const prev = this.form();
     this.form.update(f => ({ ...f, [field]: value }));
+
+    // Auto-sync consumed volume with prepared when portions change (if user hasn't customized)
+    if (field === 'portions') {
+      const oldPrepared = (Number(prev.portions) || 0) * 30;
+      const newPortions = Number(value) || 0;
+      const newPrepared = newPortions * 30;
+      const consumed = Number(prev.consumedVolume);
+      const wasDefault = isNaN(consumed) || Math.abs(consumed - oldPrepared) < 0.5;
+      if (wasDefault) {
+        this.form.update(f => ({ ...f, consumedVolume: newPrepared > 0 ? String(newPrepared) : '' }));
+      }
+    }
   }
 
   typeButtonClass(type: FeedingType) {
@@ -208,6 +276,7 @@ export class FeedingComponent implements OnInit {
       type: 'breastmilk',
       portions: 3,
       pumpedVolume: 90,
+      consumedVolume: '',
       time: new Date().toISOString().slice(0, 16),
       notes: '',
       formulaLotId: ''
@@ -219,8 +288,10 @@ export class FeedingComponent implements OnInit {
     if (!child) return;
 
     const form = this.form();
+    const editingId = this.editingId();
     let volume = 0;
     let portions = 0;
+    let preparedVolume = 0;
 
     if (form.type === 'breastmilk') {
       volume = Number(form.volumeMl);
@@ -231,26 +302,47 @@ export class FeedingComponent implements OnInit {
     } else {
       portions = Number(form.portions);
       if (!portions || portions <= 0) return;
-      volume = portions * 30;
+      preparedVolume = portions * 30;
+      const consumed = form.consumedVolume ? Number(form.consumedVolume) : preparedVolume;
+      const safeConsumed = Math.max(0, Math.min(consumed, preparedVolume));
+      if (!safeConsumed || safeConsumed <= 0) return;
+      volume = safeConsumed;
     }
 
     const rawDate = form.time ? new Date(form.time) : new Date();
     const timestamp = isNaN(rawDate.getTime()) ? new Date() : rawDate;
 
-    this.feedingService.addFeeding({
-      childId: child.id,
-      volumeMl: volume,
-      type: form.type,
-      timestamp: timestamp.toISOString(),
-      notes: form.notes?.trim(),
-      formulaLotId: form.type === 'formula' && form.formulaLotId ? form.formulaLotId : undefined
-    });
+    if (editingId) {
+      // Update existing feeding
+      this.feedingService.updateFeeding(editingId, {
+        volumeMl: volume,
+        preparedVolumeMl: preparedVolume || undefined,
+        preparedPortions: portions || undefined,
+        type: form.type,
+        timestamp: timestamp.toISOString(),
+        notes: form.notes?.trim(),
+        formulaLotId: form.type === 'formula' && form.formulaLotId ? form.formulaLotId : undefined
+      });
+    } else {
+      // Add new feeding
+      this.feedingService.addFeeding({
+        childId: child.id,
+        volumeMl: volume,
+        preparedVolumeMl: preparedVolume || undefined,
+        preparedPortions: portions || undefined,
+        type: form.type,
+        timestamp: timestamp.toISOString(),
+        notes: form.notes?.trim(),
+        formulaLotId: form.type === 'formula' && form.formulaLotId ? form.formulaLotId : undefined
+      });
 
-    if (form.type === 'formula') {
-      this.autoDecrementFormulaStock(portions, form.formulaLotId);
+      if (form.type === 'formula') {
+        this.autoDecrementFormulaStock(portions, form.formulaLotId);
+      }
     }
 
     this.resetForm();
+    this.editingId.set(null);
     this.modal.closeAddFeeding();
   }
 
@@ -271,6 +363,7 @@ export class FeedingComponent implements OnInit {
   }
 
   pendingDeleteId = signal<string | null>(null);
+  editingId = signal<string | null>(null);
 
   confirmDelete(id: string) {
     this.pendingDeleteId.set(id);

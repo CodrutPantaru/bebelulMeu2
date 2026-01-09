@@ -1,0 +1,127 @@
+import { Component, inject, signal, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { StorageService } from '../../services/storage.service';
+import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
+
+@Component({
+  selector: 'app-config',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent],
+  templateUrl: './config.component.html',
+  styleUrls: ['./config.component.css']
+})
+export class ConfigComponent {
+  private router = inject(Router);
+  private storage = inject(StorageService);
+
+  // Notifications (centralized)
+  breastfeedingNotificationInterval = signal(30);
+  medicationNotificationMinutesBefore = signal(5);
+  medicationNotificationsEnabled = signal(true);
+
+  // Breastfeeding flow preferences
+  leftBreastFlowRate = signal(22); // ml/min for first 10 minutes
+  rightBreastFlowRate = signal(22); // ml/min for first 10 minutes
+  breastfeedingVolumeMode = signal<'time' | 'age' | 'blend' | 'custom'>('blend');
+  customBreastfeedingVolume = signal(120);
+
+  notificationPermissionGranted = computed(() => {
+    if (typeof window !== 'undefined' && 'Notification' in window) {
+      return Notification.permission === 'granted';
+    }
+    return false;
+  });
+
+  constructor() {
+    // Clear active child when entering config
+    this.storage.setActiveChild(null);
+
+    // Load saved preferences
+    const savedBreastfeeding = localStorage.getItem('breastfeedingNotificationInterval');
+    if (savedBreastfeeding) {
+      this.breastfeedingNotificationInterval.set(parseInt(savedBreastfeeding, 10));
+    }
+
+    const savedMinutes = localStorage.getItem('medicationNotificationMinutesBefore');
+    if (savedMinutes) {
+      this.medicationNotificationMinutesBefore.set(parseInt(savedMinutes, 10));
+    }
+
+    const savedEnabled = localStorage.getItem('medicationNotificationsEnabled');
+    if (savedEnabled !== null) {
+      this.medicationNotificationsEnabled.set(savedEnabled === 'true');
+    }
+
+    // Load breastfeeding preferences
+    const savedLeftFlow = localStorage.getItem('leftBreastFlowRate');
+    if (savedLeftFlow) {
+      this.leftBreastFlowRate.set(parseInt(savedLeftFlow, 10));
+    }
+
+    const savedRightFlow = localStorage.getItem('rightBreastFlowRate');
+    if (savedRightFlow) {
+      this.rightBreastFlowRate.set(parseInt(savedRightFlow, 10));
+    }
+
+    const savedVolumeMode = localStorage.getItem('breastfeedingVolumeMode');
+    if (savedVolumeMode && ['time','age','blend','custom'].includes(savedVolumeMode)) {
+      this.breastfeedingVolumeMode.set(savedVolumeMode as 'time'|'age'|'blend'|'custom');
+    }
+
+    const savedCustomVol = localStorage.getItem('customBreastfeedingVolume');
+    if (savedCustomVol) {
+      const v = parseInt(savedCustomVol, 10);
+      if (!isNaN(v) && v > 0) this.customBreastfeedingVolume.set(v);
+    }
+  }
+
+  updateBreastfeedingNotificationInterval(minutes: number) {
+    this.breastfeedingNotificationInterval.set(minutes);
+    localStorage.setItem('breastfeedingNotificationInterval', minutes.toString());
+  }
+
+  setMedicationNotificationBefore(minutes: number) {
+    this.medicationNotificationMinutesBefore.set(minutes);
+    localStorage.setItem('medicationNotificationMinutesBefore', minutes.toString());
+  }
+
+  toggleMedicationNotifications() {
+    const newValue = !this.medicationNotificationsEnabled();
+    this.medicationNotificationsEnabled.set(newValue);
+    localStorage.setItem('medicationNotificationsEnabled', newValue.toString());
+  }
+
+  requestNotificationPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }
+
+  updateLeftBreastFlowRate(rate: number) {
+    this.leftBreastFlowRate.set(rate);
+    localStorage.setItem('leftBreastFlowRate', rate.toString());
+  }
+
+  updateRightBreastFlowRate(rate: number) {
+    this.rightBreastFlowRate.set(rate);
+    localStorage.setItem('rightBreastFlowRate', rate.toString());
+  }
+
+  updateBreastfeedingVolumeMode(mode: 'time' | 'age' | 'blend' | 'custom') {
+    this.breastfeedingVolumeMode.set(mode);
+    localStorage.setItem('breastfeedingVolumeMode', mode);
+  }
+
+  updateCustomBreastfeedingVolume(vol: number) {
+    const v = Math.max(10, Math.min(300, Math.round(vol || this.customBreastfeedingVolume())));
+    this.customBreastfeedingVolume.set(v);
+    localStorage.setItem('customBreastfeedingVolume', String(v));
+  }
+
+  goBack(): void {
+    this.router.navigate(['/'], { replaceUrl: true });
+  }
+}

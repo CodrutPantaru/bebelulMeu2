@@ -6,7 +6,10 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { MedicineService } from '../../services/medicine.service';
 import { StorageService } from '../../services/storage.service';
 import { ModalService } from '../../services/modal.service';
+import { ToastService } from '../../services/toast.service';
+import { TreatmentService } from '../../services/treatment.service';
 import { Medicine } from '../../models/medicine.model';
+import { TreatmentStatus } from '../../models/treatment.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
@@ -33,9 +36,11 @@ type FormState = {
 })
 export class MedsComponent implements OnInit {
   private meds = inject(MedicineService);
-    private storage = inject(StorageService);
+  private storage = inject(StorageService);
   modal = inject(ModalService);
   private sanitizer = inject(DomSanitizer);
+  private treatmentService = inject(TreatmentService);
+  private toast = inject(ToastService);
 
   ngOnInit() {
     this.storage.setActiveChild(null);
@@ -154,7 +159,36 @@ export class MedsComponent implements OnInit {
   }
 
   delete(id: string) {
+    // Check if medicine is used in any active treatment
+    const medicine = this.allMeds().find(m => m.id === id);
+    if (!medicine) return;
+    
+    const activeTreatments = this.treatmentService.allTreatments().filter(
+      t => t.medicineName === medicine.name && t.status === 'active'
+    );
+    
+    if (activeTreatments.length > 0) {
+      this.toast.error(
+        `❌ Nu poți șterge "${medicine.name}" - este folosit în ${activeTreatments.length} tratament${activeTreatments.length > 1 ? 'e' : ''}!`,
+        4000
+      );
+      return;
+    }
+    
     this.meds.deleteMedicine(id);
+    this.toast.success('✅ Medicament șters!', 2000);
+  }
+
+  getTreatmentsForMedicine(med: Medicine) {
+    const relevant: TreatmentStatus[] = ['active', 'paused'];
+    return this.treatmentService.allTreatments().filter(
+      t => t.medicineName === med.name && relevant.includes(t.status)
+    );
+  }
+
+  getChildName(childId: string | undefined | null): string {
+    if (!childId) return 'Copil necunoscut';
+    return this.storage.getChild(childId)?.name || 'Copil necunoscut';
   }
 
   statusLabel(m: Medicine) {

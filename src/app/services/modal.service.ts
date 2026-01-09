@@ -25,6 +25,7 @@ export interface ModalState {
   showProgressModal: boolean;
   errorModal: boolean;
   confirmModal: boolean;
+  freeTrialWelcome: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -53,7 +54,8 @@ export class ModalService {
     editPhoneNumbers: false,
     showProgressModal: false,
     errorModal: false,
-    confirmModal: false
+    confirmModal: false,
+    freeTrialWelcome: false
   });
 
   errorTitle = signal('Eroare');
@@ -113,7 +115,8 @@ export class ModalService {
       editPhoneNumbers: false,
       showProgressModal: false,
       errorModal: false,
-      confirmModal: false
+      confirmModal: false,
+      freeTrialWelcome: false
     });
 
     // Open the requested modal based on URL param
@@ -154,7 +157,8 @@ export class ModalService {
       editPhoneNumbers: false,
       showProgressModal: false,
       errorModal: false,
-      confirmModal: false
+      confirmModal: false,
+      freeTrialWelcome: false
     });
   }
 
@@ -337,4 +341,8 @@ export class ModalService {
   toggleShowProgressModal() { this.toggleModal('showProgressModal'); }
   openShowProgressModal() { this.openModal('showProgressModal'); }
   closeShowProgressModal() { this.closeModal('showProgressModal'); }
+
+  // Free trial welcome modal
+  openFreeTrialWelcome() { this.openModal('freeTrialWelcome'); }
+  closeFreeTrialWelcome() { this.closeModal('freeTrialWelcome'); }
 }

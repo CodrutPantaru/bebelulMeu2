@@ -83,9 +83,10 @@ export class LandingComponent implements OnInit {
   childForQuickDiaper = signal<string | null>(null);
   showQuickFeedingModal = signal(false);
   childForQuickFeeding = signal<string | null>(null);
-  quickFeedingForm = signal({ type: 'breastmilk' as 'breastmilk' | 'pumped' | 'formula', portions: 1, pumpedVolume: 90 });
+  quickFeedingForm = signal({ type: 'breastmilk' as 'breastmilk' | 'pumped' | 'formula', portions: 1, pumpedVolume: 90, consumedMl: null as number | null });
   consumeFormulaFromStock = signal(true);
   consumeDiaperFromStock = signal(true);
+  consumeMedicineFromStock = signal(true);
   breastfeedingStartTime = signal<number | null>(null);
   breastfeedingElapsed = signal(0);
   breastfeedingCompleted = signal(false);
@@ -97,6 +98,7 @@ export class LandingComponent implements OnInit {
   rightBreastDuration = signal(0);
   breastfeedingNotificationInterval = signal(30);
   breastfeedingTimerId: string | null = null;
+  breastfeedingVolumeMode = signal<'time' | 'age' | 'blend' | 'custom'>('blend');
   usefulNumbers = signal<UsefulNumber[]>([]);
   
   // Drawer drag state
@@ -315,9 +317,12 @@ export class LandingComponent implements OnInit {
     // Pentru lapte muls, oricând e valid
     if (form.type === 'pumped') return true;
     
-    // Pentru formulă, permitem întotdeauna salvarea (cu sau fără lot)
+    // Pentru formulă, validăm porții și consumul efectiv
     if (form.type === 'formula') {
-      return true;
+      const portions = form.portions || 0;
+      const preparedVolume = portions > 0 ? portions * 30 : 0;
+      const consumed = form.consumedMl ?? preparedVolume;
+      return portions > 0 && preparedVolume > 0 && consumed > 0 && consumed <= preparedVolume + 1e-6;
     }
     
     return false;
@@ -355,7 +360,7 @@ export class LandingComponent implements OnInit {
     event?.stopPropagation();
     this.childForQuickFeeding.set(childId);
     const defaultPortions = this.getDefaultPortions(childId);
-    this.quickFeedingForm.set({ type: 'breastmilk', portions: defaultPortions, pumpedVolume: 90 });
+    this.quickFeedingForm.set({ type: 'breastmilk', portions: defaultPortions, pumpedVolume: 90, consumedMl: null });
     this.showQuickFeedingModal.set(true);
   }
 
@@ -676,15 +681,94 @@ export class LandingComponent implements OnInit {
   }
 
   calculateBreastmilkVolume(): number {
-    // Estimate: ~20-25ml per minute for first 10 minutes, then ~10ml per minute after
-    const totalMinutes = Math.floor(this.breastfeedingElapsed() / 60);
-    const firstTenMinutes = Math.min(totalMinutes, 10);
-    const additionalMinutes = Math.max(0, totalMinutes - 10);
-    return (firstTenMinutes * 22) + (additionalMinutes * 10);
+    const mode = this.breastfeedingVolumeMode();
+    const side = this.breastSide();
+    
+    if (mode === 'custom') {
+      const saved = parseInt(localStorage.getItem('customBreastfeedingVolume') || '0', 10);
+      if (!isNaN(saved) && saved > 0) return saved;
+      // fall through to age-based fallback if not set
+    }
+    
+    // Get flow rates from localStorage (default 22 ml/min)
+    const leftFlow = parseInt(localStorage.getItem('leftBreastFlowRate') || '22', 10);
+    const rightFlow = parseInt(localStorage.getItem('rightBreastFlowRate') || '22', 10);
+    
+    let timeBasedVolume = 0;
+    
+    if (side === 'both') {
+      // Calculate for each breast separately
+      const leftMinutes = Math.floor(this.leftBreastDuration() / 60);
+      const rightMinutes = Math.floor(this.rightBreastDuration() / 60);
+      
+      const leftFirstTen = Math.min(leftMinutes, 10);
+      const leftAdditional = Math.max(0, leftMinutes - 10);
+      const leftVolume = (leftFirstTen * leftFlow) + (leftAdditional * 10);
+      
+      const rightFirstTen = Math.min(rightMinutes, 10);
+      const rightAdditional = Math.max(0, rightMinutes - 10);
+      const rightVolume = (rightFirstTen * rightFlow) + (rightAdditional * 10);
+      
+      timeBasedVolume = leftVolume + rightVolume;
+    } else {
+      // Single breast
+      const totalMinutes = Math.floor(this.breastfeedingElapsed() / 60);
+      const flowRate = side === 'left' ? leftFlow : rightFlow;
+      const firstTenMinutes = Math.min(totalMinutes, 10);
+      const additionalMinutes = Math.max(0, totalMinutes - 10);
+      timeBasedVolume = (firstTenMinutes * flowRate) + (additionalMinutes * 10);
+    }
+
+    // Mode: time-only
+    if (mode === 'time') {
+      return timeBasedVolume;
+    }
+
+    // Get child age-based volume
+    const childId = this.childForQuickFeeding();
+    let expectedVolume = 90; // default
+    
+    if (childId) {
+      const child = this.storage.getChild(childId);
+      if (child) {
+        const birth = new Date(child.birthDate);
+        const now = new Date();
+        const ageMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
+        
+        if (ageMonths < 1) expectedVolume = 60;
+        else if (ageMonths < 2) expectedVolume = 90;
+        else if (ageMonths < 4) expectedVolume = 120;
+        else if (ageMonths < 6) expectedVolume = 150;
+        else if (ageMonths < 12) expectedVolume = 150;
+        else expectedVolume = 120;
+      }
+    }
+
+    // Mode: age-only or fallback for unset custom
+    if (mode === 'age' || mode === 'custom') {
+      return expectedVolume;
+    }
+
+    // Mode: blend (default)
+    const totalMinutes = side === 'both' 
+      ? Math.floor((this.leftBreastDuration() + this.rightBreastDuration()) / 60)
+      : Math.floor(this.breastfeedingElapsed() / 60);
+    if (totalMinutes === 0) return expectedVolume;
+    const maxReasonable = Math.round(expectedVolume * 1.5);
+    return Math.min(timeBasedVolume, maxReasonable);
   }
 
   updateQuickFeedingType(type: 'breastmilk' | 'pumped' | 'formula') {
-    this.quickFeedingForm.update(form => ({ ...form, type }));
+    this.quickFeedingForm.update(form => {
+      const next = { ...form, type };
+      if (type === 'formula') {
+        const prepared = (next.portions || 0) * 30;
+        if (next.consumedMl === null || next.consumedMl === undefined) {
+          next.consumedMl = prepared || null;
+        }
+      }
+      return next;
+    });
     // Reset breastfeeding timer when switching away from breastmilk
     if (type !== 'breastmilk') {
       this.resetBreastfeedingTimer();
@@ -699,7 +783,27 @@ export class LandingComponent implements OnInit {
   }
 
   updateQuickFeedingPortions(portions: number) {
-    this.quickFeedingForm.update(form => ({ ...form, portions: Math.max(1, Math.min(10, portions)) }));
+    this.quickFeedingForm.update(form => {
+      const prevPrepared = (form.portions || 0) * 30;
+      const newPortions = Math.max(1, Math.min(10, portions));
+      const newPrepared = newPortions * 30;
+      const wasDefault = form.consumedMl === null || form.consumedMl === undefined || Math.abs((form.consumedMl || 0) - prevPrepared) < 0.5;
+      return {
+        ...form,
+        portions: newPortions,
+        consumedMl: wasDefault ? newPrepared : form.consumedMl
+      };
+    });
+  }
+
+  updateQuickFeedingConsumed(volume: number) {
+    const v = Number(volume);
+    if (isNaN(v)) return;
+    this.quickFeedingForm.update(form => {
+      const prepared = (form.portions || 0) * 30;
+      const clamped = Math.max(0, Math.min(v, prepared || v));
+      return { ...form, consumedMl: clamped };
+    });
   }
 
   saveQuickFeeding() {
@@ -734,17 +838,23 @@ export class LandingComponent implements OnInit {
       volumeMl = form.pumpedVolume;
       notes = `Alăptare - lapte muls (${volumeMl}ml)`;
     } else {
-      // Formula: calculate volume based on scoops (linguriți) of powder
-      // Standard ratio: 30ml water per 1 scoop (5g powder)
-      volumeMl = form.portions * 30;
+      // Formula: calculate prepared vs. consumed
       const scoops = form.portions;
-      notes = `Alimentare rapidă - ${scoops} linguriți (${scoops * 5}g praf)`;
+      const preparedVolume = scoops * 30;
+      const consumed = form.consumedMl ?? preparedVolume;
+      const safeConsumed = Math.max(0, Math.min(consumed, preparedVolume));
+      volumeMl = safeConsumed;
+      notes = safeConsumed < preparedVolume
+        ? `Alimentare rapidă - ${scoops} linguriți (${scoops * 5}g praf), a băut ${safeConsumed}ml din ${preparedVolume}ml`
+        : `Alimentare rapidă - ${scoops} linguriți (${scoops * 5}g praf)`;
     }
 
     // Add feeding record
     this.feedingService.addFeeding({
       childId,
       volumeMl,
+      preparedVolumeMl: form.type === 'formula' ? form.portions * 30 : undefined,
+      preparedPortions: form.type === 'formula' ? form.portions : undefined,
       type: form.type,
       timestamp: new Date().toISOString(),
       notes,
@@ -886,6 +996,12 @@ export class LandingComponent implements OnInit {
     const savedEnabled = localStorage.getItem('medicationNotificationsEnabled');
     if (savedEnabled !== null) {
       this.medicationNotificationsEnabled.set(savedEnabled === 'true');
+    }
+
+    // Load breastfeeding volume calculation mode
+    const savedVolumeMode = localStorage.getItem('breastfeedingVolumeMode');
+    if (savedVolumeMode && ['time', 'age', 'blend', 'custom'].includes(savedVolumeMode)) {
+      this.breastfeedingVolumeMode.set(savedVolumeMode as 'time' | 'age' | 'blend' | 'custom');
     }
   }
 
@@ -1620,23 +1736,59 @@ export class LandingComponent implements OnInit {
     // Get the date when the dose will be recorded (now)
     const doseDateTime = new Date().toISOString();
 
-    // Check and update medicine opening date
-    if (info.treatment.medicineId) {
+    // Prepare medicine check/deduction data
+    let medicineToUpdate: any = null;
+    let dosageNumber = 0;
+
+    // Check medicine availability and expiration before recording dose (only if consuming from stock)
+    if (info.treatment.medicineId && this.consumeMedicineFromStock()) {
+      medicineToUpdate = this.medicineService.getAll()().find(m => m.id === info.treatment.medicineId) || null;
+
+      if (medicineToUpdate) {
+        dosageNumber = parseFloat(info.treatment.dosage) || 1;
+
+        // Check if medicine is expired and set opened date if missing
+        let medicineOpenedAt = medicineToUpdate.openedAt;
+        if (!medicineToUpdate.openedAt) {
+          medicineOpenedAt = doseDateTime;
+          this.medicineService.updateMedicine(medicineToUpdate.id, { openedAt: medicineOpenedAt });
+          medicineToUpdate = { ...medicineToUpdate, openedAt: medicineOpenedAt };
+        }
+
+        if (medicineOpenedAt) {
+          const expirationDate = new Date(medicineOpenedAt);
+          expirationDate.setDate(expirationDate.getDate() + medicineToUpdate.shelfLifeDays);
+          if (new Date() > expirationDate) {
+            this.toast.error('❌ Medicamentul a expirat! Nu poate fi administrat.');
+            return;
+          }
+        }
+
+        // Validate stock before adding dose
+        if (medicineToUpdate.quantity < dosageNumber) {
+          this.toast.error(
+            `❌ Stoc insuficient de "${medicineToUpdate.name}"! Disponibil: ${medicineToUpdate.quantity}, Necesar: ${dosageNumber}`,
+            4000
+          );
+          return;
+        }
+      }
+    }
+
+    // If we didn't pre-validate (e.g., user chose not to consume from stock), still ensure medicine is not expired
+    if (info.treatment.medicineId && (!medicineToUpdate || !this.consumeMedicineFromStock())) {
       const medicine = this.medicineService.getAll()().find(m => m.id === info.treatment.medicineId);
       if (medicine) {
         let medicineOpenedAt = medicine.openedAt;
-        
-        // If medicine is not opened yet, mark it as opened when this first dose is taken
+
         if (!medicine.openedAt) {
           medicineOpenedAt = doseDateTime;
           this.medicineService.updateMedicine(medicine.id, { openedAt: medicineOpenedAt });
         }
 
-        // Check if medicine is expired
         if (medicineOpenedAt) {
           const expirationDate = new Date(medicineOpenedAt);
           expirationDate.setDate(expirationDate.getDate() + medicine.shelfLifeDays);
-          
           if (new Date() > expirationDate) {
             this.toast.error('❌ Medicamentul a expirat! Nu poate fi administrat.');
             return;
@@ -1654,12 +1806,9 @@ export class LandingComponent implements OnInit {
       skipped: false
     });
 
-    // Update medicine stock by medicineId
-    if (info.treatment.medicineId) {
-      const medicine = this.medicineService.getAll()().find(m => m.id === info.treatment.medicineId);
-      if (medicine && medicine.quantity > 0) {
-        this.medicineService.updateMedicine(medicine.id, { quantity: medicine.quantity - 1 });
-      }
+    // Update medicine stock by medicineId (only if consuming from own stock and we found the medicine)
+    if (this.consumeMedicineFromStock() && medicineToUpdate) {
+      this.medicineService.updateMedicine(medicineToUpdate.id, { quantity: Math.max(0, medicineToUpdate.quantity - dosageNumber) });
     }
 
     this.toast.success('✅ Doză administrată!');

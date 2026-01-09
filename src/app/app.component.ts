@@ -19,6 +19,7 @@ import { PwaService } from './services/pwa.service';
 import { ToastContainerComponent } from './components/toast-container/toast-container.component';
 import { InstallModalComponent } from './components/install-modal/install-modal.component';
 import { ModalLayoutComponent } from './components/shared/modal-layout/modal-layout.component';
+import { FreeTrialWelcomeComponent } from './components/free-trial-welcome/free-trial-welcome.component';
 import { Child } from './models/child.model';
 import { Measurement } from './models/measurement.model';
 import { Medicine } from './models/medicine.model';
@@ -35,7 +36,7 @@ import { TreatmentService } from './services/treatment.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, InstallModalComponent, ModalLayoutComponent],
+  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, InstallModalComponent, ModalLayoutComponent, FreeTrialWelcomeComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })

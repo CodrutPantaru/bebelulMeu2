@@ -29,6 +29,8 @@ export class FeedingService {
       const normalized = parsed.map(item => ({
         ...item,
         volumeMl: Number(item.volumeMl) || 0,
+        preparedVolumeMl: item.preparedVolumeMl !== undefined ? Number(item.preparedVolumeMl) || 0 : undefined,
+        preparedPortions: item.preparedPortions !== undefined ? Number(item.preparedPortions) || 0 : undefined,
         timestamp: typeof item.timestamp === 'string' ? item.timestamp : new Date(item.timestamp).toISOString()
       }));
       this.feedingsSignal.set(normalized);
@@ -50,6 +52,8 @@ export class FeedingService {
       ...entry,
       id: `feed-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       volumeMl: Number(entry.volumeMl) || 0,
+      preparedVolumeMl: entry.preparedVolumeMl !== undefined ? Number(entry.preparedVolumeMl) || 0 : undefined,
+      preparedPortions: entry.preparedPortions !== undefined ? Number(entry.preparedPortions) || 0 : undefined,
       timestamp: new Date(entry.timestamp).toISOString()
     };
     this.feedingsSignal.update(list => [...list, newEntry]);
@@ -64,6 +68,8 @@ export class FeedingService {
               ...item,
               ...updates,
               volumeMl: updates.volumeMl !== undefined ? Number(updates.volumeMl) : item.volumeMl,
+              preparedVolumeMl: updates.preparedVolumeMl !== undefined ? Number(updates.preparedVolumeMl) : item.preparedVolumeMl,
+              preparedPortions: updates.preparedPortions !== undefined ? Number(updates.preparedPortions) : item.preparedPortions,
               timestamp: updates.timestamp ? new Date(updates.timestamp).toISOString() : item.timestamp
             }
           : item
@@ -108,6 +114,8 @@ export class FeedingService {
     this.feedingsSignal.set((feedings || []).map(f => ({
       ...f,
       volumeMl: Number(f.volumeMl) || 0,
+      preparedVolumeMl: f.preparedVolumeMl !== undefined ? Number(f.preparedVolumeMl) || 0 : undefined,
+      preparedPortions: f.preparedPortions !== undefined ? Number(f.preparedPortions) || 0 : undefined,
       timestamp: typeof f.timestamp === 'string' ? f.timestamp : new Date(f.timestamp).toISOString()
     })));
   }

@@ -70,6 +70,26 @@
                 }
               </div>
 
+              <!-- Usage in treatments -->
+              @if (getTreatmentsForMedicine(med).length > 0) {
+                <div class="mt-6 bg-indigo-50 border-2 border-indigo-200 rounded-xl p-4">
+                  <p class="text-xs font-black uppercase tracking-widest text-indigo-700 mb-3">Folosit în tratamente:</p>
+                  <div class="space-y-2">
+                    @for (treatment of getTreatmentsForMedicine(med); track treatment.id) {
+                      <div class="flex items-center justify-between gap-3 bg-white/70 border border-indigo-200 rounded-lg px-3 py-2">
+                        <div class="min-w-0">
+                          <p class="text-sm font-bold text-indigo-900 truncate">{{ treatment.condition || 'Tratament' }}</p>
+                          <p class="text-xs text-indigo-700 truncate">{{ treatment.dosage }} • {{ getChildName(treatment.childId) }}</p>
+                        </div>
+                        <span class="text-[11px] font-black px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 whitespace-nowrap">
+                          {{ treatment.status === 'paused' ? 'Pauză' : 'Activ' }}
+                        </span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+
               <!-- Quick Actions -->
               <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
                 <button (click)="toggleForm(med)" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">

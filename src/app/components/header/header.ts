@@ -193,7 +193,6 @@ export class Header {
         Notification.requestPermission().then(permission => {
           this.notificationPermission.set(permission);
           if (permission === 'granted') {
-            this.toast.success('✅ Notificări push activate!', 3000);
             this.showFeedback('✅ Notificări push activate!', 'success');
             this.showNotificationBanner.set(false);
           } else if (permission === 'denied') {

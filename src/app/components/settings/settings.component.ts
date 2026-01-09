@@ -36,59 +36,9 @@ export class SettingsComponent {
   deleteError = signal<string | null>(null);
   appVersion = APP_VERSION;
 
-  // Notifications (centralized)
-  breastfeedingNotificationInterval = signal(30);
-  medicationNotificationMinutesBefore = signal(5);
-  medicationNotificationsEnabled = signal(true);
-
-  notificationPermissionGranted = computed(() => {
-    if (typeof window !== 'undefined' && 'Notification' in window) {
-      return Notification.permission === 'granted';
-    }
-    return false;
-  });
-
   constructor() {
     // Clear active child when entering settings
     this.storage.setActiveChild(null);
-
-    // Load saved preferences
-    const savedBreastfeeding = localStorage.getItem('breastfeedingNotificationInterval');
-    if (savedBreastfeeding) {
-      this.breastfeedingNotificationInterval.set(parseInt(savedBreastfeeding, 10));
-    }
-
-    const savedMinutes = localStorage.getItem('medicationNotificationMinutesBefore');
-    if (savedMinutes) {
-      this.medicationNotificationMinutesBefore.set(parseInt(savedMinutes, 10));
-    }
-
-    const savedEnabled = localStorage.getItem('medicationNotificationsEnabled');
-    if (savedEnabled !== null) {
-      this.medicationNotificationsEnabled.set(savedEnabled === 'true');
-    }
-  }
-
-  updateBreastfeedingNotificationInterval(minutes: number) {
-    this.breastfeedingNotificationInterval.set(minutes);
-    localStorage.setItem('breastfeedingNotificationInterval', minutes.toString());
-  }
-
-  setMedicationNotificationBefore(minutes: number) {
-    this.medicationNotificationMinutesBefore.set(minutes);
-    localStorage.setItem('medicationNotificationMinutesBefore', minutes.toString());
-  }
-
-  toggleMedicationNotifications() {
-    const newValue = !this.medicationNotificationsEnabled();
-    this.medicationNotificationsEnabled.set(newValue);
-    localStorage.setItem('medicationNotificationsEnabled', newValue.toString());
-  }
-
-  requestNotificationPermission() {
-    if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission();
-    }
   }
 
   logout(): void {

@@ -3,7 +3,9 @@ export type FeedingType = 'breastmilk' | 'pumped' | 'formula';
 export interface FeedingEntry {
   id: string;
   childId: string;
-  volumeMl: number;
+  volumeMl: number; // efectiv consumat
+  preparedVolumeMl?: number; // cât a fost preparat (pentru formulă)
+  preparedPortions?: number; // lingurițe folosite la preparare
   type: FeedingType;
   timestamp: string; // ISO string
   notes?: string;

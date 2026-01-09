@@ -201,10 +201,10 @@
           ▶️ Începe alăptarea
         </button>
 
-        <!-- Notificări mutate în Setări -->
+        <!-- Link to Settings -->
         <div class="flex items-center justify-center gap-2 text-xs text-slate-600">
-          <span>🔔</span>
-          <a routerLink="/settings" class="hover:text-slate-800 font-bold">Setări</a>
+          <span>⚙️</span>
+          <a routerLink="/config" class="hover:text-slate-800 font-bold">Configurează debit sâni în Setări</a>
         </div>
       </div>
       } @else {
@@ -248,7 +248,7 @@
       </div>
       }
 
-      <p class="text-xs text-slate-500 italic text-center mt-2">Volum orientativ</p>
+      <p class="text-xs text-slate-500 italic text-center mt-2">Volum orientativ: ~{{ calculateBreastmilkVolume() }}ml</p>
     </div>
     }
 
@@ -286,6 +286,18 @@
           class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">
           +
         </button>
+      </div>
+
+      <div class="mt-4">
+        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate băută efectiv (ml) *</label>
+        <input type="number"
+               min="0"
+               step="5"
+               [ngModel]="quickFeedingForm().consumedMl ?? (quickFeedingForm().portions * 30)"
+               (ngModelChange)="updateQuickFeedingConsumed($event)"
+               placeholder="ex: 85"
+               class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+        <p class="text-[11px] text-slate-500 font-semibold mt-1">Dacă ai preparat mai mult, notează exact cât a băut.</p>
       </div>
     </div>
     }
@@ -1064,18 +1076,27 @@
             [innerHTML]="getUnitIconSVGForDose(selectedDoseInfo()!.medicineUnit || 'doze')">
           </div>
           <div class="flex-1 min-w-0">
-            <p class="text-base md:text-lg font-black text-purple-900 truncate">{{
-              selectedDoseInfo()!.treatment.medicineName }}</p>
-            <div class="flex items-center gap-2 mt-1">
-              <span class="text-xs md:text-sm">📏</span>
-              <p class="text-xs md:text-sm font-bold text-purple-600">Doză:</p>
-              <p class="text-sm md:text-base font-black text-purple-700">
-                {{ selectedDoseInfo()!.treatment.dosage }}
-                @if (selectedDoseInfo()!.medicineUnit) {
-                <span class="text-xs md:text-sm font-bold text-purple-600 ml-1">{{ selectedDoseInfo()!.medicineUnit
-                  }}</span>
-                }
-              </p>
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-base md:text-lg font-black text-purple-900 truncate">{{
+                  selectedDoseInfo()!.treatment.medicineName }}</p>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="text-xs md:text-sm">📏</span>
+                  <p class="text-xs md:text-sm font-bold text-purple-600">Doză:</p>
+                  <p class="text-sm md:text-base font-black text-purple-700">
+                    {{ selectedDoseInfo()!.treatment.dosage }}
+                    @if (selectedDoseInfo()!.medicineUnit) {
+                    <span class="text-xs md:text-sm font-bold text-purple-600 ml-1">{{ selectedDoseInfo()!.medicineUnit
+                      }}</span>
+                    }
+                  </p>
+                </div>
+              </div>
+              @if (!consumeMedicineFromStock()) {
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black whitespace-nowrap">
+                Stoc nu se consumă
+              </span>
+              }
             </div>
           </div>
         </div>
@@ -1107,11 +1128,29 @@
       </div>
 
       <!-- Info Message -->
+      <div class="flex items-center justify-between gap-3 bg-white border-2 border-purple-200 rounded-xl p-3 md:p-4">
+        <div class="flex items-start gap-2">
+          <input type="checkbox" class="mt-1 w-5 h-5 rounded border-2 border-purple-300 accent-purple-600"
+                 [ngModel]="consumeMedicineFromStock()"
+                 (ngModelChange)="consumeMedicineFromStock.set($event)" />
+          <div>
+            <p class="text-sm md:text-base font-black text-purple-900">Consumă din stocul propriu</p>
+            <p class="text-xs md:text-sm text-purple-700">Dacă debifezi, doza se înregistrează fără să scadă stocul.</p>
+          </div>
+        </div>
+        <span class="text-lg md:text-xl">💊</span>
+      </div>
+
       <div class="bg-green-50 border-2 border-green-200 rounded-xl p-3 md:p-4 flex items-start gap-2 md:gap-3">
         <span class="text-lg md:text-xl flex-shrink-0">✓</span>
         <div class="flex-1 min-w-0">
-          <p class="text-xs md:text-sm font-bold text-green-800 leading-relaxed">Doza va fi înregistrată și stocul va fi
-            actualizat automat.</p>
+          <p class="text-xs md:text-sm font-bold text-green-800 leading-relaxed">Doza va fi înregistrată.
+            @if (consumeMedicineFromStock()) {
+              Stocul se va actualiza automat.
+            } @else {
+              Stocul nu va fi modificat.
+            }
+          </p>
         </div>
       </div>
       }

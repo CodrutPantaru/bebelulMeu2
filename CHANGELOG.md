@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.0.1] - 2026-01-09
+
+### Îmbunătățiri UX
+- Butoanele de editare și ștergere din istoricul somnului sunt acum întotdeauna vizibile (fără nevoie de hover)
+- Butoane mai responsive și ușor de utilizat pe dispozitive mobile
+
+### Gestionare Tratamente
+- Poți marca condițiile medicale ca "Vindecate" cu un singur tap
+- Condiții vindecate pot fi reactivate oricând
+- Medicamentele noi sunt blocate pentru condițiile marcate vindecate (ăștept reactivare)
+
+### Noi Setări Configurabile
+- Pagină de setări separată și reorganizată pentru mai multă claritate
+- Intervale personalizate de notificare pentru alăptare și medicamente (oprit, 15 min, 30 min)
+- Viteză de curgere personalizată pentru fiecare sân (5-60 ml/min)
+- Mod de calcul al volumului de lapte: după timp, după vârstă, mixt, sau volum fix
+- Volum fix personalizat de lapte (10-300 ml) pe sesiune
+
+### UI Improvements
+- Etichete constante în limba română pentru toate opțiunile
+- Preferințe salvate automat în telefonul tău (funcționează offline)
+- Interfață mai curată și mai ușor de navigat
+
 ## [1.0.0] - 2026-01-07
 
 Lansarea oficială a BebelulMeu. Tot ce ai nevoie într-o singură aplicație pentru copii.

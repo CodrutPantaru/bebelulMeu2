@@ -187,9 +187,15 @@ export class TreatmentsComponent {
     
     return Array.from(groups.entries()).map(([condition, treatments]) => ({
       condition,
-      treatments
+      treatments,
+      isHealed: treatments.length > 0 && treatments.every(t => t.status === 'healed')
     }));
   });
+
+  isConditionHealed(condition: string): boolean {
+    const treatmentsInCondition = this.treatments().filter(t => (t.condition || 'Fără afecțiune specificată') === condition);
+    return treatmentsInCondition.length > 0 && treatmentsInCondition.every(t => t.status === 'healed');
+  }
 
   isTreatmentFormValid = computed(() => {
     const f = this.treatmentForm();
@@ -237,6 +243,15 @@ export class TreatmentsComponent {
   }
 
   openTreatmentModalWithCondition(condition: string) {
+    // Check if all treatments in this condition are healed
+    const treatmentsInCondition = this.treatments().filter(t => (t.condition || 'Fără afecțiune specificată') === condition);
+    const allHealed = treatmentsInCondition.length > 0 && treatmentsInCondition.every(t => t.status === 'healed');
+    
+    if (allHealed) {
+      this.toast.error('Afecțiunea este marcată ca vindecată. Marchează ca nevindecată pentru a adăuga medicamente.', 3000);
+      return;
+    }
+    
     this.editingTreatmentId.set(null);
     this.treatmentForm.set({ 
       ...this.defaultTreatmentForm,
@@ -467,6 +482,14 @@ export class TreatmentsComponent {
     this.cancelHealCondition();
   }
 
+  reactivateCondition(condition: string) {
+    const treatmentsInCondition = this.treatments().filter(t => (t.condition || 'Fără afecțiune specificată') === condition);
+    treatmentsInCondition.forEach(t => {
+      this.treatmentService.updateTreatment(t.id, { status: 'active' });
+    });
+    this.toast.success(`Afecțiune "${condition}" reactivată!`, 2500);
+  }
+
   openDoseModal(treatment: Treatment) {
     this.selectedTreatmentForDose.set(treatment);
     this.doseForm.set({
@@ -505,6 +528,17 @@ export class TreatmentsComponent {
       if (medicine) {
         // Parse dosage to number (should be the numeric part)
         const dosageNumber = parseFloat(treatment.dosage) || 1;
+        
+        // Check if medicine quantity is sufficient
+        if (medicine.quantity < dosageNumber) {
+          this.toast.error(
+            `❌ Stoc insuficient de "${medicine.name}"! Disponibil: ${medicine.quantity}, Necesar: ${dosageNumber}`,
+            4000
+          );
+          // Don't update medicine if quantity is insufficient
+          return;
+        }
+        
         this.medicineService.updateMedicine(medicine.id, {
           ...medicine,
           quantity: Math.max(0, medicine.quantity - dosageNumber)

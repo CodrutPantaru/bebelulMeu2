@@ -37,7 +37,7 @@
       <!-- Modal -->
       <div *ngIf="modal.modalState().addFeeding">
         <app-modal-layout
-          title="Adaugă alimentație"
+          [title]="editingId() ? 'Editează alimentație' : 'Adaugă alimentație'"
           [icon]="'🍼'"
           [theme]="'emerald'"
           [closeLabel]="'Închide'"
@@ -87,6 +87,18 @@
                 </option>
               </select>
               <p class="text-[11px] text-slate-500 font-semibold mt-1">Scădem stocul din lotul selectat când salvezi hrănirea.</p>
+
+              <div class="mt-4">
+                <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate băută efectiv (ml) *</label>
+                <input type="number"
+                       min="0"
+                       step="5"
+                       [ngModel]="form().consumedVolume || ((form().portions || 1) * 30)"
+                       (ngModelChange)="updateForm('consumedVolume', $event)"
+                       placeholder="ex: 85"
+                       class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+                <p class="text-[11px] text-slate-500 font-semibold mt-1">Poți nota exact cât a băut, chiar dacă ai preparat mai mult.</p>
+              </div>
             </div>
 
             <div>
@@ -154,10 +166,16 @@
             <div>
               <p class="text-sm font-black text-slate-800">{{ feed.volumeMl }} ml • {{ feed.type === 'breastmilk' ? 'Lapte matern' : feed.type === 'pumped' ? 'Lapte muls' : 'Formulă' }}</p>
               <p class="text-[12px] text-slate-500 font-semibold">{{ feed.timestamp | date:'dd MMM, HH:mm' }}</p>
+              <p *ngIf="feed.type === 'formula' && feed.preparedVolumeMl && feed.preparedVolumeMl !== feed.volumeMl" class="text-[12px] text-amber-700 font-semibold">
+                Preparat: {{ feed.preparedVolumeMl }} ml • Băut: {{ feed.volumeMl }} ml
+              </p>
               <p *ngIf="feed.notes" class="text-[12px] text-slate-600">{{ feed.notes }}</p>
             </div>
           </div>
-          <button class="pill pill-danger" (click)="confirmDelete(feed.id)">Șterge</button>
+          <div class="flex gap-2">
+            <button class="pill pill-emerald" (click)="startEdit(feed)">Editează</button>
+            <button class="pill pill-danger" (click)="confirmDelete(feed.id)">Șterge</button>
+          </div>
         </div>
       </div>
       <ng-template #emptyState>
