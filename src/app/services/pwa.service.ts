@@ -9,6 +9,8 @@ import { first } from 'rxjs/operators';
 })
 export class PwaService {
   private promptEvent: any;
+  private hasShownThisSession = false;
+  private readonly installDismissedKey = 'installPromptDismissed';
   showInstallModal = signal<boolean>(false);
 
   constructor(
@@ -56,8 +58,10 @@ export class PwaService {
     window.addEventListener('beforeinstallprompt', (e: any) => {
       e.preventDefault();
       this.promptEvent = e;
-      // Show modal when install prompt is available
-      this.showInstallModal.set(true);
+      if (this.shouldShowInstallCta()) {
+        this.hasShownThisSession = true;
+        this.showInstallModal.set(true);
+      }
     });
   }
 
@@ -67,8 +71,15 @@ export class PwaService {
       this.promptEvent.prompt();
       this.promptEvent.userChoice.then((choiceResult: any) => {
         this.promptEvent = null;
+        this.dismissInstallPrompt();
       });
     }
+  }
+
+  // Dismiss install prompt for future sessions
+  public dismissInstallPrompt(): void {
+    this.showInstallModal.set(false);
+    localStorage.setItem(this.installDismissedKey, 'true');
   }
 
   // Check if app can be installed
@@ -81,5 +92,18 @@ export class PwaService {
     return window.matchMedia('(display-mode: standalone)').matches ||
            (window.navigator as any).standalone ||
            document.referrer.includes('android-app://');
+  }
+
+  private shouldShowInstallCta(): boolean {
+    if (this.isInstalled()) return false;
+    if (this.isIOSDevice()) return false; // iOS handled via in-app banner
+    if (this.hasShownThisSession) return false;
+    if (localStorage.getItem(this.installDismissedKey) === 'true') return false;
+    return true;
+  }
+
+  private isIOSDevice(): boolean {
+    const userAgent = window.navigator.userAgent.toLowerCase();
+    return /iphone|ipad|ipod/.test(userAgent);
   }
 }

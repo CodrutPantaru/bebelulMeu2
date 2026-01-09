@@ -15,11 +15,11 @@ export class InstallModalComponent {
   constructor(private pwaService: PwaService) {}
 
   onInstall() {
+    this.pwaService.dismissInstallPrompt();
     this.pwaService.installPwa();
-    this.pwaService.showInstallModal.set(false);
   }
 
   onCancel() {
-    this.pwaService.showInstallModal.set(false);
+    this.pwaService.dismissInstallPrompt();
   }
 }
