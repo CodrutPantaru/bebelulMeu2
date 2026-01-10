@@ -72,8 +72,16 @@ export class TreatmentsComponent {
     }
   });
 
-  getMedicineStock(medicineName: string): { quantity: number; unit: string; initialQuantity: number } | null {
-    const medicine = this.availableMedicines().find(m => m.name === medicineName);
+  getMedicineStock(medicineName: string, medicineId?: string): { quantity: number; unit: string; initialQuantity: number } | null {
+    let medicine;
+    // Use medicineId for accurate lookup (handles duplicate names)
+    if (medicineId) {
+      medicine = this.availableMedicines().find(m => m.id === medicineId);
+    }
+    // Fallback to name search if medicineId not provided
+    if (!medicine) {
+      medicine = this.availableMedicines().find(m => m.name === medicineName);
+    }
     return medicine ? { quantity: medicine.quantity, unit: medicine.unit, initialQuantity: medicine.initialQuantity } : null;
   }
 
@@ -286,8 +294,8 @@ export class TreatmentsComponent {
     this.medicineUnit.set(null);
   }
 
-  onMedicineSelected(medicineName: string) {
-    if (medicineName === 'manual') {
+  onMedicineSelected(medicineId: string) {
+    if (medicineId === 'manual') {
       // User selected "Medicament Nou"
       this.medicineInputMode.set('manual');
       this.treatmentForm.update(f => ({ 
@@ -297,7 +305,7 @@ export class TreatmentsComponent {
         dosage: ''
       }));
       this.medicineUnit.set(null);
-    } else if (medicineName === '') {
+    } else if (medicineId === '') {
       // Clear selection
       this.medicineInputMode.set('select');
       this.treatmentForm.update(f => ({ 
@@ -308,8 +316,8 @@ export class TreatmentsComponent {
       }));
       this.medicineUnit.set(null);
     } else {
-      // User selected an existing medicine
-      const medicine = this.availableMedicines().find(m => m.name === medicineName);
+      // User selected an existing medicine (now using medicineId instead of name)
+      const medicine = this.availableMedicines().find(m => m.id === medicineId);
       if (medicine) {
         this.medicineInputMode.set('select');
         this.treatmentForm.update(f => ({ 
@@ -524,7 +532,16 @@ export class TreatmentsComponent {
 
     // Update medicine quantity if not skipped
     if (!form.skipped) {
-      const medicine = this.availableMedicines().find(m => m.name === treatment.medicineName);
+      // Use medicineId for accurate medicine lookup (handles duplicate names)
+      let medicine = null;
+      if (treatment.medicineId) {
+        medicine = this.availableMedicines().find(m => m.id === treatment.medicineId);
+      }
+      // Fallback to name search if medicineId not found
+      if (!medicine) {
+        medicine = this.availableMedicines().find(m => m.name === treatment.medicineName);
+      }
+      
       if (medicine) {
         // Parse dosage to number (should be the numeric part)
         const dosageNumber = parseFloat(treatment.dosage) || 1;
@@ -612,6 +629,9 @@ export class TreatmentsComponent {
   
   get formMedicineName() { return this.treatmentForm().medicineName; }
   set formMedicineName(value: string) { this.treatmentForm.update(f => ({ ...f, medicineName: value })); }
+  
+  get formMedicineId() { return this.treatmentForm().medicineId; }
+  set formMedicineId(value: string | undefined) { this.treatmentForm.update(f => ({ ...f, medicineId: value })); }
   
   get formDosage() { return this.treatmentForm().dosage ? parseFloat(this.treatmentForm().dosage) : ''; }
   set formDosage(value: string | number) { 
