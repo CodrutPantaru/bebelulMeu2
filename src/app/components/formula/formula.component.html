@@ -209,6 +209,7 @@
               <input type="number" 
                      [ngModel]="form().doseMl"
                      (ngModelChange)="updateForm('doseMl', $event)"
+                     (focus)="form().doseMl === '5' && updateForm('doseMl', '')"
                      placeholder="Ex: 5"
                      class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
             </div>
