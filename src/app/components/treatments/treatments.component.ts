@@ -13,6 +13,7 @@ import { MedicineUnit } from '../../models/medicine.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
+import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 
 type TreatmentFormState = {
   condition: string;
@@ -35,7 +36,7 @@ type DoseFormState = {
 @Component({
   selector: 'app-treatments',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
   templateUrl: './treatments.component.html',
   styleUrls: ['./treatments.component.css']
 })

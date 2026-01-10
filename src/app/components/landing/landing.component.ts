@@ -26,11 +26,12 @@ import { PushNotificationService } from "../../services/push-notification.servic
 import { buildAffiliateLink } from "../../config/affiliate.config";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
 import { filter } from "rxjs";
+import { SelectOnFocusDirective } from "../../directives/select-on-focus.directive";
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, SelectOnFocusDirective],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css']
 })

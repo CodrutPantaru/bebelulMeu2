@@ -200,6 +200,7 @@
                        [ngModel]="form().otherGrams"
                        (ngModelChange)="updateForm('otherGrams', $event)"
                        placeholder="Ex: 900"
+                    appSelectOnFocus
                        class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
               }
             </div>
@@ -211,6 +212,7 @@
                      (ngModelChange)="updateForm('doseMl', $event)"
                      (focus)="form().doseMl === '5' && updateForm('doseMl', '')"
                      placeholder="Ex: 5"
+                appSelectOnFocus
                      class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
             </div>
 
@@ -220,6 +222,7 @@
                      [ngModel]="form().avgDailyUsage"
                      (ngModelChange)="updateForm('avgDailyUsage', $event)"
                      placeholder="Ex: 6"
+                appSelectOnFocus
                      class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
               <div class="mt-3 p-3 bg-orange-50 border-2 border-orange-100 rounded-lg">
                 <p class="text-xs font-bold text-orange-700 mb-1">📊 Estimare cutie:</p>

@@ -13,13 +13,14 @@ import { FormulaService } from '../../services/formula.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
+import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
 
 @Component({
   selector: 'app-feeding',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header, PageFooterComponent, ModalLayoutComponent],
+  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
   templateUrl: './feeding.component.html',
   styleUrl: './feeding.component.css'
 })

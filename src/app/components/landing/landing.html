@@ -258,7 +258,7 @@
       <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum lapte muls (ml)
         *</label>
       <input type="number" [ngModel]="quickFeedingForm().pumpedVolume" (ngModelChange)="updatePumpedVolume($event)"
-        min="10" max="300" step="10" placeholder="ex: 120"
+        min="10" max="300" step="10" placeholder="ex: 120" appSelectOnFocus
         class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
       <p class="text-[11px] text-slate-500 font-semibold mt-1">Poți introduce orice valoare (ex: 70ml, 115ml). Interval
         recomandat: 10-300ml.</p>
@@ -290,13 +290,14 @@
 
       <div class="mt-4">
         <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate băută efectiv (ml) *</label>
-        <input type="number"
-               min="0"
-               step="5"
-               [ngModel]="quickFeedingForm().consumedMl ?? (quickFeedingForm().portions * 30)"
-               (ngModelChange)="updateQuickFeedingConsumed($event)"
-               placeholder="ex: 85"
-               class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+         <input type="number"
+           min="0"
+           step="5"
+           [ngModel]="quickFeedingForm().consumedMl ?? (quickFeedingForm().portions * 30)"
+           (ngModelChange)="updateQuickFeedingConsumed($event)"
+           placeholder="ex: 85"
+           appSelectOnFocus
+           class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
         <p class="text-[11px] text-slate-500 font-semibold mt-1">Dacă ai preparat mai mult, notează exact cât a băut.</p>
       </div>
     </div>

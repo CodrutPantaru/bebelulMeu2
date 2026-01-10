@@ -5,11 +5,12 @@ import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
+import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 
 @Component({
   selector: 'app-config',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, SelectOnFocusDirective],
   templateUrl: './config.component.html',
   styleUrls: ['./config.component.css']
 })
