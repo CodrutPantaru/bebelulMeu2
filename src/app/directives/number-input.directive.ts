@@ -1,7 +1,7 @@
 import { Directive, HostListener } from '@angular/core';
 
 @Directive({
-  selector: 'input[type="number"]',
+  selector: 'input[inputmode="decimal"]',
   standalone: true
 })
 export class NumberInputDirective {
@@ -60,13 +60,15 @@ export class NumberInputDirective {
   onInput(event: Event): void {
     const input = event.target as HTMLInputElement;
     let value = input.value;
+    const cursorPosition = input.selectionStart || 0;
 
-    // Normalize comma to dot for standard number input
+    // First, normalize comma to dot for standard number input
     if (value.includes(',')) {
-      // Count decimals to handle cases like "1.234,56"
+      const commaIndex = value.indexOf(',');
+      
+      // Handle European format like "1.234,56"
       const parts = value.split('.');
       if (parts.length === 2) {
-        // Format like "1.234,56" - European format
         const integerPart = parts[0] + parts[1].substring(0, parts[1].indexOf(','));
         const decimalPart = value.substring(value.indexOf(',') + 1);
         value = integerPart + '.' + decimalPart;
@@ -74,6 +76,7 @@ export class NumberInputDirective {
         // Simple "12,34" format
         value = value.replace(',', '.');
       }
+      
       input.value = value;
     }
 
@@ -81,11 +84,29 @@ export class NumberInputDirective {
     const cleaned = value.replace(/[^0-9.\-]/g, '');
     
     // Ensure only one decimal point
-    if ((cleaned.match(/\./g) || []).length > 1) {
+    let finalValue = cleaned;
+    const decimalCount = (cleaned.match(/\./g) || []).length;
+    if (decimalCount > 1) {
       const parts = cleaned.split('.');
-      input.value = parts[0] + '.' + parts.slice(1).join('');
-    } else if (cleaned !== value) {
-      input.value = cleaned;
+      finalValue = parts[0] + '.' + parts.slice(1).join('');
+    }
+    
+    // Ensure only one minus sign at the beginning
+    if (finalValue.match(/\-/g) && finalValue.match(/\-/g)!.length > 1) {
+      finalValue = finalValue.replace(/\-+/g, '');
+      const firstDigit = finalValue.search(/[0-9]/);
+      if (firstDigit !== -1) {
+        finalValue = '-' + finalValue;
+      }
+    }
+    
+    // Only update if value actually changed
+    if (finalValue !== input.value) {
+      input.value = finalValue;
+      // Try to restore cursor position
+      if (cursorPosition <= finalValue.length) {
+        setTimeout(() => input.setSelectionRange(cursorPosition, cursorPosition), 0);
+      }
     }
   }
 }

@@ -58,12 +58,12 @@
 
             <div *ngIf="form().type === 'breastmilk'">
               <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum lapte matern (ml) <span class="text-red-600">*</span></label>
-              <input type="number" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" placeholder="ex: 120" appSelectOnFocus class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+              <input type="text" inputmode="decimal" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" placeholder="ex: 120" appSelectOnFocus class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
             </div>
 
             <div *ngIf="form().type === 'pumped'">
               <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum lapte muls (ml) <span class="text-red-600">*</span></label>
-                <input type="number" min="0" step="10" [ngModel]="form().pumpedVolume" (ngModelChange)="updateForm('pumpedVolume', $event)" placeholder="ex: 110" appSelectOnFocus class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+                <input type="text" inputmode="decimal" min="0" [ngModel]="form().pumpedVolume" (ngModelChange)="updateForm('pumpedVolume', $event)" placeholder="ex: 110" appSelectOnFocus class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
             </div>
 
             <div *ngIf="form().type === 'formula'">
@@ -90,9 +90,9 @@
 
               <div class="mt-4">
                 <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate băută efectiv (ml) *</label>
-                <input type="number"
+                <input type="text"
+                       inputmode="decimal"
                        min="0"
-                       step="5"
                        [ngModel]="form().consumedVolume || ((form().portions || 1) * 30)"
                        (ngModelChange)="updateForm('consumedVolume', $event)"
                        placeholder="ex: 85"
