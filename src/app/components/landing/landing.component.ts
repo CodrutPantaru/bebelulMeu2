@@ -941,16 +941,23 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.clearNavigationHistory();
     
     // Restore previously selected child from storage
+    const children = this.storage.children();
     const activeChild = this.storage.activeChildId();
-    if (activeChild) {
+    
+    // Verify that activeChild still exists in children list
+    const activeChildExists = activeChild && children.some(c => c.id === activeChild);
+    
+    if (activeChildExists) {
       this.selectedChildId.set(activeChild);
+    } else if (children.length > 0) {
+      // If no valid activeChild or it doesn't exist, select first child
+      const firstId = children[0].id;
+      this.selectedChildId.set(firstId);
+      this.storage.setActiveChild(firstId);
     } else {
-      const children = this.storage.children();
-      if (children.length > 0) {
-        const firstId = children[0].id;
-        this.selectedChildId.set(firstId);
-        this.storage.setActiveChild(firstId);
-      }
+      // No children at all
+      this.selectedChildId.set(null);
+      this.storage.setActiveChild(null);
     }
     
     // Removed drawer logic: no queryParam-driven drawer opening
