@@ -940,25 +940,13 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Clear navigation history - replace all previous entries with landing
     this.clearNavigationHistory();
     
-    // Restore previously selected child from storage
-    const children = this.storage.children();
-    const activeChild = this.storage.activeChildId();
+    // Ensure child selection with a small delay for Android compatibility
+    this.ensureChildSelection();
     
-    // Verify that activeChild still exists in children list
-    const activeChildExists = activeChild && children.some(c => c.id === activeChild);
-    
-    if (activeChildExists) {
-      this.selectedChildId.set(activeChild);
-    } else if (children.length > 0) {
-      // If no valid activeChild or it doesn't exist, select first child
-      const firstId = children[0].id;
-      this.selectedChildId.set(firstId);
-      this.storage.setActiveChild(firstId);
-    } else {
-      // No children at all
-      this.selectedChildId.set(null);
-      this.storage.setActiveChild(null);
-    }
+    // Also verify after a short delay in case storage takes time to load
+    setTimeout(() => {
+      this.ensureChildSelection();
+    }, 100);
     
     // Removed drawer logic: no queryParam-driven drawer opening
     
@@ -1091,6 +1079,28 @@ export class LandingComponent implements OnInit, OnDestroy {
   isChildSleeping(childId: string | null): boolean {
     // Check both signals: the badge state and the actual sleep tracking
     return childId !== null && (this.sleepingChildId() === childId || this.sleepService.isTrackingSleep(childId));
+  }
+
+  private ensureChildSelection() {
+    // Only run if no child is currently selected
+    if (this.selectedChildId()) {
+      return;
+    }
+
+    const children = this.storage.children();
+    const activeChild = this.storage.activeChildId();
+    
+    // Verify that activeChild still exists in children list
+    const activeChildExists = activeChild && children.some(c => c.id === activeChild);
+    
+    if (activeChildExists) {
+      this.selectedChildId.set(activeChild);
+    } else if (children.length > 0) {
+      // If no valid activeChild or it doesn't exist, select first child
+      const firstId = children[0].id;
+      this.selectedChildId.set(firstId);
+      this.storage.setActiveChild(firstId);
+    }
   }
 
   // Use the active diaper lot for the child and decrement stock by 1
