@@ -1,19 +1,20 @@
-import { Injectable, ApplicationRef, signal } from '@angular/core';
+import { Injectable, ApplicationRef, signal, OnDestroy } from '@angular/core';
 import { ModalService } from './modal.service';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { filter, map } from 'rxjs/operators';
-import { concat, interval } from 'rxjs';
+import { concat, interval, Subject, takeUntil } from 'rxjs';
 import { first } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
-export class PwaService {
+export class PwaService implements OnDestroy {
   private promptEvent: any;
   private hasShownThisSession = false;
   private readonly installDismissedKey = 'installPromptDismissed';
   showInstallModal = signal<boolean>(false);
   showInstallCta = signal<boolean>(false);
+  private destroy$ = new Subject<void>();
 
   constructor(
     private swUpdate: SwUpdate,
@@ -35,19 +36,17 @@ export class PwaService {
     const everySixHours$ = interval(6 * 60 * 60 * 1000);
     const everySixHoursOnceAppIsStable$ = concat(appIsStable$, everySixHours$);
 
-    everySixHoursOnceAppIsStable$.subscribe(() => {
-      this.swUpdate.checkForUpdate();
-    });
+    everySixHoursOnceAppIsStable$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.swUpdate.checkForUpdate();
+      });
 
     // Handle version updates
     this.swUpdate.versionUpdates
       .pipe(
         filter((evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY'),
-        map(evt => ({
-          type: 'UPDATE_AVAILABLE',
-          current: evt.currentVersion,
-          available: evt.latestVersion,
-        }))
+        takeUntil(this.destroy$)
       )
       .subscribe(async evt => {
         const accepted = await this.modal.openConfirm(
@@ -119,5 +118,10 @@ export class PwaService {
   private isIOSDevice(): boolean {
     const userAgent = window.navigator.userAgent.toLowerCase();
     return /iphone|ipad|ipod/.test(userAgent);
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

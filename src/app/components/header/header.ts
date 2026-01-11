@@ -133,12 +133,8 @@ export class Header {
   }
 
   goBack() {
-    // Preserve drawer state when navigating back to landing
-    if (this.backRoute === '/') {
-      this.router.navigate([this.backRoute], { queryParams: { drawer: 'open' } });
-    } else {
-      this.router.navigate([this.backRoute]);
-    }
+    // Navigate back without drawer query params
+    this.router.navigate([this.backRoute]);
   }
 
   private showFeedback(message: string, type: 'success' | 'error' | 'warning') {

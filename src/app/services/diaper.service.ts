@@ -3,15 +3,26 @@ import { signal, computed, effect } from '@angular/core';
 import { Diaper, DiaperSize, DiaperBrand, DiaperStatus } from '../models/diaper.model';
 import { UserScopedStorageService } from './user-scoped-storage.service';
 
+export interface DiaperChange {
+  id: string;
+  childId: string;
+  diaperId?: string;
+  consumedFromStock: boolean;
+  timestamp: string; // ISO
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class DiaperService {
   private storageKey = 'diapers_by_child';
+  private changeStorageKey = 'diaper_changes';
   private diapers = signal<Diaper[]>([]);
+  private diaperChanges = signal<DiaperChange[]>([]);
   private scopedStorage = inject(UserScopedStorageService);
   
   allDiapers = computed(() => this.diapers());
+  allDiaperChanges = computed(() => this.diaperChanges());
 
   constructor() {
     this.loadFromStorage();
@@ -23,6 +34,10 @@ export class DiaperService {
     effect(() => {
       const data = this.diapers();
       this.scopedStorage.setItem(this.storageKey, JSON.stringify(data));
+    });
+    effect(() => {
+      const changes = this.diaperChanges();
+      this.scopedStorage.setItem(this.changeStorageKey, JSON.stringify(changes));
     });
   }
 
@@ -39,6 +54,21 @@ export class DiaperService {
       this.diapers.set(normalized);
     } catch (err) {
       // Load failed
+    }
+
+    // Load changes
+    try {
+      const storedChanges = this.scopedStorage.getItem(this.changeStorageKey);
+      if (storedChanges) {
+        const parsedChanges = JSON.parse(storedChanges) as DiaperChange[];
+        const normalizedChanges = parsedChanges.map(c => ({
+          ...c,
+          timestamp: typeof c.timestamp === 'string' ? c.timestamp : new Date(c.timestamp).toISOString()
+        }));
+        this.diaperChanges.set(normalizedChanges);
+      }
+    } catch (err) {
+      // ignore load errors for changes
     }
   }
 
@@ -119,6 +149,25 @@ export class DiaperService {
     }));
   }
 
+  logDiaperChange(childId: string, diaperId: string | undefined, consumedFromStock: boolean) {
+    const entry: DiaperChange = {
+      id: `diaper-change-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      childId,
+      diaperId,
+      consumedFromStock,
+      timestamp: new Date().toISOString()
+    };
+    this.diaperChanges.update(list => [entry, ...list].slice(0, 200));
+  }
+
+  getChangesByChild(childId: string) {
+    return computed(() =>
+      this.diaperChanges()
+        .filter(c => c.childId === childId)
+        .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+    );
+  }
+
   removeChildFromDiaper(id: string, childId: string) {
     this.diapers.update(current => current.map(d => d.id === id ? { ...d, usedBy: (d.usedBy || []).filter(cid => cid !== childId), lastModified: new Date().toISOString() } : d));
   }
@@ -163,6 +212,26 @@ export class DiaperService {
   // Update stock after changing diaper
   updateStock(id: string, newCount: number) {
     this.updateDiaper(id, { stockCount: newCount });
+  }
+
+  // Calculate cost per diaper
+  getCostPerDiaper(diaper: Diaper): number | null {
+    if (!diaper.price || diaper.stockCount <= 0) return null;
+    return diaper.price / diaper.stockCount;
+  }
+
+  // Calculate daily cost
+  getDailyCost(diaper: Diaper): number | null {
+    const costPerDiaper = this.getCostPerDiaper(diaper);
+    if (costPerDiaper === null) return null;
+    return costPerDiaper * diaper.avgDailyUsage;
+  }
+
+  // Calculate monthly cost estimate
+  getMonthlyCost(diaper: Diaper): number | null {
+    const dailyCost = this.getDailyCost(diaper);
+    if (dailyCost === null) return null;
+    return dailyCost * 30;
   }
 
   // Sync from Drive

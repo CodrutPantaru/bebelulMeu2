@@ -201,4 +201,26 @@ export class ExportPdfComponent implements OnInit {
       time: this.exportService.formatTime(date)
     };
   }
+
+  getBrandLabel(brand: string): string {
+    const brands: Record<string, string> = {
+      'pampers': 'Pampers',
+      'pampers-premium': 'Pampers Premium',
+      'huggies': 'Huggies',
+      'libero': 'Libero',
+      'other': 'Alt brand'
+    };
+    return brands[brand] || brand;
+  }
+
+  getSizeLabel(size: string): string {
+    const sizes: Record<string, string> = {
+      'newborn': 'Newborn',
+      'small': 'Small',
+      'medium': 'Medium',
+      'large': 'Large',
+      'xlarge': 'XLarge'
+    };
+    return sizes[size] || size;
+  }
 }

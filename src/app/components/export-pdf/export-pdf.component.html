@@ -360,11 +360,43 @@
           </div>
         }
 
+        <!-- Diapers Section -->
+        @if (data.diapers.length) {
+          <div class="section-card page-break">
+            <div class="section-head tone-blue">
+              <div class="section-title">👶 Scutece</div>
+              <div class="section-meta">{{ data.diapers.length }} loturi folosite</div>
+            </div>
+
+            <!-- Diapers Table -->
+            <div class="table-wrap">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th>Brand & Mărime</th>
+                    <th class="text-right">Stoc</th>
+                    <th class="text-right">Consum/zi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let diaper of data.diapers; trackBy: trackById">
+                    <td class="font-bold">
+                      {{ getBrandLabel(diaper.brand) }} • {{ getSizeLabel(diaper.size) }}
+                    </td>
+                    <td class="text-right font-black">{{ diaper.stockCount }}</td>
+                    <td class="text-right font-bold">{{ diaper.avgDailyUsage }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+
         <!-- Footer -->
         <div class="mt-12 pt-8 border-t-4 border-slate-300 text-center text-xs text-slate-600 font-bold">
           <p>Generat de Bebelul Meu | {{ getTodayDate() }}</p>
           <p class="mt-1 text-slate-500 font-semibold">Raport generat la {{ exportService.formatDate(generatedAt) }} • {{ exportService.formatTime(generatedAt) }}</p>
-          <p class="mt-2 text-slate-500">Acest raport este doar informativ. Consultați pediatrul pentru diagnostic și recomandări medicale.</p>
+          <p class="mt-2 text-slate-500">Acest raport este doar informativ. Consultați pediatrul pentru diagnosis și recomandări medicale.</p>
         </div>
       </div>
     }

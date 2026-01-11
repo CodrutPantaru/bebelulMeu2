@@ -226,8 +226,8 @@
                    (input)="onFormChange('stockCount', $any($event.target).value)"
                    min="0"
                    placeholder="Ex: 120"
-                   appSelectOnFocus
-                   class="input font-bold text-lg">
+                   class="input font-bold text-lg"
+                   appSelectOnFocus>
           </div>
 
           <!-- Average Daily Usage -->
@@ -243,12 +243,13 @@
                    appSelectOnFocus>
           </div>
 
+
           <!-- Notes -->
           <div>
             <label class="form-label">Note (opțional)</label>
             <textarea [value]="form().notes"
                       (input)="onFormChange('notes', $any($event.target).value)"
-                      placeholder="Ex: loc de cumpărare, preț, preferințe"
+                      placeholder="Ex: loc de cumpărare, preferințe"
                       class="input font-bold resize-none"
                       rows="2"></textarea>
           </div>

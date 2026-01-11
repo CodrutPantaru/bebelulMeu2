@@ -5,10 +5,12 @@ import { SleepService } from './sleep.service';
 import { FeedingService } from './feeding.service';
 import { VaccineService } from './vaccine.service';
 import { TreatmentService } from './treatment.service';
+import { DiaperService } from './diaper.service';
 import { Measurement } from '../models/measurement.model';
 import { SleepEntry } from '../models/sleep.model';
 import { FeedingEntry } from '../models/feeding.model';
 import { Treatment, TreatmentDose } from '../models/treatment.model';
+import { Diaper } from '../models/diaper.model';
 import { UserScopedStorageService } from './user-scoped-storage.service';
 
 export interface ExportData {
@@ -20,6 +22,7 @@ export interface ExportData {
   vaccinations: any[];
   treatments: Treatment[];
   treatmentDoses: TreatmentDose[];
+  diapers: Diaper[];
   stats: ExportStats;
 }
 
@@ -30,6 +33,9 @@ export interface ExportStats {
   avgSleepPerNight: number;
   totalFeedingSessions: number;
   avgFeedingVolume: number;
+  totalDiaperCost: number;
+  avgDailyCost: number;
+  estimatedMonthlyCost: number;
 }
 
 const VACCINE_SCHEDULE: Record<string, { name: string; ageInMonths: number }> = {
@@ -53,6 +59,7 @@ export class ExportService {
   private feedingService = inject(FeedingService);
   private vaccineService = inject(VaccineService);
   private treatmentService = inject(TreatmentService);
+  private diaperService = inject(DiaperService);
   private scopedStorage = inject(UserScopedStorageService);
 
   /**
@@ -144,8 +151,14 @@ export class ExportService {
       };
     }).sort((a, b) => b.scheduledDate.getTime() - a.scheduledDate.getTime());
 
+    // Get diapers data for child
+    const allDiapers = this.diaperService.allDiapers();
+    const diapers = allDiapers.filter((d: Diaper) => 
+      d.usedBy && d.usedBy.includes(childId)
+    );
+
     // Calculate stats
-    const stats = this.calculateStats(measurements, sleepEntries, feedingEntries);
+    const stats = this.calculateStats(measurements, sleepEntries, feedingEntries, diapers);
 
     return {
       child,
@@ -156,6 +169,7 @@ export class ExportService {
       vaccinations,
       treatments,
       treatmentDoses,
+      diapers,
       stats
     };
   }
@@ -190,7 +204,8 @@ export class ExportService {
   private calculateStats(
     measurements: Measurement[],
     sleepEntries: SleepEntry[],
-    feedingEntries: FeedingEntry[]
+    feedingEntries: FeedingEntry[],
+    diapers: Diaper[]
   ): ExportStats {
     // Weight gain (store in grams/day for display clarity)
     let avgWeightGain: number | null = null;
@@ -245,13 +260,35 @@ export class ExportService {
     });
     const avgFeedingVolume = feedingEntries.length > 0 ? totalVolume / feedingEntries.length : 0;
 
+    // Diaper cost stats
+    let totalDiaperCost = 0;
+    let totalDailyUsage = 0;
+    let countWithPrice = 0;
+
+    diapers.forEach((d: Diaper) => {
+      if (d.price && d.price > 0) {
+        totalDiaperCost += d.price;
+        countWithPrice++;
+      }
+      totalDailyUsage += d.avgDailyUsage;
+    });
+
+    const avgDailyCost = diapers.length > 0 && totalDailyUsage > 0
+      ? (totalDiaperCost / diapers.length) * (totalDailyUsage / diapers.length) / (diapers.reduce((sum, d) => sum + d.stockCount, 0) / diapers.length)
+      : 0;
+    
+    const estimatedMonthlyCost = avgDailyCost * 30;
+
     return {
       totalMeasurements: measurements.length,
       avgWeightGain,
       totalSleepHours: Math.round(totalSleepHours * 100) / 100,
       avgSleepPerNight: Math.round(avgSleepPerNight * 100) / 100,
       totalFeedingSessions,
-      avgFeedingVolume: Math.round(avgFeedingVolume * 100) / 100
+      avgFeedingVolume: Math.round(avgFeedingVolume * 100) / 100,
+      totalDiaperCost: Math.round(totalDiaperCost * 100) / 100,
+      avgDailyCost: Math.round(avgDailyCost * 100) / 100,
+      estimatedMonthlyCost: Math.round(estimatedMonthlyCost * 100) / 100
     };
   }
 

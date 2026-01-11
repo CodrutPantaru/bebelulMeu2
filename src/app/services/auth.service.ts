@@ -1,14 +1,15 @@
-import { Injectable, signal, computed, inject } from '@angular/core';
+import { Injectable, signal, computed, inject, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { SupabaseService } from './supabase.service';
 import { StorageService } from './storage.service';
 import { Session } from '@supabase/supabase-js';
 
 @Injectable({ providedIn: 'root' })
-export class AuthService {
+export class AuthService implements OnDestroy {
   private supabase = inject(SupabaseService).getClient();
   private router = inject(Router);
   private storage = inject(StorageService);
+  private visibilityChangeListener: (() => void) | null = null;
 
   session = signal<Session | null>(null);
   loading = signal<boolean>(true);
@@ -102,11 +103,18 @@ export class AuthService {
 
     // Refresh session when page becomes visible again
     if (typeof window !== 'undefined') {
-      document.addEventListener('visibilitychange', () => {
+      this.visibilityChangeListener = () => {
         if (!document.hidden && this.session()) {
           this.refreshSession().catch(() => {});
         }
-      });
+      };
+      document.addEventListener('visibilitychange', this.visibilityChangeListener);
+    }
+  }
+
+  ngOnDestroy() {
+    if (this.visibilityChangeListener) {
+      document.removeEventListener('visibilitychange', this.visibilityChangeListener);
     }
   }
 

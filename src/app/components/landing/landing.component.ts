@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, signal, computed, OnInit, HostListener, effect } from "@angular/core";
+import { Component, inject, signal, computed, OnInit, OnDestroy, HostListener, effect } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterModule, ActivatedRoute, NavigationEnd } from "@angular/router";
 import { Location } from "@angular/common";
@@ -25,7 +25,7 @@ import { DemoDataService } from "../../services/demo-data.service";
 import { PushNotificationService } from "../../services/push-notification.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
-import { filter } from "rxjs";
+import { filter, Subject, takeUntil } from "rxjs";
 import { SelectOnFocusDirective } from "../../directives/select-on-focus.directive";
 
 @Component({
@@ -35,7 +35,7 @@ import { SelectOnFocusDirective } from "../../directives/select-on-focus.directi
   templateUrl: './landing.html',
   styleUrls: ['./landing.css']
 })
-export class LandingComponent implements OnInit {
+export class LandingComponent implements OnInit, OnDestroy {
   private storage = inject(StorageService);
   private supabase = inject(SupabaseService).getClient();
   private diversificareService = inject(DiversificareService);
@@ -49,6 +49,10 @@ export class LandingComponent implements OnInit {
   private feedingService = inject(FeedingService);
   private sleepService = inject(SleepService);
   private developmentService = inject(DevelopmentService);
+  private medicationNotificationCheckInterval: any;
+  private visibilityChangeListener: (() => void) | null = null;
+  private clockInterval: any;
+  private destroy$ = new Subject<void>();
   private treatmentService = inject(TreatmentService);
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
@@ -120,6 +124,9 @@ export class LandingComponent implements OnInit {
     const id = this.selectedChildIdOrActive();
     return id ? this.storage.getChild(id) ?? null : null;
   });
+
+  // UI animation state
+  animateSelectedChild = signal(false);
 
   childForDelete = computed(() => {
     return this.selectedChild() ?? this.storage.getActiveChild() ?? null;
@@ -934,21 +941,16 @@ export class LandingComponent implements OnInit {
     const activeChild = this.storage.activeChildId();
     if (activeChild) {
       this.selectedChildId.set(activeChild);
+    } else {
+      const children = this.storage.children();
+      if (children.length > 0) {
+        const firstId = children[0].id;
+        this.selectedChildId.set(firstId);
+        this.storage.setActiveChild(firstId);
+      }
     }
     
-    // Check if drawer should be open from query params
-    this.route.queryParams.subscribe(params => {
-      if (params['drawer'] === 'open' && activeChild) {
-        this.showChildDrawer.set(true);
-        // Clean up query params after opening
-        this.router.navigate([], {
-          relativeTo: this.route,
-          queryParams: {},
-          queryParamsHandling: 'merge',
-          replaceUrl: true
-        });
-      }
-    });
+    // Removed drawer logic: no queryParam-driven drawer opening
     
     // Load useful numbers
     this.usefulNumbers.set(this.storage.getUsefulNumbers());
@@ -963,7 +965,8 @@ export class LandingComponent implements OnInit {
     this.restoreBreastfeedingTimer();
 
     // Handle visibility changes (app goes to background/foreground)
-    document.addEventListener('visibilitychange', () => this.handleVisibilityChange());
+    this.visibilityChangeListener = () => this.handleVisibilityChange();
+    document.addEventListener('visibilitychange', this.visibilityChangeListener);
 
     // Check notification permission status at startup
     this.checkNotificationPermission();
@@ -978,7 +981,7 @@ export class LandingComponent implements OnInit {
     this.pushNotification.initialize().catch(() => {});
 
     // Start real-time clock for medication countdown
-    setInterval(() => {
+    this.clockInterval = setInterval(() => {
       this.currentTime.set(new Date());
     }, 1000);
 
@@ -1007,9 +1010,25 @@ export class LandingComponent implements OnInit {
   }
 
   ngOnDestroy() {
-   setTimeout(() => {
-     document.body.style.overflow = 'auto';
-   }, 100);
+    this.destroy$.next();
+    this.destroy$.complete();
+    
+    // Clean up event listeners
+    if (this.visibilityChangeListener) {
+      document.removeEventListener('visibilitychange', this.visibilityChangeListener);
+    }
+    
+    // Clean up intervals
+    if (this.clockInterval) {
+      clearInterval(this.clockInterval);
+    }
+    if (this.medicationNotificationCheckInterval) {
+      clearInterval(this.medicationNotificationCheckInterval);
+    }
+    
+    setTimeout(() => {
+      document.body.style.overflow = 'auto';
+    }, 100);
   }
 
   initializeDemo(): void {
@@ -1020,16 +1039,13 @@ export class LandingComponent implements OnInit {
   }
 
   selectChild(childId: string) {
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { drawer: 'open' },
-      queryParamsHandling: 'merge',
-      replaceUrl: true
-    }).then(() => {
-      this.selectedChildId.set(childId);
-      this.storage.setActiveChild(childId);
-      this.showChildDrawer.set(true);
-    });
+    const prevId = this.selectedChildIdOrActive();
+    this.selectedChildId.set(childId);
+    this.storage.setActiveChild(childId);
+    if (prevId !== childId) {
+      this.animateSelectedChild.set(true);
+      setTimeout(() => this.animateSelectedChild.set(false), 350);
+    }
   }
 
   // Use the active diaper lot for the child and decrement stock by 1
@@ -1187,6 +1203,11 @@ export class LandingComponent implements OnInit {
       this.babySex = 'male';
       this.modal.closeAddChild();
       // No automatic redirect - user stays on landing page to choose action
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch {
+        window.scrollTo(0, 0);
+      }
     }
   }
 
@@ -1212,11 +1233,28 @@ export class LandingComponent implements OnInit {
     this.modal.closeDeleteChild();
     this.showChildDrawer.set(false);
     this.childPendingDelete.set(null);
+
+    // Smoothly scroll to top after delete for better UX
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      // Fallback for environments without smooth behavior support
+      window.scrollTo(0, 0);
+    }
   }
 
   cancelDelete() {
     this.childPendingDelete.set(null);
     this.modal.closeDeleteChild();
+  }
+
+  handleCloseAddChild() {
+    this.modal.closeAddChild();
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
   }
 
   closeChildDrawer() {
@@ -1275,7 +1313,7 @@ export class LandingComponent implements OnInit {
   }
 
   selectChildAndNavigate() {
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/timeline'], { queryParams: { drawer: 'open' } });
@@ -1290,7 +1328,7 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/measurements' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/measurements'], { queryParams: { drawer: 'open' } });
@@ -1305,7 +1343,7 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/diversificare' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/diversificare'], { queryParams: { drawer: 'open' } });
@@ -1320,7 +1358,7 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/teething' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/teething'], { queryParams: { drawer: 'open' } });
@@ -1335,21 +1373,21 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/feeding' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/feeding'], { queryParams: { drawer: 'open' } });
   }
 
   navigateToSleeping() {
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/sleeping'], { queryParams: { drawer: 'open' } });
   }
 
   navigateToTreatments() {
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/treatments'], { queryParams: { drawer: 'open' } });
@@ -1387,7 +1425,7 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/development' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/development'], { queryParams: { drawer: 'open' } });
@@ -1402,10 +1440,27 @@ export class LandingComponent implements OnInit {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/export-pdf' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/export-pdf'], { queryParams: { childId, drawer: 'open' } });
+  }
+
+  navigateEnsuringActiveChild(route: string, event?: Event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    let childId = this.selectedChildId();
+    const children = this.storage.children();
+    if (!childId && children.length > 0) {
+      childId = children[0].id;
+      this.selectedChildId.set(childId);
+    }
+    if (childId) {
+      this.storage.setActiveChild(childId);
+    }
+    this.router.navigate([route]);
   }
 
   handleProNav(event: Event, route: string) {
