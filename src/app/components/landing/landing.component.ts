@@ -124,6 +124,9 @@ export class LandingComponent implements OnInit, OnDestroy {
     return id ? this.storage.getChild(id) ?? null : null;
   });
 
+  // UI animation state
+  animateSelectedChild = signal(false);
+
   childForDelete = computed(() => {
     return this.selectedChild() ?? this.storage.getActiveChild() ?? null;
   });
@@ -1035,8 +1038,13 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   selectChild(childId: string) {
+    const prevId = this.selectedChildIdOrActive();
     this.selectedChildId.set(childId);
     this.storage.setActiveChild(childId);
+    if (prevId !== childId) {
+      this.animateSelectedChild.set(true);
+      setTimeout(() => this.animateSelectedChild.set(false), 350);
+    }
   }
 
   // Use the active diaper lot for the child and decrement stock by 1
@@ -1194,6 +1202,11 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.babySex = 'male';
       this.modal.closeAddChild();
       // No automatic redirect - user stays on landing page to choose action
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch {
+        window.scrollTo(0, 0);
+      }
     }
   }
 
@@ -1232,6 +1245,15 @@ export class LandingComponent implements OnInit, OnDestroy {
   cancelDelete() {
     this.childPendingDelete.set(null);
     this.modal.closeDeleteChild();
+  }
+
+  handleCloseAddChild() {
+    this.modal.closeAddChild();
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
   }
 
   closeChildDrawer() {

@@ -398,7 +398,7 @@
       <div class="flex items-center justify-between gap-4">
         <!-- Selected child on the left: larger circle -->
         @if (selectedChild()) {
-        <button (click)="selectChild(selectedChild()!.id)" class="flex-shrink-0 flex flex-col items-center gap-2">
+        <button (click)="selectChild(selectedChild()!.id)" class="flex-shrink-0 flex flex-col items-center gap-2" [class.child-avatar-swap]="animateSelectedChild()">
           <div [class]="'w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center text-2xl md:text-3xl font-black shadow-lg transition-all ' +
                           (selectedChild()!.sex === 'male'
                             ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-300'
@@ -417,7 +417,7 @@
             <div class="flex items-center gap-3">
               @for (child of children; track child.id) {
               @if (selectedChild()?.id !== child.id) {
-              <button (click)="selectChild(child.id)" class="flex-shrink-0 flex flex-col items-center gap-1.5">
+              <button (click)="selectChild(child.id)" class="flex-shrink-0 flex flex-col items-center gap-1.5" [class.child-avatar-swap]="animateSelectedChild()">
                 <div [class]="'w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center text-base md:text-lg font-black shadow-md transition-all ' +
                                 (child.sex === 'male'
                                   ? 'bg-gradient-to-br from-blue-200 to-blue-300 text-blue-900 hover:from-blue-300 hover:to-blue-400'
@@ -444,7 +444,7 @@
     </section>
 
     <!-- Child Info Card: Birth Date + Edit -->
-    <section *ngIf="selectedChild()" class="mb-6">
+    <section *ngIf="selectedChild()" class="mb-6" [class.child-swap]="animateSelectedChild()">
       <div [class]="'rounded-2xl p-4 border-2 shadow-md transition-all ' + 
                     (selectedChild()!.sex === 'male'
                       ? 'bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200'
@@ -500,7 +500,7 @@
     </section>
 
     <!-- Quick Actions (Top) -->
-    <section *ngIf="selectedChild()" class="mb-8 mt-2 md:mt-4">
+    <section *ngIf="selectedChild()" class="mb-8 mt-2 md:mt-4" [class.child-swap]="animateSelectedChild()">
       <div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
         <div class="flex items-center gap-3">
           <span class="section-dot"></span>
@@ -1058,7 +1058,7 @@
   <app-modal-layout *ngIf="modal.modalState().addChild"
     [title]="hasChildren ? 'Adaugă alt copil' : 'Adaugă copilul tău'" icon="👶" theme="blue" [showFooter]="true"
     [showSaveButton]="true" saveLabel="Salvează" closeLabel="Anulează" [isSaveDisabled]="!isAddChildFormValid()"
-    [maxWidth]="'max-w-md'" (close)="modal.closeAddChild()" (save)="startJourney()">
+    [maxWidth]="'max-w-md'" (close)="handleCloseAddChild()" (save)="startJourney()">
 
     <div content class="space-y-5">
       <div *ngIf="isDemo">

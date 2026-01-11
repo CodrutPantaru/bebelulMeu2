@@ -251,3 +251,37 @@ body { background-color: #f8fafc }
 @media (max-width: 640px) {
     .btn { width: 100%; }
 }
+
+/* Selected child swap animation */
+.child-swap {
+    animation: childSwap 300ms ease both;
+}
+
+@keyframes childSwap {
+    0% {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Child avatar selection animation */
+.child-avatar-swap {
+    animation: childAvatarSwap 220ms ease-out both;
+}
+
+@keyframes childAvatarSwap {
+    0% {
+        opacity: 0;
+        transform: scale(0.94);
+        filter: saturate(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: saturate(1);
+    }
+}
