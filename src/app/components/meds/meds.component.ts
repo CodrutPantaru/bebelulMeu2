@@ -43,7 +43,13 @@ export class MedsComponent implements OnInit {
   private toast = inject(ToastService);
 
   ngOnInit() {
-    this.storage.setActiveChild(null);
+    const active = this.storage.activeChildId();
+    if (!active) {
+      const children = this.storage.children();
+      if (children.length > 0) {
+        this.storage.setActiveChild(children[0].id);
+      }
+    }
   }
 
   private readonly defaultForm: FormState = {

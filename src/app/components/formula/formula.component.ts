@@ -33,7 +33,13 @@ export class FormulaComponent implements OnInit {
   private readonly statusLow = 7;
 
   ngOnInit() {
-    this.storageService.setActiveChild(null);
+    const active = this.storageService.activeChildId();
+    if (!active) {
+      const children = this.storageService.children();
+      if (children.length > 0) {
+        this.storageService.setActiveChild(children[0].id);
+      }
+    }
   }
 
   formulas = computed(() => this.formulaService.allFormula());

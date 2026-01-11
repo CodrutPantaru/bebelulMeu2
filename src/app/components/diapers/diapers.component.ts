@@ -35,7 +35,13 @@ export class DiapersComponent implements OnInit {
   diaperServiceRef = this.diaperService;
 
   ngOnInit() {
-    this.storageService.setActiveChild(null);
+    const active = this.storageService.activeChildId();
+    if (!active) {
+      const children = this.storageService.children();
+      if (children.length > 0) {
+        this.storageService.setActiveChild(children[0].id);
+      }
+    }
   }
 
   children = computed(() => this.storageService.children());

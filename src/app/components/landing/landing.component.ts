@@ -937,23 +937,16 @@ export class LandingComponent implements OnInit, OnDestroy {
     const activeChild = this.storage.activeChildId();
     if (activeChild) {
       this.selectedChildId.set(activeChild);
+    } else {
+      const children = this.storage.children();
+      if (children.length > 0) {
+        const firstId = children[0].id;
+        this.selectedChildId.set(firstId);
+        this.storage.setActiveChild(firstId);
+      }
     }
     
-    // Check if drawer should be open from query params
-    this.route.queryParams
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(params => {
-        if (params['drawer'] === 'open' && activeChild) {
-          this.showChildDrawer.set(true);
-          // Clean up query params after opening
-          this.router.navigate([], {
-            relativeTo: this.route,
-            queryParams: {},
-            queryParamsHandling: 'merge',
-            replaceUrl: true
-          });
-        }
-      });
+    // Removed drawer logic: no queryParam-driven drawer opening
     
     // Load useful numbers
     this.usefulNumbers.set(this.storage.getUsefulNumbers());
@@ -1042,16 +1035,8 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   selectChild(childId: string) {
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { drawer: 'open' },
-      queryParamsHandling: 'merge',
-      replaceUrl: true
-    }).then(() => {
-      this.selectedChildId.set(childId);
-      this.storage.setActiveChild(childId);
-      this.showChildDrawer.set(true);
-    });
+    this.selectedChildId.set(childId);
+    this.storage.setActiveChild(childId);
   }
 
   // Use the active diaper lot for the child and decrement stock by 1
@@ -1234,6 +1219,14 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.modal.closeDeleteChild();
     this.showChildDrawer.set(false);
     this.childPendingDelete.set(null);
+
+    // Smoothly scroll to top after delete for better UX
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      // Fallback for environments without smooth behavior support
+      window.scrollTo(0, 0);
+    }
   }
 
   cancelDelete() {
@@ -1342,7 +1335,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/teething' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/teething'], { queryParams: { drawer: 'open' } });
@@ -1357,21 +1350,21 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/feeding' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/feeding'], { queryParams: { drawer: 'open' } });
   }
 
   navigateToSleeping() {
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/sleeping'], { queryParams: { drawer: 'open' } });
   }
 
   navigateToTreatments() {
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/treatments'], { queryParams: { drawer: 'open' } });
@@ -1409,7 +1402,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/development' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/development'], { queryParams: { drawer: 'open' } });
@@ -1424,10 +1417,27 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/export-pdf' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/export-pdf'], { queryParams: { childId, drawer: 'open' } });
+  }
+
+  navigateEnsuringActiveChild(route: string, event?: Event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    let childId = this.selectedChildId();
+    const children = this.storage.children();
+    if (!childId && children.length > 0) {
+      childId = children[0].id;
+      this.selectedChildId.set(childId);
+    }
+    if (childId) {
+      this.storage.setActiveChild(childId);
+    }
+    this.router.navigate([route]);
   }
 
   handleProNav(event: Event, route: string) {
