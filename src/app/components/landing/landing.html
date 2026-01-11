@@ -387,9 +387,9 @@
   </div>
 </app-modal-layout>
 
-<div class="min-h-screen landing-bg font-sans pb-28 relative overflow-hidden">
-  <div class="landing-ambient glow-one"></div>
-  <div class="landing-ambient glow-two"></div>
+<div [ngClass]="selectedChild()?.sex === 'female' ? 'landing-bg-girl' : 'landing-bg'" class="min-h-screen font-sans pb-28 relative overflow-hidden">
+  <div [ngClass]="selectedChild()?.sex === 'female' ? 'glow-one-girl' : 'glow-one'" class="landing-ambient"></div>
+  <div [ngClass]="selectedChild()?.sex === 'female' ? 'glow-two-girl' : 'glow-two'" class="landing-ambient"></div>
 
   <div class="max-w-6xl mx-auto px-6 pt-6 pb-10 relative z-10">
 
@@ -399,15 +399,26 @@
       <div class="flex items-center justify-between gap-4">
         <!-- Selected child on the left: larger circle -->
         @if (selectedChild()) {
-        <button (click)="selectChild(selectedChild()!.id)" class="flex-shrink-0 flex flex-col items-center gap-2" [class.child-avatar-swap]="animateSelectedChild()">
-          <div [class]="'w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center text-2xl md:text-3xl font-black shadow-lg transition-all ' +
-                          (selectedChild()!.sex === 'male'
-                            ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-300'
-                            : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white ring-4 ring-pink-300')">
-            {{ (selectedChild()!.name || '?')[0]?.toUpperCase() }}
-          </div>
+        <div class="flex-shrink-0 flex flex-col items-center gap-2 relative" [class.child-avatar-swap]="animateSelectedChild()">
+          <button (click)="selectChild(selectedChild()!.id)" class="w-full flex flex-col items-center gap-2">
+            <div [class]="'w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center text-2xl md:text-3xl font-black shadow-lg transition-all ' +
+                            (selectedChild()!.sex === 'male'
+                              ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-300'
+                              : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white ring-4 ring-pink-300')">
+              {{ (selectedChild()!.name || '?')[0]?.toUpperCase() }}
+            </div>
+          </button>
+          <!-- Sleep indicator for selected child -->
+          <button (click)="toggleChildSleeping(selectedChild()!.id, $event)"
+            [class]="'absolute -bottom-1 -right-1 w-8 h-8 rounded-full flex items-center justify-center text-xl font-bold transition-all ' +
+                      (isChildSleeping(selectedChild()!.id)
+                        ? 'bg-indigo-500 text-white ring-2 ring-indigo-300 shadow-lg'
+                        : 'bg-white text-slate-400 ring-2 ring-slate-200 shadow-md hover:ring-indigo-300 hover:text-indigo-500')"
+            title="Copiland doarme">
+            😴
+          </button>
           <span class="text-xs md:text-sm font-black text-slate-800 truncate max-w-28 md:max-w-32">{{ selectedChild()!.name }}</span>
-        </button>
+        </div>
         } @else {
         <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-slate-200"></div>
         }
@@ -418,15 +429,26 @@
             <div class="flex items-center gap-3">
               @for (child of children; track child.id) {
               @if (selectedChild()?.id !== child.id) {
-              <button (click)="selectChild(child.id)" class="flex-shrink-0 flex flex-col items-center gap-1.5" [class.child-avatar-swap]="animateSelectedChild()">
-                <div [class]="'w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center text-base md:text-lg font-black shadow-md transition-all ' +
-                                (child.sex === 'male'
-                                  ? 'bg-gradient-to-br from-blue-200 to-blue-300 text-blue-900 hover:from-blue-300 hover:to-blue-400'
-                                  : 'bg-gradient-to-br from-pink-200 to-pink-300 text-pink-900 hover:from-pink-300 hover:to-pink-400')">
-                  {{ (child.name || '?')[0]?.toUpperCase() }}
-                </div>
-                <span class="text-[10px] md:text-xs font-black text-slate-700 truncate max-w-16 md:max-w-20">{{ child.name }}</span>
-              </button>
+              <div class="flex-shrink-0 flex flex-col items-center gap-1.5 relative" [class.child-avatar-swap]="animateSelectedChild()">
+                <button (click)="selectChild(child.id)" class="w-full flex flex-col items-center gap-1.5">
+                  <div [class]="'w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center text-base md:text-lg font-black shadow-md transition-all ' +
+                                  (child.sex === 'male'
+                                    ? 'bg-gradient-to-br from-blue-200 to-blue-300 text-blue-900 hover:from-blue-300 hover:to-blue-400'
+                                    : 'bg-gradient-to-br from-pink-200 to-pink-300 text-pink-900 hover:from-pink-300 hover:to-pink-400')">
+                    {{ (child.name || '?')[0]?.toUpperCase() }}
+                  </div>
+                  <span class="text-[10px] md:text-xs font-black text-slate-700 truncate max-w-16 md:max-w-20">{{ child.name }}</span>
+                </button>
+                <!-- Sleep indicator for unselected child -->
+                <button (click)="toggleChildSleeping(child.id, $event)"
+                  [class]="'absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold transition-all ' +
+                            (isChildSleeping(child.id)
+                              ? 'bg-indigo-500 text-white ring-1.5 ring-indigo-300 shadow-md'
+                              : 'bg-white text-slate-300 ring-1 ring-slate-200 shadow-sm hover:ring-indigo-300 hover:text-indigo-500')"
+                  title="Copiland doarme">
+                  😴
+                </button>
+              </div>
               }
               }
             </div>
@@ -434,7 +456,7 @@
 
           <!-- Add Child Button (fixed on the right) -->
           <button (click)="modal.openAddChild()" class="flex-shrink-0 flex flex-col items-center gap-1.5 ml-auto">
-            <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 text-white flex items-center justify-center text-base md:text-lg font-black shadow-md hover:from-emerald-600 hover:to-emerald-700 transition-all">
+            <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-transparent text-emerald-600 flex items-center justify-center text-base md:text-lg font-black shadow-sm hover:shadow-md hover:text-emerald-700 transition-all add-child-btn-gradient">
               +
             </div>
             <span class="text-[10px] md:text-xs font-black text-emerald-700 truncate">Adaugă</span>

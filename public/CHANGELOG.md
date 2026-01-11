@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.2] - 2026-01-11
+
+### Ce s-a îmbunătățit
+- Interfață mai plăcută: iconițe SVG și culori mai clare pentru instrumente
+- Aplicația ține minte copilul selectat; dacă nu e selectat, se alege automat primul
+- Acces rapid la Vaccinări, Măsurători și Diversificare imediat ce intri în aplicație (unde este permis)
+- Butoane „Șterge copilul” în instrumente, cu scroll automat sus după acțiuni
+- Animații discrete la schimbarea copilului și în cercurile de selecție
+- Corecție de limbă în Configurări: „După 10 minute: ~10 ml/min pentru ambii sâni”
+- Am eliminat prețul scutecelor din formulare și costurile din PDF pentru un export mai simplu
+
 ## [1.0.0] - 2026-01-07
 
 Lansarea oficială a BebelulMeu. Tot ce ai nevoie într-o singură aplicație pentru copii.

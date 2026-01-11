@@ -236,6 +236,13 @@
 		linear-gradient(135deg, #f8fafc, #f1f5f9);
 }
 
+.landing-bg-girl {
+	background: radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.12), transparent 26%),
+		radial-gradient(circle at 80% 0%, rgba(244, 114, 182, 0.12), transparent 22%),
+		radial-gradient(circle at 60% 80%, rgba(236, 72, 153, 0.08), transparent 24%),
+		linear-gradient(135deg, #fdf2f8, #fce7f3);
+}
+
 .landing-ambient {
 	position: absolute;
 	filter: blur(60px);
@@ -252,12 +259,54 @@
 	left: -40px;
 }
 
+.glow-one-girl {
+	width: 320px;
+	height: 320px;
+	background: linear-gradient(135deg, rgba(236, 72, 153, 0.5), rgba(244, 114, 182, 0.35));
+	top: -60px;
+	left: -40px;
+}
+
 .glow-two {
 	width: 280px;
 	height: 280px;
 	background: linear-gradient(145deg, rgba(236, 72, 153, 0.32), rgba(255, 255, 255, 0.02));
 	bottom: 80px;
 	right: -40px;
+}
+
+.glow-two-girl {
+	width: 280px;
+	height: 280px;
+	background: linear-gradient(145deg, rgba(244, 114, 182, 0.4), rgba(236, 72, 153, 0.25));
+	bottom: 80px;
+	right: -40px;
+}
+
+.add-child-btn-gradient {
+	border: 2px solid;
+	background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.05));
+	border-image: none;
+	border-color: transparent;
+	position: relative;
+	overflow: hidden;
+}
+
+.add-child-btn-gradient::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 2px;
+	background: linear-gradient(135deg, #10b981, #059669);
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+}
+
+.add-child-btn-gradient:hover::before {
+	background: linear-gradient(135deg, #059669, #047857);
 }
 
 .divers-info {

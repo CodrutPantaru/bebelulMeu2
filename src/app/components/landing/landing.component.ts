@@ -127,6 +127,9 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   // UI animation state
   animateSelectedChild = signal(false);
+  
+  // Track which child is sleeping (only one at a time)
+  sleepingChildId = signal<string | null>(null);
 
   childForDelete = computed(() => {
     return this.selectedChild() ?? this.storage.getActiveChild() ?? null;
@@ -1048,6 +1051,41 @@ export class LandingComponent implements OnInit, OnDestroy {
     }
   }
 
+  toggleChildSleeping(childId: string, event: Event) {
+    event.stopPropagation(); // Prevent triggering selectChild when clicking sleep button
+    
+    // Synchronize with sleep tracking
+    if (this.sleepService.isTrackingSleep(childId)) {
+      // If tracking, stop it
+      const entry = this.sleepService.stopSleepTracking(childId);
+      if (entry) {
+        this.toast.success(`Somn înregistrat: ${Math.floor(entry.duration / 60)}h ${entry.duration % 60}m`);
+      }
+      this.sleepingChildId.set(null);
+    } else {
+      // If not tracking, start it
+      const prevSleepingId = this.sleepingChildId();
+      if (prevSleepingId && prevSleepingId !== childId) {
+        // Stop tracking for previous sleeping child
+        const entry = this.sleepService.stopSleepTracking(prevSleepingId);
+        if (entry) {
+          const prevChild = this.storage.getChild(prevSleepingId);
+          if (prevChild) {
+            this.toast.info(`${prevChild.name} s-a trezit.`);
+          }
+        }
+      }
+      this.sleepService.startSleepTracking(childId);
+      this.sleepingChildId.set(childId);
+      this.toast.success('Copilul doarme 😴');
+    }
+  }
+
+  isChildSleeping(childId: string | null): boolean {
+    // Check both signals: the badge state and the actual sleep tracking
+    return childId !== null && (this.sleepingChildId() === childId || this.sleepService.isTrackingSleep(childId));
+  }
+
   // Use the active diaper lot for the child and decrement stock by 1
   useActiveDiaper() {
     const childId = this.childForQuickDiaper();
@@ -1410,9 +1448,24 @@ export class LandingComponent implements OnInit, OnDestroy {
       if (entry) {
         this.toast.success(`Somn înregistrat: ${Math.floor(entry.duration / 60)}h ${entry.duration % 60}m`);
       }
+      // Synchronize badge state
+      this.sleepingChildId.set(null);
     } else {
       // Start tracking
+      const prevSleepingId = this.sleepingChildId();
+      if (prevSleepingId && prevSleepingId !== childId) {
+        // Stop tracking for previous sleeping child
+        const entry = this.sleepService.stopSleepTracking(prevSleepingId);
+        if (entry) {
+          const prevChild = this.storage.getChild(prevSleepingId);
+          if (prevChild) {
+            this.toast.info(`${prevChild.name} s-a trezit.`);
+          }
+        }
+      }
       this.sleepService.startSleepTracking(childId);
+      // Synchronize badge state
+      this.sleepingChildId.set(childId);
     }
   }
 

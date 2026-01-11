@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.2] - 2026-01-11
+
+### Actualizări vizibile (non-tehnice)
+- Iconițe actualizate la SVG și palete de culori mai clare pentru instrumente
+- Aplicația ține minte copilul selectat; dacă nu e niciunul, se alege automat primul
+- Acces imediat la Vaccinări, Măsurători și Diversificare la intrare (unde este permis)
+- Butoane „Șterge copilul” disponibile în instrumente, cu scroll automat sus după acțiuni
+- Animații discrete la schimbarea copilului și în cercurile de selecție
+- Corecție de limbă: „După 10 minute: ~10 ml/min pentru ambii sâni”
+- Simplificare export: am eliminat prețul scutecelor din formulare și toate costurile din PDF
+
 ## [1.0.1] - 2026-01-09
 
 ### Îmbunătățiri UX
