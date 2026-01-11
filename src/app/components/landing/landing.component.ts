@@ -1290,7 +1290,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   selectChildAndNavigate() {
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/timeline'], { queryParams: { drawer: 'open' } });
@@ -1305,7 +1305,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/measurements' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/measurements'], { queryParams: { drawer: 'open' } });
@@ -1320,7 +1320,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.router.navigate(['/upgrade'], { queryParams: { from: '/diversificare' } });
       return;
     }
-    const childId = this.selectedChildId();
+    const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/diversificare'], { queryParams: { drawer: 'open' } });
