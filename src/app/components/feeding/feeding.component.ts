@@ -155,20 +155,43 @@ export class FeedingComponent implements OnInit {
 
   chartOptions: ChartOptions = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         display: true,
-        labels: { color: '#475569', font: { size: 11, weight: 'bold' } }
+        position: 'bottom',
+        labels: { 
+          color: '#475569', 
+          font: { 
+            size: window.innerWidth < 768 ? 11 : 11, 
+            weight: 'bold' 
+          },
+          padding: window.innerWidth < 768 ? 8 : 10
+        }
+      },
+      tooltip: {
+        bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
+        titleFont: { size: window.innerWidth < 768 ? 14 : 13, weight: 'bold' },
+        padding: window.innerWidth < 768 ? 12 : 10
       }
     },
     scales: {
       y: {
         beginAtZero: true,
-        ticks: { color: '#64748b', font: { size: 11 } },
+        ticks: { 
+          color: '#64748b', 
+          font: { size: window.innerWidth < 768 ? 12 : 11 },
+          padding: window.innerWidth < 768 ? 8 : 5
+        },
         grid: { color: 'rgba(100, 116, 139, 0.12)' }
       },
       x: {
-        ticks: { color: '#64748b', font: { size: 11 } },
+        ticks: { 
+          color: '#64748b', 
+          font: { size: window.innerWidth < 768 ? 11 : 11 },
+          maxRotation: window.innerWidth < 768 ? 45 : 0,
+          minRotation: window.innerWidth < 768 ? 45 : 0
+        },
         grid: { color: 'rgba(100, 116, 139, 0.08)' }
       }
     }

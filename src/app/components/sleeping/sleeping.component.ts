@@ -98,26 +98,44 @@ export class SleepingComponent implements OnInit {
 
   chartOptions: ChartOptions<'bar'> = {
     responsive: true,
-    maintainAspectRatio: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         display: true,
+        position: 'bottom',
         labels: {
           color: '#475569',
-          font: { weight: 'bold', size: 12 },
-          padding: 15
+          font: { 
+            weight: 'bold', 
+            size: window.innerWidth < 768 ? 11 : 12 
+          },
+          padding: window.innerWidth < 768 ? 8 : 15
         }
+      },
+      tooltip: {
+        bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
+        titleFont: { size: window.innerWidth < 768 ? 14 : 13, weight: 'bold' },
+        padding: window.innerWidth < 768 ? 12 : 10
       }
     },
     scales: {
       y: {
         beginAtZero: true,
         max: 18,
-        ticks: { color: '#64748b', font: { size: 11 } },
+        ticks: { 
+          color: '#64748b', 
+          font: { size: window.innerWidth < 768 ? 12 : 11 },
+          padding: window.innerWidth < 768 ? 8 : 5
+        },
         grid: { color: 'rgba(100, 116, 139, 0.1)' }
       },
       x: {
-        ticks: { color: '#64748b', font: { size: 11 } },
+        ticks: { 
+          color: '#64748b', 
+          font: { size: window.innerWidth < 768 ? 11 : 11 },
+          maxRotation: window.innerWidth < 768 ? 45 : 0,
+          minRotation: window.innerWidth < 768 ? 45 : 0
+        },
         grid: { color: 'rgba(100, 116, 139, 0.1)' }
       }
     }

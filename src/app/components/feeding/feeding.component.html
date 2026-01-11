@@ -122,13 +122,13 @@
             <p class="title-sm">Consum zilnic</p>
           </div>
           <div class="flex items-center gap-2">
-            <button (click)="toggleFullScreenChart()" class="px-3 py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 rounded-lg font-bold text-sm transition-all active:scale-95">
-              🖥️
+            <button (click)="toggleFullScreenChart()" class="px-2 py-2 md:px-3 md:py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
+              <span class="hidden md:inline">🖥️ Full-screen</span>
+              <span class="md:hidden">🖥️</span>
             </button>
-            <span class="pill pill-emerald">Țintă: {{ dailyTarget() | number:'1.0-0' }} ml</span>
           </div>
         </div>
-        <div *ngIf="chartData().length > 0; else emptyChart">
+        <div class="relative h-[28rem] md:h-80" *ngIf="chartLabels().length > 0">
           <canvas baseChart
             [data]="{ labels: chartLabels(), datasets: chartDatasets() }"
             [options]="chartOptions"

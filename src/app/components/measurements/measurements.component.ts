@@ -124,19 +124,20 @@ export class MeasurementsComponent implements OnInit {
     ];
 
     if (measurements.length > 0) {
+      const isMobile = window.innerWidth < 768;
       datasets.unshift({
         label: this.getCategoryLabel(this.formData().type),
         data: childSeries,
         borderColor: 'rgb(59, 130, 246)',
         backgroundColor: 'rgba(59, 130, 246, 0.12)',
-        borderWidth: 3,
+        borderWidth: isMobile ? 4 : 3,
         tension: 0.35,
         fill: true,
-        pointRadius: 6,
+        pointRadius: isMobile ? 8 : 6,
         pointBackgroundColor: 'rgb(59, 130, 246)',
         pointBorderColor: '#fff',
-        pointBorderWidth: 2,
-        pointHoverRadius: 8,
+        pointBorderWidth: isMobile ? 3 : 2,
+        pointHoverRadius: isMobile ? 10 : 8,
         spanGaps: true
       });
     }
@@ -146,24 +147,43 @@ export class MeasurementsComponent implements OnInit {
 
   chartOptions: ChartOptions = {
     responsive: true,
-    maintainAspectRatio: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         display: true,
+        position: 'bottom',
         labels: {
           color: '#475569',
-          font: { weight: 'bold', size: 12 }
+          font: { weight: 'bold', size: window.innerWidth < 768 ? 11 : 12 },
+          padding: window.innerWidth < 768 ? 8 : 10,
+          boxWidth: window.innerWidth < 768 ? 30 : 40,
+          boxHeight: window.innerWidth < 768 ? 2 : 3
         }
+      },
+      tooltip: {
+        bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
+        titleFont: { size: window.innerWidth < 768 ? 14 : 13, weight: 'bold' },
+        padding: window.innerWidth < 768 ? 12 : 10
       }
     },
     scales: {
       y: {
         beginAtZero: false,
-        ticks: { color: '#64748b', font: { size: 11 } },
+        ticks: { 
+          color: '#64748b', 
+          font: { size: window.innerWidth < 768 ? 12 : 11 },
+          padding: window.innerWidth < 768 ? 8 : 5
+        },
         grid: { color: 'rgba(100, 116, 139, 0.1)' }
       },
       x: {
-        ticks: { color: '#64748b', font: { size: 11 } },
+        ticks: { 
+          color: '#64748b', 
+          font: { size: window.innerWidth < 768 ? 11 : 11 },
+          maxRotation: window.innerWidth < 768 ? 45 : 0,
+          minRotation: window.innerWidth < 768 ? 45 : 0,
+          padding: window.innerWidth < 768 ? 5 : 5
+        },
         grid: { color: 'rgba(100, 116, 139, 0.1)' }
       }
     }
