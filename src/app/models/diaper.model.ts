@@ -8,6 +8,7 @@ export interface Diaper {
   size: DiaperSize;
   brand: DiaperBrand;
   stockCount: number; // numărul de scutece rămase
+  initialStock?: number; // stocul inițial de la ultima restocare (pentru calcul consum real)
   avgDailyUsage: number; // media de scutece pe zi (ex: 8, 6, 4)
   lastRestockDate: Date | string; // ISO string
   price?: number; // prețul per pachet/lot (în RON)

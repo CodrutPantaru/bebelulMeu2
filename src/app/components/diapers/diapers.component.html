@@ -60,7 +60,7 @@
         @for (diaper of sortedDiapers(); track diaper.id) {
           @let days = getDaysUntilRestock(diaper.stockCount, diaper.avgDailyUsage);
           @let status = getStatus(diaper.stockCount, diaper.avgDailyUsage);
-          @let rec = getRecommendations(diaper.brand);
+          @let numericSize = getNumericForDiaper(diaper);
           <div class="relative overflow-hidden diaper-card" [ngClass]="{
             'card-critical': status === 'critical',
             'card-low': status === 'low',
@@ -72,11 +72,11 @@
               <div class="flex flex-col md:flex-row md:items-start gap-4 md:gap-6">
                 <div class="flex-1 flex flex-wrap items-start gap-4">
                   <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white font-black text-lg flex items-center justify-center shadow-lg shadow-emerald-200">
-                    <span>#{{ getNumericSizeLabel(diaper.brand) }}</span>
+                    <span>#{{ numericSize.number }}</span>
                   </div>
                   <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
-                      <h3 class="text-2xl font-black text-slate-900 tracking-tight">{{ getBrandLabel(diaper.brand) }} — {{ rec.numericSize.range }}</h3>
+                      <h3 class="text-2xl font-black text-slate-900 tracking-tight">{{ getBrandLabel(diaper.brand) }} — {{ numericSize.range }}</h3>
                     </div>
                   </div>
                 </div>
@@ -105,26 +105,22 @@
               </div>
 
               <!-- Info Grid -->
-              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <div class="info-tile">
                   <p class="info-label">Consum zilnic</p>
-                  <p class="info-value">{{ diaper.avgDailyUsage }}/zi</p>
+                  <p class="info-value">{{ getRealDailyUsage(diaper) }}</p>
                 </div>
                 <div class="info-tile">
                   <p class="info-label">Zile rămase</p>
                   <p class="info-value">{{ days === Infinity ? '∞' : days }}</p>
                 </div>
                 <div class="info-tile">
-                  <p class="info-label">Ultima restocare</p>
+                  <p class="info-label">Ultima actualizare</p>
                   <p class="info-value">{{ diaper.lastRestockDate | date:'dd MMM' }}</p>
                 </div>
-                <div class="info-tile">
-                  <p class="info-label">Estimare curentă</p>
-                  <p class="info-value">~{{ getEstimatedStock(diaper).estimated }} <span class="text-xs text-slate-500">(consumat {{ getEstimatedStock(diaper).consumed }})</span></p>
-                </div>
-                <div class="info-tile sm:col-span-2">
-                  <p class="info-label">Mărime numerică estimată</p>
-                  <p class="info-value">#{{ getNumericSizeLabel(diaper.brand) }}</p>
+                <div class="info-tile sm:col-span-2 lg:col-span-3">
+                  <p class="info-label">Mărime scutec</p>
+                  <p class="info-value">#{{ numericSize.number }} ({{ getSizeLabel(diaper.size) }})</p>
                 </div>
                 @if (diaper.notes) {
                   <div class="info-tile sm:col-span-2 lg:col-span-2">

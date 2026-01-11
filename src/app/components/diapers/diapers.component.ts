@@ -21,7 +21,7 @@ import { NumberInputDirective } from '../../directives/number-input.directive';
 @Component({
   selector: 'app-diapers',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective, NumberInputDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
   templateUrl: './diapers.component.html',
   styleUrl: './diapers.component.css'
 })
@@ -385,6 +385,14 @@ export class DiapersComponent implements OnInit {
     return this.diaperService.getStatus(days);
   }
 
+  getRealDailyUsage(diaper: Diaper): string {
+    const real = this.diaperService.getRealDailyUsage(diaper.id);
+    if (real === null) {
+      return `${diaper.avgDailyUsage}/zi`;
+    }
+    return `${real}/zi (real)`;
+  }
+
   getStatusBadge(status: DiaperStatus): { bg: string; text: string; label: string } {
     switch (status) {
       case 'critical':
@@ -410,13 +418,60 @@ export class DiapersComponent implements OnInit {
     return `${numeric.number}`;
   }
 
+  // Get numeric size and range for a specific diaper (based on its stored size, not recommendation)
+  getNumericForDiaper(diaper: Diaper): { number: string; range: string } {
+    // Map DiaperSize to approximate numeric ranges per brand
+    const size = diaper.size;
+    const brand = diaper.brand;
+    
+    if (brand === 'pampers' || brand === 'pampers-premium') {
+      switch (size) {
+        case 'newborn': return { number: '0-1', range: '2-5 kg' };
+        case 'small': return { number: '2', range: '4-8 kg' };
+        case 'medium': return { number: '3-4', range: '6-14 kg' };
+        case 'large': return { number: '5-6', range: '11-18 kg' };
+        case 'xlarge': return { number: '7+', range: '15+ kg' };
+      }
+    }
+    
+    if (brand === 'huggies') {
+      switch (size) {
+        case 'newborn': return { number: '1', range: '2-5 kg' };
+        case 'small': return { number: '2', range: '4-8 kg' };
+        case 'medium': return { number: '3-4', range: '6-14 kg' };
+        case 'large': return { number: '5', range: '11-16 kg' };
+        case 'xlarge': return { number: '6+', range: '15-25 kg' };
+      }
+    }
+    
+    // General brands
+    switch (size) {
+      case 'newborn': return { number: '1', range: '2-5 kg' };
+      case 'small': return { number: '2', range: '3-6 kg' };
+      case 'medium': return { number: '3', range: '4-9 kg' };
+      case 'large': return { number: '4', range: '7-18 kg' };
+      case 'xlarge': return { number: '5-6', range: '11-30 kg' };
+      default: return { number: '?', range: '?' };
+    }
+  }
+
   getEstimatedStock(diaper: Diaper): { estimated: number; daysPassed: number; consumed: number } {
     const lastRestock = new Date(diaper.lastRestockDate);
     const now = new Date();
     const daysPassed = Math.floor((now.getTime() - lastRestock.getTime()) / (1000 * 60 * 60 * 24));
-    const consumed = Math.round(daysPassed * diaper.avgDailyUsage * 10) / 10; // 1 decimal
-    // Note: we don't know initial stock, so we show current - consumed from now
-    const estimated = Math.max(0, diaper.stockCount - consumed);
+    
+    // Calculăm consumul real: diferența între stocul inițial și cel curent
+    const realConsumed = (diaper.initialStock ?? diaper.stockCount) - diaper.stockCount;
+    
+    // Estimăm consumul bazat pe timp (pentru comparație)
+    const estimatedConsumed = Math.round(daysPassed * diaper.avgDailyUsage * 10) / 10;
+    
+    // Folosim consumul real dacă avem initialStock, altfel estimarea
+    const consumed = diaper.initialStock !== undefined ? realConsumed : estimatedConsumed;
+    
+    // Estimăm stocul real curent bazat pe ultimul stoc cunoscut minus consumul estimat
+    const estimated = Math.max(0, Math.round((diaper.stockCount - estimatedConsumed) * 10) / 10);
+    
     return { estimated, daysPassed, consumed };
   }
 

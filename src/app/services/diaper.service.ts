@@ -97,6 +97,7 @@ export class DiaperService {
       size,
       brand,
       stockCount,
+      initialStock: stockCount,
       avgDailyUsage,
       lastRestockDate: new Date().toISOString(),
       notes,
@@ -183,6 +184,7 @@ export class DiaperService {
     const active = current.find(d => (d.usedBy || []).includes(childId));
     if (!active) return null;
     const newCount = Math.max(0, active.stockCount - amount);
+    // NU resetăm lastRestockDate când decrementăm automat (doar la modificare manuală)
     this.updateDiaper(active.id, { stockCount: newCount });
     return { ...active, stockCount: newCount };
   }
@@ -199,7 +201,7 @@ export class DiaperService {
   // Calculate days until restock needed
   calculateDaysUntilRestock(stockCount: number, avgDailyUsage: number): number {
     if (avgDailyUsage <= 0) return Infinity;
-    return Math.ceil(stockCount / avgDailyUsage);
+    return Math.floor(stockCount / avgDailyUsage);
   }
 
   // Get status based on days until restock
@@ -211,7 +213,11 @@ export class DiaperService {
 
   // Update stock after changing diaper
   updateStock(id: string, newCount: number) {
-    this.updateDiaper(id, { stockCount: newCount });
+    this.updateDiaper(id, { 
+      stockCount: newCount,
+      initialStock: newCount,
+      lastRestockDate: new Date().toISOString() 
+    });
   }
 
   // Calculate cost per diaper
@@ -232,6 +238,27 @@ export class DiaperService {
     const dailyCost = this.getDailyCost(diaper);
     if (dailyCost === null) return null;
     return dailyCost * 30;
+  }
+
+  // Calculate real daily usage based on actual diaper changes (last 7 days)
+  getRealDailyUsage(diaperId: string): number | null {
+    const changes = this.diaperChanges().filter(c => 
+      c.diaperId === diaperId && c.consumedFromStock
+    );
+    
+    if (changes.length === 0) return null;
+    
+    const now = new Date();
+    const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    
+    const recentChanges = changes.filter(c => new Date(c.timestamp) >= sevenDaysAgo);
+    
+    if (recentChanges.length === 0) return null;
+    
+    // Calculate average per day, rounded up to nearest integer
+    const daysCovered = Math.min(7, Math.ceil((now.getTime() - new Date(recentChanges[recentChanges.length - 1].timestamp).getTime()) / (24 * 60 * 60 * 1000)));
+    
+    return daysCovered > 0 ? Math.ceil(recentChanges.length / daysCovered) : null;
   }
 
   // Sync from Drive

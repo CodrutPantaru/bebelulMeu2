@@ -16,11 +16,11 @@
           <div>
             <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500">Azi</p>
             <p class="text-4xl font-black text-slate-800 leading-tight">
-              {{ today.totalHours }}h
+              {{ formatDuration(today.totalHours) }}
               <span class="text-sm text-slate-400 font-bold">/ {{ (recommendedSleep()?.min || 11) }}-{{ recommendedSleep()?.max || 14 }}h</span>
             </p>
             @if (today.totalMinutes > 0) {
-              <p class="text-sm font-semibold text-emerald-600 mt-1">✓ {{ formatDuration(today.totalHours) }}</p>
+              <p class="text-sm font-semibold text-emerald-600 mt-1">✓ Total somn</p>
             } @else {
               <p class="text-sm font-semibold text-slate-400 mt-1">Fără înregistrări astazi</p>
             }
@@ -35,7 +35,7 @@
           <div class="mt-5 pt-5 border-t border-slate-100">
             <div class="flex justify-between mb-2">
               <span class="text-xs font-bold text-slate-600">Progres</span>
-              <span class="text-sm font-bold text-slate-800">{{ today.totalHours }}/{{ recommendedSleep()?.min }}-{{ recommendedSleep()?.max }}h</span>
+              <span class="text-sm font-bold text-slate-800">{{ formatDuration(today.totalHours) }} / {{ recommendedSleep()?.min }}-{{ recommendedSleep()?.max }}h</span>
             </div>
             <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
               <div class="bg-gradient-to-r from-blue-500 to-indigo-500 h-3 rounded-full transition-all"
