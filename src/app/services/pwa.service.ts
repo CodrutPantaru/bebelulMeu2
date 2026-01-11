@@ -11,7 +11,7 @@ import { first } from 'rxjs/operators';
 export class PwaService implements OnDestroy {
   private promptEvent: any;
   private hasShownThisSession = false;
-  private readonly installDismissedKey = 'installPromptDismissed';
+  private readonly installDismissedKey = 'installPromptDismissed_v2';
   showInstallModal = signal<boolean>(false);
   showInstallCta = signal<boolean>(false);
   private destroy$ = new Subject<void>();
@@ -92,7 +92,8 @@ export class PwaService implements OnDestroy {
   public dismissInstallPrompt(): void {
     this.showInstallModal.set(false);
     this.showInstallCta.set(false);
-    localStorage.setItem(this.installDismissedKey, 'true');
+    // Store timestamp instead of boolean
+    localStorage.setItem(this.installDismissedKey, Date.now().toString());
   }
 
   // Check if app can be installed
@@ -111,7 +112,14 @@ export class PwaService implements OnDestroy {
     if (this.isInstalled()) return false;
     if (this.isIOSDevice()) return false; // iOS handled via in-app banner
     if (this.hasShownThisSession) return false;
-    if (localStorage.getItem(this.installDismissedKey) === 'true') return false;
+    
+    // Check if dismissed recently (within 7 days)
+    const dismissedTimestamp = localStorage.getItem(this.installDismissedKey);
+    if (dismissedTimestamp) {
+      const daysSinceDismissed = (Date.now() - parseInt(dismissedTimestamp)) / (1000 * 60 * 60 * 24);
+      if (daysSinceDismissed < 7) return false;
+    }
+    
     return true;
   }
 
