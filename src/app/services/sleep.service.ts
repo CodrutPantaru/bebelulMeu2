@@ -9,7 +9,7 @@ import { UserScopedStorageService } from './user-scoped-storage.service';
 export class SleepService {
   private scopedStorage = inject(UserScopedStorageService);
   private sleepEntries = signal<SleepEntry[]>(this.loadFromStorage());
-  private activeSleepTracking = signal<{ childId: string; startTime: string } | null>(this.loadActiveTracking());
+  private activeSleepTracking = signal<{ childId: string; startTime: string }[]>(this.loadActiveTracking());
 
   getAllSleep = computed(() => this.sleepEntries());
 
@@ -34,18 +34,18 @@ export class SleepService {
     this.scopedStorage.setItem('sleep_entries', JSON.stringify(this.sleepEntries()));
   }
 
-  private loadActiveTracking(): { childId: string; startTime: string } | null {
+  private loadActiveTracking(): { childId: string; startTime: string }[] {
     try {
       const stored = this.scopedStorage.getItem('active_sleep_tracking');
-      return stored ? JSON.parse(stored) : null;
+      return stored ? JSON.parse(stored) : [];
     } catch {
-      return null;
+      return [];
     }
   }
 
   private saveActiveTracking(): void {
     const tracking = this.activeSleepTracking();
-    if (tracking) {
+    if (tracking.length > 0) {
       this.scopedStorage.setItem('active_sleep_tracking', JSON.stringify(tracking));
     } else {
       this.scopedStorage.removeItem('active_sleep_tracking');
@@ -54,31 +54,37 @@ export class SleepService {
 
   isTrackingSleep(childId: string): boolean {
     const tracking = this.activeSleepTracking();
-    return tracking !== null && tracking.childId === childId;
+    return tracking.some(t => t.childId === childId);
   }
 
   getActiveTracking(childId: string): { childId: string; startTime: string } | null {
     const tracking = this.activeSleepTracking();
-    if (tracking && tracking.childId === childId) {
-      return tracking;
-    }
-    return null;
+    const found = tracking.find(t => t.childId === childId);
+    return found || null;
   }
 
   startSleepTracking(childId: string): void {
     const now = new Date();
     const startTime = now.toTimeString().slice(0, 5); // HH:MM
     
-    this.activeSleepTracking.set({
-      childId,
-      startTime
-    });
+    const current = this.activeSleepTracking();
+    // Don't add if already tracking this child
+    if (current.some(t => t.childId === childId)) {
+      return;
+    }
+    
+    this.activeSleepTracking.set([
+      ...current,
+      { childId, startTime }
+    ]);
     this.saveActiveTracking();
   }
 
   stopSleepTracking(childId: string): SleepEntry | null {
     const tracking = this.activeSleepTracking();
-    if (!tracking || tracking.childId !== childId) {
+    const childTracking = tracking.find(t => t.childId === childId);
+    
+    if (!childTracking) {
       return null;
     }
 
@@ -87,7 +93,7 @@ export class SleepService {
     const date = now.toISOString().split('T')[0];
 
     // Calculate duration
-    const [startHour, startMin] = tracking.startTime.split(':').map(Number);
+    const [startHour, startMin] = childTracking.startTime.split(':').map(Number);
     const [endHour, endMin] = endTime.split(':').map(Number);
     
     let startTotalMin = startHour * 60 + startMin;
@@ -104,7 +110,7 @@ export class SleepService {
       id: Date.now().toString(),
       childId,
       date,
-      startTime: tracking.startTime,
+      startTime: childTracking.startTime,
       endTime,
       duration,
       quality: 'good',
@@ -115,8 +121,8 @@ export class SleepService {
     this.sleepEntries.update(entries => [newEntry, ...entries]);
     this.saveToStorage();
 
-    // Clear active tracking
-    this.activeSleepTracking.set(null);
+    // Remove this child from active tracking
+    this.activeSleepTracking.set(tracking.filter(t => t.childId !== childId));
     this.saveActiveTracking();
 
     return newEntry;
@@ -235,12 +241,10 @@ export class SleepService {
   deleteByChild(childId: string): void {
     this.sleepEntries.update(entries => entries.filter(e => e.childId !== childId));
     
-    // Clear active tracking if it's for this child
+    // Remove tracking for this child if exists
     const tracking = this.activeSleepTracking();
-    if (tracking && tracking.childId === childId) {
-      this.activeSleepTracking.set(null);
-      this.saveActiveTracking();
-    }
+    this.activeSleepTracking.set(tracking.filter(t => t.childId !== childId));
+    this.saveActiveTracking();
     
     this.saveToStorage();
   }
