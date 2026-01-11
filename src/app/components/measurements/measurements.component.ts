@@ -15,6 +15,7 @@ import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
+import { NumberInputDirective } from '../../directives/number-input.directive';
 
 // Register required Chart.js components once for this standalone component
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
@@ -22,7 +23,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 @Component({
   selector: 'app-measurements',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective, NumberInputDirective],
   templateUrl: './measurements.component.html',
   styleUrl: './measurements.component.css'
 })
@@ -48,6 +49,16 @@ export class MeasurementsComponent implements OnInit {
     return Math.min(60, Math.max(0, ageMonths + 12));
   });
   
+  minDate = computed(() => {
+    const child = this.activeChild();
+    if (!child) return '';
+    return child.birthDate;
+  });
+  
+  maxDate = computed(() => {
+    return new Date().toISOString().split('T')[0];
+  });
+  
   formData = signal({
     type: 'height' as 'height' | 'weight' | 'headCircumference',
     value: '',
@@ -57,7 +68,20 @@ export class MeasurementsComponent implements OnInit {
 
   isMeasurementFormValid = computed(() => {
     const value = parseFloat(this.formData().value);
-    return !isNaN(value) && value > 0 && this.formData().date.trim().length > 0;
+    const child = this.activeChild();
+    const dateStr = this.formData().date.trim();
+    
+    if (isNaN(value) || value <= 0 || dateStr.length === 0 || !child) {
+      return false;
+    }
+    
+    const measurementDate = new Date(dateStr);
+    const birthDate = new Date(child.birthDate);
+    const today = new Date();
+    today.setHours(23, 59, 59, 999); // Allow today's date
+    
+    // Date must be between birth date and today
+    return measurementDate >= birthDate && measurementDate <= today;
   });
 
   measurementCategories = MEASUREMENT_CATEGORIES;
@@ -209,8 +233,9 @@ export class MeasurementsComponent implements OnInit {
   }
 
   resetForm(): void {
+    const currentType = this.formData().type;
     this.formData.set({
-      type: 'height',
+      type: currentType,
       value: '',
       date: new Date().toISOString().split('T')[0],
       notes: ''
@@ -231,32 +256,79 @@ export class MeasurementsComponent implements OnInit {
 
     const birthDate = new Date(child.birthDate);
     const measurementDate = new Date(form.date);
+    const today = new Date();
+    today.setHours(23, 59, 59, 999);
+    
+    if (measurementDate < birthDate) {
+      this.modal.openError('Eroare', 'Data măsurătorii nu poate fi înainte de data nașterii');
+      return;
+    }
+    
+    if (measurementDate > today) {
+      this.modal.openError('Eroare', 'Data măsurătorii nu poate fi în viitor');
+      return;
+    }
     const ageInMonths = Math.floor(
       (measurementDate.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 30)
     );
 
-    this.measurementService.addMeasurement({
-      childId: child.id,
-      type: form.type as 'height' | 'weight' | 'headCircumference',
-      value,
-      date: measurementDate,
-      notes: form.notes,
-      ageInMonths
-    });
+    const editingId = this.editingId();
+    if (editingId) {
+      // Update existing measurement
+      this.measurementService.updateMeasurement(editingId, {
+        type: form.type as 'height' | 'weight' | 'headCircumference',
+        value,
+        date: measurementDate,
+        notes: form.notes,
+        ageInMonths
+      });
+    } else {
+      // Add new measurement
+      this.measurementService.addMeasurement({
+        childId: child.id,
+        type: form.type as 'height' | 'weight' | 'headCircumference',
+        value,
+        date: measurementDate,
+        notes: form.notes,
+        ageInMonths
+      });
+    }
 
     this.resetForm();
+    this.editingId.set(null);
     this.modal.closeAddMeasurement();
   }
 
   openModal(): void {
+    this.editingId.set(null);
     this.modal.openAddMeasurement();
     this.formData.update(current => ({ ...current, type: current.type }));
   }
 
   closeModal(): void {
+    this.editingId.set(null);
     this.modal.closeAddMeasurement();
   }
 
+  editMeasurement(measurement: any, event: Event): void {
+    event.stopPropagation();
+    this.editingId.set(measurement.id);
+    
+    // Format date to YYYY-MM-DD for input[type="date"]
+    const dateObj = typeof measurement.date === 'string' ? new Date(measurement.date) : measurement.date;
+    const formattedDate = dateObj.toISOString().split('T')[0];
+    
+    this.formData.set({
+      type: measurement.type,
+      value: measurement.value.toString(),
+      date: formattedDate,
+      notes: measurement.notes || ''
+    });
+    
+    this.modal.openAddMeasurement();
+  }
+
+  editingId = signal<string | null>(null);
   pendingDeleteId = signal<string | null>(null);
 
   confirmDelete(id: string, event: Event): void {

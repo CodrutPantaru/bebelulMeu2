@@ -6,11 +6,12 @@ import { StorageService } from '../../services/storage.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
+import { NumberInputDirective } from '../../directives/number-input.directive';
 
 @Component({
   selector: 'app-config',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, SelectOnFocusDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, SelectOnFocusDirective, NumberInputDirective],
   templateUrl: './config.component.html',
   styleUrls: ['./config.component.css']
 })

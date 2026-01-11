@@ -27,11 +27,12 @@ import { buildAffiliateLink } from "../../config/affiliate.config";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
 import { filter, Subject, takeUntil } from "rxjs";
 import { SelectOnFocusDirective } from "../../directives/select-on-focus.directive";
+import { NumberInputDirective } from "../../directives/number-input.directive";
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, SelectOnFocusDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, SelectOnFocusDirective, NumberInputDirective],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css']
 })
@@ -1659,10 +1660,72 @@ export class LandingComponent implements OnInit, OnDestroy {
       return;
     }
 
+    const newBirthDate = this.editChildBirthDate.trim();
+    const oldBirthDate = child.birthDate;
+
+    // If birth date is changing, validate all existing records
+    if (newBirthDate !== oldBirthDate) {
+      const newBirthDateTime = new Date(newBirthDate).getTime();
+      const invalidRecords: string[] = [];
+
+      // Check measurements
+      const measurements = this.measurementService.getAllMeasurements()();
+      const childMeasurements = measurements.filter(m => m.childId === child.id);
+      const invalidMeasurements = childMeasurements.filter(m => {
+        const recordDate = typeof m.date === 'string' ? new Date(m.date) : m.date;
+        return recordDate.getTime() < newBirthDateTime;
+      });
+      if (invalidMeasurements.length > 0) {
+        invalidRecords.push(`${invalidMeasurements.length} măsurători`);
+      }
+
+      // Check feedings
+      const feedings = this.feedingService.getFeedingsByChild(child.id)();
+      const invalidFeedings = feedings.filter(f => {
+        const recordDate = new Date(f.timestamp);
+        return recordDate.getTime() < newBirthDateTime;
+      });
+      if (invalidFeedings.length > 0) {
+        invalidRecords.push(`${invalidFeedings.length} hrăniri`);
+      }
+
+      // Check diapers - look at diaper changes (timestamp field)
+      const diaperChanges = this.diaperService.allDiaperChanges()
+        .filter((d: { childId: string; timestamp: string }) => d.childId === child.id);
+      const invalidDiaperChanges = diaperChanges.filter((d: { timestamp: string }) => {
+        const recordDate = new Date(d.timestamp);
+        return recordDate.getTime() < newBirthDateTime;
+      });
+      if (invalidDiaperChanges.length > 0) {
+        invalidRecords.push(`${invalidDiaperChanges.length} scutece`);
+      }
+
+      // Check sleep records
+      const sleepRecords = this.sleepService.getSleepByChild(child.id)();
+      const invalidSleep = sleepRecords.filter((s: { date: string; startTime: string }) => {
+        // Combine date and startTime to get the full timestamp
+        const recordDate = new Date(`${s.date}T${s.startTime}`);
+        return recordDate.getTime() < newBirthDateTime;
+      });
+      if (invalidSleep.length > 0) {
+        invalidRecords.push(`${invalidSleep.length} somn`);
+      }
+
+      // If there are invalid records, show error and don't save
+      if (invalidRecords.length > 0) {
+        const recordsList = invalidRecords.join(', ');
+        this.modal.openError(
+          'Nu se poate modifica data nașterii',
+          `Există ${recordsList} cu date înainte de noua dată a nașterii (${new Date(newBirthDate).toLocaleDateString('ro-RO', { day: '2-digit', month: 'long', year: 'numeric' })}). Șterge sau modifică aceste înregistrări mai întâi.`
+        );
+        return;
+      }
+    }
+
     this.storage.updateChild(child.id, {
       ...child,
       name: this.editChildNameValue.trim(),
-      birthDate: this.editChildBirthDate.trim()
+      birthDate: newBirthDate
     });
 
     this.modal.closeEditChild();

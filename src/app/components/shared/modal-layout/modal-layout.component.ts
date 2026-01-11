@@ -1,5 +1,6 @@
-import { Component, input, output, OnInit, OnDestroy } from '@angular/core';
+import { Component, input, output, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ModalService } from '../../../services/modal.service';
 
 @Component({
   selector: 'app-modal-layout',
@@ -9,6 +10,8 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./modal-layout.component.css']
 })
 export class ModalLayoutComponent implements OnInit, OnDestroy {
+  private modal = inject(ModalService);
+  
   title = input.required<string>();
   icon = input<string>('');
   maxWidth = input<string>('max-w-md');
@@ -37,6 +40,19 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
       red: 'bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800'
     };
     return themes[this.theme()] || themes['blue'];
+  }
+
+  getZIndex(): string {
+    // Error modal should always be on top
+    if (this.modal.modalState().errorModal && this.theme() === 'orange' && this.icon() === '⚠️') {
+      return 'z-[99999]';
+    }
+    // Confirm modal should also be high but below error
+    if (this.modal.modalState().confirmModal && this.theme() === 'blue' && this.icon() === '❓') {
+      return 'z-[99998]';
+    }
+    // Default for all other modals
+    return 'z-[9999]';
   }
 
   onClose() {

@@ -14,11 +14,12 @@ import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { buildAffiliateLink } from '../../config/affiliate.config';
 import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
+import { NumberInputDirective } from '../../directives/number-input.directive';
 
 @Component({
   selector: 'app-formula',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective, NumberInputDirective],
   templateUrl: './formula.component.html',
   styleUrl: './formula.component.css'
 })
