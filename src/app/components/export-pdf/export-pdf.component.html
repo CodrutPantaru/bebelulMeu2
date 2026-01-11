@@ -360,11 +360,78 @@
           </div>
         }
 
+        <!-- Diapers Section -->
+        @if (data.diapers.length) {
+          <div class="section-card page-break">
+            <div class="section-head tone-blue">
+              <div class="section-title">👶 Scutece & Costuri</div>
+              <div class="section-meta">{{ data.diapers.length }} loturi folosite</div>
+            </div>
+            
+            <!-- Cost Summary -->
+            <div class="stats-grid mb-6">
+              <div class="stat-card tone-emerald">
+                <p class="stat-value">{{ data.stats.totalDiaperCost | number:'1.2-2' }} RON</p>
+                <p class="stat-label">Cost total loturi</p>
+              </div>
+              <div class="stat-card tone-purple">
+                <p class="stat-value">{{ data.stats.avgDailyCost | number:'1.2-2' }} RON</p>
+                <p class="stat-label">Cost zilnic estimat</p>
+              </div>
+              <div class="stat-card tone-orange">
+                <p class="stat-value">{{ data.stats.estimatedMonthlyCost | number:'1.2-2' }} RON</p>
+                <p class="stat-label">Cost lunar estimat</p>
+              </div>
+            </div>
+
+            <!-- Diapers Table -->
+            <div class="table-wrap">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th>Brand & Mărime</th>
+                    <th class="text-right">Stoc</th>
+                    <th class="text-right">Consum/zi</th>
+                    <th class="text-right">Preț lot (RON)</th>
+                    <th class="text-right">Cost/scutec</th>
+                    <th class="text-right">Cost/zi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let diaper of data.diapers; trackBy: trackById">
+                    <td class="font-bold">
+                      {{ getBrandLabel(diaper.brand) }} • {{ getSizeLabel(diaper.size) }}
+                    </td>
+                    <td class="text-right font-black">{{ diaper.stockCount }}</td>
+                    <td class="text-right font-bold">{{ diaper.avgDailyUsage }}</td>
+                    <td class="text-right">
+                      <span *ngIf="diaper.price" class="font-black">{{ diaper.price | number:'1.2-2' }}</span>
+                      <span *ngIf="!diaper.price" class="text-slate-400">—</span>
+                    </td>
+                    <td class="text-right">
+                      <span *ngIf="diaper.price && diaper.stockCount > 0" class="font-bold">
+                        {{ (diaper.price / diaper.stockCount) | number:'1.2-2' }}
+                      </span>
+                      <span *ngIf="!diaper.price || diaper.stockCount === 0" class="text-slate-400">—</span>
+                    </td>
+                    <td class="text-right">
+                      <span *ngIf="diaper.price && diaper.stockCount > 0" class="font-black text-emerald-700">
+                        {{ ((diaper.price / diaper.stockCount) * diaper.avgDailyUsage) | number:'1.2-2' }}
+                      </span>
+                      <span *ngIf="!diaper.price || diaper.stockCount === 0" class="text-slate-400">—</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+
         <!-- Footer -->
         <div class="mt-12 pt-8 border-t-4 border-slate-300 text-center text-xs text-slate-600 font-bold">
           <p>Generat de Bebelul Meu | {{ getTodayDate() }}</p>
           <p class="mt-1 text-slate-500 font-semibold">Raport generat la {{ exportService.formatDate(generatedAt) }} • {{ exportService.formatTime(generatedAt) }}</p>
-          <p class="mt-2 text-slate-500">Acest raport este doar informativ. Consultați pediatrul pentru diagnostic și recomandări medicale.</p>
+          <p class="mt-2 text-slate-500">Acest raport este doar informativ. Consultați pediatrul pentru diagnosis și recomandări medicale.</p>
         </div>
       </div>
     }

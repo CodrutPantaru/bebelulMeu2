@@ -165,6 +165,26 @@ export class DiaperService {
     this.updateDiaper(id, { stockCount: newCount });
   }
 
+  // Calculate cost per diaper
+  getCostPerDiaper(diaper: Diaper): number | null {
+    if (!diaper.price || diaper.stockCount <= 0) return null;
+    return diaper.price / diaper.stockCount;
+  }
+
+  // Calculate daily cost
+  getDailyCost(diaper: Diaper): number | null {
+    const costPerDiaper = this.getCostPerDiaper(diaper);
+    if (costPerDiaper === null) return null;
+    return costPerDiaper * diaper.avgDailyUsage;
+  }
+
+  // Calculate monthly cost estimate
+  getMonthlyCost(diaper: Diaper): number | null {
+    const dailyCost = this.getDailyCost(diaper);
+    if (dailyCost === null) return null;
+    return dailyCost * 30;
+  }
+
   // Sync from Drive
   setDiapersFromDrive(diapers: Diaper[]) {
     this.setDiapers(diapers);

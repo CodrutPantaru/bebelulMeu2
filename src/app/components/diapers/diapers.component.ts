@@ -15,11 +15,12 @@ import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalFooterComponent } from '../modal-footer/modal-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
+import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 
 @Component({
   selector: 'app-diapers',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
   templateUrl: './diapers.component.html',
   styleUrl: './diapers.component.css'
 })
@@ -235,6 +236,7 @@ export class DiapersComponent implements OnInit {
     brand: 'pampers' as DiaperBrand,
     stockCount: '',
     avgDailyUsage: '',
+    price: '',
     notes: ''
   });
 
@@ -266,6 +268,7 @@ export class DiapersComponent implements OnInit {
         brand: diaper.brand as DiaperBrand,
         stockCount: diaper.stockCount.toString(),
         avgDailyUsage: diaper.avgDailyUsage.toString(),
+        price: diaper.price ? diaper.price.toString() : '',
         notes: diaper.notes || ''
       });
       this.modal.openAddDiaper();
@@ -283,6 +286,7 @@ export class DiapersComponent implements OnInit {
       brand: 'pampers' as DiaperBrand,
       stockCount: '',
       avgDailyUsage: rec.daily.toString(),
+      price: '',
       notes: ''
     });
     this.editingId.set(null);
@@ -292,6 +296,7 @@ export class DiapersComponent implements OnInit {
     const form = this.form();
     const stockCount = parseInt(form.stockCount);
     const avgDailyUsage = parseFloat(form.avgDailyUsage);
+    const price = form.price ? parseFloat(form.price) : undefined;
 
     if (!form.stockCount || !form.avgDailyUsage || stockCount < 0 || avgDailyUsage <= 0) {
       this.modal.openError('Eroare', 'Introduceți valori valide');
@@ -306,12 +311,13 @@ export class DiapersComponent implements OnInit {
         brand: form.brand,
         stockCount,
         avgDailyUsage,
+        price,
         notes: form.notes
       });
     } else {
       // Add new - scutecele sunt globale, nu depind de copil
       // Folosim un ID generic 'global' pentru scutecele generale
-      this.diaperService.addDiaper(
+      const newDiaper = this.diaperService.addDiaper(
         'global',
         form.size,
         form.brand,
@@ -319,6 +325,10 @@ export class DiapersComponent implements OnInit {
         avgDailyUsage,
         form.notes || undefined
       );
+      // Update with price if provided
+      if (price !== undefined) {
+        this.diaperService.updateDiaper(newDiaper.id, { price });
+      }
     }
 
     this.resetForm();

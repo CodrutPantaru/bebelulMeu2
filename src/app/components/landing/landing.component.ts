@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, signal, computed, OnInit, HostListener, effect } from "@angular/core";
+import { Component, inject, signal, computed, OnInit, OnDestroy, HostListener, effect } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterModule, ActivatedRoute, NavigationEnd } from "@angular/router";
 import { Location } from "@angular/common";
@@ -25,7 +25,7 @@ import { DemoDataService } from "../../services/demo-data.service";
 import { PushNotificationService } from "../../services/push-notification.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
-import { filter } from "rxjs";
+import { filter, Subject, takeUntil } from "rxjs";
 
 @Component({
   selector: 'app-landing',
@@ -34,7 +34,7 @@ import { filter } from "rxjs";
   templateUrl: './landing.html',
   styleUrls: ['./landing.css']
 })
-export class LandingComponent implements OnInit {
+export class LandingComponent implements OnInit, OnDestroy {
   private storage = inject(StorageService);
   private supabase = inject(SupabaseService).getClient();
   private diversificareService = inject(DiversificareService);
@@ -48,6 +48,10 @@ export class LandingComponent implements OnInit {
   private feedingService = inject(FeedingService);
   private sleepService = inject(SleepService);
   private developmentService = inject(DevelopmentService);
+  private medicationNotificationCheckInterval: any;
+  private visibilityChangeListener: (() => void) | null = null;
+  private clockInterval: any;
+  private destroy$ = new Subject<void>();
   private treatmentService = inject(TreatmentService);
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
@@ -936,18 +940,20 @@ export class LandingComponent implements OnInit {
     }
     
     // Check if drawer should be open from query params
-    this.route.queryParams.subscribe(params => {
-      if (params['drawer'] === 'open' && activeChild) {
-        this.showChildDrawer.set(true);
-        // Clean up query params after opening
-        this.router.navigate([], {
-          relativeTo: this.route,
-          queryParams: {},
-          queryParamsHandling: 'merge',
-          replaceUrl: true
-        });
-      }
-    });
+    this.route.queryParams
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(params => {
+        if (params['drawer'] === 'open' && activeChild) {
+          this.showChildDrawer.set(true);
+          // Clean up query params after opening
+          this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: {},
+            queryParamsHandling: 'merge',
+            replaceUrl: true
+          });
+        }
+      });
     
     // Load useful numbers
     this.usefulNumbers.set(this.storage.getUsefulNumbers());
@@ -962,7 +968,8 @@ export class LandingComponent implements OnInit {
     this.restoreBreastfeedingTimer();
 
     // Handle visibility changes (app goes to background/foreground)
-    document.addEventListener('visibilitychange', () => this.handleVisibilityChange());
+    this.visibilityChangeListener = () => this.handleVisibilityChange();
+    document.addEventListener('visibilitychange', this.visibilityChangeListener);
 
     // Check notification permission status at startup
     this.checkNotificationPermission();
@@ -977,7 +984,7 @@ export class LandingComponent implements OnInit {
     this.pushNotification.initialize().catch(() => {});
 
     // Start real-time clock for medication countdown
-    setInterval(() => {
+    this.clockInterval = setInterval(() => {
       this.currentTime.set(new Date());
     }, 1000);
 
@@ -1006,9 +1013,25 @@ export class LandingComponent implements OnInit {
   }
 
   ngOnDestroy() {
-   setTimeout(() => {
-     document.body.style.overflow = 'auto';
-   }, 100);
+    this.destroy$.next();
+    this.destroy$.complete();
+    
+    // Clean up event listeners
+    if (this.visibilityChangeListener) {
+      document.removeEventListener('visibilitychange', this.visibilityChangeListener);
+    }
+    
+    // Clean up intervals
+    if (this.clockInterval) {
+      clearInterval(this.clockInterval);
+    }
+    if (this.medicationNotificationCheckInterval) {
+      clearInterval(this.medicationNotificationCheckInterval);
+    }
+    
+    setTimeout(() => {
+      document.body.style.overflow = 'auto';
+    }, 100);
   }
 
   initializeDemo(): void {

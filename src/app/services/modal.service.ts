@@ -1,4 +1,4 @@
-import { Injectable, signal, inject } from '@angular/core';
+import { Injectable, signal, inject, OnDestroy } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
@@ -29,8 +29,9 @@ export interface ModalState {
 }
 
 @Injectable({ providedIn: 'root' })
-export class ModalService {
+export class ModalService implements OnDestroy {
   private router = inject(Router);
+  private popstateListener: (() => void) | null = null;
   
   modalState = signal<ModalState>({
     terms: false,
@@ -86,9 +87,16 @@ export class ModalService {
       });
 
     // Handle browser back button
-    window.addEventListener('popstate', () => {
+    this.popstateListener = () => {
       this.closeAllModals();
-    });
+    };
+    window.addEventListener('popstate', this.popstateListener);
+  }
+
+  ngOnDestroy() {
+    if (this.popstateListener) {
+      window.removeEventListener('popstate', this.popstateListener);
+    }
   }
 
   private handleModalParam(url: string) {

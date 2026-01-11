@@ -1,4 +1,4 @@
-import { Component, Input, inject, signal, HostListener } from '@angular/core';
+import { Component, Input, inject, signal, HostListener, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 
@@ -9,20 +9,45 @@ import { Router, RouterModule } from '@angular/router';
   templateUrl: './back-button.html',
   styleUrls: ['./back-button.css']
 })
-export class BackButton {
+export class BackButton implements OnDestroy {
   @Input() backRoute: string | null = null;
   visible = signal(false);
   bottomOffset = signal(18); // px from bottom
   private router = inject(Router);
+  private popstateListener: (() => void) | null = null;
+  private resizeListener: (() => void) | null = null;
+  private domContentLoadedListener: (() => void) | null = null;
+  private mutationObserver: MutationObserver | null = null;
 
   constructor() {
     this.updateVisibility();
     this.updatePosition();
-    window.addEventListener('popstate', () => this.updateVisibility());
-    window.addEventListener('resize', () => this.handleResize());
-    // Recalculate after DOM content loaded (footer might be rendered later)
-    window.addEventListener('DOMContentLoaded', () => this.updatePosition());
+    
+    this.popstateListener = () => this.updateVisibility();
+    window.addEventListener('popstate', this.popstateListener);
+    
+    this.resizeListener = () => this.handleResize();
+    window.addEventListener('resize', this.resizeListener);
+    
+    this.domContentLoadedListener = () => this.updatePosition();
+    window.addEventListener('DOMContentLoaded', this.domContentLoadedListener);
+    
     this.ensureMutationObserver();
+  }
+
+  ngOnDestroy() {
+    if (this.popstateListener) {
+      window.removeEventListener('popstate', this.popstateListener);
+    }
+    if (this.resizeListener) {
+      window.removeEventListener('resize', this.resizeListener);
+    }
+    if (this.domContentLoadedListener) {
+      window.removeEventListener('DOMContentLoaded', this.domContentLoadedListener);
+    }
+    if (this.mutationObserver) {
+      this.mutationObserver.disconnect();
+    }
   }
 
   private handleResize() {
@@ -58,8 +83,8 @@ export class BackButton {
   // Optional: observe DOM changes to recalc when footer appears/changes size
   private ensureMutationObserver() {
     try {
-      const observer = new MutationObserver(() => this.updatePosition());
-      observer.observe(document.body, { childList: true, subtree: true });
+      this.mutationObserver = new MutationObserver(() => this.updatePosition());
+      this.mutationObserver.observe(document.body, { childList: true, subtree: true });
     } catch (e) {
       // ignore
     }

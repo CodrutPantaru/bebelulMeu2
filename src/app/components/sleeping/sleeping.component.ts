@@ -9,6 +9,7 @@ import { SleepEntry, getRecommendedSleep, SLEEP_QUALITY_LABELS } from '../../mod
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
+import { HistoryListComponent } from '../shared/history-list/history-list.component';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, BarElement, Title, Tooltip, Legend, BarController } from 'chart.js';
 
@@ -17,7 +18,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, BarElement, Title, Tool
 @Component({
   selector: 'app-sleeping',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, BaseChartDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, HistoryListComponent, BaseChartDirective],
   templateUrl: './sleeping.component.html',
   styleUrl: './sleeping.component.css'
 })
