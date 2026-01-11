@@ -50,12 +50,25 @@
     <section class="bg-white rounded-3xl p-6 shadow-lg shadow-slate-200/50 border border-slate-100">
       <div class="flex justify-between items-start mb-4">
         <div>
-          <h3 class="text-lg font-black text-slate-800 mb-1">Grafic Săptămânal</h3>
-          <p class="text-sm text-slate-500">Ore de somn pe fiecare zi</p>
+          <h3 class="text-lg font-black text-slate-800 mb-1">Grafic {{ chartPeriod() === 'weekly' ? 'Săptămânal' : chartPeriod() === 'monthly' ? 'Lunar' : 'Anual' }}</h3>
+          <p class="text-sm text-slate-500">Ore de somn {{ chartPeriod() === 'weekly' ? 'pe fiecare zi' : chartPeriod() === 'monthly' ? 'pe lună' : 'pe an' }}</p>
         </div>
         <button (click)="toggleFullScreenChart()" class="px-2 py-2 md:px-4 md:py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
           <span class="hidden md:inline">🖥️ Full-screen</span>
           <span class="md:hidden">🖥️</span>
+        </button>
+      </div>
+
+      <!-- Period Selector -->
+      <div class="flex gap-2 mb-4">
+        <button (click)="setChartPeriod('weekly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'weekly' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
+          📊 Săptămânal
+        </button>
+        <button (click)="setChartPeriod('monthly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'monthly' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
+          📅 Lunar
+        </button>
+        <button (click)="setChartPeriod('yearly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'yearly' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
+          📈 Anual
         </button>
       </div>
 
@@ -177,6 +190,7 @@
             <option value="good">⭐⭐⭐⭐ Bun</option>
             <option value="fair">⭐⭐⭐ Acceptabil</option>
             <option value="poor">⭐⭐ Prost</option>
+            <option value="very-poor">⭐ Foarte prost</option>
           </select>
         </div>
 

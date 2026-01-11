@@ -39,19 +39,53 @@ export class NumberInputDirective {
       return;
     }
     
-    // Allow decimal point (.) and comma (,)
+    // Allow decimal point (.) and comma (,) - both are valid decimal separators
     if (key === '.' || key === ',') {
       const input = event.target as HTMLInputElement;
       const value = input.value;
-      // Prevent multiple decimal separators
-      if (value.includes('.') || value.includes(',')) {
-        event.preventDefault();
+      // Allow if there's no decimal separator yet
+      if (!value.includes('.') && !value.includes(',')) {
         return;
       }
+      // If there's already a separator, prevent adding another
+      event.preventDefault();
       return;
     }
     
     // Block all other keys
     event.preventDefault();
+  }
+
+  @HostListener('input', ['$event'])
+  onInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    let value = input.value;
+
+    // Normalize comma to dot for standard number input
+    if (value.includes(',')) {
+      // Count decimals to handle cases like "1.234,56"
+      const parts = value.split('.');
+      if (parts.length === 2) {
+        // Format like "1.234,56" - European format
+        const integerPart = parts[0] + parts[1].substring(0, parts[1].indexOf(','));
+        const decimalPart = value.substring(value.indexOf(',') + 1);
+        value = integerPart + '.' + decimalPart;
+      } else {
+        // Simple "12,34" format
+        value = value.replace(',', '.');
+      }
+      input.value = value;
+    }
+
+    // Remove any characters that are not digits, decimal point, or minus
+    const cleaned = value.replace(/[^0-9.\-]/g, '');
+    
+    // Ensure only one decimal point
+    if ((cleaned.match(/\./g) || []).length > 1) {
+      const parts = cleaned.split('.');
+      input.value = parts[0] + '.' + parts.slice(1).join('');
+    } else if (cleaned !== value) {
+      input.value = cleaned;
+    }
   }
 }

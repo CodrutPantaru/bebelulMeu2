@@ -6,7 +6,7 @@ export interface SleepEntry {
   endTime: string; // HH:MM
   duration: number; // minutes
   notes?: string;
-  quality?: 'excellent' | 'good' | 'fair' | 'poor';
+  quality?: 'excellent' | 'good' | 'fair' | 'poor' | 'very-poor';
   createdAt?: string;
 }
 
@@ -22,7 +22,8 @@ export const SLEEP_QUALITY_LABELS: { [key: string]: string } = {
   excellent: '⭐⭐⭐⭐⭐ Excelent',
   good: '⭐⭐⭐⭐ Bun',
   fair: '⭐⭐⭐ Acceptabil',
-  poor: '⭐⭐ Prost'
+  poor: '⭐⭐ Prost',
+  'very-poor': '⭐ Foarte prost'
 };
 
 export const RECOMMENDED_SLEEP_HOURS: { [key: number]: { min: number; max: number } } = {

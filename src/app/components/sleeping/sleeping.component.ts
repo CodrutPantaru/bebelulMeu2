@@ -38,12 +38,13 @@ export class SleepingComponent implements OnInit {
   editingId = signal<string | null>(null);
   fullScreenChartOpen = signal(false);
   pendingDeleteId = signal<string | null>(null);
+  chartPeriod = signal<'weekly' | 'monthly' | 'yearly'>('weekly');
 
   form = signal<{
     date: string;
     startTime: string;
     endTime: string;
-    quality: 'excellent' | 'good' | 'fair' | 'poor';
+    quality: 'excellent' | 'good' | 'fair' | 'poor' | 'very-poor';
     notes: string;
   }>({
     date: new Date().toISOString().split('T')[0],
@@ -71,12 +72,91 @@ export class SleepingComponent implements OnInit {
   weeklySummary = computed(() => {
     const child = this.activeChild();
     if (!child) return [];
-    return this.sleepService.getWeeklySummary(child.id);
+    const period = this.chartPeriod();
+    
+    if (period === 'weekly') {
+      return this.sleepService.getWeeklySummary(child.id);
+    } else if (period === 'monthly') {
+      return this.getMonthlySummary(child.id);
+    } else {
+      return this.getYearlySummaryByAge(child.id);
+    }
   });
 
-  chartLabels = computed(() => 
-    this.weeklySummary().map(day => new Date(day.date).toLocaleDateString('ro-RO', { weekday: 'short', day: '2-digit' }))
-  );
+  private getMonthlySummary(childId: string): { date: string; totalHours: number }[] {
+    const entries = this.sleepService.getSleepByChild(childId)();
+    const monthlyMap = new Map<string, number>();
+
+    // Get last 12 months
+    const now = new Date();
+    for (let i = 11; i >= 0; i--) {
+      const month = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const key = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, '0')}`;
+      monthlyMap.set(key, 0);
+    }
+
+    // Aggregate sleep by month
+    entries.forEach(entry => {
+      const date = new Date(entry.date);
+      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      if (monthlyMap.has(key)) {
+        monthlyMap.set(key, (monthlyMap.get(key) || 0) + ((entry.duration || 0) / 60));
+      }
+    });
+
+    return Array.from(monthlyMap.entries()).map(([key, totalHours]) => ({
+      date: `${key}-15`,
+      totalHours: Math.round(totalHours * 10) / 10
+    }));
+  }
+
+  private getYearlySummaryByAge(childId: string): { date: string; totalHours: number }[] {
+    const child = this.activeChild();
+    if (!child) return [];
+
+    const entries = this.sleepService.getSleepByChild(childId)();
+    const birthDate = new Date(child.birthDate);
+    const ageYearsMap = new Map<number, number>();
+
+    const now = new Date();
+    const ageInMonths = Math.floor((now.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 30));
+    const currentAgeYears = Math.floor(ageInMonths / 12);
+
+    for (let i = 0; i <= currentAgeYears; i++) {
+      ageYearsMap.set(i, 0);
+    }
+
+    entries.forEach(entry => {
+      const sleepDate = new Date(entry.date);
+      const ageMonths = Math.floor((sleepDate.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 30));
+      const ageYears = Math.floor(ageMonths / 12);
+      
+      if (ageYears >= 0 && ageYears <= currentAgeYears) {
+        ageYearsMap.set(ageYears, (ageYearsMap.get(ageYears) || 0) + ((entry.duration || 0) / 60));
+      }
+    });
+
+    return Array.from(ageYearsMap.entries()).map(([ageYears, totalHours]) => ({
+      date: `age-${ageYears}`,
+      totalHours: Math.round(totalHours * 10) / 10
+    }));
+  }
+
+  chartLabels = computed(() => {
+    const period = this.chartPeriod();
+    const data = this.weeklySummary();
+    
+    if (period === 'weekly') {
+      return data.map(day => new Date(day.date).toLocaleDateString('ro-RO', { weekday: 'short', day: '2-digit' }));
+    } else if (period === 'monthly') {
+      return data.map(day => new Date(day.date).toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' }));
+    } else {
+      return data.map(day => {
+        const ageYears = parseInt(day.date.replace('age-', ''));
+        return ageYears === 0 ? 'An 1' : `An ${ageYears + 1}`;
+      });
+    }
+  });
 
   chartDatasets = computed(() => {
     const summary = this.weeklySummary();
@@ -280,5 +360,9 @@ export class SleepingComponent implements OnInit {
   getProgressWidth(totalHours: number, maxHours: number | undefined): number {
     if (!maxHours) return 0;
     return Math.min((totalHours / maxHours) * 100, 100);
+  }
+
+  setChartPeriod(period: 'weekly' | 'monthly' | 'yearly'): void {
+    this.chartPeriod.set(period);
   }
 }

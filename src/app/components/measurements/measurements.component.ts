@@ -164,6 +164,24 @@ export class MeasurementsComponent implements OnInit {
         pointHoverRadius: isMobile ? 10 : 8,
         spanGaps: true
       });
+
+      // Add trend/projection line if we have at least 2 measurements
+      if (measurements.length >= 2) {
+        const trendSeries = this.calculateTrendProjection(maxMonths, measurements);
+        if (trendSeries) {
+          datasets.push({
+            label: 'Proiecție tendință',
+            data: trendSeries,
+            borderColor: 'rgba(168, 85, 247, 0.7)',
+            borderWidth: 2,
+            borderDash: [3, 3],
+            fill: false,
+            pointRadius: 0,
+            tension: 0.2,
+            pointStyle: false
+          });
+        }
+      }
     }
 
     return datasets;
@@ -268,11 +286,32 @@ export class MeasurementsComponent implements OnInit {
       this.modal.openError('Eroare', 'Data măsurătorii nu poate fi în viitor');
       return;
     }
+
+    // Check if a measurement with the same date and type already exists (only when adding, not editing)
+    const editingId = this.editingId();
+    if (!editingId) {
+      const dateStr = form.date;
+      const measurements = this.measurementService
+        .getMeasurementsByType(child.id, form.type as 'height' | 'weight' | 'headCircumference')();
+      
+      const existingMeasurement = measurements.find(m => {
+        const mDate = typeof m.date === 'string' ? m.date : new Date(m.date).toISOString().split('T')[0];
+        return mDate === dateStr;
+      });
+
+      if (existingMeasurement) {
+        this.modal.openError(
+          'Măsurare existentă',
+          `Deja ai o măsurare de ${this.getCategoryLabel(form.type).toLowerCase()} pentru ziua ${new Date(form.date).toLocaleDateString('ro-RO', { day: '2-digit', month: 'long', year: 'numeric' })}. Poți edita măsurarea existentă sau alege o altă dată.`
+        );
+        return;
+      }
+    }
+
     const ageInMonths = Math.floor(
       (measurementDate.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 30)
     );
 
-    const editingId = this.editingId();
     if (editingId) {
       // Update existing measurement
       this.measurementService.updateMeasurement(editingId, {
@@ -357,6 +396,18 @@ export class MeasurementsComponent implements OnInit {
       .filter(m => m.type === this.formData().type);
   }
 
+  getAgeInMonthsForMeasurement(measurement: Measurement): number {
+    const child = this.activeChild();
+    if (!child) return measurement.ageInMonths;
+
+    const birthDate = new Date(child.birthDate);
+    const measurementDate = typeof measurement.date === 'string' ? new Date(measurement.date) : measurement.date;
+    
+    return Math.floor(
+      (measurementDate.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 30)
+    );
+  }
+
   getCategoryLabel(type: string): string {
     return this.measurementCategories.find(c => c.type === type)?.label || '';
   }
@@ -393,11 +444,76 @@ export class MeasurementsComponent implements OnInit {
   }
 
   private buildChildSeries(maxMonths: number, measurements: Measurement[]) {
+    const child = this.activeChild();
+    if (!child) return Array(maxMonths + 1).fill(null);
+
     const series = Array(maxMonths + 1).fill(null) as (number | null)[];
+    const birthDate = new Date(child.birthDate);
+
     measurements.forEach(m => {
+      // Recalculate age based on current child's birth date
+      const measurementDate = typeof m.date === 'string' ? new Date(m.date) : m.date;
+      const ageInMonths = Math.floor(
+        (measurementDate.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 30)
+      );
+      
+      const idx = Math.max(0, Math.min(maxMonths, Math.round(ageInMonths)));
+      series[idx] = m.value;
+    });
+    return series;
+  }
+
+  private calculateTrendProjection(maxMonths: number, measurements: Measurement[]): (number | null)[] | null {
+    if (measurements.length < 2) return null;
+
+    const child = this.activeChild();
+    if (!child) return null;
+
+    const birthDate = new Date(child.birthDate);
+
+    // Recalculate ageInMonths for all measurements based on current child's birth date
+    const measurementsWithRecalculatedAge = measurements.map(m => {
+      const measurementDate = typeof m.date === 'string' ? new Date(m.date) : m.date;
+      const ageInMonths = Math.floor(
+        (measurementDate.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 30)
+      );
+      return { ...m, ageInMonths };
+    });
+
+    // Sort measurements by ageInMonths
+    const sorted = [...measurementsWithRecalculatedAge].sort((a, b) => a.ageInMonths - b.ageInMonths);
+
+    // Calculate linear regression
+    const n = sorted.length;
+    let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+
+    sorted.forEach(m => {
+      sumX += m.ageInMonths;
+      sumY += m.value;
+      sumXY += m.ageInMonths * m.value;
+      sumX2 += m.ageInMonths * m.ageInMonths;
+    });
+
+    const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+    const intercept = (sumY - slope * sumX) / n;
+
+    // Build projection series
+    const series = Array(maxMonths + 1).fill(null) as (number | null)[];
+    
+    // Fill in actual measurements first
+    sorted.forEach(m => {
       const idx = Math.max(0, Math.min(maxMonths, Math.round(m.ageInMonths)));
       series[idx] = m.value;
     });
+
+    // Extend projection beyond last measurement (future projection)
+    const lastMeasurement = sorted[sorted.length - 1];
+    const projectionStartMonth = Math.ceil(lastMeasurement.ageInMonths);
+
+    for (let m = projectionStartMonth; m <= maxMonths; m++) {
+      series[m] = intercept + slope * m;
+    }
+
     return series;
   }
 

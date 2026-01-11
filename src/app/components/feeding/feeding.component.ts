@@ -44,6 +44,8 @@ export class FeedingComponent implements OnInit {
     return this.feedingService.getFeedingsByChild(child.id)();
   });
 
+  chartPeriod = signal<'weekly' | 'monthly' | 'yearly'>('weekly');
+
   form = signal({
     volumeMl: '',
     type: 'breastmilk' as FeedingType,
@@ -64,11 +66,26 @@ export class FeedingComponent implements OnInit {
   });
 
   isFeedingFormValid = computed(() => {
+    const child = this.activeChild();
     const volume = parseFloat(this.form().volumeMl);
     const pumped = parseFloat(String(this.form().pumpedVolume));
     const portions = Number(this.form().portions);
     const consumed = parseFloat(String(this.form().consumedVolume));
     const hasTime = this.form().time.trim().length > 0;
+
+    // Validate date is not before birth or in future
+    if (hasTime && child) {
+      const rawDate = new Date(this.form().time);
+      if (!isNaN(rawDate.getTime())) {
+        const birthDate = new Date(child.birthDate);
+        const today = new Date();
+        today.setHours(23, 59, 59, 999);
+
+        if (rawDate < birthDate || rawDate > today) {
+          return false;
+        }
+      }
+    }
 
     if (this.form().type === 'breastmilk') {
       return !isNaN(volume) && volume > 0 && hasTime;
@@ -90,6 +107,17 @@ export class FeedingComponent implements OnInit {
     return false;
   });
 
+  minDateTime = computed(() => {
+    const child = this.activeChild();
+    if (!child) return '';
+    return child.birthDate + 'T00:00';
+  });
+
+  maxDateTime = computed(() => {
+    const now = new Date();
+    return now.toISOString().slice(0, 16);
+  });
+
   get childAgeMonths(): number | null {
     const child = this.activeChild();
     if (!child) return null;
@@ -106,7 +134,8 @@ export class FeedingComponent implements OnInit {
     const weights = this.measurementService.getMeasurementsByType(child.id, 'weight')();
     if (!weights.length) return null;
     const sorted = [...weights].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-    return sorted[0].value;
+    // Weight is stored in grams, convert to kg
+    return sorted[0].value / 1000;
   }
 
   todayTotal = computed(() => {
@@ -119,10 +148,97 @@ export class FeedingComponent implements OnInit {
   weeklyTotals = computed(() => {
     const child = this.activeChild();
     if (!child) return [];
-    return this.feedingService.getTotalsForLastNDays(child.id, 7);
+    const period = this.chartPeriod();
+    
+    if (period === 'weekly') {
+      return this.feedingService.getTotalsForLastNDays(child.id, 7);
+    } else if (period === 'monthly') {
+      // Group by calendar month for last 12 months
+      return this.getMonthlyTotals(child.id);
+    } else {
+      // Group by age in months for yearly view
+      return this.getYearlyTotalsByAge(child.id);
+    }
   });
 
-  chartLabels = computed(() => this.weeklyTotals().map(t => new Date(t.date).toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' })));
+  private getMonthlyTotals(childId: string): { date: string; total: number }[] {
+    const feedings = this.feedingService.getFeedingsByChild(childId)();
+    const monthlyMap = new Map<string, number>();
+
+    // Get last 12 months
+    const now = new Date();
+    for (let i = 11; i >= 0; i--) {
+      const month = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const key = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, '0')}`;
+      monthlyMap.set(key, 0);
+    }
+
+    // Aggregate feedings by month
+    feedings.forEach(f => {
+      const date = new Date(f.timestamp);
+      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      if (monthlyMap.has(key)) {
+        monthlyMap.set(key, (monthlyMap.get(key) || 0) + f.volumeMl);
+      }
+    });
+
+    return Array.from(monthlyMap.entries()).map(([key, total]) => ({
+      date: `${key}-15`, // middle of month for display
+      total
+    }));
+  }
+
+  private getYearlyTotalsByAge(childId: string): { date: string; total: number }[] {
+    const child = this.activeChild();
+    if (!child) return [];
+
+    const feedings = this.feedingService.getFeedingsByChild(childId)();
+    const birthDate = new Date(child.birthDate);
+    const ageYearsMap = new Map<number, number>();
+
+    // Calculate child's current age in years
+    const now = new Date();
+    const ageInMonths = Math.floor((now.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 30));
+    const currentAgeYears = Math.floor(ageInMonths / 12);
+
+    // Initialize all age years from 0 to current age (include partial year)
+    for (let i = 0; i <= currentAgeYears; i++) {
+      ageYearsMap.set(i, 0);
+    }
+
+    // Aggregate feedings by age in years
+    feedings.forEach(f => {
+      const feedingDate = new Date(f.timestamp);
+      const ageMonths = Math.floor((feedingDate.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 30));
+      const ageYears = Math.floor(ageMonths / 12);
+      
+      if (ageYears >= 0 && ageYears <= currentAgeYears) {
+        ageYearsMap.set(ageYears, (ageYearsMap.get(ageYears) || 0) + f.volumeMl);
+      }
+    });
+
+    return Array.from(ageYearsMap.entries()).map(([ageYears, total]) => ({
+      date: `age-${ageYears}`, // special marker for age-based display
+      total
+    }));
+  }
+
+  chartLabels = computed(() => {
+    const period = this.chartPeriod();
+    const data = this.weeklyTotals();
+    
+    if (period === 'weekly') {
+      return data.map(t => new Date(t.date).toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' }));
+    } else if (period === 'monthly') {
+      return data.map(t => new Date(t.date).toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' }));
+    } else {
+      // Yearly by age in years
+      return data.map(t => {
+        const ageYears = parseInt(t.date.replace('age-', ''));
+        return ageYears === 0 ? 'An 1' : `An ${ageYears + 1}`;
+      });
+    }
+  });
   chartData = computed(() => this.weeklyTotals().map(t => t.total));
 
   chartDatasets = computed(() => {
@@ -338,6 +454,21 @@ export class FeedingComponent implements OnInit {
     const rawDate = form.time ? new Date(form.time) : new Date();
     const timestamp = isNaN(rawDate.getTime()) ? new Date() : rawDate;
 
+    // Validate date is not before birth or in the future
+    const birthDate = new Date(child.birthDate);
+    const today = new Date();
+    today.setHours(23, 59, 59, 999);
+
+    if (timestamp < birthDate) {
+      this.modal.openError('Eroare', `Hrănirea nu poate fi înaintea datei nașterii (${birthDate.toLocaleDateString('ro-RO', { day: '2-digit', month: 'long', year: 'numeric' })})`);
+      return;
+    }
+
+    if (timestamp > today) {
+      this.modal.openError('Eroare', 'Data hrănirii nu poate fi în viitor');
+      return;
+    }
+
     if (editingId) {
       // Update existing feeding
       this.feedingService.updateFeeding(editingId, {
@@ -417,5 +548,9 @@ export class FeedingComponent implements OnInit {
 
   toggleFullScreenChart(): void {
     this.fullScreenChartOpen.set(!this.fullScreenChartOpen());
+  }
+
+  setChartPeriod(period: 'weekly' | 'monthly' | 'yearly'): void {
+    this.chartPeriod.set(period);
   }
 }

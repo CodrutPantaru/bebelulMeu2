@@ -167,7 +167,7 @@
                     {{ measurement.value }} {{ getCategoryUnit(measurement.type) }}
                   </p>
                   <p class="text-sm text-slate-500">
-                    {{ measurement.date | date:'dd MMMM yyyy' }} • {{ measurement.ageInMonths }} luni
+                    {{ measurement.date | date:'dd MMMM yyyy' }} • {{ getAgeInMonthsForMeasurement(measurement) }} luni
                   </p>
                 </div>
               </div>
