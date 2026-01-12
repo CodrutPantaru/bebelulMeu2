@@ -60,9 +60,9 @@ export class DiversificareService {
     this.foodsSignal.set(
       foods.map(f => ({
         ...f,
-        introducedAt: f.introducedAt instanceof Date ? f.introducedAt : new Date(f.introducedAt),
+        introducedAt: f.introducedAt ? (f.introducedAt instanceof Date ? f.introducedAt : new Date(f.introducedAt)) : new Date(),
         lastTried: f.lastTried ? (f.lastTried instanceof Date ? f.lastTried : new Date(f.lastTried)) : undefined,
-        lastModified: f.lastModified instanceof Date ? f.lastModified : new Date(f.lastModified)
+        lastModified: f.lastModified ? (f.lastModified instanceof Date ? f.lastModified : new Date(f.lastModified)) : new Date()
       }))
     );
   }
@@ -80,7 +80,7 @@ export class DiversificareService {
       diversificare.map(d => ({
         ...d,
         startedAt: d.startedAt ? (d.startedAt instanceof Date ? d.startedAt : new Date(d.startedAt)) : undefined,
-        lastModified: d.lastModified instanceof Date ? d.lastModified : new Date(d.lastModified)
+        lastModified: d.lastModified ? (d.lastModified instanceof Date ? d.lastModified : new Date(d.lastModified)) : new Date()
       }))
     );
   }

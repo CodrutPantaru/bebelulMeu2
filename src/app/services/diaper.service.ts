@@ -48,8 +48,8 @@ export class DiaperService {
       const parsed = JSON.parse(stored) as Diaper[];
       const normalized = parsed.map(d => ({
         ...d,
-        lastRestockDate: typeof d.lastRestockDate === 'string' ? d.lastRestockDate : new Date(d.lastRestockDate).toISOString(),
-        lastModified: typeof d.lastModified === 'string' ? d.lastModified : new Date(d.lastModified).toISOString()
+        lastRestockDate: d.lastRestockDate ? (typeof d.lastRestockDate === 'string' ? d.lastRestockDate : new Date(d.lastRestockDate).toISOString()) : new Date().toISOString(),
+        lastModified: d.lastModified ? (typeof d.lastModified === 'string' ? d.lastModified : new Date(d.lastModified).toISOString()) : new Date().toISOString()
       }));
       this.diapers.set(normalized);
     } catch (err) {
@@ -63,7 +63,7 @@ export class DiaperService {
         const parsedChanges = JSON.parse(storedChanges) as DiaperChange[];
         const normalizedChanges = parsedChanges.map(c => ({
           ...c,
-          timestamp: typeof c.timestamp === 'string' ? c.timestamp : new Date(c.timestamp).toISOString()
+          timestamp: c.timestamp ? (typeof c.timestamp === 'string' ? c.timestamp : new Date(c.timestamp).toISOString()) : new Date().toISOString()
         }));
         this.diaperChanges.set(normalizedChanges);
       }
@@ -76,8 +76,8 @@ export class DiaperService {
   setDiapers(diapers: Diaper[]) {
     this.diapers.set(diapers.map(d => ({
       ...d,
-      lastModified: d.lastModified || new Date().toISOString(),
-      lastRestockDate: typeof d.lastRestockDate === 'string' ? d.lastRestockDate : d.lastRestockDate.toISOString(),
+      lastModified: d.lastModified ? d.lastModified : new Date().toISOString(),
+      lastRestockDate: d.lastRestockDate ? (typeof d.lastRestockDate === 'string' ? d.lastRestockDate : new Date(d.lastRestockDate).toISOString()) : new Date().toISOString(),
       usedBy: Array.isArray((d as any).usedBy) ? (d as any).usedBy : []
     })));
   }

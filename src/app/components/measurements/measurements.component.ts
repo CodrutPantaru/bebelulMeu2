@@ -15,7 +15,6 @@ import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
-import { NumberInputDirective } from '../../directives/number-input.directive';
 
 // Register required Chart.js components once for this standalone component
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
@@ -39,6 +38,8 @@ export class MeasurementsComponent implements OnInit {
   measurements = computed(() => this.measurementService.getAllMeasurements());
   
   fullScreenChartOpen = signal(false);
+  chartPeriod = signal<'all' | 'last-3-months' | 'last-6-months' | 'last-12-months'>('all');
+  chartOffset = signal<number>(0); // Only used for time-based navigation in future
 
   maxMonths = computed(() => {
     const child = this.activeChild();
@@ -46,7 +47,22 @@ export class MeasurementsComponent implements OnInit {
     const birth = new Date(child.birthDate);
     const now = new Date();
     const ageMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
-    return Math.min(60, Math.max(0, ageMonths + 12));
+    
+    const period = this.chartPeriod();
+    const offset = this.chartOffset();
+    let maxMonths = ageMonths + 12;
+    
+    if (period === 'last-3-months') {
+      maxMonths = Math.min(3, maxMonths);
+    } else if (period === 'last-6-months') {
+      maxMonths = Math.min(6, maxMonths);
+    } else if (period === 'last-12-months') {
+      maxMonths = Math.min(12, maxMonths);
+    }
+    
+    // If offset is used, we shift back in time
+    // For now, we'll keep it simple and just return the window size
+    return Math.max(0, maxMonths);
   });
   
   minDate = computed(() => {
@@ -539,5 +555,43 @@ export class MeasurementsComponent implements OnInit {
 
   toggleFullScreenChart(): void {
     this.fullScreenChartOpen.set(!this.fullScreenChartOpen());
+  }
+
+  setChartPeriod(period: 'all' | 'last-3-months' | 'last-6-months' | 'last-12-months'): void {
+    this.chartPeriod.set(period);
+    this.chartOffset.set(0);
+  }
+
+  navigatePeriod(direction: 'prev' | 'next'): void {
+    const current = this.chartOffset();
+    if (direction === 'prev') {
+      this.chartOffset.set(current + 1);
+    } else if (direction === 'next' && current > 0) {
+      this.chartOffset.set(current - 1);
+    }
+  }
+
+  getCurrentPeriodLabel(): string {
+    const offset = this.chartOffset();
+    const period = this.chartPeriod();
+    
+    if (offset === 0) {
+      if (period === 'all') return 'Tot istoricul';
+      if (period === 'last-3-months') return 'Ultimele 3 luni';
+      if (period === 'last-6-months') return 'Ultimele 6 luni';
+      return 'Ultimul an';
+    }
+    
+    // For measurements, offset navigation could shift the time window
+    if (period === 'last-3-months') {
+      return `Luni ${offset * 3}-${(offset + 1) * 3} în urmă`;
+    }
+    if (period === 'last-6-months') {
+      return `Luni ${offset * 6}-${(offset + 1) * 6} în urmă`;
+    }
+    if (period === 'last-12-months') {
+      return `An ${offset + 1} în urmă`;
+    }
+    return 'Tot istoricul';
   }
 }

@@ -52,8 +52,8 @@ export class FormulaService {
       doseMl: Number(item.doseMl) || 150,
       stockCount: Number(item.stockCount) || 0,
       avgDailyUsage: Number(item.avgDailyUsage) || 0,
-      lastRestockDate: typeof item.lastRestockDate === 'string' ? item.lastRestockDate : new Date(item.lastRestockDate).toISOString(),
-      lastModified: typeof item.lastModified === 'string' ? item.lastModified : new Date(item.lastModified || Date.now()).toISOString(),
+      lastRestockDate: item.lastRestockDate ? (typeof item.lastRestockDate === 'string' ? item.lastRestockDate : new Date(item.lastRestockDate).toISOString()) : new Date().toISOString(),
+      lastModified: item.lastModified ? (typeof item.lastModified === 'string' ? item.lastModified : new Date(item.lastModified).toISOString()) : new Date().toISOString(),
       usedBy: Array.isArray(item.usedBy) ? item.usedBy : []
     }));
   }

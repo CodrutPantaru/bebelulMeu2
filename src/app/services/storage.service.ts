@@ -284,8 +284,9 @@ export class StorageService {
     try {
       const data = await this.googleDrive.loadFromDrive(true);
       return data;
-    } catch (_err) {
-      return null;
+    } catch (err) {
+      console.error('Error loading Drive data:', err);
+      throw err;  // Re-throw to let the global error handler catch it
     }
   }
 
@@ -408,12 +409,18 @@ export class StorageService {
   }
 
   async loadFromDriveFiltered(selectedChildIds: string[]): Promise<void> {
+    let data: any;
     try {
-      const data = await this.googleDrive.loadFromDrive(true);
+      data = await this.googleDrive.loadFromDrive(true);
       if (!data) {
         return;
       }
+    } catch (err) {
+      console.error('Error loading data from Drive:', err);
+      throw err;
+    }
 
+    try {
       // Filter children
       const filteredChildren = (data.children || []).filter((c: any) => selectedChildIds.includes(c.id));
       
@@ -442,87 +449,152 @@ export class StorageService {
 
       // Load and filter measurements
       if (data.measurements && Array.isArray(data.measurements)) {
-        const filtered = data.measurements.filter((m: any) => selectedChildIds.includes(m.childId));
-        this.measurementService.setMeasurementsFromDrive(filtered);
+        try {
+          const filtered = data.measurements.filter((m: any) => selectedChildIds.includes(m.childId));
+          this.measurementService.setMeasurementsFromDrive(filtered);
+        } catch (err) {
+          console.error('Error loading measurements from Drive:', err);
+          throw err;
+        }
       }
 
       // Medicines are not child-specific, load all
       if (data.medicines && Array.isArray(data.medicines)) {
-        this.medicineService.setMedicinesFromDrive(data.medicines);
+        try {
+          this.medicineService.setMedicinesFromDrive(data.medicines);
+        } catch (err) {
+          console.error('Error loading medicines from Drive:', err);
+          throw err;
+        }
       }
 
       // Load and filter treatments
       if (data.treatments && Array.isArray(data.treatments)) {
-        const filtered = data.treatments.filter((t: any) => selectedChildIds.includes(t.childId));
-        this.treatmentService.setTreatmentsFromDrive(filtered);
+        try {
+          const filtered = data.treatments.filter((t: any) => selectedChildIds.includes(t.childId));
+          this.treatmentService.setTreatmentsFromDrive(filtered);
+        } catch (err) {
+          console.error('Error loading treatments from Drive:', err);
+          throw err;
+        }
       }
 
       // Load and filter treatment doses
       if (data.treatmentDoses && Array.isArray(data.treatmentDoses)) {
-        const filtered = data.treatmentDoses.filter((d: any) => selectedChildIds.includes(d.childId));
-        this.treatmentService.setDosesFromDrive(filtered);
+        try {
+          const filtered = data.treatmentDoses.filter((d: any) => selectedChildIds.includes(d.childId));
+          this.treatmentService.setDosesFromDrive(filtered);
+        } catch (err) {
+          console.error('Error loading treatment doses from Drive:', err);
+          throw err;
+        }
       }
 
       // Load and filter diapers
       if (data.diapers && Array.isArray(data.diapers)) {
-        const filtered = data.diapers.filter((d: any) => selectedChildIds.includes(d.childId));
-        this.diaperService.setDiapersFromDrive(filtered);
+        try {
+          const filtered = data.diapers.filter((d: any) => selectedChildIds.includes(d.childId));
+          this.diaperService.setDiapersFromDrive(filtered);
+        } catch (err) {
+          console.error('Error loading diapers from Drive:', err);
+          throw err;
+        }
       }
 
       // Foods are not child-specific, load all
       if (data.foods && Array.isArray(data.foods)) {
-        this.diversificareService.setFoodsFromDrive(data.foods);
+        try {
+          this.diversificareService.setFoodsFromDrive(data.foods);
+        } catch (err) {
+          console.error('Error loading foods from Drive:', err);
+          throw err;
+        }
       }
 
       // Load and filter child diversificare
       if (data.childDiversificare && Array.isArray(data.childDiversificare)) {
-        const filtered = data.childDiversificare.filter((cd: any) => selectedChildIds.includes(cd.childId));
-        this.diversificareService.setChildDiversificareFromDrive(filtered);
+        try {
+          const filtered = data.childDiversificare.filter((cd: any) => selectedChildIds.includes(cd.childId));
+          this.diversificareService.setChildDiversificareFromDrive(filtered);
+        } catch (err) {
+          console.error('Error loading child diversificare from Drive:', err);
+          throw err;
+        }
       }
 
       // Load and filter teething
       if (data.childTeeth && Array.isArray(data.childTeeth)) {
-        const filtered = data.childTeeth.filter((ct: any) => selectedChildIds.includes(ct.childId));
-        this.teethingService.importData(filtered);
+        try {
+          const filtered = data.childTeeth.filter((ct: any) => selectedChildIds.includes(ct.childId));
+          this.teethingService.importData(filtered);
+        } catch (err) {
+          console.error('Error loading teething from Drive:', err);
+          throw err;
+        }
       }
 
       // Load and filter feedings
       if (data.feedings && Array.isArray(data.feedings)) {
-        const filtered = data.feedings.filter((f: any) => selectedChildIds.includes(f.childId));
-        this.feedingService.setFeedingsFromDrive(filtered);
+        try {
+          const filtered = data.feedings.filter((f: any) => selectedChildIds.includes(f.childId));
+          this.feedingService.setFeedingsFromDrive(filtered);
+        } catch (err) {
+          console.error('Error loading feedings from Drive:', err);
+          throw err;
+        }
       }
 
       // Formulas are not child-specific, load all
       if (data.formulas && Array.isArray(data.formulas)) {
-        this.formulaService.setFormulaFromDrive(data.formulas);
+        try {
+          this.formulaService.setFormulaFromDrive(data.formulas);
+        } catch (err) {
+          console.error('Error loading formulas from Drive:', err);
+          throw err;
+        }
       }
 
       // Load and filter sleeps
       if (data.sleeps && Array.isArray(data.sleeps)) {
-        const filtered = data.sleeps.filter((s: any) => selectedChildIds.includes(s.childId));
-        this.sleepService.setFromDrive(filtered);
+        try {
+          const filtered = data.sleeps.filter((s: any) => selectedChildIds.includes(s.childId));
+          this.sleepService.setFromDrive(filtered);
+        } catch (err) {
+          console.error('Error loading sleeps from Drive:', err);
+          throw err;
+        }
       }
 
       // Load and filter developments
       if (data.developments && Array.isArray(data.developments)) {
-        const filtered = data.developments.filter((d: any) => selectedChildIds.includes(d.childId));
-        this.developmentService.importData(filtered);
+        try {
+          const filtered = data.developments.filter((d: any) => selectedChildIds.includes(d.childId));
+          this.developmentService.importData(filtered);
+        } catch (err) {
+          console.error('Error loading developments from Drive:', err);
+          throw err;
+        }
       }
 
       // Load and filter vaccine records
       if (data.vaccineDoneMap && typeof data.vaccineDoneMap === 'object') {
-        const filteredVaccineMap: Record<string, any> = {};
-        for (const childId of selectedChildIds) {
-          if (data.vaccineDoneMap[childId]) {
-            filteredVaccineMap[childId] = data.vaccineDoneMap[childId];
+        try {
+          const filteredVaccineMap: Record<string, any> = {};
+          for (const childId of selectedChildIds) {
+            if (data.vaccineDoneMap[childId]) {
+              filteredVaccineMap[childId] = data.vaccineDoneMap[childId];
+            }
           }
-        }
-        if (Object.keys(filteredVaccineMap).length > 0) {
-          this.saveVaccineDoneMap(filteredVaccineMap);
+          if (Object.keys(filteredVaccineMap).length > 0) {
+            this.saveVaccineDoneMap(filteredVaccineMap);
+          }
+        } catch (err) {
+          console.error('Error loading vaccine records from Drive:', err);
+          throw err;
         }
       }
-
     } catch (err) {
+      console.error('Error processing Drive data:', err);
       throw err;
     }
   }

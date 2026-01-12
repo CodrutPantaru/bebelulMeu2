@@ -38,7 +38,8 @@ export class SleepingComponent implements OnInit {
   editingId = signal<string | null>(null);
   fullScreenChartOpen = signal(false);
   pendingDeleteId = signal<string | null>(null);
-  chartPeriod = signal<'weekly' | 'monthly' | 'yearly'>('weekly');
+  chartPeriod = signal<'daily' | 'weekly' | 'monthly' | 'yearly'>('daily');
+  chartOffset = signal<number>(0); // 0 = current period, 1 = previous, etc.
 
   form = signal<{
     date: string;
@@ -69,26 +70,110 @@ export class SleepingComponent implements OnInit {
 
   recommendedSleep = computed(() => getRecommendedSleep(this.childAgeMonths()));
 
+  maxOffset = computed(() => {
+    const child = this.activeChild();
+    if (!child) return 0;
+    
+    const birthDate = new Date(child.birthDate);
+    const now = new Date();
+    const ageInDays = Math.floor((now.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24));
+    
+    const period = this.chartPeriod();
+    if (period === 'daily') {
+      return Math.floor(ageInDays / 7); // Each offset = 7 days
+    } else if (period === 'weekly') {
+      return Math.floor(ageInDays / 28); // Each offset = 4 weeks (28 days)
+    } else if (period === 'monthly') {
+      const ageInMonths = Math.floor(ageInDays / 30);
+      return Math.floor(ageInMonths / 12); // Each offset = 12 months
+    } else {
+      // Yearly: each offset = 3 years
+      const ageInMonths = Math.floor(ageInDays / 30);
+      const ageInYears = Math.floor(ageInMonths / 12);
+      return Math.floor(ageInYears / 3);
+    }
+  });
+
   weeklySummary = computed(() => {
     const child = this.activeChild();
     if (!child) return [];
     const period = this.chartPeriod();
+    const offset = this.chartOffset();
     
-    if (period === 'weekly') {
-      return this.sleepService.getWeeklySummary(child.id);
+    if (period === 'daily') {
+      return this.getDailySummary(child.id, offset); // 7 days
+    } else if (period === 'weekly') {
+      return this.getWeeklySummary(child.id, offset); // 4 weeks
     } else if (period === 'monthly') {
-      return this.getMonthlySummary(child.id);
+      return this.getMonthlySummary(child.id, offset); // 12 months
     } else {
-      return this.getYearlySummaryByAge(child.id);
+      return this.getYearlySummary(child.id, offset); // 3 years
     }
   });
 
-  private getMonthlySummary(childId: string): { date: string; totalHours: number }[] {
+  // Daily = last 7 days
+  private getDailySummary(childId: string, offset: number): { date: string; totalHours: number }[] {
+    const entries = this.sleepService.getSleepByChild(childId)();
+    const summary: { date: string; totalHours: number }[] = [];
+    
+    const now = new Date();
+    now.setDate(now.getDate() - (offset * 7)); // Go back offset * 7 days
+    
+    for (let i = 6; i >= 0; i--) {
+      const currentDate = new Date(now);
+      currentDate.setDate(now.getDate() - i);
+      const dateStr = currentDate.toISOString().split('T')[0];
+      
+      const dayEntries = entries.filter(e => e.date === dateStr);
+      const totalMinutes = dayEntries.reduce((sum, e) => sum + (e.duration || 0), 0);
+      
+      summary.push({
+        date: dateStr,
+        totalHours: Math.round((totalMinutes / 60) * 10) / 10
+      });
+    }
+    
+    return summary;
+  }
+
+  // Weekly = last 4 weeks
+  private getWeeklySummary(childId: string, offset: number): { date: string; totalHours: number }[] {
+    const entries = this.sleepService.getSleepByChild(childId)();
+    const summary: { date: string; totalHours: number }[] = [];
+    
+    const now = new Date();
+    now.setDate(now.getDate() - (offset * 28)); // Go back offset * 4 weeks
+    
+    for (let week = 3; week >= 0; week--) {
+      const weekStart = new Date(now);
+      weekStart.setDate(now.getDate() - (week * 7 + 6));
+      const weekEnd = new Date(now);
+      weekEnd.setDate(now.getDate() - (week * 7));
+      
+      let totalMinutes = 0;
+      for (let d = new Date(weekStart); d <= weekEnd; d.setDate(d.getDate() + 1)) {
+        const dateStr = d.toISOString().split('T')[0];
+        const dayEntries = entries.filter(e => e.date === dateStr);
+        totalMinutes += dayEntries.reduce((sum, e) => sum + (e.duration || 0), 0);
+      }
+      
+      summary.push({
+        date: weekEnd.toISOString().split('T')[0],
+        totalHours: Math.round((totalMinutes / 60) * 10) / 10
+      });
+    }
+    
+    return summary;
+  }
+
+  // Monthly = last 12 months
+  private getMonthlySummary(childId: string, offset: number = 0): { date: string; totalHours: number }[] {
     const entries = this.sleepService.getSleepByChild(childId)();
     const monthlyMap = new Map<string, number>();
 
-    // Get last 12 months
+    // Get 12 months starting from offset * 12 months ago
     const now = new Date();
+    now.setMonth(now.getMonth() - (offset * 12));
     for (let i = 11; i >= 0; i--) {
       const month = new Date(now.getFullYear(), now.getMonth() - i, 1);
       const key = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, '0')}`;
@@ -110,7 +195,8 @@ export class SleepingComponent implements OnInit {
     }));
   }
 
-  private getYearlySummaryByAge(childId: string): { date: string; totalHours: number }[] {
+  // Yearly = last 3 years
+  private getYearlySummary(childId: string, offset: number = 0): { date: string; totalHours: number }[] {
     const child = this.activeChild();
     if (!child) return [];
 
@@ -146,10 +232,19 @@ export class SleepingComponent implements OnInit {
     const period = this.chartPeriod();
     const data = this.weeklySummary();
     
-    if (period === 'weekly') {
+    if (period === 'daily') {
       return data.map(day => new Date(day.date).toLocaleDateString('ro-RO', { weekday: 'short', day: '2-digit' }));
+    } else if (period === 'weekly') {
+      return data.map((day: { date: string; totalHours: number }) => {
+        const endDate = new Date(day.date);
+        const startDate = new Date(endDate);
+        startDate.setDate(endDate.getDate() - 6);
+        const start = startDate.toLocaleDateString('ro-RO', { month: 'short', day: '2-digit' });
+        const end = endDate.toLocaleDateString('ro-RO', { month: 'short', day: '2-digit' });
+        return `${start} - ${end}`;
+      });
     } else if (period === 'monthly') {
-      return data.map(day => new Date(day.date).toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' }));
+      return data.map(day => new Date(day.date).toLocaleDateString('ro-RO', { month: 'short' }));
     } else {
       return data.map(day => {
         const ageYears = parseInt(day.date.replace('age-', ''));
@@ -362,7 +457,42 @@ export class SleepingComponent implements OnInit {
     return Math.min((totalHours / maxHours) * 100, 100);
   }
 
-  setChartPeriod(period: 'weekly' | 'monthly' | 'yearly'): void {
+  setChartPeriod(period: 'daily' | 'weekly' | 'monthly' | 'yearly'): void {
     this.chartPeriod.set(period);
+    this.chartOffset.set(0); // Reset to current period when changing type
+  }
+
+  navigatePeriod(direction: 'prev' | 'next'): void {
+    const current = this.chartOffset();
+    const maxOff = this.maxOffset();
+    
+    if (direction === 'prev' && current < maxOff) {
+      this.chartOffset.set(current + 1);
+    } else if (direction === 'next' && current > 0) {
+      this.chartOffset.set(current - 1);
+    }
+  }
+
+  getCurrentPeriodLabel(): string {
+    const offset = this.chartOffset();
+    const period = this.chartPeriod();
+    
+    if (offset === 0) {
+      if (period === 'daily') return 'Ultimele 7 zile';
+      if (period === 'weekly') return 'Ultimele 4 săptămâni';
+      if (period === 'monthly') return 'Ultimele 12 luni';
+      return 'Ultimii 3 ani';
+    }
+    
+    if (period === 'daily') {
+      return offset === 1 ? 'Cu 7 zile în urmă' : `Cu ${offset * 7} zile în urmă`;
+    }
+    if (period === 'weekly') {
+      return offset === 1 ? 'Cu 4 săptămâni în urmă' : `Cu ${offset * 4} săptămâni în urmă`;
+    }
+    if (period === 'monthly') {
+      return offset === 1 ? 'Cu 12 luni în urmă' : `Cu ${offset * 12} luni în urmă`;
+    }
+    return `Cu ${offset * 3} ani în urmă`;
   }
 }

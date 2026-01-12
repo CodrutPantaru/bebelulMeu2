@@ -1,0 +1,1383 @@
+{
+  "timestamp": "2026-01-21T20:24:50.358Z",
+  "children": [
+    {
+      "id": "mkbm0faljbkdc5f1l2h",
+      "name": "Matei",
+      "birthDate": "2025-09-14",
+      "sex": "male",
+      "createdAt": "2026-01-12T20:22:36.141Z",
+      "lastModified": "2026-01-12T20:22:36.141Z"
+    }
+  ],
+  "measurements": [
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-12",
+      "height": 65.5,
+      "weight": 7.25,
+      "headCircumference": 42.3,
+      "notes": "",
+      "id": "m-1768249437020-abc1",
+      "createdAt": "2026-01-12T20:22:36.141Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-15",
+      "height": 65.7,
+      "weight": 7.28,
+      "headCircumference": 42.4,
+      "notes": "",
+      "id": "m-1768249437020-abc2",
+      "createdAt": "2026-01-15T10:22:36.141Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-18",
+      "height": 65.9,
+      "weight": 7.32,
+      "headCircumference": 42.5,
+      "notes": "",
+      "id": "m-1768249437020-abc3",
+      "createdAt": "2026-01-18T14:22:36.141Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-21",
+      "height": 66.1,
+      "weight": 7.35,
+      "headCircumference": 42.6,
+      "notes": "",
+      "id": "m-1768249437020-abc4",
+      "createdAt": "2026-01-21T09:22:36.141Z"
+    }
+  ],
+  "treatments": [
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "condition": "febra",
+      "medicineName": "Panadol",
+      "medicineId": "med-1768249437020-c4vooe",
+      "dosage": "5",
+      "frequency": "three-times-daily",
+      "startDate": "2026-01-12T22:23:00",
+      "durationDays": 7,
+      "notes": "",
+      "status": "active",
+      "id": "1768249437020-oucq1awl6",
+      "createdAt": "2026-01-12T20:23:57.020Z",
+      "lastModified": "2026-01-12T20:23:57.020Z"
+    }
+  ],
+  "treatmentDoses": [],
+  "childDiversificare": [],
+  "childTeeth": [
+    {
+      "id": "mkbm1b5uaj3l2yda5tg",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "toothId": "t11",
+      "isEmerged": true,
+      "emergedAt": "2026-01-12T20:23:17.442Z",
+      "createdAt": "2026-01-12T20:23:17.442Z",
+      "lastModified": "2026-01-12T20:23:17.442Z"
+    }
+  ],
+  "feedings": [
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 90,
+      "type": "pumped",
+      "timestamp": "2026-01-12T06:30:00.000Z",
+      "notes": "Alăptare - lapte muls (90ml)",
+      "id": "feed-1768249375775-6aba43"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-12T09:45:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "id": "feed-1768249378348-i21p3q"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 100,
+      "type": "breastmilk",
+      "timestamp": "2026-01-12T12:15:00.000Z",
+      "notes": "Alăptare - Sân drept: 15 min (~100ml estimat)",
+      "id": "feed-1768249383629-hxh39u"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-12T15:30:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474169-o6tzs2"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 80,
+      "type": "pumped",
+      "timestamp": "2026-01-12T18:00:00.000Z",
+      "notes": "Alăptare - lapte muls (80ml)",
+      "id": "feed-1768249474170-p7uv3t"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-12T21:00:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474171-q8xw4u"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 95,
+      "type": "pumped",
+      "timestamp": "2026-01-13T06:45:00.000Z",
+      "notes": "Alăptare - lapte muls (95ml)",
+      "id": "feed-1768249474172-r9yz5v"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-13T09:30:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "id": "feed-1768249474173-s0ab6w"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 110,
+      "type": "breastmilk",
+      "timestamp": "2026-01-13T12:30:00.000Z",
+      "notes": "Alăptare - Sân stâng: 16 min (~110ml estimat)",
+      "id": "feed-1768249474174-t1bc7x"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-13T15:45:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474175-u2cd8y"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 85,
+      "type": "pumped",
+      "timestamp": "2026-01-13T18:30:00.000Z",
+      "notes": "Alăptare - lapte muls (85ml)",
+      "id": "feed-1768249474176-v3de9z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-13T21:15:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474177-w4ef0a"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 100,
+      "type": "pumped",
+      "timestamp": "2026-01-14T07:00:00.000Z",
+      "notes": "Alăptare - lapte muls (100ml)",
+      "id": "feed-1768249474178-x5fg1b"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-14T10:00:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "id": "feed-1768249474179-y6gh2c"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 105,
+      "type": "breastmilk",
+      "timestamp": "2026-01-14T13:00:00.000Z",
+      "notes": "Alăptare - Sân drept: 15 min (~105ml estimat)",
+      "id": "feed-1768249474180-z7hi3d"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-14T16:15:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474181-a8ij4e"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 90,
+      "type": "pumped",
+      "timestamp": "2026-01-14T19:00:00.000Z",
+      "notes": "Alăptare - lapte muls (90ml)",
+      "id": "feed-1768249474182-b9jk5f"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-14T22:00:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474183-c0kl6g"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 98,
+      "type": "pumped",
+      "timestamp": "2026-01-15T06:30:00.000Z",
+      "notes": "Alăptare - lapte muls (98ml)",
+      "id": "feed-1768249474184-d1lm7h"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-15T09:45:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "id": "feed-1768249474185-e2mn8i"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 115,
+      "type": "breastmilk",
+      "timestamp": "2026-01-15T12:45:00.000Z",
+      "notes": "Alăptare - Sân stâng: 17 min (~115ml estimat)",
+      "id": "feed-1768249474186-f3no9j"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-15T16:00:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474187-g4op0k"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 92,
+      "type": "pumped",
+      "timestamp": "2026-01-15T19:15:00.000Z",
+      "notes": "Alăptare - lapte muls (92ml)",
+      "id": "feed-1768249474188-h5pq1l"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-15T22:15:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474189-i6qr2m"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 102,
+      "type": "pumped",
+      "timestamp": "2026-01-16T07:00:00.000Z",
+      "notes": "Alăptare - lapte muls (102ml)",
+      "id": "feed-1768249474190-j7rs3n"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-16T10:15:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "id": "feed-1768249474191-k8st4o"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 108,
+      "type": "breastmilk",
+      "timestamp": "2026-01-16T13:30:00.000Z",
+      "notes": "Alăptare - Sân drept: 15 min (~108ml estimat)",
+      "id": "feed-1768249474192-l9tu5p"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-16T16:45:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474193-m0uv6q"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 95,
+      "type": "pumped",
+      "timestamp": "2026-01-16T19:30:00.000Z",
+      "notes": "Alăptare - lapte muls (95ml)",
+      "id": "feed-1768249474194-n1vw7r"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-16T22:30:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474195-o2wx8s"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 97,
+      "type": "pumped",
+      "timestamp": "2026-01-17T06:45:00.000Z",
+      "notes": "Alăptare - lapte muls (97ml)",
+      "id": "feed-1768249474196-p3xy9t"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-17T10:00:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "id": "feed-1768249474197-q4yz0u"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 112,
+      "type": "breastmilk",
+      "timestamp": "2026-01-17T13:15:00.000Z",
+      "notes": "Alăptare - Sân stâng: 16 min (~112ml estimat)",
+      "id": "feed-1768249474198-r5za1v"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-17T16:30:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474199-s6ab2w"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 88,
+      "type": "pumped",
+      "timestamp": "2026-01-17T19:45:00.000Z",
+      "notes": "Alăptare - lapte muls (88ml)",
+      "id": "feed-1768249474200-t7bc3x"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-17T22:45:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474201-u8cd4y"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 105,
+      "type": "pumped",
+      "timestamp": "2026-01-18T07:15:00.000Z",
+      "notes": "Alăptare - lapte muls (105ml)",
+      "id": "feed-1768249474202-v9de5z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-18T10:30:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "id": "feed-1768249474203-w0ef6a"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 110,
+      "type": "breastmilk",
+      "timestamp": "2026-01-18T13:45:00.000Z",
+      "notes": "Alăptare - Sân drept: 15 min (~110ml estimat)",
+      "id": "feed-1768249474204-x1fg7b"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-18T17:00:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474205-y2gh8c"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 98,
+      "type": "pumped",
+      "timestamp": "2026-01-18T20:00:00.000Z",
+      "notes": "Alăptare - lapte muls (98ml)",
+      "id": "feed-1768249474206-z3hi9d"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-18T23:00:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474207-a4ij0e"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 100,
+      "type": "pumped",
+      "timestamp": "2026-01-19T06:30:00.000Z",
+      "notes": "Alăptare - lapte muls (100ml)",
+      "id": "feed-1768249474208-b5jk1f"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-19T09:45:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "id": "feed-1768249474209-c6kl2g"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 118,
+      "type": "breastmilk",
+      "timestamp": "2026-01-19T13:00:00.000Z",
+      "notes": "Alăptare - Sân stâng: 17 min (~118ml estimat)",
+      "id": "feed-1768249474210-d7lm3h"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-19T16:15:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474211-e8mn4i"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 93,
+      "type": "pumped",
+      "timestamp": "2026-01-19T19:30:00.000Z",
+      "notes": "Alăptare - lapte muls (93ml)",
+      "id": "feed-1768249474212-f9no5j"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-19T22:30:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474213-g0op6k"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 104,
+      "type": "pumped",
+      "timestamp": "2026-01-20T07:00:00.000Z",
+      "notes": "Alăptare - lapte muls (104ml)",
+      "id": "feed-1768249474214-h1pq7l"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-20T10:15:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "id": "feed-1768249474215-i2qr8m"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 115,
+      "type": "breastmilk",
+      "timestamp": "2026-01-20T13:30:00.000Z",
+      "notes": "Alăptare - Sân drept: 16 min (~115ml estimat)",
+      "id": "feed-1768249474216-j3rs9n"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-20T16:45:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474217-k4st0o"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 96,
+      "type": "pumped",
+      "timestamp": "2026-01-20T19:45:00.000Z",
+      "notes": "Alăptare - lapte muls (96ml)",
+      "id": "feed-1768249474218-l5tu1p"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-20T22:45:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474219-m6uv2q"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 99,
+      "type": "pumped",
+      "timestamp": "2026-01-21T06:45:00.000Z",
+      "notes": "Alăptare - lapte muls (99ml)",
+      "id": "feed-1768249474220-n7vw3r"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-21T10:00:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "id": "feed-1768249474221-o8wx4s"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 120,
+      "type": "breastmilk",
+      "timestamp": "2026-01-21T13:15:00.000Z",
+      "notes": "Alăptare - Sân stâng: 17 min (~120ml estimat)",
+      "id": "feed-1768249474222-p9xy5t"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "volumeMl": 150,
+      "preparedVolumeMl": 150,
+      "preparedPortions": 5,
+      "type": "formula",
+      "timestamp": "2026-01-21T16:30:00.000Z",
+      "notes": "Alimentare rapidă - 5 linguriți (25g praf)",
+      "formulaLotId": "formula-1768249464319",
+      "id": "feed-1768249474223-q0yz6u"
+    }
+  ],
+  "sleeps": [
+    {
+      "id": "s-1768249360776",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-12",
+      "startTime": "22:22",
+      "endTime": "23:55",
+      "duration": 93,
+      "quality": "good",
+      "notes": "Somn noturni",
+      "createdAt": "2026-01-12T20:22:40.776Z"
+    },
+    {
+      "id": "s-1768249360777",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-12",
+      "startTime": "12:30",
+      "endTime": "13:50",
+      "duration": 80,
+      "quality": "good",
+      "notes": "Somn de amiază",
+      "createdAt": "2026-01-12T12:30:00.000Z"
+    },
+    {
+      "id": "s-1768249360778",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-12",
+      "startTime": "16:00",
+      "endTime": "17:15",
+      "duration": 75,
+      "quality": "good",
+      "notes": "Somn după-amiezii",
+      "createdAt": "2026-01-12T16:00:00.000Z"
+    },
+    {
+      "id": "s-1768249360779",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-13",
+      "startTime": "23:15",
+      "endTime": "00:45",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn noturni",
+      "createdAt": "2026-01-13T23:15:00.000Z"
+    },
+    {
+      "id": "s-1768249360780",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-13",
+      "startTime": "13:00",
+      "endTime": "14:30",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn de amiază",
+      "createdAt": "2026-01-13T13:00:00.000Z"
+    },
+    {
+      "id": "s-1768249360781",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-13",
+      "startTime": "16:45",
+      "endTime": "17:45",
+      "duration": 60,
+      "quality": "good",
+      "notes": "Somn după-amiezii",
+      "createdAt": "2026-01-13T16:45:00.000Z"
+    },
+    {
+      "id": "s-1768249360782",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-14",
+      "startTime": "23:30",
+      "endTime": "01:00",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn noturni",
+      "createdAt": "2026-01-14T23:30:00.000Z"
+    },
+    {
+      "id": "s-1768249360783",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-14",
+      "startTime": "13:30",
+      "endTime": "14:45",
+      "duration": 75,
+      "quality": "good",
+      "notes": "Somn de amiază",
+      "createdAt": "2026-01-14T13:30:00.000Z"
+    },
+    {
+      "id": "s-1768249360784",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-14",
+      "startTime": "17:15",
+      "endTime": "18:15",
+      "duration": 60,
+      "quality": "good",
+      "notes": "Somn după-amiezii",
+      "createdAt": "2026-01-14T17:15:00.000Z"
+    },
+    {
+      "id": "s-1768249360785",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-15",
+      "startTime": "23:00",
+      "endTime": "00:30",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn noturni",
+      "createdAt": "2026-01-15T23:00:00.000Z"
+    },
+    {
+      "id": "s-1768249360786",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-15",
+      "startTime": "12:45",
+      "endTime": "14:15",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn de amiază",
+      "createdAt": "2026-01-15T12:45:00.000Z"
+    },
+    {
+      "id": "s-1768249360787",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-15",
+      "startTime": "16:30",
+      "endTime": "17:30",
+      "duration": 60,
+      "quality": "good",
+      "notes": "Somn după-amiezii",
+      "createdAt": "2026-01-15T16:30:00.000Z"
+    },
+    {
+      "id": "s-1768249360788",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-16",
+      "startTime": "23:15",
+      "endTime": "00:45",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn noturni",
+      "createdAt": "2026-01-16T23:15:00.000Z"
+    },
+    {
+      "id": "s-1768249360789",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-16",
+      "startTime": "13:15",
+      "endTime": "14:45",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn de amiază",
+      "createdAt": "2026-01-16T13:15:00.000Z"
+    },
+    {
+      "id": "s-1768249360790",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-16",
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "duration": 60,
+      "quality": "good",
+      "notes": "Somn după-amiezii",
+      "createdAt": "2026-01-16T17:00:00.000Z"
+    },
+    {
+      "id": "s-1768249360791",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-17",
+      "startTime": "23:30",
+      "endTime": "01:00",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn noturni",
+      "createdAt": "2026-01-17T23:30:00.000Z"
+    },
+    {
+      "id": "s-1768249360792",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-17",
+      "startTime": "13:00",
+      "endTime": "14:30",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn de amiază",
+      "createdAt": "2026-01-17T13:00:00.000Z"
+    },
+    {
+      "id": "s-1768249360793",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-17",
+      "startTime": "16:45",
+      "endTime": "17:45",
+      "duration": 60,
+      "quality": "good",
+      "notes": "Somn după-amiezii",
+      "createdAt": "2026-01-17T16:45:00.000Z"
+    },
+    {
+      "id": "s-1768249360794",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-18",
+      "startTime": "23:00",
+      "endTime": "00:30",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn noturni",
+      "createdAt": "2026-01-18T23:00:00.000Z"
+    },
+    {
+      "id": "s-1768249360795",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-18",
+      "startTime": "13:45",
+      "endTime": "15:15",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn de amiază",
+      "createdAt": "2026-01-18T13:45:00.000Z"
+    },
+    {
+      "id": "s-1768249360796",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-18",
+      "startTime": "17:30",
+      "endTime": "18:30",
+      "duration": 60,
+      "quality": "good",
+      "notes": "Somn după-amiezii",
+      "createdAt": "2026-01-18T17:30:00.000Z"
+    },
+    {
+      "id": "s-1768249360797",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-19",
+      "startTime": "23:15",
+      "endTime": "00:45",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn noturni",
+      "createdAt": "2026-01-19T23:15:00.000Z"
+    },
+    {
+      "id": "s-1768249360798",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-19",
+      "startTime": "13:00",
+      "endTime": "14:30",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn de amiază",
+      "createdAt": "2026-01-19T13:00:00.000Z"
+    },
+    {
+      "id": "s-1768249360799",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-19",
+      "startTime": "16:30",
+      "endTime": "17:30",
+      "duration": 60,
+      "quality": "good",
+      "notes": "Somn după-amiezii",
+      "createdAt": "2026-01-19T16:30:00.000Z"
+    },
+    {
+      "id": "s-1768249360800",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-20",
+      "startTime": "23:30",
+      "endTime": "01:00",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn noturni",
+      "createdAt": "2026-01-20T23:30:00.000Z"
+    },
+    {
+      "id": "s-1768249360801",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-20",
+      "startTime": "13:30",
+      "endTime": "15:00",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn de amiază",
+      "createdAt": "2026-01-20T13:30:00.000Z"
+    },
+    {
+      "id": "s-1768249360802",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-20",
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "duration": 60,
+      "quality": "good",
+      "notes": "Somn după-amiezii",
+      "createdAt": "2026-01-20T17:00:00.000Z"
+    },
+    {
+      "id": "s-1768249360803",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-21",
+      "startTime": "23:15",
+      "endTime": "00:45",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn noturni",
+      "createdAt": "2026-01-21T23:15:00.000Z"
+    },
+    {
+      "id": "s-1768249360804",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-21",
+      "startTime": "13:15",
+      "endTime": "14:45",
+      "duration": 90,
+      "quality": "good",
+      "notes": "Somn de amiază",
+      "createdAt": "2026-01-21T13:15:00.000Z"
+    },
+    {
+      "id": "s-1768249360805",
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "date": "2026-01-21",
+      "startTime": "16:45",
+      "endTime": "17:45",
+      "duration": 60,
+      "quality": "good",
+      "notes": "Somn după-amiezii",
+      "createdAt": "2026-01-21T16:45:00.000Z"
+    }
+  ],
+  "developments": [],
+  "diapers": [
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-12T07:15:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435000-abc1",
+      "createdAt": "2026-01-12T07:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-12T10:30:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435001-abc2",
+      "createdAt": "2026-01-12T10:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-12T14:00:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435002-abc3",
+      "createdAt": "2026-01-12T14:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-12T17:45:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435003-abc4",
+      "createdAt": "2026-01-12T17:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-12T20:30:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435004-abc5",
+      "createdAt": "2026-01-12T20:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-13T07:30:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435005-abc6",
+      "createdAt": "2026-01-13T07:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-13T11:00:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435006-abc7",
+      "createdAt": "2026-01-13T11:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-13T14:30:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435007-abc8",
+      "createdAt": "2026-01-13T14:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-13T18:00:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435008-abc9",
+      "createdAt": "2026-01-13T18:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-13T21:30:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435009-abc10",
+      "createdAt": "2026-01-13T21:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-14T07:45:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435010-abc11",
+      "createdAt": "2026-01-14T07:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-14T11:15:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435011-abc12",
+      "createdAt": "2026-01-14T11:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-14T14:45:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435012-abc13",
+      "createdAt": "2026-01-14T14:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-14T18:15:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435013-abc14",
+      "createdAt": "2026-01-14T18:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-14T21:45:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435014-abc15",
+      "createdAt": "2026-01-14T21:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-15T08:00:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435015-abc16",
+      "createdAt": "2026-01-15T08:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-15T11:30:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435016-abc17",
+      "createdAt": "2026-01-15T11:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-15T15:00:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435017-abc18",
+      "createdAt": "2026-01-15T15:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-15T18:30:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435018-abc19",
+      "createdAt": "2026-01-15T18:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-15T22:00:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435019-abc20",
+      "createdAt": "2026-01-15T22:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-16T08:15:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435020-abc21",
+      "createdAt": "2026-01-16T08:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-16T11:45:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435021-abc22",
+      "createdAt": "2026-01-16T11:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-16T15:15:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435022-abc23",
+      "createdAt": "2026-01-16T15:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-16T18:45:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435023-abc24",
+      "createdAt": "2026-01-16T18:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-16T22:15:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435024-abc25",
+      "createdAt": "2026-01-16T22:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-17T08:30:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435025-abc26",
+      "createdAt": "2026-01-17T08:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-17T12:00:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435026-abc27",
+      "createdAt": "2026-01-17T12:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-17T15:30:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435027-abc28",
+      "createdAt": "2026-01-17T15:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-17T19:00:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435028-abc29",
+      "createdAt": "2026-01-17T19:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-17T22:30:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435029-abc30",
+      "createdAt": "2026-01-17T22:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-18T08:45:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435030-abc31",
+      "createdAt": "2026-01-18T08:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-18T12:15:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435031-abc32",
+      "createdAt": "2026-01-18T12:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-18T15:45:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435032-abc33",
+      "createdAt": "2026-01-18T15:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-18T19:15:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435033-abc34",
+      "createdAt": "2026-01-18T19:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-18T22:45:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435034-abc35",
+      "createdAt": "2026-01-18T22:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-19T09:00:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435035-abc36",
+      "createdAt": "2026-01-19T09:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-19T12:30:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435036-abc37",
+      "createdAt": "2026-01-19T12:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-19T16:00:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435037-abc38",
+      "createdAt": "2026-01-19T16:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-19T19:30:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435038-abc39",
+      "createdAt": "2026-01-19T19:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-19T23:00:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435039-abc40",
+      "createdAt": "2026-01-19T23:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-20T09:15:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435040-abc41",
+      "createdAt": "2026-01-20T09:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-20T12:45:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435041-abc42",
+      "createdAt": "2026-01-20T12:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-20T16:15:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435042-abc43",
+      "createdAt": "2026-01-20T16:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-20T19:45:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435043-abc44",
+      "createdAt": "2026-01-20T19:45:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-20T23:15:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435044-abc45",
+      "createdAt": "2026-01-20T23:15:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-21T09:30:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435045-abc46",
+      "createdAt": "2026-01-21T09:30:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-21T13:00:00.000Z",
+      "type": "wet",
+      "notes": "Diaper change - umed",
+      "id": "d-1768249435046-abc47",
+      "createdAt": "2026-01-21T13:00:00.000Z"
+    },
+    {
+      "childId": "mkbm0faljbkdc5f1l2h",
+      "timestamp": "2026-01-21T16:30:00.000Z",
+      "type": "dirty",
+      "notes": "Diaper change - murdar",
+      "id": "d-1768249435047-abc48",
+      "createdAt": "2026-01-21T16:30:00.000Z"
+    }
+  ],
+  "vaccineDoneMap": { "mkbm0faljbkdc5f1l2h": ["v1", "v2", "v3"] },
+  "medicines": [
+    {
+      "name": "Panadol",
+      "producer": "",
+      "unit": "ml",
+      "dosage": 0,
+      "openedAt": "",
+      "quantity": 100,
+      "initialQuantity": 100,
+      "shelfLifeDays": 365,
+      "price": 0,
+      "notes": "",
+      "id": "med-1768249437020-c4vooe",
+      "status": "active",
+      "lastModified": "2026-01-12T20:23:57.020Z"
+    }
+  ],
+  "foods": [],
+  "formulas": [
+    {
+      "brand": "Apatmil",
+      "variant": "1",
+      "numberOfPackages": 1,
+      "packageGrams": 400,
+      "doseMl": 5,
+      "stockCount": 0,
+      "avgDailyUsage": 6,
+      "notes": "",
+      "lastRestockDate": "2026-01-12T20:24:24.319Z",
+      "id": "formula-1768249464319",
+      "lastModified": "2026-01-12T20:24:34.170Z",
+      "usedBy": ["mkbm0faljbkdc5f1l2h"],
+      "consumedPortions": 50
+    }
+  ]
+}

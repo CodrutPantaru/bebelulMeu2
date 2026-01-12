@@ -20,38 +20,29 @@ export class GlobalErrorHandler implements ErrorHandler {
       this.logToExternalService(errorMessage, stack, error);
     }
 
-    // Don't show toast for internal/code errors - only for user-facing errors
-    if (!this.isInternalError(error)) {
+    // Always log to console for debugging
+    console.error('Global Error Handler:', error);
+
+    // Show user-facing errors in toast
+    if (!this.isInternalFrameworkError(error)) {
       this.showUserError(error);
-    }else{
-      console.error(error);
     }
   }
 
   /**
-   * Determines if an error is internal (code-related) vs user-facing (network, auth, etc)
-   * Internal errors are logged but not shown in toast
+   * Determines if an error is an internal framework/signal error that shouldn't be shown to user
+   * Only truly internal framework errors should be filtered here
    */
-  private isInternalError(error: Error): boolean {
+  private isInternalFrameworkError(error: Error): boolean {
     const message = error.message || '';
     
-    // List of internal error patterns that shouldn't show in toast
+    // Only filter out truly internal framework errors
     const internalPatterns = [
-      'Cannot read property',
-      'Cannot set property',
-      'is not a function',
-      'is not defined',
-      'Maximum call stack',
-      'Identifier',
-      'Unexpected token',
-      'JSON.parse',
-      'TypeError',
-      'ReferenceError',
-      'Uncaught',
-      'at ',  // Stack trace indicators
       'Signal',
       'subscri',
       'NgZone',
+      'zone.js',
+      'change detection',
     ];
     
     return internalPatterns.some(pattern => message.includes(pattern));
@@ -82,7 +73,7 @@ export class GlobalErrorHandler implements ErrorHandler {
 
   private showUserError(error: Error): void {
     // Customize message based on error type
-    let userMessage = 'A apărut o eroare.';
+    let userMessage = 'A apărut o eroare. Verifi-ți datele și încearcă din nou.';
     
     if (error.message?.includes('NetworkError') || error.message?.includes('Failed to fetch')) {
       userMessage = 'Eroare de conexiune. Verifică conexiunea la internet.';
@@ -92,6 +83,8 @@ export class GlobalErrorHandler implements ErrorHandler {
       userMessage = 'Sesiune expirată. Te rugăm să te autentifici din nou.';
     } else if (error.message?.includes('403') || error.message?.includes('Forbidden')) {
       userMessage = 'Nu ai permisiunea să accesezi această resursă.';
+    } else if (error.message?.includes('Cannot read property') || error.message?.includes('undefined')) {
+      userMessage = 'Date incomplete sau invalide. Încearcă din nou sau contactează suportul.';
     }
     
     this.toast.error(userMessage);

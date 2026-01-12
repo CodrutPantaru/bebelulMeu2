@@ -116,7 +116,7 @@ export class FeedingService {
       volumeMl: Number(f.volumeMl) || 0,
       preparedVolumeMl: f.preparedVolumeMl !== undefined ? Number(f.preparedVolumeMl) || 0 : undefined,
       preparedPortions: f.preparedPortions !== undefined ? Number(f.preparedPortions) || 0 : undefined,
-      timestamp: typeof f.timestamp === 'string' ? f.timestamp : new Date(f.timestamp).toISOString()
+      timestamp: f.timestamp ? (typeof f.timestamp === 'string' ? f.timestamp : new Date(f.timestamp).toISOString()) : new Date().toISOString()
     })));
   }
 

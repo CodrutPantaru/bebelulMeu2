@@ -71,7 +71,7 @@ export class MeasurementService {
   setMeasurementsFromDrive(measurements: Measurement[]): void {
     const converted = (measurements || []).map(m => ({
       ...m,
-      date: new Date(m.date)
+      date: m.date ? new Date(m.date) : new Date()
     }));
     this.measurements.set(converted);
   }

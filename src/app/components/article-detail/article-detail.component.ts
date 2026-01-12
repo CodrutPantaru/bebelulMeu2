@@ -53,15 +53,19 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
         hasPremiumFeature: !!article.premiumFeature
       });
 
-      // SEO
+      // SEO with article-specific meta tags
       this.seo.updateMetaTags({
         title: `${article.title} - Bebelul Meu`,
         description: article.excerpt,
         keywords: article.tags.join(', '),
         author: article.author,
         type: 'article',
-        image: article.imageUrl
+        image: article.imageUrl,
+        url: `https://bebelulmeu.ro/resources/${article.slug}`
       });
+
+      // Add article-specific meta tags
+      this.addArticleMetaTags(article);
     });
   }
 
@@ -235,4 +239,41 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
     const blocks = this.elementRef.nativeElement.querySelectorAll('.content-block');
     blocks.forEach((block: Element) => observer.observe(block));
   }
+
+  /**
+   * Add article-specific meta tags for better social media sharing
+   */
+  private addArticleMetaTags(article: Article): void {
+    const metaService = this.elementRef.nativeElement.ownerDocument.head;
+    
+    // Remove existing article meta tags if any
+    const existingTags = metaService.querySelectorAll('meta[property^="article:"]');
+    existingTags.forEach((tag: Element) => tag.remove());
+
+    // Create article-specific meta tags
+    const metaTags = [
+      { property: 'article:published_time', content: article.publishedDate },
+      { property: 'article:author', content: article.author },
+      { property: 'article:section', content: article.category }
+    ];
+
+    // Add article tags
+    if (article.tags && article.tags.length > 0) {
+      article.tags.forEach(tag => {
+        metaTags.push({
+          property: 'article:tag',
+          content: tag
+        });
+      });
+    }
+
+    // Insert meta tags into document head
+    metaTags.forEach(tagData => {
+      const meta = this.elementRef.nativeElement.ownerDocument.createElement('meta');
+      meta.setAttribute('property', tagData.property);
+      meta.setAttribute('content', tagData.content);
+      metaService.appendChild(meta);
+    });
+  }
 }
+
