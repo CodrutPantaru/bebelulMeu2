@@ -1,34 +1,34 @@
 {
   "id": 9,
-  "title": "Dermatite și Rash-uri la Bebeluși - Ghid Complet de Tratament",
+  "title": "Dermatite și Erupții Cutanate (Rash-uri) la Bebeluși - Ghid de Tratament",
   "slug": "dermatite-rash-piele-bebelusi",
-  "excerpt": "Ghid complet asupra rash-urilor comune la bebeluși. Tipuri, cauze, tratamente, și când să mergi la medic.",
+  "excerpt": "Ghid complet despre erupțiile cutanate comune la bebeluși. Tipuri, cauze, tratamente și când trebuie să mergi la medic.",
   "content": [
     {
       "type": "heading",
       "level": 1,
-      "content": "Dermatite și Rash-uri la Bebeluși"
+      "content": "Dermatite și Erupții Cutanate la Bebeluși"
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Tipuri Comune de Rash"
+      "content": "Tipuri Comune de Erupții"
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "1. Dermatită de Scutec"
+      "content": "1. Dermatita de Scutec"
     },
     {
       "type": "paragraph",
-      "content": "**Ce e?**"
+      "content": "**Ce este?**"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Iritare piele din contact cu urine/fecale",
-        "Cel mai frecvent rash (35% bebeluși)"
+        "Iritarea pielii din cauza contactului cu urina/materiile fecale",
+        "Cea mai frecventă erupție (afectează 35% dintre bebeluși)"
       ]
     },
     {
@@ -40,9 +40,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Piele roșu-aprinsă în zona scutec",
-        "Posibil sângerare ușoară",
-        "Copil disconfortabil"
+        "Piele roșu-aprins în zona scutecului",
+        "Posibilă sângerare ușoară sau descuamare",
+        "Copilul simte disconfort (plânge la schimbare)"
       ]
     },
     {
@@ -54,37 +54,42 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Scutec prea mult timp",
-        "Sensibilitate la produs",
-        "Diaree (fecale acide)",
-        "Candida (după antibiotice)"
+        "Purtarea scutecului ud prea mult timp",
+        "Sensibilitate la un produs (șervețele, marcă de scutec)",
+        "Diaree (scaune acide)",
+        "Candida (infecție fungică, apare des după antibiotice)"
       ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "Tratament:"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "✅ Schimbă scutec frecvent",
-        "✅ Lasă la aer 10-15 min",
-        "✅ Pastă cu zinc (Bepanthen, Sudocrem)",
-        "✅ Apă caldă (nu șervețele parfumate)"
+        "✅ Schimbă scutecul frecvent",
+        "✅ Lasă pielea la aer 10-15 min la fiecare schimbare",
+        "✅ Folosește cremă barieră cu zinc (ex: Sudocrem, Bepanthen)",
+        "✅ Spală cu apă caldă (evită șervețelele parfumate)"
       ]
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "2. Eczeme (Dermatită Atopică)"
+      "content": "2. Eczema (Dermatita Atopică)"
     },
     {
       "type": "paragraph",
-      "content": "**Ce e?**"
+      "content": "**Ce este?**"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Inflamație cronică piele",
-        "Legată de alergii/astm familial"
+        "Inflamație cronică a pielii",
+        "Adesea legată de alergii sau istoric familial de astm"
       ]
     },
     {
@@ -96,99 +101,106 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Piele uscată, roșie, mâncărime",
-        "Pe față, mâini, coturi, genunchi",
-        "Crăpături, posibil supurație"
+        "Piele uscată, roșie, mâncărime intensă",
+        "Apare pe față, obraji, coate, genunchi",
+        "Crăpături ale pielii, posibilă zemuire (infecție)"
       ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "Tratament:"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "✅ Hidratare: Cremă groasă 2-3x/zi",
-        "✅ Emollients: Cetaphil, Eucerin (fără parfum)",
-        "✅ Evită irivanți: Detergenți tari, lână",
-        "✅ Medicamente (dacă sever):"
-      ]
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "Cremă steroid ușoară (hidrocortizon 1%)",
-        "Doar cu prescripție medic!"
+        "✅ Hidratare: Cremă emolientă grasă de 2-3 ori/zi",
+        "✅ Produse dermatocosmetice fără parfum",
+        "✅ Evită iritanții: Detergenți puternici, haine de lână direct pe piele",
+        "✅ Medicamente (doar la recomandarea medicului): creme cu hidrocortizon"
       ]
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "3. Acnee Neonatală"
+      "content": "3. Acneea Neonatală"
     },
     {
       "type": "paragraph",
-      "content": "**Ce e?**"
+      "content": "**Ce este?**"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Coșuri mici pe față",
-        "20% nou-născuți",
-        "Cauză: Hormoni maternali"
+        "Coșuri mici (roșii sau albe) pe față",
+        "Apare la 20% dintre nou-născuți",
+        "Cauză: Hormonii materni rămași în sistem"
       ]
     },
     {
+      "type": "heading",
+      "level": 4,
+      "content": "Tratament:"
+    },
+    {
       "type": "list",
       "ordered": false,
       "items": [
-        "✅ Spală cu apă caldă",
+        "✅ Spală fața zilnic cu apă caldă",
         "✅ NU stoarce coșurile!",
-        "✅ Dispare singur (2-3 luni)"
+        "✅ Dispare singură în câteva săptămâni (2-3 luni)"
       ]
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "4. Cradle Cap (Dermatită Seboreică)"
+      "content": "4. Cruste de Lapte (Dermatită Seboreică)"
     },
     {
       "type": "paragraph",
-      "content": "**Ce e?**"
+      "content": "**Ce este?** (Cunoscută ca \"Cradle Cap\")"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Crustă gălbuie pe scalp",
-        "NU doare copilul"
+        "Cruste gălbui/grase pe scalp",
+        "NU provoacă durere sau mâncărime copilului"
       ]
     },
     {
+      "type": "heading",
+      "level": 4,
+      "content": "Tratament:"
+    },
+    {
       "type": "list",
       "ordered": false,
       "items": [
-        "✅ Aplică ulei copil/vaselină",
-        "✅ Lasă 15-30 min",
-        "✅ Masează cu perie moale",
-        "✅ Spală cu șampon ușor",
-        "✅ Repetă 1-2x/săptămână"
+        "✅ Aplică ulei pentru bebeluși sau vaselină",
+        "✅ Lasă să acționeze 15-30 min pentru a înmuia crustele",
+        "✅ Periază ușor cu o perie moale pentru a le desprinde",
+        "✅ Spală cu un șampon blând",
+        "✅ Repetă de 1-2 ori pe săptămână"
       ]
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "5. Roseola (Exanthema Subitum)"
+      "content": "5. Roseola (Exantem Subit)"
     },
     {
       "type": "paragraph",
-      "content": "**Ce e?**"
+      "content": "**Ce este?**"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Infecție virală (HHV-6)",
-        "\"Febră 3 zile apoi rash\""
+        "Infecție virală comună (virusul HHV-6)",
+        "Cunoscută ca \"Febra de 3 zile urmată de erupție\""
       ]
     },
     {
@@ -200,18 +212,23 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Febră înaltă 3-5 zile",
-        "După febră: Rash roz pe piept",
-        "Rash dispare în 1-2 zile"
+        "Febră mare bruscă timp de 3-5 zile",
+        "După ce scade febra, apare o erupție roz pe trunchi (piept/spate)",
+        "Erupția dispare în 1-2 zile fără urme"
       ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "Tratament:"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "✅ Paracetamol pentru febră",
-        "✅ Hidratare",
-        "✅ E benign, nu necesită tratament special"
+        "✅ Paracetamol/Ibuprofen pentru febră",
+        "✅ Hidratare adecvată",
+        "✅ Este benignă, trece de la sine"
       ]
     },
     {
@@ -226,7 +243,7 @@
     },
     {
       "type": "paragraph",
-      "content": "🟡 Rash neidentificat 🟡 Rash crește/se răspândește 🟡 Disconfort sever 🟡 NU se îmbunătățește în 3-5 zile 🟡 Sângerare/supurație"
+      "content": "🟡 Erupția este neidentificată \n🟡 Erupția se extinde sau se agravează \n🟡 Copilul are un disconfort sever \n🟡 NU se ameliorează după 3-5 zile de îngrijire acasă \n🟡 Apar semne de infecție (puroi, cruste galbene, căldură locală)"
     },
     {
       "type": "heading",
@@ -235,12 +252,12 @@
     },
     {
       "type": "paragraph",
-      "content": "🔴 Febră >39°C + rash roșu general (posibil meningococ!) 🔴 Rash purpuriu/negru (nu dispare la presiune) 🔴 Dificultate respirație 🔴 Rash pe față lângă ochi"
+      "content": "🔴 Febră >39°C + erupție roșie/purpurie pe corp \n🔴 **Testul paharului:** Erupție purpurie/neagră care NU dispare când apeși cu un pahar transparent pe ea (posibil meningită!) \n🔴 Dificultate în respirație sau umflarea feței \n🔴 Erupție în jurul ochilor"
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Mergi în Aplicație - Track Rashes"
+      "content": "Mergi în Aplicație - Monitorizare Erupții"
     },
     {
       "type": "heading",
@@ -251,11 +268,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Descriere rash (culoare, locație)",
-        "Fotografie pentru tracking",
-        "Simptome asociate",
-        "Corelație cu alimente/medicamente",
-        "Timeline evoluție"
+        "Descrierea erupției (culoare, textură, locație)",
+        "Adaugă fotografii pentru a urmări evoluția",
+        "Notează simptome asociate (febră, mâncărime)",
+        "Corelații posibile (alimente noi, detergenți noi)",
+        "Cronologia evoluției"
       ]
     },
     {
@@ -263,11 +280,11 @@
     },
     {
       "type": "paragraph",
-      "content": "**Majoritatea rash-urilor sunt benigne! 💚**"
+      "content": "**Majoritatea erupțiilor sunt benigne și trec repede! 💚**"
     },
     {
       "type": "paragraph",
-      "content": "*Surse: AAP, American Academy of Dermatology, CDC, Pediatric Dermatology Handbook*"
+      "content": "*Surse: AAP (Academia Americană de Pediatrie), AAD (Academia Americană de Dermatologie), CDC*"
     }
   ],
   "category": "Sănătate & Piele",
@@ -278,10 +295,11 @@
   "tags": [
     "dermatită",
     "rash bebeluș",
+    "erupții cutanate",
     "eczeme",
     "dermatită scutec",
     "acnee neonatală",
-    "cradle cap",
+    "cruste de lapte",
     "piele bebeluș",
     "iritații piele",
     "tratament rash",

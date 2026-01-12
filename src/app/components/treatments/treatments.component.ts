@@ -37,7 +37,7 @@ type DoseFormState = {
 @Component({
   selector: 'app-treatments',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective, NumberInputDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
   templateUrl: './treatments.component.html',
   styleUrls: ['./treatments.component.css']
 })

@@ -9,7 +9,7 @@
   <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
     <!-- Floating TOC Button -->
     @if (tableOfContents().length > 0) {
-      <div class="fixed right-4 bottom-16 md:right-8 md:bottom-20 z-40">
+      <div class="fixed right-4 bottom-32 md:right-8 md:bottom-40 z-40">
         <!-- Toggle Button -->
         <button
           class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-2xl hover:shadow-3xl hover:scale-110 transition-all active:scale-95 flex items-center justify-center text-xl md:text-2xl font-bold toc-button"
@@ -204,16 +204,12 @@
           </div>
         </div>
       }
-
-      <!-- Back to Resources -->
-      <div class="mt-12 text-center">
-        <a
-          routerLink="/resources"
-          class="inline-block px-8 py-4 bg-slate-200 text-slate-900 font-bold rounded-xl hover:bg-slate-300 transition-colors"
-        >
-          ← Înapoi la Toate Articolele
-        </a>
-      </div>
     </div>
   </div>
+
+  <app-page-footer
+    backRoute="/resources"
+    backLabel="Articole"
+    [showAdd]="false">
+  </app-page-footer>
 }

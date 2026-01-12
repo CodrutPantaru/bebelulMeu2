@@ -5,6 +5,7 @@ import { ArticleService } from '../../services/article.service';
 import { SeoService } from '../../services/seo.service';
 import { Article, ContentBlock } from '../../models/article.model';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 
 interface TableOfContentsItem {
   id: string;
@@ -15,7 +16,7 @@ interface TableOfContentsItem {
 @Component({
   selector: 'app-article-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header],
+  imports: [CommonModule, RouterModule, Header, PageFooterComponent],
   templateUrl: './article-detail.component.html',
   styleUrl: './article-detail.component.css'
 })

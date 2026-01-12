@@ -1,43 +1,43 @@
 {
   "id": 7,
-  "title": "Dentiție Bebeluși - Simptome, Durere și Soluții Eficiente",
+  "title": "Dentiția Bebelușilor - Simptome, Durere și Soluții Eficiente",
   "slug": "dentitie-bebelusi-simptome-solutii",
-  "excerpt": "Ghid complet asupra dentiției. Când încep dinții, cum recunoști simptomele, și ce soluții funcționează.",
+  "excerpt": "Ghid complet despre erupția dentară. Când apar primii dinți, cum recunoști simptomele reale și ce soluții funcționează.",
   "content": [
     {
       "type": "heading",
       "level": 1,
-      "content": "Dentiție Bebeluși - Ghid Complet"
+      "content": "Dentiția Bebelușilor - Ghid Complet"
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Când Încep Dinții?"
+      "content": "Când Încep Să Apară Dinții?"
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "Timeline Normal"
+      "content": "Calendarul Erupției Dentare"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "**Primii dinți:** 4-7 luni (incisivi centrali inferiori)",
-        "**8-12 luni:** Incisivi superiori",
-        "**12-16 luni:** Primi molari",
-        "**16-20 luni:** Canini",
-        "**20-30 luni:** Molari posteriori"
+        "**Primii dinți:** 4-7 luni (incisivii centrali inferiori)",
+        "**8-12 luni:** Incisivii centrali superiori",
+        "**12-16 luni:** Primii molari (măsele)",
+        "**16-20 luni:** Caninii",
+        "**20-30 luni:** Molarii secunzi (măselele din spate)"
       ]
     },
     {
       "type": "paragraph",
-      "content": "**IMPORTANT:** Variația e normală! Unii la 3 luni, alții la 12 luni."
+      "content": "**IMPORTANT:** Variațiile sunt normale! Unii copii au primul dinte la 3 luni, alții abia la 12 luni."
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Simptome Reale vs Mituri"
+      "content": "Simptome Reale vs. Mituri"
     },
     {
       "type": "heading",
@@ -49,36 +49,36 @@
       "ordered": false,
       "items": [
         "✅ Salivație excesivă",
-        "✅ Mestecă/mușcă tot",
-        "✅ Gingii umflate, roșii",
+        "✅ Nevoia de a mesteca/mușca tot ce prinde",
+        "✅ Gingii umflate, roșii sau sensibile",
         "✅ Iritabilitate ușoară",
-        "✅ Probleme somn (ușoare)",
-        "✅ Refuz hrănire ușor"
+        "✅ Probleme minore de somn",
+        "✅ Refuz ușor al hranei (din cauza disconfortului)"
       ]
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "MITURI Dentiție ❌"
+      "content": "MITURI despre Dentiție ❌"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "❌ Febră >38°C (NU e cauzată de dentiție!)",
-        "❌ Diaree (dacă apare, e altceva)",
-        "❌ Rash sever",
-        "❌ Răceală/gripă"
+        "❌ Febră >38°C (NU este cauzată de dinți!)",
+        "❌ Diaree (dacă apare, cauza este alta)",
+        "❌ Erupții cutanate severe pe corp",
+        "❌ Simptome de răceală/gripă (curgerea nasului puternică)"
       ]
     },
     {
       "type": "paragraph",
-      "content": "**Dacă febră/diaree = NU e doar dentiție, verifică cu medicul!**"
+      "content": "**Atenție:** Dacă apare febra mare sau diareea, NU da vina doar pe dinți. Consultă medicul!"
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Soluții Eficiente"
+      "content": "Soluții Eficiente pentru Durere"
     },
     {
       "type": "heading",
@@ -93,8 +93,8 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Pune în frigider (NU congelator)",
-        "Texturi diferite ajută"
+        "Ține-le în frigider (NU în congelator - pot arde gingia)",
+        "Texturile diferite ajută la calmare"
       ]
     },
     {
@@ -105,21 +105,21 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Deget curat, presiune ușoară",
-        "Face 2-3 min"
+        "Cu degetul curat, aplică o presiune ușoară",
+        "Masează timp de 2-3 minute"
       ]
     },
     {
       "type": "paragraph",
-      "content": "**3. Alimente Reci (Dacă >6 Luni)**"
+      "content": "**3. Alimente Reci (Dacă are >6 Luni)**"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Morcov fiert rece",
-        "Măr rece (supravegheat!)",
-        "Gumă de dentiție"
+        "Morcov fiert și răcit",
+        "Bucăți de măr rece (în dispozitiv special sau supravegheat)",
+        "Iaurt rece"
       ]
     },
     {
@@ -130,9 +130,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Doar dacă durere severă",
-        "Dozaj conform greutate",
-        "Max 3 zile consecutiv"
+        "Doar dacă durerea este severă și copilul nu se odihnește",
+        "Dozaj strict conform greutății",
+        "Maxim 3 zile consecutiv fără avizul medicului"
       ]
     },
     {
@@ -149,10 +149,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "❌ **Geluri cu benzocaină** - Risc methemoglobinemie",
-        "❌ **Geluri homeopate** - Unele periculoase",
-        "❌ **Coliere chihlimbar** - Risc înăbușire/strangulare",
-        "❌ **Alcool pe gingii** - PERICULOS!"
+        "❌ **Geluri cu benzocaină** - Risc de methemoglobinemie (afecțiune gravă a sângelui)",
+        "❌ **Tablete homeopate necertificate**",
+        "❌ **Coliere de chihlimbar** - Risc major de sufocare sau strangulare",
+        "❌ **Alcool pe gingii** - EXTREM DE PERICULOS!"
       ]
     },
     {
@@ -163,13 +163,13 @@
     {
       "type": "heading",
       "level": 3,
-      "content": "0-6 Luni (Fără Dinți)"
+      "content": "0-6 Luni (Înainte de apariția dinților)"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Șterge gingiile cu tifon umed"
+        "Șterge gingiile zilnic cu un tifon umed și curat"
       ]
     },
     {
@@ -181,9 +181,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Periuță moale pentru bebeluși",
-        "Apă (fără pastă)",
-        "2x/zi"
+        "Folosește o periuță moale sau degetar de silicon",
+        "Doar cu apă (sau un \"fir\" insesizabil de pastă)",
+        "Periaj de 2 ori pe zi"
       ]
     },
     {
@@ -195,29 +195,29 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Pastă fluor (mărime bob orez)",
-        "Periaj 2x/zi",
-        "Prim dentist la 12 luni"
+        "Pastă cu fluor (cantitate cât un bob de orez)",
+        "Periaj dimineața și seara",
+        "Prima vizită la stomatolog (în jurul vârstei de 1 an)"
       ]
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Mergi în Aplicație - Track Dinți"
+      "content": "Mergi în Aplicație - Monitorizare Dentiție"
     },
     {
       "type": "heading",
       "level": 4,
-      "content": "✅ **Funcția Dinți:**"
+      "content": "✅ **Funcția Dentiție:**"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Data apariție fiecare dinte",
-        "Simptome asociate",
-        "Soluții care ajută",
-        "Timeline dezvoltare"
+        "Notează data apariției fiecărui dinte",
+        "Urmărește simptomele asociate",
+        "Găsește soluții personalizate",
+        "Vezi cronologia completă a dentiției"
       ]
     },
     {
@@ -225,11 +225,11 @@
     },
     {
       "type": "paragraph",
-      "content": "**Dentiția e temporară! Copilul tău va fi OK. 😊**"
+      "content": "**Dentiția e o etapă temporară! Copilul tău va fi bine. 😊**"
     },
     {
       "type": "paragraph",
-      "content": "*Surse: AAP, AAPD (American Academy of Pediatric Dentistry), CDC*"
+      "content": "*Surse: AAP (Academia Americană de Pediatrie), AAPD (Academia Americană de Stomatologie Pediatrică), CDC*"
     }
   ],
   "category": "Sănătate & Dezvoltare",
@@ -245,10 +245,10 @@
     "igienă orală",
     "primul dinte",
     "salivație",
-    "mestecă tot",
+    "masticare",
     "geluri dentiție",
     "când apar dinții",
-    "teething pain"
+    "erupție dentară"
   ],
   "premiumFeature": null,
   "relatedArticles": [

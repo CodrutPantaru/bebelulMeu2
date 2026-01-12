@@ -11,7 +11,7 @@ import { NumberInputDirective } from '../../directives/number-input.directive';
 @Component({
   selector: 'app-config',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, SelectOnFocusDirective, NumberInputDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, SelectOnFocusDirective],
   templateUrl: './config.component.html',
   styleUrls: ['./config.component.css']
 })

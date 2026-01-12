@@ -37,7 +37,7 @@ import { TreatmentService } from './services/treatment.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent, Header, PageFooterComponent],
+  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })

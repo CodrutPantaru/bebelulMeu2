@@ -32,7 +32,7 @@ import { NumberInputDirective } from "../../directives/number-input.directive";
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, SelectOnFocusDirective, NumberInputDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, SelectOnFocusDirective],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css']
 })
@@ -1081,7 +1081,6 @@ export class LandingComponent implements OnInit, OnDestroy {
     } else {
       // If not tracking, start it
       this.sleepService.startSleepTracking(childId);
-      this.toast.success('Copilul doarme 😴');
     }
   }
 

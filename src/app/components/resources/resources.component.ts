@@ -4,11 +4,12 @@ import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { ArticleService } from '../../services/article.service';
 import { SeoService } from '../../services/seo.service';
 import { Header } from '../header/header';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
 
 @Component({
   selector: 'app-resources',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header],
+  imports: [CommonModule, RouterModule, Header, PageFooterComponent],
   templateUrl: './resources.component.html',
   styleUrl: './resources.component.css'
 })

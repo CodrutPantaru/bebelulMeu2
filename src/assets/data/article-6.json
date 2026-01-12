@@ -2,7 +2,7 @@
   "id": 6,
   "title": "Alăptarea - Ghid Complet CDC și OMS cu Beneficii și Soluții",
   "slug": "alaptare-ghid-complet-beneficii",
-  "excerpt": "Tot ce trebuie să știi despre alăptare: beneficii clinice, tehnici corecte, și cum să rezolvi problemele comune. Conform CDC și OMS.",
+  "excerpt": "Tot ce trebuie să știi despre alăptare: beneficii clinice, tehnici corecte și cum să rezolvi problemele comune. Conform CDC și OMS.",
   "content": [
     {
       "type": "heading",
@@ -12,7 +12,7 @@
     {
       "type": "heading",
       "level": 2,
-      "content": "Beneficii Alăptării"
+      "content": "Beneficiile Alăptării"
     },
     {
       "type": "heading",
@@ -21,7 +21,7 @@
     },
     {
       "type": "paragraph",
-      "content": "🛡️ Reducere risc: Astm, obezitate, diabet, infecții, SIDS 🧠 Dezvoltare cerebrală optimă (+3-7 puncte IQ) 💪 Imunitate specifică (anticorpi IgA) 🦠 Microbiom intestinal sănătos"
+      "content": "🛡️ Reducere risc: Astm, obezitate, diabet, infecții, SIDS (Sindromul Morții Subite) \n🧠 Dezvoltare cerebrală optimă (+3-7 puncte IQ) \n💪 Imunitate specifică (anticorpi IgA) \n🦠 Microbiom intestinal sănătos"
     },
     {
       "type": "heading",
@@ -30,7 +30,7 @@
     },
     {
       "type": "paragraph",
-      "content": "❤️ Reducere risc: Diabet tip 2, cancer ovarian/mamar, hipertensiune 🔥 Arde 500 kcal/zi 💰 Economii (formula costă mult) 👶 Bonding emoțional puternic"
+      "content": "❤️ Reducere risc: Diabet tip 2, cancer ovarian/mamar, hipertensiune \n🔥 Arde aprox. 500 kcal/zi \n💰 Economii (laptele praf este costisitor) \n👶 Conexiune emoțională puternică (bonding)"
     },
     {
       "type": "heading",
@@ -46,9 +46,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**0-6 luni:** Exclusiv alăptare",
-        "**6-12 luni:** Alăptare + alimente solide",
-        "**12-24+ luni:** Continuare cât doresc mama/copilul"
+        "**0-6 luni:** Alăptare exclusivă",
+        "**6-12 luni:** Alăptare + alimente solide (diversificare)",
+        "**12-24+ luni:** Continuare atât timp cât doresc mama și copilul"
       ]
     },
     {
@@ -59,7 +59,7 @@
     {
       "type": "heading",
       "level": 3,
-      "content": "Fixare Corectă (Latch)"
+      "content": "Atașare Corectă (Latch)"
     },
     {
       "type": "heading",
@@ -70,12 +70,12 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "✅ Gura LARG deschisă (140°)",
-        "✅ TOATĂ areola în gură",
-        "✅ Bărbia atinge sânul",
-        "✅ Buzele răsfrânte în afară",
+        "✅ Gura LARG deschisă (aprox. 140°)",
+        "✅ Aproape TOATĂ areola în gură (mai mult partea de jos)",
+        "✅ Bărbia atinge sânul, nasul e liber",
+        "✅ Buzele răsfrânte în afară (ca un peștișor)",
         "✅ Zgomot de înghițire regulat",
-        "✅ **FĂRĂ durere** (disconfort ușor primele 10 sec e OK)"
+        "✅ **FĂRĂ durere** (un disconfort ușor în primele 10 secunde poate fi normal la început)"
       ]
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "type": "paragraph",
-      "content": "**1. Cradle Hold** - Clasică, confortabilă **2. Cross-Cradle** - Control mai bun pentru nou-născuți **3. Football/Clutch** - Bună după cezariană **4. Side-Lying** - Perfectă noaptea"
+      "content": "**1. Leagăn (Cradle Hold)** - Clasică, confortabilă \n**2. Leagăn încrucișat (Cross-Cradle)** - Control mai bun pentru nou-născuți \n**3. Minge de fotbal (Football/Clutch)** - Recomandată după cezariană sau pentru sâni mari \n**4. Culcat pe o parte (Side-Lying)** - Ideală pentru alăptarea de noapte"
     },
     {
       "type": "heading",
@@ -101,23 +101,23 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "2-5 ml/hrănire (suficient!)",
-        "Galben, dens, plin anticorpi",
-        "ESENȚIAL pentru bebeluș"
+        "2-5 ml/masă (cantitate mică, dar suficientă!)",
+        "Galben, dens, plin de anticorpi (\"aur lichid\")",
+        "ESENȚIAL pentru imunitatea bebelușului"
       ]
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "Zilele 4-7 - Lapte Tranzitiv"
+      "content": "Zilele 4-7 - Lapte de Tranziție"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Volum crește: 60-150 ml/hrănire",
-        "Culoare devine albă",
-        "Sânii se umflă (engorgement)"
+        "Volumul crește: 60-150 ml/masă",
+        "Culoarea devine mai albă",
+        "Sânii se pot umfla și întări (furia laptelui/angorjare)"
       ]
     },
     {
@@ -129,9 +129,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**Foremilk:** Apă, lactoza (hidratare)",
-        "**Hindmilk:** Grăsimi (sațietate)",
-        "Producție bazată pe cerere"
+        "**Lapte de început (Foremilk):** Mai apos, bogat în lactoză (pentru hidratare)",
+        "**Lapte de sfârșit (Hindmilk):** Mai gras, bogat în calorii (pentru sațietate și creștere)",
+        "Producția se reglează pe baza principiului cerere-ofertă"
       ]
     },
     {
@@ -146,12 +146,12 @@
     },
     {
       "type": "paragraph",
-      "content": "**Cauze:** Latch incorect, mameloane crăpate, mastită **Soluții:** Corectează poziția, cremă lanolină, consultă specialist"
+      "content": "**Cauze:** Atașare incorectă, mameloane crăpate (ragade), fren lingual scurt, mastită \n**Soluții:** Corectează poziția (consultă un specialist), aplică cremă cu lanolină sau lapte matern după supt, lasă sânii la aer."
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "Producție Insuficientă"
+      "content": "Producție Insuficientă (reală sau percepută)"
     },
     {
       "type": "heading",
@@ -162,26 +162,27 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Alăptare frecventă (8-12x/zi)",
-        "Pompare între alăptări",
-        "Hidratare mamă (3L apă/zi)",
-        "Odihnă adecvată",
-        "Evită suzetele primele 4 săptămâni"
+        "Alăptare frecventă (8-12 ori/24h)",
+        "Contact piele-pe-piele",
+        "Pompare între alăptări pentru stimulare (Power Pumping)",
+        "Hidratare adecvată a mamei",
+        "Odihnă pe cât posibil",
+        "Evită suzetele în primele 4-6 săptămâni (confuzia tetinei)"
       ]
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "Mastită (Infecție Sân)"
+      "content": "Mastită (Infecție a Sânului)"
     },
     {
       "type": "paragraph",
-      "content": "**Simptome:** Durere, roșeață, febră >38.5°C **Soluție:** Antibiotice + continuă alăptarea + comprese calde"
+      "content": "**Simptome:** Durere intensă, zonă roșie și caldă pe sân, febră >38.5°C, frisoane \n**Soluție:** Continuă alăptarea frecventă de la sânul afectat (esențial!), comprese calde înainte/reci după, masaj ușor, antibiotic (doar la prescripția medicului)."
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Mergi în Aplicație - Track Alăptare"
+      "content": "Mergi în Aplicație - Monitorizare Alăptare"
     },
     {
       "type": "heading",
@@ -192,10 +193,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Ora și durată per sân",
-        "Sân stâng vs drept",
-        "Track output bebeluș",
-        "Notifică probleme"
+        "Înregistrezi ora și durata pentru fiecare sân",
+        "Monitorizezi care a fost ultimul sân oferit",
+        "Urmărești scutecele ude/murdare (indicatorul principal că bebe mănâncă destul)",
+        "Primești notificări și sfaturi"
       ]
     },
     {
@@ -203,7 +204,7 @@
     },
     {
       "type": "paragraph",
-      "content": "**Alăptarea e naturală dar necesită învățare! 🤱**"
+      "content": "**Alăptarea este naturală, dar este o abilitate care se învață! Cere ajutor dacă ai nevoie. 🤱**"
     },
     {
       "type": "paragraph",
@@ -218,7 +219,7 @@
   "tags": [
     "alăptare",
     "lapte matern",
-    "latch",
+    "atașare",
     "colostru",
     "mastită",
     "producție lapte",
@@ -227,7 +228,7 @@
     "OMS",
     "CDC",
     "consultant lactație",
-    "nursing"
+    "alăptat"
   ],
   "premiumFeature": null,
   "relatedArticles": [

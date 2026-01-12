@@ -22,7 +22,7 @@ export class ArticleService {
       const articles: Article[] = [];
       
       // Load articles 1-9 from individual JSON files
-      for (let i = 1; i <= 9; i++) {
+      for (let i = 1; i <= 10; i++) {
         try {
           const article = await firstValueFrom(
             this.http.get<Article>(`/assets/data/article-${i}.json`)

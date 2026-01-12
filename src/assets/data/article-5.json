@@ -1,18 +1,18 @@
 {
   "id": 5,
-  "title": "Colici la Bebeluș - Cauze, Simptome și Soluții Eficiente",
+  "title": "Colicile la Bebeluș - Cauze, Simptome și Soluții Eficiente",
   "slug": "colici-bebelus-simptome-solutii",
-  "excerpt": "Tot ce trebuie să știi despre colici. Ce cauzează colici, cum recunoști, și ce soluții funcționează cu adevărat.",
+  "excerpt": "Tot ce trebuie să știi despre colici. Ce cauzează colicile, cum le recunoști și ce soluții funcționează cu adevărat.",
   "content": [
     {
       "type": "heading",
       "level": 1,
-      "content": "Colici la Bebeluș - Cauze, Simptome și Soluții"
+      "content": "Colicile la Bebeluș - Cauze, Simptome și Soluții"
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Ce Sunt Colici?"
+      "content": "Ce Sunt Colicile?"
     },
     {
       "type": "heading",
@@ -26,7 +26,7 @@
         "**Plâns:** 3+ ore/zi",
         "**Frecvență:** 3+ zile/săptămână",
         "**Durată:** 3+ săptămâni consecutive",
-        "**Vârstă:** 2 săptămâni - 3-4 luni"
+        "**Vârstă:** Între 2 săptămâni și 3-4 luni"
       ]
     },
     {
@@ -38,9 +38,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "**Prevalență:** 10-40% bebeluși",
-        "**Vârf:** 6 săptămâni",
-        "**Rezolvare:** Majoritatea 3-4 luni"
+        "**Prevalență:** 10-40% dintre bebeluși",
+        "**Vârf:** La 6 săptămâni",
+        "**Rezolvare:** Majoritatea trec până la 3-4 luni"
       ]
     },
     {
@@ -57,8 +57,8 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Tractul gastric imatur",
-        "Spazme intestinale",
+        "Tract digestiv imatur",
+        "Spasme intestinale",
         "Gaze excesive"
       ]
     },
@@ -71,33 +71,29 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Proteina din lapte",
-        "Lactoza (rar la alăptare)",
+        "Alergie la proteina din lapte",
+        "Intoleranță la lactoză (rară în cazul alăptării)",
         "Alimente din dieta mamei"
       ]
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "3. Suprastimu"
-    },
-    {
-      "type": "paragraph",
-      "content": "lare Senzorială"
+      "content": "3. Suprastimulare Senzorială"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
         "Copil prea sensibil la stimuli",
-        "Mediu zgomotos/luminos",
+        "Mediu zgomotos sau prea luminos",
         "Oboseală extremă"
       ]
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Cum Recunoști Colicii?"
+      "content": "Cum Recunoști Colicile?"
     },
     {
       "type": "heading",
@@ -106,22 +102,22 @@
     },
     {
       "type": "paragraph",
-      "content": "😭 **Plâns intens** - sonor, necontrolabil 🤸 **Poziție corporală** - genunchi la piept, pumnii strânși ⏰ **Moment** - seară/după-amiază (15:00-23:00) ✅ **Altfel sănătos** - mănâncă bine, crește normal"
+      "content": "😭 **Plâns intens** - sonor, necontrolabil \n🤸 **Poziție corporală** - genunchii la piept, pumnii strânși \n⏰ **Moment** - seară/după-amiază (orele 15:00-23:00) \n✅ **Altfel sănătos** - mănâncă bine, ia în greutate normal"
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "RED FLAGS (NU e colic - sună medicul!)"
+      "content": "SEMNE DE ALARMĂ (NU sunt colici - sună medicul!)"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
         "❌ Febră >38°C",
-        "❌ Vărsături repetitive",
+        "❌ Vărsături repetate (în jet)",
         "❌ Sânge în scaun",
-        "❌ Refuz hrănire",
-        "❌ Letargie severă"
+        "❌ Refuzul hranei",
+        "❌ Letargie severă (copil foarte moale)"
       ]
     },
     {
@@ -132,11 +128,11 @@
     {
       "type": "heading",
       "level": 3,
-      "content": "Metoda 5 S (Harvey Karp)"
+      "content": "Metoda 5 S (Dr. Harvey Karp)"
     },
     {
       "type": "paragraph",
-      "content": "**1. Swaddling** - Înfășare strânsă **2. Side/Stomach** - Pe burtă cu sprijin **3. Shushing** - Zgomot alb \"sshhh\" **4. Swinging** - Balansare rapidă, ușoară **5. Sucking** - Suzetă sau deget"
+      "content": "**1. Swaddling** - Înfășat strâns (sistem ergonomic) \n**2. Side/Stomach** - Pe o parte sau pe burtă (DOAR în brațe pentru calmare, nu la somn!) \n**3. Shushing** - Zgomot alb (șâșâit) \n**4. Swinging** - Legănat ușor, ritmic \n**5. Sucking** - Supt (suzetă, sân sau deget)"
     },
     {
       "type": "heading",
@@ -147,11 +143,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "✅ Masaj abdominal circular",
+        "✅ Masaj abdominal circular (în sensul acelor de ceasornic)",
         "✅ Baie caldă",
         "✅ Plimbări cu căruciorul",
-        "✅ Contact piele-la-piele",
-        "✅ Zgomot alb (ventilator, app)"
+        "✅ Contact piele-pe-piele",
+        "✅ Zgomot alb (foehn, ventilator, aplicație)"
       ]
     },
     {
@@ -162,35 +158,35 @@
     {
       "type": "heading",
       "level": 4,
-      "content": "Dacă alăptare:"
+      "content": "Dacă alăptezi:"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Evită lactate (trial 2 săptămâni)",
-        "Reduce cofeină",
-        "Evită alimente care produc gaze"
+        "Evită lactatele (test de 2 săptămâni)",
+        "Redu consumul de cofeină",
+        "Evită alimentele care produc gaze (varză, fasole - deși influența e dezbătută)"
       ]
     },
     {
       "type": "heading",
       "level": 4,
-      "content": "Dacă formulă:"
+      "content": "Dacă folosești formulă:"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Încearcă formulă hidrolizată",
-        "Anti-regurgitare",
-        "Burp frecvent"
+        "Discută cu medicul despre o formulă hidrolizată",
+        "Formulă anti-regurgitare/anti-colici",
+        "Scoaterea aerului (eructație) frecventă"
       ]
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Mergi în Aplicație - Track Colici"
+      "content": "Mergi în Aplicație - Monitorizare Colici"
     },
     {
       "type": "heading",
@@ -201,11 +197,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Timp și durată plâns",
-        "Intensitate (1-10)",
+        "Ora și durata plânsului",
+        "Intensitate (nota 1-10)",
         "Declanșatori identificați",
-        "Soluții care funcționează",
-        "Trend săptămânal"
+        "Soluții care au funcționat",
+        "Tendință săptămânală"
       ]
     },
     {
@@ -213,11 +209,11 @@
     },
     {
       "type": "paragraph",
-      "content": "**Colicul E TEMPORAR. Vei supraviețui! 💙**"
+      "content": "**Colicile SUNT TEMPORARE. Vei supraviețui! 💙**"
     },
     {
       "type": "paragraph",
-      "content": "*Surse: AAP, Pediatrics Journal, Harvey Karp*"
+      "content": "*Surse: AAP (Academia Americană de Pediatrie), Jurnalul Pediatrics, Dr. Harvey Karp*"
     }
   ],
   "category": "Sănătate & Confort",
@@ -232,12 +228,12 @@
     "5S",
     "Harvey Karp",
     "gaze",
-    "spazme",
+    "spasme",
     "consolare",
     "calm bebeluș",
-    "colic infantil",
+    "colici infantili",
     "soluții colici",
-    "massage bebeluș"
+    "masaj bebeluș"
   ],
   "premiumFeature": null,
   "relatedArticles": [

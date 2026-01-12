@@ -400,22 +400,30 @@
         <!-- Selected child on the left: larger circle -->
         @if (selectedChild()) {
         <div class="flex-shrink-0 flex flex-col items-center gap-2 relative" [class.child-avatar-swap]="animateSelectedChild()">
-          <button (click)="selectChild(selectedChild()!.id)" class="w-full flex flex-col items-center gap-2">
+          <button (click)="selectChild(selectedChild()!.id)" class="w-full flex flex-col items-center gap-2 relative">
             <div [class]="'w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center text-2xl md:text-3xl font-black shadow-lg transition-all ' +
                             (selectedChild()!.sex === 'male'
                               ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-300'
                               : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white ring-4 ring-pink-300')">
               {{ (selectedChild()!.name || '?')[0]?.toUpperCase() }}
             </div>
+            <!-- Zzz animat când doarme -->
+            @if (isChildSleeping(selectedChild()!.id)) {
+              <div class="absolute -top-2 -right-1 pointer-events-none">
+                <span class="text-indigo-400 text-lg font-bold sleep-z">z</span>
+              </div>
+            }
           </button>
           <!-- Sleep indicator for selected child -->
           <button (click)="toggleChildSleeping(selectedChild()!.id, $event)"
-            [class]="'absolute -bottom-1 -right-1 w-8 h-8 rounded-full flex items-center justify-center text-xl font-bold transition-all ' +
+            [class]="'absolute -bottom-1 -right-1 w-8 h-8 rounded-full flex items-center justify-center transition-all ' +
                       (isChildSleeping(selectedChild()!.id)
-                        ? 'bg-indigo-500 text-white ring-2 ring-indigo-300 shadow-lg'
-                        : 'bg-white text-slate-400 ring-2 ring-slate-200 shadow-md hover:ring-indigo-300 hover:text-indigo-500')"
+                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 ring-2 ring-indigo-300 shadow-lg'
+                        : 'bg-gradient-to-br from-amber-400 to-orange-400 ring-2 ring-amber-200 shadow-md hover:ring-amber-300')"
             title="Copiland doarme">
-            😴
+            <img [src]="isChildSleeping(selectedChild()!.id) ? '/assets/svgIcons/sleeping-baby-header.svg' : '/assets/svgIcons/awake-baby-header.svg'" 
+                 [class]="isChildSleeping(selectedChild()!.id) ? 'w-5 h-5 brightness-0 invert' : 'w-5 h-5'"
+                 alt="Sleep status" />
           </button>
           <span class="text-xs md:text-sm font-black text-slate-800 truncate max-w-28 md:max-w-32">{{ selectedChild()!.name }}</span>
         </div>
@@ -430,23 +438,31 @@
               @for (child of children; track child.id) {
               @if (selectedChild()?.id !== child.id) {
               <div class="flex-shrink-0 flex flex-col items-center gap-1.5 relative" [class.child-avatar-swap]="animateSelectedChild()">
-                <button (click)="selectChild(child.id)" class="w-full flex flex-col items-center gap-1.5">
+                <button (click)="selectChild(child.id)" class="w-full flex flex-col items-center gap-1.5 relative">
                   <div [class]="'w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center text-base md:text-lg font-black shadow-md transition-all ' +
                                   (child.sex === 'male'
                                     ? 'bg-gradient-to-br from-blue-200 to-blue-300 text-blue-900 hover:from-blue-300 hover:to-blue-400'
                                     : 'bg-gradient-to-br from-pink-200 to-pink-300 text-pink-900 hover:from-pink-300 hover:to-pink-400')">
                     {{ (child.name || '?')[0]?.toUpperCase() }}
                   </div>
+                  <!-- Zzz animat când doarme -->
+                  @if (isChildSleeping(child.id)) {
+                    <div class="absolute -top-1.5 -right-0.5 pointer-events-none">
+                      <span class="text-indigo-400 text-sm font-bold sleep-z">z</span>
+                    </div>
+                  }
                   <span class="text-[10px] md:text-xs font-black text-slate-700 truncate max-w-16 md:max-w-20">{{ child.name }}</span>
                 </button>
                 <!-- Sleep indicator for unselected child -->
                 <button (click)="toggleChildSleeping(child.id, $event)"
-                  [class]="'absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold transition-all ' +
+                  [class]="'absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full flex items-center justify-center transition-all ' +
                             (isChildSleeping(child.id)
-                              ? 'bg-indigo-500 text-white ring-1.5 ring-indigo-300 shadow-md'
-                              : 'bg-white text-slate-300 ring-1 ring-slate-200 shadow-sm hover:ring-indigo-300 hover:text-indigo-500')"
+                              ? 'bg-gradient-to-br from-indigo-600 to-purple-600 ring-1.5 ring-indigo-300 shadow-md'
+                              : 'bg-gradient-to-br from-amber-400 to-orange-400 ring-1.5 ring-amber-200 shadow-sm hover:ring-amber-300')"
                   title="Copiland doarme">
-                  😴
+                  <img [src]="isChildSleeping(child.id) ? '/assets/svgIcons/sleeping-baby-header.svg' : '/assets/svgIcons/awake-baby-header.svg'" 
+                       [class]="isChildSleeping(child.id) ? 'w-4 h-4 brightness-0 invert' : 'w-4 h-4'"
+                       alt="Sleep status" />
                 </button>
               </div>
               }
@@ -506,6 +522,8 @@
         </div>
       </div>
     </section>
+
+
 
     <!-- Resurse și Articole Card -->
     <section class="mb-4">

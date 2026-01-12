@@ -1,18 +1,18 @@
 {
   "id": 8,
-  "title": "Constipație la Bebeluși - Cauze, Remedii și Când Să Apelezi Medicul",
+  "title": "Constipația la Bebeluși - Cauze, Remedii și Când Să Apelezi la Medic",
   "slug": "constipatie-bebelusi-cauze-remedii",
-  "excerpt": "Tot despre constipație la bebeluși. Cauze, semnale de alarmă, remedii naturale, și când e nevoie de medic.",
+  "excerpt": "Totul despre constipația la bebeluși. Cauze, semne de alarmă, remedii naturale și când este nevoie de medic.",
   "content": [
     {
       "type": "heading",
       "level": 1,
-      "content": "Constipație la Bebeluși - Ghid Complet"
+      "content": "Constipația la Bebeluși - Ghid Complet"
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Ce E Constipația la Bebeluși?"
+      "content": "Ce Este Constipația la Bebeluși?"
     },
     {
       "type": "heading",
@@ -21,16 +21,16 @@
     },
     {
       "type": "paragraph",
-      "content": "**NU e despre frecvență!** E despre:"
+      "content": "**NU este despre frecvență!** Este despre consistență și disconfort:"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Scaun DUR, uscat",
-        "Durere la defecație",
-        "Sângerare anală (crăpături)",
-        "Disconfort vizibil"
+        "Scaun TARE, uscat (ca niște biluțe)",
+        "Durere vizibilă la defecație",
+        "Sângerare anală (fisuri/crăpături)",
+        "Disconfort vizibil, burtică tare"
       ]
     },
     {
@@ -42,20 +42,20 @@
       "type": "table",
       "table": {
         "headers": [
-          "Vârstă",
+          "Vârstă / Tip hrană",
           "Frecvență Normală"
         ],
         "rows": [
           [
-            "0-3 luni (alăptat)",
-            "5x/zi până la 1x/7 zile!"
+            "0-3 luni (alăptat exclusiv)",
+            "De la 5x/zi până la 1x/7-10 zile!"
           ],
           [
             "0-3 luni (formulă)",
             "1-4x/zi"
           ],
           [
-            "6+ luni",
+            "6+ luni (diversificare)",
             "2x/zi până la 1x/3 zile"
           ]
         ]
@@ -63,38 +63,38 @@
     },
     {
       "type": "paragraph",
-      "content": "**IMPORTANT:** Dacă scaunul e moale = NU e constipație, chiar dacă e rar!"
+      "content": "**IMPORTANT:** Dacă scaunul este moale = NU este constipație, chiar dacă bebelușul are scaun rar (la cei alăptați)."
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Cauze Constipație"
+      "content": "Cauze ale Constipației"
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "La Bebeluși Alăptați (RAR!)"
+      "content": "La Bebelușii Alăptați (RAR!)"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Deshidratare mamă",
-        "Dietă mamă săracă în fibre"
+        "Deshidratarea mamei",
+        "Dieta mamei săracă în fibre (discutabil)"
       ]
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "La Bebeluși cu Formulă"
+      "content": "La Bebelușii cu Formulă"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Formulă prea concentrată",
-        "Formulă cu fier (rar cauză)",
-        "Insuficientă hidratare"
+        "Formulă preparată prea concentrat (prea multă pudră)",
+        "Tipul de formulă (uneori fierul poate constipa, dar rar)",
+        "Hidratare insuficientă"
       ]
     },
     {
@@ -107,8 +107,8 @@
       "ordered": false,
       "items": [
         "Dietă săracă în fibre",
-        "Alimente constipante (banană, orez alb, brânză excesivă)",
-        "Insuficientă apă"
+        "Exces de alimente constipante (banană, orez alb, brânză)",
+        "Consum insuficient de apă"
       ]
     },
     {
@@ -129,20 +129,20 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Mișcări circulare în sensul acelor ceasornicului",
-        "5-10 min, 3x/zi"
+        "Mișcări circulare în sensul acelor de ceasornic",
+        "5-10 min, de 3 ori pe zi (nu imediat după masă)"
       ]
     },
     {
       "type": "paragraph",
-      "content": "**2. Exerciții \"Bicicletă\"**"
+      "content": "**2. Exerciții tip \"Bicicletă\"**"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Mișcă picioarele ca la pedalat",
-        "10-15 repetări, 3x/zi"
+        "Mișcă picioarele bebelușului ca și cum ar pedala",
+        "10-15 repetări, de 3 ori pe zi"
       ]
     },
     {
@@ -153,20 +153,20 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Relaxează mușchii abdominali",
-        "10-15 min"
+        "Apa caldă relaxează mușchii abdominali și sfincterul",
+        "10-15 minute"
       ]
     },
     {
       "type": "paragraph",
-      "content": "**4. Supliment Probiotice**"
+      "content": "**4. Suplimente cu Probiotice**"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Consultă pediatrul",
-        "Lactobacillus reuteri"
+        "Discută cu pediatrul (ex: Lactobacillus reuteri)",
+        "Ajută la reglarea florei intestinale"
       ]
     },
     {
@@ -177,32 +177,32 @@
     {
       "type": "heading",
       "level": 4,
-      "content": "Alimente care AJUTĂ:"
+      "content": "Alimente care AJUTĂ (Laxative naturale):"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Prune (puree sau suc diluat)",
-        "Pere, piersici",
-        "Mazăre, fasole verde",
-        "Ovăz (nu orez alb)",
-        "Apă (30-60ml/zi extra)"
+        "Prune (piure sau suc diluat)",
+        "Pere, piersici, caise",
+        "Mazăre, fasole verde, broccoli",
+        "Ovăz (în loc de orez alb)",
+        "Apă (oferă 30-60ml/zi suplimentar)"
       ]
     },
     {
       "type": "heading",
       "level": 4,
-      "content": "Alimente DE EVITAT:"
+      "content": "Alimente DE EVITAT (sau redus):"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Banană (constipant)",
+        "Banană (mai ales dacă nu e foarte coaptă)",
         "Orez alb",
-        "Brânză excesivă",
-        "Carne fără fibre"
+        "Brânză în exces",
+        "Carne fără legume (fibre) alături"
       ]
     },
     {
@@ -217,7 +217,7 @@
     },
     {
       "type": "paragraph",
-      "content": "🟡 Scaun dur + disconfort sever 🟡 Sânge în scaun (crăpături anale) 🟡 Persistă >1 săptămână 🟡 Dieta/masaj NU ajută"
+      "content": "🟡 Scaunul este dur și provoacă disconfort sever \n🟡 Observi sânge în scaun (fisuri anale) \n🟡 Constipația persistă >1 săptămână \n🟡 Dieta și masajul NU ajută"
     },
     {
       "type": "heading",
@@ -226,59 +226,59 @@
     },
     {
       "type": "paragraph",
-      "content": "🔴 Febră + constipație 🔴 Vărsături + burtă umflată 🔴 Refuz mâncare/apă 🔴 Sângerare abundentă"
+      "content": "🔴 Febră + constipație \n🔴 Vărsături + burtă umflată și tare \n🔴 Refuzul mâncării/apei \n🔴 Sângerare abundentă"
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Medicații (Doar Cu Acordul Medicului!)"
+      "content": "Tratament Medicamentos (Doar Cu Acordul Medicului!)"
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "Osmotic Laxatives"
+      "content": "Laxative Osmotice"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Lactulose: 1-3ml/zi",
-        "Efect: 24-48 ore"
+        "Ex: Lactuloză (sirop)",
+        "Dozaj: 1-3ml/zi (conform greutății)",
+        "Efect: Înmoaie scaunul în 24-48 ore"
       ]
     },
     {
       "type": "heading",
       "level": 3,
-      "content": "Glicerina Supozitor"
+      "content": "Supozitoare cu Glicerină"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Ultima opțiune",
+        "Ca ultimă soluție (pentru sugari)",
         "Efect rapid (15-30 min)",
-        "NU folosi regulat!"
+        "NU folosi regulat (risc de obișnuință a reflexului de defecație)!"
       ]
     },
     {
       "type": "heading",
       "level": 2,
-      "content": "Mergi în Aplicație - Track Scaun"
+      "content": "Mergi în Aplicație - Monitorizare Scaun"
     },
     {
       "type": "heading",
       "level": 4,
-      "content": "✅ **Funcția Scaun:**"
+      "content": "✅ **Funcția Scaun / Digestie:**"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Frecvență scaune",
-        "Textură (moale/dur)",
-        "Culoare",
-        "Disconfort asociat",
-        "Corelație cu dieta"
+        "Monitorizezi frecvența scaunelor",
+        "Notezi textura (moale/dur) și culoarea",
+        "Înregistrezi disconfortul asociat",
+        "Vezi corelația cu dieta (ce a mâncat înainte)"
       ]
     },
     {
@@ -286,11 +286,11 @@
     },
     {
       "type": "paragraph",
-      "content": "**Constipația e RAR urgență. Răbdare! 💙**"
+      "content": "**Constipația este RAR o urgență majoră. Cu răbdare și dietă se rezolvă! 💙**"
     },
     {
       "type": "paragraph",
-      "content": "*Surse: AAP, American Gastroenterological Association, Pediatric Gastroenterology Handbook*"
+      "content": "*Surse: AAP (Academia Americană de Pediatrie), Asociația Americană de Gastroenterologie, Manuale de Gastroenterologie Pediatrică*"
     }
   ],
   "category": "Sănătate & Digestie",
