@@ -1,1 +1,41 @@
-/* Empty for now - styles inherited from parent */
+/* Animation for chart transitions on navigation */
+@keyframes slideInRight {
+  from {
+    opacity: 0.4;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0.4;
+    transform: translateX(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+:host ::ng-deep canvas {
+  animation: slideInRight 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-pulse {
+  animation: shimmer 0.4s ease-in-out !important;
+}
+
+

@@ -1,10 +1,10 @@
 <div class="bg-white rounded-3xl p-6 shadow-lg shadow-slate-200/50 border border-slate-100">
   <div class="flex justify-between items-start mb-4">
     <div>
-      <h3 class="text-lg font-black text-slate-800 mb-1">{{ title }}</h3>
-      <p class="text-sm text-slate-500" *ngIf="subtitle">{{ subtitle }}</p>
+      <p class="text-[11px] uppercase tracking-[0.12em] font-black text-slate-500">{{ subtitle || 'Grafic' }}</p>
+      <h3 class="text-lg md:text-xl font-black text-slate-800 mb-1">{{ title }}</h3>
     </div>
-    <button (click)="onFullScreenToggle()" class="px-2 py-2 md:px-4 md:py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
+    <button (click)="onFullScreenToggle()" class="px-2 py-2 md:px-3 md:py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
       <span class="hidden md:inline">🖥️ Full-screen</span>
       <span class="md:hidden">🖥️</span>
     </button>
@@ -20,20 +20,29 @@
   </div>
 
   <!-- Period Navigation -->
-  <div *ngIf="showNavigation" class="flex items-center justify-between mb-4 rounded-xl p-3" [class]="getBgColorClass()">
-    <button (click)="onNavigate('prev')" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 rounded-lg font-bold text-sm transition-all active:scale-95 shadow-sm">
-      ← Anterior
+  <div *ngIf="showNavigation" class="flex items-center justify-between gap-2 md:gap-3 mb-4 rounded-xl p-2 md:p-3" [ngClass]="getNavBgClass()">
+    <button (click)="onNavigate('prev')" 
+            [disabled]="currentOffset >= maxOffset" 
+            [ngClass]="getNavButtonClass(currentOffset >= maxOffset)">
+      ←
     </button>
-    <span class="text-sm font-bold text-slate-700">{{ periodLabel }}</span>
+    <span class="text-xs md:text-sm font-bold text-slate-700 text-center flex-1">{{ periodLabel }}</span>
     <button (click)="onNavigate('next')" 
             [disabled]="currentOffset === 0" 
-            [class]="'px-4 py-2 rounded-lg font-bold text-sm transition-all active:scale-95 shadow-sm ' + (currentOffset === 0 ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-white hover:bg-slate-100 text-slate-700')">
-      Următor →
+            [ngClass]="getNavButtonClass(currentOffset === 0)">
+      →
     </button>
   </div>
 
-  <!-- Chart Canvas -->
-  <div class="relative h-[28rem] md:h-80" *ngIf="chartData && chartData.labels && chartData.labels.length > 0">
+  <!-- Chart Canvas with drag animation -->
+  <div class="relative h-[28rem] md:h-80 overflow-hidden rounded-xl"
+       [ngClass]="{'animate-pulse': isAnimating()}"
+       *ngIf="chartData && chartData.labels && chartData.labels.length > 0">
+    <!-- Animation overlay during transition -->
+    <div class="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-white/20 pointer-events-none opacity-0 transition-opacity duration-300 z-10"
+         [ngClass]="{'opacity-100': isAnimating()}"></div>
+    
+    <!-- Chart -->
     <canvas baseChart
       [type]="chartType"
       [data]="chartData"

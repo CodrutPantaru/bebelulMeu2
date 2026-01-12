@@ -474,25 +474,46 @@ export class SleepingComponent implements OnInit {
   }
 
   getCurrentPeriodLabel(): string {
-    const offset = this.chartOffset();
+    const now = new Date();
     const period = this.chartPeriod();
-    
-    if (offset === 0) {
-      if (period === 'daily') return 'Ultimele 7 zile';
-      if (period === 'weekly') return 'Ultimele 4 săptămâni';
-      if (period === 'monthly') return 'Ultimele 12 luni';
-      return 'Ultimii 3 ani';
-    }
+    const offset = this.chartOffset();
     
     if (period === 'daily') {
-      return offset === 1 ? 'Cu 7 zile în urmă' : `Cu ${offset * 7} zile în urmă`;
+      // Show: 12 ian - 18 ian
+      const end = new Date(now);
+      end.setDate(end.getDate() - offset);
+      const start = new Date(end);
+      start.setDate(end.getDate() - 6);
+      const startLabel = start.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      const endLabel = end.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      return `${startLabel} - ${endLabel}`;
     }
+    
     if (period === 'weekly') {
-      return offset === 1 ? 'Cu 4 săptămâni în urmă' : `Cu ${offset * 4} săptămâni în urmă`;
+      // Show: 12 ian - 18 ian (week start - week end)
+      const end = new Date(now);
+      end.setDate(end.getDate() - offset * 7);
+      const start = new Date(end);
+      start.setDate(end.getDate() - 27);
+      const startLabel = start.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      const endLabel = end.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      return `${startLabel} - ${endLabel}`;
     }
+    
     if (period === 'monthly') {
-      return offset === 1 ? 'Cu 12 luni în urmă' : `Cu ${offset * 12} luni în urmă`;
+      // Show: ian 2025 - dec 2025
+      const current = new Date(now.getFullYear(), now.getMonth(), 1);
+      current.setMonth(current.getMonth() - offset);
+      const startDate = new Date(current.getFullYear(), current.getMonth() - 11, 1);
+      const endDate = new Date(current.getFullYear(), current.getMonth() + 1, 0);
+      const startLabel = startDate.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
+      const endLabel = endDate.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
+      return `${startLabel} - ${endLabel}`;
     }
-    return `Cu ${offset * 3} ani în urmă`;
+    
+    // Yearly: Show 2024 - 2025
+    const currentYear = now.getFullYear() - offset;
+    const startYear = currentYear - 2;
+    return `${startYear} - ${currentYear}`;
   }
 }

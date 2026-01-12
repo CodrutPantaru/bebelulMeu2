@@ -76,13 +76,11 @@
       <!-- Period Navigation -->
       <div class="flex items-center justify-between gap-2 md:gap-3 mb-4 bg-slate-50 rounded-xl p-2 md:p-3">
         <button (click)="navigatePeriod('prev')" [disabled]="chartOffset() >= maxOffset()" [class]="'px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm ' + (chartOffset() >= maxOffset() ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-white hover:bg-slate-100 text-slate-700')">
-          <span class="hidden md:inline">← Anterior</span>
-          <span class="md:hidden">←</span>
+          ←
         </button>
         <span class="text-xs md:text-sm font-bold text-slate-700 text-center flex-1">{{ getCurrentPeriodLabel() }}</span>
         <button (click)="navigatePeriod('next')" [disabled]="chartOffset() === 0" [class]="'px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm ' + (chartOffset() === 0 ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-white hover:bg-slate-100 text-slate-700')">
-          <span class="hidden md:inline">Următor →</span>
-          <span class="md:hidden">→</span>
+          →
         </button>
       </div>
 

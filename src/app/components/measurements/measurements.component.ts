@@ -15,6 +15,7 @@ import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
+import { ChartViewComponent, ChartPeriodType, ChartPeriodConfig } from '../shared/chart-view/chart-view.component';
 
 // Register required Chart.js components once for this standalone component
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
@@ -22,7 +23,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 @Component({
   selector: 'app-measurements',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, PageFooterComponent, ModalLayoutComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, PageFooterComponent, ModalLayoutComponent, ChartViewComponent],
   templateUrl: './measurements.component.html',
   styleUrl: './measurements.component.css'
 })
@@ -38,8 +39,138 @@ export class MeasurementsComponent implements OnInit {
   measurements = computed(() => this.measurementService.getAllMeasurements());
   
   fullScreenChartOpen = signal(false);
-  chartPeriod = signal<'all' | 'last-3-months' | 'last-6-months' | 'last-12-months'>('all');
-  chartOffset = signal<number>(0); // Only used for time-based navigation in future
+  chartPeriod = signal<ChartPeriodType>('monthly');
+  chartOffset = signal<number>(0); // 0 = perioada curentă
+
+  measurementPeriods: ChartPeriodConfig[] = [
+    { type: 'daily', label: 'Zilnic', icon: '📅' },
+    { type: 'weekly', label: 'Săptămânal', icon: '📊' },
+    { type: 'monthly', label: 'Lunar', icon: '📆' },
+    { type: 'yearly', label: 'Anual', icon: '📈' }
+  ];
+
+  chartViewData = computed(() => ({ labels: this.chartLabels(), datasets: this.chartDatasets() }));
+  chartPeriodLabel = computed(() => this.getCurrentPeriodLabel());
+
+  maxOffset = computed(() => {
+    const child = this.activeChild();
+    if (!child) return 0;
+    const birth = new Date(child.birthDate);
+    const now = new Date();
+    const ageDays = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24));
+
+    const period = this.chartPeriod();
+    if (period === 'daily') return ageDays; // Offset max = zile de la naștere
+    if (period === 'weekly') return Math.floor(ageDays / 7); // Offset max = săptămâni de la naștere
+    const ageMonths = Math.floor(ageDays / 30);
+    if (period === 'monthly') return ageMonths; // Offset max = luni de la naștere
+    return Math.floor(ageMonths / 12); // Offset max = ani de la naștere
+  });
+
+  private getBuckets(period: ChartPeriodType, offset: number, birth: Date, now: Date) {
+    const msDay = 24 * 60 * 60 * 1000;
+
+    if (period === 'daily') {
+      // Arată 7 zile, offset = câte zile înapoi
+      const end = new Date(now);
+      end.setDate(end.getDate() - offset);
+      const start = new Date(end);
+      start.setDate(end.getDate() - 6);
+      const buckets = [] as { label: string; start: Date; end: Date; ageMonths: number }[];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        const label = d.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+        const ageMonths = (d.getTime() - birth.getTime()) / msDay / 30;
+        buckets.push({ label, start: d, end: d, ageMonths });
+      }
+      return buckets;
+    }
+
+    if (period === 'weekly') {
+      // Arată 4 săptămâni, offset = câte săptămâni înapoi
+      const end = new Date(now);
+      end.setDate(end.getDate() - offset * 7);
+      const start = new Date(end);
+      start.setDate(end.getDate() - 27);
+      const buckets = [] as { label: string; start: Date; end: Date; ageMonths: number }[];
+      for (let w = 0; w < 4; w++) {
+        const weekStart = new Date(start);
+        weekStart.setDate(start.getDate() + w * 7);
+        const weekEnd = new Date(weekStart);
+        weekEnd.setDate(weekStart.getDate() + 6);
+        const label = `${weekStart.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' })} - ${weekEnd.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' })}`;
+        const mid = new Date(weekStart);
+        mid.setDate(weekStart.getDate() + 3);
+        const ageMonths = (mid.getTime() - birth.getTime()) / msDay / 30;
+        buckets.push({ label, start: weekStart, end: weekEnd, ageMonths });
+      }
+      return buckets;
+    }
+
+    if (period === 'monthly') {
+      // Arată 12 luni, offset = câte luni înapoi
+      const buckets = [] as { label: string; start: Date; end: Date; ageMonths: number }[];
+      const current = new Date(now.getFullYear(), now.getMonth(), 1);
+      current.setMonth(current.getMonth() - offset);
+      for (let i = 11; i >= 0; i--) {
+        const monthDate = new Date(current.getFullYear(), current.getMonth() - i, 1);
+        const start = new Date(monthDate);
+        const end = new Date(monthDate.getFullYear(), monthDate.getMonth() + 1, 0);
+        const label = monthDate.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
+        const mid = new Date(monthDate.getFullYear(), monthDate.getMonth(), 15);
+        const ageMonths = (mid.getTime() - birth.getTime()) / msDay / 30;
+        buckets.push({ label, start, end, ageMonths });
+      }
+      return buckets;
+    }
+
+    // yearly -> 3 ani, offset = câți ani înapoi
+    const buckets = [] as { label: string; start: Date; end: Date; ageMonths: number }[];
+    const currentYear = now.getFullYear() - offset;
+    for (let i = 2; i >= 0; i--) {
+      const year = currentYear - i;
+      const start = new Date(year, 0, 1);
+      const end = new Date(year, 11, 31);
+      const label = `${year}`;
+      const mid = new Date(year, 6, 1);
+      const ageMonths = (mid.getTime() - birth.getTime()) / msDay / 30;
+      buckets.push({ label, start, end, ageMonths });
+    }
+    return buckets;
+  }
+
+  private buildWhoSeriesForBuckets(buckets: { label: string; start: Date; end: Date; ageMonths: number }[], type: 'height' | 'weight' | 'headCircumference', sex: 'male' | 'female') {
+    const p97: (number | null)[] = [];
+    const p50: (number | null)[] = [];
+    const p3: (number | null)[] = [];
+
+    buckets.forEach(b => {
+      const pct = this.whoService.getPercentiles(type, Math.max(0, Math.round(b.ageMonths)), sex);
+      p97.push(pct?.p97 ?? null);
+      p50.push(pct?.p50 ?? null);
+      p3.push(pct?.p3 ?? null);
+    });
+
+    return { p97, p50, p3 };
+  }
+
+  private buildChildSeriesForBuckets(buckets: { label: string; start: Date; end: Date; ageMonths: number }[], measurements: Measurement[]) {
+    const data = Array(buckets.length).fill(null) as (number | null)[];
+    if (measurements.length === 0) return data;
+
+    measurements.forEach(m => {
+      const mDate = typeof m.date === 'string' ? new Date(m.date) : m.date;
+      buckets.forEach((b, idx) => {
+        if (mDate >= b.start && mDate <= b.end) {
+          // keep the latest measurement in bucket
+          data[idx] = m.value;
+        }
+      });
+    });
+
+    return data;
+  }
 
   maxMonths = computed(() => {
     const child = this.activeChild();
@@ -49,20 +180,22 @@ export class MeasurementsComponent implements OnInit {
     const ageMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
     
     const period = this.chartPeriod();
-    const offset = this.chartOffset();
-    let maxMonths = ageMonths + 12;
-    
-    if (period === 'last-3-months') {
-      maxMonths = Math.min(3, maxMonths);
-    } else if (period === 'last-6-months') {
-      maxMonths = Math.min(6, maxMonths);
-    } else if (period === 'last-12-months') {
-      maxMonths = Math.min(12, maxMonths);
+    let windowMonths = ageMonths + 12; // fallback for "anual" (3 ani) to have enough points
+
+    if (period === 'daily') {
+      // 7 zile ~ 1 lună, dar păstrăm curba OMS cu granularitate de lună
+      windowMonths = Math.min(1, Math.max(1, ageMonths + 1));
+    } else if (period === 'weekly') {
+      // 4 săptămâni ~ 1 lună
+      windowMonths = Math.min(1, Math.max(1, ageMonths + 1));
+    } else if (period === 'monthly') {
+      // 12 luni
+      windowMonths = Math.min(12, Math.max(1, ageMonths));
+    } else if (period === 'yearly') {
+      // 3 ani
+      windowMonths = Math.min(36, Math.max(1, ageMonths + 12));
     }
-    
-    // If offset is used, we shift back in time
-    // For now, we'll keep it simple and just return the window size
-    return Math.max(0, maxMonths);
+    return Math.max(0, windowMonths);
   });
   
   minDate = computed(() => {
@@ -103,32 +236,26 @@ export class MeasurementsComponent implements OnInit {
   measurementCategories = MEASUREMENT_CATEGORIES;
 
   // Chart signals
-  chartLabels = computed(() => {
+  chartLabels = computed(() => this.buildChartData().labels);
+  chartDatasets = computed(() => this.buildChartData().datasets);
+
+  private buildChartData() {
     const child = this.activeChild();
-    const maxMonths = this.maxMonths();
-    if (!child || maxMonths === 0) return [];
+    if (!child) return { labels: [], datasets: [] };
 
-    const labels: string[] = [];
-    for (let m = 0; m <= maxMonths; m++) {
-      labels.push(m === 0 ? '0 luni' : m === 1 ? '1 lună' : `${m} luni`);
-    }
-    return labels;
-  });
+    const period = this.chartPeriod();
+    const offset = this.chartOffset();
+    const birth = new Date(child.birthDate);
+    const now = new Date();
 
-  chartDatasets = computed(() => this.getChartDatasets());
-
-  getChartDatasets() {
-    const child = this.activeChild();
-    if (!child) return [];
-
-    const maxMonths = this.maxMonths();
-    if (maxMonths === 0) return [];
+    const buckets = this.getBuckets(period, offset, birth, now);
+    if (buckets.length === 0) return { labels: [], datasets: [] };
 
     const measurements = this.measurementService
       .getMeasurementsByType(child.id, this.formData().type)();
 
-    const whoCurves = this.buildWhoSeries(maxMonths, this.formData().type, child.sex);
-    const childSeries = this.buildChildSeries(maxMonths, measurements);
+    const whoCurves = this.buildWhoSeriesForBuckets(buckets, this.formData().type, child.sex);
+    const childSeries = this.buildChildSeriesForBuckets(buckets, measurements);
 
     const datasets: any[] = [
       {
@@ -180,27 +307,9 @@ export class MeasurementsComponent implements OnInit {
         pointHoverRadius: isMobile ? 10 : 8,
         spanGaps: true
       });
-
-      // Add trend/projection line if we have at least 2 measurements
-      if (measurements.length >= 2) {
-        const trendSeries = this.calculateTrendProjection(maxMonths, measurements);
-        if (trendSeries) {
-          datasets.push({
-            label: 'Proiecție tendință',
-            data: trendSeries,
-            borderColor: 'rgba(168, 85, 247, 0.7)',
-            borderWidth: 2,
-            borderDash: [3, 3],
-            fill: false,
-            pointRadius: 0,
-            tension: 0.2,
-            pointStyle: false
-          });
-        }
-      }
     }
 
-    return datasets;
+    return { labels: buckets.map(b => b.label), datasets };
   }
 
   chartOptions: ChartOptions = {
@@ -564,41 +673,61 @@ export class MeasurementsComponent implements OnInit {
     this.fullScreenChartOpen.set(!this.fullScreenChartOpen());
   }
 
-  setChartPeriod(period: 'all' | 'last-3-months' | 'last-6-months' | 'last-12-months'): void {
+  setChartPeriod(period: ChartPeriodType): void {
     this.chartPeriod.set(period);
     this.chartOffset.set(0);
   }
 
   navigatePeriod(direction: 'prev' | 'next'): void {
     const current = this.chartOffset();
+    const max = this.maxOffset();
     if (direction === 'prev') {
-      this.chartOffset.set(current + 1);
+      const nextVal = Math.min(max, current + 1);
+      this.chartOffset.set(nextVal);
     } else if (direction === 'next' && current > 0) {
       this.chartOffset.set(current - 1);
     }
   }
 
   getCurrentPeriodLabel(): string {
-    const offset = this.chartOffset();
+    const child = this.activeChild();
+    if (!child) return '';
+    
     const period = this.chartPeriod();
+    const offset = this.chartOffset();
+    const birth = new Date(child.birthDate);
+    const now = new Date();
+    const buckets = this.getBuckets(period, offset, birth, now);
     
-    if (offset === 0) {
-      if (period === 'all') return 'Tot istoricul';
-      if (period === 'last-3-months') return 'Ultimele 3 luni';
-      if (period === 'last-6-months') return 'Ultimele 6 luni';
-      return 'Ultimul an';
+    if (buckets.length === 0) return '';
+    
+    const first = buckets[0];
+    const last = buckets[buckets.length - 1];
+    
+    if (period === 'daily') {
+      // Show: 12 ian - 18 ian
+      const startLabel = first.start.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      const endLabel = last.end.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      return `${startLabel} - ${endLabel}`;
     }
     
-    // For measurements, offset navigation could shift the time window
-    if (period === 'last-3-months') {
-      return `Luni ${offset * 3}-${(offset + 1) * 3} în urmă`;
+    if (period === 'weekly') {
+      // Show: 12 ian - 18 ian (week start - week end)
+      const startLabel = first.start.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      const endLabel = last.end.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      return `${startLabel} - ${endLabel}`;
     }
-    if (period === 'last-6-months') {
-      return `Luni ${offset * 6}-${(offset + 1) * 6} în urmă`;
+    
+    if (period === 'monthly') {
+      // Show: ian 2025 - dec 2025
+      const startLabel = first.start.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
+      const endLabel = last.end.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
+      return `${startLabel} - ${endLabel}`;
     }
-    if (period === 'last-12-months') {
-      return `An ${offset + 1} în urmă`;
-    }
-    return 'Tot istoricul';
+    
+    // Yearly: Show 2024 - 2025
+    const startLabel = first.start.getFullYear();
+    const endLabel = last.end.getFullYear();
+    return `${startLabel} - ${endLabel}`;
   }
 }
