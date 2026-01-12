@@ -7,6 +7,7 @@ const stripeSecret = Deno.env.get("STRIPE_SECRET_KEY");
 const portalConfigurationId = Deno.env.get("PORTAL_CONFIGURATION_ID");
 const projectUrl = Deno.env.get("PROJECT_URL");
 const anonKey = Deno.env.get("ANON_KEY");
+const serviceRoleKey = Deno.env.get("SERVICE_ROLE_KEY");
 
 const allowedOrigins = (Deno.env.get("FRONTEND_ORIGINS") || projectUrl || "")
   .split(",")
@@ -36,7 +37,7 @@ serve(async (req) => {
     return new Response("ok", { headers: corsHeaders });
   }
 
-  // Verify user is authenticated
+  // Verify user is authenticated using service role for secure JWT validation
   const authHeader = req.headers.get("Authorization");
   if (!authHeader) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), { 
@@ -45,24 +46,35 @@ serve(async (req) => {
     });
   }
 
-  // Verify JWT using anon key
+  // SECURITY: Validate JWT signature using Supabase client
+  // This prevents JWT tampering - validates signature cryptographically
   let userId: string | null = null;
   if (projectUrl && anonKey) {
     try {
-      const supabase = createClient(projectUrl, anonKey, {
+      // Create client with anonKey to validate client JWT
+      const supabaseClient = createClient(projectUrl, anonKey, {
         global: { headers: { Authorization: authHeader } }
       });
       
-      const { data: { user }, error } = await supabase.auth.getUser();
+      // getUser() validates JWT signature and expiration
+      const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
       
-      if (error || !user) {
+      if (authError || !user) {
+        console.error("JWT validation failed:", authError?.message);
         return new Response(JSON.stringify({ error: "Invalid authentication" }), { 
           status: 401, 
           headers: { ...corsHeaders, "Content-Type": "application/json" } 
         });
       }
-      
+
       userId = user.id;
+      
+      if (!userId) {
+        return new Response(JSON.stringify({ error: "Invalid authentication" }), { 
+          status: 401, 
+          headers: { ...corsHeaders, "Content-Type": "application/json" } 
+        });
+      }
     } catch (e) {
       return new Response(JSON.stringify({ error: "Authentication failed" }), { 
         status: 401, 

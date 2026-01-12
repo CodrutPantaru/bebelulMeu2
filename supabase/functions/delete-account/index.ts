@@ -44,8 +44,6 @@ serve(async (req) => {
     });
   }
 
-  const adminClient = createClient(projectUrl, serviceRoleKey);
-
   // Parse requested userId (optional, must match caller)
   let requestedUserId: string | null = null;
   try {
@@ -57,22 +55,35 @@ serve(async (req) => {
     // ignore parse errors
   }
 
-  // Verify token and get user
-  const userResp = await fetch(`${projectUrl}/auth/v1/user`, {
-    method: "GET",
-    headers: { Authorization: authHeader, apikey: anonKey },
-  });
-
-  if (userResp.status !== 200) {
-    return new Response(JSON.stringify({ error: "Invalid authentication" }), {
+  // SECURITY: Validate JWT using Supabase client
+  let userId: string | null = null;
+  let email: string | null = null;
+  
+  try {
+    const supabase = createClient(projectUrl, anonKey, {
+      global: { headers: { Authorization: authHeader } },
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+    
+    const { data: { user }, error } = await supabase.auth.getUser();
+    
+    if (error || !user) {
+      console.error("JWT validation failed:", error?.message);
+      return new Response(JSON.stringify({ error: "Invalid authentication" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    
+    userId = user.id;
+    email = user.email || null;
+  } catch (e) {
+    console.error("Auth exception:", e);
+    return new Response(JSON.stringify({ error: "Authentication failed" }), {
       status: 401,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-
-  const userJson = await userResp.json();
-  const userId = (userJson?.id as string | undefined) ?? null;
-  const email = (userJson?.email as string | undefined) ?? null;
 
   if (!userId) {
     return new Response(JSON.stringify({ error: "Invalid authentication" }), {
@@ -88,6 +99,7 @@ serve(async (req) => {
     });
   }
 
+  const adminClient = createClient(projectUrl, serviceRoleKey);
   const { error: deleteError } = await adminClient.auth.admin.deleteUser(userId);
 
   if (deleteError) {

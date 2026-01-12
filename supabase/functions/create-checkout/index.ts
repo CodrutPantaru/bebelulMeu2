@@ -45,7 +45,7 @@ serve(async (req) => {
     return createRateLimitResponse(rateLimit.resetTime, corsHeaders);
   }
 
-  // Verify user is authenticated
+  // Get authorization header
   const authHeader = req.headers.get("Authorization");
   if (!authHeader) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), { 
@@ -54,30 +54,71 @@ serve(async (req) => {
     });
   }
 
-  // Verify JWT using anon key
+  // SECURITY: Validate JWT and get user info
+  // When deployed without --no-jwt-verification, Supabase validates JWT automatically
+  // We still validate it again to be extra safe and get user details
   let userId: string | null = null;
-  if (projectUrl && anonKey) {
+  let userEmail: string | null = null;
+  
+  if (projectUrl && anonKey && serviceRoleKey) {
     try {
+      // Use Supabase client to validate JWT and get user
       const supabase = createClient(projectUrl, anonKey, {
-        global: { headers: { Authorization: authHeader } }
+        global: { 
+          headers: { Authorization: authHeader } 
+        },
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+        }
       });
       
       const { data: { user }, error } = await supabase.auth.getUser();
       
       if (error || !user) {
-        return new Response(JSON.stringify({ error: "Invalid authentication" }), { 
+        console.error("Auth error:", error?.message || "No user");
+        return new Response(JSON.stringify({ error: "Invalid authentication", details: error?.message }), { 
           status: 401, 
           headers: { ...corsHeaders, "Content-Type": "application/json" } 
         });
       }
-      
+
       userId = user.id;
+      userEmail = user.email || null;
     } catch (e) {
-      return new Response(JSON.stringify({ error: "Authentication failed" }), { 
+      console.error("Caught exception during auth:", e);
+      return new Response(JSON.stringify({ error: "Authentication failed", details: String(e) }), { 
         status: 401, 
         headers: { ...corsHeaders, "Content-Type": "application/json" } 
       });
     }
+  }
+  
+  if (!userId) {
+    return new Response(JSON.stringify({ error: "User ID not found" }), { 
+      status: 401, 
+      headers: { ...corsHeaders, "Content-Type": "application/json" } 
+    });
+  }
+
+  // Step 2: Check subscription status from database (for logging/analytics)
+  // Note: We allow checkout even if user has active subscription (for upgrades/downgrades)
+  // Stripe will handle subscription changes automatically
+  try {
+    const adminClient = createClient(projectUrl!, serviceRoleKey!);
+    const { data: fullUser, error: userError } = await adminClient.auth.admin.getUserById(userId);
+    
+    if (fullUser && !userError) {
+      const appMeta = (fullUser.user?.app_metadata || {}) as { plan?: string; plan_status?: string };
+      const isPro = appMeta.plan === "pro" && ["active", "lifetime", "trialing"].includes(appMeta.plan_status || "");
+      
+      if (isPro) {
+        console.log(`User ${userId} already has ${appMeta.plan_status} subscription, allowing upgrade/downgrade`);
+      }
+    }
+  } catch (e) {
+    console.error("Error checking subscription status (non-blocking):", e);
+    // Don't block checkout if we can't verify - let Stripe handle it
   }
 
   if (!stripe) {
@@ -88,7 +129,7 @@ serve(async (req) => {
     return new Response("Method not allowed", { status: 405, headers: corsHeaders });
   }
 
-  let body: { priceId?: string; quantity?: number; successUrl?: string; cancelUrl?: string; supabaseUid?: string; userEmail?: string; mode?: string; trialEnd?: number; stripeCustomerId?: string };
+  let body: { priceId?: string; quantity?: number; successUrl?: string; cancelUrl?: string; mode?: string; trialEnd?: number; stripeCustomerId?: string };
   try {
     body = await req.json();
   } catch (_err) {
@@ -97,8 +138,8 @@ serve(async (req) => {
 
   const priceId = body.priceId || defaultPriceId;
   const quantity = body.quantity ?? 1;
-  const supabaseUid = body.supabaseUid;
-  const userEmail = body.userEmail;
+  // Use validated userId and userEmail from JWT - don't trust client input
+  const supabaseUid = userId;
   let customerId = body.stripeCustomerId;
   const mode = body.mode || 'subscription'; // 'subscription' or 'payment'
   const successUrl = body.successUrl || "https://example.com/success";
@@ -107,14 +148,6 @@ serve(async (req) => {
 
   if (!priceId) return new Response("Missing priceId", { status: 400, headers: corsHeaders });
   if (!supabaseUid) return new Response("Missing supabaseUid", { status: 400, headers: corsHeaders });
-  
-  // Verify that the authenticated user matches the supabaseUid in the request
-  if (userId && userId !== supabaseUid) {
-    return new Response(JSON.stringify({ error: "User mismatch" }), { 
-      status: 403, 
-      headers: { ...corsHeaders, "Content-Type": "application/json" } 
-    });
-  }
 
   try {
     const sessionParams: any = {

@@ -48,24 +48,34 @@ serve(async (req) => {
     // ignore parse errors and use default
   }
 
-  const adminClient = createClient(projectUrl, serviceRoleKey);
-
-  // Verify token by calling Auth REST `/auth/v1/user` with the provided Authorization header.
+  // SECURITY: Validate JWT using Supabase client
+  let userId: string | null = null;
+  
   try {
-    const userResp = await fetch(`${projectUrl}/auth/v1/user`, {
-      method: "GET",
-      headers: { Authorization: authHeader, apikey: anonKey },
+    const supabase = createClient(projectUrl, anonKey, {
+      global: { headers: { Authorization: authHeader } },
+      auth: { persistSession: false, autoRefreshToken: false }
     });
-
-    if (userResp.status !== 200) {
+    
+    const { data: { user }, error } = await supabase.auth.getUser();
+    
+    if (error || !user) {
+      console.error("JWT validation failed:", error?.message);
       return new Response(JSON.stringify({ error: "Invalid authentication" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
+    
+    userId = user.id;
+  } catch (e) {
+    console.error("Auth exception:", e);
+    return new Response(JSON.stringify({ error: "Authentication failed" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  }
+  
+  if (!userId) {
+    return new Response(JSON.stringify({ error: "User ID not found" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  }
 
-    const userJson = await userResp.json();
-    const userId = userJson?.id;
-    if (!userId) {
-      return new Response(JSON.stringify({ error: "Invalid authentication" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-    }
+  try {
+    const adminClient = createClient(projectUrl, serviceRoleKey);
 
     // Load full user via admin client (robust for metadata)
     const getRes: any = await adminClient.auth.admin.getUserById(userId);

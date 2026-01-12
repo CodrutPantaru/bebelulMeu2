@@ -6,6 +6,7 @@ import { checkRateLimit, getRequestIdentifier, createRateLimitResponse } from ".
 const stripeSecret = Deno.env.get("STRIPE_SECRET_KEY");
 const projectUrl = Deno.env.get("PROJECT_URL");
 const anonKey = Deno.env.get("ANON_KEY");
+const serviceRoleKey = Deno.env.get("SERVICE_ROLE_KEY");
 const allowedOrigins = (Deno.env.get("FRONTEND_ORIGINS") || projectUrl || "")
   .split(",")
   .map((o) => o.trim())
@@ -92,6 +93,7 @@ serve(async (req) => {
   let userId: string | null = null;
   if (projectUrl && anonKey) {
     try {
+      // Use fetch to validate JWT - simpler than creating Supabase client
       const res = await fetch(`${projectUrl}/auth/v1/user`, {
         method: 'GET',
         headers: {
@@ -100,6 +102,7 @@ serve(async (req) => {
         },
       });
       if (!res.ok) {
+        console.error("JWT validation failed, status:", res.status);
         return new Response(JSON.stringify({ error: "Invalid authentication" }), {
           status: 401,
           headers: { ...corsHeaders, "Content-Type": "application/json" }
@@ -129,7 +132,7 @@ serve(async (req) => {
     return new Response("Method not allowed", { status: 405, headers: corsHeaders });
   }
 
-  let body: { priceId?: string; supabaseUid?: string; userEmail?: string; stripeCustomerId?: string };
+  let body: { priceId?: string; stripeCustomerId?: string };
   try {
     body = await req.json();
   } catch (_err) {
@@ -137,31 +140,17 @@ serve(async (req) => {
   }
 
   const priceId = body.priceId;
-  const supabaseUid = body.supabaseUid;
-  const userEmail = body.userEmail;
+  // Use validated userId from JWT - don't trust client input
+  const supabaseUid = userId;
   let customerId = body.stripeCustomerId;
 
   if (!priceId) return new Response("Missing priceId", { status: 400, headers: corsHeaders });
   if (!supabaseUid) return new Response("Missing supabaseUid", { status: 400, headers: corsHeaders });
 
-  if (userId && userId !== supabaseUid) {
-    return new Response(JSON.stringify({ error: "User mismatch" }), {
-      status: 403,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
-    });
-  }
-
   try {
-    // Resolve customer id if not provided
-    if (!customerId && userEmail) {
-      const customers = await stripeFetch('GET', '/v1/customers', { email: userEmail, limit: 1 });
-      if (customers.data && customers.data.length > 0) {
-        customerId = customers.data[0].id;
-      }
-    }
-
+    // customerId must be provided or retrieved from user metadata
     if (!customerId) {
-      return new Response(JSON.stringify({ error: "Missing Stripe customer" }), {
+      return new Response(JSON.stringify({ error: "Missing Stripe customer ID" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" }
       });

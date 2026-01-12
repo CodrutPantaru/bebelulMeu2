@@ -23,6 +23,8 @@ export class GlobalErrorHandler implements ErrorHandler {
     // Don't show toast for internal/code errors - only for user-facing errors
     if (!this.isInternalError(error)) {
       this.showUserError(error);
+    }else{
+      console.error(error);
     }
   }
 
@@ -40,6 +42,7 @@ export class GlobalErrorHandler implements ErrorHandler {
       'is not a function',
       'is not defined',
       'Maximum call stack',
+      'Identifier',
       'Unexpected token',
       'JSON.parse',
       'TypeError',

@@ -17,11 +17,11 @@ export class StripeService {
     const user = this.auth.user();
     if (!user) throw new Error('Trebuie să fii autentificat pentru upgrade.');
 
+    // Note: supabaseUid and userEmail are extracted from validated JWT on server-side
+    // Don't send them from client to prevent tampering
     const { data, error } = await this.supabase.functions.invoke('create-checkout', {
       body: {
         priceId,
-        supabaseUid: user.id,
-        userEmail: user.email,
         stripeCustomerId: this.auth.stripeCustomerId(),
         mode,
         successUrl: successUrl || `${window.location.origin}/?upgraded=1`,
@@ -36,17 +36,15 @@ export class StripeService {
   }
 
   async openCustomerPortal(returnUrl?: string) {
-    const customerId = this.auth.stripeCustomerId();
-    const userEmail = this.auth.user()?.email;
-    
-    if (!customerId && !userEmail) {
-      throw new Error('Nu ești autentificat.');
-    }
+    const user = this.auth.user();
+    if (!user) throw new Error('Nu ești autentificat.');
 
+    const customerId = this.auth.stripeCustomerId();
+    
+    // Note: User validation happens server-side via JWT
     const { data, error } = await this.supabase.functions.invoke('create-portal-session', {
       body: {
         customerId: customerId || undefined,
-        userEmail: userEmail || undefined,
         returnUrl: returnUrl || window.location.href,
       },
     });
@@ -60,11 +58,10 @@ export class StripeService {
     const user = this.auth.user();
     if (!user) throw new Error('Trebuie să fii autentificat pentru a programa schimbarea planului.');
 
+    // Note: User info extracted from JWT server-side
     const { data, error } = await this.supabase.functions.invoke('schedule-plan-change', {
       body: {
         priceId,
-        supabaseUid: user.id,
-        userEmail: user.email,
         stripeCustomerId: this.auth.stripeCustomerId(),
       },
     });
