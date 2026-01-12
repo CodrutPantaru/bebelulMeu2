@@ -18,6 +18,7 @@ const supabase = createClient(projectUrl, anonKey, {
 });
 const { data: { user } } = await supabase.auth.getUser(); // Only reads JWT, no validation!
 
+
 // ✅ AFTER (secure)
 const userResp = await fetch(`${projectUrl}/auth/v1/user`, {
   method: "GET",
