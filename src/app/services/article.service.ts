@@ -9,9 +9,11 @@ import { Article, ArticleCategory } from '../models/article.model';
 export class ArticleService {
   private articles = signal<Article[]>([]);
   private isLoaded = signal(false);
+  private loadPromise: Promise<void>;
 
   constructor(private http: HttpClient) {
-    this.loadArticles();
+    // Keep a promise reference so consumers can await data readiness
+    this.loadPromise = this.loadArticles();
   }
 
   // Load all articles from JSON files
@@ -68,7 +70,7 @@ export class ArticleService {
     }));
   });
 
-  // Get article by slug
+  // Get article by slug (sync, assumes data already loaded)
   getArticleBySlug(slug: string): Article | undefined {
     const article = this.articles().find(a => a.slug === slug);
     if (article) {
@@ -76,6 +78,12 @@ export class ArticleService {
       return article;
     }
     return undefined;
+  }
+
+  // Get article by slug, waiting for the initial load to finish
+  async getArticleBySlugWhenReady(slug: string): Promise<Article | undefined> {
+    await this.loadPromise;
+    return this.getArticleBySlug(slug);
   }
 
   // Get articles by category

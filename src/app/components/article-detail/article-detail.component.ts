@@ -33,9 +33,9 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
   showTOC = signal(false);
 
   ngOnInit() {
-    this.route.params.subscribe(params => {
+    this.route.params.subscribe(async params => {
       const slug = params['slug'];
-      const article = this.articleService.getArticleBySlug(slug);
+      const article = await this.articleService.getArticleBySlugWhenReady(slug);
 
       if (!article) {
         this.router.navigate(['/resources']);
@@ -45,6 +45,9 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
       this.article.set(article);
       this.relatedArticles.set(this.articleService.getRelatedArticles(article.id));
       this.tableOfContents.set(this.extractTableOfContents(article.content));
+
+      // Re-run scroll animations now that the DOM has the content blocks
+      queueMicrotask(() => this.setupScrollAnimations());
 
       // Debug log
       console.log('Article loaded:', {
@@ -217,10 +220,14 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
+    // Initial call (may be empty if content not yet loaded)
     this.setupScrollAnimations();
   }
 
   private setupScrollAnimations() {
+    const host = this.elementRef?.nativeElement;
+    if (!host) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -235,8 +242,8 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
       }
     );
 
-    // Observe all content blocks
-    const blocks = this.elementRef.nativeElement.querySelectorAll('.content-block');
+    // Observe all content blocks (detach previous observers by re-instantiating)
+    const blocks = host.querySelectorAll('.content-block');
     blocks.forEach((block: Element) => observer.observe(block));
   }
 

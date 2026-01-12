@@ -538,6 +538,13 @@ export class MeasurementsComponent implements OnInit {
     this.formData.set({ ...current, type });
   }
 
+  getValuePlaceholder(): string {
+    const type = this.formData().type;
+    if (type === 'weight') return '6000'; // grams
+    if (type === 'headCircumference') return '42,0';
+    return '65,5'; // height default example
+  }
+
   updateFormValue(value: string): void {
     const current = this.formData();
     this.formData.set({ ...current, value });
