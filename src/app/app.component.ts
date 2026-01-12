@@ -19,6 +19,8 @@ import { PwaService } from './services/pwa.service';
 import { ToastContainerComponent } from './components/toast-container/toast-container.component';
 import { ModalLayoutComponent } from './components/shared/modal-layout/modal-layout.component';
 import { FreeTrialWelcomeComponent } from './components/free-trial-welcome/free-trial-welcome.component';
+import { Header } from './components/header/header';
+import { PageFooterComponent } from './components/page-footer/page-footer.component';
 import { Child } from './models/child.model';
 import { Measurement } from './models/measurement.model';
 import { Medicine } from './models/medicine.model';
@@ -35,7 +37,7 @@ import { TreatmentService } from './services/treatment.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent],
+  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent, Header, PageFooterComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
@@ -59,6 +61,10 @@ export class AppComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   protected auth = inject(AuthService);
   private routerSub: Subscription | null = null;
+
+  // Navigation state
+  showHeaderFooter = signal<boolean>(false);
+  currentRoute = signal<string>('');
 
   newName = '';
   newBirthDate = '';
@@ -137,12 +143,26 @@ export class AppComponent implements OnInit, OnDestroy {
     window.addEventListener('driveSyncData', this.driveDataListener);
     window.addEventListener('driveDataSummary', this.driveSummaryListener);
 
-    // Scroll to top on every route change
+    // Scroll to top on every route change and update header/footer visibility
     this.routerSub = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(() => {
+      .subscribe((event) => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        // Update current route and determine header/footer visibility
+        const nav = event as NavigationEnd;
+        this.currentRoute.set(nav.urlAfterRedirects);
+        
+        // Hide header/footer on login, landing, and feature pages (which have their own headers)
+        const hideRoutes = ['/login', '/', '/vaccinations', '/measurements', '/diapers', '/feeding', '/sleep', '/development', '/medicine', '/tracker'];
+        this.showHeaderFooter.set(!hideRoutes.includes(nav.urlAfterRedirects.split('?')[0]));
       });
+      
+    // Initial check for current route
+    const initialRoute = this.router.url.split('?')[0];
+    this.currentRoute.set(initialRoute);
+    const hideRoutes = ['/login', '/', '/vaccinations', '/measurements', '/diapers', '/feeding', '/sleep', '/development', '/medicine', '/tracker'];
+    this.showHeaderFooter.set(!hideRoutes.includes(initialRoute));
   }
 
   private async fetchDrivePreview() {

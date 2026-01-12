@@ -1,0 +1,237 @@
+{
+  "id": 6,
+  "title": "Alăptarea - Ghid Complet CDC și OMS cu Beneficii și Soluții",
+  "slug": "alaptare-ghid-complet-beneficii",
+  "excerpt": "Tot ce trebuie să știi despre alăptare: beneficii clinice, tehnici corecte, și cum să rezolvi problemele comune. Conform CDC și OMS.",
+  "content": [
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "Alăptarea - Ghid Complet CDC și OMS"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Beneficii Alăptării"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Pentru Bebeluș"
+    },
+    {
+      "type": "paragraph",
+      "content": "🛡️ Reducere risc: Astm, obezitate, diabet, infecții, SIDS 🧠 Dezvoltare cerebrală optimă (+3-7 puncte IQ) 💪 Imunitate specifică (anticorpi IgA) 🦠 Microbiom intestinal sănătos"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Pentru Mamă"
+    },
+    {
+      "type": "paragraph",
+      "content": "❤️ Reducere risc: Diabet tip 2, cancer ovarian/mamar, hipertensiune 🔥 Arde 500 kcal/zi 💰 Economii (formula costă mult) 👶 Bonding emoțional puternic"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Recomandări Oficiale"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "OMS/CDC:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**0-6 luni:** Exclusiv alăptare",
+        "**6-12 luni:** Alăptare + alimente solide",
+        "**12-24+ luni:** Continuare cât doresc mama/copilul"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Tehnica Corectă de Alăptare"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Fixare Corectă (Latch)"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": ""
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "✅ Gura LARG deschisă (140°)",
+        "✅ TOATĂ areola în gură",
+        "✅ Bărbia atinge sânul",
+        "✅ Buzele răsfrânte în afară",
+        "✅ Zgomot de înghițire regulat",
+        "✅ **FĂRĂ durere** (disconfort ușor primele 10 sec e OK)"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Poziții de Alăptare"
+    },
+    {
+      "type": "paragraph",
+      "content": "**1. Cradle Hold** - Clasică, confortabilă **2. Cross-Cradle** - Control mai bun pentru nou-născuți **3. Football/Clutch** - Bună după cezariană **4. Side-Lying** - Perfectă noaptea"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Producția Laptelui"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Primele 3 Zile - Colostru"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "2-5 ml/hrănire (suficient!)",
+        "Galben, dens, plin anticorpi",
+        "ESENȚIAL pentru bebeluș"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Zilele 4-7 - Lapte Tranzitiv"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Volum crește: 60-150 ml/hrănire",
+        "Culoare devine albă",
+        "Sânii se umflă (engorgement)"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "După Săptămâna 2 - Lapte Matur"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Foremilk:** Apă, lactoza (hidratare)",
+        "**Hindmilk:** Grăsimi (sațietate)",
+        "Producție bazată pe cerere"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Probleme Comune și Soluții"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Durere la Alăptare"
+    },
+    {
+      "type": "paragraph",
+      "content": "**Cauze:** Latch incorect, mameloane crăpate, mastită **Soluții:** Corectează poziția, cremă lanolină, consultă specialist"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Producție Insuficientă"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "Soluții:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Alăptare frecventă (8-12x/zi)",
+        "Pompare între alăptări",
+        "Hidratare mamă (3L apă/zi)",
+        "Odihnă adecvată",
+        "Evită suzetele primele 4 săptămâni"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Mastită (Infecție Sân)"
+    },
+    {
+      "type": "paragraph",
+      "content": "**Simptome:** Durere, roșeață, febră >38.5°C **Soluție:** Antibiotice + continuă alăptarea + comprese calde"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Mergi în Aplicație - Track Alăptare"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "✅ **Funcția Alăptare:**"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Ora și durată per sân",
+        "Sân stâng vs drept",
+        "Track output bebeluș",
+        "Notifică probleme"
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "paragraph",
+      "content": "**Alăptarea e naturală dar necesită învățare! 🤱**"
+    },
+    {
+      "type": "paragraph",
+      "content": "*Surse: CDC, OMS, AAP, La Leche League*"
+    }
+  ],
+  "category": "Nutriție & Sănătate",
+  "readTime": "14 min",
+  "publishedDate": "2026-01-06",
+  "author": "Dr. Ana Constantinescu - Consultant Lactație IBCLC",
+  "imageUrl": "/assets/articles/breastfeeding-guide.jpg",
+  "tags": [
+    "alăptare",
+    "lapte matern",
+    "latch",
+    "colostru",
+    "mastită",
+    "producție lapte",
+    "poziții alăptare",
+    "beneficii alăptare",
+    "OMS",
+    "CDC",
+    "consultant lactație",
+    "nursing"
+  ],
+  "premiumFeature": null,
+  "relatedArticles": [
+    3,
+    5
+  ]
+}

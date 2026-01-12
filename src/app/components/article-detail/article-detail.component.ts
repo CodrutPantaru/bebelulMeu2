@@ -1,0 +1,237 @@
+import { Component, OnInit, inject, signal, AfterViewInit, ElementRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ArticleService } from '../../services/article.service';
+import { SeoService } from '../../services/seo.service';
+import { Article, ContentBlock } from '../../models/article.model';
+import { Header } from '../header/header';
+
+interface TableOfContentsItem {
+  id: string;
+  title: string;
+  level: number;
+}
+
+@Component({
+  selector: 'app-article-detail',
+  standalone: true,
+  imports: [CommonModule, RouterModule, Header],
+  templateUrl: './article-detail.component.html',
+  styleUrl: './article-detail.component.css'
+})
+export class ArticleDetailComponent implements OnInit, AfterViewInit {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private articleService = inject(ArticleService);
+  private seo = inject(SeoService);
+  private elementRef = inject(ElementRef);
+
+  article = signal<Article | null>(null);
+  relatedArticles = signal<Article[]>([]);
+  tableOfContents = signal<TableOfContentsItem[]>([]);
+  showTOC = signal(false);
+
+  ngOnInit() {
+    this.route.params.subscribe(params => {
+      const slug = params['slug'];
+      const article = this.articleService.getArticleBySlug(slug);
+
+      if (!article) {
+        this.router.navigate(['/resources']);
+        return;
+      }
+
+      this.article.set(article);
+      this.relatedArticles.set(this.articleService.getRelatedArticles(article.id));
+      this.tableOfContents.set(this.extractTableOfContents(article.content));
+
+      // Debug log
+      console.log('Article loaded:', {
+        title: article.title,
+        premiumFeature: article.premiumFeature,
+        hasPremiumFeature: !!article.premiumFeature
+      });
+
+      // SEO
+      this.seo.updateMetaTags({
+        title: `${article.title} - Bebelul Meu`,
+        description: article.excerpt,
+        keywords: article.tags.join(', '),
+        author: article.author,
+        type: 'article',
+        image: article.imageUrl
+      });
+    });
+  }
+
+  openArticle(slug: string) {
+    this.router.navigate(['/resources', slug]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navigateToFeature(feature: string) {
+    const route = this.getFeatureRoute(feature);
+    if (route) {
+      this.router.navigate([route]);
+    } else {
+      this.navigateToUpgrade(feature);
+    }
+  }
+
+  navigateToUpgrade(feature: string) {
+    this.router.navigate(['/upgrade'], {
+      queryParams: { feature }
+    });
+  }
+
+  getFeatureRoute(premiumFeature: string): string | null {
+    const routes: Record<string, string> = {
+      'measurements': '/measurements',
+      'diversificare': '/diversificare',
+      'feeding': '/feeding',
+      'teething': '/teething',
+      'development': '/development',
+      'treatments': '/treatments'
+    };
+    return routes[premiumFeature] || null;
+  }
+
+  shareArticle() {
+    const article = this.article();
+    if (!article) return;
+
+    const url = window.location.href;
+    const title = article.title;
+    const text = `${article.excerpt}\n\n📱 Citit pe Bebelul Meu - Monitorizare Dezvoltare Bebe`;
+    const logoUrl = '/assets/icons/appIcon-192.png'; // Logo aplicației
+
+    // Setează meta tags pentru share (Open Graph)
+    this.seo.updateMetaTags({
+      title: article.title,
+      description: article.excerpt,
+      image: logoUrl,
+      url: url,
+      type: 'article'
+    });
+
+    if (navigator.share) {
+      navigator.share({ 
+        title, 
+        text,
+        url,
+        // Nota: Imaginea se va lua automat din meta tags (og:image) de social media platforms
+      }).catch(() => {
+        this.shareViaClipboard(article);
+      });
+    } else {
+      this.shareViaClipboard(article);
+    }
+  }
+
+  private shareViaClipboard(article: Article) {
+    const shareText = `📚 ${article.title}\n\n${article.excerpt}\n\n👉 Citit pe Bebelul Meu:\n${window.location.href}`;
+    
+    navigator.clipboard.writeText(shareText).then(() => {
+      alert('✅ Articol copiat în clipboard!\n\nPoți să-l pui în WhatsApp, Messenger, etc.');
+    }).catch(() => {
+      // Fallback - copia doar URL-ul
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('✅ Link copiat în clipboard! 📋');
+      });
+    });
+  }
+
+  getPremiumBadgeText(premiumFeature: string): string {
+    const features: Record<string, string> = {
+      'measurements': 'Măsurători Pro',
+      'diversificare': 'Diversificare Pro',
+      'feeding': 'Hrănire Pro',
+      'teething': 'Dințișori Pro',
+      'development': 'Dezvoltare Pro',
+      'treatments': 'Tratamente Pro'
+    };
+    return features[premiumFeature] || 'Pro Feature';
+  }
+
+  applyInlineFormatting(text: string | undefined): string {
+    if (!text) return '';
+    
+    let formatted = text;
+    // Links [text](url)
+    formatted = formatted.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank">$1</a>');
+    // Bold **text** and __text__
+    formatted = formatted.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    formatted = formatted.replace(/__(.+?)__/g, '<strong>$1</strong>');
+    // Italic *text* and _text_
+    formatted = formatted.replace(/\*([^\*]+)\*/g, '<em>$1</em>');
+    formatted = formatted.replace(/_([^_]+)_/g, '<em>$1</em>');
+    // Code `text`
+    formatted = formatted.replace(/`([^`]+)`/g, '<code>$1</code>');
+    
+    return formatted;
+  }
+
+  private extractTableOfContents(blocks: ContentBlock[]): TableOfContentsItem[] {
+    const toc: TableOfContentsItem[] = [];
+    
+    blocks.forEach((block, index) => {
+      // Only include h2 and h3 headings (2 levels)
+      if (block.type === 'heading' && block.level && block.content && (block.level === 2 || block.level === 3)) {
+        const id = `heading-${index}-${this.slugify(block.content)}`;
+        toc.push({
+          id,
+          title: block.content,
+          level: block.level
+        });
+      }
+    });
+    
+    return toc;
+  }
+
+  private slugify(text: string): string {
+    return text
+      .toLowerCase()
+      .replace(/[^\w\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+      .trim();
+  }
+
+  scrollToHeading(id: string) {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      this.showTOC.set(false);
+    }
+  }
+
+  getHeadingId(index: number, content: string | undefined): string {
+    if (!content) return `heading-${index}`;
+    return `heading-${index}-${this.slugify(content)}`;
+  }
+
+  ngAfterViewInit() {
+    this.setupScrollAnimations();
+  }
+
+  private setupScrollAnimations() {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in');
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      }
+    );
+
+    // Observe all content blocks
+    const blocks = this.elementRef.nativeElement.querySelectorAll('.content-block');
+    blocks.forEach((block: Element) => observer.observe(block));
+  }
+}

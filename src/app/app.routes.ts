@@ -20,6 +20,8 @@ import { PrivacyComponent } from './components/privacy/privacy.component';
 import { TermsComponent } from './components/terms/terms.component';
 import { ExportPdfComponent } from './components/export-pdf/export-pdf.component';
 import { ChangelogComponent } from './components/changelog/changelog.component';
+import { ResourcesComponent } from './components/resources/resources.component';
+import { ArticleDetailComponent } from './components/article-detail/article-detail.component';
 import { authGuard } from './guards/auth.guard';
 import { proGuard } from './guards/pro.guard';
 
@@ -33,6 +35,8 @@ export const routes: Routes = [
   { path: 'privacy', component: PrivacyComponent },
   { path: 'terms', component: TermsComponent },
   { path: 'changelog', component: ChangelogComponent },
+  { path: 'resources', component: ResourcesComponent }, // Resources & Articles (SEO)
+  { path: 'resources/:slug', component: ArticleDetailComponent }, // Article detail
   { path: 'export-pdf', component: ExportPdfComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline
   { path: 'measurements', component: MeasurementsComponent, canActivate: [authGuard, proGuard] }, // Pro

@@ -1,0 +1,276 @@
+{
+  "id": 3,
+  "title": "Diversificare - Introducerea Alimentelor Solide - Ghid NHS și CDC",
+  "slug": "diversificare-introducere-alimente-bebelusi",
+  "excerpt": "Ghid complet asupra diversificării. Când să introduci alimente, cum, și care sunt semnele de pregătire. Conform NHS și CDC.",
+  "content": [
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "Diversificare - Introducerea Alimentelor Solide"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Când Să Începi Diversificarea?"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Recomandări Oficiale"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**OMS/CDC:** 6 luni exclusiv alăptare, apoi introducere alimente",
+        "**NHS:** După 6 luni, nu înainte de 4 luni"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Semnele Că Bebelușul E Pregătit (≥6 luni)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "✅ Stă singur pe fund cu sprijin minim",
+        "✅ Control bun al capului și gâtului",
+        "✅ Arată interés pentru mâncare (privește, se întinde)",
+        "✅ Își bagă jucării/obiecte în gură",
+        "✅ Poate înghiți (nu mai împinge tot afară cu limba)"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Metode de Diversificare"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "1. Piureuri Tradiționale"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Textură netedă → grumăjoasă → mici bucăți",
+        "Control porții mai ușor",
+        "Ideal pentru început"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "2. Baby Led Weaning (BLW)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Bebelușul mănâncă singur bucăți moi",
+        "Dezvoltă motricitatea fină",
+        "Risc înăbușire dacă nu e pregătit",
+        "Necesită supraveghere constantă"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Ordinea Introducerii Alimentelor"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Săptămâna 1-2: Primul Aliment"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "Opțiuni:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Piure de cartof dulce/morcov",
+        "Piure de mere/pere",
+        "Orez pentru bebeluși fortificat cu fier"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": "**Frecvență:** 1-2 lingurițe/zi, crește treptat"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Săptămâna 3-4: Al Doilea Aliment"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Adaugă un nou aliment la 3-5 zile",
+        "Observă reacții adverse",
+        "Continuă alăptarea/formula ca principal"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Luna 2-3: Extindere"
+    },
+    {
+      "type": "paragraph",
+      "content": "**Legume:** Dovleac, mazăre, fasole verde, broccoli **Fructe:** Banană, piersică, prună **Cereale:** Ovăz, orz (evită grâu inițial)"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Luna 4-6: Proteine"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "8-10 luni:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Ou (albuș și gălbenuș)",
+        "Carne (pui, vită, porc)",
+        "Pește (evită peștele mare - mercur)",
+        "Iaurt natural (fără zahăr)"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Luna 7-12: Diversitate Completă"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Paste mici",
+        "Brânzeturi moi",
+        "Leguminoase (linte, năut)",
+        "Toate fructele și legumele"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Alimente DE EVITAT <12 Luni"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": ""
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "❌ **Miere** - Risc botulism infantil",
+        "❌ **Sare** - Rinichi imatur",
+        "❌ **Zahăr** - Carii, obezitate",
+        "❌ **Lapte de vacă** ca băutură - Deficiență fier (iaurtul e OK)",
+        "❌ **Alimente dure întregi** - Nuci, popcorn, morcovi cruzi (risc înăbușire)"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Alergii Alimentare"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Alergeni Majori (Introduc Treptat După 6 Luni)"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Ouă** - Gălbenuș apoi albuș",
+        "**Lapte de vacă** - Iaurt/brânză",
+        "**Arahide** - Unt de arahide diluat",
+        "**Pește/Fructe de mare**",
+        "**Soia**",
+        "**Grâu**",
+        "**Nuci** - Măcinate/unt"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Semne de Alergie"
+    },
+    {
+      "type": "paragraph",
+      "content": "🔴 **Imediate (minute-2 ore):** Rash, umflătură buze, vărsătură, dificultate respirație → URGENȚĂ! 🟠 **Întârziate (ore-zile):** Diaree, constipație, eczeme"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Mergi în Aplicație - Track Diversificare"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "✅ **Funcția Diversificare:**"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Calendar alimente introduse",
+        "Notificări pentru alimente noi",
+        "Tracking reacții adverse",
+        "Rețete simple"
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "paragraph",
+      "content": "**Diversificarea e o călătorie, nu o cursă! Fiecare bebeluș e diferit. 💚**"
+    },
+    {
+      "type": "paragraph",
+      "content": "*Surse: NHS, CDC, AAP, OMS*"
+    }
+  ],
+  "category": "Nutriție & Alimentație",
+  "readTime": "12 min",
+  "publishedDate": "2026-01-06",
+  "author": "Dr. Elena Popescu - Nutriționist Pediatric",
+  "imageUrl": "/assets/articles/baby-food-intro.jpg",
+  "tags": [
+    "diversificare",
+    "alimente solide",
+    "BLW",
+    "alergii alimentare",
+    "nutriție bebeluș",
+    "piureuri",
+    "finger food",
+    "când să încep",
+    "6 luni",
+    "hrănire bebeluș",
+    "alimente bebe",
+    "diversificare sigură",
+    "masticație"
+  ],
+  "premiumFeature": null,
+  "relatedArticles": [
+    6,
+    8
+  ]
+}

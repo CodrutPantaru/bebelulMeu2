@@ -1,0 +1,15 @@
+/* Main container adjustments when header/footer are present */
+main {
+  min-height: 100vh;
+  transition: padding 0.3s ease;
+}
+
+main.with-header-footer {
+  padding-top: 60px; /* Space for sticky header */
+  padding-bottom: 80px; /* Space for fixed footer */
+}
+
+/* Smooth transitions */
+* {
+  -webkit-tap-highlight-color: transparent;
+}

@@ -507,6 +507,27 @@
       </div>
     </section>
 
+    <!-- Resurse și Articole Card -->
+    <section class="mb-4">
+      <a routerLink="/resources" 
+         class="block rounded-lg p-2.5 bg-gradient-to-br from-indigo-50 to-purple-100 border border-indigo-200 hover:border-indigo-400 shadow-sm hover:shadow transition-all group">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-lg shadow group-hover:scale-105 transition-transform flex-shrink-0">
+            📚
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="text-xs font-bold text-indigo-900 leading-tight">Articole & Resurse</h3>
+            <p class="text-[11px] text-indigo-600 line-clamp-1">Ghiduri medicale</p>
+          </div>
+          <div class="text-indigo-400 group-hover:text-indigo-600 transition-colors flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+    </section>
+
     <!-- Premium Upsell - Subtle style -->
     <section *ngIf="auth.user() && !auth.hasProAccess()" class="premium-card-subtle" style="margin-bottom: 16px;">
       <div class="premium-main-subtle">

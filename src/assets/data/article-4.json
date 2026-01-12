@@ -1,0 +1,266 @@
+{
+  "id": 4,
+  "title": "Somn Bebeluș - Ghid Complet pentru Rutine și Probleme Comune",
+  "slug": "somn-bebelus-rutine-solutii",
+  "excerpt": "Ghid detaliat asupra somnului bebelușului. Cât trebuie să doarmă, cum creezi rutine, cum rezolvi probleme de somn.",
+  "content": [
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "Somn Bebeluș - Ghid Complet"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cât Trebuie Să Doarmă Bebelușul?"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Ore de Somn Recomandate (24h)"
+    },
+    {
+      "type": "table",
+      "table": {
+        "headers": [
+          "Vârstă",
+          "Ore Totale",
+          "Noapte",
+          "Ziua (Naps)"
+        ],
+        "rows": [
+          [
+            "0-3 luni",
+            "14-17h",
+            "8-10h",
+            "6-7h (3-5 naps)"
+          ],
+          [
+            "4-11 luni",
+            "12-15h",
+            "10-12h",
+            "2-4h (2-3 naps)"
+          ],
+          [
+            "1-2 ani",
+            "11-14h",
+            "11-12h",
+            "1-3h (1-2 naps)"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Etape de Somn"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "0-3 Luni: Nefereglat"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Pattern:** 2-4 ore veghe/somn ciclic",
+        "**Normal:** Treziri frecvente pentru hrănire",
+        "**Somn REM:** 50% (adulți 20%)"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "4-6 Luni: Consolidare"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Somn nocturn:** 6-8 ore continuu posibil",
+        "**Circadian rhythm:** Se dezvoltă",
+        "**Sleep regression:** Săptămâna 4 luni (trece în 2-4 săptămâni)"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "7-12 Luni: Stabilizare"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Somn nocturn:** 10-12 ore",
+        "**Naps:** 2/zi (dimineață + după-amiază)",
+        "**Self-soothing:** Învață să adoarmă singur"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Rutină de Somn Eficientă"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Ritual de Culcare (30-45 min)"
+    },
+    {
+      "type": "paragraph",
+      "content": "**17:00-18:00:** Baie caldă (10 min) **18:00-18:15:** Masaj ușor cu loțiune **18:15-18:30:** Pijama, scutec curat **18:30-18:45:** Poveste/Cântec în cameră întunecată **18:45:** În pat, somn"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Condiții Ideale de Somn"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": ""
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "✅ **Temperatură:** 18-21°C",
+        "✅ **Întuneric:** Cameră complet întunecată",
+        "✅ **Zgomot alb:** Opțional (55-65 dB)",
+        "✅ **Siguranță:** Pe spate, fără pături grele",
+        "✅ **Aer proaspăt:** Ventilație adecvată"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Probleme Comune de Somn"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Sleep Regression (Regresie Somn)"
+    },
+    {
+      "type": "paragraph",
+      "content": "**Când:** 4, 8-10, 12, 18 luni **Durată:** 2-6 săptămâni **Cauze:** Dezvoltare cerebrală, jaloane noi **Soluție:** Consistență în rutină, răbdare"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "content": "Treziri Nocturne"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "Cauze:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Foame (0-6 luni normal)",
+        "Scutec ud/incomod",
+        "Prea cald/frig",
+        "Colici/disconfort",
+        "Anxietate separare (8-10 luni)"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "Soluții:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Verifică nevoi de bază",
+        "Nu interacționa excesiv noaptea",
+        "Lasă 2-3 min să se auto-consoleze",
+        "Consistență"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Mergi în Aplicație - Track Somn"
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "✅ **Track somn pe noapte:**"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Ora culcare și trezire",
+        "Treziri în noapte",
+        "Calitatea generală"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "✅ **Track naps:**"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Oră și durată",
+        "Trend pe săptămână"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "content": "✅ **Corelație:**"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Somn cu colici/hrănire",
+        "Identifică pattern-uri"
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "paragraph",
+      "content": "**Somnul e esențial pentru sănătate! 😴**"
+    },
+    {
+      "type": "paragraph",
+      "content": "*Surse: Sleep Foundation, AAP, AASM, CDC*"
+    }
+  ],
+  "category": "Somn & Rutine",
+  "readTime": "11 min",
+  "publishedDate": "2026-01-06",
+  "author": "Dr. Mihai Ionescu - Specialist Somn Pediatric",
+  "imageUrl": "/assets/articles/baby-sleep-guide.jpg",
+  "tags": [
+    "somn bebeluș",
+    "rutină somn",
+    "ore somn",
+    "treziri nocturne",
+    "sleep training",
+    "culcare",
+    "naps",
+    "sleep regression",
+    "ritm circadian",
+    "când să doarmă",
+    "cosleep",
+    "siguranță somn"
+  ],
+  "premiumFeature": null,
+  "relatedArticles": [
+    5,
+    1
+  ]
+}
