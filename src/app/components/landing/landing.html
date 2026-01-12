@@ -575,7 +575,7 @@
         @if (isTrackingSleep(selectedChild()!.id)) {
         <button (click)="toggleSleepTracking(selectedChild()!.id, $event)"
           class="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white rounded-xl p-3 shadow-lg hover:shadow-xl transition-all active:scale-95 border-2 border-amber-300">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-2">
               <svg class="w-6 h-6 text-white shrink-0" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
                 <g id="sleep">
@@ -592,9 +592,12 @@
                   <path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/>
                 </g>
               </svg>
-              <span class="text-xs font-black leading-tight">Somn în curs...</span>
+              <div class="flex flex-col gap-0">
+                <span class="text-xs font-black leading-tight">Somn în curs...</span>
+                <span class="text-[10px] font-bold opacity-90">⏱️ {{ getSleepDuration(selectedChild()!.id) }}</span>
+              </div>
             </div>
-            <span class="text-xs font-bold bg-white/20 px-3 py-1 rounded-lg">
+            <span class="text-xs font-bold bg-white/20 px-3 py-1 rounded-lg whitespace-nowrap">
               {{ getActiveSleepTracking(selectedChild()!.id)?.startTime }}
             </span>
           </div>

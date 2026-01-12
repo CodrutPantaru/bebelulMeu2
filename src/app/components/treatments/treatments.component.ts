@@ -718,6 +718,20 @@ export class TreatmentsComponent {
       new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime()
     )[0];
 
+    // If no doses taken yet, the next dose is the start date
+    if (!lastDose) {
+      const startDate = new Date(treatment.startDate);
+      const now = new Date();
+      
+      // If start date is in the future, that's when the first dose should be
+      if (startDate.getTime() > now.getTime()) {
+        return startDate;
+      }
+      
+      // If start date is in the past, calculate based on frequency from start date
+      // This handles cases where treatment was started in the past but no doses recorded yet
+    }
+
     const lastDoseTime = lastDose ? new Date(lastDose.takenAt) : new Date(treatment.startDate);
     const frequency = treatment.frequency;
     let nextDoseTime = new Date(lastDoseTime);

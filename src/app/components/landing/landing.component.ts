@@ -1089,6 +1089,33 @@ export class LandingComponent implements OnInit, OnDestroy {
     return childId !== null && this.sleepService.isTrackingSleep(childId);
   }
 
+  getSleepDuration(childId: string): string {
+    const tracking = this.getActiveSleepTracking(childId);
+    if (!tracking || !tracking.startTime) return '0m';
+    
+    try {
+      const startTime = new Date(tracking.startTime);
+      const now = new Date(); // Use new Date() directly instead of this.currentTime()
+      
+      if (isNaN(startTime.getTime()) || isNaN(now.getTime())) {
+        return '0m';
+      }
+      
+      const durationMs = now.getTime() - startTime.getTime();
+      const totalMinutes = Math.floor(durationMs / 1000 / 60);
+      
+      if (totalMinutes < 60) {
+        return `${totalMinutes}m`;
+      } else {
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
+        return `${hours}h ${minutes}m`;
+      }
+    } catch (e) {
+      return '0m';
+    }
+  }
+
   private ensureChildSelection() {
     // Only run if no child is currently selected
     if (this.selectedChildId()) {
@@ -1824,6 +1851,19 @@ export class LandingComponent implements OnInit, OnDestroy {
     const lastDose = doses.length > 0 
       ? doses.sort((a, b) => new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime())[0]
       : null;
+
+    // If no doses taken yet, the next dose is the start date
+    if (!lastDose) {
+      const startDate = new Date(treatment.startDate);
+      const now = new Date();
+      
+      // If start date is in the future, that's when the first dose should be
+      if (startDate.getTime() > now.getTime()) {
+        return startDate;
+      }
+      
+      // If start date is in the past, calculate based on frequency from start date
+    }
 
     const baseTime = lastDose ? new Date(lastDose.takenAt) : new Date(treatment.startDate);
     const nextDose = new Date(baseTime);
