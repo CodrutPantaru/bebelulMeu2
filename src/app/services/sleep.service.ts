@@ -131,7 +131,12 @@ export class SleepService {
   getSleepByChild(childId: string) {
     return computed(() => 
       this.sleepEntries().filter(entry => entry.childId === childId)
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+        .sort((a, b) => {
+          // Sort by date + endTime to get the truly most recent sleep
+          const dateTimeA = new Date(`${a.date}T${a.endTime || '00:00'}`).getTime();
+          const dateTimeB = new Date(`${b.date}T${b.endTime || '00:00'}`).getTime();
+          return dateTimeB - dateTimeA;
+        })
     );
   }
 

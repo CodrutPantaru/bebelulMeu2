@@ -6,7 +6,7 @@ export interface ToolButtonConfig {
   id: string;
   title: string;
   icon: string;
-  color: 'blue' | 'mint'; // Simplified: only primary blue and accent mint
+  color: 'blue' | 'mint' | 'purple' | '#3A7BD5' | '#10B981' | '#8B5CF6'; // Support hex colors for flexibility
   isPro: boolean;
   action: () => void;
 }
@@ -109,7 +109,7 @@ export interface ToolButtonConfig {
         class="drawer-action"
         [class.locked]="config.isPro && !hasProAccess">
         <div [innerHTML]="getSafeIcon()"></div>
-        <span class="text-[11px] font-semibold tracking-tight text-slate-700">
+        <span class="text-[11px] font-semibold tracking-tight" [style]="{ color: getLabelColor() }">
           {{ config.title }}
         </span>
       </button>
@@ -121,7 +121,7 @@ export interface ToolButtonConfig {
         class="drawer-action"
         [class.locked]="config.isPro && !hasProAccess">
         <div [innerHTML]="getSafeIcon()"></div>
-        <span class="text-[11px] font-semibold tracking-tight text-slate-700">
+        <span class="text-[11px] font-semibold tracking-tight" [style]="{ color: getLabelColor() }">
           {{ config.title }}
         </span>
       </button>
@@ -151,14 +151,70 @@ export class ToolButtonComponent {
         ? 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"'
         : 'fill="currentColor"';
       
-      svgContent = `<svg viewBox="${viewBox}" ${strokeAttrs} class="w-6 h-6 ${this.getIconColorClass()}">${svgContent}</svg>`;
+      const iconColor = this.getLabelColor();
+      svgContent = `<svg viewBox="${viewBox}" ${strokeAttrs} class="w-6 h-6" style="color: ${iconColor}">${svgContent}</svg>`;
     }
     return this.sanitizer.bypassSecurityTrustHtml(svgContent);
   }
 
   getIconColorClass(): string {
-    // Primary blue (#3A7BD5) for all icons, mint (#70E1B5) for accents
-    return this.config.color === 'mint' ? 'text-emerald-500' : 'text-[#3A7BD5]';
+    // Support both named colors and hex colors
+    if (this.config.color.startsWith('#')) {
+      return `text-[${this.config.color}]`;
+    }
+    
+    switch(this.config.color) {
+      case 'mint':
+      case '#10B981':
+        return 'text-emerald-500';
+      case 'purple':
+      case '#8B5CF6':
+        return 'text-violet-600';
+      case 'blue':
+      case '#3A7BD5':
+      default:
+        return 'text-[#3A7BD5]';
+    }
+  }
+
+  getLabelColorClass(): string {
+    // Support both named colors and hex colors for label text
+    if (this.config.color.startsWith('#')) {
+      return `text-[${this.config.color}]`;
+    }
+    
+    switch(this.config.color) {
+      case 'mint':
+      case '#10B981':
+        return 'text-emerald-700';
+      case 'purple':
+      case '#8B5CF6':
+        return 'text-violet-700';
+      case 'blue':
+      case '#3A7BD5':
+      default:
+        return 'text-blue-800';
+    }
+  }
+
+  getLabelColor(): string {
+    // Return hex color directly for inline styles
+    if (this.config.color.startsWith('#')) {
+      return this.config.color;
+    }
+    
+    switch(this.config.color) {
+      case 'mint':
+      case '#10B981':
+        return '#059669'; // emerald-600
+      case 'purple':
+      case '#8B5CF6':
+        return '#7c3aed'; // violet-600
+      case 'blue':
+      case '#3A7BD5':
+      default:
+        return '#1e40af'; // blue-800
+    }
   }
 
   // Removed getColorClasses() and getTextClass() - no longer needed with unified design

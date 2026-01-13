@@ -40,12 +40,12 @@ export class PageFooterComponent {
 
   get addButtonClass(): string {
     const colorMap: { [key: string]: string } = {
-      blue: 'from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-blue-500/40 hover:shadow-blue-600/50',
-      emerald: 'from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 shadow-emerald-500/40 hover:shadow-emerald-600/50',
-      orange: 'from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 shadow-orange-500/40 hover:shadow-orange-600/50',
-      purple: 'from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 shadow-purple-500/40 hover:shadow-purple-600/50',
-      amber: 'from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 shadow-amber-500/40 hover:shadow-amber-600/50',
-      red: 'from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 shadow-red-500/40 hover:shadow-red-600/50'
+      blue: 'bg-[#3A7BD5] hover:shadow-md text-white',
+      emerald: 'bg-emerald-500 hover:shadow-md text-white',
+      orange: 'bg-orange-500 hover:shadow-md text-white',
+      purple: 'bg-violet-600 hover:shadow-md text-white',
+      amber: 'bg-amber-500 hover:shadow-md text-white',
+      red: 'bg-red-600 hover:shadow-md text-white'
     };
     return colorMap[this.buttonColor] || colorMap['blue'];
   }

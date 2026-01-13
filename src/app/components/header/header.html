@@ -43,9 +43,9 @@
       }
       <!-- Breastfeeding Timer Badge -->
       @if (isBreastfeedingActive && breastfeedingDuration) {
-        <div class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-rose-100 border-2 border-pink-300 rounded-full flex items-center gap-2 shadow-md">
+        <div class="px-3 py-1.5 bg-white border border-slate-200 rounded-full flex items-center gap-2 shadow-sm">
           <span class="text-lg animate-pulse">⏱️</span>
-          <span class="text-sm font-black text-pink-700">{{ breastfeedingDuration }}</span>
+          <span class="text-sm font-bold text-slate-800">{{ breastfeedingDuration }}</span>
         </div>
       }
 
@@ -98,30 +98,6 @@
                   <span>Gestionează abonament</span>
                 </button>
               </ng-container>
-
-              <div class="h-px bg-slate-100 my-1.5"></div>
-
-              <!-- Monthly Reports (Pro) -->
-              @if (auth.isPro()) {
-                <a routerLink="/monthly-reports" (click)="closeMenu()" 
-                   class="block px-4 py-2 hover:bg-blue-50 transition-colors">
-                  <div class="flex items-center gap-2.5 text-sm font-semibold text-blue-700">
-                    <span class="text-base">📊</span>
-                    <span>Rapoarte Lunare</span>
-                  </div>
-                </a>
-              }
-
-              <!-- Export PDF (Pro) -->
-              @if (auth.isPro()) {
-                <a routerLink="/export-pdf" (click)="closeMenu()" 
-                   class="block px-4 py-2 hover:bg-slate-50 transition-colors">
-                  <div class="flex items-center gap-2.5 text-sm font-semibold text-slate-700">
-                    <span class="text-base">📥</span>
-                    <span>Export PDF</span>
-                  </div>
-                </a>
-              }
 
               <div class="h-px bg-slate-100 my-1.5"></div>
 

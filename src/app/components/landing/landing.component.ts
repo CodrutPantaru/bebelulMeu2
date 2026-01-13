@@ -150,6 +150,96 @@ export class LandingComponent implements OnInit, OnDestroy {
     return id ? this.storage.getChild(id) ?? null : null;
   });
 
+  // Computed signals for activity stats - automatically reactive
+  lastDiaperChange = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    
+    try {
+      const allChanges = this.diaperService.allDiaperChanges?.() || [];
+      const childChanges = allChanges.filter((c: any) => c.childId === child.id);
+      if (childChanges.length === 0) return null;
+      
+      const lastChange = childChanges.sort((a: any, b: any) => 
+        new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+      )[0];
+      
+      const time = new Date(lastChange.timestamp);
+      if (isNaN(time.getTime())) return null;
+      
+      const timeAgo = this.getTimeAgoString(time);
+      return { time, timeAgo };
+    } catch (e) {
+      return null;
+    }
+  });
+
+  lastBreastfeeding = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    
+    try {
+      // Access the base signal directly for better reactivity
+      const allFeeding = this.feedingService.allFeedings() || [];
+      const childFeeding = allFeeding
+        .filter((f: any) => f.childId === child.id) // All feeding types
+        .sort((a: any, b: any) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+      
+      if (childFeeding.length === 0) return null;
+      
+      const lastFeeding = childFeeding[0];
+      const time = new Date(lastFeeding.timestamp);
+      if (isNaN(time.getTime())) return null;
+      
+      const timeAgo = this.getTimeAgoString(time);
+      return { time, timeAgo };
+    } catch (e) {
+      return null;
+    }
+  });
+
+  lastSleep = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    
+    try {
+      // Access the base signal directly for better reactivity
+      const allSleep = this.sleepService.getAllSleep() || [];
+      const childSleep = allSleep
+        .filter((s: any) => s.childId === child.id && s.endTime && s.date)
+        .sort((a: any, b: any) => {
+          // Sort by createdAt timestamp for most recent, fallback to date+endTime
+          const timeA = a.createdAt ? new Date(a.createdAt).getTime() : new Date(`${a.date}T${a.endTime}`).getTime();
+          const timeB = b.createdAt ? new Date(b.createdAt).getTime() : new Date(`${b.date}T${b.endTime}`).getTime();
+          return timeB - timeA;
+        });
+      
+      if (childSleep.length === 0) return null;
+      
+      const lastSleep = childSleep[0];
+      if (!lastSleep || !lastSleep.date || !lastSleep.endTime) return null;
+      
+      const durationMinutes = lastSleep.duration || 0;
+      if (durationMinutes < 0) return null;
+      
+      const durationHours = Math.floor(durationMinutes / 60);
+      const durationMins = durationMinutes % 60;
+      const duration = durationHours > 0 ? `${durationHours}h ${durationMins}m` : `${durationMins}m`;
+      
+      // Use createdAt for "time ago" to show when it was recorded
+      const referenceTime = lastSleep.createdAt ? new Date(lastSleep.createdAt) : (() => {
+        const [year, month, day] = lastSleep.date.split('-').map(Number);
+        const [hours, minutes] = lastSleep.endTime.split(':').map(Number);
+        return new Date(year, month - 1, day, hours, minutes);
+      })();
+      
+      const timeAgo = this.getTimeAgoString(referenceTime);
+      return { duration, timeAgo };
+    } catch (e) {
+      return null;
+    }
+  });
+
   // UI animation state
   animateSelectedChild = signal(false);
   
@@ -352,6 +442,12 @@ export class LandingComponent implements OnInit, OnDestroy {
       return [...freeButtons, ...proButtons, ...deleteButton];
     }
   });
+
+  getButtonByIdWithColor(id: string, color: string): ToolButtonConfig {
+    const button = this.toolButtons().find(b => b.id === id);
+    if (!button) return { id: '', title: '', icon: '', color: '#3A7BD5', isPro: false, action: () => {} };
+    return { ...button, color: color as any };
+  }
 
   goToDataBackup(): void {
     this.router.navigate(['/data-backup']);
@@ -2250,5 +2346,93 @@ export class LandingComponent implements OnInit, OnDestroy {
     };
     const svg = svgs[unit] || `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><circle cx="7" cy="8" r="3" fill="#7e22ce"/><path d="M17 8c0-1.66-1.34-3-3-3-1.65 0-3 1.34-3 3 0 1.66 1.35 3 3 3 1.66 0 3-1.34 3-3zM10 12H5c-2.76 0-5 2.24-5 5v7h20v-7c0-2.76-2.24-5-5-5h-5z" fill="#7e22ce"/>`;
     return this.sanitizer.bypassSecurityTrustHtml(svg);
+  }
+
+  // Get last diaper change for selected child
+  getLastDiaperChange(childId: string): { time: Date; timeAgo: string } | null {
+    try {
+      const allChanges = this.diaperService.allDiaperChanges?.() || [];
+      const childChanges = allChanges.filter((c: any) => c.childId === childId);
+      if (childChanges.length === 0) return null;
+      
+      const lastChange = childChanges.sort((a: any, b: any) => 
+        new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+      )[0];
+      
+      const time = new Date(lastChange.timestamp);
+      if (isNaN(time.getTime())) return null;
+      
+      const timeAgo = this.getTimeAgoString(time);
+      return { time, timeAgo };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Get last breastfeeding session for selected child
+  getLastBreastfeeding(childId: string): { time: Date; timeAgo: string } | null {
+    try {
+      const allFeeding = this.feedingService.getFeedingsByChild(childId)() || [];
+      const childFeeding = allFeeding.filter((f: any) => f.type === 'breastmilk');
+      if (childFeeding.length === 0) return null;
+      
+      const lastFeeding = childFeeding[0]; // Already sorted by getFeedingsByChild
+      
+      const time = new Date(lastFeeding.timestamp);
+      if (isNaN(time.getTime())) return null;
+      
+      const timeAgo = this.getTimeAgoString(time);
+      return { time, timeAgo };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Get last sleep session for selected child
+  getLastSleep(childId: string): { duration: string; timeAgo: string } | null {
+    try {
+      const allSleep = this.sleepService.getSleepByChild(childId)() || [];
+      const childSleep = allSleep.filter((s: any) => s.endTime && s.date);
+      
+      if (childSleep.length === 0) return null;
+      
+      // Get the most recent sleep (already sorted by getSleepByChild)
+      const lastSleep = childSleep[0];
+      
+      if (!lastSleep || !lastSleep.date || !lastSleep.endTime) return null;
+      
+      // Create a full datetime from date and endTime
+      const endDateTime = new Date(`${lastSleep.date}T${lastSleep.endTime}`);
+      if (isNaN(endDateTime.getTime())) return null;
+      
+      // Use the duration that's already calculated in minutes
+      const durationMinutes = lastSleep.duration || 0;
+      if (durationMinutes < 0) return null;
+      
+      const hours = Math.floor(durationMinutes / 60);
+      const minutes = durationMinutes % 60;
+      const duration = hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+      
+      const timeAgo = this.getTimeAgoString(endDateTime);
+      return { duration, timeAgo };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Helper to format time difference
+  private getTimeAgoString(date: Date): string {
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+
+    if (diffMins < 1) return 'Acum';
+    if (diffMins < 60) return `${diffMins} min în urmă`;
+    if (diffHours < 24) return `${diffHours}h în urmă`;
+    if (diffDays < 7) return `${diffDays}z în urmă`;
+    
+    return date.toLocaleDateString('ro-RO');
   }
 }
