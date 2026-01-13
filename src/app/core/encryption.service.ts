@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
+import { Preferences } from '@capacitor/preferences';
 
 /**
- * Service for encrypting/decrypting sensitive data in localStorage
+ * Service for encrypting/decrypting sensitive data in storage
  * Uses AES-GCM encryption via Web Crypto API
+ * Uses Capacitor Preferences for native apps, localStorage as fallback
  */
 @Injectable({
   providedIn: 'root'
@@ -17,12 +19,37 @@ export class EncryptionService {
   }
 
   /**
-   * Initialize encryption key from environment or generate new one
+   * Get item from storage (Capacitor Preferences or localStorage)
+   */
+  private async getStorageItem(key: string): Promise<string | null> {
+    try {
+      const { value } = await Preferences.get({ key });
+      return value;
+    } catch {
+      // Fallback to localStorage for web
+      return localStorage.getItem(key);
+    }
+  }
+
+  /**
+   * Set item in storage (Capacitor Preferences or localStorage)
+   */
+  private async setStorageItem(key: string, value: string): Promise<void> {
+    try {
+      await Preferences.set({ key, value });
+    } catch {
+      // Fallback to localStorage for web
+      localStorage.setItem(key, value);
+    }
+  }
+
+  /**
+   * Initialize encryption key from storage or generate new one
    */
   private async initializeKey(): Promise<void> {
     try {
-      // Try to get key from environment or localStorage
-      let keyMaterial = localStorage.getItem('_enc_key');
+      // Try to get key from storage
+      let keyMaterial = await this.getStorageItem('_enc_key');
       
       if (!keyMaterial) {
         // Generate new key if none exists
@@ -38,7 +65,7 @@ export class EncryptionService {
         // Export and store the key
         const exported = await crypto.subtle.exportKey('jwk', key);
         keyMaterial = JSON.stringify(exported);
-        localStorage.setItem('_enc_key', keyMaterial);
+        await this.setStorageItem('_enc_key', keyMaterial);
         this.encryptionKey = key;
       } else {
         // Import existing key
@@ -140,20 +167,20 @@ export class EncryptionService {
   }
 
   /**
-   * Securely store data in localStorage with encryption
+   * Securely store data in storage with encryption
    */
   async setSecureItem(key: string, value: string): Promise<void> {
     const encrypted = await this.encrypt(value);
     if (encrypted) {
-      localStorage.setItem(`_sec_${key}`, encrypted);
+      await this.setStorageItem(`_sec_${key}`, encrypted);
     }
   }
 
   /**
-   * Retrieve and decrypt data from localStorage
+   * Retrieve and decrypt data from storage
    */
   async getSecureItem(key: string): Promise<string | null> {
-    const encrypted = localStorage.getItem(`_sec_${key}`);
+    const encrypted = await this.getStorageItem(`_sec_${key}`);
     if (!encrypted) {
       return null;
     }
@@ -161,23 +188,36 @@ export class EncryptionService {
   }
 
   /**
-   * Remove secure item from localStorage
+   * Remove secure item from storage
    */
-  removeSecureItem(key: string): void {
-    localStorage.removeItem(`_sec_${key}`);
+  async removeSecureItem(key: string): Promise<void> {
+    try {
+      await Preferences.remove({ key: `_sec_${key}` });
+    } catch {
+      localStorage.removeItem(`_sec_${key}`);
+    }
   }
 
   /**
    * Clear all secure items (items with _sec_ prefix)
    */
-  clearSecureItems(): void {
-    const keysToRemove: string[] = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key && key.startsWith('_sec_')) {
-        keysToRemove.push(key);
+  async clearSecureItems(): Promise<void> {
+    try {
+      const { keys } = await Preferences.keys();
+      const secureKeys = keys.filter((k: string) => k.startsWith('_sec_'));
+      for (const key of secureKeys) {
+        await Preferences.remove({ key });
       }
+    } catch {
+      // Fallback for web: clear localStorage items with _sec_ prefix
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('_sec_')) {
+          keysToRemove.push(key);
+        }
+      }
+      keysToRemove.forEach(key => localStorage.removeItem(key));
     }
-    keysToRemove.forEach(key => localStorage.removeItem(key));
   }
 }

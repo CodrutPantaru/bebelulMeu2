@@ -43,21 +43,22 @@ export class SecureStorageService {
   /**
    * Remove item
    */
-  removeItem(key: string): void {
-    this.encryption.removeSecureItem(key);
+  async removeItem(key: string): Promise<void> {
+    await this.encryption.removeSecureItem(key);
   }
 
   /**
    * Clear all secure items
    */
-  clearAll(): void {
-    this.encryption.clearSecureItems();
+  async clearAll(): Promise<void> {
+    await this.encryption.clearSecureItems();
   }
 
   /**
    * Check if item exists
    */
-  hasItem(key: string): boolean {
-    return localStorage.getItem(`_sec_${key}`) !== null;
+  async hasItem(key: string): Promise<boolean> {
+    const item = await this.getItem(key);
+    return item !== null;
   }
 }

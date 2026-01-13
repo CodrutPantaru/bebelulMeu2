@@ -5,15 +5,17 @@ import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { StripeService } from '../../services/stripe.service';
 import { StorageService } from '../../services/storage.service';
+import { PlatformService } from '../../services/platform.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
+import { PlatformDebugComponent } from '../platform-debug/platform-debug.component';
 import { APP_VERSION } from '../../version';
 import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, PlatformDebugComponent],
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.css']
 })
@@ -22,6 +24,7 @@ export class SettingsComponent {
   private stripe = inject(StripeService);
   private router = inject(Router);
   private storage = inject(StorageService);
+  private platformService = inject(PlatformService);
   modal = inject(ModalService);
 
   user = this.auth.user;
@@ -30,6 +33,7 @@ export class SettingsComponent {
   accessLabel = this.auth.accessLabel;
   isTrialActive = this.auth.isTrialActive;
   trialDaysLeft = this.auth.trialDaysLeft;
+  platformInfo = this.platformService.platform;
 
   showDeleteConfirm = signal(false);
   isDeleting = signal(false);

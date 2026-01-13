@@ -4,6 +4,8 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { StripeService } from '../../services/stripe.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
+import { PlatformService } from '../../services/platform.service';
+import { InAppPurchaseService } from '../../services/in-app-purchase.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalService } from '../../services/modal.service';
@@ -24,6 +26,9 @@ export class UpgradeComponent implements OnInit {
   trialCountdown = signal<string>('');
   private countdownTimer: any = null;
   private toast = inject(ToastService);
+  private platform = inject(PlatformService);
+  private iapService = inject(InAppPurchaseService);
+  isNativeApp = this.platform.isNativeApp;
   
   plans = [
     {
@@ -32,6 +37,7 @@ export class UpgradeComponent implements OnInit {
       price: 10,
       interval: 'pe lună',
       priceId: environment.stripe.priceIds.monthly,
+      googlePlayId: 'bebelulmeu_pro_monthly',
       popular: false,
       savings: null,
       discount: 0
@@ -42,6 +48,7 @@ export class UpgradeComponent implements OnInit {
       price: 28,
       interval: 'la 3 luni',
       priceId: environment.stripe.priceIds.quarterly,
+      googlePlayId: 'bebelulmeu_pro_quarterly',
       popular: false,
       savings: '7% economie',
       discount: 7
@@ -52,6 +59,7 @@ export class UpgradeComponent implements OnInit {
       price: 53,
       interval: 'la 6 luni',
       priceId: environment.stripe.priceIds.biannual,
+      googlePlayId: 'bebelulmeu_pro_biannual',
       popular: false,
       savings: '12% economie',
       discount: 12
@@ -62,6 +70,7 @@ export class UpgradeComponent implements OnInit {
       price: 100,
       interval: 'pe an',
       priceId: environment.stripe.priceIds.annual,
+      googlePlayId: 'bebelulmeu_pro_annual',
       popular: true,
       savings: '17% economie',
       discount: 17
@@ -72,6 +81,7 @@ export class UpgradeComponent implements OnInit {
       price: 200,
       interval: 'o dată',
       priceId: environment.stripe.priceIds.lifetime,
+      googlePlayId: null,
       popular: false,
       savings: 'Acces pe viață',
       discount: null
@@ -140,7 +150,7 @@ export class UpgradeComponent implements OnInit {
     }
   }
 
-  async startCheckout(priceId: string, planId: string, planName: string, mode: 'subscription' | 'payment' = 'subscription') {
+  async startCheckout(priceId: string, planId: string, planName: string, mode: 'subscription' | 'payment' = 'subscription', googlePlayId?: string | null) {
     if (!this.auth.user()) {
       this.router.navigate(['/login'], { 
         queryParams: { 
@@ -151,7 +161,22 @@ export class UpgradeComponent implements OnInit {
       });
       return;
     }
-    
+
+    // Route to Google Play Billing for native Android apps
+    if (this.isNativeApp() && googlePlayId) {
+      this.isLoading = true;
+      try {
+        const success = await this.iapService.purchase(googlePlayId);
+        if (success) {
+          this.router.navigate(['/'], { queryParams: { upgraded: '1' }, replaceUrl: true });
+        }
+      } finally {
+        this.isLoading = false;
+      }
+      return;
+    }
+
+    // Route to Stripe for web/PWA
     // Dacă utilizatorul este în trial (nivel aplicație), pornim checkout cu trial_end
     if (this.auth.isTrialActive()) {
       this.isLoading = true;

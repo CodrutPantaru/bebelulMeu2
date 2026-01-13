@@ -24,6 +24,53 @@ allprojects {
     }
 }
 
+// Force Java 17 across all subprojects to avoid invalid source release errors
+subprojects { subproj ->
+    // Android modules: set compileOptions to Java 17
+    subproj.plugins.withId('com.android.application') {
+        subproj.android {
+            compileOptions {
+                sourceCompatibility JavaVersion.VERSION_17
+                targetCompatibility JavaVersion.VERSION_17
+            }
+        }
+    }
+    subproj.plugins.withId('com.android.library') {
+        subproj.android {
+            compileOptions {
+                sourceCompatibility JavaVersion.VERSION_17
+                targetCompatibility JavaVersion.VERSION_17
+            }
+        }
+    }
+
+    // Pure Java modules (non-Android): ensure Java 17, evaluated after plugins are applied
+    subproj.afterEvaluate {
+        if (!(subproj.plugins.hasPlugin('com.android.application') || subproj.plugins.hasPlugin('com.android.library'))) {
+            subproj.tasks.withType(JavaCompile).configureEach { task ->
+                if (task.options.hasProperty('release')) {
+                    task.options.release = 17
+                } else {
+                    task.sourceCompatibility = JavaVersion.VERSION_17
+                    task.targetCompatibility = JavaVersion.VERSION_17
+                }
+            }
+        }
+    }
+}
+
+// Explicitly override Java version for the Capacitor Android library
+configure(project(':capacitor-android')) {
+    plugins.withId('com.android.library') {
+        android {
+            compileOptions {
+                sourceCompatibility JavaVersion.VERSION_17
+                targetCompatibility JavaVersion.VERSION_17
+            }
+        }
+    }
+}
+
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
