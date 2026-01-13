@@ -1,0 +1,72 @@
+/* Monthly Reports Component Styles */
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.stat-box {
+  transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.1);
+}
+
+/* Smooth animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.space-y-6 > * {
+  animation: slideIn 0.3s ease forwards;
+}
+
+.space-y-6 > :nth-child(1) { animation-delay: 0.1s; }
+.space-y-6 > :nth-child(2) { animation-delay: 0.2s; }
+.space-y-6 > :nth-child(3) { animation-delay: 0.3s; }
+.space-y-6 > :nth-child(4) { animation-delay: 0.4s; }
+.space-y-6 > :nth-child(5) { animation-delay: 0.5s; }
+.space-y-6 > :nth-child(6) { animation-delay: 0.6s; }
+.space-y-6 > :nth-child(7) { animation-delay: 0.7s; }
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .stat-box {
+    font-size: 0.875rem;
+  }
+
+  .stat-box p:first-child {
+    font-size: 0.75rem;
+  }
+
+  .stat-box p:nth-child(2) {
+    font-size: 1.5rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  header,
+  app-page-footer,
+  .sticky {
+    display: none;
+  }
+
+  .bg-gradient-to-br {
+    background: linear-gradient(to bottom right, #f0f9ff, #f3f4f6) !important;
+  }
+
+  .shadow-lg,
+  .shadow-md {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+  }
+}

@@ -8,6 +8,8 @@ export interface DiaperChange {
   childId: string;
   diaperId?: string;
   consumedFromStock: boolean;
+  type: 'wet' | 'poop' | 'dry';
+  notes?: string;
   timestamp: string; // ISO
 }
 
@@ -92,7 +94,7 @@ export class DiaperService {
   // Add new diaper record
   addDiaper(childId: string, size: DiaperSize, brand: DiaperBrand, stockCount: number, avgDailyUsage: number, notes?: string) {
     const newDiaper: Diaper = {
-      id: `diaper-${Date.now()}`,
+      id: `diaper-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       childId,
       size,
       brand,
@@ -150,12 +152,14 @@ export class DiaperService {
     }));
   }
 
-  logDiaperChange(childId: string, diaperId: string | undefined, consumedFromStock: boolean) {
+  logDiaperChange(childId: string, diaperId: string | undefined, consumedFromStock: boolean, type: 'wet' | 'poop' | 'dry' = 'wet', notes?: string) {
     const entry: DiaperChange = {
       id: `diaper-change-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       childId,
       diaperId,
       consumedFromStock,
+      type,
+      notes,
       timestamp: new Date().toISOString()
     };
     this.diaperChanges.update(list => [entry, ...list].slice(0, 200));
@@ -187,6 +191,68 @@ export class DiaperService {
     // NU resetăm lastRestockDate când decrementăm automat (doar la modificare manuală)
     this.updateDiaper(active.id, { stockCount: newCount });
     return { ...active, stockCount: newCount };
+  }
+
+  // Increment stock for a specific diaper lot
+  incrementDiaperStock(diaperId: string, amount: number = 1): void {
+    const diaper = this.diapers().find(d => d.id === diaperId);
+    if (!diaper) return;
+    const newCount = diaper.stockCount + amount;
+    this.updateDiaper(diaperId, { stockCount: newCount });
+  }
+
+  // Delete a specific diaper change entry
+  deleteDiaperChange(changeId: string): DiaperChange | null {
+    const change = this.diaperChanges().find(c => c.id === changeId);
+    if (!change) return null;
+    
+    this.diaperChanges.update(list => list.filter(c => c.id !== changeId));
+    
+    // If change consumed from stock, add it back
+    if (change.consumedFromStock && change.diaperId) {
+      this.incrementDiaperStock(change.diaperId, 1);
+    }
+    
+    return change;
+  }
+
+  // Update a diaper change entry
+  updateDiaperChange(changeId: string, updates: Partial<Omit<DiaperChange, 'id' | 'timestamp'>>): void {
+    const oldChange = this.diaperChanges().find(c => c.id === changeId);
+    if (!oldChange) return;
+
+    // Restore stock from old change if it consumed stock
+    if (oldChange.consumedFromStock && oldChange.diaperId) {
+      this.incrementDiaperStock(oldChange.diaperId, 1);
+    }
+
+    // Update the change
+    this.diaperChanges.update(list => list.map(c => 
+      c.id === changeId ? { ...c, ...updates } : c
+    ));
+
+    // Consume stock from new change if needed
+    const updatedChange = this.diaperChanges().find(c => c.id === changeId);
+    if (updatedChange) {
+      const shouldConsume = updates.consumedFromStock !== undefined 
+        ? updates.consumedFromStock 
+        : oldChange.consumedFromStock;
+      const newDiaperId = updates.diaperId !== undefined 
+        ? updates.diaperId 
+        : oldChange.diaperId;
+      
+      if (shouldConsume && newDiaperId) {
+        this.decrementDiaperStockById(newDiaperId, 1);
+      }
+    }
+  }
+
+  // Decrement stock by diaper ID
+  private decrementDiaperStockById(diaperId: string, amount: number = 1): void {
+    const diaper = this.diapers().find(d => d.id === diaperId);
+    if (!diaper) return;
+    const newCount = Math.max(0, diaper.stockCount - amount);
+    this.updateDiaper(diaperId, { stockCount: newCount });
   }
 
   // Delete diaper record

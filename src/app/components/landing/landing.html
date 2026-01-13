@@ -58,11 +58,55 @@
   [closeLabel]="'Anulează'" [saveLabel]="'Folosește'" [isSaveDisabled]="false" (close)="closeQuickDiaperModal()"
   (save)="useActiveDiaper()">
   <div content class="space-y-4">
+    <!-- Diaper type selection -->
+    <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
+      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">Tip scutec</label>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" (click)="quickDiaperType.set('wet')"
+          [class]="quickDiaperType() === 'wet' 
+            ? 'px-3 py-3 rounded-lg font-bold text-sm bg-blue-500 text-white border-2 border-blue-600 transition-all'
+            : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 transition-all'">
+          <div class="flex items-center gap-2 justify-center">
+            <span class="text-lg">💧</span>
+            <span>Umed</span>
+          </div>
+        </button>
+        <button type="button" (click)="quickDiaperType.set('poop')"
+          [class]="quickDiaperType() === 'poop' 
+            ? 'px-3 py-3 rounded-lg font-bold text-sm bg-amber-500 text-white border-2 border-amber-600 transition-all'
+            : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-300 transition-all'">
+          <div class="flex items-center gap-2 justify-center">
+            <span class="text-lg">💩</span>
+            <span>Scaun</span>
+          </div>
+        </button>
+        <button type="button" (click)="quickDiaperType.set('dry')"
+          [class]="quickDiaperType() === 'dry' 
+            ? 'px-3 py-3 rounded-lg font-bold text-sm bg-gray-500 text-white border-2 border-gray-600 transition-all'
+            : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-gray-300 transition-all'">
+          <div class="flex items-center gap-2 justify-center">
+            <span class="text-lg">✨</span>
+            <span>Curat</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
+      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">Notițe</label>
+      <input type="text" autofocus (focus)="$any($event.target).select()"
+        [value]="quickDiaperNote()" (input)="quickDiaperNote.set(($any($event.target).value || '').trim() || 'normal')"
+        class="w-full px-3 py-2 rounded-lg border-2 border-slate-200 focus:border-green-400 focus:ring-2 focus:ring-green-200 outline-none text-sm"
+        placeholder="Ex: normal" />
+      <p class="text-[11px] text-slate-500">Implicit: „normal”.</p>
+    </div>
+
     <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 space-y-3">
       <label class="text-xs font-black uppercase tracking-widest text-green-700 block">📦 Lot scutece</label>
 
       @if (availableDiapersForQuick().length > 0) {
-      <div class="space-y-2 relative">
+      <div class="space-y-2 relative max-h-80 overflow-y-auto pr-1">
         <!-- Selected diaper first -->
         @for (diaper of availableDiapersForQuick(); track diaper.id) {
         @if (hasActiveDiaper(childForQuickDiaper()!) &&
@@ -730,115 +774,9 @@
         <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">Instrumente copil</h2>
       </div>
       <div class="grid grid-cols-3 gap-2">
-        <button (click)="selectChildAndNavigate()" class="drawer-action bg-gradient-to-br from-blue-500/20 to-blue-600/10 hover:from-blue-500/30 hover:to-blue-600/20 transition-all">
-          <svg class="w-6 h-6 text-blue-600" viewBox="0 0 512 512" fill="currentColor">
-            <path d="M317.418,48.457c-8.281-8.281-21.703-8.281-29.984,0s-8.281,21.703,0,29.984l9.141,9.125L137.559,246.582 c-18.766,18.734-28.156,43.391-28.156,67.922c0,14.141,3.141,28.344,9.375,41.391l-27.719,27.719 c-2.594,2.578-4.625,5.531-6.047,8.734c-1.391,3.172-2.219,6.609-2.219,10.172c0,2.5,0.406,5.094,1.359,7.578 c0.813,2.172,2.094,4.266,3.719,6.125l-87.875,87.844H31.73l72-71.984c1.844,1.609,3.938,2.891,6.109,3.703 c2.5,0.953,5.094,1.359,7.563,1.359c3.594,0,7-0.828,10.203-2.219c3.188-1.422,6.125-3.453,8.734-6.047l27.719-27.703 c13.031,6.234,27.234,9.391,41.375,9.391c24.547,0,49.203-9.422,67.922-28.156l159.016-159.031l9.125,9.125 c8.281,8.281,21.703,8.281,29.984,0s8.281-21.719,0-29.969L317.418,48.457z M120.449,413.02c-0.656,0.656-1.375,1.125-1.953,1.375 c-0.219,0.109-0.422,0.141-0.594,0.203l-12.547-12.578c0.047-0.141,0.094-0.359,0.188-0.578c0.25-0.578,0.703-1.297,1.375-1.938 l24.172-24.188c2,2.453,4.125,4.813,6.391,7.063v0.031c0.125,0.094,0.25,0.203,0.359,0.344l0.063,0.031 c2.156,2.141,4.391,4.172,6.719,6.063L120.449,413.02z M257.496,366.52c-14.422,14.391-33.172,21.547-52.063,21.578 c-18.859-0.031-37.609-7.156-52.016-21.531c-7.203-7.188-12.594-15.484-16.188-24.344c-3.594-8.844-5.391-18.25-5.391-27.719 c0.031-18.875,7.188-37.641,21.578-52.063l159.016-159l104.063,104.063L257.496,366.52z"/>
-            <path d="M505.793,95.691l-81.547-81.547c-8.281-8.281-21.703-8.281-29.984,0c-8.281,8.297-8.281,21.703,0,29.984 l26.063,26.094l-28.5,28.5l29.391,29.406l28.516-28.516l26.078,26.078c8.281,8.281,21.703,8.281,29.984,0 S514.074,103.973,505.793,95.691z"/>
-            <polygon points="363.949,186.129 333.824,156.004 326.762,163.051 356.887,193.176"/>
-            <polygon points="285.027,204.801 315.137,234.91 322.199,227.879 292.074,197.738"/>
-            <path d="M253.215,227.926c-6.047-6.047-9.688-11.219-12.234-15.984l-69.047,69.031 c-18.484,18.5-18.484,48.563-0.031,67.047c18.484,18.484,48.578,18.469,67.078-0.016l76.984-77 c-2.047-2.719-4.531-5.625-7.672-8.781C285.949,239.879,275.559,250.254,253.215,227.926z"/>
-          </svg>
-          <span class="text-[10px] font-black text-blue-800 uppercase tracking-wide">Vaccinări</span>
-        </button>
-        <div class="relative ribbon-wrap">
-          <button (click)="navigateToMeasurements()" class="drawer-action bg-gradient-to-br from-purple-500/20 to-purple-600/10 hover:from-purple-500/30 hover:to-purple-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
-            <svg class="w-6 h-6 text-purple-600" viewBox="0 0 256 256" fill="currentColor">
-              <path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/>
-            </svg>
-            <span class="text-[10px] font-black text-purple-800 uppercase tracking-wide">Măsurări</span>
-          </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
-        </div>
-        <div class="relative ribbon-wrap">
-          <button (click)="navigateToFeeding()" class="drawer-action bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 hover:from-emerald-500/30 hover:to-emerald-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
-            <svg class="w-6 h-6 text-emerald-600" viewBox="0 0 64 64" fill="currentColor">
-              <path d="M50.74,9l-2.41,2.41c-2.8-1.59-5.95-1.71-8.13-.22l-.07-.07a3,3,0,0,0-4.24,0,3,3,0,0,0-.76,1.32,3,3,0,0,0-2.78.8L9,36.6a3,3,0,0,0,0,4.24L23.16,55h0a3,3,0,0,0,4.24,0L50.74,31.65A3,3,0,0,0,51.21,28a2.86,2.86,0,0,0,.94-.64,3,3,0,0,0,.54-3.47c1.6-2.18,1.5-5.4-.12-8.26L55,13.26A3,3,0,0,0,50.74,9Zm-1.42,5.66c2.39,2.39,3.18,5.6,2,7.67l-9.7-9.7C43.72,11.5,46.93,12.29,49.32,14.68Zm-12-2.13a1,1,0,0,1,1.42,0l12,12a1,1,0,0,1,0,1.41,1,1,0,0,1-1.42,0l-12-12a1,1,0,0,1,0-1.42ZM26,53.57a1,1,0,0,1-1.41,0h0L10.43,39.42a1,1,0,0,1,0-1.41l17-17L43,36.6,41.55,38l-5.66-5.66a1,1,0,0,0-1.41,1.42l5.65,5.65L37.3,42.25l-3.53-3.53a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41l3.54,3.54L33.06,46.5,27.4,40.84A1,1,0,0,0,26,42.25l5.66,5.66-2.83,2.83L25.28,47.2a1,1,0,0,0-1.41,0,1,1,0,0,0,0,1.42l3.53,3.53ZM49.32,30.23l-5,4.95L28.82,19.63l5-4.95a1,1,0,0,1,1.41,0l.71.7,12,12,1.41,1.42A1,1,0,0,1,49.32,30.23Zm4.25-18.38L51.45,14,50,12.55l2.12-2.12a1,1,0,0,1,1.42,1.42Z"/>
-            </svg>
-            <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wide">Alimentație</span>
-          </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
-        </div>
-        <div class="relative ribbon-wrap">
-          <button (click)="navigateToDiversificare()" class="drawer-action bg-gradient-to-br from-amber-500/20 to-amber-600/10 hover:from-amber-500/30 hover:to-amber-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
-            <svg class="w-6 h-6 text-amber-600" viewBox="0 0 512 512" fill="currentColor">
-              <path d="M283.356,252.949l-27.357-20.07l-27.352-20.071c-10.318-7.574-29.321-15.282-49.585-7.073 c-17.292,7.113-31.157,15.415-42.412,24.332l55.71,40.889c4.949,3.627,6.018,10.58,2.384,15.529 c-3.633,4.95-10.586,6.018-15.536,2.385l-59.136-43.394c-25.274,27.732-31.725,58.021-39.586,76.282 c-3.233,7.514-7.013,18.461-10.92,30.87l33.956,24.92c4.95,3.633,6.018,10.593,2.385,15.542 c-3.627,4.942-10.586,6.011-15.536,2.384l-27.605-20.258c-8.395,29.014-16.317,60.004-19.703,74.605 c-7.861,33.823,3.82,46.647,14.006,54.121c10.193,7.48,25.915,14.774,55.83-2.866c22.408-13.218,87.896-54.254,110.946-74.104 c1.95-1.683,4.114-3.407,6.418-5.19l-56.605-41.538c-4.943-3.633-6.011-10.593-2.384-15.542c3.633-4.943,10.586-6.011,15.536-2.385 l61.707,45.291c23.698-19.443,51.288-49.371,56.445-109.476C306.719,276.339,293.668,260.523,283.356,252.949z"/>
-              <path d="M451.207,132.699c-39.447-0.08-115.955,55.824-140.975,72.755c-21.954,20.024-27.665,6.859-16.238-4.822 c15.796-16.143,29.716-36.902,93.153-70.357c31.826-16.778,42.318-24.426,32.293-35.012c-10.032-10.586-37.596,2.732-30.396-6.172 c7.194-8.916,18.014-41.624,7.728-49.178c-10.28-7.547-38.238,12.583-44.576,22.127c-6.345,9.544-1.91-20.751-15.014-27.143 c-13.098-6.399-17.252,5.917-23.724,41.303c-12.884,70.544-28.512,90.054-39.172,109.971c-7.714,14.4-21.987,12.89-9.471-14.053 c8.657-28.941,39.033-118.687,27.124-156.304c-11.902-37.61-46.994,0.808-38.719,22.916c-25.193-23.95-33.656,16.297-12.296,59.07 c5.183,10.386,15.341,53.646-9.725,101.274l31.705,23.262l31.706,23.27c37.91-38.198,82.232-41.484,93.687-39.654 c47.201,7.541,83.067-12.583,52.664-29.441C464.532,177.769,490.653,132.779,451.207,132.699z"/>
-            </svg>
-            <span class="text-[10px] font-black text-amber-800 uppercase tracking-wide">Diversificare</span>
-          </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
-        </div>
-        <div class="relative ribbon-wrap">
-          <button (click)="navigateToTeething()" class="drawer-action bg-gradient-to-br from-teal-500/20 to-teal-600/10 hover:from-teal-500/30 hover:to-teal-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
-            <svg class="w-6 h-6 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9.19807 4.45825C8.55418 4.22291 7.94427 4 7 4C5 4 4 6 4 8.5C4 10.0985 4.40885 11.0838 4.83441 12.1093C5.0744 12.6877 5.31971 13.2788 5.5 14C5.649 14.596 5.7092 15.4584 5.77321 16.3755C5.92401 18.536 6.096 21 7.5 21C8.39898 21 8.79286 19.5857 9.22652 18.0286C9.75765 16.1214 10.3485 14 12 14C13.6515 14 14.2423 16.1214 14.7735 18.0286C15.2071 19.5857 15.601 21 16.5 21C17.904 21 18.076 18.536 18.2268 16.3755C18.2908 15.4584 18.351 14.596 18.5 14C18.6803 13.2788 18.9256 12.6877 19.1656 12.1093C19.5912 11.0838 20 10.0985 20 8.5C20 6 19 4 17 4C16.0557 4 15.4458 4.22291 14.8019 4.45825C14.082 4.72136 13.3197 5 12 5C10.6803 5 9.91796 4.72136 9.19807 4.45825Z"/>
-            </svg>
-            <span class="text-[10px] font-black text-teal-800 uppercase tracking-wide">Dentiție</span>
-          </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
-        </div>
-        <div class="relative">
-          <button (click)="navigateToSleeping()" class="drawer-action bg-gradient-to-br from-yellow-500/20 to-yellow-600/10 hover:from-yellow-500/30 hover:to-yellow-600/20 transition-all">
-            <svg class="w-6 h-6 text-yellow-600" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-              <g id="sleep">
-                <circle cx="59" cy="48" r="1"/>
-                <circle cx="9" cy="7" r="1"/>
-                <path d="M6.7,15.4561a1,1,0,0,0-1.4141,0l-.7668.7669-.7669-.7669a1,1,0,1,0-1.414,1.414l.7669.7671-.7669.7671a1,1,0,1,0,1.414,1.4141l.7669-.767.7668.767A1,1,0,1,0,6.7,18.4043l-.767-.7671L6.7,16.87A1,1,0,0,0,6.7,15.4561Z"/>
-                <path d="M17,10a3,3,0,1,0-3-3A3.0033,3.0033,0,0,0,17,10Zm0-4a1,1,0,1,1-1,1A1.0013,1.0013,0,0,1,17,6Z"/>
-                <path d="M32,11A24,24,0,1,0,56,35,24.0275,24.0275,0,0,0,32,11Zm0,46A22,22,0,1,1,54,35,22.0248,22.0248,0,0,1,32,57Z"/>
-                <path d="M28.0449,28.43a1,1,0,0,0,.9029.57H33a1,1,0,0,0,0-2H31.0454l2.7315-3.3706A1,1,0,0,0,33,22H29a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,28.0449,28.43Z"/>
-                <path d="M41,21H39.0454l2.7315-3.3706A1,1,0,0,0,41,16H37a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,36.9478,23H41a1,1,0,0,0,0-2Z"/>
-                <path d="M46.0449,13.43a1,1,0,0,0,.9029.57H51a1,1,0,0,0,0-2H49.0454l2.7315-3.3706A1,1,0,0,0,51,7H47a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,46.0449,13.43Z"/>
-                <path d="M27.9556,36.6094a1,1,0,0,0-1.9112-.5889,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,0,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12Z"/>
-                <path d="M41.2944,35.3594a.9974.9974,0,0,0-1.25.6611,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,1,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12A1,1,0,0,0,41.2944,35.3594Z"/>
-                <path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/>
-              </g>
-            </svg>
-            <span class="text-[10px] font-black text-yellow-800 uppercase tracking-wide">Somn</span>
-          </button>
-        </div>
-        <div class="relative ribbon-wrap">
-          <button (click)="navigateToTreatments()" class="drawer-action bg-gradient-to-br from-rose-500/20 to-rose-600/10 hover:from-rose-500/30 hover:to-rose-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
-            <svg class="w-6 h-6 text-rose-600" viewBox="0 0 50.596 49.994" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-              <path d="M48.648,15.387H35.026V1.925C35.026,0.862,34.159,0,33.083,0H17.512c-1.074,0-1.941,0.862-1.941,1.925v13.461H1.948
-                C0.873,15.387,0,16.245,0,17.307v15.385c0,1.062,0.873,1.916,1.947,1.916h13.623v13.463c0,1.06,0.867,1.923,1.941,1.923h15.571
-                c1.075,0,1.941-0.863,1.941-1.923V34.608h13.622c1.075,0,1.948-0.854,1.948-1.916V17.307C50.596,16.245,49.723,15.387,48.648,15.387
-                z"/>
-            </svg>
-            <span class="text-[10px] font-black text-rose-800 uppercase tracking-wide">Tratamente</span>
-          </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
-        </div>
-        <div class="relative ribbon-wrap">
-          <button (click)="navigateToDevelopment()" class="drawer-action bg-gradient-to-br from-pink-500/20 to-pink-600/10 hover:from-pink-500/30 hover:to-pink-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
-            <svg class="w-6 h-6 text-pink-600" viewBox="0 0 256 256" fill="currentColor">
-              <path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,200a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-8.56A32,32,0,0,1,168,200a32,32,0,0,1,0-64,8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Z"/>
-            </svg>
-            <span class="text-[10px] font-black text-pink-800 uppercase tracking-wide">Dezvoltare</span>
-          </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
-        </div>
-        <div class="relative ribbon-wrap">
-          <button (click)="navigateToExport()" class="drawer-action bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 hover:from-cyan-500/30 hover:to-cyan-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
-            <svg class="w-6 h-6 text-cyan-600" viewBox="0 0 256 256" fill="currentColor">
-              <path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V40a8,8,0,0,0-16,0v84.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/>
-            </svg>
-            <span class="text-[10px] font-black text-cyan-800 uppercase tracking-wide">Export</span>
-          </button>
-          <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
-        </div>
-        <div class="relative ribbon-wrap">
-          <button (click)="openDeleteChild(selectedChild()!)" class="drawer-action bg-gradient-to-br from-red-500/20 to-red-600/10 hover:from-red-500/30 hover:to-red-600/20 transition-all">
-            <svg class="w-6 h-6 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 6h18"/>
-              <path d="M8 6V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/>
-              <path d="M5 6l1 14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-14"/>
-              <path d="M10 11v9"/>
-              <path d="M14 11v9"/>
-            </svg>
-            <span class="text-[10px] font-black text-red-800 uppercase tracking-wide">Șterge copilul</span>
-          </button>
-        </div>
+        @for (button of toolButtons(); track button.id) {
+          <app-tool-button [config]="button" [hasProAccess]="auth.hasProAccess()"></app-tool-button>
+        }
       </div>
     </section>
 

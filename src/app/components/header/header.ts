@@ -18,6 +18,7 @@ import { AuthService } from '../../services/auth.service';
 import { StripeService } from '../../services/stripe.service';
 import { ToastService } from '../../services/toast.service';
 import { ModalService } from '../../services/modal.service';
+import { TestDataService } from '../../services/test-data.service';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 
 @Component({
@@ -51,6 +52,7 @@ export class Header {
   treatmentService = inject(TreatmentService);
   pwa = inject(PwaService);
   auth = inject(AuthService);
+  testData = inject(TestDataService);
   private router = inject(Router);
   private stripe = inject(StripeService);
   private toast = inject(ToastService);
@@ -207,5 +209,38 @@ export class Header {
   dismissNotificationBanner() {
     this.showNotificationBanner.set(false);
     localStorage.setItem('notificationBannerDismissed', 'true');
+  }
+
+  // Test Data Methods
+  generateTestData() {
+    this.testData.generateTestData();
+    this.toast.show('✅ Test data generated!', 'success');
+    this.closeMenu();
+  }
+
+  enableTestDataMode() {
+    this.testData.enableTestData();
+    this.toast.show('🧪 Test data mode enabled. Refresh page.', 'info');
+    this.closeMenu();
+  }
+
+  disableTestDataMode() {
+    this.testData.disableTestData();
+    this.toast.show('❌ Test data mode disabled', 'info');
+    this.closeMenu();
+  }
+
+  clearTestData() {
+    if (confirm('❌ Delete test child and all data?')) {
+      this.testData.clearTestData();
+      this.toast.show('🗑️ Test data deleted', 'success');
+      this.closeMenu();
+    }
+  }
+
+  isTestDataEnabled = signal(false);
+
+  ngOnInit() {
+    this.isTestDataEnabled.set(this.testData.isTestDataEnabled());
   }
 }

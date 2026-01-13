@@ -1,0 +1,333 @@
+<div class="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 pb-24">
+  <app-header
+    [showBack]="true"
+    backRoute="/"
+    title="Istoric Scutece"
+    subtitle="Grafice și statistici"
+    icon="📊">
+  </app-header>
+
+  <main class="px-4 space-y-6 pt-6 pb-8">
+    @if (!activeChild()) {
+      <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-6 text-center">
+        <p class="text-red-700 font-semibold">❌ Nu există un copil activ selectat.</p>
+        <button (click)="goBack()" class="mt-4 px-6 py-2 rounded-xl bg-red-500 text-white font-bold">
+          Înapoi
+        </button>
+      </div>
+    }
+
+    @if (activeChild()) {
+      <!-- Period Selector -->
+      <div class="bg-white rounded-2xl shadow-lg p-4">
+        <div class="flex items-center justify-between gap-2">
+          <button (click)="previousPeriod()"
+            class="px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 font-bold transition">
+            ← Înapoi
+          </button>
+          
+          <div class="flex-1 text-center">
+            <p class="text-sm font-semibold text-green-600 uppercase">{{ getPeriodLabel() }}</p>
+          </div>
+
+          <button (click)="nextPeriod()" [disabled]="!canGoNext()"
+            class="px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 disabled:opacity-50 font-bold transition">
+            Înainte →
+          </button>
+        </div>
+
+        <div class="flex gap-2 mt-4">
+          <button (click)="setPeriod('daily')"
+            [class]="chartPeriod() === 'daily' 
+              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
+              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
+            7 Zile
+          </button>
+          <button (click)="setPeriod('weekly')"
+            [class]="chartPeriod() === 'weekly' 
+              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
+              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
+            4 Săptămâni
+          </button>
+          <button (click)="setPeriod('monthly')"
+            [class]="chartPeriod() === 'monthly' 
+              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
+              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
+            Lunar
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-500">
+          <p class="text-xs text-green-600 font-bold uppercase">Total</p>
+          <p class="text-3xl font-black text-green-900">{{ getStats().total }}</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-blue-500">
+          <p class="text-xs text-blue-600 font-bold uppercase">💧 Umed</p>
+          <p class="text-3xl font-black text-blue-900">{{ getStats().wet }}</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-orange-500">
+          <p class="text-xs text-orange-600 font-bold uppercase">💩 Scaun</p>
+          <p class="text-3xl font-black text-orange-900">{{ getStats().poop }}</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-gray-500">
+          <p class="text-xs text-gray-600 font-bold uppercase">✨ Curat</p>
+          <p class="text-3xl font-black text-gray-900">{{ getStats().dry }}</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-400">
+          <p class="text-xs text-green-600 font-bold uppercase">Medie/Zi</p>
+          <p class="text-3xl font-black text-green-900">{{ getStats().avgPerDay }}</p>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="bg-green-50 rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-black text-slate-800">📊 Grafic</h3>
+          <button (click)="openFullScreenChart()"
+            class="px-3 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 font-bold text-sm transition">
+            🔍 Mărește
+          </button>
+        </div>
+        <div class="h-64">
+          <canvas baseChart
+            type="bar"
+            [data]="chartData()"
+            [options]="chartOptions">
+          </canvas>
+        </div>
+      </div>
+
+      <!-- History List -->
+      <div class="bg-green-50 rounded-2xl shadow-lg p-6">
+        <h3 class="text-xl font-black text-slate-800 mb-4">📜 Ultimele 20 de schimburi</h3>
+        
+        @if (diaperChanges().length === 0) {
+          <div class="text-center py-8 text-slate-500">
+            <p class="text-lg font-semibold">Nicio schimbare înregistrată</p>
+            <p class="text-sm mt-2">Schimbările de scutece vor apărea aici.</p>
+          </div>
+        } @else {
+          <div class="space-y-3 max-h-96 overflow-y-auto">
+            @for (change of diaperChanges().slice(0, 20); track change.id) {
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-2xl">
+                  @if (change.type === 'wet') { 💧 }
+                  @else if (change.type === 'poop') { 💩 }
+                  @else { ✨ }
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <p class="font-bold text-slate-800">
+                      @if (change.type === 'wet') { Umed }
+                      @else if (change.type === 'poop') { Scaun }
+                      @else { Curat }
+                    </p>
+                    <span class="text-xs text-slate-500">
+                      {{ formatDate(change.timestamp) }}
+                    </span>
+                  </div>
+                  @if (change.notes) {
+                    <p class="text-sm text-slate-600 mt-1">{{ change.notes }}</p>
+                  }
+                  <p class="text-xs text-slate-500 mt-1">
+                    @if (change.consumedFromStock) {
+                      📦 Consumat din stoc
+                    } @else {
+                      💡 Fără consum stoc
+                    }
+                  </p>
+                </div>
+                <!-- Edit/Delete buttons -->
+                <div class="flex flex-col gap-2">
+                  <button (click)="onEditChange(change)" 
+                    class="px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white text-xs rounded-lg transition-colors">
+                    ✏️ Editează
+                  </button>
+                  <button (click)="onDeleteChange(change.id)" 
+                    class="px-3 py-1 bg-red-500 hover:bg-red-600 text-white text-xs rounded-lg transition-colors">
+                    🗑️ Șterge
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </main>
+
+  <!-- Edit Modal -->
+  <app-modal-layout *ngIf="showEditModal()"
+    [title]="'Editează schimbare'"
+    [icon]="'✏️'"
+    [theme]="'green'"
+    [showSaveButton]="true"
+    [saveLabel]="'Salvează'"
+    [closeLabel]="'Anulează'"
+    (save)="saveEditedChange()"
+    (close)="closeEditModal()">
+    <div content class="space-y-4">
+      <!-- Diaper type selection -->
+      <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
+        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">Tip scutec</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" (click)="editType.set('wet')"
+            [class]="editType() === 'wet' 
+              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-blue-500 text-white border-2 border-blue-600 transition-all'
+              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 transition-all'">
+            <div class="flex items-center gap-2 justify-center">
+              <span class="text-lg">💧</span>
+              <span>Umed</span>
+            </div>
+          </button>
+          <button type="button" (click)="editType.set('poop')"
+            [class]="editType() === 'poop' 
+              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-amber-500 text-white border-2 border-amber-600 transition-all'
+              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-300 transition-all'">
+            <div class="flex items-center gap-2 justify-center">
+              <span class="text-lg">💩</span>
+              <span>Scaun</span>
+            </div>
+          </button>
+          <button type="button" (click)="editType.set('dry')"
+            [class]="editType() === 'dry' 
+              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-gray-500 text-white border-2 border-gray-600 transition-all'
+              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-gray-300 transition-all'">
+            <div class="flex items-center gap-2 justify-center">
+              <span class="text-lg">✨</span>
+              <span>Curat</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
+        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">Notițe</label>
+        <input type="text" autofocus (focus)="$any($event.target).select()"
+          [ngModel]="editNotes()"
+          (ngModelChange)="editNotes.set($event)"
+          class="w-full px-3 py-2 rounded-lg border-2 border-slate-200 focus:border-green-400 focus:ring-2 focus:ring-green-200 outline-none text-sm"
+          placeholder="Ex: normal" />
+        <p class="text-[11px] text-slate-500">Implicit: „normal".</p>
+      </div>
+
+      <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 space-y-3">
+        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">📦 Lot scutece</label>
+
+        @if (availableDiapers().length > 0) {
+          <div class="space-y-2 relative max-h-60 overflow-y-auto pr-1">
+            <!-- Selected diaper first -->
+            @for (diaper of availableDiapers(); track diaper.id) {
+              @if (editDiaperId() === diaper.id) {
+                <!-- Selected diaper with toggle -->
+                <div
+                  class="w-full rounded-xl bg-gradient-to-br from-green-500 to-green-600 border-2 border-green-700 p-4 space-y-3 shadow-lg">
+                  <button type="button" (click)="editDiaperId.set(diaper.id)" class="w-full text-left">
+                    <div class="flex items-start gap-3">
+                      <span class="text-xl">✓</span>
+                      <div class="flex-1">
+                        <div class="text-white font-bold text-sm">
+                          {{ diaper.brand }} - {{ diaper.size }}
+                        </div>
+                        <div class="text-green-100 text-xs mt-1">
+                          Stoc disponibil: {{ diaper.stockCount }} scutece
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+
+                  <!-- Toggle pentru consum din stoc -->
+                  <div class="flex items-center gap-3 p-3 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                    <button type="button" (click)="editConsumedFromStock.set(!editConsumedFromStock())" 
+                      [class]="editConsumedFromStock() 
+                        ? 'w-12 h-6 bg-white rounded-full relative transition-all flex-shrink-0'
+                        : 'w-12 h-6 bg-green-300 rounded-full relative transition-all flex-shrink-0'">
+                      <span [class]="editConsumedFromStock() 
+                        ? 'absolute top-0.5 right-0.5 w-5 h-5 bg-green-600 rounded-full transition-all shadow-sm'
+                        : 'absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-all shadow-sm'">
+                      </span>
+                    </button>
+                    <div class="flex-1">
+                      <p class="text-xs font-bold text-white">Scade din stoc</p>
+                      <p class="text-[10px] text-green-100">{{ editConsumedFromStock() ? 'Stocul va scădea cu 1' : 'Nu afectează stocul' }}</p>
+                    </div>
+                  </div>
+                </div>
+              }
+            }
+
+            <!-- Unselected diapers -->
+            @for (diaper of availableDiapers(); track diaper.id) {
+              @if (editDiaperId() !== diaper.id) {
+                <!-- Unselected diaper -->
+                <button type="button" (click)="editDiaperId.set(diaper.id)"
+                  class="w-full px-4 py-3 text-left rounded-xl bg-white border-2 border-slate-200 hover:border-green-400 hover:bg-green-50 transition-all duration-200">
+                  <div class="flex items-start gap-3">
+                    <span class="text-lg text-slate-400">○</span>
+                    <div class="flex-1">
+                      <div class="text-green-700 font-bold text-sm">
+                        {{ diaper.brand }} - {{ diaper.size }}
+                      </div>
+                      <div class="text-green-600 text-xs mt-1">
+                        Stoc: {{ diaper.stockCount }} scutece
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              }
+            }
+          </div>
+        } @else {
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-center">
+            <p class="text-sm text-slate-600">Nu ai loturi de scutece disponibile.</p>
+            <p class="text-xs text-slate-500 mt-1">Creează un lot nou în secțiunea Scutece.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </app-modal-layout>
+
+  <!-- Delete Confirmation Modal -->
+  <app-modal-layout *ngIf="showDeleteConfirm()"
+    [title]="'Confirmare ștergere'"
+    [icon]="'⚠️'"
+    [theme]="'red'"
+    [showSaveButton]="true"
+    [saveLabel]="'Șterge'"
+    [closeLabel]="'Anulează'"
+    (save)="confirmDelete()"
+    (close)="closeDeleteConfirm()">
+    <div content>
+      <p class="text-slate-700">Ești sigur că vrei să ștergi această înregistrare?</p>
+      <p class="text-sm text-slate-500 mt-2">Stocul va fi reîncărcat automat dacă a fost consumat.</p>
+    </div>
+  </app-modal-layout>
+
+  <!-- Full Screen Chart Modal -->
+  <app-modal-layout *ngIf="fullScreenChartOpen()"
+    [title]="'Grafic Scutece - ' + getPeriodLabel()"
+    [icon]="'📊'"
+    [theme]="'amber'"
+    [showSaveButton]="false"
+    [closeLabel]="'Închide'"
+    (close)="closeFullScreenChart()">
+    <div content class="h-[60vh]">
+      <canvas baseChart
+        type="bar"
+        [data]="chartData()"
+        [options]="chartOptions">
+      </canvas>
+    </div>
+  </app-modal-layout>
+
+  <app-page-footer 
+    backRoute="/" 
+    backLabel="Înapoi"
+    [showAdd]="false"
+    buttonColor="amber">
+  </app-page-footer>
+</div>
