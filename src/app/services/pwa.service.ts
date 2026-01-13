@@ -10,8 +10,6 @@ import { first } from 'rxjs/operators';
 })
 export class PwaService implements OnDestroy {
   private promptEvent: any;
-  private hasShownThisSession = false;
-  private readonly installDismissedKey = 'installPromptDismissed_v2';
   showInstallModal = signal<boolean>(false);
   showInstallCta = signal<boolean>(false);
   private destroy$ = new Subject<void>();
@@ -51,8 +49,7 @@ export class PwaService implements OnDestroy {
       .subscribe(async evt => {
         const accepted = await this.modal.openConfirm(
           'Actualizare disponibilă',
-          'Echipa bebelulmeu.ro a adăugat funcționalități noi. Dorești să reîncarci pentru a beneficia de ele?<br/><br/>' +
-          'Vezi noutățile în <a href="/changelog" target="_blank" rel="noopener">Changelog</a>.',
+          'Echipa bebelulmeu.ro a adăugat funcționalități noi. Dorești să reîncarci pentru a beneficia de ele?',
           'Reîncarcă acum',
           'Mai târziu'
         );
@@ -68,11 +65,8 @@ export class PwaService implements OnDestroy {
       e.preventDefault();
       this.promptEvent = e;
       if (this.shouldShowInstallCta()) {
-        this.hasShownThisSession = true;
-        // Prefer a header CTA instead of interruptive modal
+        // Always show install CTA in header when installable
         this.showInstallCta.set(true);
-        // Keep modal disabled by default; can be re-enabled if needed
-        this.showInstallModal.set(false);
       }
     });
   }
@@ -88,12 +82,10 @@ export class PwaService implements OnDestroy {
     }
   }
 
-  // Dismiss install prompt for future sessions
+  // Dismiss install prompt (just hide modal, button stays visible permanently)
   public dismissInstallPrompt(): void {
     this.showInstallModal.set(false);
-    this.showInstallCta.set(false);
-    // Store timestamp instead of boolean
-    localStorage.setItem(this.installDismissedKey, Date.now().toString());
+    // showInstallCta remains visible since we want the button always visible if app not installed
   }
 
   // Check if app can be installed
@@ -109,16 +101,9 @@ export class PwaService implements OnDestroy {
   }
 
   private shouldShowInstallCta(): boolean {
+    // Always show install button if app is not installed (unless on iOS)
     if (this.isInstalled()) return false;
     if (this.isIOSDevice()) return false; // iOS handled via in-app banner
-    if (this.hasShownThisSession) return false;
-    
-    // Check if dismissed recently (within 7 days)
-    const dismissedTimestamp = localStorage.getItem(this.installDismissedKey);
-    if (dismissedTimestamp) {
-      const daysSinceDismissed = (Date.now() - parseInt(dismissedTimestamp)) / (1000 * 60 * 60 * 24);
-      if (daysSinceDismissed < 7) return false;
-    }
     
     return true;
   }
