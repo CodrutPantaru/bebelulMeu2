@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, inject, signal, computed, ViewChildren, QueryList, HostListener, AfterViewInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -22,7 +22,9 @@ Chart.register(CategoryScale, LinearScale, PointElement, BarElement, Title, Tool
   templateUrl: './sleeping.component.html',
   styleUrl: './sleeping.component.css'
 })
-export class SleepingComponent implements OnInit {
+export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChildren(BaseChartDirective) charts?: QueryList<BaseChartDirective>;
+  
   private storage = inject(StorageService);
   private sleepService = inject(SleepService);
   private router = inject(Router);
@@ -94,6 +96,15 @@ export class SleepingComponent implements OnInit {
     }
   });
 
+  minOffset = computed(() => {
+    const period = this.chartPeriod();
+    // Permite navigarea în viitor în funcție de tipul perioadei
+    if (period === 'daily') return -1; // Până la 1 perioadă în viitor (7 zile cu proiecții)
+    if (period === 'weekly') return -1; // Până la 1 perioadă în viitor (4 săpt + 3 viitor)
+    if (period === 'monthly') return -1; // Până la 1 perioadă în viitor (12 luni + 3 viitor)
+    return -1; // Până la 1 perioadă în viitor
+  });
+
   weeklySummary = computed(() => {
     const child = this.activeChild();
     if (!child) return [];
@@ -111,17 +122,29 @@ export class SleepingComponent implements OnInit {
     }
   });
 
-  // Daily = last 7 days
+  // Daily = 7 days (3 past + today + 3 future)
   private getDailySummary(childId: string, offset: number): { date: string; totalHours: number }[] {
+    const child = this.activeChild();
+    if (!child) return [];
+    
+    const birthDate = new Date(child.birthDate);
+    birthDate.setHours(0, 0, 0, 0);
+    
     const entries = this.sleepService.getSleepByChild(childId)();
     const summary: { date: string; totalHours: number }[] = [];
     
     const now = new Date();
-    now.setDate(now.getDate() - (offset * 7)); // Go back offset * 7 days
+    now.setDate(now.getDate() - (offset * 7) + 3); // Shift forward by 3 days
     
     for (let i = 6; i >= 0; i--) {
       const currentDate = new Date(now);
       currentDate.setDate(now.getDate() - i);
+      
+      // Skip dates before birth
+      if (currentDate < birthDate) {
+        continue;
+      }
+      
       const dateStr = currentDate.toISOString().split('T')[0];
       
       const dayEntries = entries.filter(e => e.date === dateStr);
@@ -136,13 +159,19 @@ export class SleepingComponent implements OnInit {
     return summary;
   }
 
-  // Weekly = last 4 weeks
+  // Weekly = 4 weeks (1 past + 3 future)
   private getWeeklySummary(childId: string, offset: number): { date: string; totalHours: number }[] {
+    const child = this.activeChild();
+    if (!child) return [];
+    
+    const birthDate = new Date(child.birthDate);
+    birthDate.setHours(0, 0, 0, 0);
+    
     const entries = this.sleepService.getSleepByChild(childId)();
     const summary: { date: string; totalHours: number }[] = [];
     
     const now = new Date();
-    now.setDate(now.getDate() - (offset * 28)); // Go back offset * 4 weeks
+    now.setDate(now.getDate() - (offset * 28) + 21); // Go forward by 3 weeks
     
     for (let week = 3; week >= 0; week--) {
       const weekStart = new Date(now);
@@ -150,8 +179,20 @@ export class SleepingComponent implements OnInit {
       const weekEnd = new Date(now);
       weekEnd.setDate(now.getDate() - (week * 7));
       
+      // For weekly: include weeks that contain or are after birth date
+      // Skip only if week ends before birth AND birth date is NOT in this week
+      const weekContainsBirth = weekStart <= birthDate && weekEnd >= birthDate;
+      if (weekEnd < birthDate && !weekContainsBirth) {
+        continue;
+      }
+      
       let totalMinutes = 0;
       for (let d = new Date(weekStart); d <= weekEnd; d.setDate(d.getDate() + 1)) {
+        // Skip dates before birth
+        if (d < birthDate) {
+          continue;
+        }
+        
         const dateStr = d.toISOString().split('T')[0];
         const dayEntries = entries.filter(e => e.date === dateStr);
         totalMinutes += dayEntries.reduce((sum, e) => sum + (e.duration || 0), 0);
@@ -166,18 +207,33 @@ export class SleepingComponent implements OnInit {
     return summary;
   }
 
-  // Monthly = last 12 months
+  // Monthly = up to 12 months from birth month, extending 3 months into future
   private getMonthlySummary(childId: string, offset: number = 0): { date: string; totalHours: number }[] {
+    const child = this.activeChild();
+    if (!child) return [];
+    
+    const birthDate = new Date(child.birthDate);
+    birthDate.setHours(0, 0, 0, 0);
+    
     const entries = this.sleepService.getSleepByChild(childId)();
     const monthlyMap = new Map<string, number>();
 
-    // Get 12 months starting from offset * 12 months ago
+    // Get up to 12 months from birth to 3 months in future, offset by offset * 12 months
     const now = new Date();
-    now.setMonth(now.getMonth() - (offset * 12));
-    for (let i = 11; i >= 0; i--) {
-      const month = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      const key = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, '0')}`;
+    now.setMonth(now.getMonth() - (offset * 12) + 3); // Shift forward by 3 months
+    
+    // Start from birth month
+    const startMonth = new Date(birthDate.getFullYear(), birthDate.getMonth(), 1);
+    const endMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    
+    // Fill months from start to end (up to 12 months)
+    let currentMonth = new Date(startMonth);
+    let monthCount = 0;
+    while (currentMonth <= endMonth && monthCount < 12) {
+      const key = `${currentMonth.getFullYear()}-${String(currentMonth.getMonth() + 1).padStart(2, '0')}`;
       monthlyMap.set(key, 0);
+      currentMonth.setMonth(currentMonth.getMonth() + 1);
+      monthCount++;
     }
 
     // Aggregate sleep by month
@@ -257,6 +313,7 @@ export class SleepingComponent implements OnInit {
     const summary = this.weeklySummary();
     const recommended = this.recommendedSleep();
     const minHours = recommended?.min || 11;
+    const maxHours = recommended?.max || 17;
 
     return [
       {
@@ -267,6 +324,26 @@ export class SleepingComponent implements OnInit {
         borderWidth: 2,
         borderRadius: 8,
         hoverBackgroundColor: 'rgba(59, 130, 246, 1)',
+      },
+      {
+        label: 'Maximum recomandat',
+        data: summary.map(() => maxHours),
+        borderColor: 'rgba(34, 197, 94, 0.6)',
+        borderDash: [5, 5],
+        borderWidth: 2,
+        fill: false,
+        pointRadius: 0,
+        type: 'line'
+      },
+      {
+        label: 'Minimum recomandat',
+        data: summary.map(() => minHours),
+        borderColor: 'rgba(239, 68, 68, 0.6)',
+        borderDash: [5, 5],
+        borderWidth: 2,
+        fill: false,
+        pointRadius: 0,
+        type: 'line'
       }
     ] as any;
   });
@@ -297,6 +374,12 @@ export class SleepingComponent implements OnInit {
       y: {
         beginAtZero: true,
         max: 18,
+        title: {
+          display: true,
+          text: 'Ore de somn',
+          color: '#475569',
+          font: { size: 12, weight: 'bold' }
+        },
         ticks: { 
           color: '#64748b', 
           font: { size: window.innerWidth < 768 ? 12 : 11 },
@@ -468,7 +551,7 @@ export class SleepingComponent implements OnInit {
     
     if (direction === 'prev' && current < maxOff) {
       this.chartOffset.set(current + 1);
-    } else if (direction === 'next' && current > 0) {
+    } else if (direction === 'next') {
       this.chartOffset.set(current - 1);
     }
   }
@@ -515,5 +598,60 @@ export class SleepingComponent implements OnInit {
     const currentYear = now.getFullYear() - offset;
     const startYear = currentYear - 2;
     return `${startYear} - ${currentYear}`;
+  }
+
+  private resizeTimeout?: number;
+
+  @HostListener('window:resize')
+  @HostListener('window:orientationchange')
+  onResize(): void {
+    // Debounce resize events to avoid excessive updates
+    if (this.resizeTimeout) {
+      clearTimeout(this.resizeTimeout);
+    }
+    this.resizeTimeout = window.setTimeout(() => {
+      this.updateChart();
+    }, 200);
+  }
+
+  ngAfterViewInit(): void {
+    // Initial update after view is initialized
+    setTimeout(() => this.updateChart(), 100);
+  }
+
+  ngOnDestroy(): void {
+    if (this.resizeTimeout) {
+      clearTimeout(this.resizeTimeout);
+    }
+  }
+
+  private updateChart(): void {
+    if (this.charts) {
+      this.charts.forEach(chart => {
+        if (chart.chart) {
+          // Force container resize detection
+          const canvas = chart.chart.canvas;
+          const parent = canvas?.parentElement;
+          
+          if (parent) {
+            // Temporarily set width to auto to force reflow
+            const originalWidth = parent.style.width;
+            parent.style.width = '';
+            
+            // Force browser reflow
+            void parent.offsetWidth;
+            
+            // Restore original width
+            if (originalWidth) {
+              parent.style.width = originalWidth;
+            }
+          }
+          
+          // Now resize the chart
+          chart.chart.resize();
+          chart.chart.update('resize'); // Use 'resize' mode for proper dimension updates
+        }
+      });
+    }
   }
 }

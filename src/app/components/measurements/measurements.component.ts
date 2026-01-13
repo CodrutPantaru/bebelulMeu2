@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ViewChildren, QueryList, HostListener, AfterViewInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -27,7 +27,9 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
   templateUrl: './measurements.component.html',
   styleUrl: './measurements.component.css'
 })
-export class MeasurementsComponent implements OnInit {
+export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChildren(BaseChartDirective) charts?: QueryList<BaseChartDirective>;
+  @ViewChildren(ChartViewComponent) chartViews?: QueryList<ChartViewComponent>;
   
   private storageService = inject(StorageService);
   private measurementService = inject(MeasurementService);
@@ -67,19 +69,34 @@ export class MeasurementsComponent implements OnInit {
     return Math.floor(ageMonths / 12); // Offset max = ani de la naștere
   });
 
+  minOffset = computed(() => {
+    const period = this.chartPeriod();
+    // Permite navigarea în viitor în funcție de tipul perioadei
+    if (period === 'daily') return -3; // Până la 3 zile în viitor
+    if (period === 'weekly') return -3; // Până la 3 săptămâni în viitor
+    if (period === 'monthly') return -3; // Până la 3 luni în viitor
+    return -2; // Până la 2 ani în viitor
+  });
+
   private getBuckets(period: ChartPeriodType, offset: number, birth: Date, now: Date) {
     const msDay = 24 * 60 * 60 * 1000;
 
     if (period === 'daily') {
-      // Arată 7 zile, offset = câte zile înapoi
+      // Arată 7 zile (3 trecute + azi + 3 viitoare), offset = câte zile înapoi
       const end = new Date(now);
-      end.setDate(end.getDate() - offset);
+      end.setDate(end.getDate() - offset + 3); // Shift forward by 3 days
       const start = new Date(end);
       start.setDate(end.getDate() - 6);
       const buckets = [] as { label: string; start: Date; end: Date; ageMonths: number }[];
       for (let i = 0; i < 7; i++) {
         const d = new Date(start);
         d.setDate(start.getDate() + i);
+        
+        // Skip dates before birth
+        if (d < birth) {
+          continue;
+        }
+        
         const label = d.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
         const ageMonths = (d.getTime() - birth.getTime()) / msDay / 30;
         buckets.push({ label, start: d, end: d, ageMonths });
@@ -88,9 +105,9 @@ export class MeasurementsComponent implements OnInit {
     }
 
     if (period === 'weekly') {
-      // Arată 4 săptămâni, offset = câte săptămâni înapoi
+      // Arată 4 săptămâni (1 trecută + 3 viitoare), offset = câte săptămâni înapoi
       const end = new Date(now);
-      end.setDate(end.getDate() - offset * 7);
+      end.setDate(end.getDate() - offset * 7 + 21); // Shift forward by 3 weeks
       const start = new Date(end);
       start.setDate(end.getDate() - 27);
       const buckets = [] as { label: string; start: Date; end: Date; ageMonths: number }[];
@@ -99,6 +116,14 @@ export class MeasurementsComponent implements OnInit {
         weekStart.setDate(start.getDate() + w * 7);
         const weekEnd = new Date(weekStart);
         weekEnd.setDate(weekStart.getDate() + 6);
+        
+        // For weekly: include weeks that contain or are after birth date
+        // Skip only if week ends before birth AND birth date is NOT in this week
+        const weekContainsBirth = weekStart <= birth && weekEnd >= birth;
+        if (weekEnd < birth && !weekContainsBirth) {
+          continue;
+        }
+        
         const label = `${weekStart.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' })} - ${weekEnd.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' })}`;
         const mid = new Date(weekStart);
         mid.setDate(weekStart.getDate() + 3);
@@ -109,27 +134,45 @@ export class MeasurementsComponent implements OnInit {
     }
 
     if (period === 'monthly') {
-      // Arată 12 luni, offset = câte luni înapoi
+      // Arată luni de la naștere până la 3 luni în viitor (max 12 luni)
       const buckets = [] as { label: string; start: Date; end: Date; ageMonths: number }[];
       const current = new Date(now.getFullYear(), now.getMonth(), 1);
-      current.setMonth(current.getMonth() - offset);
-      for (let i = 11; i >= 0; i--) {
-        const monthDate = new Date(current.getFullYear(), current.getMonth() - i, 1);
-        const start = new Date(monthDate);
-        const end = new Date(monthDate.getFullYear(), monthDate.getMonth() + 1, 0);
-        const label = monthDate.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
-        const mid = new Date(monthDate.getFullYear(), monthDate.getMonth(), 15);
+      current.setMonth(current.getMonth() - offset + 3); // Shift forward by 3 months
+      
+      // Start from birth month
+      const startMonth = new Date(birth.getFullYear(), birth.getMonth(), 1);
+      const endMonth = new Date(current.getFullYear(), current.getMonth(), 1);
+      
+      // Fill months from start to end (up to 12 months)
+      let currentMonth = new Date(startMonth);
+      let monthCount = 0;
+      while (currentMonth <= endMonth && monthCount < 12) {
+        const start = new Date(currentMonth);
+        const end = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 0);
+        const label = currentMonth.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
+        const mid = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 15);
         const ageMonths = (mid.getTime() - birth.getTime()) / msDay / 30;
         buckets.push({ label, start, end, ageMonths });
+        
+        currentMonth.setMonth(currentMonth.getMonth() + 1);
+        monthCount++;
       }
       return buckets;
     }
 
-    // yearly -> 3 ani, offset = câți ani înapoi
+    // yearly -> 3 ani (ani trecuți + viitor), offset = câți ani înapoi
     const buckets = [] as { label: string; start: Date; end: Date; ageMonths: number }[];
-    const currentYear = now.getFullYear() - offset;
+    const currentYear = now.getFullYear() - offset + 2; // Shift forward by 2 years
+    const birthYear = birth.getFullYear();
+    
     for (let i = 2; i >= 0; i--) {
       const year = currentYear - i;
+      
+      // Skip years before birth
+      if (year < birthYear) {
+        continue;
+      }
+      
       const start = new Date(year, 0, 1);
       const end = new Date(year, 11, 31);
       const label = `${year}`;
@@ -259,6 +302,7 @@ export class MeasurementsComponent implements OnInit {
 
     const datasets: any[] = [
       {
+        type: 'line',
         label: 'P97 (OMS)',
         data: whoCurves.p97,
         borderColor: 'rgba(239, 68, 68, 0.6)',
@@ -269,6 +313,7 @@ export class MeasurementsComponent implements OnInit {
         tension: 0.2
       },
       {
+        type: 'line',
         label: 'P50 (OMS)',
         data: whoCurves.p50,
         borderColor: 'rgba(107, 114, 128, 0.7)',
@@ -279,6 +324,7 @@ export class MeasurementsComponent implements OnInit {
         tension: 0.2
       },
       {
+        type: 'line',
         label: 'P3 (OMS)',
         data: whoCurves.p3,
         borderColor: 'rgba(59, 130, 246, 0.6)',
@@ -292,7 +338,7 @@ export class MeasurementsComponent implements OnInit {
 
     if (measurements.length > 0) {
       const isMobile = window.innerWidth < 768;
-      datasets.unshift({
+      datasets.push({
         label: this.getCategoryLabel(this.formData().type),
         data: childSeries,
         borderColor: 'rgb(59, 130, 246)',
@@ -312,49 +358,61 @@ export class MeasurementsComponent implements OnInit {
     return { labels: buckets.map(b => b.label), datasets };
   }
 
-  chartOptions: ChartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: true,
-        position: 'bottom',
-        labels: {
-          color: '#475569',
-          font: { weight: 'bold', size: window.innerWidth < 768 ? 11 : 12 },
-          padding: window.innerWidth < 768 ? 8 : 10,
-          boxWidth: window.innerWidth < 768 ? 30 : 40,
-          boxHeight: window.innerWidth < 768 ? 2 : 3
+  chartOptions = computed<ChartOptions>(() => {
+    const type = this.formData().type;
+    const category = MEASUREMENT_CATEGORIES.find(c => c.type === type);
+    const unit = category?.unit || '';
+    
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'bottom',
+          labels: {
+            color: '#475569',
+            font: { weight: 'bold', size: window.innerWidth < 768 ? 11 : 12 },
+            padding: window.innerWidth < 768 ? 8 : 10,
+            boxWidth: window.innerWidth < 768 ? 30 : 40,
+            boxHeight: window.innerWidth < 768 ? 2 : 3
+          }
+        },
+        tooltip: {
+          bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
+          titleFont: { size: window.innerWidth < 768 ? 14 : 13, weight: 'bold' },
+          padding: window.innerWidth < 768 ? 12 : 10
         }
       },
-      tooltip: {
-        bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
-        titleFont: { size: window.innerWidth < 768 ? 14 : 13, weight: 'bold' },
-        padding: window.innerWidth < 768 ? 12 : 10
-      }
-    },
-    scales: {
-      y: {
-        beginAtZero: false,
-        ticks: { 
-          color: '#64748b', 
-          font: { size: window.innerWidth < 768 ? 12 : 11 },
-          padding: window.innerWidth < 768 ? 8 : 5
+      scales: {
+        y: {
+          beginAtZero: false,
+          title: {
+            display: true,
+            text: unit ? `Valoare (${unit})` : 'Valoare',
+            color: '#475569',
+            font: { size: 12, weight: 'bold' }
+          },
+          ticks: { 
+            color: '#64748b', 
+            font: { size: window.innerWidth < 768 ? 12 : 11 },
+            padding: window.innerWidth < 768 ? 8 : 5
+          },
+          grid: { color: 'rgba(100, 116, 139, 0.1)' }
         },
-        grid: { color: 'rgba(100, 116, 139, 0.1)' }
-      },
-      x: {
-        ticks: { 
-          color: '#64748b', 
-          font: { size: window.innerWidth < 768 ? 11 : 11 },
-          maxRotation: window.innerWidth < 768 ? 45 : 0,
-          minRotation: window.innerWidth < 768 ? 45 : 0,
-          padding: window.innerWidth < 768 ? 5 : 5
-        },
-        grid: { color: 'rgba(100, 116, 139, 0.1)' }
+        x: {
+          ticks: { 
+            color: '#64748b', 
+            font: { size: window.innerWidth < 768 ? 11 : 11 },
+            maxRotation: window.innerWidth < 768 ? 45 : 0,
+            minRotation: window.innerWidth < 768 ? 45 : 0,
+            padding: window.innerWidth < 768 ? 5 : 5
+          },
+          grid: { color: 'rgba(100, 116, 139, 0.1)' }
+        }
       }
-    }
-  };
+    };
+  });
 
   ngOnInit(): void {
     // Guard: redirect if no active child
@@ -684,7 +742,7 @@ export class MeasurementsComponent implements OnInit {
     if (direction === 'prev') {
       const nextVal = Math.min(max, current + 1);
       this.chartOffset.set(nextVal);
-    } else if (direction === 'next' && current > 0) {
+    } else if (direction === 'next') {
       this.chartOffset.set(current - 1);
     }
   }
@@ -729,5 +787,64 @@ export class MeasurementsComponent implements OnInit {
     const startLabel = first.start.getFullYear();
     const endLabel = last.end.getFullYear();
     return `${startLabel} - ${endLabel}`;
+  }
+
+  private resizeTimeout?: number;
+
+  @HostListener('window:resize')
+  @HostListener('window:orientationchange')
+  onResize(): void {
+    // Debounce resize events to avoid excessive updates
+    if (this.resizeTimeout) {
+      clearTimeout(this.resizeTimeout);
+    }
+    this.resizeTimeout = window.setTimeout(() => {
+      this.updateChart();
+    }, 200);
+  }
+
+  ngAfterViewInit(): void {
+    // Initial update after view is initialized
+    setTimeout(() => this.updateChart(), 100);
+  }
+
+  ngOnDestroy(): void {
+    if (this.resizeTimeout) {
+      clearTimeout(this.resizeTimeout);
+    }
+  }
+
+  private updateChart(): void {
+    // Update direct BaseChartDirective instances (full-screen modal)
+    if (this.charts) {
+      this.charts.forEach(chart => {
+        if (chart.chart) {
+          // Force container resize detection
+          const canvas = chart.chart.canvas;
+          const parent = canvas?.parentElement;
+          
+          if (parent) {
+            // Temporarily set width to auto to force reflow
+            const originalWidth = parent.style.width;
+            parent.style.width = '';
+            
+            // Force browser reflow
+            void parent.offsetWidth;
+            
+            // Restore original width
+            if (originalWidth) {
+              parent.style.width = originalWidth;
+            }
+          }
+          
+          // Now resize the chart
+          chart.chart.resize();
+          chart.chart.update('resize'); // Use 'resize' mode for proper dimension updates
+        }
+      });
+    }
+    
+    // Update ChartViewComponent instances (they handle their own charts)
+    // Note: ChartViewComponent has its own resize handlers now
   }
 }

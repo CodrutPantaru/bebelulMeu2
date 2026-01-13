@@ -41,11 +41,12 @@
         [subtitle]="'Urmărire progres ' + getCategoryLabel(formData().type) + ' cu liniile percentile OMS (P3, P50, P97)'"
         chartType="line"
         [chartData]="chartViewData()"
-        [chartOptions]="chartOptions"
+        [chartOptions]="chartOptions()"
         [periods]="measurementPeriods"
         [currentPeriod]="chartPeriod()"
         [currentOffset]="chartOffset()"
         [maxOffset]="maxOffset()"
+        [minOffset]="minOffset()"
         [periodLabel]="chartPeriodLabel()"
         [showNavigation]="true"
         accentColor="blue"
@@ -221,12 +222,13 @@
     </div>
 
     <!-- Chart Area -->
-    <div class="flex-1 p-4 flex items-center justify-center">
-      <div class="w-11/12 h-full">
+    <div class="flex-1 p-4 flex items-center justify-center overflow-hidden">
+      <div class="w-11/12 h-full max-w-full">
         <canvas baseChart 
+                class="max-w-full"
                 type="line"
                 [data]="{ labels: chartLabels(), datasets: chartDatasets() }"
-                [options]="chartOptions">
+                [options]="chartOptions()">
         </canvas>
       </div>
     </div>

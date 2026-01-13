@@ -28,14 +28,13 @@
     </button>
     <span class="text-xs md:text-sm font-bold text-slate-700 text-center flex-1">{{ periodLabel }}</span>
     <button (click)="onNavigate('next')" 
-            [disabled]="currentOffset === 0" 
-            [ngClass]="getNavButtonClass(currentOffset === 0)">
+            [ngClass]="getNavButtonClass(false)">
       →
     </button>
   </div>
 
   <!-- Chart Canvas with drag animation -->
-  <div class="relative h-[28rem] md:h-80 overflow-hidden rounded-xl"
+  <div class="relative h-[28rem] md:h-80 w-full max-w-full overflow-hidden rounded-xl"
        [ngClass]="{'animate-pulse': isAnimating()}"
        *ngIf="chartData && chartData.labels && chartData.labels.length > 0">
     <!-- Animation overlay during transition -->
@@ -44,6 +43,7 @@
     
     <!-- Chart -->
     <canvas baseChart
+      class="max-w-full"
       [type]="chartType"
       [data]="chartData"
       [options]="chartOptions">

@@ -285,3 +285,42 @@ body { background-color: #f8fafc }
         filter: saturate(1);
     }
 }
+
+/* Chart.js canvas responsive constraints */
+canvas {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Ensure chart containers respect boundaries */
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Click marker ripple effect */
+.click-marker {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.8) 0%, rgba(59, 130, 246, 0) 70%);
+    border: 3px solid rgba(59, 130, 246, 0.9);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: clickRipple 600ms ease-out forwards;
+    z-index: 9999;
+}
+
+@keyframes clickRipple {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}

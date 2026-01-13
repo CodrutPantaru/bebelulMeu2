@@ -143,6 +143,9 @@ export class AppComponent implements OnInit, OnDestroy {
     window.addEventListener('driveSyncData', this.driveDataListener);
     window.addEventListener('driveDataSummary', this.driveSummaryListener);
 
+    // Add global click marker
+    document.addEventListener('click', this.createClickMarker.bind(this));
+
     // Scroll to top on every route change and update header/footer visibility
     this.routerSub = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -278,9 +281,23 @@ export class AppComponent implements OnInit, OnDestroy {
     return Number.isFinite(ts) ? ts : null;
   }
 
+  private createClickMarker(event: MouseEvent): void {
+    const marker = document.createElement('div');
+    marker.className = 'click-marker';
+    marker.style.left = `${event.clientX}px`;
+    marker.style.top = `${event.clientY}px`;
+    document.body.appendChild(marker);
+
+    // Remove marker after animation completes
+    setTimeout(() => {
+      marker.remove();
+    }, 600);
+  }
+
   ngOnDestroy() {
     window.removeEventListener('driveSyncData', this.driveDataListener);
     window.removeEventListener('driveDataSummary', this.driveSummaryListener);
+    document.removeEventListener('click', this.createClickMarker.bind(this));
     if (this.routerSub) {
       this.routerSub.unsubscribe();
       this.routerSub = null;

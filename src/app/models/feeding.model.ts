@@ -20,8 +20,24 @@ export interface DailyFeedingTotal {
 
 export function recommendedDailyIntake(ageMonths: number | null, weightKg: number | null): number {
   // ml/kg/day bands based on age; conservative lower ranges once solids start
-  const w = weightKg ?? 8; // fallback median if missing weight
-  const age = ageMonths ?? 4;
+  const age = ageMonths ?? 0;
+  
+  // If weight is missing, use age-appropriate median weight
+  let w: number;
+  if (weightKg !== null && weightKg > 0) {
+    w = weightKg;
+  } else {
+    // Age-appropriate median weight fallbacks (in kg)
+    if (age < 1) w = 3.5;        // 0-1 month: newborn ~3-4 kg
+    else if (age < 2) w = 4.5;   // 1-2 months
+    else if (age < 4) w = 5.5;   // 2-4 months
+    else if (age < 6) w = 7;     // 4-6 months
+    else if (age < 9) w = 8;     // 6-9 months
+    else if (age < 12) w = 9;    // 9-12 months
+    else if (age < 18) w = 10.5; // 12-18 months
+    else if (age < 24) w = 12;   // 18-24 months
+    else w = 13;                 // 2+ years
+  }
 
   let mlPerKg: number;
   if (age < 1) mlPerKg = 150;       // 0-1 luna

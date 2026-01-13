@@ -22,8 +22,14 @@
         </div>
         <div class="rounded-2xl bg-white border border-emerald-100 shadow-lg px-4 py-3 text-sm font-bold text-emerald-700 space-y-1">
           <div>{{ childAgeMonths ?? '—' }} luni</div>
-          <div>Greutate: {{ latestWeightKg ? (latestWeightKg | number:'1.1-2') : '—' }} kg</div>
-          <div class="text-[12px] font-semibold text-emerald-600">Țintă: {{ dailyTarget() | number:'1.0-0' }} ml (ml/kg)</div>
+          <div>
+            Greutate: {{ latestWeightKg ? (latestWeightKg | number:'1.1-2') : '—' }} kg
+            <span *ngIf="isWeightEstimated()" class="text-[10px] text-amber-600 font-semibold">(estimat)</span>
+          </div>
+          <div class="text-[12px] font-semibold text-emerald-600">
+            Țintă: {{ dailyTarget() | number:'1.0-0' }} ml
+            <span *ngIf="isWeightEstimated()" class="text-[10px] text-slate-500">(~150 ml/kg)</span>
+          </div>
         </div>
       </div>
       <div class="relative w-full h-4 bg-slate-100 rounded-full overflow-hidden mt-5">
@@ -151,13 +157,14 @@
             ←
           </button>
           <span class="text-xs md:text-sm font-bold text-slate-700 text-center flex-1">{{ getCurrentPeriodLabel() }}</span>
-          <button (click)="navigatePeriod('next')" [disabled]="chartOffset() === 0" [class]="'px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm ' + (chartOffset() === 0 ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-white hover:bg-emerald-50 text-slate-700')">
+          <button (click)="navigatePeriod('next')" class="px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm bg-white hover:bg-emerald-50 text-slate-700">
             →
           </button>
         </div>
 
-        <div class="relative h-[28rem] md:h-80" *ngIf="chartLabels().length > 0">
+        <div class="relative h-[28rem] md:h-80 w-full max-w-full" *ngIf="chartLabels().length > 0">
           <canvas baseChart
+            class="max-w-full"
             [data]="{ labels: chartLabels(), datasets: chartDatasets() }"
             [options]="chartOptions"
             [type]="'line'">
@@ -250,9 +257,10 @@
     </div>
 
     <!-- Chart Area -->
-    <div class="flex-1 p-4 flex items-center justify-center">
-      <div class="w-11/12 h-full">
+    <div class="flex-1 p-4 flex items-center justify-center overflow-hidden">
+      <div class="w-11/12 h-full max-w-full">
         <canvas baseChart
+          class="max-w-full"
           [data]="{ labels: chartLabels(), datasets: chartDatasets() }"
           [options]="chartOptions"
           [type]="'line'">

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, computed, signal } from '@angular/core';
+import { Component, Input, Output, EventEmitter, computed, signal, ViewChild, AfterViewInit, OnDestroy, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, ChartType } from 'chart.js';
@@ -32,7 +32,9 @@ export interface ChartData {
   templateUrl: './chart-view.component.html',
   styleUrl: './chart-view.component.css'
 })
-export class ChartViewComponent {
+export class ChartViewComponent implements AfterViewInit, OnDestroy {
+  @ViewChild(BaseChartDirective) chart?: BaseChartDirective;
+  
   @Input() title: string = 'Grafic';
   @Input() subtitle: string = '';
   @Input() chartType: ChartType = 'bar';
@@ -47,6 +49,7 @@ export class ChartViewComponent {
   @Input() currentPeriod: ChartPeriodType = 'daily';
   @Input() currentOffset: number = 0;
   @Input() maxOffset: number = Number.POSITIVE_INFINITY;
+  @Input() minOffset: number = 0;
   @Input() periodLabel: string = '';
   @Input() showNavigation: boolean = true;
   @Input() accentColor: 'blue' | 'emerald' | 'slate' = 'blue';
@@ -108,5 +111,56 @@ export class ChartViewComponent {
 
   onFullScreenToggle(): void {
     this.fullScreenToggle.emit();
+  }
+
+  private resizeTimeout?: number;
+
+  @HostListener('window:resize')
+  @HostListener('window:orientationchange')
+  onResize(): void {
+    // Debounce resize events to avoid excessive updates
+    if (this.resizeTimeout) {
+      clearTimeout(this.resizeTimeout);
+    }
+    this.resizeTimeout = window.setTimeout(() => {
+      this.updateChart();
+    }, 200);
+  }
+
+  ngAfterViewInit(): void {
+    // Initial update after view is initialized
+    setTimeout(() => this.updateChart(), 100);
+  }
+
+  ngOnDestroy(): void {
+    if (this.resizeTimeout) {
+      clearTimeout(this.resizeTimeout);
+    }
+  }
+
+  private updateChart(): void {
+    if (this.chart?.chart) {
+      // Force container resize detection
+      const canvas = this.chart.chart.canvas;
+      const parent = canvas?.parentElement;
+      
+      if (parent) {
+        // Temporarily set width to auto to force reflow
+        const originalWidth = parent.style.width;
+        parent.style.width = '';
+        
+        // Force browser reflow
+        void parent.offsetWidth;
+        
+        // Restore original width
+        if (originalWidth) {
+          parent.style.width = originalWidth;
+        }
+      }
+      
+      // Now resize the chart
+      this.chart.chart.resize();
+      this.chart.chart.update('resize'); // Use 'resize' mode for proper dimension updates
+    }
   }
 }
