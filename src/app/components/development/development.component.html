@@ -6,10 +6,7 @@
   icon="🧠">
 </app-header>
 
-<div class="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-cyan-50 pb-24 font-sans relative overflow-x-hidden">
-  <!-- Decorative Background -->
-  <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-purple-200/20 to-blue-200/20 rounded-full blur-3xl"></div>
-  <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-cyan-200/20 to-purple-200/20 rounded-full blur-3xl"></div>
+<div class="min-h-screen bg-[#F8FAFC] pb-24 font-sans relative overflow-x-hidden">
 
   <main class="px-6 space-y-8 relative z-10 pt-6">
     
@@ -17,7 +14,7 @@
     <div class="flex justify-center">
       <button
         (click)="toggleProgressModal()"
-        class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-white bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 hover:shadow-xl transition-all duration-300 hover:scale-105"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-white bg-[#3A7BD5] hover:shadow-md transition-all duration-300 hover:scale-105"
       >
         📊 Vezi Progres
       </button>
@@ -25,20 +22,19 @@
 
     <!-- Age Range Navigation -->
     <section class="space-y-4">
-      <h2 class="text-xl font-black text-slate-800 px-2">Selectează Interval de Vârstă</h2>
+      <h2 class="text-xl font-bold text-slate-800 px-2">Selectează Interval de Vârstă</h2>
       <div class="grid grid-cols-2 gap-3">
         <button
           *ngFor="let range of ageRanges"
           (click)="selectedAgeRange.set(range)"
           [class.ring-2]="selectedAgeRange() === range"
-          [class.ring-purple-500]="selectedAgeRange() === range"
-          [class.bg-gradient-to-br]="selectedAgeRange() === range"
-          [class.from-purple-500]="selectedAgeRange() === range"
-          [class.to-blue-500]="selectedAgeRange() === range"
+          [class.ring-[#3A7BD5]]="selectedAgeRange() === range"
+          [class.bg-[#3A7BD5]]="selectedAgeRange() === range"
           [class.text-white]="selectedAgeRange() === range"
           [class.bg-white]="selectedAgeRange() !== range"
           [class.text-slate-800]="selectedAgeRange() !== range"
-          class="py-4 px-4 rounded-2xl font-bold transition-all duration-300 shadow-lg border-2 border-transparent hover:scale-105"
+          [class.border-[#3A7BD5]]="selectedAgeRange() !== range"
+          class="py-4 px-4 rounded-lg font-bold transition-all duration-300 shadow-sm border-2 border-slate-200 hover:scale-105"
         >
           <div class="text-lg">{{ range.label }}</div>
         </button>
@@ -47,7 +43,7 @@
 
     <!-- Milestones List -->
     <section class="space-y-4">
-      <h2 class="text-xl font-black text-slate-800 px-2">Milestone-uri</h2>
+      <h2 class="text-xl font-bold text-slate-800 px-2">Milestone-uri</h2>
       
       <div *ngIf="rangedMilestones().length === 0" class="text-center py-12">
         <p class="text-slate-500 text-lg">Nu sunt milestone-uri în acest interval de vârstă.</p>
@@ -55,24 +51,24 @@
 
       <div
         *ngFor="let item of rangedMilestones()"
-        class="bg-white/90 backdrop-blur-sm rounded-2xl border-2 border-slate-100 shadow-md hover:shadow-xl transition-all duration-300 hover:border-purple-300 overflow-hidden"
+        class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 hover:border-[#3A7BD5] overflow-hidden"
       >
         <!-- Milestone Header -->
         <div
           (click)="toggleMilestoneExpanded(item.milestone.id)"
-          class="flex items-center gap-4 p-5 cursor-pointer hover:bg-slate-50 transition-colors"
+          class="flex items-center gap-4 p-5 cursor-pointer hover:bg-blue-50 transition-colors"
         >
           <input
             type="checkbox"
             [checked]="item.record?.isCompleted"
             (click)="$event.stopPropagation(); toggleMilestone(item.milestone.id)"
-            class="w-6 h-6 rounded border-2 border-slate-300 text-purple-600 cursor-pointer accent-purple-600"
+            class="w-6 h-6 rounded border-2 border-slate-300 text-[#3A7BD5] cursor-pointer accent-[#3A7BD5]"
           />
 
           <div class="flex-1 min-w-0">
             <h4 class="font-bold text-slate-800 text-lg">{{ item.milestone.title }}</h4>
             <div class="flex items-center gap-3 mt-2">
-              <span class="text-xs bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-semibold">
+              <span class="text-xs bg-blue-100 text-[#3A7BD5] px-3 py-1 rounded-full font-bold">
                 {{ item.milestone.ageMonths }} luni
               </span>
               <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-semibold whitespace-nowrap">
@@ -88,37 +84,37 @@
         </div>
 
         <!-- Milestone Details (Expanded) -->
-        <div *ngIf="expandedMilestoneId() === item.milestone.id" class="border-t-2 border-slate-100 bg-gradient-to-br from-slate-50 via-purple-50/30 to-blue-50/30 p-5 space-y-4">
+        <div *ngIf="expandedMilestoneId() === item.milestone.id" class="border-t border-slate-100 bg-slate-50 p-5 space-y-4">
           
           <!-- Description -->
           <div>
-            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-2">Descriere</h5>
-            <p class="text-sm text-slate-700 leading-relaxed bg-white/60 rounded-lg p-3 border-l-4 border-purple-400">
+            <h5 class="text-xs font-bold uppercase tracking-[0.1em] text-slate-700 mb-2">Descriere</h5>
+            <p class="text-sm text-slate-700 leading-relaxed bg-white rounded-lg p-3 border-l-4 border-[#3A7BD5]">
               {{ item.milestone.description }}
             </p>
           </div>
 
           <!-- Tips -->
           <div>
-            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-2">💡 Sfaturi & Activități</h5>
-            <p class="text-sm text-slate-700 leading-relaxed bg-white/60 rounded-lg p-3 border-l-4 border-blue-400">
+            <h5 class="text-xs font-bold uppercase tracking-[0.1em] text-slate-700 mb-2">💡 Sfaturi & Activități</h5>
+            <p class="text-sm text-slate-700 leading-relaxed bg-white rounded-lg p-3 border-l-4 border-[#3A7BD5]">
               {{ item.milestone.tips }}
             </p>
           </div>
 
           <!-- Notes -->
           <div>
-            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-3">📝 Note Personale</h5>
+            <h5 class="text-xs font-bold uppercase tracking-[0.1em] text-slate-700 mb-3">📝 Note Personale</h5>
             <div *ngIf="editingNotesId() !== item.milestone.id">
-              <div *ngIf="!item.record?.notes" class="text-sm text-slate-500 italic bg-white/60 rounded-lg p-3 border-l-4 border-slate-300">
+              <div *ngIf="!item.record?.notes" class="text-sm text-slate-500 italic bg-white rounded-lg p-3 border-l-4 border-slate-300">
                 Fără note adăugate...
               </div>
-              <div *ngIf="item.record?.notes" class="text-sm text-slate-800 bg-white rounded-lg p-3 border-l-4 border-green-400 mb-3">
+              <div *ngIf="item.record?.notes" class="text-sm text-slate-800 bg-white rounded-lg p-3 border-l-4 border-emerald-400 mb-3">
                 {{ item.record?.notes }}
               </div>
               <button
                 (click)="startEditNotes(item.milestone.id, item.record?.notes)"
-                class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:shadow-lg transition-all duration-200 hover:scale-105"
+                class="inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-lg bg-blue-50 text-[#3A7BD5] hover:bg-blue-100 transition-all duration-200 hover:scale-105"
               >
                 ✏️ Editează
               </button>
@@ -127,14 +123,14 @@
               <textarea
                 [value]="editingNotesValue()"
                 (input)="editingNotesValue.set($any($event.target).value)"
-                class="w-full p-3 border-2 border-purple-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
+                class="w-full p-3 border-2 border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#3A7BD5] focus:ring-2 focus:ring-blue-200 bg-white"
                 rows="3"
                 placeholder="Adaugă observații personale..."
               ></textarea>
               <div class="flex gap-2">
                 <button
                   (click)="saveNotes(item.milestone.id)"
-                  class="flex-1 text-sm font-bold px-4 py-2 rounded-lg bg-gradient-to-r from-green-500 to-emerald-500 text-white hover:shadow-lg transition-all duration-200 hover:scale-105"
+                  class="flex-1 text-sm font-bold px-4 py-2 rounded-lg bg-emerald-500 text-white hover:bg-emerald-600 transition-all duration-200 hover:scale-105"
                 >
                   ✓ Salvează
                 </button>
@@ -153,9 +149,9 @@
 
     <!-- Recommended Products Section -->
     <section class="space-y-4">
-      <h2 class="text-xl font-black text-slate-800 px-2">🛍️ Produse Recomandate</h2>
+      <h2 class="text-xl font-bold text-slate-800 px-2">🛍️ Produse Recomandate</h2>
       
-      <div *ngIf="recommendedProducts().length === 0" class="text-center py-8 bg-white/90 rounded-2xl border-2 border-slate-100">
+      <div *ngIf="recommendedProducts().length === 0" class="text-center py-8 bg-white rounded-xl border border-slate-200">
         <p class="text-slate-500">Nu sunt produse recomandate pentru intervalul {{ selectedAgeRange().label }}.</p>
       </div>
 
@@ -165,12 +161,12 @@
           [href]="getAffiliateLink(product.searchQuery)"
           target="_blank"
           rel="noopener noreferrer"
-          class="bg-white/90 backdrop-blur-sm rounded-2xl border-2 border-slate-100 p-4 hover:shadow-xl transition-all duration-300 hover:border-purple-300 hover:scale-105 block group"
+          class="bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md transition-all duration-300 hover:border-[#3A7BD5] hover:scale-105 block group"
         >
           <div class="text-5xl mb-3 group-hover:scale-125 transition-transform duration-300">{{ getProductIcon(product.icon) }}</div>
           <h4 class="font-bold text-sm text-slate-800 line-clamp-2 mb-1">{{ product.title }}</h4>
           <p class="text-xs text-slate-600 mb-3">{{ product.minAgeMonths }}-{{ product.maxAgeMonths || '36' }} luni</p>
-          <div class="text-xs text-purple-600 font-bold group-hover:text-purple-700">
+          <div class="text-xs text-[#3A7BD5] font-bold group-hover:text-[#3A7BD5]">
             Vezi oferta →
           </div>
         </a>

@@ -6,26 +6,26 @@
   icon="💊">
 </app-header>
 
-<div class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 pb-24">
+<div class="min-h-screen bg-slate-50 pb-24">
   <div class="container mx-auto px-4 md:px-6 py-4 md:py-6 max-w-4xl">
     
     <!-- Notification Section & Child Info -->
-    <div class="bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600 rounded-2xl md:rounded-3xl p-3 md:p-4 mb-4 md:mb-6 shadow-xl relative overflow-hidden">
+    <div class="bg-slate-800 rounded-xl md:rounded-2xl p-3 md:p-4 mb-4 md:mb-6 shadow-md relative overflow-hidden">
       <!-- Decorative background elements -->
-      <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+      <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-3xl -mr-16 -mt-16"></div>
       <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full blur-2xl -ml-12 -mb-12"></div>
       
       <div class="relative z-10 space-y-2">
         <!-- Child Info & Active Count -->
         <div class="flex items-start justify-between gap-3">
           @if (currentChild()) {
-            <p class="text-blue-50 text-sm flex-1">
+            <p class="text-white text-sm flex-1">
               Tratamente pentru <span class="font-bold">{{ currentChild()!.name }}</span>
             </p>
           }
 
           @if (activeTreatments().length > 0) {
-            <div class="px-3 py-1.5 bg-white/20 backdrop-blur-md border border-white/30 rounded-lg flex-shrink-0">
+            <div class="px-3 py-1.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg flex-shrink-0">
               <p class="text-xs font-bold text-white">
                 ✅ {{ activeTreatments().length }} activ{{ activeTreatments().length > 1 ? 'e' : '' }}
               </p>
@@ -36,15 +36,15 @@
         <!-- Notificări mutate în Setări -->
         <div class="flex items-center gap-2">
           <span class="text-base">🔔</span>
-          <p class="text-xs text-blue-50 flex-1">Configurează notificări în</p>
-          <a routerLink="/config" class="px-2.5 py-1 bg-white/20 text-white rounded-lg text-xs font-bold hover:bg-white/30 transition">Setări</a>
+          <p class="text-xs text-white flex-1">Configurează notificări în</p>
+          <a routerLink="/config" class="px-2.5 py-1 bg-white/10 text-white rounded-lg text-xs font-bold hover:bg-white/20 transition">Setări</a>
         </div>
       </div>
     </div>
 
     <!-- No Child Selected -->
     @if (!currentChild()) {
-      <div class="bg-white rounded-2xl md:rounded-3xl shadow-lg md:shadow-xl p-6 md:p-8 text-center">
+      <div class="bg-white rounded-xl md:rounded-2xl shadow-sm md:shadow-md p-6 md:p-8 text-center border border-slate-200">
         <p class="text-slate-600 text-base md:text-lg">Selectează un copil pentru a vedea tratamentele</p>
       </div>
     }
@@ -52,7 +52,7 @@
     <!-- Treatments List -->
     @if (currentChild()) {
       @if (treatments().length === 0) {
-        <div class="bg-white rounded-2xl md:rounded-3xl shadow-lg md:shadow-xl p-6 md:p-8 text-center">
+        <div class="bg-white rounded-xl md:rounded-2xl shadow-sm md:shadow-md p-6 md:p-8 text-center border border-slate-200">
           <div class="text-5xl md:text-6xl mb-3 md:mb-4">💊</div>
           <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2">Niciun tratament înregistrat</h3>
           <p class="text-slate-600 text-sm md:text-base">Adaugă primul tratament pentru {{ currentChild()!.name }}</p>
@@ -61,32 +61,32 @@
         <!-- Grouped by condition - New Design -->
         <div class="space-y-4 md:space-y-6">
           @for (group of groupedTreatments(); track group.condition) {
-            <div class="bg-white rounded-2xl md:rounded-3xl overflow-hidden border-2 border-slate-200 shadow-lg md:shadow-xl">
+            <div class="bg-white rounded-xl md:rounded-2xl overflow-hidden border border-slate-200 shadow-sm md:shadow-md">
               <!-- Condition Header - Big and Bold -->
-              <div class="bg-gradient-to-r from-purple-500 via-purple-600 to-pink-600 px-4 md:px-7 py-4 md:py-6">
+              <div class="bg-slate-800 px-4 md:px-7 py-4 md:py-6">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4">
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2 md:gap-3 mb-2">
                       <span class="text-2xl md:text-3xl lg:text-4xl">🏥</span>
-                      <h3 class="text-lg md:text-2xl lg:text-3xl font-black text-white truncate">{{ group.condition }}</h3>
+                      <h3 class="text-lg md:text-2xl lg:text-3xl font-bold text-white truncate">{{ group.condition }}</h3>
                     </div>
-                    <p class="text-white/90 text-xs md:text-base font-bold ml-9 md:ml-12">
+                    <p class="text-white/90 text-xs md:text-base font-semibold ml-9 md:ml-12">
                       {{ group.treatments.length }} medicament{{ group.treatments.length > 1 ? 'e' : '' }} activ{{ group.treatments.length > 1 ? 'e' : '' }}
                     </p>
                   </div>
                   <div class="flex gap-2 flex-shrink-0">
                     @if (!group.isHealed) {
                       <button (click)="openTreatmentModalWithCondition(group.condition)"
-                              class="flex-1 md:flex-none px-3 md:px-5 py-2 md:py-3 bg-white hover:bg-slate-100 text-purple-700 rounded-xl font-black text-xs md:text-base transition-all active:scale-95 shadow-lg whitespace-nowrap">
+                              class="flex-1 md:flex-none px-3 md:px-5 py-2 md:py-3 bg-white hover:bg-slate-100 text-slate-700 rounded-lg font-bold text-xs md:text-base transition-all active:scale-95 shadow-sm whitespace-nowrap border border-slate-200">
                         + Medicament
                       </button>
                       <button (click)="markConditionAsHealed(group.condition)"
-                              class="flex-1 md:flex-none px-3 md:px-5 py-2 md:py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-black text-xs md:text-base transition-all active:scale-95 shadow-lg whitespace-nowrap">
+                              class="flex-1 md:flex-none px-3 md:px-5 py-2 md:py-3 bg-slate-600 hover:bg-slate-700 text-white rounded-lg font-bold text-xs md:text-base transition-all active:scale-95 shadow-sm whitespace-nowrap">
                         ✓ Vindecată
                       </button>
                     } @else {
                       <button (click)="reactivateCondition(group.condition)"
-                              class="flex-1 md:flex-none px-3 md:px-5 py-2 md:py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-black text-xs md:text-base transition-all active:scale-95 shadow-lg whitespace-nowrap">
+                              class="flex-1 md:flex-none px-3 md:px-5 py-2 md:py-3 bg-slate-600 hover:bg-slate-700 text-white rounded-lg font-bold text-xs md:text-base transition-all active:scale-95 shadow-sm whitespace-nowrap">
                         ↩ Reactivează
                       </button>
                     }
@@ -95,44 +95,44 @@
               </div>
 
               <!-- Treatments List under condition -->
-              <div class="divide-y divide-slate-100">
+              <div class="divide-y divide-slate-200">
                 @for (treatment of group.treatments; track treatment.id) {
-                  <div class="p-4 md:p-6 hover:bg-slate-50/50 transition-colors border-l-4 border-purple-300">
+                  <div class="p-4 md:p-6 hover:bg-slate-50 transition-colors border-l-4 border-slate-300">
                     <!-- Medicine Header -->
-                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4 pb-4 border-b border-slate-200">
                       <div class="flex-1 min-w-0">
-                        <h4 class="text-lg md:text-xl font-black text-slate-900">{{ treatment.medicineName }}</h4>
-                        <p class="text-sm md:text-base text-slate-600 mt-1 font-bold">{{ treatment.dosage }} • {{ getFrequencyLabel(treatment.frequency) }}</p>
+                        <h4 class="text-lg md:text-xl font-bold text-slate-900">{{ treatment.medicineName }}</h4>
+                        <p class="text-sm md:text-base text-slate-600 mt-1 font-semibold">{{ treatment.dosage }} • {{ getFrequencyLabel(treatment.frequency) }}</p>
                       </div>
-                      <span [class]="'px-3 md:px-4 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-black whitespace-nowrap ' + getStatusColor(treatment.status)">
+                      <span [class]="'px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-bold whitespace-nowrap ' + getStatusColor(treatment.status)">
                         {{ getStatusLabel(treatment.status) }}
                       </span>
                     </div>
 
                     <!-- Medicine Details Grid -->
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 pb-4 border-b border-slate-100">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 pb-4 border-b border-slate-200">
                       <!-- Stock Indicator -->
                       @if (getMedicineStock(treatment.medicineName, treatment.medicineId); as stock) {
-                        <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
+                        <div class="bg-white border border-slate-200 rounded-lg p-3">
                           <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">Stoc</p>
                           <p [ngClass]="stock.quantity! <= 0 ? 'text-red-600' : stock.quantity! <= (stock.initialQuantity! * 0.2) ? 'text-orange-600' : 'text-green-600'"
-                             class="text-lg font-black">
+                             class="text-lg font-bold">
                             {{ stock.quantity }} {{ stock.unit }}
                           </p>
                         </div>
                       }
                       
                       <!-- Start Date -->
-                      <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
+                      <div class="bg-white border border-slate-200 rounded-lg p-3">
                         <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">Început</p>
-                        <p class="text-base font-black text-slate-900">{{ treatment.startDate | date:'dd MMM' }}</p>
+                        <p class="text-base font-bold text-slate-900">{{ treatment.startDate | date:'dd MMM' }}</p>
                       </div>
 
                       <!-- Next Dose Timer -->
                       @if (getNextDoseTime(treatment); as nextDose) {
-                        <div [class]="'rounded-xl p-3 ' + (formatTimeUntilDose(nextDose) === '🔴 Acum!' ? 'bg-gradient-to-br from-red-50 to-red-100 border-2 border-red-300 animate-pulse' : 'bg-gradient-to-br from-blue-50 to-blue-100')">
+                        <div [class]="'rounded-lg p-3 border ' + (formatTimeUntilDose(nextDose) === '🔴 Acum!' ? 'bg-red-50 border-red-300 animate-pulse' : 'bg-white border-slate-200')">
                           <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">Urm. Doză</p>
-                          <p [class]="formatTimeUntilDose(nextDose) === '🔴 Acum!' ? 'text-red-600 text-base font-black' : 'text-blue-600 text-base font-black'">
+                          <p [class]="formatTimeUntilDose(nextDose) === '🔴 Acum!' ? 'text-red-600 text-base font-bold' : 'text-slate-700 text-base font-bold'">
                             {{ formatTimeUntilDose(nextDose) }}
                           </p>
                         </div>
@@ -140,29 +140,29 @@
 
                       <!-- Duration -->
                       @if (treatment.durationDays) {
-                        <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
+                        <div class="bg-white border border-slate-200 rounded-lg p-3">
                           <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">Durată</p>
-                          <p class="text-base font-black text-slate-900">
+                          <p class="text-base font-bold text-slate-900">
                             {{ treatment.durationDays }}<span class="text-xs font-bold ml-1">zile</span>
                           </p>
                           @if (treatment.status === 'active' && getDaysRemaining(treatment) !== null) {
-                            <p class="text-xs text-purple-600 font-bold mt-1">({{ getDaysRemaining(treatment) }} r.)</p>
+                            <p class="text-xs text-slate-600 font-bold mt-1">({{ getDaysRemaining(treatment) }} r.)</p>
                           }
                         </div>
                       }
 
                       <!-- Frequency -->
-                      <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
+                      <div class="bg-white border border-slate-200 rounded-lg p-3">
                         <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">Frecvență</p>
-                        <p class="text-base font-black text-slate-900">{{ getFrequencyLabel(treatment.frequency) }}</p>
+                        <p class="text-base font-bold text-slate-900">{{ getFrequencyLabel(treatment.frequency) }}</p>
                       </div>
                     </div>
 
                     <!-- Notes if present -->
                     @if (treatment.notes) {
-                      <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3 mb-4">
-                        <p class="text-xs font-black text-blue-700 uppercase tracking-widest mb-1">📝 Notițe</p>
-                        <p class="text-sm text-blue-900">{{ treatment.notes }}</p>
+                      <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4">
+                        <p class="text-xs font-bold text-slate-700 uppercase tracking-widest mb-1">📝 Notițe</p>
+                        <p class="text-sm text-slate-700">{{ treatment.notes }}</p>
                       </div>
                     }
 
@@ -170,30 +170,30 @@
                     <div class="flex flex-wrap gap-2">
                       @if (treatment.status === 'active') {
                         <button (click)="openDoseModal(treatment)"
-                                class="flex-1 min-w-[120px] px-3 md:px-4 py-2 md:py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95 shadow-lg">
+                                class="flex-1 min-w-[120px] px-3 md:px-4 py-2 md:py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm">
                           ✓ Doză
                         </button>
                         <button (click)="updateTreatmentStatus(treatment.id, 'completed')"
-                                class="flex-1 min-w-[120px] px-3 md:px-4 py-2 md:py-3 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95 shadow-lg">
+                                class="flex-1 min-w-[120px] px-3 md:px-4 py-2 md:py-3 bg-slate-700 hover:bg-slate-800 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm">
                           Completat
                         </button>
                         <button (click)="updateTreatmentStatus(treatment.id, 'paused')"
-                                class="flex-1 min-w-[120px] px-3 md:px-4 py-2 md:py-3 bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95 shadow-lg">
+                                class="flex-1 min-w-[120px] px-3 md:px-4 py-2 md:py-3 bg-slate-600 hover:bg-slate-700 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm">
                           Pauză
                         </button>
                       }
                       @if (treatment.status === 'paused') {
                         <button (click)="updateTreatmentStatus(treatment.id, 'active')"
-                                class="flex-1 px-3 md:px-4 py-2 md:py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95 shadow-lg">
+                                class="flex-1 px-3 md:px-4 py-2 md:py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm">
                           Reia
                         </button>
                       }
                       <button (click)="openTreatmentModal(treatment)"
-                              class="px-3 md:px-4 py-2 md:py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-black text-xs md:text-sm transition-all active:scale-95">
+                              class="px-3 md:px-4 py-2 md:py-3 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95">
                         ✏️ Editează
                       </button>
                       <button (click)="confirmDeleteTreatment(treatment.id)"
-                              class="px-3 md:px-4 py-2 md:py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95">
+                              class="px-3 md:px-4 py-2 md:py-3 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95">
                         🗑️
                       </button>
                     </div>
@@ -460,22 +460,22 @@
 <!-- Delete Confirmation Modal -->
 @if (showDeleteConfirm()) {
   <div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10000] p-4">
-    <div class="bg-white rounded-2xl md:rounded-3xl shadow-2xl w-full max-w-md p-5 md:p-7 space-y-4 md:space-y-5">
+    <div class="bg-white rounded-xl md:rounded-2xl shadow-lg w-full max-w-md p-5 md:p-7 space-y-4 md:space-y-5 border border-slate-200">
       <div class="flex items-start gap-3">
-        <div class="w-10 md:w-12 h-10 md:h-12 rounded-2xl bg-red-100 text-red-600 flex flex-shrink-0 items-center justify-center text-xl md:text-2xl">🗑️</div>
+        <div class="w-10 md:w-12 h-10 md:h-12 rounded-lg bg-white border border-slate-200 text-slate-600 flex flex-shrink-0 items-center justify-center text-xl md:text-2xl">🗑️</div>
         <div>
-          <h3 class="text-lg md:text-xl font-black text-slate-900">Șterge tratament?</h3>
+          <h3 class="text-lg md:text-xl font-bold text-slate-900">Șterge tratament?</h3>
           <p class="text-xs md:text-sm text-slate-600 mt-1">Această acțiune va șterge tratamentul și toate dozele înregistrate.</p>
         </div>
       </div>
 
       <div class="flex gap-2 md:gap-3">
         <button (click)="cancelDelete()"
-                class="flex-1 py-2 md:py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-sm md:text-base">
+                class="flex-1 py-2 md:py-3 rounded-lg font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-sm md:text-base border border-slate-200">
           Anulează
         </button>
         <button (click)="deleteTreatment()"
-                class="flex-1 py-2 md:py-3 rounded-xl font-black text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow-lg active:scale-95 transition text-sm md:text-base">
+                class="flex-1 py-2 md:py-3 rounded-lg font-bold text-white bg-slate-800 hover:bg-slate-900 shadow-sm active:scale-95 transition text-sm md:text-base">
           Șterge
         </button>
       </div>
@@ -486,22 +486,22 @@
 <!-- Heal Confirmation Modal -->
 @if (showHealConfirm()) {
   <div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10000] p-4">
-    <div class="bg-white rounded-2xl md:rounded-3xl shadow-2xl w-full max-w-md p-5 md:p-7 space-y-4 md:space-y-5">
+    <div class="bg-white rounded-xl md:rounded-2xl shadow-lg w-full max-w-md p-5 md:p-7 space-y-4 md:space-y-5 border border-slate-200">
       <div class="flex items-start gap-3">
-        <div class="w-10 md:w-12 h-10 md:h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex flex-shrink-0 items-center justify-center text-xl md:text-2xl">✓</div>
+        <div class="w-10 md:w-12 h-10 md:h-12 rounded-lg bg-white border border-slate-200 text-slate-600 flex flex-shrink-0 items-center justify-center text-xl md:text-2xl">✓</div>
         <div>
-          <h3 class="text-lg md:text-xl font-black text-slate-900">Marchează ca vindecată?</h3>
+          <h3 class="text-lg md:text-xl font-bold text-slate-900">Marchează ca vindecată?</h3>
           <p class="text-xs md:text-sm text-slate-600 mt-1">Aceasta va marca afecțiunea "{{ conditionToHeal() }}" și toate medicamentele ei ca vindecate. Poți reactiva afecțiunea oricând dacă reapare.</p>
         </div>
       </div>
 
       <div class="flex gap-2 md:gap-3">
         <button (click)="cancelHealCondition()"
-                class="flex-1 py-2 md:py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-sm md:text-base">
+                class="flex-1 py-2 md:py-3 rounded-lg font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-sm md:text-base border border-slate-200">
           Anulează
         </button>
         <button (click)="confirmHealCondition()"
-                class="flex-1 py-2 md:py-3 rounded-xl font-black text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 shadow-lg active:scale-95 transition text-sm md:text-base">
+                class="flex-1 py-2 md:py-3 rounded-lg font-bold text-white bg-slate-800 hover:bg-slate-900 shadow-sm active:scale-95 transition text-sm md:text-base">
           Vindecată
         </button>
       </div>
@@ -512,11 +512,11 @@
 <!-- Condition Modal -->
 @if (showConditionModal()) {
   <div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10000] p-4">
-    <div class="bg-white rounded-2xl md:rounded-3xl shadow-2xl w-full max-w-md p-5 md:p-7 space-y-4 md:space-y-5">
+    <div class="bg-white rounded-xl md:rounded-2xl shadow-lg w-full max-w-md p-5 md:p-7 space-y-4 md:space-y-5 border border-slate-200">
       <div class="flex items-start gap-3">
-        <div class="w-10 md:w-12 h-10 md:h-12 rounded-2xl bg-purple-100 text-purple-600 flex flex-shrink-0 items-center justify-center text-xl md:text-2xl">🏥</div>
+        <div class="w-10 md:w-12 h-10 md:h-12 rounded-lg bg-white border border-slate-200 text-slate-600 flex flex-shrink-0 items-center justify-center text-xl md:text-2xl">🏥</div>
         <div>
-          <h3 class="text-lg md:text-xl font-black text-slate-900">Afecțiune nouă</h3>
+          <h3 class="text-lg md:text-xl font-bold text-slate-900">Afecțiune nouă</h3>
           <p class="text-xs md:text-sm text-slate-600 mt-1">Selectează o afecțiune existentă sau creează una nouă</p>
         </div>
       </div>
@@ -524,11 +524,11 @@
       <!-- Existing conditions -->
       @if (savedConditions().length > 0) {
         <div class="space-y-2">
-          <p class="text-xs font-black uppercase tracking-widest text-slate-500">Condiții existente:</p>
+          <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Condiții existente:</p>
           <div class="grid grid-cols-1 gap-2">
             @for (condition of savedConditions(); track condition) {
               <button (click)="selectConditionAndOpenTreatment(condition)"
-                      class="px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-sm md:text-base transition-all active:scale-95">
+                      class="px-3 md:px-4 py-2 md:py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm md:text-base transition-all active:scale-95">
                 {{ condition }}
               </button>
             }
@@ -538,23 +538,23 @@
 
       <!-- New condition input -->
       <div>
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Afecțiune nouă</label>
+        <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Afecțiune nouă</label>
         <input type="text"
                [(ngModel)]="newConditionName"
                (keyup.enter)="saveConditionAndOpenTreatment()"
-               class="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none font-bold text-sm md:text-base"
+               class="w-full px-3 md:px-4 py-2 md:py-3 rounded-lg border border-slate-200 focus:border-slate-400 focus:outline-none font-bold text-sm md:text-base"
                placeholder="Ex: Răceală, Febră, Otită..."
                autofocus>
       </div>
 
       <div class="flex gap-2 md:gap-3">
         <button (click)="closeConditionModal()"
-                class="flex-1 py-2 md:py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-sm md:text-base">
+                class="flex-1 py-2 md:py-3 rounded-lg font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-sm md:text-base border border-slate-200">
           Anulează
         </button>
         <button (click)="saveConditionAndOpenTreatment()"
                 [disabled]="!newConditionName().trim()"
-                class="flex-1 py-2 md:py-3 rounded-xl font-black text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed text-sm md:text-base">
+                class="flex-1 py-2 md:py-3 rounded-lg font-bold text-white bg-slate-800 hover:bg-slate-900 shadow-sm active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed text-sm md:text-base">
           Continuă
         </button>
       </div>

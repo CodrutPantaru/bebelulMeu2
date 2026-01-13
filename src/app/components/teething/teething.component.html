@@ -5,50 +5,40 @@
   icon="🦷">
 </app-header>
 
-<div class="min-h-screen bg-gradient-to-br from-cyan-50 via-blue-50 to-purple-50 pb-24 font-sans relative overflow-hidden">
-  <!-- Decorative Background -->
-  <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-200/20 to-purple-200/20 rounded-full blur-3xl"></div>
-  <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-cyan-200/20 to-blue-200/20 rounded-full blur-3xl"></div>
+<div class="min-h-screen bg-[#F8FAFC] pb-24 font-sans relative overflow-hidden">
 
   <!-- Progress Card -->
   <section class="px-6 mb-8 pt-6 relative z-10">
-    <div class="bg-white/90 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border-2 border-white/60 relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-br from-blue-100/40 via-purple-100/30 to-pink-100/40 opacity-50"></div>
-
+    <div class="bg-white border border-slate-200 rounded-xl p-8 shadow-sm relative overflow-hidden">
       <div class="relative z-10">
         <div class="flex justify-between items-center mb-6">
           <div>
-            <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500 mb-2 flex items-center gap-2">
-              <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
+            <p class="text-xs uppercase tracking-[0.15em] font-bold text-slate-600 mb-2 flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#3A7BD5] rounded-full animate-pulse"></span>
               Progres dentiție
             </p>
-            <p class="text-4xl font-black mb-1">
-              <span class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                {{ progress().emerged }}
-              </span>
+            <p class="text-4xl font-bold text-[#3A7BD5] mb-1">
+              {{ progress().emerged }}
               <span class="text-slate-300 text-2xl mx-1">/</span>
               <span class="text-slate-400 text-2xl">{{ progress().total }}</span>
             </p>
-            <p class="text-sm font-bold text-slate-500">dinți de lapte</p>
+            <p class="text-sm font-bold text-slate-600">dinți de lapte</p>
           </div>
           <div class="relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-600 rounded-3xl blur-lg opacity-40 animate-pulse"></div>
-            <div class="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 text-white flex items-center justify-center text-4xl shadow-2xl transform hover:scale-110 transition-transform">
+            <div class="w-20 h-20 rounded-xl bg-[#3A7BD5] text-white flex items-center justify-center text-4xl shadow-md transform hover:shadow-lg transition-all">
               🦷
             </div>
           </div>
         </div>
 
         <div class="relative w-full h-6 bg-slate-100 rounded-full overflow-hidden shadow-inner">
-          <div class="absolute inset-0 bg-gradient-to-r from-blue-200/50 via-purple-200/50 to-pink-200/50"></div>
-          <div class="relative h-full bg-gradient-to-r from-blue-500 via-purple-600 to-pink-500 transition-all duration-1000 ease-out shadow-lg rounded-full"
+          <div class="relative h-full bg-[#3A7BD5] transition-all duration-1000 ease-out shadow-lg rounded-full"
                [style.width.%]="progress().percentage">
-            <div class="absolute inset-0 bg-gradient-to-r from-white/30 to-transparent rounded-full"></div>
           </div>
         </div>
 
         <div class="flex justify-between items-center mt-3">
-          <p class="text-sm font-black text-slate-600">{{ progress().percentage | number:'1.0-0' }}% complet</p>
+          <p class="text-sm font-bold text-slate-600">{{ progress().percentage | number:'1.0-0' }}% complet</p>
           <p class="text-xs text-slate-500 font-semibold">{{ progress().total - progress().emerged }} dinți rămași</p>
         </div>
       </div>
@@ -56,31 +46,31 @@
   </section>
 
   <main class="px-6 space-y-8 relative z-10">
-    <section class="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 text-white rounded-3xl p-6 shadow-2xl border-2 border-white/40">
+    <section class="bg-white border border-slate-200 text-slate-800 rounded-xl p-6 shadow-sm">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <p class="text-xs uppercase tracking-[0.18em] font-black text-white/80">Recomandări</p>
-          <p class="text-xl font-black">Calmare și igienă</p>
+          <p class="text-xs uppercase tracking-[0.18em] font-bold text-slate-600">Recomandări</p>
+          <p class="text-xl font-bold">Calmare și igienă</p>
         </div>
-        <span class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/15 border border-white/20">
+        <span class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#3A7BD5] border border-slate-200">
           Sugestii afiliate
         </span>
       </div>
       <div class="grid sm:grid-cols-3 gap-3">
         @for (prod of recommendedProducts(); track prod.title) {
-          <a class="block bg-white text-slate-900 rounded-2xl p-4 shadow-lg hover:shadow-xl active:scale-95 transition-all" [href]="prod.link" target="_blank" rel="noreferrer">
+          <a class="block bg-blue-50 text-slate-800 rounded-xl p-4 shadow-sm hover:shadow-md hover:border-[#3A7BD5] border border-slate-200 active:scale-95 transition-all" [href]="prod.link" target="_blank" rel="noreferrer">
             <div class="flex items-center gap-3 mb-2">
-              <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center border border-blue-100 shadow-sm">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center border border-slate-200 shadow-sm">
                 @switch (prod.icon) {
                   @case ('gel') {
-                    <svg class="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-6 h-6 text-[#3A7BD5]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M9 3h6l-1 4H10L9 3Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
                       <rect x="8" y="7" width="8" height="13" rx="2" stroke="currentColor" stroke-width="1.2"/>
                       <path d="M10 11h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
                     </svg>
                   }
                   @case ('ring') {
-                    <svg class="w-6 h-6 text-purple-600" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-6 h-6 text-[#3A7BD5]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.4"/>
                       <path d="M8 5 6.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
                       <path d="M16 5 17.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -107,11 +97,11 @@
                 }
               </div>
               <div class="min-w-0">
-                <p class="text-sm font-black leading-tight">{{ prod.title }}</p>
+                <p class="text-sm font-bold leading-tight">{{ prod.title }}</p>
                 <p class="text-[11px] text-slate-600 font-semibold leading-snug">{{ prod.subtitle }}</p>
               </div>
             </div>
-            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 mt-1">Vezi opțiuni ➜</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#3A7BD5] mt-1">Vezi opțiuni ➜</span>
           </a>
         }
       </div>
@@ -127,7 +117,7 @@
           </div>
           <div class="header-actions">
             <span class="chip chip--info">{{ childAgeMonths() ?? 0 }} luni</span>
-            <button type="button" (click)="toggleCalendarSection()" class="btn-ghost">
+            <button type="button" (click)="toggleCalendarSection()" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#3A7BD5] rounded-lg font-bold text-sm transition">
               {{ calendarCollapsed() ? 'Arată secțiunea' : 'Ascunde secțiunea' }}
             </button>
           </div>
@@ -189,7 +179,7 @@
 
               <div class="tooth-details collapsible" [class.collapsed]="expandedToothId() !== item.tooth.id">
                 <div class="flex items-center justify-between mb-4">
-                  <h4 class="font-black text-slate-800">Detalii</h4>
+                  <h4 class="font-bold text-slate-800">Detalii</h4>
                   <button type="button" (click)="toggleAccordion(item.tooth.id)" class="w-8 h-8 flex items-center justify-center hover:bg-slate-100 rounded-lg transition text-slate-600">✕</button>
                 </div>
                 <div class="detail-row">
@@ -209,14 +199,14 @@
                                [value]="editingDateValue()"
                                [max]="today()"
                                (change)="editingDateValue.set($any($event.target).value)"
-                               class="px-3 py-1.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none text-sm">
-                        <button (click)="saveEditDate(item.tooth.id)" class="px-3 py-1.5 bg-blue-500 text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition">Salvează</button>
-                        <button (click)="cancelEditDate()" class="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300 transition">Anulează</button>
+                               class="px-3 py-1.5 rounded-lg border border-slate-300 focus:border-[#3A7BD5] focus:outline-none text-sm">
+                        <button (click)="saveEditDate(item.tooth.id)" class="px-3 py-1.5 bg-[#3A7BD5] text-white rounded-lg text-sm font-bold hover:shadow-md transition">Salvează</button>
+                        <button (click)="cancelEditDate()" class="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-bold hover:bg-slate-300 transition">Anulează</button>
                       </div>
                     } @else {
                       <div class="flex items-center gap-2">
                         <span class="detail-value detail-value--success">{{ item.emergedAt | date:'dd MMM yyyy' }}</span>
-                        <button (click)="startEditDate(item.tooth.id, item.emergedAt)" class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded hover:bg-slate-200 transition">✏️ Editează</button>
+                        <button (click)="startEditDate(item.tooth.id, item.emergedAt)" class="text-xs px-2 py-1 bg-blue-50 text-[#3A7BD5] rounded font-bold hover:bg-blue-100 transition">✏️ Editează</button>
                       </div>
                     }
                   </div>
@@ -247,5 +237,5 @@
   backRoute="/" 
   backLabel="Înapoi"
   [showAdd]="false"
-  buttonColor="blue">
+  [buttonColor]="'blue'">
 </app-page-footer>

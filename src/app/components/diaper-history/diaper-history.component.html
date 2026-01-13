@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 pb-24">
+<div class="min-h-screen bg-[#F8FAFC] pb-24">
   <app-header
     [showBack]="true"
     backRoute="/"
@@ -19,19 +19,19 @@
 
     @if (activeChild()) {
       <!-- Period Selector -->
-      <div class="bg-white rounded-2xl shadow-lg p-4">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
         <div class="flex items-center justify-between gap-2">
           <button (click)="previousPeriod()"
-            class="px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 font-bold transition">
+            class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#3A7BD5] font-bold transition">
             ← Înapoi
           </button>
           
           <div class="flex-1 text-center">
-            <p class="text-sm font-semibold text-green-600 uppercase">{{ getPeriodLabel() }}</p>
+            <p class="text-sm font-semibold text-[#3A7BD5] uppercase">{{ getPeriodLabel() }}</p>
           </div>
 
           <button (click)="nextPeriod()" [disabled]="!canGoNext()"
-            class="px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 disabled:opacity-50 font-bold transition">
+            class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#3A7BD5] disabled:opacity-50 font-bold transition">
             Înainte →
           </button>
         </div>
@@ -39,20 +39,20 @@
         <div class="flex gap-2 mt-4">
           <button (click)="setPeriod('daily')"
             [class]="chartPeriod() === 'daily' 
-              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
-              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
+              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-[#3A7BD5] text-white transition'
+              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-white border border-slate-200 text-slate-700 hover:border-[#3A7BD5] transition'">
             7 Zile
           </button>
           <button (click)="setPeriod('weekly')"
             [class]="chartPeriod() === 'weekly' 
-              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
-              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
+              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-[#3A7BD5] text-white transition'
+              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-white border border-slate-200 text-slate-700 hover:border-[#3A7BD5] transition'">
             4 Săptămâni
           </button>
           <button (click)="setPeriod('monthly')"
             [class]="chartPeriod() === 'monthly' 
-              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
-              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
+              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-[#3A7BD5] text-white transition'
+              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-white border border-slate-200 text-slate-700 hover:border-[#3A7BD5] transition'">
             Lunar
           </button>
         </div>
@@ -60,34 +60,34 @@
 
       <!-- Stats Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-500">
-          <p class="text-xs text-green-600 font-bold uppercase">Total</p>
-          <p class="text-3xl font-black text-green-900">{{ getStats().total }}</p>
+        <div class="bg-white rounded-xl shadow-sm p-4 border border-slate-200">
+          <p class="text-xs text-slate-600 font-bold uppercase">Total</p>
+          <p class="text-3xl font-bold text-[#3A7BD5]">{{ getStats().total }}</p>
         </div>
-        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-blue-500">
-          <p class="text-xs text-blue-600 font-bold uppercase">💧 Umed</p>
-          <p class="text-3xl font-black text-blue-900">{{ getStats().wet }}</p>
+        <div class="bg-white rounded-xl shadow-sm p-4 border border-slate-200">
+          <p class="text-xs text-slate-600 font-bold uppercase">💧 Umed</p>
+          <p class="text-3xl font-bold text-[#3A7BD5]">{{ getStats().wet }}</p>
         </div>
-        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-orange-500">
-          <p class="text-xs text-orange-600 font-bold uppercase">💩 Scaun</p>
-          <p class="text-3xl font-black text-orange-900">{{ getStats().poop }}</p>
+        <div class="bg-white rounded-xl shadow-sm p-4 border border-slate-200">
+          <p class="text-xs text-slate-600 font-bold uppercase">💩 Scaun</p>
+          <p class="text-3xl font-bold text-[#3A7BD5]">{{ getStats().poop }}</p>
         </div>
-        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-gray-500">
-          <p class="text-xs text-gray-600 font-bold uppercase">✨ Curat</p>
-          <p class="text-3xl font-black text-gray-900">{{ getStats().dry }}</p>
+        <div class="bg-white rounded-xl shadow-sm p-4 border border-slate-200">
+          <p class="text-xs text-slate-600 font-bold uppercase">✨ Curat</p>
+          <p class="text-3xl font-bold text-[#3A7BD5]">{{ getStats().dry }}</p>
         </div>
-        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-400">
-          <p class="text-xs text-green-600 font-bold uppercase">Medie/Zi</p>
-          <p class="text-3xl font-black text-green-900">{{ getStats().avgPerDay }}</p>
+        <div class="bg-white rounded-xl shadow-sm p-4 border border-slate-200">
+          <p class="text-xs text-slate-600 font-bold uppercase">Medie/Zi</p>
+          <p class="text-3xl font-bold text-[#3A7BD5]">{{ getStats().avgPerDay }}</p>
         </div>
       </div>
 
       <!-- Chart -->
-      <div class="bg-green-50 rounded-2xl shadow-lg p-6">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-xl font-black text-slate-800">📊 Grafic</h3>
+          <h3 class="text-xl font-bold text-slate-800">📊 Grafic</h3>
           <button (click)="openFullScreenChart()"
-            class="px-3 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 font-bold text-sm transition">
+            class="px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#3A7BD5] font-bold text-sm transition">
             🔍 Mărește
           </button>
         </div>
@@ -101,8 +101,8 @@
       </div>
 
       <!-- History List -->
-      <div class="bg-green-50 rounded-2xl shadow-lg p-6">
-        <h3 class="text-xl font-black text-slate-800 mb-4">📜 Ultimele 20 de schimburi</h3>
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-xl font-bold text-slate-800 mb-4">📜 Ultimele 20 de schimburi</h3>
         
         @if (diaperChanges().length === 0) {
           <div class="text-center py-8 text-slate-500">
@@ -143,11 +143,11 @@
                 <!-- Edit/Delete buttons -->
                 <div class="flex flex-col gap-2">
                   <button (click)="onEditChange(change)" 
-                    class="px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white text-xs rounded-lg transition-colors">
+                    class="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-[#3A7BD5] text-xs rounded-lg font-bold transition-colors">
                     ✏️ Editează
                   </button>
                   <button (click)="onDeleteChange(change.id)" 
-                    class="px-3 py-1 bg-red-500 hover:bg-red-600 text-white text-xs rounded-lg transition-colors">
+                    class="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-600 text-xs rounded-lg font-bold transition-colors">
                     🗑️ Șterge
                   </button>
                 </div>
@@ -163,7 +163,7 @@
   <app-modal-layout *ngIf="showEditModal()"
     [title]="'Editează schimbare'"
     [icon]="'✏️'"
-    [theme]="'green'"
+    [theme]="'blue'"
     [showSaveButton]="true"
     [saveLabel]="'Salvează'"
     [closeLabel]="'Anulează'"
@@ -171,13 +171,13 @@
     (close)="closeEditModal()">
     <div content class="space-y-4">
       <!-- Diaper type selection -->
-      <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
-        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">Tip scutec</label>
+      <div class="bg-white border-2 border-slate-200 rounded-xl p-4 space-y-2">
+        <label class="text-xs font-bold uppercase tracking-widest text-slate-600 block">Tip scutec</label>
         <div class="grid grid-cols-3 gap-2">
           <button type="button" (click)="editType.set('wet')"
             [class]="editType() === 'wet' 
-              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-blue-500 text-white border-2 border-blue-600 transition-all'
-              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 transition-all'">
+              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-[#3A7BD5] text-white border-2 border-[#3A7BD5] transition-all'
+              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-[#3A7BD5] transition-all'">
             <div class="flex items-center gap-2 justify-center">
               <span class="text-lg">💧</span>
               <span>Umed</span>
@@ -185,8 +185,8 @@
           </button>
           <button type="button" (click)="editType.set('poop')"
             [class]="editType() === 'poop' 
-              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-amber-500 text-white border-2 border-amber-600 transition-all'
-              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-300 transition-all'">
+              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-[#3A7BD5] text-white border-2 border-[#3A7BD5] transition-all'
+              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-[#3A7BD5] transition-all'">
             <div class="flex items-center gap-2 justify-center">
               <span class="text-lg">💩</span>
               <span>Scaun</span>
@@ -194,8 +194,8 @@
           </button>
           <button type="button" (click)="editType.set('dry')"
             [class]="editType() === 'dry' 
-              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-gray-500 text-white border-2 border-gray-600 transition-all'
-              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-gray-300 transition-all'">
+              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-[#3A7BD5] text-white border-2 border-[#3A7BD5] transition-all'
+              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-[#3A7BD5] transition-all'">
             <div class="flex items-center gap-2 justify-center">
               <span class="text-lg">✨</span>
               <span>Curat</span>
@@ -205,18 +205,18 @@
       </div>
 
       <!-- Notes -->
-      <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
-        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">Notițe</label>
+      <div class="bg-white border-2 border-slate-200 rounded-xl p-4 space-y-2">
+        <label class="text-xs font-bold uppercase tracking-widest text-slate-600 block">Notițe</label>
         <input type="text" autofocus (focus)="$any($event.target).select()"
           [ngModel]="editNotes()"
           (ngModelChange)="editNotes.set($event)"
-          class="w-full px-3 py-2 rounded-lg border-2 border-slate-200 focus:border-green-400 focus:ring-2 focus:ring-green-200 outline-none text-sm"
+          class="w-full px-3 py-2 rounded-lg border-2 border-slate-200 focus:border-[#3A7BD5] focus:ring-2 focus:ring-blue-200 outline-none text-sm"
           placeholder="Ex: normal" />
         <p class="text-[11px] text-slate-500">Implicit: „normal".</p>
       </div>
 
-      <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 space-y-3">
-        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">📦 Lot scutece</label>
+      <div class="bg-blue-50 border-2 border-slate-200 rounded-xl p-4 space-y-3">
+        <label class="text-xs font-bold uppercase tracking-widest text-slate-600 block">📦 Lot scutece</label>
 
         @if (availableDiapers().length > 0) {
           <div class="space-y-2 relative max-h-60 overflow-y-auto pr-1">
@@ -225,15 +225,15 @@
               @if (editDiaperId() === diaper.id) {
                 <!-- Selected diaper with toggle -->
                 <div
-                  class="w-full rounded-xl bg-gradient-to-br from-green-500 to-green-600 border-2 border-green-700 p-4 space-y-3 shadow-lg">
+                  class="w-full rounded-xl bg-white border-2 border-[#3A7BD5] p-4 space-y-3 shadow-sm">
                   <button type="button" (click)="editDiaperId.set(diaper.id)" class="w-full text-left">
                     <div class="flex items-start gap-3">
                       <span class="text-xl">✓</span>
                       <div class="flex-1">
-                        <div class="text-white font-bold text-sm">
+                        <div class="text-slate-800 font-bold text-sm">
                           {{ diaper.brand }} - {{ diaper.size }}
                         </div>
-                        <div class="text-green-100 text-xs mt-1">
+                        <div class="text-slate-600 text-xs mt-1">
                           Stoc disponibil: {{ diaper.stockCount }} scutece
                         </div>
                       </div>
@@ -241,19 +241,19 @@
                   </button>
 
                   <!-- Toggle pentru consum din stoc -->
-                  <div class="flex items-center gap-3 p-3 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                  <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
                     <button type="button" (click)="editConsumedFromStock.set(!editConsumedFromStock())" 
                       [class]="editConsumedFromStock() 
-                        ? 'w-12 h-6 bg-white rounded-full relative transition-all flex-shrink-0'
-                        : 'w-12 h-6 bg-green-300 rounded-full relative transition-all flex-shrink-0'">
+                        ? 'w-12 h-6 bg-[#3A7BD5] rounded-full relative transition-all flex-shrink-0'
+                        : 'w-12 h-6 bg-slate-300 rounded-full relative transition-all flex-shrink-0'">
                       <span [class]="editConsumedFromStock() 
-                        ? 'absolute top-0.5 right-0.5 w-5 h-5 bg-green-600 rounded-full transition-all shadow-sm'
+                        ? 'absolute top-0.5 right-0.5 w-5 h-5 bg-white rounded-full transition-all shadow-sm'
                         : 'absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-all shadow-sm'">
                       </span>
                     </button>
                     <div class="flex-1">
-                      <p class="text-xs font-bold text-white">Scade din stoc</p>
-                      <p class="text-[10px] text-green-100">{{ editConsumedFromStock() ? 'Stocul va scădea cu 1' : 'Nu afectează stocul' }}</p>
+                      <p class="text-xs font-bold text-slate-800">Scade din stoc</p>
+                      <p class="text-[10px] text-slate-600">{{ editConsumedFromStock() ? 'Stocul va scădea cu 1' : 'Nu afectează stocul' }}</p>
                     </div>
                   </div>
                 </div>
@@ -265,14 +265,14 @@
               @if (editDiaperId() !== diaper.id) {
                 <!-- Unselected diaper -->
                 <button type="button" (click)="editDiaperId.set(diaper.id)"
-                  class="w-full px-4 py-3 text-left rounded-xl bg-white border-2 border-slate-200 hover:border-green-400 hover:bg-green-50 transition-all duration-200">
+                  class="w-full px-4 py-3 text-left rounded-xl bg-white border-2 border-slate-200 hover:border-[#3A7BD5] hover:bg-blue-50 transition-all duration-200">
                   <div class="flex items-start gap-3">
                     <span class="text-lg text-slate-400">○</span>
                     <div class="flex-1">
-                      <div class="text-green-700 font-bold text-sm">
+                      <div class="text-slate-800 font-bold text-sm">
                         {{ diaper.brand }} - {{ diaper.size }}
                       </div>
-                      <div class="text-green-600 text-xs mt-1">
+                      <div class="text-slate-600 text-xs mt-1">
                         Stoc: {{ diaper.stockCount }} scutece
                       </div>
                     </div>
@@ -295,7 +295,7 @@
   <app-modal-layout *ngIf="showDeleteConfirm()"
     [title]="'Confirmare ștergere'"
     [icon]="'⚠️'"
-    [theme]="'red'"
+    [theme]="'blue'"
     [showSaveButton]="true"
     [saveLabel]="'Șterge'"
     [closeLabel]="'Anulează'"
@@ -311,7 +311,7 @@
   <app-modal-layout *ngIf="fullScreenChartOpen()"
     [title]="'Grafic Scutece - ' + getPeriodLabel()"
     [icon]="'📊'"
-    [theme]="'amber'"
+    [theme]="'blue'"
     [showSaveButton]="false"
     [closeLabel]="'Închide'"
     (close)="closeFullScreenChart()">
@@ -328,6 +328,6 @@
     backRoute="/" 
     backLabel="Înapoi"
     [showAdd]="false"
-    buttonColor="amber">
+    [buttonColor]="'blue'">
   </app-page-footer>
 </div>

@@ -6,7 +6,7 @@
   icon="🍼">
 </app-header>
 
-<div class="bg-gradient-to-br from-amber-50 to-orange-50/40 min-h-screen pb-24">
+<div class="bg-slate-50 min-h-screen pb-24">
   <div class="max-w-5xl mx-auto px-6 pt-8">
 
     <!-- Formula List -->
@@ -14,24 +14,23 @@
       @if (sortedFormulas().length > 0) {
         @for (item of sortedFormulas(); track item.id) {
           @let status = getFormulaStatus(item);
-          <div class="relative overflow-hidden formula-card" [ngClass]="{
+          <div class="relative overflow-hidden formula-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all" [ngClass]="{
             'card-critical': status === 'critical',
             'card-low': status === 'low',
             'card-ok': status === 'ok'
           }">
-            <div class="absolute inset-0 card-overlay"></div>
             <div class="relative p-6 md:p-7">
               <!-- Header -->
               <div class="flex flex-col md:flex-row md:items-start gap-4 md:gap-6">
                 <div class="flex-1 flex flex-wrap items-start gap-4">
-                  <div class="w-14 h-14 rounded-2xl bg-orange-600 text-white font-black text-lg flex items-center justify-center shadow-lg shadow-orange-200">
+                  <div class="w-14 h-14 rounded-lg bg-slate-800 text-white font-bold text-lg flex items-center justify-center shadow-sm">
                     <span class="text-center leading-none">{{ item.numberOfPackages || 1 }}
-                      <small class="block text-[9px] font-extrabold leading-tight">cutii</small>
+                      <small class="block text-[9px] font-bold leading-tight">cutii</small>
                     </span>
                   </div>
                   <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
-                      <h3 class="text-2xl font-black text-slate-900 tracking-tight">{{ item.brand }} — Var {{ item.variant || '—' }}</h3>
+                      <h3 class="text-2xl font-bold text-slate-900 tracking-tight">{{ item.brand }} — Var {{ item.variant || '—' }}</h3>
                     </div>
                     <p class="text-sm text-slate-500">Cutie {{ item.packageGrams || '—' }}g • {{ item.doseMl }}g/porție</p>
                   </div>
@@ -39,21 +38,21 @@
 
                 <div class="flex flex-col items-end gap-2">
                   <div class="text-right">
-                    <p class="text-4xl font-black text-orange-700 leading-none">{{ Math.max(0, Math.floor(((item.numberOfPackages || 1) * (item.packageGrams || 0)) / (item.doseMl || 1)) - (item.consumedPortions || 0)) }}</p>
-                    <p class="text-xs text-slate-500 font-semibold">Porții rămase</p>
+                    <p class="text-4xl font-bold text-slate-800 leading-none">{{ Math.max(0, Math.floor(((item.numberOfPackages || 1) * (item.packageGrams || 0)) / (item.doseMl || 1)) - (item.consumedPortions || 0)) }}</p>
+                    <p class="text-xs text-slate-600 font-semibold">Porții rămase</p>
                   </div>
                 </div>
               </div>
 
               <!-- Children Badge -->
               <div class="mt-4">
-                <p class="text-xs text-slate-500 font-semibold mb-2">Folosit de</p>
-                <button (click)="openAssignModal(item)" class="w-full flex items-center justify-between gap-3 rounded-2xl bg-orange-600 hover:bg-orange-700 px-5 py-3 shadow-lg shadow-orange-200 transition-all active:scale-[0.98] cursor-pointer">
+                <p class="text-xs text-slate-600 font-semibold mb-2">Folosit de</p>
+                <button (click)="openAssignModal(item)" class="w-full flex items-center justify-between gap-3 rounded-lg bg-slate-800 hover:bg-slate-900 px-5 py-3 shadow-sm transition-all active:scale-[0.98] cursor-pointer">
                   <div class="flex items-center gap-3">
                     <span class="text-2xl">👶</span>
                     <div class="text-left">
-                      <p class="text-xl font-black text-white leading-none">{{ (item.usedBy || []).length }}</p>
-                      <p class="text-[10px] text-orange-100 font-bold uppercase tracking-wide">copii</p>
+                      <p class="text-xl font-bold text-white leading-none">{{ (item.usedBy || []).length }}</p>
+                      <p class="text-[10px] text-slate-300 font-bold uppercase tracking-wide">copii</p>
                     </div>
                   </div>
                   <span class="text-white opacity-70">▾</span>
@@ -61,11 +60,11 @@
               </div>
 
               @if (isHalfBoxOrLess(item)) {
-                <div class="mt-4 flex items-start gap-3 p-4 bg-amber-50/80 border-2 border-amber-200 rounded-2xl">
+                <div class="mt-4 flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-lg">
                   <span class="text-2xl">🛒</span>
                   <div>
-                    <p class="text-sm font-bold text-amber-800">Mai ai ~jumătate de cutie</p>
-                    <p class="text-xs text-amber-700">Comandă din timp ca să nu rămâi fără stoc</p>
+                    <p class="text-sm font-bold text-slate-700">Mai ai ~jumătate de cutie</p>
+                    <p class="text-xs text-slate-600">Comandă din timp ca să nu rămâi fără stoc</p>
                   </div>
                 </div>
               }
@@ -99,21 +98,21 @@
 
               <!-- Quick Actions -->
               <div class="mt-6 space-y-3">
-                <button (click)="addPackage(item.id)" class="w-full flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-emerald-50 border-2 border-emerald-200 text-emerald-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+                <button (click)="addPackage(item.id)" class="w-full flex items-center justify-center gap-2 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 hover:border-[#3A7BD5] text-slate-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
                   <span class="text-lg">➕</span>
                   <span>Adaugă 1 cutie</span>
                 </button>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <a [href]="getAffiliateLink(item)" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-200 text-amber-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+                  <a [href]="getAffiliateLink(item)" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 hover:border-[#3A7BD5] text-slate-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
                     <span class="text-lg">🛒</span>
                     <span>Cumpără</span>
                   </a>
-                  <button (click)="toggleForm(item)" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+                  <button (click)="toggleForm(item)" class="flex items-center justify-center gap-2 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 hover:border-[#3A7BD5] text-slate-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
                     <span class="text-lg">✏️</span>
                     <span>Editează</span>
                   </button>
-                  <button (click)="showDeleteConfirm(item.id)" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-red-50 border-2 border-red-200 text-red-600 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+                  <button (click)="showDeleteConfirm(item.id)" class="flex items-center justify-center gap-2 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 hover:border-[#3A7BD5] text-slate-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
                     <span class="text-lg">🗑️</span>
                     <span>Șterge</span>
                   </button>
@@ -123,12 +122,12 @@
           </div>
         }
       } @else {
-        <div class="card text-center text-slate-500">
-          <div class="w-24 h-24 bg-gradient-to-br from-orange-100 to-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <div class="text-center text-slate-500 bg-white rounded-xl border border-slate-200 p-8">
+          <div class="w-24 h-24 bg-white border border-slate-200 rounded-lg flex items-center justify-center mx-auto mb-4 shadow-sm">
             <span class="text-4xl">🍼</span>
           </div>
-          <p class="font-bold">Nu ai adăugat lapte praf încă</p>
-          <p class="text-sm mt-1">Apasă pe butonul din dreapta jos pentru a adăuga primele cutii de lapte praf</p>
+          <p class="font-bold text-slate-800">Nu ai adăugat lapte praf încă</p>
+          <p class="text-sm mt-1 text-slate-600">Apasă pe butonul din dreapta jos pentru a adăuga primele cutii de lapte praf</p>
         </div>
       }
     </div>
@@ -139,7 +138,7 @@
     backRoute="/"
     backLabel="Înapoi"
     addLabel="Lapte praf"
-    buttonColor="orange"
+    buttonColor="blue"
     (add)="toggleForm()">
   </app-page-footer>
 
@@ -148,7 +147,7 @@
     <app-modal-layout
       [title]="(editingId() ? 'Editează' : 'Adaugă') + ' lot'"
       [icon]="'🍼'"
-      [theme]="'orange'"
+      [theme]="'blue'"
       [closeLabel]="'Închide'"
       [saveLabel]="'Salvează'"
       [isSaveDisabled]="!isFormValid()"
@@ -159,39 +158,39 @@
           @if (!editingId()) {
             <!-- Add Mode: Show all fields -->
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume lapte <span class="text-red-600">*</span></label>
+              <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Nume lapte <span class="text-red-600">*</span></label>
               <input 
                 [ngModel]="form().brand"
                 (ngModelChange)="updateForm('brand', $event)"
                 type="text" 
                 placeholder="Ex: Aptamil"
-                class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+                class="w-full bg-white border border-slate-200 rounded-lg p-4 text-slate-700 font-bold focus:ring-2 focus:ring-slate-400 focus:border-slate-400 outline-none transition">
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Variantă (1-4) <span class="text-red-600">*</span></label>
+              <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-3">Variantă (1-4) <span class="text-red-600">*</span></label>
               <div class="grid grid-cols-4 gap-2">
                 <button *ngFor="let v of ['1','2','3','4']"
                         (click)="updateForm('variant', v)"
-                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().variant === v ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                        [class]="'py-3 rounded-lg font-bold text-sm transition-all ' + (form().variant === v ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300')">
                   {{ v }}
                 </button>
               </div>
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Gramaj cutie <span class="text-red-600">*</span></label>
+              <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-3">Gramaj cutie <span class="text-red-600">*</span></label>
               <div class="grid grid-cols-3 gap-2 mb-3">
                 <button (click)="updateForm('packageOption', '400')"
-                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().packageOption === '400' ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                        [class]="'py-3 rounded-lg font-bold text-sm transition-all ' + (form().packageOption === '400' ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300')">
                   400 g
                 </button>
                 <button (click)="updateForm('packageOption', '800')"
-                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().packageOption === '800' ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                        [class]="'py-3 rounded-lg font-bold text-sm transition-all ' + (form().packageOption === '800' ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300')">
                   800 g
                 </button>
                 <button (click)="updateForm('packageOption', 'other')"
-                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().packageOption === 'other' ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                        [class]="'py-3 rounded-lg font-bold text-sm transition-all ' + (form().packageOption === 'other' ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300')">
                   Alt gramaj
                 </button>
               </div>
@@ -201,82 +200,82 @@
                        (ngModelChange)="updateForm('otherGrams', $event)"
                        placeholder="Ex: 900"
                     appSelectOnFocus
-                       class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+                       class="w-full bg-white border border-slate-200 rounded-lg p-4 text-slate-700 font-bold focus:ring-2 focus:ring-slate-400 focus:border-slate-400 outline-none transition">
               }
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Gramaj per porție (g) <span class="text-red-600">*</span></label>
+              <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Gramaj per porție (g) <span class="text-red-600">*</span></label>
               <input type="number" 
                      [ngModel]="form().doseMl"
                      (ngModelChange)="updateForm('doseMl', $event)"
                      (focus)="form().doseMl === '5' && updateForm('doseMl', '')"
                      placeholder="Ex: 5"
                 appSelectOnFocus
-                     class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+                     class="w-full bg-white border border-slate-200 rounded-lg p-4 text-slate-700 font-bold focus:ring-2 focus:ring-slate-400 focus:border-slate-400 outline-none transition">
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Țintă mese zilnică <span class="text-red-600">*</span></label>
+              <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Țintă mese zilnică <span class="text-red-600">*</span></label>
               <input type="number" 
                      [ngModel]="form().avgDailyUsage"
                      (ngModelChange)="updateForm('avgDailyUsage', $event)"
                      placeholder="Ex: 6"
                 appSelectOnFocus
-                     class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
-              <div class="mt-3 p-3 bg-orange-50 border-2 border-orange-100 rounded-lg">
-                <p class="text-xs font-bold text-orange-700 mb-1">📊 Estimare cutie:</p>
-                <p class="text-sm text-orange-700">• {{ calculatedPortions }} porții (măsuri) pe cutie</p>
-                <p class="text-xs text-orange-600 mt-1">≈ {{ Math.floor(calculatedPortions / 3.5) }}-{{ Math.floor(calculatedPortions / 3) }} biberoane dacă folosești 3-4 măsuri/masă</p>
+                     class="w-full bg-white border border-slate-200 rounded-lg p-4 text-slate-700 font-bold focus:ring-2 focus:ring-slate-400 focus:border-slate-400 outline-none transition">
+              <div class="mt-3 p-3 bg-white border border-slate-200 rounded-lg">
+                <p class="text-xs font-bold text-slate-700 mb-1">📊 Estimare cutie:</p>
+                <p class="text-sm text-slate-700">• {{ calculatedPortions }} porții (măsuri) pe cutie</p>
+                <p class="text-xs text-slate-600 mt-1">≈ {{ Math.floor(calculatedPortions / 3.5) }}-{{ Math.floor(calculatedPortions / 3) }} biberoane dacă folosești 3-4 măsuri/masă</p>
               </div>
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Note (opțional)</label>
+              <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Note (opțional)</label>
               <textarea 
                 [ngModel]="form().notes"
                 (ngModelChange)="updateForm('notes', $event)"
                 placeholder="Ex: lot, expirare, preferințe"
-                class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition resize-none"
+                class="w-full bg-white border border-slate-200 rounded-lg p-4 text-slate-700 font-bold focus:ring-2 focus:ring-slate-400 focus:border-slate-400 outline-none transition resize-none"
                 rows="2"></textarea>
             </div>
           } @else {
             <!-- Edit Mode: Allow editing name, variant, and numberOfPackages -->
-            <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 mb-4">
-              <p class="text-sm font-bold text-blue-700 mb-2">ℹ️ Gramaj cutie (nu se poate modifica)</p>
-              <p class="text-xs text-blue-600">{{ form().packageOption === 'other' ? form().otherGrams : form().packageOption }}g/cutie • {{ form().doseMl }}g/porție</p>
+            <div class="bg-white border border-slate-200 rounded-lg p-4 mb-4">
+              <p class="text-sm font-bold text-slate-700 mb-2">ℹ️ Gramaj cutie (nu se poate modifica)</p>
+              <p class="text-xs text-slate-600">{{ form().packageOption === 'other' ? form().otherGrams : form().packageOption }}g/cutie • {{ form().doseMl }}g/porție</p>
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume lapte <span class="text-red-600">*</span></label>
+              <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Nume lapte <span class="text-red-600">*</span></label>
               <input 
                 [ngModel]="form().brand"
                 (ngModelChange)="updateForm('brand', $event)"
                 type="text" 
                 placeholder="Ex: Aptamil"
-                class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+                class="w-full bg-white border border-slate-200 rounded-lg p-4 text-slate-700 font-bold focus:ring-2 focus:ring-slate-400 focus:border-slate-400 outline-none transition">
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Variantă (1-4) <span class="text-red-600">*</span></label>
+              <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-3">Variantă (1-4) <span class="text-red-600">*</span></label>
               <div class="grid grid-cols-4 gap-2">
                 <button *ngFor="let v of ['1','2','3','4']"
                         (click)="updateForm('variant', v)"
-                        [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + (form().variant === v ? 'bg-orange-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                        [class]="'py-3 rounded-lg font-bold text-sm transition-all ' + (form().variant === v ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300')">
                   {{ v }}
                 </button>
               </div>
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Număr cutii <span class="text-red-600">*</span></label>
+              <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-2">Număr cutii <span class="text-red-600">*</span></label>
               <input type="number" 
                      [ngModel]="form().numberOfPackages"
                      (ngModelChange)="updateForm('numberOfPackages', $event)"
                      placeholder="Ex: 2"
                      min="1"
-                     class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
-              <p class="text-xs text-slate-500 mt-2">Modifică numărul de cutii pentru a actualiza stocul disponibil.</p>
+                     class="w-full bg-white border border-slate-200 rounded-lg p-4 text-slate-700 font-bold focus:ring-2 focus:ring-slate-400 focus:border-slate-400 outline-none transition">
+              <p class="text-xs text-slate-600 mt-2">Modifică numărul de cutii pentru a actualiza stocul disponibil.</p>
             </div>
           }
       </div>
@@ -302,21 +301,21 @@
           </p>
           <div class="space-y-2">
             @for (child of children(); track child.id) {
-              <label class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl cursor-pointer hover:bg-slate-100 transition-colors">
+              <label class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
                 <input 
                   type="checkbox"
                   [checked]="assignSelection().includes(child.id!)"
                   (change)="toggleAssignChild(child.id!)"
-                  class="w-5 h-5 text-orange-600 rounded border-2 border-slate-300 focus:ring-2 focus:ring-orange-500">
+                  class="w-5 h-5 text-slate-600 rounded border-2 border-slate-300 focus:ring-2 focus:ring-slate-400">
                 <div class="flex-1">
                   <p class="font-bold text-slate-700">{{ child.name }}</p>
-                  <p class="text-xs text-slate-500">{{ child.birthDate | date:'MMM yyyy' }}</p>
+                  <p class="text-xs text-slate-600">{{ child.birthDate | date:'MMM yyyy' }}</p>
                 </div>
               </label>
             }
           </div>
         } @else {
-          <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-6 text-center">
+          <div class="bg-white border border-slate-200 rounded-lg p-6 text-center">
             <p class="text-sm text-slate-600">Nu ai adăugat încă copii în aplicație.</p>
           </div>
         }
@@ -329,7 +328,7 @@
     <app-modal-layout
       [title]="'Confirmă ștergerea'"
       [icon]="'⚠️'"
-      [theme]="'red'"
+      [theme]="'blue'"
       [closeLabel]="'Anulează'"
       [saveLabel]="'Șterge'"
       [isSaveDisabled]="false"
@@ -340,9 +339,9 @@
         <p class="text-sm text-slate-700">
           Ești sigur că vrei să ștergi acest lot de lapte praf?
         </p>
-        <div class="bg-red-50 border-2 border-red-200 rounded-xl p-4">
-          <p class="text-sm font-bold text-red-700">⚠️ Atenție</p>
-          <p class="text-xs text-red-600 mt-1">Această acțiune nu poate fi anulată. Toate datele despre acest lot vor fi șterse permanent.</p>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+          <p class="text-sm font-bold text-slate-700">⚠️ Atenție</p>
+          <p class="text-xs text-slate-600 mt-1">Această acțiune nu poate fi anulată. Toate datele despre acest lot vor fi șterse permanent.</p>
         </div>
       </div>
     </app-modal-layout>

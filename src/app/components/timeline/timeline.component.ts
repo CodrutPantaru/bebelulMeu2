@@ -101,6 +101,33 @@ export class TimelineComponent implements OnInit {
     return sorted;
   });
 
+  // Next upcoming vaccine (always shows the first undone, regardless of filter)
+  nextUpcomingVaccine = computed(() => {
+    const timeline = this.vaccineService.personalizedTimeline();
+    const activeChildId = this.storage.activeChildId();
+    if (!activeChildId) return null;
+    
+    const optionalVaccines = this.vaccineService.getOptionalVaccinesSignal();
+    const allVaccines = [...timeline, ...optionalVaccines];
+    
+    const doneList = this.doneMap()[activeChildId] || [];
+    const now = new Date();
+
+    const allWithStatus = allVaccines.map(v => {
+      const daysUntil = Math.floor((v.dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+      return {
+        ...v,
+        isDone: doneList.includes(v.id),
+        isUpcoming: !doneList.includes(v.id) && daysUntil >= 0 && daysUntil <= 30,
+        daysUntil: daysUntil
+      };
+    });
+
+    // Sort by due date and return first undone
+    const sorted = allWithStatus.sort((a, b) => a.dueDate.getTime() - b.dueDate.getTime());
+    return sorted.find(v => !v.isDone) || null;
+  });
+
   get activeChild() {
     return this.storage.getActiveChild();
   }

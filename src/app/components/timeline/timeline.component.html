@@ -6,213 +6,206 @@
   icon="💉">
 </app-header>
 
-<div class="min-h-screen bg-gradient-to-b from-slate-50 to-blue-50/30 pb-32 font-sans relative overflow-x-hidden">
+<div class="min-h-screen bg-[#F8FAFC] pb-32 font-sans relative overflow-x-hidden">
   
-  <section class="px-6 mb-6">
-    <div class="bg-white/90 backdrop-blur-xl p-6 rounded-3xl shadow-lg shadow-slate-200/50 border border-slate-100">
-      <div class="flex justify-between items-center mb-4">
-        <div>
-          <p class="text-xs uppercase tracking-[0.12em] font-black text-slate-400">Grad de protecție</p>
-          <p class="text-2xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            {{ progressPercent() | number:'1.0-0' }}%
-          </p>
-        </div>
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-purple-600 text-white flex items-center justify-center text-2xl shadow-lg">
-          💪
-        </div>
-      </div>
-      <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden shadow-inner relative">
-        <div class="h-full bg-gradient-to-r from-blue-500 via-blue-600 to-purple-600 transition-all duration-700 ease-out shadow-lg relative"
-             [style.width.%]="progressPercent()">
-          <div class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"></div>
+  <!-- Next Vaccine Card -->
+  <section class="px-4 pt-6 mb-8">
+    @if (nextUpcomingVaccine(); as next) {
+      <div class="bg-gradient-to-br from-blue-100 to-blue-50 border-2 border-[#3A7BD5] rounded-2xl p-6 shadow-md">
+        <div class="flex gap-4 items-start">
+          <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-sm border border-blue-100">
+            💉
+          </div>
+          <div class="flex-1">
+            <p class="text-[11px] font-semibold text-[#3A7BD5] uppercase tracking-wide mb-1">Următorul vaccin</p>
+            <h2 class="text-lg font-bold text-slate-800 mb-2">{{ next.name }}</h2>
+            <p class="text-sm text-slate-600">{{ next.dueDate | date:'d MMMM yyyy' }}</p>
+          </div>
         </div>
       </div>
-    </div>
+    } @else {
+      <div class="bg-gradient-to-br from-emerald-100 to-emerald-50 border-2 border-emerald-500 rounded-2xl p-6 shadow-md">
+        <div class="flex gap-4 items-start">
+          <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-sm border border-emerald-100">
+            🎉
+          </div>
+          <div class="flex-1">
+            <p class="text-[11px] font-semibold text-emerald-600 uppercase tracking-wide mb-1">Felicitări!</p>
+            <h2 class="text-lg font-bold text-slate-800 mb-2">Toate vaccinurile sunt efectuate</h2>
+            <p class="text-sm text-slate-600">Copilul tău are protecție completă 💪</p>
+          </div>
+        </div>
+      </div>
+    }
   </section>
 
-  <nav class="px-6 flex gap-3 mb-8 sticky top-20 z-30 bg-gradient-to-b from-slate-50/95 to-blue-50/70 backdrop-blur-sm py-3 shadow-sm border-b border-white/60">
+  <!-- Filter Tabs -->
+  <nav class="px-4 flex gap-2 mb-6 sticky top-20 z-30 bg-[#F8FAFC]/95 backdrop-blur-sm py-3">
     @for (f of ['toate', 'viitoare', 'efectuate']; track f) {
       <button (click)="currentFilter.set(f)"
-              [class]="'flex-1 py-4 rounded-3xl text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300 ' + 
-                       (currentFilter() === f ? 'bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-2xl shadow-slate-400/30 scale-105' : 'bg-white/90 backdrop-blur-md text-slate-400 shadow-lg shadow-slate-200/50 border border-slate-200/50 hover:scale-102')">
+              [class]="'flex-1 py-2 px-3 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-all ' + 
+                       (currentFilter() === f ? 'bg-[#3A7BD5] text-white shadow-md' : 'bg-white text-slate-600 border border-slate-200 hover:border-[#3A7BD5]')">
         {{ f }}
       </button>
     }
   </nav>
 
-  <main class="px-6 relative">
-    <div class="absolute left-11 top-2 bottom-4 w-1 bg-gradient-to-b from-blue-200 via-purple-200 to-transparent rounded-full"></div>
-
-    <div class="space-y-8 relative">
+  <!-- Vaccines List -->
+  <main class="px-4 pb-20">
+    <div class="space-y-3">
       @for (item of displayList(); track item.id) {
-        <div [class]="'flex gap-5 group animate-in slide-in-from-bottom-5 duration-500 ' + 
-                      (item.isUpcoming && !item.isDone ? 'relative' : '')" 
-             [style.animation-delay]="$index * 50 + 'ms'">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition-all">
           
-          @if (item.isUpcoming && !item.isDone) {
-            <div class="absolute -inset-2 bg-gradient-to-r from-orange-400 to-red-500 rounded-[2.5rem] opacity-10 blur-lg"></div>
-          }
-          
-          <div class="relative z-10 flex flex-col items-center pt-1">
-            <div [class]="'w-14 h-14 rounded-2xl flex items-center justify-center border-4 border-white transition-all duration-500 shadow-lg relative ' + 
-                 (item.isDone ? 'bg-gradient-to-br from-green-400 to-green-600 shadow-green-200 scale-110 rotate-6' : 
-                  item.isUpcoming ? 'bg-gradient-to-br from-orange-400 to-red-500 shadow-orange-300' : 
-                  'bg-gradient-to-br from-white to-slate-50 shadow-slate-200 border-slate-200')">
+          <div class="flex gap-4 items-start">
+            <!-- Icon -->
+            <div [class]="'w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-xl ' + 
+                          (item.isDone ? 'bg-emerald-100 text-emerald-600' : 'bg-blue-100 text-[#3A7BD5]')">
               @if (item.isDone) {
-                <span class="text-white text-2xl font-bold animate-in zoom-in duration-300">✓</span>
-              } @else if (item.isUpcoming) {
-                <span class="text-white text-2xl">⚠️</span>
+                ✓
               } @else {
-                <div class="text-center">
-                  <div class="text-slate-600 text-sm font-black">{{ item.ageInMonths }}</div>
-                  <div class="text-[8px] text-slate-400 font-bold -mt-0.5">luni</div>
-                </div>
+                📅
               }
             </div>
-          </div>
 
-          <div [class]="'flex-1 p-6 rounded-[2rem] shadow-xl border relative transition-all hover:shadow-2xl group-hover:scale-[1.02] ' + 
-                       (item.isUpcoming && !item.isDone ? 'bg-gradient-to-br from-orange-50 via-orange-100/30 to-red-50 border-orange-200 shadow-orange-200/50' : 
-                        'bg-white shadow-slate-200/50 border-slate-100')">
-            
-            <div class="absolute -top-4 -right-3 flex gap-2 z-10">
+            <!-- Content -->
+            <div class="flex-1 min-w-0 cursor-pointer" (click)="selectedVaccine.set(item)">
+              <h3 class="font-bold text-slate-800 text-sm leading-tight">{{ item.name }}</h3>
               @if (item.isOptional) {
-                <button (click)="deleteOptionalVaccine(item.id, $event)"
-                        class="w-11 h-11 rounded-2xl flex items-center justify-center border-4 border-white shadow-lg active:scale-90 transition-all bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-purple-200">
-                  <span class="text-lg">🗑️</span>
-                </button>
+                <p class="text-[10px] text-slate-500 mt-1">⭐ Opțional</p>
               }
-              @if (item.isUpcoming && !item.isDone) {
-                <div class="px-5 py-2.5 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg shadow-orange-300/50 border-4 border-white">
-                  🔥 {{ item.daysUntil }} zile
-                </div>
-              }
-              @if (!item.isDone) {
-                <button (click)="scheduleReminder(item, $event)" 
-                        [class]="'w-11 h-11 rounded-2xl flex items-center justify-center border-4 border-white shadow-lg active:scale-90 transition-all ' + 
-                                 (item.isUpcoming && !item.isDone ? 'bg-gradient-to-br from-red-500 to-red-600 text-white shadow-red-200' : 
-                                  'bg-gradient-to-br from-orange-400 to-orange-500 text-white shadow-orange-200 hover:from-orange-500 hover:to-orange-600')">
-                  <span class="text-lg">🔔</span>
-                </button>
-              }
-            </div>
-
-            <div class="mb-4 cursor-pointer active:scale-[0.98] transition-all" (click)="selectedVaccine.set(item)">
-              <div class="flex justify-center items-start mb-3 gap-2">
-                @if (item.isOptional) {
-                  <span class="text-[9px] font-black px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 shadow-sm">
-                    ⭐ OPȚIONAL
-                  </span>
-                }
-                <span [class]="'text-[11px] font-black px-3 py-1.5 rounded-xl border shadow-sm ' + 
-                              (item.isUpcoming && !item.isDone ? 'text-orange-700 bg-orange-50 border-orange-200' : 
-                               'text-blue-600 bg-gradient-to-r from-blue-50 to-purple-50 border-blue-100/50')">
-                  📅 {{ item.dueDate | date:'dd MMMM yyyy' }}
-                </span>
-              </div>
-              <h3 [class]="'font-black text-lg leading-tight mb-2 ' + 
-                          (item.isUpcoming && !item.isDone ? 'text-red-800' : 'text-slate-800')">
-                {{ item.name }}
-              </h3>
-              <p class="text-xs text-slate-500 font-semibold leading-relaxed">🛡️ {{ item.diseases }}</p>
-            </div>
-
-            <div class="flex items-center justify-between pt-4 border-t-2 border-slate-50">
-              <span [class]="'text-[10px] font-black tracking-[0.1em] px-4 py-2 rounded-xl shadow-sm ' + 
-                            (item.isDone ? 'text-green-600 bg-green-50' : 
-                             item.isUpcoming ? 'text-white bg-gradient-to-r from-orange-600 to-red-600 shadow-orange-300' : 
-                             'text-slate-400 bg-slate-50')">
-                {{ item.isDone ? '✓ EFECTUAT' : item.isUpcoming ? '⚡ URGENT' : '⏳ PROGRAMEAZĂ' }}
-              </span>
-              <button (click)="toggleDone(item.id, $event)"
-                      [class]="'w-12 h-12 rounded-2xl border-3 flex items-center justify-center transition-all active:scale-90 shadow-md ' + 
-                               (item.isDone ? 'bg-gradient-to-br from-green-400 to-green-600 border-green-500 shadow-green-200' : 'bg-white border-slate-300 hover:border-slate-400 hover:shadow-lg shadow-slate-200')">
-                @if (item.isDone) { 
-                  <span class="text-white text-lg font-bold">✓</span> 
+              <p class="text-[11px] text-slate-600 mt-2">
+                @if (item.isDone) {
+                  ✓ Efectuat - {{ item.dueDate | date:'d MMM yyyy' }}
                 } @else {
-                  <div class="w-6 h-6 rounded-lg border-2 border-slate-300 group-hover:border-slate-400 transition-all"></div>
+                  {{ item.dueDate | date:'d MMMM yyyy' }}
+                }
+              </p>
+            </div>
+
+            <!-- Status Badge + Actions -->
+            <div class="flex flex-col gap-2 items-end flex-shrink-0">
+              <!-- Status Badge -->
+              <span [class]="'text-[10px] font-bold px-2 py-1 rounded-lg ' + 
+                            (item.isDone ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-[#3A7BD5]')">
+                {{ item.isDone ? '✓ EFECTUAT' : '⏳ PROGRAMAT' }}
+              </span>
+
+              <!-- Mark Done Button -->
+              <button (click)="toggleDone(item.id, $event)"
+                      [class]="'w-10 h-10 rounded-lg border-2 flex items-center justify-center transition-all active:scale-90 ' + 
+                               (item.isDone ? 'bg-emerald-100 border-emerald-500 text-emerald-600' : 'bg-white border-slate-200 hover:border-[#3A7BD5] text-slate-400')">
+                @if (item.isDone) {
+                  ✓
+                } @else {
+                  ◯
                 }
               </button>
+
+              <!-- Reminder Button -->
+              @if (!item.isDone) {
+                <button (click)="scheduleReminder(item, $event)" 
+                        class="p-2 bg-blue-50 text-[#3A7BD5] rounded-lg hover:bg-blue-100 transition-all text-sm"
+                        [title]="'Adaugă reminder'">
+                  🔔
+                </button>
+              }
+
+              <!-- Delete Button -->
+              @if (item.isOptional) {
+                <button (click)="deleteOptionalVaccine(item.id, $event)"
+                        class="p-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-all text-sm"
+                        [title]="'Șterge vaccin'">
+                  🗑️
+                </button>
+              }
             </div>
           </div>
         </div>
       } @empty {
-        <div class="flex flex-col items-center justify-center py-24 text-center">
-          <div class="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-[2rem] flex items-center justify-center mb-6 shadow-xl shadow-blue-100">
-            <span class="text-5xl">✨</span>
-          </div>
-          <p class="text-slate-600 font-bold text-lg">Niciun vaccin în această listă</p>
-          <p class="text-slate-400 text-sm mt-2">Încearcă alt filtru</p>
+        <div class="flex flex-col items-center justify-center py-20 text-center">
+          <span class="text-4xl mb-4">✨</span>
+          <p class="text-slate-600 font-semibold">Niciun vaccin în această listă</p>
         </div>
       }
     </div>
   </main>
 
+  <!-- Vaccine Detail Modal -->
   @if (selectedVaccine(); as v) {
-    <div class="fixed inset-0 z-[100] flex items-end justify-center bg-slate-900/60 backdrop-blur-sm transition-all">
+    <div class="fixed inset-0 z-[100] flex items-end justify-center bg-slate-900/60 backdrop-blur-sm"
+         (click)="selectedVaccine.set(null)">
       
-      <div class="bg-white w-full max-w-md rounded-t-[3.5rem] p-8 shadow-2xl popup-container transform transition-transform"
-           [style.transform]="'translateY(' + popupOffset() + 'px)'"
-           (mousedown)="onDragStart($event)"
-           (touchstart)="onDragStart($event)"
+      <div class="bg-white w-full max-w-md rounded-t-3xl p-6 shadow-2xl"
            (click)="$event.stopPropagation()">
         
-        <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8 cursor-grab active:cursor-grabbing"></div>
-
         <div class="flex justify-between items-start mb-6">
-          <div class="pr-8">
-            <h3 class="text-2xl font-black text-slate-800 leading-tight">{{ v.name }}</h3>
-            <p class="text-blue-500 font-bold text-xs mt-1 uppercase tracking-widest italic">{{ v.diseases }}</p>
+          <div>
+            <h3 class="text-xl font-bold text-slate-800">{{ v.name }}</h3>
+            <p class="text-sm text-slate-600 mt-2">{{ v.diseases }}</p>
           </div>
-          <button (click)="selectedVaccine.set(null)" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-400">✕</button>
+          <button (click)="selectedVaccine.set(null)" class="text-slate-400 hover:text-slate-600">✕</button>
         </div>
 
-        <div class="space-y-6">
-          <div class="grid grid-cols-2 gap-4">
-            <div class="bg-slate-50 p-4 rounded-3xl">
-              <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">📍 Locație</span>
-              <p class="text-slate-700 text-xs font-bold">{{ v.location }}</p>
-            </div>
-            <div class="bg-slate-50 p-4 rounded-3xl">
-              <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">💉 Tip</span>
-              <p class="text-slate-700 text-xs font-bold">{{ v.administration.split(' ')[0] }}</p>
-            </div>
+        <div class="space-y-4">
+          <!-- Location and Administration Grid -->
+          <div class="grid grid-cols-2 gap-3">
+            @if (v.location) {
+              <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                <p class="text-xs text-slate-500 font-semibold uppercase mb-1">📍 Locație</p>
+                <p class="text-sm text-slate-700 font-medium">{{ v.location }}</p>
+              </div>
+            }
+            @if (v.administration) {
+              <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                <p class="text-xs text-slate-500 font-semibold uppercase mb-1">💉 Tip</p>
+                <p class="text-sm text-slate-700 font-medium">{{ v.administration.split(' ')[0] }}</p>
+              </div>
+            }
           </div>
 
-          <div class="bg-blue-50/40 p-5 rounded-[2rem] border border-blue-50">
-            <p class="text-[9px] text-blue-400 font-black uppercase tracking-widest mb-2 px-1">Procedură de administrare</p>
-            <p class="text-slate-700 text-xs leading-relaxed font-medium italic">"{{ v.administration }}"</p>
-          </div>
+          <!-- Administration Procedure -->
+          @if (v.administration) {
+            <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+              <p class="text-xs text-slate-500 font-semibold uppercase mb-2">Procedură de administrare</p>
+              <p class="text-sm text-slate-700 italic">"{{ v.administration }}"</p>
+            </div>
+          }
 
-          <div>
-            <div class="flex justify-between items-end mb-3 px-1">
-              <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Disconfort estimat</span>
-              <span class="text-sm font-black text-slate-800">{{ v.painLevel }}/10</span>
+          <!-- Pain Level -->
+          @if (v.painLevel) {
+            <div>
+              <div class="flex justify-between items-end mb-2">
+                <p class="text-xs text-slate-500 font-semibold uppercase">Disconfort estimat</p>
+                <p class="text-sm font-bold text-slate-800">{{ v.painLevel }}/10</p>
+              </div>
+              <div class="flex gap-1">
+                @for (step of [1,2,3,4,5,6,7,8,9,10]; track step) {
+                  <div [class]="'flex-1 h-2 rounded-full transition-all ' + 
+                       (step <= v.painLevel ? (v.painLevel <= 3 ? 'bg-green-400' : v.painLevel <= 6 ? 'bg-yellow-400' : 'bg-red-400') : 'bg-slate-200')">
+                  </div>
+                }
+              </div>
             </div>
-            <div class="flex gap-1.5 h-2.5">
-              @for (step of [1,2,3,4,5,6,7,8,9,10]; track step) {
-                <div [class]="'flex-1 rounded-full transition-all duration-700 ' + 
-                     (step <= v.painLevel ? (v.painLevel <= 3 ? 'bg-green-400' : v.painLevel <= 6 ? 'bg-yellow-400' : 'bg-red-400') : 'bg-slate-100')">
-                </div>
-              }
-            </div>
-          </div>
+          }
 
-          <div>
-            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-3 px-1">Reacții posibile</span>
-            <div class="flex flex-wrap gap-2">
-              @for (effect of v.sideEffects; track effect) {
-                <span class="px-4 py-2 bg-red-50 text-red-600 text-[10px] font-black rounded-2xl border border-red-100/30 shadow-sm shadow-red-50">
-                  {{ effect }}
-                </span>
-              }
+          <!-- Side Effects -->
+          @if (v.sideEffects && v.sideEffects.length > 0) {
+            <div>
+              <p class="text-xs text-slate-500 font-semibold uppercase mb-3">Reacții posibile</p>
+              <div class="flex flex-wrap gap-2">
+                @for (effect of v.sideEffects; track effect) {
+                  <span class="px-3 py-1 bg-red-50 text-red-600 text-xs font-semibold rounded-lg border border-red-100">
+                    {{ effect }}
+                  </span>
+                }
+              </div>
             </div>
-          </div>
+          }
         </div>
 
         <button (click)="selectedVaccine.set(null)" 
-                class="w-full mt-10 py-5 bg-slate-900 text-white rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-slate-200 active:scale-95 transition-all">
-          Am Înțeles
+                class="w-full mt-6 py-3 bg-[#3A7BD5] text-white rounded-xl font-bold text-sm transition-all active:scale-95">
+          Închide
         </button>
       </div>
     </div>
@@ -221,126 +214,55 @@
   <!-- Add Vaccine Modal -->
   @if (modal.modalState().addVaccine) {
     <app-modal-layout
-      title="Vaccin Opțional"
+      title="Adaugă vaccin"
       [icon]="'💉'"
-      [theme]="'purple'"
-      [closeLabel]="'Închide'"
+      [theme]="'blue'"
+      [closeLabel]="'Anulează'"
       [saveLabel]="'Salvează'"
       [isSaveDisabled]="!isVaccineFormValid()"
       (save)="addOptionalVaccine()"
       (close)="modal.toggleAddVaccine()">
       
-      <div content class="space-y-5">
+      <div content class="space-y-4">
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume vaccin <span class="text-red-600">*</span></label>
+          <label class="text-xs font-bold uppercase tracking-widest text-slate-600 block mb-2">Nume vaccin *</label>
           <input 
-            [(ngModel)]="newVaccineName"
+            [value]="newVaccineName()"
+            (input)="newVaccineName.set($any($event.target).value)"
             type="text" 
-            placeholder="Ex: Rotavirus, Varicelă"
-            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+            placeholder="Ex: Rotavirus"
+            class="w-full px-3 py-2 bg-white border-2 border-slate-200 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3A7BD5] focus:border-[#3A7BD5]">
         </div>
 
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Data programării <span class="text-red-600">*</span></label>
+          <label class="text-xs font-bold uppercase tracking-widest text-slate-600 block mb-2">Data *</label>
           <input 
-            [(ngModel)]="newVaccineDate"
+            [value]="newVaccineDate()"
+            (input)="newVaccineDate.set($any($event.target).value)"
             type="date" 
             lang="ro" 
-            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+            class="w-full px-3 py-2 bg-white border-2 border-slate-200 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3A7BD5] focus:border-[#3A7BD5]">
         </div>
 
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Protejează împotriva (opțional)</label>
+          <label class="text-xs font-bold uppercase tracking-widest text-slate-600 block mb-2">Protejează împotriva</label>
           <input 
-            [(ngModel)]="newVaccineDiseases"
+            [value]="newVaccineDiseases()"
+            (input)="newVaccineDiseases.set($any($event.target).value)"
             type="text" 
             placeholder="Ex: Gastroenterită"
-            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
-        </div>
-
-        <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Locație</label>
-          <select 
-            [(ngModel)]="newVaccineLocation"
-            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
-            <option value="Medic familie">Medic familie</option>
-            <option value="Clinică privată">Clinică privată</option>
-            <option value="Spital">Spital</option>
-            <option value="Cabinet pediatrie">Cabinet pediatrie</option>
-          </select>
+            class="w-full px-3 py-2 bg-white border-2 border-slate-200 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3A7BD5] focus:border-[#3A7BD5]">
         </div>
       </div>
     </app-modal-layout>
-  }
-
-  <!-- Calendar Confirmation Modal -->
-  @if (showCalendarConfirm()) {
-    <div class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
-         (click)="showCalendarConfirm.set(false)">
-      
-      <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300"
-           (click)="$event.stopPropagation()">
-        
-        <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-          <span class="text-4xl">🔔</span>
-        </div>
-
-        <h3 class="text-xl font-black text-slate-800 text-center mb-3">Adaugă în Calendar?</h3>
-        <p class="text-sm text-slate-500 text-center mb-8 leading-relaxed">
-          Vei fi redirecționat către Google Calendar pentru a programa această vaccinare.
-        </p>
-
-        <div class="flex gap-3">
-          <button (click)="showCalendarConfirm.set(false)" 
-                  class="flex-1 py-3 bg-slate-100 text-slate-700 rounded-2xl font-bold text-sm active:scale-95 transition-all">
-            Anulează
-          </button>
-          <button (click)="confirmCalendarReminder()" 
-                  class="flex-1 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-200 active:scale-95 transition-all">
-            Continuă
-          </button>
-        </div>
-      </div>
-    </div>
-  }
-
-  <!-- Delete Confirmation Modal -->
-  @if (showDeleteConfirm()) {
-    <div class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
-         (click)="showDeleteConfirm.set(false)">
-      
-      <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300"
-           (click)="$event.stopPropagation()">
-        
-        <div class="w-16 h-16 bg-gradient-to-br from-red-400 to-red-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-          <span class="text-4xl">🗑️</span>
-        </div>
-
-        <h3 class="text-xl font-black text-slate-800 text-center mb-3">Ștergi vaccinul?</h3>
-        <p class="text-sm text-slate-500 text-center mb-8 leading-relaxed">
-          Această acțiune nu poate fi anulată. Vaccinul opțional va fi șters definitiv.
-        </p>
-
-        <div class="flex gap-3">
-          <button (click)="showDeleteConfirm.set(false)" 
-                  class="flex-1 py-3 bg-slate-100 text-slate-700 rounded-2xl font-bold text-sm active:scale-95 transition-all">
-            Anulează
-          </button>
-          <button (click)="confirmDeleteVaccine()" 
-                  class="flex-1 py-3 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-red-200 active:scale-95 transition-all">
-            Șterge
-          </button>
-        </div>
-      </div>
-    </div>
   }
 
   <!-- Page Footer -->
   <app-page-footer 
     backRoute="/" 
     backLabel="Înapoi" 
-    addLabel="Vaccinări" 
-    buttonColor="purple"
+    addLabel="+ Vaccin" 
+    [buttonColor]="'blue'"
     [hidden]="modal.modalState().addVaccine || selectedVaccine()"
     (add)="modal.toggleAddVaccine()">
   </app-page-footer>
