@@ -35,15 +35,18 @@ import { ChildMilestone } from './models/development.model';
 import { Treatment, TreatmentDose } from './models/treatment.model';
 import { filter, Subscription } from 'rxjs';
 import { TreatmentService } from './services/treatment.service';
+import { I18nService } from './services/i18n.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent],
+  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent, TranslateModule],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
 export class AppComponent implements OnInit, OnDestroy {
   protected readonly title = signal('Bebelul Meu');
+  private i18n = inject(I18nService); // Initialize translations
   modal = inject(ModalService);
   storage = inject(StorageService);
   googleDrive = inject(GoogleDriveService);

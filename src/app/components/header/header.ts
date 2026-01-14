@@ -31,7 +31,7 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
   styleUrl: './header.css',
 })
 export class Header {
-  @Input() title: string = 'Bebelul Meu';
+  @Input() title: string = 'Bebelul Meus';
   @Input() subtitle: string = 'Monitorizare dezvoltare bebe';
   @Input() icon: string = 'ðŸ‘¶';
   @Input() logoSrc: string = 'assets/icons/appHeader.png';

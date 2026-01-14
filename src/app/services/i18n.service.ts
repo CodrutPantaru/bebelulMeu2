@@ -1,23 +1,24 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root'
 })
 export class I18nService {
+  private translate = inject(TranslateService);
   currentLanguage = signal<string>('ro');
   availableLanguages = ['ro', 'en', 'it'];
   
   private readonly LANGUAGE_KEY = 'app-language';
 
-  constructor(private translate: TranslateService) {
+  constructor() {
     this.initializeLanguage();
   }
 
   private initializeLanguage(): void {
     // Get saved language or use browser language or default to Romanian
     const savedLanguage = localStorage.getItem(this.LANGUAGE_KEY);
-    let languageToUse = 'ro'; // Default
+    let languageToUse = 'it'; // Default
 
     if (savedLanguage && this.availableLanguages.includes(savedLanguage)) {
       languageToUse = savedLanguage;
