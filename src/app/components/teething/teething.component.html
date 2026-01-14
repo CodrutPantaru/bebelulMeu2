@@ -123,12 +123,12 @@
           <div>
             <p class="eyebrow">Calendar erupții</p>
             <p class="title">Ordine, vârste și status</p>
-            <p class="subtitle">Monitorizează toți cei 20 de dinți de lapte. Bifează cercul pentru a marca erupția, apasă pe card pentru detalii.</p>
+            <p class="subtitle">{{ 'teething.subtitle' | translate }}</p>
           </div>
           <div class="header-actions">
             <span class="chip chip--info">{{ childAgeMonths() ?? 0 }} luni</span>
             <button type="button" (click)="toggleCalendarSection()" class="btn-ghost">
-              {{ calendarCollapsed() ? 'Arată secțiunea' : 'Ascunde secțiunea' }}
+              {{ calendarCollapsed() ? ('teething.showSection' | translate) : ('teething.hideSection' | translate) }}
             </button>
           </div>
         </div>
@@ -221,7 +221,7 @@
                     }
                   </div>
                 } @else {
-                  <p class="detail-hint">Apasă pe rând pentru detalii și marchează erupția din modulul de detalii.</p>
+                  <p class="detail-hint">{{ 'teething.tapForDetails' | translate }}</p>
                 }
                 @if (item.notes) {
                   <div class="detail-note">Notițe: {{ item.notes }}</div>

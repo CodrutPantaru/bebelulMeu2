@@ -22,7 +22,7 @@
             @if (today.totalMinutes > 0) {
               <p class="text-sm font-semibold text-emerald-600 mt-1">✓ Total somn</p>
             } @else {
-              <p class="text-sm font-semibold text-slate-400 mt-1">Fără înregistrări astazi</p>
+              <p class="text-sm font-semibold text-slate-400 mt-1">{{ 'sleeping.noRecordsToday' | translate }}</p>
             }
           </div>
           <div class="rounded-2xl bg-gradient-to-br from-blue-100 to-indigo-100 px-4 py-3">

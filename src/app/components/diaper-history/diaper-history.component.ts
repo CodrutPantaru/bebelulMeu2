@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal, ViewChildren, QueryList, AfterViewInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, LineController, BarController } from 'chart.js';
 import { StorageService } from '../../services/storage.service';
@@ -15,7 +16,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement
 @Component({
   selector: 'app-diaper-history',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header, PageFooterComponent, ModalLayoutComponent],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, BaseChartDirective, Header, PageFooterComponent, ModalLayoutComponent],
   templateUrl: './diaper-history.component.html',
   styleUrl: './diaper-history.component.css'
 })

@@ -16,9 +16,9 @@
 <!-- Sync Choice Modal (common layout) -->
 <app-modal-layout
   *ngIf="modal.modalState().syncMode"
-  [title]="'Alege ce imporți din Drive'"
+  [title]="'app.syncChoice.importFrom' | translate"
   [icon]="'☁️'"
-  [closeLabel]="'Renunță (păstrează local)'"
+  [closeLabel]="'app.syncChoice.keepLocal' | translate"
   [saveLabel]="''"
   [showFooter]="false"
   [maxWidth]="'max-w-2xl'"
@@ -28,11 +28,11 @@
       <div class="flex items-start gap-3">
         <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-lg shadow-inner">☁️</div>
         <div class="flex-1 text-sm text-slate-700">
-          Alege cum continui între Drive și datele locale.
+          {{ 'app.syncChoice.chooseHow' | translate }}
           <div *ngIf="driveSummary() as summary" class="flex flex-wrap gap-2 mt-2 text-[13px]">
-            <span class="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 font-semibold">Local: {{ summary.local.lastUpdated ? (summary.local.lastUpdated | date:'short') : '—' }}</span>
-            <span class="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 font-semibold">Drive: {{ summary.drive.lastUpdated ? (summary.drive.lastUpdated | date:'short') : '—' }}</span>
-            <span *ngIf="syncFetchInProgress()" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-semibold">Se încarcă...</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 font-semibold">{{ 'app.syncChoice.local' | translate }}: {{ summary.local.lastUpdated ? (summary.local.lastUpdated | date:'short') : '—' }}</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 font-semibold">{{ 'app.syncChoice.drive' | translate }}: {{ summary.drive.lastUpdated ? (summary.drive.lastUpdated | date:'short') : '—' }}</span>
+            <span *ngIf="syncFetchInProgress()" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-semibold">{{ 'common.loading' | translate }}</span>
             <span *ngIf="syncFetchError()" class="px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 font-semibold">{{ syncFetchError() }}</span>
           </div>
         </div>
@@ -45,21 +45,21 @@
       <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-lg shadow-inner">⬇️</div>
       <div class="flex-1">
         <div class="font-black text-slate-900 flex items-center gap-2">
-          <span>Preiau datele din Drive</span>
+          <span>{{ 'app.syncChoice.importFromDrive' | translate }}</span>
           <span *ngIf="syncFetchInProgress()" class="inline-flex items-center gap-1 text-[13px] text-blue-600">
             <span class="h-4 w-4 border-2 border-blue-300 border-t-blue-600 rounded-full animate-spin"></span>
-            Se încarcă
+            {{ 'common.loading' | translate }}
           </span>
         </div>
-        <p class="text-sm text-slate-600 mt-1">Ia tot ce e în Drive peste ce ai local, apoi salvează rezultatul în Drive.</p>
+        <p class="text-sm text-slate-600 mt-1">{{ 'app.syncChoice.importDesc' | translate }}</p>
       </div>
     </button>
 
     <button (click)="confirmLocalOverwrite()" class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition flex items-start gap-3">
       <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-lg shadow-inner">📦</div>
       <div class="flex-1">
-        <div class="font-black text-slate-900">Păstrez ce am pe dispozitiv</div>
-        <p class="text-sm text-slate-600 mt-1">Nu aduci nimic din Drive; păstrezi datele locale și ele vor înlocui copia din Drive.</p>
+        <div class="font-black text-slate-900">{{ 'app.syncChoice.keepDevice' | translate }}</div>
+        <p class="text-sm text-slate-600 mt-1">{{ 'app.syncChoice.keepDeviceDesc' | translate }}</p>
       </div>
     </button>
 
@@ -69,13 +69,13 @@
       <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shadow-inner">🔀</div>
       <div class="flex-1">
         <div class="font-black text-slate-900 flex items-center gap-2">
-          <span>Îmbin și păstrez varianta nouă</span>
+          <span>{{ 'app.syncChoice.mergeAndKeep' | translate }}</span>
           <span *ngIf="syncFetchInProgress()" class="inline-flex items-center gap-1 text-[13px] text-emerald-700">
             <span class="h-4 w-4 border-2 border-emerald-200 border-t-emerald-600 rounded-full animate-spin"></span>
-            Se încarcă
+            {{ 'common.loading' | translate }}
           </span>
         </div>
-        <p class="text-sm text-slate-600 mt-1">Combină datele din Drive cu cele locale, păstrează varianta mai recentă și salvează rezultatul în Drive.</p>
+        <p class="text-sm text-slate-600 mt-1">{{ 'app.syncChoice.mergeDesc' | translate }}</p>
       </div>
     </button>
   </div>
@@ -84,11 +84,11 @@
 <!-- Local Overwrite Confirmation Modal -->
 <app-modal-layout
   *ngIf="showLocalOverwriteConfirm()"
-  [title]="'⚠️ Înlocuire date Drive'"
+  [title]="'app.syncConfirm.title' | translate"
   [icon]="'📦'"
   [theme]="'orange'"
-  [closeLabel]="'Anulează'"
-  [saveLabel]="'Da, înlocuiesc'"
+  [closeLabel]="'common.cancel' | translate"
+  [saveLabel]="'app.syncConfirm.confirm' | translate"
   [isSaveDisabled]="false"
   (close)="cancelLocalOverwrite()"
   (save)="proceedWithLocalOverwrite()">
@@ -97,13 +97,13 @@
       <div class="flex items-start gap-3">
         <span class="text-2xl">⚠️</span>
         <div class="flex-1 text-sm">
-          <p class="font-bold text-orange-900 mb-2">Datele de pe dispozitivul tău vor înlocui tot ce ai salvat în Google Drive!</p>
-          <p class="text-orange-800">Dacă ai informații importante doar în Drive (de exemplu, de pe alt telefon sau calculator), acestea vor fi pierdute definitiv.</p>
+          <p class="font-bold text-orange-900 mb-2">{{ 'app.syncConfirm.warning' | translate }}</p>
+          <p class="text-orange-800">{{ 'app.syncConfirm.info' | translate }}</p>
         </div>
       </div>
     </div>
     
-    <p class="text-slate-700 text-sm font-semibold">Ești sigur că vrei să continui?</p>
+    <p class="text-slate-700 text-sm font-semibold">{{ 'app.syncConfirm.sure' | translate }}</p>
   </div>
 </app-modal-layout>
 
@@ -113,12 +113,12 @@
     <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
       <span class="text-4xl">🎉</span>
     </div>
-    <h3 class="font-bold text-2xl mb-2 text-slate-800">Bine ai venit în Pro!</h3>
+    <h3 class="font-bold text-2xl mb-2 text-slate-800">{{ 'app.proSuccess.title' | translate }}</h3>
     <p class="text-slate-600 mb-6">
-      Abonamentul tău Pro este acum activ. Ai acces la toate funcționalitățile premium.
+      {{ 'app.proSuccess.desc' | translate }}
     </p>
     <button (click)="modal.closeProSuccess()" class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl font-bold transition shadow-lg">
-      Perfect! Să începem
+      {{ 'app.proSuccess.button' | translate }}
     </button>
   </div>
 </div>

@@ -33,7 +33,7 @@
       </div>
       
       <div class="p-6 space-y-3">
-        <p class="text-[15px] font-semibold text-slate-600 leading-relaxed tracking-tight">Salvează toate informațiile despre bebelusul tău în Google Drive.</p>
+        <p class="text-[15px] font-semibold text-slate-600 leading-relaxed tracking-tight">{{ 'backup.saveInfo' | translate }}</p>
         <p class="text-sm text-slate-500 leading-relaxed">Vor fi salvate toate datele: copii, măsurători, tratamente, somn, alimentație, diversificare, scutece și vaccinuri. Dacă ai salvat date anterior, acestea vor fi actualizate.</p>
       </div>
       
@@ -114,7 +114,7 @@
             </div>
             <p class="text-[13px] font-semibold text-slate-500 whitespace-nowrap">{{ child.birthDate | date:'dd MMM yyyy' }}</p>
           </div>
-          <p *ngIf="children().length === 0" class="text-center text-sm font-semibold text-slate-400 py-6">Nu există copii local.</p>
+          <p *ngIf="children().length === 0" class="text-center text-sm font-semibold text-slate-400 py-6">{{ 'backup.noLocalChildren' | translate }}</p>
         </div>
       </div>
 
@@ -154,7 +154,7 @@
         <p class="text-sm text-amber-900 leading-relaxed flex-1 font-semibold tracking-tight">
           <strong class="font-black">Important:</strong> Doar datele copiilor bifați vor fi salvate în Drive.
           <br><br>
-          <strong class="font-black">ℹ️ Combinare automată:</strong> Dacă bifeți un copil și de pe telefon și din Drive, datele vor fi combinate automat, păstrându-se mereu cele mai recente informații.
+          <strong class="font-black">ℹ️ {{ 'backup.autoMerge' | translate }}</strong> {{ 'backup.autoMergeNote' | translate }}
         </p>
       </div>
     </div>

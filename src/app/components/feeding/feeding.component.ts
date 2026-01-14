@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal, ViewChildren, QueryList, HostListener, AfterViewInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
 import { StorageService } from '../../services/storage.service';
@@ -22,7 +23,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 @Component({
   selector: 'app-feeding',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, BaseChartDirective, Header, PageFooterComponent, ModalLayoutComponent, HistoryListComponent, NumberInputDirective],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, BaseChartDirective, Header, PageFooterComponent, ModalLayoutComponent, HistoryListComponent, NumberInputDirective],
   templateUrl: './feeding.component.html',
   styleUrl: './feeding.component.css'
 })
@@ -32,6 +33,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
   fullScreenChartOpen = signal(false);
   private storage = inject(StorageService);
   private feedingService = inject(FeedingService);
+  translate = inject(TranslateService);
   private measurementService = inject(MeasurementService);
   private formulaService = inject(FormulaService);
   private router = inject(Router);

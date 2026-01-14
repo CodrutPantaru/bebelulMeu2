@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter, computed, signal, ViewChild, AfterViewInit, OnDestroy, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, ChartType } from 'chart.js';
 
@@ -28,7 +29,7 @@ export interface ChartData {
 @Component({
   selector: 'app-chart-view',
   standalone: true,
-  imports: [CommonModule, BaseChartDirective],
+  imports: [CommonModule, TranslateModule, BaseChartDirective],
   templateUrl: './chart-view.component.html',
   styleUrl: './chart-view.component.css'
 })

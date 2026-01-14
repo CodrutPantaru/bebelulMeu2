@@ -2,6 +2,7 @@ import { Component, OnInit, computed, signal, inject, effect } from '@angular/co
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { TeethingService } from '../../services/teething.service';
 import { Header } from '../header/header';
@@ -12,7 +13,7 @@ import { buildAffiliateLink } from '../../config/affiliate.config';
 @Component({
   selector: 'app-teething',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent],
   templateUrl: './teething.component.html',
   styleUrl: './teething.component.css'
 })

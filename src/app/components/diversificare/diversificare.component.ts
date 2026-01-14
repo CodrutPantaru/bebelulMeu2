@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { signal, computed } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { DiversificareService } from '../../services/diversificare.service';
 import { ToastService } from '../../services/toast.service';
@@ -24,7 +25,7 @@ type FormState = {
 @Component({
   selector: 'app-diversificare',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, ModalLayoutComponent],
   templateUrl: './diversificare.component.html',
   styleUrl: './diversificare.component.css'
 })

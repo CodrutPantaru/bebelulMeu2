@@ -2,6 +2,7 @@ import { Component, inject, signal, computed, effect, OnInit } from '@angular/co
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { VaccineService } from '../../services/vaccine.service';
 import { StorageService } from '../../services/storage.service';
 import { ModalService } from '../../services/modal.service';
@@ -13,7 +14,7 @@ import { VaccineItem } from '../../models/vaccine-item.model';
 @Component({
   selector: 'app-timeline',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header, FormsModule, PageFooterComponent, ModalLayoutComponent],
+  imports: [CommonModule, RouterModule, TranslateModule, Header, FormsModule, PageFooterComponent, ModalLayoutComponent],
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.css']
 })

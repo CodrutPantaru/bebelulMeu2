@@ -1,6 +1,7 @@
 import { Component, inject, signal, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { GoogleDriveService } from '../../services/google-drive.service';
 import { StorageService } from '../../services/storage.service';
 import { ToastService } from '../../services/toast.service';
@@ -12,7 +13,7 @@ import { PageFooterComponent } from '../page-footer/page-footer.component';
 @Component({
   selector: 'app-data-backup',
   standalone: true,
-  imports: [CommonModule, RouterModule, ModalLayoutComponent, Header, PageFooterComponent],
+  imports: [CommonModule, RouterModule, TranslateModule, ModalLayoutComponent, Header, PageFooterComponent],
   templateUrl: './data-backup.component.html',
   styleUrls: ['./data-backup.component.css']
 })

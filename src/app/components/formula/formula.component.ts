@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { FormulaService } from '../../services/formula.service';
 import { FeedingService } from '../../services/feeding.service';
 import { ModalService } from '../../services/modal.service';
@@ -19,7 +20,7 @@ import { NumberInputDirective } from '../../directives/number-input.directive';
 @Component({
   selector: 'app-formula',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
   templateUrl: './formula.component.html',
   styleUrl: './formula.component.css'
 })

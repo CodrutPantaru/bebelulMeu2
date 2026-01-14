@@ -38,7 +38,7 @@
         <button (click)="pwa.installPwa()"
                 class="px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 text-white text-sm font-black shadow-md hover:shadow-lg active:scale-95 transition flex items-center gap-1.5">
           <span>📲</span>
-          <span>Instalează</span>
+          <span>{{ 'header.install' | translate }}</span>
         </button>
       }
       <!-- Breastfeeding Timer Badge -->
@@ -65,11 +65,11 @@
                   {{ (auth.user()?.email || '')[0]?.toUpperCase() || 'U' }}
                 </div>
                 <div class="flex-1 min-w-0">
-                  <div class="text-sm font-bold text-slate-800 truncate">{{ auth.user()?.email || 'Vizitator' }}</div>
+                  <div class="text-sm font-bold text-slate-800 truncate">{{ auth.user()?.email || ('common.visitor' | translate) }}</div>
                   <div class="flex items-center gap-2 mt-0.5">
                     <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wide" 
                           [class]="auth.isPro() ? 'bg-emerald-100 text-emerald-700' : auth.isTrialActive() ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-600'">
-                      {{ auth.isPro() ? '⭐ PRO' : auth.isTrialActive() ? '🎁 TRIAL' : '🌟 FREE' }}
+                      {{ auth.isPro() ? ('header.badgePro' | translate) : auth.isTrialActive() ? ('header.badgeTrial' | translate) : ('header.badgeFree' | translate) }}
                     </span>
                     <span *ngIf="auth.isTrialActive()" class="text-[10px] font-semibold text-amber-600">
                       {{ auth.trialDaysLeft() }}d
@@ -86,7 +86,7 @@
                 <a routerLink="/upgrade" (click)="closeMenu()" 
                    class="mx-2 mb-1.5 flex items-center gap-2.5 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">
                   <span class="text-base">⭐</span>
-                  <span>Upgrade la Pro</span>
+                  <span>{{ 'header.upgradeToPro' | translate }}</span>
                 </a>
               </ng-container>
 
@@ -95,7 +95,7 @@
                 <button (click)="openPortal()" 
                         class="w-full px-4 py-2 text-left hover:bg-slate-50 transition-colors flex items-center gap-2.5 text-sm font-semibold text-slate-700">
                   <span class="text-base">💳</span>
-                  <span>Gestionează abonament</span>
+                  <span>{{ 'header.manageSubscription' | translate }}</span>
                 </button>
               </ng-container>
 
@@ -107,7 +107,7 @@
                    class="block px-4 py-2 hover:bg-blue-50 transition-colors">
                   <div class="flex items-center gap-2.5 text-sm font-semibold text-blue-700">
                     <span class="text-base">📊</span>
-                    <span>Rapoarte Lunare</span>
+                    <span>{{ 'header.monthlyReports' | translate }}</span>
                   </div>
                 </a>
               }
@@ -118,7 +118,7 @@
                    class="block px-4 py-2 hover:bg-slate-50 transition-colors">
                   <div class="flex items-center gap-2.5 text-sm font-semibold text-slate-700">
                     <span class="text-base">📥</span>
-                    <span>Export PDF</span>
+                    <span>{{ 'header.exportPdf' | translate }}</span>
                   </div>
                 </a>
               }
@@ -130,7 +130,7 @@
                  class="block px-4 py-2 hover:bg-slate-50 transition-colors">
                 <div class="flex items-center gap-2.5 text-sm font-semibold text-slate-700">
                   <span class="text-base">👤</span>
-                  <span>Contul meu</span>
+                  <span>{{ 'header.myAccount' | translate }}</span>
                 </div>
               </a>
 
@@ -139,7 +139,7 @@
                  class="block px-4 py-2 hover:bg-slate-50 transition-colors">
                 <div class="flex items-center gap-2.5 text-sm font-semibold text-slate-700">
                   <span class="text-base">⚙️</span>
-                  <span>Setări</span>
+                  <span>{{ 'header.settings' | translate }}</span>
                 </div>
               </a>
 
@@ -149,7 +149,7 @@
               <button (click)="modal.openPhoneNumbers(); closeMenu()"
                       class="w-full px-4 py-2 text-left hover:bg-slate-50 transition-colors flex items-center gap-2.5 text-sm font-semibold text-slate-700">
                 <span class="text-base">📞</span>
-                <span>Numere utile</span>
+                <span>{{ 'header.usefulNumbers' | translate }}</span>
               </button>
 
               <!-- Google Drive Backup -->
@@ -157,7 +157,7 @@
                  class="block px-4 py-2 hover:bg-slate-50 transition-colors">
                 <div class="flex items-center gap-2.5 text-sm font-semibold text-slate-700">
                   <span class="text-base">☁️</span>
-                  <span>Backup Google Drive</span>
+                  <span>{{ 'header.backupGoogleDrive' | translate }}</span>
                 </div>
               </a>
 
@@ -168,12 +168,12 @@
                 <button (click)="generateTestData()"
                         class="w-full px-4 py-2 text-left hover:bg-blue-50 transition-colors flex items-center gap-2.5 text-sm font-semibold text-slate-700">
                   <span class="text-base">🧪</span>
-                  <span>Generate Test Data</span>
+                  <span>{{ 'header.generateTestData' | translate }}</span>
                 </button>
                 <button (click)="clearTestData()"
                         class="w-full px-4 py-2 text-left hover:bg-red-50 transition-colors flex items-center gap-2.5 text-sm font-semibold text-red-600">
                   <span class="text-base">🗑️</span>
-                  <span>Clear Test Data</span>
+                  <span>{{ 'header.clearTestData' | translate }}</span>
                 </button>
               }
 
@@ -183,12 +183,12 @@
                   <button (click)="logout()" 
                           class="w-full px-4 py-2 text-left hover:bg-red-50 transition-colors flex items-center gap-2.5 text-sm font-semibold text-slate-700 hover:text-red-600">
                     <span class="text-base">🚪</span>
-                    <span>Deconectare</span>
+                    <span>{{ 'common.logout' | translate }}</span>
                   </button>
                 } @else {
                   <div class="w-full px-4 py-2 flex items-center gap-2.5 text-sm font-semibold text-slate-500 opacity-70 cursor-not-allowed">
                     <span class="text-base animate-spin">⏳</span>
-                    <span>Se deconectează...</span>
+                    <span>{{ 'common.loggingOut' | translate }}</span>
                   </div>
                 }
               </ng-container>
@@ -196,7 +196,7 @@
                 <a routerLink="/login" (click)="closeMenu()" 
                    class="block px-3 py-2 rounded-xl bg-gradient-to-r from-blue-500/40 to-green-500/40 text-blue-900 text-sm font-bold shadow-sm hover:from-blue-500/60 hover:to-green-500/60 active:scale-[0.99] transition flex items-center gap-2">
                   <span class="text-base">🔐</span>
-                  <span>Conectează-te</span>
+                  <span>{{ 'auth.login' | translate }}</span>
                 </a>
               </ng-template>
             </div>
@@ -221,16 +221,16 @@
         <div class="flex items-start gap-3">
           <span class="text-2xl">🔔</span>
           <div class="flex-1">
-            <h3 class="font-black text-base mb-1">Activează notificările</h3>
-            <p class="text-sm text-white/90 mb-3">Primește alerte pentru timer-ul de alăptare și alte evenimente importante.</p>
+            <h3 class="font-black text-base mb-1">{{ 'header.notificationTitle' | translate }}</h3>
+            <p class="text-sm text-white/90 mb-3">{{ 'header.notificationDesc' | translate }}</p>
             <div class="flex gap-2">
               <button (click)="requestNotificationPermission()" 
                       class="px-4 py-2 bg-white text-blue-600 rounded-xl font-bold text-sm hover:bg-blue-50 active:scale-95 transition-all shadow-lg">
-                Activează
+                {{ 'header.enableNotifications' | translate }}
               </button>
               <button (click)="dismissNotificationBanner()" 
                       class="px-4 py-2 bg-white/20 text-white rounded-xl font-semibold text-sm hover:bg-white/30 active:scale-95 transition-all">
-                Mai târziu
+                {{ 'header.later' | translate }}
               </button>
             </div>
           </div>
@@ -251,20 +251,20 @@
         <div class="flex items-start gap-3">
           <div class="text-3xl">📱</div>
           <div class="flex-1">
-            <h3 class="font-black text-base mb-1">Instalează aplicația pentru notificări complete!</h3>
-            <p class="text-sm text-blue-100 mb-3">Pentru a primi notificări chiar și când aplicația e închisă:</p>
+            <h3 class="font-black text-base mb-1">{{ 'header.iosInstallTitle' | translate }}</h3>
+            <p class="text-sm text-blue-100 mb-3">{{ 'header.iosInstallDesc' | translate }}</p>
             <div class="space-y-2 text-sm text-blue-50">
               <div class="flex items-start gap-2">
                 <span class="font-bold">1.</span>
-                <span>Apasă butonul <strong>Share</strong> <svg class="inline w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></span>
+                <span>{{ 'header.iosStep1' | translate }}</span>
               </div>
               <div class="flex items-start gap-2">
                 <span class="font-bold">2.</span>
-                <span>Selectează <strong>"Add to Home Screen"</strong></span>
+                <span>{{ 'header.iosStep2' | translate }}</span>
               </div>
               <div class="flex items-start gap-2">
                 <span class="font-bold">3.</span>
-                <span>Deschide aplicația de pe Home Screen</span>
+                <span>{{ 'header.iosStep3' | translate }}</span>
               </div>
             </div>
           </div>
@@ -279,8 +279,8 @@
   [title]="modal.errorTitle()"
   [icon]="'⚠️'"
   [theme]="'orange'"
-  [closeLabel]="'Închide'"
-  [saveLabel]="'OK'"
+  [closeLabel]="'common.close' | translate"
+  [saveLabel]="'common.confirm' | translate"
   [isSaveDisabled]="false"
   (close)="modal.closeError()"
   (save)="modal.closeError()">

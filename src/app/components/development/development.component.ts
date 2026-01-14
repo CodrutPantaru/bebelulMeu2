@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { DevelopmentService } from '../../services/development.service';
 import { ModalService } from '../../services/modal.service';
@@ -30,7 +31,7 @@ const AGE_RANGES: AgeRange[] = [
 @Component({
   selector: 'app-development',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, ModalLayoutComponent],
   templateUrl: './development.component.html',
   styleUrl: './development.component.css'
 })

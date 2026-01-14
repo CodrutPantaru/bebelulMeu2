@@ -52,6 +52,6 @@
 
   <!-- Empty State -->
   <div *ngIf="!chartData || !chartData.labels || chartData.labels.length === 0" class="text-center py-12">
-    <p class="text-slate-400 font-semibold">Nu există date pentru această perioadă</p>
+    <p class="text-slate-400 font-semibold">{{ 'chart.noPeriodData' | translate }}</p>
   </div>
 </div>

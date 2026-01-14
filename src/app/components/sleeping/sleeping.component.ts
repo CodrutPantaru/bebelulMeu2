@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal, computed, ViewChildren, QueryList, H
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { SleepService } from '../../services/sleep.service';
 import { ModalService } from '../../services/modal.service';
@@ -18,7 +19,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, BarElement, Title, Tool
 @Component({
   selector: 'app-sleeping',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, HistoryListComponent, BaseChartDirective],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, ModalLayoutComponent, HistoryListComponent, BaseChartDirective],
   templateUrl: './sleeping.component.html',
   styleUrl: './sleeping.component.css'
 })

@@ -3,6 +3,7 @@ import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { TranslateModule } from '@ngx-translate/core';
 import { TreatmentService } from '../../services/treatment.service';
 import { StorageService } from '../../services/storage.service';
 import { MedicineService } from '../../services/medicine.service';
@@ -37,7 +38,7 @@ type DoseFormState = {
 @Component({
   selector: 'app-treatments',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
   templateUrl: './treatments.component.html',
   styleUrls: ['./treatments.component.css']
 })

@@ -9,11 +9,12 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
 import { TermsComponent } from '../terms/terms.component';
 import { PrivacyComponent } from '../privacy/privacy.component';
 import { StorageService } from '../../services/storage.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, ModalLayoutComponent, TermsComponent, PrivacyComponent],
+  imports: [CommonModule, FormsModule, RouterModule, ModalLayoutComponent, TermsComponent, PrivacyComponent, TranslateModule],
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })

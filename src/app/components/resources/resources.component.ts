@@ -1,6 +1,7 @@
 import { Component, inject, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { ArticleService } from '../../services/article.service';
 import { SeoService } from '../../services/seo.service';
 import { Header } from '../header/header';
@@ -9,7 +10,7 @@ import { PageFooterComponent } from '../page-footer/page-footer.component';
 @Component({
   selector: 'app-resources',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header, PageFooterComponent],
+  imports: [CommonModule, RouterModule, TranslateModule, Header, PageFooterComponent],
   templateUrl: './resources.component.html',
   styleUrl: './resources.component.css'
 })

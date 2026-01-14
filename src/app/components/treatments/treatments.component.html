@@ -45,7 +45,7 @@
     <!-- No Child Selected -->
     @if (!currentChild()) {
       <div class="bg-white rounded-2xl md:rounded-3xl shadow-lg md:shadow-xl p-6 md:p-8 text-center">
-        <p class="text-slate-600 text-base md:text-lg">Selectează un copil pentru a vedea tratamentele</p>
+        <p class="text-slate-600 text-base md:text-lg">{{ 'common.selectChild' | translate }}</p>
       </div>
     }
 
@@ -54,8 +54,8 @@
       @if (treatments().length === 0) {
         <div class="bg-white rounded-2xl md:rounded-3xl shadow-lg md:shadow-xl p-6 md:p-8 text-center">
           <div class="text-5xl md:text-6xl mb-3 md:mb-4">💊</div>
-          <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2">Niciun tratament înregistrat</h3>
-          <p class="text-slate-600 text-sm md:text-base">Adaugă primul tratament pentru {{ currentChild()!.name }}</p>
+          <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2">{{ 'treatments.noTreatments' | translate }}</h3>
+          <p class="text-slate-600 text-sm md:text-base">{{ 'treatments.addFirst' | translate }} {{ currentChild()!.name }}</p>
         </div>
       } @else {
         <!-- Grouped by condition - New Design -->
@@ -190,7 +190,7 @@
                       }
                       <button (click)="openTreatmentModal(treatment)"
                               class="px-3 md:px-4 py-2 md:py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-black text-xs md:text-sm transition-all active:scale-95">
-                        ✏️ Editează
+                        ✏️ {{ 'common.edit' | translate }}
                       </button>
                       <button (click)="confirmDeleteTreatment(treatment.id)"
                               class="px-3 md:px-4 py-2 md:py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg font-black text-xs md:text-sm transition-all active:scale-95">
@@ -211,11 +211,11 @@
 <!-- Treatment Modal -->
 <app-modal-layout
   *ngIf="showTreatmentModal()"
-  [title]="editingTreatmentId() ? 'Editează tratament' : 'Tratament nou'"
+  [title]="editingTreatmentId() ? ('treatments.editTreatment' | translate) : ('treatments.newTreatment' | translate)"
   [icon]="'💊'"
   [theme]="'purple'"
   [closeLabel]="'Anulează'"
-  [saveLabel]="editingTreatmentId() ? 'Actualizează' : 'Adaugă tratament'"
+  [saveLabel]="editingTreatmentId() ? ('common.update' | translate) : ('treatments.addTreatment' | translate)"
   [isSaveDisabled]="!isTreatmentFormValid()"
   (close)="closeTreatmentModal()"
   (save)="saveTreatment()">
@@ -247,7 +247,7 @@
     <!-- Detalii medicament nou -->
     @if (medicineInputMode() === 'manual') {
       <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3 md:p-4 space-y-3">
-        <p class="text-xs font-black text-blue-700 uppercase tracking-widest">Detalii medicament nou</p>
+        <p class="text-xs font-black text-blue-700 uppercase tracking-widest">{{ 'treatments.newMedicineDetails' | translate }}</p>
 
         <div>
           <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume <span class="text-red-600">*</span></label>
@@ -464,8 +464,8 @@
       <div class="flex items-start gap-3">
         <div class="w-10 md:w-12 h-10 md:h-12 rounded-2xl bg-red-100 text-red-600 flex flex-shrink-0 items-center justify-center text-xl md:text-2xl">🗑️</div>
         <div>
-          <h3 class="text-lg md:text-xl font-black text-slate-900">Șterge tratament?</h3>
-          <p class="text-xs md:text-sm text-slate-600 mt-1">Această acțiune va șterge tratamentul și toate dozele înregistrate.</p>
+          <h3 class="text-lg md:text-xl font-black text-slate-900">{{ 'treatments.deleteTreatment' | translate }}</h3>
+          <p class="text-xs md:text-sm text-slate-600 mt-1">{{ 'treatments.deleteMessage' | translate }}</p>
         </div>
       </div>
 

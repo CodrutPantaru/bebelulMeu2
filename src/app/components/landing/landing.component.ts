@@ -4,6 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { Router, RouterModule, ActivatedRoute, NavigationEnd } from "@angular/router";
 import { Location } from "@angular/common";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
+import { TranslateModule } from '@ngx-translate/core';
 import { StorageService } from "../../services/storage.service";
 import { SupabaseService } from "../../services/supabase.service";
 import { Child } from "../../models/child.model";
@@ -33,7 +34,7 @@ import { NumberInputDirective } from "../../directives/number-input.directive";
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, ToolButtonComponent, SelectOnFocusDirective],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, ModalLayoutComponent, ToolButtonComponent, SelectOnFocusDirective],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css']
 })

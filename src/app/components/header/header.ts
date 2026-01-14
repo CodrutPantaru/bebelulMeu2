@@ -1,9 +1,11 @@
-import { CommonModule } from '@angular/common';
+﻿import { CommonModule } from '@angular/common';
 import { Component, inject, effect, Input, signal, HostListener, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
 import { PwaService } from '../../services/pwa.service';
+import { TranslateModule } from '@ngx-translate/core';
+import { I18nService } from '../../services/i18n.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { MedicineService } from '../../services/medicine.service';
 import { DiaperService } from '../../services/diaper.service';
@@ -24,14 +26,14 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, ModalLayoutComponent],
+  imports: [CommonModule, FormsModule, RouterModule, ModalLayoutComponent, TranslateModule],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
 export class Header {
   @Input() title: string = 'Bebelul Meu';
   @Input() subtitle: string = 'Monitorizare dezvoltare bebe';
-  @Input() icon: string = '👶';
+  @Input() icon: string = 'ðŸ‘¶';
   @Input() logoSrc: string = 'assets/icons/appHeader.png';
   @Input() showBack: boolean = false;
   @Input() backRoute: string = '/';
@@ -53,6 +55,7 @@ export class Header {
   pwa = inject(PwaService);
   auth = inject(AuthService);
   testData = inject(TestDataService);
+  i18n = inject(I18nService);
   private router = inject(Router);
   private stripe = inject(StripeService);
   private toast = inject(ToastService);
@@ -60,6 +63,7 @@ export class Header {
   modal = inject(ModalService);
   menuOpen = signal(false);
   isLoggingOut = signal(false);
+  currentLanguage = signal('ro');
   showNotificationBanner = signal(false);
   showIOSInstallBanner = signal(false);
   notificationPermission = signal<NotificationPermission>('default');
@@ -114,8 +118,8 @@ export class Header {
       return;
     }
     
-    // Doar utilizatorii Pro cu subscripție pot accesa portalul Stripe
-    // (lifetime nu are nevoie, free/trial trebuie să facă upgrade)
+    // Doar utilizatorii Pro cu subscripÈ›ie pot accesa portalul Stripe
+    // (lifetime nu are nevoie, free/trial trebuie sÄƒ facÄƒ upgrade)
     if (!this.auth.isPro() || this.auth.planStatus() === 'lifetime') {
       return;
     }
@@ -123,7 +127,7 @@ export class Header {
     try {
       await this.stripe.openCustomerPortal();
     } catch (err) {
-      this.modal.openError('Eroare plată', 'Eroare la deschiderea portalului de gestionare.');
+      this.modal.openError('Eroare platÄƒ', 'Eroare la deschiderea portalului de gestionare.');
     } finally {
       this.menuOpen.set(false);
     }
@@ -189,23 +193,23 @@ export class Header {
   requestNotificationPermission() {
     if ('Notification' in window) {
       if (Notification.permission === 'granted') {
-        this.showFeedback('✅ Notificări push deja activate!', 'success');
+        this.showFeedback('âœ… NotificÄƒri push deja activate!', 'success');
       } else if (Notification.permission === 'default') {
         Notification.requestPermission().then(permission => {
           this.notificationPermission.set(permission);
           if (permission === 'granted') {
-            this.showFeedback('✅ Notificări push activate!', 'success');
+            this.showFeedback('âœ… NotificÄƒri push activate!', 'success');
             this.showNotificationBanner.set(false);
           } else if (permission === 'denied') {
-            this.showFeedback('❌ Permisiunea pentru notificări a fost refuzată', 'error');
+            this.showFeedback('âŒ Permisiunea pentru notificÄƒri a fost refuzatÄƒ', 'error');
           }
           this.closeMenu();
         });
       } else if (Notification.permission === 'denied') {
-        this.showFeedback('❌ Notificările sunt dezactivate în setări. Activează-le în browser.', 'error');
+        this.showFeedback('âŒ NotificÄƒrile sunt dezactivate Ã®n setÄƒri. ActiveazÄƒ-le Ã®n browser.', 'error');
       }
     } else {
-      this.showFeedback('⚠️ Notificările nu sunt suportate pe dispozitivul tău', 'error');
+      this.showFeedback('âš ï¸ NotificÄƒrile nu sunt suportate pe dispozitivul tÄƒu', 'error');
     }
   }
 
@@ -217,26 +221,26 @@ export class Header {
   // Test Data Methods
   generateTestData() {
     this.testData.generateTestData();
-    this.toast.show('✅ Test data generated!', 'success');
+    this.toast.show('âœ… Test data generated!', 'success');
     this.closeMenu();
   }
 
   enableTestDataMode() {
     this.testData.enableTestData();
-    this.toast.show('🧪 Test data mode enabled. Refresh page.', 'info');
+    this.toast.show('ðŸ§ª Test data mode enabled. Refresh page.', 'info');
     this.closeMenu();
   }
 
   disableTestDataMode() {
     this.testData.disableTestData();
-    this.toast.show('❌ Test data mode disabled', 'info');
+    this.toast.show('âŒ Test data mode disabled', 'info');
     this.closeMenu();
   }
 
   clearTestData() {
-    if (confirm('❌ Delete test child and all data?')) {
+    if (confirm('âŒ Delete test child and all data?')) {
       this.testData.clearTestData();
-      this.toast.show('🗑️ Test data deleted', 'success');
+      this.toast.show('ðŸ—‘ï¸ Test data deleted', 'success');
       this.closeMenu();
     }
   }
@@ -245,5 +249,15 @@ export class Header {
 
   ngOnInit() {
     this.isTestDataEnabled.set(this.testData.isTestDataEnabled());
+    this.currentLanguage.set(this.i18n.getLanguage());
+  }
+
+  onLanguageChange(event: Event) {
+    const selectElement = event.target as HTMLSelectElement;
+    const newLanguage = selectElement.value;
+    this.i18n.setLanguage(newLanguage);
+    this.currentLanguage.set(newLanguage);
+    this.closeMenu();
   }
 }
+

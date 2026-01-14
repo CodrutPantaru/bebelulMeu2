@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, effect, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { StripeService } from '../../services/stripe.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
@@ -12,7 +13,7 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-upgrade',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header, PageFooterComponent],
+  imports: [CommonModule, RouterModule, TranslateModule, Header, PageFooterComponent],
   templateUrl: './upgrade.component.html',
   styleUrls: ['./upgrade.component.css']
 })

@@ -1,27 +1,26 @@
-<app-header [showBack]="false" title="Bebelul" subtitle="Tablou de bord"
+﻿<app-header [showBack]="false" [title]="'landing.appTitle' | translate" [subtitle]="'landing.dashboard' | translate"
   [breastfeedingDuration]="getBreastfeedingDuration()" [isBreastfeedingActive]="isBreastfeedingActive()">
 </app-header>
 
 <!-- Diaper Warning Modal -->
-<app-modal-layout *ngIf="showDiaperWarningModal()" [title]="'Ai rămas fără scutece!'" [icon]="'⚠️'" [theme]="'orange'"
-  [closeLabel]="'Mai târziu'" [saveLabel]="'Cumpără acum'" [isSaveDisabled]="false" (close)="closeDiaperWarningModal()"
+<app-modal-layout *ngIf="showDiaperWarningModal()" [title]="'diapers.runningOut' | translate" [icon]="'⚠️'" [theme]="'orange'"
+  [closeLabel]="'landing.laterButton' | translate" [saveLabel]="'landing.buyNowButton' | translate" [isSaveDisabled]="false" (close)="closeDiaperWarningModal()"
   (save)="buyDiapersNow()">
   <div content class="space-y-4">
-    <p class="text-slate-700 font-semibold text-center">Nu mai ai scutece în stoc!</p>
-    <p class="text-slate-600 text-sm text-center">Vrei să vezi ofertele disponibile acum?</p>
+    <p class="text-slate-700 font-semibold text-center">{{ 'landing.noDiapersInStock' | translate }}</p>
+    <p class="text-slate-600 text-sm text-center">{{ 'landing.wantToSeeOffers' | translate }}</p>
     <div class="bg-gradient-to-r from-orange-50 to-amber-50 border-2 border-orange-200 rounded-xl p-4 text-center">
-      <p class="text-xs font-bold text-orange-700">💡 Vom deschide o căutare pe eMAG cu scutece potrivite pentru copilul
-        tău</p>
+      <p class="text-xs font-bold text-orange-700">{{ 'landing.searchDiapers' | translate }}</p>
     </div>
   </div>
 </app-modal-layout>
 
 <!-- Diaper Assign Modal -->
-<app-modal-layout *ngIf="showDiaperAssignModal()" [title]="'Asignează un lot de scutece'" [icon]="'📦'"
-  [theme]="'green'" [closeLabel]="'Anulează'" [saveLabel]="''" [isSaveDisabled]="true"
+<app-modal-layout *ngIf="showDiaperAssignModal()" [title]="'landing.assignDiaperBatch' | translate" [icon]="'📦'"
+  [theme]="'green'" [closeLabel]="'common.cancel' | translate" [saveLabel]="''" [isSaveDisabled]="true"
   (close)="closeDiaperAssignModal()">
   <div content class="space-y-4">
-    <p class="text-slate-600 text-sm">Selectează lotul de scutece pentru acest copil:</p>
+    <p class="text-slate-600 text-sm">{{ 'landing.selectBatch' | translate }}</p>
 
     @if (availableDiapers().length > 0) {
     <div class="space-y-2">
@@ -31,7 +30,7 @@
         <div class="flex items-center justify-between gap-3">
           <div class="flex-1">
             <p class="text-sm font-bold text-slate-800 group-hover:text-green-700">{{ getDiaperLabel(diaper) }}</p>
-            <p class="text-xs text-slate-500 mt-1">Stoc: {{ diaper.stockCount }} scutece • ~{{ diaper.avgDailyUsage
+            <p class="text-xs text-slate-500 mt-1">{{ 'landing.stockShort' | translate }} {{ diaper.stockCount }} {{ 'landing.diapersCount' | translate }} • ~{{ diaper.avgDailyUsage
               }}/zi</p>
           </div>
           <div class="w-10 h-10 rounded-full bg-green-100 group-hover:bg-green-200 flex items-center justify-center">
@@ -43,10 +42,10 @@
     </div>
     } @else {
     <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-6 text-center">
-      <p class="text-slate-600 text-sm mb-3">Nu există loturi de scutece disponibile.</p>
+      <p class="text-slate-600 text-sm mb-3">{{ 'diapers.noBatches' | translate }}</p>
       <button (click)="router.navigate(['/diapers']); closeDiaperAssignModal()"
         class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-bold text-sm transition-all">
-        Adaugă un lot nou
+        {{ 'landing.addNewBatch' | translate }}
       </button>
     </div>
     }
@@ -54,13 +53,13 @@
 </app-modal-layout>
 
 <!-- Quick Diaper Modal -->
-<app-modal-layout *ngIf="showQuickDiaperModal()" [title]="'Scutec folosit'" [icon]="'🧷'" [theme]="'green'"
-  [closeLabel]="'Anulează'" [saveLabel]="'Folosește'" [isSaveDisabled]="false" (close)="closeQuickDiaperModal()"
+<app-modal-layout *ngIf="showQuickDiaperModal()" [title]="'landing.usedDiaper' | translate" [icon]="'🧷'" [theme]="'green'"
+  [closeLabel]="'common.cancel' | translate" [saveLabel]="'landing.use' | translate" [isSaveDisabled]="false" (close)="closeQuickDiaperModal()"
   (save)="useActiveDiaper()">
   <div content class="space-y-4">
     <!-- Diaper type selection -->
     <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
-      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">Tip scutec</label>
+      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'landing.diaperType' | translate }}</label>
       <div class="grid grid-cols-3 gap-2">
         <button type="button" (click)="quickDiaperType.set('wet')"
           [class]="quickDiaperType() === 'wet' 
@@ -68,7 +67,7 @@
             : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 transition-all'">
           <div class="flex items-center gap-2 justify-center">
             <span class="text-lg">💧</span>
-            <span>Umed</span>
+            <span>{{ 'landing.wet' | translate }}</span>
           </div>
         </button>
         <button type="button" (click)="quickDiaperType.set('poop')"
@@ -77,7 +76,7 @@
             : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-300 transition-all'">
           <div class="flex items-center gap-2 justify-center">
             <span class="text-lg">💩</span>
-            <span>Scaun</span>
+            <span>{{ 'landing.poop' | translate }}</span>
           </div>
         </button>
         <button type="button" (click)="quickDiaperType.set('dry')"
@@ -86,7 +85,7 @@
             : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-gray-300 transition-all'">
           <div class="flex items-center gap-2 justify-center">
             <span class="text-lg">✨</span>
-            <span>Curat</span>
+            <span>{{ 'landing.dry' | translate }}</span>
           </div>
         </button>
       </div>
@@ -94,16 +93,15 @@
 
     <!-- Notes -->
     <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
-      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">Notițe</label>
+      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'landing.notesLabel' | translate }}</label>
       <input type="text" autofocus (focus)="$any($event.target).select()"
-        [value]="quickDiaperNote()" (input)="quickDiaperNote.set(($any($event.target).value || '').trim() || 'normal')"
+        [value]="quickDiaperNote()" (input)="quickDiaperNote.set(($any($event.target).value || '').trim() || ('landing.normal' | translate))"
         class="w-full px-3 py-2 rounded-lg border-2 border-slate-200 focus:border-green-400 focus:ring-2 focus:ring-green-200 outline-none text-sm"
-        placeholder="Ex: normal" />
-      <p class="text-[11px] text-slate-500">Implicit: „normal”.</p>
+        [placeholder]="'landing.normalPlaceholder' | translate" />
     </div>
 
     <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 space-y-3">
-      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">📦 Lot scutece</label>
+      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'landing.diaperBatchLabel' | translate }}</label>
 
       @if (availableDiapersForQuick().length > 0) {
       <div class="space-y-2 relative max-h-80 overflow-y-auto pr-1">
@@ -123,7 +121,7 @@
                   {{ getDiaperLabel(diaper) }}
                 </div>
                 <div class="text-green-100 text-xs mt-1">
-                  Stoc disponibil: {{ diaper.stockCount }} scutece
+                  {{ 'landing.hasActiveDiaper' | translate:{ count: diaper.stockCount } }}
                 </div>
               </div>
             </div>
@@ -140,9 +138,8 @@
               </span>
             </button>
             <div class="flex-1">
-              <p class="text-xs font-bold text-white">Scade din stoc</p>
-              <p class="text-[10px] text-green-100">{{ consumeDiaperFromStock() ? 'Stocul va scădea cu 1' : 'Nu
-                afectează stocul' }}</p>
+              <p class="text-xs font-bold text-white">{{ 'landing.decreaseFromStock' | translate }}</p>
+              <p class="text-[10px] text-green-100">{{ consumeDiaperFromStock() ? ('landing.willDecrease' | translate) : ('landing.wontAffect' | translate) }}</p>
             </div>
           </div>
         </div>
@@ -164,7 +161,7 @@
                 {{ getDiaperLabel(diaper) }}
               </div>
               <div class="text-green-600 text-xs mt-1">
-                Stoc: {{ diaper.stockCount }} scutece
+                {{ 'landing.stockShort' | translate }} {{ diaper.stockCount }} {{ 'landing.diapersCount' | translate }}
               </div>
             </div>
           </div>
@@ -174,8 +171,8 @@
       </div>
       } @else {
       <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-center">
-        <p class="text-sm text-slate-600">Nu ai loturi de scutece disponibile.</p>
-        <p class="text-xs text-slate-500 mt-1">Creează un lot nou în secțiunea Scutece.</p>
+        <p class="text-sm text-slate-600">{{ 'landing.noDiaperBatches' | translate }}</p>
+        <p class="text-xs text-slate-500 mt-1">{{ 'landing.createNewInSection' | translate }}</p>
       </div>
       }
     </div>
@@ -183,38 +180,38 @@
 </app-modal-layout>
 
 <!-- Quick Feeding Modal -->
-<app-modal-layout *ngIf="showQuickFeedingModal()" [title]="'Alimentare rapidă'" [icon]="'🍼'" [theme]="'emerald'"
-  [closeLabel]="'Anulează'" [saveLabel]="'Hrănește'"
+<app-modal-layout *ngIf="showQuickFeedingModal()" [title]="'landing.quickFeeding' | translate" [icon]="'🍼'" [theme]="'emerald'"
+  [closeLabel]="'common.cancel' | translate" [saveLabel]="'landing.feed' | translate"
   [showSaveButton]="quickFeedingForm().type !== 'breastmilk' && !isBreastfeedingActive() && canSaveQuickFeeding()"
   [isSaveDisabled]="!canSaveQuickFeeding() || isBreastfeedingActive()" [isCloseDisabled]="isBreastfeedingActive()"
   (close)="closeQuickFeedingModal()" (save)="saveQuickFeeding()">
   <div content class="space-y-4">
-    <p class="text-slate-600 text-sm">Selectează tipul și cantitatea:</p>
+    <p class="text-slate-600 text-sm">{{ 'landing.selectTypeAndQuantity' | translate }}</p>
 
     <!-- Type Selection -->
     <div [class.opacity-50]="isBreastfeedingActive()" [class.pointer-events-none]="isBreastfeedingActive()">
-      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Tip *</label>
+      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'landing.feedingType' | translate }}</label>
       <div class="grid grid-cols-3 gap-2">
         <button type="button" [disabled]="isBreastfeedingActive()" (click)="updateQuickFeedingType('breastmilk')"
           [class]="quickFeedingForm().type === 'breastmilk' 
                   ? 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-1'
                   : 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-1'">
           <span class="text-xl">🤱</span>
-          <span>Matern</span>
+          <span>{{ 'landing.breastmilk' | translate }}</span>
         </button>
         <button type="button" [disabled]="isBreastfeedingActive()" (click)="updateQuickFeedingType('pumped')"
           [class]="quickFeedingForm().type === 'pumped' 
                   ? 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-1'
                   : 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-1'">
           <span class="text-xl">🍼</span>
-          <span>Muls</span>
+          <span>{{ 'landing.pumped' | translate }}</span>
         </button>
         <button type="button" [disabled]="isBreastfeedingActive()" (click)="updateQuickFeedingType('formula')"
           [class]="quickFeedingForm().type === 'formula' 
                   ? 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-1'
                   : 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-1'">
           <span class="text-xl">🍼</span>
-          <span>Formulă</span>
+          <span>{{ 'landing.formula' | translate }}</span>
         </button>
       </div>
     </div>
@@ -226,29 +223,29 @@
       @if (!isBreastfeedingActive()) {
       <!-- Inactive State - Compact -->
       <div class="space-y-3 text-center">
-        <p class="text-sm font-bold text-blue-700">⏱️ Cronometru alăptare</p>
+        <p class="text-sm font-bold text-blue-700">{{ 'landing.breastfeedingTimer' | translate }}</p>
 
         <!-- Breast Side Selector -->
         <div class="flex gap-2 justify-center">
           <button (click)="breastSide.set('left')"
             [class]="breastSide() === 'left' ? 'px-2 md:px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-xs md:text-sm' : 'px-2 md:px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-xs md:text-sm'">
-            ← Sân stâng
+            {{ 'landing.leftBreast' | translate }}
           </button>
           <button (click)="breastSide.set('right')"
             [class]="breastSide() === 'right' ? 'px-2 md:px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-xs md:text-sm' : 'px-2 md:px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-xs md:text-sm'">
-            Sân drept →
+            {{ 'landing.rightBreast' | translate }}
           </button>
         </div>
 
         <button (click)="startBreastfeedingTimer()"
           class="w-full px-4 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
-          ▶️ Începe alăptarea
+          {{ 'landing.startBreastfeeding' | translate }}
         </button>
 
         <!-- Link to Settings -->
         <div class="flex items-center justify-center gap-2 text-xs text-slate-600">
           <span>⚙️</span>
-          <a routerLink="/config" class="hover:text-slate-800 font-bold">Configurează debit sâni în Setări</a>
+          <a routerLink="/config" class="hover:text-slate-800 font-bold">{{ 'landing.configureBreastflow' | translate }}</a>
         </div>
       </div>
       } @else {
@@ -259,19 +256,19 @@
           <div class="text-5xl font-black text-blue-600 tabular-nums">
             {{ getBreastfeedingDuration() }}
           </div>
-          <p class="text-xs text-slate-600 mt-1">Sân curent: <span class="font-bold text-pink-600">{{ breastSide() ===
-              'left' ? '← Sân stâng' : 'Sân drept →' }}</span></p>
+          <p class="text-xs text-slate-600 mt-1">{{ 'landing.currentBreast' | translate }} <span class="font-bold text-pink-600">{{ breastSide() ===
+              'left' ? ('landing.leftBreast' | translate) : ('landing.rightBreast' | translate) }}</span></p>
         </div>
 
         <!-- Quick Duration Summary -->
         <div class="bg-white rounded-lg p-3 text-xs space-y-1 text-center">
           <div class="flex justify-between items-center text-sm font-bold">
-            <span>← Sân stâng</span>
+            <span>{{ 'landing.leftBreast' | translate }}</span>
             <span class="font-mono">{{ Math.floor(leftBreastDuration() / 60) }}:{{ (leftBreastDuration() %
               60).toString().padStart(2, '0') }}</span>
           </div>
           <div class="flex justify-between items-center text-sm font-bold">
-            <span>Sân drept →</span>
+            <span>{{ 'landing.rightBreast' | translate }}</span>
             <span class="font-mono">{{ Math.floor(rightBreastDuration() / 60) }}:{{ (rightBreastDuration() %
               60).toString().padStart(2, '0') }}</span>
           </div>
@@ -281,39 +278,36 @@
         <div class="grid grid-cols-2 gap-2">
           <button (click)="switchBreastSide(breastSide() === 'left' ? 'right' : 'left')"
             class="px-3 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
-            🔄 Schimbă
+            {{ 'landing.switch' | translate }}
           </button>
 
           <button (click)="stopBreastfeedingTimer()"
             class="px-3 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
-            ⏹️ Stop
+            ⏹️ {{ 'landing.stop' | translate }}
           </button>
         </div>
       </div>
       }
 
-      <p class="text-xs text-slate-500 italic text-center mt-2">Volum orientativ: ~{{ calculateBreastmilkVolume() }}ml</p>
+      <p class="text-xs text-slate-500 italic text-center mt-2">{{ 'landing.orientativeVolume' | translate: { volume: calculateBreastmilkVolume() } }}</p>
     </div>
     }
 
     <!-- Pumped milk volume input -->
     @if (quickFeedingForm().type === 'pumped') {
     <div>
-      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum lapte muls (ml)
-        *</label>
+      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'landing.pumpedMilkVolume' | translate }}</label>
       <input type="number" [ngModel]="quickFeedingForm().pumpedVolume" (ngModelChange)="updatePumpedVolume($event)"
-        min="10" max="300" step="10" placeholder="ex: 120" appSelectOnFocus
+        min="10" max="300" step="10" [placeholder]="'landing.exPumpedVolume' | translate" appSelectOnFocus
         class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
-      <p class="text-[11px] text-slate-500 font-semibold mt-1">Poți introduce orice valoare (ex: 70ml, 115ml). Interval
-        recomandat: 10-300ml.</p>
+      <p class="text-[11px] text-slate-500 font-semibold mt-1">{{ 'landing.anyValueAccepted' | translate }}</p>
     </div>
     }
 
     <!-- Portions Selection (for formula type) -->
     @if (quickFeedingForm().type === 'formula') {
     <div>
-      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Linguriți lapte praf (1-10)
-        *</label>
+      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'landing.spoonsFeedingFormula' | translate }}</label>
       <div class="flex items-center gap-3">
         <button (click)="updateQuickFeedingPortions(quickFeedingForm().portions - 1)"
           class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">
@@ -333,16 +327,16 @@
       </div>
 
       <div class="mt-4">
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate băută efectiv (ml) *</label>
+        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'landing.actualQuantity' | translate }}</label>
          <input type="number"
            min="0"
            step="5"
            [ngModel]="quickFeedingForm().consumedMl ?? (quickFeedingForm().portions * 30)"
            (ngModelChange)="updateQuickFeedingConsumed($event)"
-           placeholder="ex: 85"
+           [placeholder]="'landing.exQuantity' | translate"
            appSelectOnFocus
            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
-        <p class="text-[11px] text-slate-500 font-semibold mt-1">Dacă ai preparat mai mult, notează exact cât a băut.</p>
+        <p class="text-[11px] text-slate-500 font-semibold mt-1">{{ 'landing.ifPreparedMore' | translate }}</p>
       </div>
     </div>
     }
@@ -352,7 +346,7 @@
     <div class="space-y-3">
       <!-- Lot Selection -->
       <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 space-y-3">
-        <label class="text-xs font-black uppercase tracking-widest text-blue-700 block">📦 Lot lapte praf</label>
+        <label class="text-xs font-black uppercase tracking-widest text-blue-700 block">📦 {{ 'landing.formulaBatch' | translate }}</label>
 
         @if (availableFormulas().length > 0) {
         <div class="space-y-2 relative">
@@ -372,7 +366,7 @@
                     {{ getFormulaLabel(formula) }}
                   </div>
                   <div class="text-blue-100 text-xs mt-1">
-                    Stoc disponibil: {{ getFormulaPortions(formula) }} porții
+                    {{ 'landing.availablePortions' | translate:{ count: getFormulaPortions(formula) } }}
                   </div>
                 </div>
               </div>
@@ -389,9 +383,9 @@
                 </span>
               </button>
               <div class="flex-1">
-                <p class="text-xs font-bold text-white">Scade din stoc</p>
-                <p class="text-[10px] text-blue-100">{{ consumeFormulaFromStock() ? 'Stocul va scădea' : 'Nu afectează
-                  stocul' }}</p>
+                <p class="text-xs font-bold text-white">{{ 'landing.decreaseStockLabel' | translate }}</p>
+                <p class="text-[10px] text-blue-100">{{ consumeFormulaFromStock() ? ('landing.stockWillDecrease' | translate) : ('landing.wontAffect' | translate)
+                  }}</p>
               </div>
             </div>
           </div>
@@ -413,7 +407,7 @@
                   {{ getFormulaLabel(formula) }}
                 </div>
                 <div class="text-blue-600 text-xs mt-1">
-                  Stoc: {{ getFormulaPortions(formula) }} porții
+                  {{ 'landing.stockShort' | translate }} {{ getFormulaPortions(formula) }} {{ 'landing.portions' | translate }}
                 </div>
               </div>
             </div>
@@ -422,8 +416,7 @@
           }
         </div>
         } @else {
-        <p class="text-xs text-blue-600">Niciun lot de lapte disponibil. Poți adăuga alimentare oricum sau creează un
-          lot în pagina Lapte Praf.</p>
+        <p class="text-xs text-blue-600">{{ 'formula.noBatches' | translate }} {{ 'landing.canAddFeedingAnyway' | translate }}</p>
         }
       </div>
     </div>
@@ -464,7 +457,7 @@
                       (isChildSleeping(selectedChild()!.id)
                         ? 'bg-gradient-to-br from-indigo-600 to-purple-600 ring-2 ring-indigo-300 shadow-lg'
                         : 'bg-gradient-to-br from-amber-400 to-orange-400 ring-2 ring-amber-200 shadow-md hover:ring-amber-300')"
-            title="Copiland doarme">
+            [title]="'landing.childIsSleeping' | translate">
             <img [src]="isChildSleeping(selectedChild()!.id) ? '/assets/svgIcons/sleeping-baby-header.svg' : '/assets/svgIcons/awake-baby-header.svg'" 
                  [class]="isChildSleeping(selectedChild()!.id) ? 'w-5 h-5 brightness-0 invert' : 'w-5 h-5'"
                  alt="Sleep status" />
@@ -503,7 +496,7 @@
                             (isChildSleeping(child.id)
                               ? 'bg-gradient-to-br from-indigo-600 to-purple-600 ring-1.5 ring-indigo-300 shadow-md'
                               : 'bg-gradient-to-br from-amber-400 to-orange-400 ring-1.5 ring-amber-200 shadow-sm hover:ring-amber-300')"
-                  title="Copiland doarme">
+                  [title]="'landing.childIsSleeping' | translate">
                   <img [src]="isChildSleeping(child.id) ? '/assets/svgIcons/sleeping-baby-header.svg' : '/assets/svgIcons/awake-baby-header.svg'" 
                        [class]="isChildSleeping(child.id) ? 'w-4 h-4 brightness-0 invert' : 'w-4 h-4'"
                        alt="Sleep status" />
@@ -519,7 +512,7 @@
             <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-transparent text-emerald-600 flex items-center justify-center text-base md:text-lg font-black shadow-sm hover:shadow-md hover:text-emerald-700 transition-all add-child-btn-gradient">
               +
             </div>
-            <span class="text-[10px] md:text-xs font-black text-emerald-700 truncate">Adaugă</span>
+            <span class="text-[10px] md:text-xs font-black text-emerald-700 truncate">{{ 'common.add' | translate }}</span>
           </button>
         </div>
       </div>
@@ -542,14 +535,14 @@
             </div>
             <div class="flex-1 min-w-0">
               <h3 class="text-base md:text-lg font-black text-slate-900 truncate">{{ selectedChild()!.name }}</h3>
-              <p class="text-xs md:text-sm font-semibold text-slate-600">📅 Născut: {{ selectedChild()!.birthDate | date:'dd MMMM yyyy' }}</p>
+              <p class="text-xs md:text-sm font-semibold text-slate-600">📅 {{ 'landing.born' | translate }} {{ selectedChild()!.birthDate | date:'dd MMMM yyyy' }}</p>
               @let diversificare = getDiversificareStatus(selectedChild()!.id);
               <p class="text-xs md:text-sm font-semibold text-amber-700 flex items-center gap-1">
-                🥣 Diversificare:
+                {{ 'landing.diversificationLabel' | translate }}
                 @switch (diversificare.readiness) {
-                  @case ('started') { începută }
-                  @case ('ready') { gata de început ({{ diversificare.ageMonths }} luni) }
-                  @default { recomandată după {{ getRecommendedStartDate(selectedChild()!.id) }} }
+                  @case ('started') { {{ 'landing.diversificationStarted' | translate }} }
+                  @case ('ready') { {{ 'landing.diversificationReady' | translate:{months: diversificare.ageMonths} }} }
+                  @default { {{ 'landing.diversificationRecommended' | translate:{date: getRecommendedStartDate(selectedChild()!.id)} }} }
                 }
               </p>
             </div>
@@ -560,7 +553,7 @@
                      (selectedChild()!.sex === 'male'
                        ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700'
                        : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white hover:from-pink-600 hover:to-pink-700')"
-            title="Editează profil">
+            [title]="'landing.editProfile' | translate">
             ✏️
           </button>
         </div>
@@ -578,8 +571,8 @@
             📚
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="text-xs font-bold text-indigo-900 leading-tight">Articole & Resurse</h3>
-            <p class="text-[11px] text-indigo-600 line-clamp-1">Ghiduri medicale</p>
+            <h3 class="text-xs font-bold text-indigo-900 leading-tight">{{ 'landing.articlesResources' | translate }}</h3>
+            <p class="text-[11px] text-indigo-600 line-clamp-1">{{ 'landing.medicalGuides' | translate }}</p>
           </div>
           <div class="text-indigo-400 group-hover:text-indigo-600 transition-colors flex-shrink-0">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -593,14 +586,13 @@
     <!-- Premium Upsell - Subtle style -->
     <section *ngIf="auth.user() && !auth.hasProAccess()" class="premium-card-subtle" style="margin-bottom: 16px;">
       <div class="premium-main-subtle">
-        <div class="premium-pill-subtle">✨ Premium/Trial Gratuit</div>
-        <h3 class="premium-title-subtle">Deblochează funcții avansate</h3>
-        <p class="premium-copy-subtle">Exporturi PDF, plan de diversificare, statistici detaliate și backup în
-          siguranță.</p>
+        <div class="premium-pill-subtle">{{ 'landing.premiumTrialPill' | translate }}</div>
+        <h3 class="premium-title-subtle">{{ 'landing.unlockAdvancedFeatures' | translate }}</h3>
+        <p class="premium-copy-subtle">{{ 'landing.premiumFeatures' | translate }}</p>
 
         <div class="premium-actions-subtle">
           <button type="button" class="premium-btn-subtle"
-            (click)="router.navigate(['/upgrade'], { queryParams: { from: '/landing' } })">Descoperă planurile</button>
+            (click)="router.navigate(['/upgrade'], { queryParams: { from: '/landing' } })">{{ 'landing.discoverPlans' | translate }}</button>
         </div>
       </div>
     </section>
@@ -610,7 +602,7 @@
       <div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
         <div class="flex items-center gap-3">
           <span class="section-dot"></span>
-          <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">Acțiuni rapide</h2>
+          <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">{{ 'landing.quickActions' | translate }}</h2>
         </div>
       </div>
 
@@ -637,7 +629,7 @@
                 </g>
               </svg>
               <div class="flex flex-col gap-0">
-                <span class="text-xs font-black leading-tight">Somn în curs...</span>
+                <span class="text-xs font-black leading-tight">{{ 'landing.sleepInProgress' | translate }}</span>
                 <span class="text-[10px] font-bold opacity-90">⏱️ {{ getSleepDuration(selectedChild()!.id) }}</span>
               </div>
             </div>
@@ -665,7 +657,7 @@
                 <path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/>
               </g>
             </svg>
-            <span class="text-xs font-black leading-tight">Începe tracking somn</span>
+            <span class="text-xs font-black leading-tight">{{ 'landing.startSleepTracking' | translate }}</span>
           </div>
         </button>
         }
@@ -720,7 +712,7 @@
                   S28.013,48.92,33.133,48.92z"/>
               </g>
             </svg>
-            <span class="text-xs font-black leading-tight">Folosește scutec</span>
+            <span class="text-xs font-black leading-tight">{{ 'landing.useDiaper' | translate }}</span>
           </div>
         </button>
 
@@ -731,7 +723,7 @@
             <svg class="w-5 h-5 sm:w-6 sm:h-6 text-indigo-700 shrink-0" viewBox="0 0 64 64" fill="currentColor">
               <path d="M50.74,9l-2.41,2.41c-2.8-1.59-5.95-1.71-8.13-.22l-.07-.07a3,3,0,0,0-4.24,0,3,3,0,0,0-.76,1.32,3,3,0,0,0-2.78.8L9,36.6a3,3,0,0,0,0,4.24L23.16,55h0a3,3,0,0,0,4.24,0L50.74,31.65A3,3,0,0,0,51.21,28a2.86,2.86,0,0,0,.94-.64,3,3,0,0,0,.54-3.47c1.6-2.18,1.5-5.4-.12-8.26L55,13.26A3,3,0,0,0,50.74,9Zm-1.42,5.66c2.39,2.39,3.18,5.6,2,7.67l-9.7-9.7C43.72,11.5,46.93,12.29,49.32,14.68Zm-12-2.13a1,1,0,0,1,1.42,0l12,12a1,1,0,0,1,0,1.41,1,1,0,0,1-1.42,0l-12-12a1,1,0,0,1,0-1.42ZM26,53.57a1,1,0,0,1-1.41,0h0L10.43,39.42a1,1,0,0,1,0-1.41l17-17L43,36.6,41.55,38l-5.66-5.66a1,1,0,0,0-1.41,1.42l5.65,5.65L37.3,42.25l-3.53-3.53a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41l3.54,3.54L33.06,46.5,27.4,40.84A1,1,0,0,0,26,42.25l5.66,5.66-2.83,2.83L25.28,47.2a1,1,0,0,0-1.41,0,1,1,0,0,0,0,1.42l3.53,3.53ZM49.32,30.23l-5,4.95L28.82,19.63l5-4.95a1,1,0,0,1,1.41,0l.71.7,12,12,1.41,1.42A1,1,0,0,1,49.32,30.23Zm4.25-18.38L51.45,14,50,12.55l2.12-2.12a1,1,0,0,1,1.42,1.42Z"/>
             </svg>
-            <span class="text-xs font-black leading-tight">Hrănește</span>
+            <span class="text-xs font-black leading-tight">{{ 'landing.feedAction' | translate }}</span>
           </div>
         </button>
 
@@ -746,11 +738,11 @@
             <div class="absolute inset-0 bg-white/5 backdrop-blur-sm"></div>
             <div class="relative flex items-center justify-between gap-1.5 sm:gap-2">
               <div class="min-w-0 text-left">
-                <div class="text-[11px] sm:text-xs font-black leading-tight">Administreaza doza</div>
-                <div class="text-[10px] opacity-90 mt-0.5 font-bold leading-tight">de medicament</div>
+                <div class="text-[11px] sm:text-xs font-black leading-tight">{{ 'landing.administrateMedicine' | translate }}</div>
+                <div class="text-[10px] opacity-90 mt-0.5 font-bold leading-tight">{{ 'landing.medicineAction' | translate }}</div>
               </div>
               <div class="flex-shrink-0 text-right">
-                <div class="text-[10px] opacity-90 font-bold leading-tight">Timp rămas</div>
+                <div class="text-[10px] opacity-90 font-bold leading-tight">{{ 'landing.timeRemaining' | translate }}</div>
                 <div class="text-[11px] sm:text-xs font-black leading-tight">{{
                   formatTimeUntilDose(getNextMedicationDose(selectedChild()!.id)!.nextDoseTime) }}</div>
               </div>
@@ -771,7 +763,7 @@
     <section *ngIf="selectedChild()" class="mb-12">
       <div class="flex items-center gap-3 mb-4">
         <span class="section-dot"></span>
-        <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">Instrumente copil</h2>
+        <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">{{ 'landing.childTools' | translate }}</h2>
       </div>
       <div class="grid grid-cols-3 gap-2">
         @for (button of toolButtons(); track button.id) {
@@ -784,9 +776,9 @@
     <div *ngIf="!hasChildren" class="mb-12">
       <div class="empty-card">
         <div class="empty-icon">👶</div>
-        <h2 class="text-2xl font-black text-slate-900 mb-2">Bine ai venit!</h2>
-        <p class="text-slate-500 font-medium mb-6">Adaugă primul copil și pornește jurnalul premium.</p>
-        <button (click)="modal.openAddChild()" class="cta-primary">Începe acum</button>
+        <h2 class="text-2xl font-black text-slate-900 mb-2">{{ 'landing.welcomeMessage' | translate }}</h2>
+        <p class="text-slate-500 font-medium mb-6">{{ 'landing.addFirstChild' | translate }}</p>
+        <button (click)="modal.openAddChild()" class="cta-primary">{{ 'landing.startNow' | translate }}</button>
       </div>
     </div>
   </div>
@@ -802,7 +794,7 @@
             <svg class="w-6 h-6 text-purple-700" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
               <path d="M29.939 22.98c-0.48-1.792-2.325-2.859-4.117-2.377-5.946 1.598-4.053 1.116-10.117 2.711-1.795 0.472-2.857 2.325-2.377 4.117s2.325 2.857 4.117 2.377c6.057-1.623 4.162-1.148 10.117-2.711 1.795-0.471 2.857-2.325 2.377-4.117zM27.589 26.475l-4.036 1.078c-2.009 0.538-3.403-4.884-1.449-5.408l4.036-1.078c3.234-0.866 4.633 4.555 1.449 5.408zM13.156 9.817c-1.089-1.090-2.858-1.090-3.948 0v0c-3.682 3.682-2.517 2.553-6.15 6.15-1.095 1.084-1.089 2.858 0 3.948s2.859 1.090 3.948 0c3.613-3.618 2.452-2.485 6.15-6.15 1.094-1.085 1.089-2.858 0-3.948zM6.453 19.78c-1.972 1.972-5.238-1.356-3.297-3.297l2.885-2.885c-0.949 0.936 2.168 4.426 3.297 3.297l-2.885 2.885zM25.768 14.288c-1.562-5.714-1.047-3.906-2.608-9.733h0c-0.462-1.724-2.236-2.749-3.961-2.287s-2.757 2.239-2.287 3.961c1.588 5.82 1.079 4.011 2.608 9.733 0.461 1.725 2.236 2.749 3.961 2.287s2.758-2.239 2.287-3.961zM20.075 15.903l-1.211-4.52c0.474 1.768 5.572 0.090 5.166-1.384l1.211 4.52c0.815 3.041-4.338 4.473-5.166 1.384z"></path>
             </svg>
-            <span class="text-[9px] font-black text-purple-800 uppercase tracking-widest">Medicamente</span>
+            <span class="text-[9px] font-black text-purple-800 uppercase tracking-widest">{{ 'landing.medications' | translate }}</span>
           </a>
           <span *ngIf="medsExpiringSoon()"
             class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[7px] font-black shadow">!</span>
@@ -855,7 +847,7 @@
                   S28.013,48.92,33.133,48.92z"/>
               </g>
             </svg>
-            <span class="text-[9px] font-black text-green-800 uppercase tracking-widest">Scutece</span>
+            <span class="text-[9px] font-black text-green-800 uppercase tracking-widest">{{ 'landing.diapers' | translate }}</span>
           </a>
           <span *ngIf="diapersLowSoon()"
             class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-amber-500 text-white text-[7px] font-black shadow">!</span>
@@ -908,7 +900,7 @@
                 c21.336,0.039,40.419,14.353,46.425,34.839c1.05,3.582,4.578,5.845,8.269,5.313l0.232-0.034c0.348-0.051,0.824-0.12,0.987-0.12
                 c4.687,0,8.5,3.813,8.5,8.5S344.187,296,339.5,296z"/>
             </svg>
-            <span class="text-[9px] font-black text-orange-800 uppercase tracking-widest">Lapte praf</span>
+            <span class="text-[9px] font-black text-orange-800 uppercase tracking-widest">{{ 'landing.formulaMilk' | translate }}</span>
           </a>
           <span *ngIf="formulaLowSoon()"
             class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-orange-500 text-white text-[7px] font-black shadow">!</span>
@@ -935,7 +927,7 @@
             </div>
             <div class="flex-1 min-w-0">
               <h3 class="text-lg font-black text-slate-900 leading-tight truncate">{{ currentChild.name }}</h3>
-              <p class="text-xs font-black text-slate-500 uppercase tracking-wider truncate">Născut: {{ currentChild.birthDate |
+              <p class="text-xs font-black text-slate-500 uppercase tracking-wider truncate">{{ 'landing.born' | translate }} {{ currentChild.birthDate |
                 date:'dd MMMM yyyy' }}</p>
             </div>
           </div>
@@ -943,47 +935,47 @@
         <div class="flex gap-2">
           <button type="button"
             class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 text-blue-600 flex items-center justify-center transition font-black shadow-lg shadow-blue-200/50"
-            (click)="startEditingChildName(currentChild)" title="Editează profil">✏️</button>
+            (click)="startEditingChildName(currentChild)" [title]="'landing.editProfile' | translate">✏️</button>
         </div>
       </div>
 
       <!-- Options Separator -->
       <div class="flex items-center gap-3 mt-1 mb-1">
         <div class="flex-1 h-px bg-slate-200"></div>
-        <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">Opțiuni</span>
+        <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">{{ 'landing.options' | translate }}</span>
         <div class="flex-1 h-px bg-slate-200"></div>
       </div>
 
       <div class="grid grid-cols-3 gap-2">
         <button (click)="selectChildAndNavigate()" class="drawer-action bg-gradient-to-br from-blue-500/20 to-blue-600/10 hover:from-blue-500/30 hover:to-blue-600/20 transition-all">
           <span class="text-xl">💉</span>
-          <span class="text-[10px] font-black text-blue-800 uppercase tracking-wide">Vaccinări</span>
+          <span class="text-[10px] font-black text-blue-800 uppercase tracking-wide">{{ 'landing.vaccinations' | translate }}</span>
         </button>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToMeasurements()" class="drawer-action bg-gradient-to-br from-purple-500/20 to-purple-600/10 hover:from-purple-500/30 hover:to-purple-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">📊</span>
-            <span class="text-[10px] font-black text-purple-800 uppercase tracking-wide">Măsurări</span>
+            <span class="text-[10px] font-black text-purple-800 uppercase tracking-wide">{{ 'landing.measurements' | translate }}</span>
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToFeeding()" class="drawer-action bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 hover:from-emerald-500/30 hover:to-emerald-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">🍼</span>
-            <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wide">Alimentație</span>
+            <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wide">{{ 'landing.feeding' | translate }}</span>
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToDiversificare()" class="drawer-action bg-gradient-to-br from-amber-500/20 to-amber-600/10 hover:from-amber-500/30 hover:to-amber-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">🥕</span>
-            <span class="text-[10px] font-black text-amber-800 uppercase tracking-wide">Diversificare</span>
+            <span class="text-[10px] font-black text-amber-800 uppercase tracking-wide">{{ 'landing.diversification' | translate }}</span>
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToTeething()" class="drawer-action bg-gradient-to-br from-teal-500/20 to-teal-600/10 hover:from-teal-500/30 hover:to-teal-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">🦷</span>
-            <span class="text-[10px] font-black text-teal-800 uppercase tracking-wide">Dentiție</span>
+            <span class="text-[10px] font-black text-teal-800 uppercase tracking-wide">{{ 'landing.teething' | translate }}</span>
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
@@ -1004,13 +996,13 @@
                 <path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/>
               </g>
             </svg>
-            <span class="text-[10px] font-black text-indigo-800 uppercase tracking-wide">Somn</span>
+            <span class="text-[10px] font-black text-indigo-800 uppercase tracking-wide">{{ 'landing.sleep' | translate }}</span>
           </button>
         </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToTreatments()" class="drawer-action bg-gradient-to-br from-rose-500/20 to-rose-600/10 hover:from-rose-500/30 hover:to-rose-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">💊</span>
-            <span class="text-[10px] font-black text-rose-800 uppercase tracking-wide">Tratamente</span>
+            <span class="text-[10px] font-black text-rose-800 uppercase tracking-wide">{{ 'landing.treatments' | translate }}</span>
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
 
@@ -1018,14 +1010,14 @@
         <div class="relative ribbon-wrap">
           <button (click)="navigateToDevelopment()" class="drawer-action bg-gradient-to-br from-pink-500/20 to-pink-600/10 hover:from-pink-500/30 hover:to-pink-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">🧠</span>
-            <span class="text-[10px] font-black text-pink-800 uppercase tracking-wide">Dezvoltare</span>
+            <span class="text-[10px] font-black text-pink-800 uppercase tracking-wide">{{ 'landing.development' | translate }}</span>
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
         </div>
         <div class="relative ribbon-wrap">
           <button (click)="navigateToExport()" class="drawer-action bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 hover:from-cyan-500/30 hover:to-cyan-600/20 transition-all" [class.locked]="!auth.hasProAccess()">
             <span class="text-xl">📄</span>
-            <span class="text-[10px] font-black text-cyan-800 uppercase tracking-wide">Export</span>
+            <span class="text-[10px] font-black text-cyan-800 uppercase tracking-wide">{{ 'landing.export' | translate }}</span>
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
 
@@ -1033,7 +1025,7 @@
         <div class="relative ribbon-wrap">
           <button (click)="openDeleteChild(currentChild)" class="drawer-action bg-gradient-to-br from-red-500/20 to-red-600/10 hover:from-red-500/30 hover:to-red-600/20 transition-all">
             <span class="text-xl">🗑️</span>
-            <span class="text-[10px] font-black text-red-800 uppercase tracking-wide">Șterge copilul</span>
+            <span class="text-[10px] font-black text-red-800 uppercase tracking-wide">{{ 'landing.deleteChild' | translate }}</span>
           </button>
           <span *ngIf="!auth.hasProAccess()" class="pro-ribbon">PRO</span>
 
@@ -1045,13 +1037,13 @@
         <button (click)="closeChildDrawer()"
           class="inline-flex flex-col items-center justify-center gap-0.5 px-3 py-2 bg-gradient-to-r from-slate-100 to-slate-200 hover:from-slate-200 hover:to-slate-300 text-slate-700 rounded-xl font-black shadow-lg shadow-slate-200/50 transition-all active:scale-95 uppercase tracking-wide">
           <span class="text-base">▼</span>
-          <span class="text-[8px]">Închide opțiuni</span>
+          <span class="text-[8px]">{{ 'landing.closeOptions' | translate }}</span>
         </button>
 
         <button type="button"
           class="flex-1 flex flex-col items-center justify-center gap-1 px-4 py-3 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl font-black shadow-lg transition-all active:scale-95"
           (click)="openDeleteChild(currentChild)">
-          <span class="text-[11px] uppercase tracking-wide">Șterge profilul</span>
+          <span class="text-[11px] uppercase tracking-wide">{{ 'landing.deleteProfile' | translate }}</span>
         </button>
       </div>
     </div>
@@ -1059,16 +1051,16 @@
 
   <!-- Add Child Modal -->
   <app-modal-layout *ngIf="modal.modalState().addChild"
-    [title]="hasChildren ? 'Adaugă alt copil' : 'Adaugă copilul tău'" icon="👶" theme="blue" [showFooter]="true"
-    [showSaveButton]="true" saveLabel="Salvează" closeLabel="Anulează" [isSaveDisabled]="!isAddChildFormValid()"
+    [title]="hasChildren ? ('landing.addAnotherChild' | translate) : ('landing.addChild' | translate)" icon="👶" theme="blue" [showFooter]="true"
+    [showSaveButton]="true" [saveLabel]="'common.save' | translate" [closeLabel]="'common.cancel' | translate" [isSaveDisabled]="!isAddChildFormValid()"
     [maxWidth]="'max-w-md'" (close)="handleCloseAddChild()" (save)="startJourney()">
 
     <div content class="space-y-5">
       <div *ngIf="isDemo">
         <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">
-          Cum îl cheamă? <span class="text-red-600">*</span>
+          {{ 'landing.childNameLabel' | translate }} <span class="text-red-600">*</span>
         </label>
-        <input [(ngModel)]="babyName" type="text" placeholder="Ex: Maria"
+        <input [(ngModel)]="babyName" type="text" [placeholder]="'landing.exampleNameMaria' | translate"
           class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
       </div>
 
@@ -1079,38 +1071,38 @@
         <button type="button" (click)="initializeDemo()"
           class="relative w-full py-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl font-black shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3">
           <span class="text-xl">🎨</span>
-          <span>Încarcă Date Demo</span>
+          <span>{{ 'landing.loadDemoData' | translate }}</span>
         </button>
-        <p class="text-xs text-center text-slate-500 mt-2 font-semibold">Vezi aplicația cu date precompletate</p>
+        <p class="text-xs text-center text-slate-500 mt-2 font-semibold">{{ 'landing.seeAppWithData' | translate }}</p>
       </div>
 
       <div>
         <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">
-          Cum îl cheamă? <span class="text-red-600">*</span>
+          {{ 'landing.childNameLabel' | translate }} <span class="text-red-600">*</span>
         </label>
-        <input [(ngModel)]="babyName" type="text" placeholder="Ex: Luca sau Maria"
+        <input [(ngModel)]="babyName" type="text" [placeholder]="'landing.exampleNameLuca' | translate"
           class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
       </div>
 
       <div>
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Sex</label>
+        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'landing.sexLabel' | translate }}</label>
         <div class="grid grid-cols-2 gap-3">
           <button type="button" (click)="babySex = 'male'"
             [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
                            (babySex === 'male' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
-            👦 Băiat
+            👦 {{ 'landing.boy' | translate }}
           </button>
           <button type="button" (click)="babySex = 'female'"
             [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
                            (babySex === 'female' ? 'bg-pink-500 text-white border-pink-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
-            👧 Fată
+            👧 {{ 'landing.girl' | translate }}
           </button>
         </div>
       </div>
 
       <div>
         <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">
-          Când s-a născut? <span class="text-red-600">*</span>
+          {{ 'landing.birthDateLabel' | translate }} <span class="text-red-600">*</span>
         </label>
         <input [(ngModel)]="birthDate" type="date" lang="ro"
           class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
@@ -1127,27 +1119,26 @@
       <div class="flex items-start gap-3">
         <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-2xl">🗑️</div>
         <div>
-          <p class="text-xs font-black uppercase tracking-[0.14em] text-red-500">Confirmare ștergere</p>
-          <h3 class="text-xl font-black text-slate-900">Șterge copilul?</h3>
-          <p class="text-sm text-slate-600 mt-1">Se vor șterge datele asociate (dentiție, diversificare, alăptare,
-            măsurători, vaccinări marcate) doar pe acest dispozitiv și în Google Drive la următoarea sincronizare.</p>
+          <p class="text-xs font-black uppercase tracking-[0.14em] text-red-500">{{ 'landing.confirmDelete' | translate }}</p>
+          <h3 class="text-xl font-black text-slate-900">{{ 'landing.deleteChildConfirm' | translate }}</h3>
+          <p class="text-sm text-slate-600 mt-1">{{ 'landing.deleteChildMessage' | translate }}</p>
         </div>
       </div>
 
       <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 text-sm text-slate-700"
         *ngIf="childPendingDelete() as child">
         <div class="font-black text-slate-900 truncate">{{ child.name }}</div>
-        <div class="text-xs text-slate-500">Născut: {{ child.birthDate | date:'dd MMMM yyyy' }}</div>
+        <div class="text-xs text-slate-500">{{ 'landing.born' | translate }} {{ child.birthDate | date:'dd MMMM yyyy' }}</div>
       </div>
 
       <div class="flex gap-3 pt-2">
         <button (click)="cancelDelete()"
           class="flex-1 py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition">
-          Anulează
+          {{ 'common.cancel' | translate }}
         </button>
         <button (click)="confirmDeleteChild()"
           class="flex-1 py-3 rounded-xl font-black text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow-lg active:scale-95 transition">
-          Șterge
+          {{ 'common.delete' | translate }}
         </button>
       </div>
     </div>
@@ -1164,12 +1155,12 @@
             class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl flex-shrink-0">
             📞</div>
           <div>
-            <p class="text-xs font-black uppercase tracking-[0.14em] text-blue-500">Numere de urgență</p>
-            <h3 class="text-xl font-black text-slate-900">Numere Utile</h3>
+            <p class="text-xs font-black uppercase tracking-[0.14em] text-blue-500">{{ 'landing.emergencyNumbers' | translate }}</p>
+            <h3 class="text-xl font-black text-slate-900">{{ 'landing.usefulNumbers' | translate }}</h3>
           </div>
         </div>
         <button type="button" (click)="openEditNumbersModal()" class="text-2xl hover:scale-110 transition"
-          title="Editează">
+          [title]="'common.edit' | translate">
           ✏️
         </button>
       </div>
@@ -1195,14 +1186,14 @@
 
       <button (click)="modal.closePhoneNumbers()"
         class="w-full py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition">
-        Închide
+        {{ 'common.close' | translate }}
       </button>
     </div>
   </div>
 
   <!-- Edit Useful Numbers Modal -->
-  <app-modal-layout *ngIf="modal.modalState().editPhoneNumbers" title="Gestionează Numere Utile" icon="📞" theme="blue"
-    [showFooter]="true" [showSaveButton]="false" closeLabel="Gata" [maxWidth]="'max-w-2xl'"
+  <app-modal-layout *ngIf="modal.modalState().editPhoneNumbers" [title]="'landing.manageUsefulNumbers' | translate" icon="📞" theme="blue"
+    [showFooter]="true" [showSaveButton]="false" [closeLabel]="'landing.done' | translate" [maxWidth]="'max-w-2xl'"
     (close)="closeEditNumbersModal()">
 
     <div content class="space-y-5">
@@ -1210,42 +1201,42 @@
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 md:p-5 space-y-4">
         <div>
           <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">
-            Titlu <span class="text-red-600">*</span>
+            {{ 'landing.title' | translate }} <span class="text-red-600">*</span>
           </label>
-          <input type="text" [(ngModel)]="newNumberTitle" placeholder="Ex: Urgențe Medicale"
+          <input type="text" [(ngModel)]="newNumberTitle" [placeholder]="'landing.exampleEmergency' | translate"
             class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </div>
 
         <div>
           <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">
-            Număr de telefon <span class="text-red-600">*</span>
+            {{ 'landing.phoneNumber' | translate }} <span class="text-red-600">*</span>
           </label>
-          <input type="text" [(ngModel)]="newNumberPhone" placeholder="Ex: 112 sau 0219421"
+          <input type="text" [(ngModel)]="newNumberPhone" [placeholder]="'landing.examplePhone' | translate"
             class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">Categorie</label>
+            <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">{{ 'landing.category' | translate }}</label>
             <select [(ngModel)]="newNumberCategory"
               class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="emergency">Urgență</option>
-              <option value="medical">Medical</option>
-              <option value="support">Suport</option>
-              <option value="other">Altele</option>
+              <option value="emergency">{{ 'landing.emergency' | translate }}</option>
+              <option value="medical">{{ 'landing.medical' | translate }}</option>
+              <option value="support">{{ 'landing.support' | translate }}</option>
+              <option value="other">{{ 'landing.other' | translate }}</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">Culoare</label>
+            <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">{{ 'landing.color' | translate }}</label>
             <select [(ngModel)]="newNumberColor"
               class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="red">Roșu</option>
-              <option value="purple">Purpuriu</option>
-              <option value="blue">Albastru</option>
-              <option value="amber">Galben</option>
-              <option value="green">Verde</option>
-              <option value="pink">Roz</option>
+              <option value="red">{{ 'landing.red' | translate }}</option>
+              <option value="purple">{{ 'landing.purple' | translate }}</option>
+              <option value="blue">{{ 'landing.blue' | translate }}</option>
+              <option value="amber">{{ 'landing.yellow' | translate }}</option>
+              <option value="green">{{ 'landing.green' | translate }}</option>
+              <option value="pink">{{ 'landing.pink' | translate }}</option>
             </select>
           </div>
         </div>
@@ -1253,16 +1244,16 @@
         <div class="flex flex-col md:flex-row gap-2">
           <button (click)="saveNumber()" [disabled]="!isNumberFormValid()"
             class="flex-1 py-3 md:py-2.5 text-sm md:text-base rounded-lg font-black text-white bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition">
-            {{ editingNumber() ? 'Actualizează' : 'Adaugă' }}
+            {{ editingNumber() ? ('common.update' | translate) : ('common.add' | translate) }}
           </button>
           @if (editingNumber()) {
           <button (click)="deleteNumber(editingNumber()!.id)"
             class="px-4 py-3 md:py-2.5 text-sm md:text-base rounded-lg font-black text-white bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 transition">
-            Șterge
+            {{ 'common.delete' | translate }}
           </button>
           <button (click)="resetNumberForm()"
             class="px-4 py-3 md:py-2.5 text-sm md:text-base rounded-lg font-black text-slate-700 bg-slate-200 hover:bg-slate-300 transition">
-            Anulează
+            {{ 'common.cancel' | translate }}
           </button>
           }
         </div>
@@ -1270,19 +1261,19 @@
 
       <!-- List of Numbers -->
       <div class="space-y-2 max-h-96 overflow-y-auto">
-        <h4 class="text-sm font-black text-slate-700 mt-4">Numerele tale:</h4>
+        <h4 class="text-sm font-black text-slate-700 mt-4">{{ 'landing.yourNumbers' | translate }}</h4>
         @for (num of usefulNumbers(); track num.id; let i = $index) {
         <div
           class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-3 hover:bg-slate-100 transition">
           <div class="flex flex-col gap-1">
             <button (click)="moveNumberUp(num.id)" [disabled]="i === 0"
               class="px-2 py-1 rounded-lg font-black text-slate-600 hover:bg-blue-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
-              title="Mută sus">
+              [title]="'landing.moveUp' | translate">
               ⬆️
             </button>
             <button (click)="moveNumberDown(num.id)" [disabled]="i === usefulNumbers().length - 1"
               class="px-2 py-1 rounded-lg font-black text-slate-600 hover:bg-blue-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
-              title="Mută jos">
+              [title]="'landing.moveDown' | translate">
               ⬇️
             </button>
           </div>
@@ -1299,7 +1290,7 @@
               class="px-3 py-2 rounded-lg font-black text-red-600 hover:bg-red-100 transition">
               🗑️
             </button>
-            <span *ngIf="!num.isCustom" class="px-3 py-2 text-xs font-black text-slate-400">Implicit</span>
+            <span *ngIf="!num.isCustom" class="px-3 py-2 text-xs font-black text-slate-400">{{ 'landing.defaultLabel' | translate }}</span>
           </div>
         </div>
         }
@@ -1307,30 +1298,30 @@
 
       <button (click)="resetToDefaults()"
         class="w-full py-2.5 rounded-lg font-black text-slate-600 bg-slate-100 hover:bg-slate-200 transition text-sm">
-        Resetează la valorile implicite
+        {{ 'landing.resetToDefaults' | translate }}
       </button>
     </div>
 
   </app-modal-layout>
 
   <!-- Edit Child Name Modal -->
-  <app-modal-layout *ngIf="modal.modalState().editChild" title="Modifică informațiile" icon="✏️" theme="blue"
-    [showFooter]="true" [showSaveButton]="true" saveLabel="Salvează" closeLabel="Anulează"
+  <app-modal-layout *ngIf="modal.modalState().editChild" [title]="'landing.modifyInfo' | translate" icon="✏️" theme="blue"
+    [showFooter]="true" [showSaveButton]="true" [saveLabel]="'common.save' | translate" [closeLabel]="'common.cancel' | translate"
     [isSaveDisabled]="!isEditChildFormValid()" [maxWidth]="'max-w-md'" (close)="closeEditChildNameModal()"
     (save)="saveChildName()">
 
     <div content class="space-y-4">
       <div>
         <label class="block text-sm font-black text-slate-700 mb-2">
-          Nume <span class="text-red-600">*</span>
+          {{ 'landing.name' | translate }} <span class="text-red-600">{{ 'landing.required' | translate }}</span>
         </label>
-        <input type="text" [(ngModel)]="editChildNameValue" placeholder="Ex: Andrei"
+        <input type="text" [(ngModel)]="editChildNameValue" [placeholder]="'landing.exampleNameAndrei' | translate"
           class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold">
       </div>
 
       <div>
         <label class="block text-sm font-black text-slate-700 mb-2">
-          Data nașterii <span class="text-red-600">*</span>
+          {{ 'landing.birthDate' | translate }} <span class="text-red-600">{{ 'landing.required' | translate }}</span>
         </label>
         <input type="date" [(ngModel)]="editChildBirthDate"
           class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold">
@@ -1340,8 +1331,8 @@
   </app-modal-layout>
 
   <!-- Medication Dose Modal -->
-  <app-modal-layout *ngIf="selectedDoseInfo()" [title]="'Administrează doză'" [icon]="'💊'" [theme]="'purple'"
-    [closeLabel]="'Anulează'" [saveLabel]="'✓ Administrează'" (close)="closeDoseModal()" (save)="administreDose()">
+  <app-modal-layout *ngIf="selectedDoseInfo()" [title]="'landing.administerDose' | translate" [icon]="'💊'" [theme]="'purple'"
+    [closeLabel]="'common.cancel' | translate" [saveLabel]="'landing.administer' | translate" (close)="closeDoseModal()" (save)="administreDose()">
     <div content class="space-y-4">
       @if (selectedDoseInfo()) {
       <!-- Medicine Info Card -->
@@ -1372,7 +1363,7 @@
               </div>
               @if (!consumeMedicineFromStock()) {
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black whitespace-nowrap">
-                Stoc nu se consumă
+                {{ 'landing.withoutStockConsumption' | translate }}
               </span>
               }
             </div>
@@ -1385,7 +1376,7 @@
           <div class="flex items-start gap-2">
             <span class="text-lg md:text-xl flex-shrink-0">🏥</span>
             <div class="flex-1 min-w-0">
-              <p class="text-xs font-black text-purple-600 uppercase tracking-wider mb-1">Afecțiune</p>
+              <p class="text-xs font-black text-purple-600 uppercase tracking-wider mb-1">{{ 'landing.condition' | translate }}</p>
               <p class="text-sm md:text-base font-bold text-purple-900">{{ selectedDoseInfo()!.treatment.condition }}
               </p>
             </div>
@@ -1396,7 +1387,7 @@
           <div class="flex items-start gap-2 pt-3 border-t border-purple-200">
             <span class="text-lg md:text-xl flex-shrink-0">📝</span>
             <div class="flex-1 min-w-0">
-              <p class="text-xs font-black text-purple-600 uppercase tracking-wider mb-1">Notițe</p>
+              <p class="text-xs font-black text-purple-600 uppercase tracking-wider mb-1">{{ 'landing.notesLabel' | translate }}</p>
               <p class="text-sm md:text-base text-purple-800 leading-relaxed">{{ selectedDoseInfo()!.treatment.notes }}
               </p>
             </div>
@@ -1412,8 +1403,8 @@
                  [ngModel]="consumeMedicineFromStock()"
                  (ngModelChange)="consumeMedicineFromStock.set($event)" />
           <div>
-            <p class="text-sm md:text-base font-black text-purple-900">Consumă din stocul propriu</p>
-            <p class="text-xs md:text-sm text-purple-700">Dacă debifezi, doza se înregistrează fără să scadă stocul.</p>
+            <p class="text-sm md:text-base font-black text-purple-900">{{ 'landing.consumeFromStock' | translate }}</p>
+            <p class="text-xs md:text-sm text-purple-700">{{ 'landing.stockNote' | translate }}</p>
           </div>
         </div>
         <span class="text-lg md:text-xl">💊</span>
@@ -1422,11 +1413,11 @@
       <div class="bg-green-50 border-2 border-green-200 rounded-xl p-3 md:p-4 flex items-start gap-2 md:gap-3">
         <span class="text-lg md:text-xl flex-shrink-0">✓</span>
         <div class="flex-1 min-w-0">
-          <p class="text-xs md:text-sm font-bold text-green-800 leading-relaxed">Doza va fi înregistrată.
+          <p class="text-xs md:text-sm font-bold text-green-800 leading-relaxed">{{ 'landing.doseWillBeRecorded' | translate }}
             @if (consumeMedicineFromStock()) {
-              Stocul se va actualiza automat.
+              {{ 'landing.stockAutoUpdated' | translate }}
             } @else {
-              Stocul nu va fi modificat.
+              {{ 'landing.stockWontChange' | translate }}
             }
           </p>
         </div>
