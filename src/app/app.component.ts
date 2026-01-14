@@ -16,6 +16,7 @@ import { SleepService } from './services/sleep.service';
 import { DevelopmentService } from './services/development.service';
 import { AuthService } from './services/auth.service';
 import { PwaService } from './services/pwa.service';
+import { CapacitorService } from './core/capacitor.service';
 import { ToastContainerComponent } from './components/toast-container/toast-container.component';
 import { ModalLayoutComponent } from './components/shared/modal-layout/modal-layout.component';
 import { FreeTrialWelcomeComponent } from './components/free-trial-welcome/free-trial-welcome.component';
@@ -47,6 +48,7 @@ export class AppComponent implements OnInit, OnDestroy {
   storage = inject(StorageService);
   googleDrive = inject(GoogleDriveService);
   pwa = inject(PwaService);
+  capacitor = inject(CapacitorService);
   measurementService = inject(MeasurementService);
   medicineService = inject(MedicineService);
   diaperService = inject(DiaperService);
@@ -130,6 +132,9 @@ export class AppComponent implements OnInit, OnDestroy {
   };
 
   ngOnInit() {
+    // Initialize Capacitor for mobile platforms
+    this.capacitor.initializeApp();
+
     // Set default birth date to today
     const today = new Date();
     const year = today.getFullYear();

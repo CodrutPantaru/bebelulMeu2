@@ -48,4 +48,19 @@ Thumbs.db
 .env.*.local
 
 # Supabase
+
+# Keystore and signing configurations - NEVER COMMIT
+*.keystore
+keystore.properties
+KEYSTORE_PASSWORD.txt
+android/keystore.properties
+
+# Android local configurations
+android/local.properties
+android/.gradle/
+android/build/
+
+# iOS Pod files
+ios/Pods/
+ios/Podfile.lock
 .supabase/

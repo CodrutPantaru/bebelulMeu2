@@ -93,9 +93,12 @@ export class Header {
     try {
       // Deconectare de la Supabase
       await this.auth.signOut();
-      this.router.navigate(['/login']);
+      // Ensure logout is complete before navigating
+      await new Promise(resolve => setTimeout(resolve, 300));
+      this.router.navigate(['/login'], { replaceUrl: true });
     } catch (err) {
       // Error handled silently
+      console.error('Logout error:', err);
     } finally {
       this.isLoggingOut.set(false);
       this.closeMenu();

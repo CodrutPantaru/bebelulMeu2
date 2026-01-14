@@ -12,6 +12,8 @@ import { DevelopmentComponent } from './components/development/development.compo
 import { SleepingComponent } from './components/sleeping/sleeping.component';
 import { TreatmentsComponent } from './components/treatments/treatments.component';
 import { LoginComponent } from './components/login/login.component';
+import { ForgotPasswordComponent } from './components/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './components/reset-password/reset-password.component';
 import { UpgradeComponent } from './components/upgrade/upgrade.component';
 import { SettingsComponent } from './components/settings/settings.component';
 import { ConfigComponent } from './components/config/config.component';
@@ -30,6 +32,8 @@ import { proGuard } from './guards/pro.guard';
 export const routes: Routes = [
   { path: '', component: LandingComponent },
   { path: 'login', component: LoginComponent },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'reset-password', component: ResetPasswordComponent },
   { path: 'upgrade', component: UpgradeComponent },
   { path: 'settings', component: SettingsComponent },
   { path: 'config', component: ConfigComponent },

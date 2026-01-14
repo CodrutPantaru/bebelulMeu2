@@ -80,6 +80,13 @@
           <span class="text-sm font-black text-slate-700 uppercase tracking-wide">Versiune</span>
           <span class="text-sm font-black text-blue-600 bg-blue-50/70 px-3 py-1 rounded-lg">v{{ appVersion }}</span>
         </div>
+        
+        <!-- Platform Info -->
+        <div class="flex justify-between items-center p-4 bg-gradient-to-br from-green-50/60 to-emerald-100/60 rounded-2xl border border-green-200/60 shadow-sm hover:shadow-md transition-all hover:bg-emerald-100/60">
+          <span class="text-sm font-black text-slate-700 uppercase tracking-wide">Platformă</span>
+          <span class="text-sm font-black text-green-600 bg-green-50/70 px-3 py-1 rounded-lg">{{ appInfo.getPlatformLabel() }}</span>
+        </div>
+
         <a routerLink="/resources" class="block p-4 bg-gradient-to-br from-indigo-50/60 to-purple-100/60 hover:from-indigo-100/60 hover:to-purple-100 rounded-2xl border border-indigo-200/60 font-black text-slate-800 transition-all shadow-sm hover:shadow-md hover:bg-indigo-100/80">
           📚 Resurse & Articole (SEO)
         </a>

@@ -5,6 +5,7 @@ import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { StripeService } from '../../services/stripe.service';
 import { StorageService } from '../../services/storage.service';
+import { AppInfoService } from '../../services/app-info.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { APP_VERSION } from '../../version';
@@ -22,6 +23,7 @@ export class SettingsComponent {
   private stripe = inject(StripeService);
   private router = inject(Router);
   private storage = inject(StorageService);
+  appInfo = inject(AppInfoService);
   modal = inject(ModalService);
 
   user = this.auth.user;
@@ -43,7 +45,10 @@ export class SettingsComponent {
 
   logout(): void {
     this.auth.signOut();
-    this.router.navigate(['/login'], { replaceUrl: true });
+    // Use setTimeout to ensure signOut is complete before navigation
+    setTimeout(() => {
+      this.router.navigate(['/login'], { replaceUrl: true });
+    }, 300);
   }
 
   goBack(): void {

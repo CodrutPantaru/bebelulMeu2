@@ -211,6 +211,21 @@ export class AuthService implements OnDestroy {
     return data;
   }
 
+  async requestPasswordReset(email: string) {
+    const redirectTo = `${window.location.origin}/reset-password`;
+    const { error } = await this.supabase.auth.resetPasswordForEmail(email, {
+      redirectTo
+    });
+    if (error) throw error;
+  }
+
+  async updatePassword(newPassword: string) {
+    const { error } = await this.supabase.auth.updateUser({
+      password: newPassword
+    });
+    if (error) throw error;
+  }
+
   requireAuth(redirectTo?: string) {
     if (this.session()) return true;
     return this.router.createUrlTree(['/login'], {
