@@ -3,7 +3,7 @@ import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TreatmentService } from '../../services/treatment.service';
 import { StorageService } from '../../services/storage.service';
 import { MedicineService } from '../../services/medicine.service';
@@ -49,6 +49,7 @@ export class TreatmentsComponent {
   modal = inject(ModalService);
   toast = inject(ToastService);
   private sanitizer = inject(DomSanitizer);
+  private translate = inject(TranslateService);
 
   Math = Math;
 
@@ -259,7 +260,7 @@ export class TreatmentsComponent {
     const allHealed = treatmentsInCondition.length > 0 && treatmentsInCondition.every(t => t.status === 'healed');
     
     if (allHealed) {
-      this.toast.error('Afecțiunea este marcată ca vindecată. Marchează ca nevindecată pentru a adăuga medicamente.', 3000);
+      this.toast.error(this.translate.instant('modals.errors.conditionCured'), 3000);
       return;
     }
     
@@ -395,7 +396,7 @@ export class TreatmentsComponent {
         durationDays: form.durationDays,
         notes: form.notes
       });
-      this.toast.success('Tratament actualizat!');
+      this.toast.success(this.translate.instant('toasts.success.treatmentUpdated'));
     } else {
       let medicineIdToUse = form.medicineId;
 
@@ -433,7 +434,7 @@ export class TreatmentsComponent {
         notes: form.notes,
         status: 'active'
       });
-      this.toast.success('Tratament adăugat!');
+      this.toast.success(this.translate.instant('toasts.success.treatmentAdded'));
     }
 
     this.closeTreatmentModal();
@@ -449,7 +450,7 @@ export class TreatmentsComponent {
     if (!id) return;
 
     this.treatmentService.deleteTreatment(id);
-    this.toast.success('Tratament șters!');
+    this.toast.success(this.translate.instant('toasts.success.treatmentDeleted'));
     this.showDeleteConfirm.set(false);
     this.treatmentToDelete.set(null);
   }
@@ -468,7 +469,7 @@ export class TreatmentsComponent {
       'cancelled': 'Anulat',
       'healed': 'Vindecată'
     };
-    this.toast.success(`Tratament marcat ca ${statusLabels[status]}!`);
+    this.toast.success(this.translate.instant('toasts.success.treatmentStatus', { status: statusLabels[status] }));
   }
 
   markConditionAsHealed(condition: string) {
@@ -489,7 +490,7 @@ export class TreatmentsComponent {
     treatmentsInCondition.forEach(t => {
       this.treatmentService.updateTreatment(t.id, { status: 'healed' });
     });
-    this.toast.success(`Afecțiune "${condition}" marcată ca vindecată!`);
+    this.toast.success(this.translate.instant('toasts.success.conditionCured', { condition: condition }));
     this.cancelHealCondition();
   }
 
@@ -498,7 +499,7 @@ export class TreatmentsComponent {
     treatmentsInCondition.forEach(t => {
       this.treatmentService.updateTreatment(t.id, { status: 'active' });
     });
-    this.toast.success(`Afecțiune "${condition}" reactivată!`, 2500);
+    this.toast.success(this.translate.instant('toasts.success.conditionReactivated', { condition: condition }), 2500);
   }
 
   openDoseModal(treatment: Treatment) {
@@ -566,7 +567,7 @@ export class TreatmentsComponent {
       }
     }
 
-    this.toast.success(form.skipped ? 'Doză marcată ca sărită!' : 'Doză înregistrată!');
+    this.toast.success(form.skipped ? this.translate.instant('toasts.success.doseSkipped') : this.translate.instant('toasts.success.doseRecorded'));
     this.closeDoseModal();
   }
 
@@ -674,7 +675,7 @@ export class TreatmentsComponent {
     if ('Notification' in window && Notification.permission === 'default') {
       Notification.requestPermission().then(permission => {
         if (permission === 'granted') {
-          this.toast.success('✅ Notificări pentru medicamente activate!', 3000);
+          this.toast.success(this.translate.instant('toasts.success.medNotificationsEnabled'), 3000);
         }
       });
     }
@@ -683,14 +684,14 @@ export class TreatmentsComponent {
   setMedicationNotificationBefore(minutes: number) {
     this.medicationNotificationMinutesBefore.set(minutes);
     localStorage.setItem('medicationNotificationMinutesBefore', minutes.toString());
-    this.toast.success(`✅ Notificări setate pentru ${minutes} minute înainte`, 3000);
+    this.toast.success(this.translate.instant('toasts.success.medNotificationsBefore', { minutes: minutes }), 3000);
   }
 
   toggleMedicationNotifications() {
     const newValue = !this.medicationNotificationsEnabled();
     this.medicationNotificationsEnabled.set(newValue);
     localStorage.setItem('medicationNotificationsEnabled', newValue.toString());
-    this.toast.success(newValue ? '✅ Notificări pentru medicamente activate!' : '❌ Notificări pentru medicamente dezactivate!', 3000);
+    this.toast.success(newValue ? this.translate.instant('toasts.success.medNotificationsEnabled') : this.translate.instant('toasts.success.notificationsDisabled'), 3000);
   }
 
   ngOnInit() {

@@ -29,7 +29,7 @@ import { ToolButtonComponent, ToolButtonConfig } from "../shared/tool-button/too
 import { filter, Subject, takeUntil } from "rxjs";
 import { SelectOnFocusDirective } from "../../directives/select-on-focus.directive";
 import { NumberInputDirective } from "../../directives/number-input.directive";
-import { TranslatePipe } from "@ngx-translate/core";
+import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-landing',
@@ -60,6 +60,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
   private pushNotification = inject(PushNotificationService);
+  private translate = inject(TranslateService);
   auth = inject(AuthService);
   modal = inject(ModalService);
   private sanitizer = inject(DomSanitizer);
@@ -371,7 +372,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     const remainingPortions = Math.max(0, totalPortions - (lot.consumedPortions || 0));
 
     if (perBoxPortions > 0 && remainingPortions <= Math.ceil(perBoxPortions / 2)) {
-      this.toast.warning('⚠️ Mai ai aproximativ jumătate de cutie. Recomandare: comandă din timp ca să nu rămâi fără stoc.');
+      this.toast.warning(this.translate.instant('toasts.warning.halfBoxRemaining'));
     }
   }
 
@@ -422,7 +423,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!childId) return;
     
     this.diaperService.addChildToDiaper(diaperId, childId);
-    this.toast.success('Lotul de scutece a fost asignat copilului!');
+    this.toast.success(this.translate.instant('toasts.success.diaperBatchAssigned'));
     this.closeDiaperAssignModal();
   }
 
@@ -557,13 +558,13 @@ export class LandingComponent implements OnInit, OnDestroy {
         const notificationInterval = this.breastfeedingNotificationInterval() * 60; // Convert to seconds
         if (elapsed === notificationInterval) {
           this.showBreastfeedingNotification(`⏱️ Timer de alăptare rulează de ${this.breastfeedingNotificationInterval()} minute. ${this.getBreastfeedingDuration()} acumulat.`);
-          this.toast.info(`⏱️ Timer de alăptare rulează de ${this.breastfeedingNotificationInterval()} minute. ${this.getBreastfeedingDuration()} acumulat.`, 5000);
+          this.toast.info(this.translate.instant('toasts.info.timerRunning', { interval: this.breastfeedingNotificationInterval(), duration: this.getBreastfeedingDuration() }), 5000);
         }
 
         // Auto-stop at 3 hours (safety limit)
         if (elapsed >= 10800) { // 3 * 60 * 60 seconds
           this.showBreastfeedingNotification('⏰ Timer de alăptare a ajuns la 3 ore. Oprit automat pentru siguranță.');
-          this.toast.warning('⏰ Timer de alăptare a ajuns la 3 ore. Oprit automat pentru siguranță.', 5000);
+          this.toast.warning(this.translate.instant('toasts.warning.timerAutoStopped'), 5000);
           this.stopBreastfeedingTimer();
         }
       }
@@ -683,20 +684,20 @@ export class LandingComponent implements OnInit, OnDestroy {
       notes
     });
 
-    this.toast.success(`Alăptare salvată: ${volumeMl}ml`);
+    this.toast.success(this.translate.instant('toasts.success.breastfeedingSaved', { volume: volumeMl }));
   }
 
   async saveTimerToDatabase() {
     const subscription = this.pushNotification.getSubscription();
     if (!subscription) {
-      this.toast.warning('Activează notificările pentru alerte în background', 3000);
+      this.toast.warning(this.translate.instant('toasts.warning.enableNotifications'), 3000);
       return;
     }
 
     try {
       const { data: { user } } = await this.supabase.auth.getUser();
       if (!user) {
-        this.toast.warning('Loghează-te pentru notificări în background', 4000);
+        this.toast.warning(this.translate.instant('toasts.warning.loginForNotifications'), 4000);
         return;
       }
 
@@ -774,7 +775,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       if (totalElapsed >= notificationInterval && state.lastNotificationTime < state.startTime) {
         // Show notification for missed interval
         this.showBreastfeedingNotification(`⏱️ Timer de alăptare a depășit ${this.breastfeedingNotificationInterval()} minute în background!`);
-        this.toast.info(`⏱️ Timer de alăptare a depășit ${this.breastfeedingNotificationInterval()} minute în background!`, 5000);
+        this.toast.info(this.translate.instant('toasts.info.timerExceeded', { interval: this.breastfeedingNotificationInterval() }), 5000);
       }
 
       // Update durations based on which side was active
@@ -794,7 +795,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.startBreastfeedingTimer();
 
       // Show notification
-      this.toast.info(`⏱️ Timer de alăptare reactivat. ${this.getBreastfeedingDuration()} acumulat.`, 5000);
+      this.toast.info(this.translate.instant('toasts.info.timerReactivated', { duration: this.getBreastfeedingDuration() }), 5000);
     } catch (e) {
       localStorage.removeItem('breastfeedingState');
     }
@@ -1022,7 +1023,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.notifyIfHalfBoxOrLess(activeFormula.id);
     }
 
-    this.toast.success(`Alimentare adăugată: ${volumeMl}ml`);
+    this.toast.success(this.translate.instant('toasts.success.feedingSaved', { volume: volumeMl }));
     this.closeQuickFeedingModal();
   }
 
@@ -1054,7 +1055,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!childId) return;
     
     this.formulaService.addChildToFormula(formulaId, childId);
-    this.toast.success('Lotul de lapte praf a fost asignat copilului!');
+    this.toast.success(this.translate.instant('toasts.success.formulaBatchAssigned'));
     this.closeQuickFeedingModal();
   }
 
@@ -1173,7 +1174,7 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   initializeDemo(): void {
     this.demoData.initializeDemoData();
-    this.toast.success('Date demo încărcate! Explorează aplicația 🎉', 5000);
+    this.toast.success(this.translate.instant('toasts.success.demoDataLoaded'), 5000);
     // Remove demo param from URL
     window.history.replaceState({}, '', window.location.pathname);
   }
@@ -1196,7 +1197,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       // If tracking, stop it
       const entry = this.sleepService.stopSleepTracking(childId);
       if (entry) {
-        this.toast.success(`Somn înregistrat: ${Math.floor(entry.duration / 60)}h ${entry.duration % 60}m`);
+        this.toast.success(this.translate.instant('toasts.success.sleepRecorded', { hours: Math.floor(entry.duration / 60), minutes: entry.duration % 60 }));
       }
     } else {
       // If not tracking, start it
@@ -1271,14 +1272,14 @@ export class LandingComponent implements OnInit, OnDestroy {
 
     // If user doesn't want to consume from stock, just log and close
     if (!this.consumeDiaperFromStock()) {
-      this.toast.success('Scutec înregistrat (fără consum din stoc).');
+      this.toast.success(this.translate.instant('toasts.success.diaperRecorded'));
       this.closeQuickDiaperModal();
       return;
     }
     
     // Check if there's an active diaper
     if (!activeDiaper) {
-      this.toast.warning('Nu există un lot de scutece asignat. Stocul nu va fi afectat.');
+      this.toast.warning(this.translate.instant('toasts.warning.noDiaperBatch'));
       this.closeQuickDiaperModal();
       return;
     }
@@ -1302,9 +1303,9 @@ export class LandingComponent implements OnInit, OnDestroy {
         this.diaperWarningLink.set(link);
         this.showDiaperWarningModal.set(true);
       } else if (remainingStock <= 20) {
-        this.toast.warning(`⚠️ Atenție! Mai ai doar ${remainingStock} scutece rămase. Ia în considerare să cumperi în curând.`);
+        this.toast.warning(this.translate.instant('toasts.warning.lowDiaperStock', { count: remainingStock }));
       } else {
-        this.toast.success('Am scăzut 1 scutec din lotul activ.');
+        this.toast.success(this.translate.instant('toasts.success.diaperStockDecreased'));
       }
     }
     this.closeQuickDiaperModal();
@@ -1624,7 +1625,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       // Stop tracking
       const entry = this.sleepService.stopSleepTracking(childId);
       if (entry) {
-        this.toast.success(`Somn înregistrat: ${Math.floor(entry.duration / 60)}h ${entry.duration % 60}m`);
+        this.toast.success(this.translate.instant('toasts.success.sleepRecorded', { hours: Math.floor(entry.duration / 60), minutes: entry.duration % 60 }));
       }
     } else {
       // Start tracking
@@ -1933,7 +1934,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     if ('Notification' in window && Notification.permission === 'default') {
       Notification.requestPermission().then(permission => {
         if (permission === 'granted') {
-          this.toast.success('✅ Notificări push activate!', 3000);
+          this.toast.success(this.translate.instant('toasts.success.notificationsEnabled'), 3000);
         }
       });
     }
@@ -1950,7 +1951,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   updateNotificationInterval(minutes: number) {
     this.breastfeedingNotificationInterval.set(minutes);
     localStorage.setItem('breastfeedingNotificationInterval', minutes.toString());
-    this.toast.success(`✅ Interval notificare: ${minutes} minute`, 3000);
+    this.toast.success(this.translate.instant('toasts.success.notificationInterval', { minutes: minutes }), 3000);
   }
 
   // Medication dose tracking
@@ -2128,7 +2129,7 @@ export class LandingComponent implements OnInit, OnDestroy {
           const expirationDate = new Date(medicineOpenedAt);
           expirationDate.setDate(expirationDate.getDate() + medicineToUpdate.shelfLifeDays);
           if (new Date() > expirationDate) {
-            this.toast.error('❌ Medicamentul a expirat! Nu poate fi administrat.');
+            this.toast.error(this.translate.instant('toasts.error.medExpired'));
             return;
           }
         }
@@ -2159,7 +2160,7 @@ export class LandingComponent implements OnInit, OnDestroy {
           const expirationDate = new Date(medicineOpenedAt);
           expirationDate.setDate(expirationDate.getDate() + medicine.shelfLifeDays);
           if (new Date() > expirationDate) {
-            this.toast.error('❌ Medicamentul a expirat! Nu poate fi administrat.');
+            this.toast.error(this.translate.instant('toasts.error.medExpired'));
             return;
           }
         }
@@ -2180,7 +2181,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.medicineService.updateMedicine(medicineToUpdate.id, { quantity: Math.max(0, medicineToUpdate.quantity - dosageNumber) });
     }
 
-    this.toast.success('✅ Doză administrată!');
+    this.toast.success(this.translate.instant('toasts.success.doseAdministered'));
     this.closeDoseModal();
   }
 
@@ -2233,7 +2234,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     if ('Notification' in window && Notification.permission === 'default') {
       Notification.requestPermission().then(permission => {
         if (permission === 'granted') {
-          this.toast.success('✅ Notificări pentru medicamente activate!', 3000);
+          this.toast.success(this.translate.instant('toasts.success.medNotificationsEnabled'), 3000);
           this.startMedicationNotificationCheck();
         }
       });
@@ -2243,7 +2244,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   setMedicationNotificationBefore(minutes: number) {
     this.medicationNotificationMinutesBefore.set(minutes);
     localStorage.setItem('medicationNotificationMinutesBefore', minutes.toString());
-    this.toast.success(`✅ Notificări setate pentru ${minutes} minute înainte`, 3000);
+    this.toast.success(this.translate.instant('toasts.success.medNotificationsBefore', { minutes: minutes }), 3000);
   }
 
   getUnitIconSVGForDose(unit: string): SafeHtml {

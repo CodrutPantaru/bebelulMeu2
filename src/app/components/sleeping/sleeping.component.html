@@ -1,8 +1,8 @@
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Somn"
-  subtitle="Monitorizare ore de somn"
+  [title]="'sleeping.title' | translate"
+  [subtitle]="'sleeping.subtitle' | translate"
   icon="😴">
 </app-header>
 
@@ -14,27 +14,27 @@
       <section class="bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-lg shadow-slate-200/50 border border-slate-100">
         <div class="flex justify-between items-start gap-4 flex-wrap">
           <div>
-            <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500">Azi</p>
+            <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500">{{ 'sleeping.today' | translate }}</p>
             <p class="text-4xl font-black text-slate-800 leading-tight">
               {{ formatDuration(today.totalHours) }}
               <span class="text-sm text-slate-400 font-bold">/ {{ (recommendedSleep()?.min || 11) }}-{{ recommendedSleep()?.max || 14 }}h</span>
             </p>
             @if (today.totalMinutes > 0) {
-              <p class="text-sm font-semibold text-emerald-600 mt-1">✓ Total somn</p>
+              <p class="text-sm font-semibold text-emerald-600 mt-1">✓ {{ 'sleeping.totalSleep' | translate }}</p>
             } @else {
               <p class="text-sm font-semibold text-slate-400 mt-1">{{ 'sleeping.noRecordsToday' | translate }}</p>
             }
           </div>
           <div class="rounded-2xl bg-gradient-to-br from-blue-100 to-indigo-100 px-4 py-3">
             <p class="text-2xl">😴</p>
-            <p class="text-[11px] font-black text-blue-700 mt-1 uppercase tracking-wide">{{ today.entries.length }} intrări</p>
+            <p class="text-[11px] font-black text-blue-700 mt-1 uppercase tracking-wide">{{ today.entries.length }} {{ 'sleeping.entries' | translate }}</p>
           </div>
         </div>
 
         @if (recommendedSleep()) {
           <div class="mt-5 pt-5 border-t border-slate-100">
             <div class="flex justify-between mb-2">
-              <span class="text-xs font-bold text-slate-600">Progres</span>
+              <span class="text-xs font-bold text-slate-600">{{ 'sleeping.progress' | translate }}</span>
               <span class="text-sm font-bold text-slate-800">{{ formatDuration(today.totalHours) }} / {{ recommendedSleep()?.min }}-{{ recommendedSleep()?.max }}h</span>
             </div>
             <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
@@ -50,26 +50,26 @@
     <section class="bg-white rounded-3xl p-6 shadow-lg shadow-slate-200/50 border border-slate-100">
       <div class="flex justify-between items-start mb-4">
         <div>
-          <h3 class="text-lg font-black text-slate-800 mb-1">Grafic {{ chartPeriod() === 'daily' ? 'Zilnic' : chartPeriod() === 'weekly' ? 'Săptămânal' : chartPeriod() === 'monthly' ? 'Lunar' : 'Anual' }}</h3>
-          <p class="text-sm text-slate-500">Ore de somn {{ chartPeriod() === 'daily' ? 'pe zi (7 zile)' : chartPeriod() === 'weekly' ? 'pe săptămână (4 săpt)' : chartPeriod() === 'monthly' ? 'pe lună (12 luni)' : 'pe an (3 ani)' }}</p>
+          <h3 class="text-lg font-black text-slate-800 mb-1">{{ 'sleeping.graphDaily' | translate }} {{ chartPeriod() === 'weekly' ? ('sleeping.graphWeekly' | translate) : chartPeriod() === 'monthly' ? ('sleeping.graphMonthly' | translate) : chartPeriod() === 'yearly' ? ('sleeping.graphYearly' | translate) : '' }}</h3>
+          <p class="text-sm text-slate-500">{{ 'sleeping.totalSleep' | translate }} {{ chartPeriod() === 'daily' ? ('sleeping.perDay' | translate) : chartPeriod() === 'weekly' ? ('sleeping.perWeek' | translate) : chartPeriod() === 'monthly' ? ('sleeping.perMonth' | translate) : ('sleeping.perYear' | translate) }}</p>
         </div>
         <button (click)="toggleFullScreenChart()" class="px-2 py-2 md:px-4 md:py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
-          <span class="hidden md:inline">🖥️ Full-screen</span>
+          <span class="hidden md:inline">🖥️ {{ 'sleeping.fullscreen' | translate }}</span>
           <span class="md:hidden">🖥️</span>
         </button>
       </div>
 
       <!-- Period Selector -->
       <div class="flex gap-2 mb-4">        <button (click)="setChartPeriod('daily')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'daily' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-          📅 Zilnic
+          📅 {{ 'sleeping.daily' | translate }}
         </button>        <button (click)="setChartPeriod('weekly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'weekly' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-          📊 Săptămânal
+          📊 {{ 'sleeping.weekly' | translate }}
         </button>
         <button (click)="setChartPeriod('monthly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'monthly' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-          📅 Lunar
+          📅 {{ 'sleeping.monthly' | translate }}
         </button>
         <button (click)="setChartPeriod('yearly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'yearly' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-          📈 Anual
+          📈 {{ 'sleeping.yearly' | translate }}
         </button>
       </div>
 

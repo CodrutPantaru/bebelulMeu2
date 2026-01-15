@@ -1,8 +1,8 @@
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Contul meu"
-  subtitle="Cont și sincronizare"
+  [title]="'settings.title' | translate"
+  [subtitle]="'settings.subtitle' | translate"
   icon="👤">
 </app-header>
 
@@ -17,14 +17,14 @@
     <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-100/50 p-8 transition-all hover:shadow-3xl">
       <h2 class="text-2xl font-black text-slate-900 mb-6 flex items-center gap-3">
         <span class="text-3xl">👤</span>
-        <span>Contul tău</span>
+        <span>{{ 'settings.yourAccount' | translate }}</span>
       </h2>
 
       @if (user()) {
         <div class="space-y-4">
           <div class="flex items-center justify-between p-4 bg-gradient-to-br from-blue-50/60 via-blue-100/40 to-blue-50/60 rounded-2xl border border-blue-200/60 shadow-sm hover:shadow-md transition-all">
             <div class="flex-1 min-w-0">
-              <p class="text-xs font-black uppercase tracking-widest text-blue-600">Email</p>
+              <p class="text-xs font-black uppercase tracking-widest text-blue-600">{{ 'settings.email' | translate }}</p>
               <p class="text-lg font-black text-slate-900 mt-1 truncate" [title]="user()?.email">
                 {{ (user()?.email?.length || 0) > 36 ? (user()?.email | slice:0:36) + '…' : (user()?.email || '—') }}
               </p>
@@ -33,10 +33,10 @@
 
           <div class="flex items-center justify-between p-4 bg-gradient-to-br from-purple-50/60 via-purple-100/40 to-purple-50/60 rounded-2xl border border-purple-200/60 shadow-sm hover:shadow-md transition-all">
             <div>
-              <p class="text-xs font-black uppercase tracking-widest text-purple-600">Tip Cont</p>
+              <p class="text-xs font-black uppercase tracking-widest text-purple-600">{{ 'settings.accountType' | translate }}</p>
               <p class="text-lg font-black text-slate-900 mt-1">{{ accessLabel() }}</p>
               @if (isTrialActive()) {
-                <p class="text-xs text-purple-600 mt-1">Încă {{ trialDaysLeft() }} zile trial</p>
+                <p class="text-xs text-purple-600 mt-1">{{ 'settings.trialDaysRemaining' | translate: { days: trialDaysLeft() } }}</p>
               }
             </div>
           </div>
@@ -44,25 +44,25 @@
           @if (hasPaidPlan() && !isTrialActive()) {
             <button (click)="openPortal()"
                     class="w-full py-4 bg-gradient-to-r from-purple-500 via-purple-600 to-indigo-600 hover:from-purple-600 hover:via-purple-700 hover:to-indigo-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg">
-              💳 Gestionează Abonament
+              💳 {{ 'settings.manageSubscription' | translate }}
             </button>
           } @else {
             <a routerLink="/upgrade"
                class="block w-full py-4 bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg text-center">
-              ⭐ Upgrade la Pro
+              ⭐ {{ 'settings.upgradeToPro' | translate }}
             </a>
           }
 
           <button (click)="logout()"
                   class="w-full py-4 bg-gradient-to-r from-red-500 via-red-600 to-rose-600 hover:from-red-600 hover:via-red-700 hover:to-rose-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg">
-            🚪 Ieșire din Cont
+            🚪 {{ 'settings.logout' | translate }}
           </button>
         </div>
       } @else {
         <div class="text-center py-12">
-          <p class="text-slate-600 font-black mb-6 text-lg">Nu ești autentificat</p>
+          <p class="text-slate-600 font-black mb-6 text-lg">{{ 'settings.notAuthenticated' | translate }}</p>
           <a routerLink="/login" class="inline-block px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-2xl font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
-            🔐 Conectează-te
+            🔐 {{ 'settings.login' | translate }}
           </a>
         </div>
       }
@@ -72,11 +72,11 @@
     <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-100/50 p-8 transition-all hover:shadow-3xl">
       <h2 class="text-2xl font-black text-slate-900 mb-6 flex items-center gap-3">
         <span class="text-3xl">🌍</span>
-        <span>Limba / Language</span>
+        <span>{{ 'settings.language' | translate }}</span>
       </h2>
 
       <div class="flex justify-between items-center p-4 bg-gradient-to-br from-blue-50/60 to-indigo-100/60 rounded-2xl border border-blue-200/60 shadow-sm hover:shadow-md transition-all">
-        <span class="text-sm font-black text-slate-700 uppercase tracking-wide">Alege limba</span>
+        <span class="text-sm font-black text-slate-700 uppercase tracking-wide">{{ 'settings.languageLabel' | translate }}</span>
         <app-language-selector></app-language-selector>
       </div>
     </div>
@@ -85,7 +85,7 @@
     <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-100/50 p-8 transition-all hover:shadow-3xl">
       <h2 class="text-2xl font-black text-slate-900 mb-6 flex items-center gap-3">
         <span class="text-3xl">ℹ️</span>
-        <span>Despre Aplicație</span>
+        <span>{{ 'settings.about' | translate }}</span>
       </h2>
 
       <div class="space-y-3">

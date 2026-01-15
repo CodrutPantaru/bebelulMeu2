@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, effect, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StripeService } from '../../services/stripe.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
@@ -25,6 +25,7 @@ export class UpgradeComponent implements OnInit {
   trialCountdown = signal<string>('');
   private countdownTimer: any = null;
   private toast = inject(ToastService);
+  private translate = inject(TranslateService);
   
   plans = [
     {
@@ -167,7 +168,7 @@ export class UpgradeComponent implements OnInit {
           { trialEnd: mode === 'subscription' ? trialEndUnix : undefined }
         );
       } catch (error) {
-        this.modal.openError('Eroare plată', 'Eroare la inițierea plății.');
+        this.modal.openError(this.translate.instant('modals.errors.paymentError'), this.translate.instant('modals.errors.paymentInitError'));
       } finally {
         this.isLoading = false;
       }
@@ -184,7 +185,7 @@ export class UpgradeComponent implements OnInit {
         const endLabel = end ? end.toLocaleString('ro-RO', { dateStyle: 'medium', timeStyle: 'short' }) : '';
 
         if (result?.unchanged) {
-          this.toast.info('Planul este deja activ.');
+          this.toast.info(this.translate.instant('toasts.success.planActive'));
         } else {
           const scheduledMsg = result?.reused
             ? 'Schimbarea de plan era deja programată; am actualizat programarea pentru finalul perioadei curente.'
@@ -193,7 +194,7 @@ export class UpgradeComponent implements OnInit {
           this.toast.success(withDate);
         }
       } catch (_err) {
-        this.modal.openError('Eroare plan', 'Nu am putut programa schimbarea planului.');
+        this.modal.openError(this.translate.instant('modals.errors.planError'), this.translate.instant('modals.errors.planChangeError'));
       } finally {
         this.isLoading = false;
       }
@@ -213,7 +214,7 @@ export class UpgradeComponent implements OnInit {
         { trialEnd: mode === 'subscription' ? trialEndUnix : undefined }
       );
     } catch (error) {
-      this.modal.openError('Eroare plată', 'Eroare la inițierea plății.');
+      this.modal.openError(this.translate.instant('modals.errors.paymentError'), this.translate.instant('modals.errors.paymentInitError'));
     } finally {
       // Resetăm butoanele chiar dacă fereastra Stripe este închisă fără plată
       this.isLoading = false;

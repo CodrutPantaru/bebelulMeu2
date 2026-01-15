@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { signal, computed } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { DiversificareService } from '../../services/diversificare.service';
 import { ToastService } from '../../services/toast.service';
@@ -35,6 +35,7 @@ export class DiversificareComponent implements OnInit {
   private measurementService = inject(MeasurementService);
   private router = inject(Router);
   modal = inject(ModalService);
+  private translate = inject(TranslateService);
 
   activeChild = computed(() => this.storageService.getActiveChild());
   
@@ -197,7 +198,7 @@ export class DiversificareComponent implements OnInit {
 
     const f = this.form();
     if (!f.name || !f.category) {
-      this.modal.openError('Eroare', 'Introduceți nume și categorie');
+      this.modal.openError(this.translate.instant('modals.errors.title'), this.translate.instant('modals.errors.enterNameCategory'));
       return;
     }
 

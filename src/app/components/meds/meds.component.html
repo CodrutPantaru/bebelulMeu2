@@ -1,8 +1,8 @@
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Medicamente"
-  subtitle="Countdown medicamente"
+  [title]="'meds.title' | translate"
+  [subtitle]="'meds.subtitle' | translate"
   icon="💊">
 </app-header>
 
@@ -30,7 +30,7 @@
 
                 <div class="text-right">
                   <p class="text-4xl font-black leading-none" [ngClass]="med.quantity <= 0 ? 'text-red-600' : med.quantity <= med.initialQuantity * 0.2 ? 'text-orange-600' : 'text-blue-700'">{{ med.quantity }}</p>
-                  <p class="text-xs text-slate-500 font-semibold">{{ med.unit }} rămas</p>
+                  <p class="text-xs text-slate-500 font-semibold">{{ med.unit }} {{ 'meds.remaining' | translate }}</p>
                 </div>
               </div>
 
@@ -47,7 +47,7 @@
               <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 @if (med.openedAt) {
                   <div class="info-tile">
-                    <p class="info-label">Deschis la</p>
+                    <p class="info-label">{{ 'meds.openedAt' | translate }}</p>
                     <p class="info-value">{{ med.openedAt | date:'dd MMM yyyy' }}</p>
                   </div>
                   <div class="info-tile">

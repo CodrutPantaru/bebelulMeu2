@@ -1,7 +1,7 @@
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Dentiție"
+  [title]="'teething.title' | translate"
   icon="🦷">
 </app-header>
 
@@ -20,7 +20,7 @@
           <div>
             <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500 mb-2 flex items-center gap-2">
               <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
-              Progres dentiție
+              {{ 'teething.progress' | translate }}
             </p>
             <p class="text-4xl font-black mb-1">
               <span class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
@@ -29,7 +29,7 @@
               <span class="text-slate-300 text-2xl mx-1">/</span>
               <span class="text-slate-400 text-2xl">{{ progress().total }}</span>
             </p>
-            <p class="text-sm font-bold text-slate-500">dinți de lapte</p>
+            <p class="text-sm font-bold text-slate-500">{{ 'teething.teeth' | translate }}</p>
           </div>
           <div class="relative">
             <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-600 rounded-3xl blur-lg opacity-40 animate-pulse"></div>

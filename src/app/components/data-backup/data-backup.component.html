@@ -1,7 +1,7 @@
 <div class="min-h-screen pb-20 pt-2 px-4 md:px-6 bg-gradient-to-br from-slate-50 via-blue-50/30 to-emerald-50/20">
   <app-header 
-    [title]="'Salvarea datelor în Google Drive'"
-    [subtitle]="'Salvează sau recuperează datele bebelusului tau din Google Drive când ai nevoie.'"
+    [title]="'backup.title' | translate"
+    [subtitle]="'backup.subtitle' | translate"
     [icon]="'☁️'"
     [showBack]="true"
     [backRoute]="'/'"
@@ -28,13 +28,13 @@
       <div class="flex items-start gap-3.5 p-6 border-b border-slate-100/80">
         <span class="text-[38px] leading-none drop-shadow-sm">⬆️</span>
         <div class="flex-1">
-          <h2 class="text-xl font-black text-slate-900 tracking-tight">Trimite datele în Drive</h2>
+          <h2 class="text-xl font-black text-slate-900 tracking-tight">{{ 'backup.uploadTitle' | translate }}</h2>
         </div>
       </div>
       
       <div class="p-6 space-y-3">
         <p class="text-[15px] font-semibold text-slate-600 leading-relaxed tracking-tight">{{ 'backup.saveInfo' | translate }}</p>
-        <p class="text-sm text-slate-500 leading-relaxed">Vor fi salvate toate datele: copii, măsurători, tratamente, somn, alimentație, diversificare, scutece și vaccinuri. Dacă ai salvat date anterior, acestea vor fi actualizate.</p>
+        <p class="text-sm text-slate-500 leading-relaxed">{{ 'backup.saveDetails' | translate }}</p>
       </div>
       
       <div class="p-6 pt-5 border-t border-slate-100/80">
@@ -42,7 +42,7 @@
           [disabled]="fullPageLoading()" 
           (click)="openUploadConfirm()"
           class="w-full py-4 rounded-2xl font-black text-base tracking-tight text-white bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/30 transition-all duration-250 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none relative overflow-hidden group">
-          <span class="relative z-10">Salvează în Drive</span>
+          <span class="relative z-10">{{ 'backup.syncNow' | translate }}</span>
           <div class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 max-md:opacity-100 group-hover:opacity-100 transition-opacity duration-250"></div>
         </button>
       </div>
@@ -55,13 +55,13 @@
       <div class="flex items-start gap-3.5 p-6 border-b border-slate-100/80">
         <span class="text-[38px] leading-none drop-shadow-sm">⬇️</span>
         <div class="flex-1">
-          <h2 class="text-xl font-black text-slate-900 tracking-tight">Descarcă din Drive</h2>
+          <h2 class="text-xl font-black text-slate-900 tracking-tight">{{ 'backup.downloadTitle' | translate }}</h2>
         </div>
       </div>
       
       <div class="p-6 space-y-3">
-        <p class="text-[15px] font-semibold text-slate-600 leading-relaxed tracking-tight">Recuperează datele salvate anterior în Google Drive.</p>
-        <p class="text-sm text-slate-500 leading-relaxed">Datele din Drive vor fi combinate cu cele de pe telefon, păstrând mereu informațiile cele mai recente.</p>
+        <p class="text-[15px] font-semibold text-slate-600 leading-relaxed tracking-tight">{{ 'backup.downloadLabel' | translate }}</p>
+        <p class="text-sm text-slate-500 leading-relaxed">{{ 'backup.mergeNote' | translate }}</p>
       </div>
       
       <div class="p-6 pt-5 border-t border-slate-100/80">
@@ -69,7 +69,7 @@
           [disabled]="fullPageLoading()" 
           (click)="openDownloadConfirm()"
           class="w-full py-4 rounded-2xl font-black text-base tracking-tight text-white bg-gradient-to-r from-sky-500 to-sky-600 shadow-lg shadow-sky-500/25 hover:shadow-xl hover:shadow-sky-500/30 transition-all duration-250 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none relative overflow-hidden group">
-          <span class="relative z-10">Recuperează din Drive</span>
+          <span class="relative z-10">{{ 'backup.downloadButton' | translate }}</span>
           <div class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 max-md:opacity-100 group-hover:opacity-100 transition-opacity duration-250"></div>
         </button>
       </div>
@@ -78,11 +78,11 @@
 
   <!-- Upload Confirmation Modal -->
   <app-modal-layout *ngIf="showUploadConfirm()" 
-    [title]="'Salvează în Drive'" 
+    [title]="'backup.uploadTitle' | translate" 
     [icon]="'⬆️'" 
     [theme]="'green'"
-    [closeLabel]="'Anulează'" 
-    [saveLabel]="'Salvează'"
+    [closeLabel]="'common.cancel' | translate" 
+    [saveLabel]="'backup.syncNow' | translate"
     [isSaveDisabled]="checkingDrive()"
     (close)="showUploadConfirm.set(false)" 
     (save)="uploadToDrive()">
@@ -162,11 +162,11 @@
 
   <!-- Download Confirmation Modal -->
   <app-modal-layout *ngIf="showDownloadConfirm()" 
-    [title]="'Recuperează din Drive'" 
+    [title]="'backup.downloadTitle' | translate" 
     [icon]="'⬇️'" 
     [theme]="'blue'"
-    [closeLabel]="'Anulează'" 
-    [saveLabel]="'Recuperează'"
+    [closeLabel]="'common.cancel' | translate" 
+    [saveLabel]="'backup.downloadButton' | translate"
     [isSaveDisabled]="checkingDrive() || !driveFileDetected()"
     (close)="showDownloadConfirm.set(false)" 
     (save)="downloadFromDrive()">

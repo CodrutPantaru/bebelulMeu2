@@ -1,8 +1,8 @@
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Vaccinări"
-  subtitle="Calendar personalizat"
+  [title]="'timeline.title' | translate"
+  [subtitle]="'timeline.subtitle' | translate"
   icon="💉">
 </app-header>
 
@@ -12,7 +12,7 @@
     <div class="bg-white/90 backdrop-blur-xl p-6 rounded-3xl shadow-lg shadow-slate-200/50 border border-slate-100">
       <div class="flex justify-between items-center mb-4">
         <div>
-          <p class="text-xs uppercase tracking-[0.12em] font-black text-slate-400">Grad de protecție</p>
+          <p class="text-xs uppercase tracking-[0.12em] font-black text-slate-400">{{ 'timeline.protectionLevel' | translate }}</p>
           <p class="text-2xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             {{ progressPercent() | number:'1.0-0' }}%
           </p>
@@ -31,11 +31,11 @@
   </section>
 
   <nav class="px-6 flex gap-3 mb-8 sticky top-20 z-30 bg-gradient-to-b from-slate-50/95 to-blue-50/70 backdrop-blur-sm py-3 shadow-sm border-b border-white/60">
-    @for (f of ['toate', 'viitoare', 'efectuate']; track f) {
+    @for (f of ['timeline.allVaccines', 'timeline.upcoming', 'timeline.completed']; track f) {
       <button (click)="currentFilter.set(f)"
               [class]="'flex-1 py-4 rounded-3xl text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300 ' + 
                        (currentFilter() === f ? 'bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-2xl shadow-slate-400/30 scale-105' : 'bg-white/90 backdrop-blur-md text-slate-400 shadow-lg shadow-slate-200/50 border border-slate-200/50 hover:scale-102')">
-        {{ f }}
+        {{ f | translate }}
       </button>
     }
   </nav>
@@ -78,20 +78,22 @@
             <div class="absolute -top-4 -right-3 flex gap-2 z-10">
               @if (item.isOptional) {
                 <button (click)="deleteOptionalVaccine(item.id, $event)"
-                        class="w-11 h-11 rounded-2xl flex items-center justify-center border-4 border-white shadow-lg active:scale-90 transition-all bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-purple-200">
+                        class="w-11 h-11 rounded-2xl flex items-center justify-center border-4 border-white shadow-lg active:scale-90 transition-all bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-purple-200"
+                        [title]="'timeline.deleteOptional' | translate">
                   <span class="text-lg">🗑️</span>
                 </button>
               }
               @if (item.isUpcoming && !item.isDone) {
                 <div class="px-5 py-2.5 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg shadow-orange-300/50 border-4 border-white">
-                  🔥 {{ item.daysUntil }} zile
+                  🔥 {{ item.daysUntil }} {{ 'timeline.daysUntil' | translate }}
                 </div>
               }
               @if (!item.isDone) {
                 <button (click)="scheduleReminder(item, $event)" 
                         [class]="'w-11 h-11 rounded-2xl flex items-center justify-center border-4 border-white shadow-lg active:scale-90 transition-all ' + 
                                  (item.isUpcoming && !item.isDone ? 'bg-gradient-to-br from-red-500 to-red-600 text-white shadow-red-200' : 
-                                  'bg-gradient-to-br from-orange-400 to-orange-500 text-white shadow-orange-200 hover:from-orange-500 hover:to-orange-600')">
+                                  'bg-gradient-to-br from-orange-400 to-orange-500 text-white shadow-orange-200 hover:from-orange-500 hover:to-orange-600')"
+                        [title]="'timeline.scheduleReminder' | translate">
                   <span class="text-lg">🔔</span>
                 </button>
               }

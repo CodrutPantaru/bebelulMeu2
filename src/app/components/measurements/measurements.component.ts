@@ -16,6 +16,7 @@ import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 import { ChartViewComponent, ChartPeriodType, ChartPeriodConfig } from '../shared/chart-view/chart-view.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 // Register required Chart.js components once for this standalone component
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
@@ -23,7 +24,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 @Component({
   selector: 'app-measurements',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, PageFooterComponent, ModalLayoutComponent, ChartViewComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, BaseChartDirective, PageFooterComponent, ModalLayoutComponent, ChartViewComponent, TranslateModule],
   templateUrl: './measurements.component.html',
   styleUrl: './measurements.component.css'
 })
@@ -36,6 +37,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   modal = inject(ModalService);
   private whoService = inject(WHOPercentileService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
 
   activeChild = computed(() => this.storageService.getActiveChild());
   measurements = computed(() => this.measurementService.getAllMeasurements());
@@ -451,7 +453,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
     const value = parseFloat(form.value);
     
     if (!value || value <= 0 || !form.date) {
-      this.modal.openError('Eroare', 'Introduceți o valoare validă');
+      this.modal.openError(this.translate.instant('modals.errors.title'), this.translate.instant('modals.errors.invalidValue'));
       return;
     }
 
@@ -461,12 +463,12 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
     today.setHours(23, 59, 59, 999);
     
     if (measurementDate < birthDate) {
-      this.modal.openError('Eroare', 'Data măsurătorii nu poate fi înainte de data nașterii');
+      this.modal.openError(this.translate.instant('modals.errors.title'), this.translate.instant('modals.errors.dateBeforeBirth'));
       return;
     }
     
     if (measurementDate > today) {
-      this.modal.openError('Eroare', 'Data măsurătorii nu poate fi în viitor');
+      this.modal.openError(this.translate.instant('modals.errors.title'), this.translate.instant('modals.errors.dateInFuture'));
       return;
     }
 

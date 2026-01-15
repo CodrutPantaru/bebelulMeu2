@@ -4,13 +4,13 @@
       <div class="flex items-center gap-3">
         <img src="/assets/icons/appHeader.png" alt="Bebelul Meu" class="h-8 w-8 rounded-md shadow-sm" />
         <div>
-          <h1 class="text-sm font-black text-slate-800">Politică de Confidențialitate</h1>
-          <p class="text-xs text-slate-500">Protecția datelor tale</p>
+          <h1 class="text-sm font-black text-slate-800">{{ 'privacy.title' | translate }}</h1>
+          <p class="text-xs text-slate-500">{{ 'privacy.subtitle' | translate }}</p>
         </div>
       </div>
       <button type="button" (click)="closeWindow()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100">
         <span class="text-lg">✕</span>
-        <span class="text-sm font-medium">Închide</span>
+        <span class="text-sm font-medium">{{ 'privacy.close' | translate }}</span>
       </button>
     </div>
     </header>
@@ -21,132 +21,132 @@
 
     <!-- Last Updated -->
     <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
-      <p class="text-xs font-black uppercase tracking-widest text-blue-600">Ultima actualizare</p>
-      <p class="text-sm text-blue-900">5 ianuarie 2026</p>
+      <p class="text-xs font-black uppercase tracking-widest text-blue-600">{{ 'privacy.lastUpdated' | translate }}</p>
+      <p class="text-sm text-blue-900">{{ 'privacy.lastUpdatedDate' | translate }}</p>
     </div>
 
     <!-- Introduction -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">Introducere</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.introduction' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed">
-        Bebelul Meu nu colectează și nu stochează pe serverele noastre date despre copii. Procesăm doar adresa ta de email pentru autentificare. Datele despre copii rămân pe dispozitivul tău și, opțional, în folderul privat din contul tău Google Drive; nu păstrăm copii pe serverele noastre.
+        {{ 'privacy.introText' | translate }}
       </p>
     </div>
 
     <!-- Data Collection -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">1. Ce date colectăm</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.dataCollection' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
           <span class="text-xl">👤</span>
-          <span><strong>Adresa de email:</strong> utilizată doar pentru autentificare și acces Pro.</span>
+          <span><strong>{{ 'privacy.email' | translate }}</strong> {{ 'privacy.emailDesc' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">🚫</span>
-          <span><strong>Nu colectăm:</strong> nume copii, date de sănătate, măsurători, vaccinări, alimentație, dentiție. Acestea rămân strict la tine.</span>
+          <span><strong>{{ 'privacy.notCollected' | translate }}</strong> {{ 'privacy.notCollectedDesc' | translate }}</span>
         </li>
       </ul>
     </div>
 
     <!-- Data Storage -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">2. Cum sunt stocate datele</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.dataStorage' | translate }}</h2>
       <div class="space-y-4 text-slate-700">
         <div>
-          <p class="font-black text-slate-900 mb-2">🖥️ Pe dispozitivul tău:</p>
-          <p>Datele despre copii sunt stocate local (browser) și rămân pe dispozitivul tău.</p>
+          <p class="font-black text-slate-900 mb-2">🖥️ {{ 'privacy.onDevice' | translate }}</p>
+          <p>{{ 'privacy.onDeviceDesc' | translate }}</p>
         </div>
         <div>
-          <p class="font-black text-slate-900 mb-2">☁️ Google Drive (opțional):</p>
-          <p>Dacă activezi sincronizarea, datele sunt stocate în folderul privat appDataFolder al contului tău Google Drive. Doar tu ai acces la acest folder.</p>
+          <p class="font-black text-slate-900 mb-2">☁️ {{ 'privacy.googleDrive' | translate }}</p>
+          <p>{{ 'privacy.googleDriveDesc' | translate }}</p>
         </div>
         <div>
-          <p class="font-black text-slate-900 mb-2">🔒 Criptare:</p>
-          <p>Transmiterea către Google Drive se face prin HTTPS. Nu păstrăm copii ale datelor pe serverele noastre.</p>
+          <p class="font-black text-slate-900 mb-2">🔒 {{ 'privacy.encryption' | translate }}</p>
+          <p>{{ 'privacy.encryptionDesc' | translate }}</p>
         </div>
         <div>
-          <p class="font-black text-slate-900 mb-2">🧾 Ce stocăm noi:</p>
-          <p>Doar adresa ta de email (pentru cont). Nu stocăm date despre copii, măsurători, vaccinări, alimentație sau alte informații personale ale copilului.</p>
+          <p class="font-black text-slate-900 mb-2">🧾 {{ 'privacy.weStore' | translate }}</p>
+          <p>{{ 'privacy.weStoreDesc' | translate }}</p>
         </div>
       </div>
     </div>
 
     <!-- Data Access -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">3. Acces la date</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.dataAccess' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
           <span class="text-xl">✅</span>
-          <span>Tu ești singurul care are acces la datele tale</span>
+          <span>{{ 'privacy.onlyYou' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">✅</span>
-          <span>Nu partajăm datele cu terți fără consimțământul tău</span>
+          <span>{{ 'privacy.noShare' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">✅</span>
-          <span>Nu folosim datele pentru publicitate sau analize comportamentale</span>
+          <span>{{ 'privacy.noTracking' | translate }}</span>
         </li>
       </ul>
     </div>
 
     <!-- User Rights -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">4. Drepturile tale</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.userRights' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
           <span class="text-xl">🔍</span>
-          <span><strong>Drept la informații:</strong> Poți accesa oricând datele tale</span>
+          <span><strong>{{ 'privacy.rightInfo' | translate }}</strong> {{ 'privacy.rightInfoDesc' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">✏️</span>
-          <span><strong>Drept la corecție:</strong> Poți modifica sau actualiza datele</span>
+          <span><strong>{{ 'privacy.rightCorrection' | translate }}</strong> {{ 'privacy.rightCorrectionDesc' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">🗑️</span>
-          <span><strong>Drept la ștergere:</strong> Poți șterge orice dată oricând</span>
+          <span><strong>{{ 'privacy.rightDeletion' | translate }}</strong> {{ 'privacy.rightDeletionDesc' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">📤</span>
-          <span><strong>Drept la portabilitate:</strong> Poți descărca datele tale</span>
+          <span><strong>{{ 'privacy.rightPortability' | translate }}</strong> {{ 'privacy.rightPortabilityDesc' | translate }}</span>
         </li>
       </ul>
     </div>
 
     <!-- Security -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">5. Măsuri de securitate</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.security' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
           <span class="text-xl">🔐</span>
-          <span>HTTPS pentru toate comunicațiile</span>
+          <span>{{ 'privacy.httpsSecure' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">🛡️</span>
-          <span>OAuth 2.0 pentru autentificare Google</span>
+          <span>{{ 'privacy.oauth' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">📵</span>
-          <span>Token-urile Google sunt folosite doar pe dispozitiv pentru sincronizare; nu le stocăm pe serverele noastre.</span>
+          <span>{{ 'privacy.tokens' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">🚫</span>
-          <span>Nu folosim tracking/analytics pe date personale ale copilului.</span>
+          <span>{{ 'privacy.noTracking2' | translate }}</span>
         </li>
       </ul>
     </div>
 
     <!-- Children Data -->
     <div class="bg-blue-50 rounded-2xl border-2 border-blue-300 p-6">
-      <h2 class="text-2xl font-black text-blue-900 mb-4">6. Protecția datelor copiilor</h2>
+      <h2 class="text-2xl font-black text-blue-900 mb-4">{{ 'privacy.childrenData' | translate }}</h2>
       <p class="text-blue-900 leading-relaxed">
-        Aplicația este destinată adulților care doresc să urmărească sănătatea copiilor. Nu colectăm și nu stocăm date despre copii pe serverele noastre și nu colectăm niciodată date direct de la copii. Datele introduse de tine rămân pe dispozitivul tău și, opțional, în folderul tău privat Google Drive și nu sunt partajate cu terți.
+        {{ 'privacy.childrenDataDesc' | translate }}
       </p>
     </div>
 
     <!-- Contact -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">7. Contact și plângeri</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.contact' | translate }}</h2>
       <p class="text-slate-700 mb-4">
         Dacă ai întrebări despre această politică sau preocupări legate de confidențialitate:
       </p>

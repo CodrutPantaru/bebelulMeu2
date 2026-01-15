@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
 import { PwaService } from '../../services/pwa.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { I18nService } from '../../services/i18n.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { MedicineService } from '../../services/medicine.service';
@@ -61,6 +61,7 @@ export class Header {
   private toast = inject(ToastService);
   private elementRef = inject(ElementRef);
   modal = inject(ModalService);
+  private translate = inject(TranslateService);
   menuOpen = signal(false);
   isLoggingOut = signal(false);
   currentLanguage = signal('ro');
@@ -127,7 +128,7 @@ export class Header {
     try {
       await this.stripe.openCustomerPortal();
     } catch (err) {
-      this.modal.openError('Eroare platÄƒ', 'Eroare la deschiderea portalului de gestionare.');
+      this.modal.openError(this.translate.instant('modals.errors.paymentError'), this.translate.instant('modals.errors.portalOpenError'));
     } finally {
       this.menuOpen.set(false);
     }

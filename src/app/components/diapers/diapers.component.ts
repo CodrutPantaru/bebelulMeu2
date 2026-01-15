@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { signal, computed } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { Child } from '../../models/child.model';
 import { DiaperService } from '../../services/diaper.service';
@@ -33,6 +33,7 @@ export class DiapersComponent implements OnInit {
   private measurementService = inject(MeasurementService);
   private router = inject(Router);
   modal = inject(ModalService);
+  private translate = inject(TranslateService);
   // expose service to template for direct actions like assignChildrenToDiaper
   diaperServiceRef = this.diaperService;
 
@@ -307,7 +308,7 @@ export class DiapersComponent implements OnInit {
     const price = form.price ? parseFloat(form.price) : undefined;
 
     if (!form.stockCount || !form.avgDailyUsage || stockCount < 0 || avgDailyUsage <= 0) {
-      this.modal.openError('Eroare', 'Introduceți valori valide');
+      this.modal.openError(this.translate.instant('modals.errors.title'), this.translate.instant('modals.errors.invalidValues'));
       return;
     }
 

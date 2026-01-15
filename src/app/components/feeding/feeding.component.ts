@@ -651,12 +651,12 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     today.setHours(23, 59, 59, 999);
 
     if (timestamp < birthDate) {
-      this.modal.openError('Eroare', `Hrănirea nu poate fi înaintea datei nașterii (${birthDate.toLocaleDateString('ro-RO', { day: '2-digit', month: 'long', year: 'numeric' })})`);
+      this.modal.openError(this.translate.instant('modals.errors.title'), this.translate.instant('modals.errors.feedingBeforeBirth', { birthDate: birthDate.toLocaleDateString('ro-RO', { day: '2-digit', month: 'long', year: 'numeric' }) }));
       return;
     }
 
     if (timestamp > today) {
-      this.modal.openError('Eroare', 'Data hrănirii nu poate fi în viitor');
+      this.modal.openError(this.translate.instant('modals.errors.title'), this.translate.instant('modals.errors.feedingInFuture'));
       return;
     }
 

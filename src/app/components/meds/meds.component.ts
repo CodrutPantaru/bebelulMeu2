@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { MedicineService } from '../../services/medicine.service';
 import { StorageService } from '../../services/storage.service';
@@ -32,7 +33,7 @@ type FormState = {
 @Component({
   selector: 'app-meds',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective, TranslateModule],
   templateUrl: './meds.component.html',
   styleUrls: ['./meds.component.css']
 })
@@ -43,6 +44,7 @@ export class MedsComponent implements OnInit {
   private sanitizer = inject(DomSanitizer);
   private treatmentService = inject(TreatmentService);
   private toast = inject(ToastService);
+  private translate = inject(TranslateService);
 
   ngOnInit() {
     const active = this.storage.activeChildId();
@@ -184,7 +186,7 @@ export class MedsComponent implements OnInit {
     }
     
     this.meds.deleteMedicine(id);
-    this.toast.success('✅ Medicament șters!', 2000);
+    this.toast.success(this.translate.instant('toasts.success.medDeleted'), 2000);
   }
 
   getTreatmentsForMedicine(med: Medicine) {

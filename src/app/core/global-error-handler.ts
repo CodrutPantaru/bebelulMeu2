@@ -2,11 +2,13 @@ import { ErrorHandler, Injectable, inject } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { ToastService } from '../services/toast.service';
 import { AnalyticsService } from '../services/analytics.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable()
 export class GlobalErrorHandler implements ErrorHandler {
   private toast = inject(ToastService);
   private analytics = inject(AnalyticsService);
+  private translate = inject(TranslateService);
 
   handleError(error: Error): void {
     const errorMessage = error.message || error.toString();
@@ -43,6 +45,11 @@ export class GlobalErrorHandler implements ErrorHandler {
       'NgZone',
       'zone.js',
       'change detection',
+      'ExpressionChangedAfterItHasBeenCheckedError',
+      'ViewDestroyedError',
+      'Cannot read properties of undefined',
+      'undefined is not an object',
+      'originalPrompt'
     ];
     
     return internalPatterns.some(pattern => message.includes(pattern));
@@ -73,10 +80,10 @@ export class GlobalErrorHandler implements ErrorHandler {
 
   private showUserError(error: Error): void {
     // Customize message based on error type
-    let userMessage = 'A apărut o eroare. Verifi-ți datele și încearcă din nou.';
+    let userMessage = this.translate.instant('toasts.error.genericError');
     
     if (error.message?.includes('NetworkError') || error.message?.includes('Failed to fetch')) {
-      userMessage = 'Eroare de conexiune. Verifică conexiunea la internet.';
+      userMessage = this.translate.instant('toasts.error.connectionError');
     } else if (error.message?.includes('timeout')) {
       userMessage = 'Cererea a expirat.';
     } else if (error.message?.includes('Unauthorized') || error.message?.includes('401')) {

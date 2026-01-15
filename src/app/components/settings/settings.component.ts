@@ -2,7 +2,7 @@ import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../services/auth.service';
 import { StripeService } from '../../services/stripe.service';
 import { StorageService } from '../../services/storage.service';
@@ -27,6 +27,7 @@ export class SettingsComponent {
   private storage = inject(StorageService);
   appInfo = inject(AppInfoService);
   modal = inject(ModalService);
+  private translate = inject(TranslateService);
 
   user = this.auth.user;
   hasProAccess = this.auth.hasProAccess;
@@ -99,7 +100,7 @@ export class SettingsComponent {
     try {
       await this.stripe.openCustomerPortal();
     } catch (err: any) {
-      this.modal.openError('Eroare plată', err?.message || 'Nu am putut deschide portalul de gestionare.');
+      this.modal.openError(this.translate.instant('modals.errors.paymentError'), err?.message || this.translate.instant('modals.errors.portalError'));
     }
   }
 }

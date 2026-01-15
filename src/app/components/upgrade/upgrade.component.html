@@ -1,29 +1,29 @@
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Upgrade Pro"
-  subtitle="Alege planul tău"
+  [title]="'upgrade.title' | translate"
+  [subtitle]="'upgrade.subtitle' | translate"
   icon="⭐">
 </app-header>
 
 <section class="upgrade-page" style="padding-bottom: 100px">
   <div class="card">
-    <p class="eyebrow">Plan Pro</p>
-    <h1>Alege planul tău</h1>
-    <p class="lede">Timeline avansat, măsurători detaliate, diversificare și rețete, hrănire, erupții dentare și mai mult. Sincronizarea Google Drive rămâne gratuită.</p>
+    <p class="eyebrow">{{ 'upgrade.title' | translate }}</p>
+    <h1>{{ 'upgrade.subtitle' | translate }}</h1>
+    <p class="lede">{{ 'upgrade.intro' | translate }}</p>
 
     <!-- Free Trial CTA -->
     @if (auth.isTrialActive()) {
       <div class="trial-card">
         <div class="trial-row">
           <div class="trial-copy">
-            <div class="pill success">Perioadă de probă activă</div>
-            <div class="trial-title">Expiră în {{ trialCountdown() }}</div>
-            <div class="trial-desc text-slate-600">Valabil până la {{ auth.trialEndsAt() | date:'d MMMM yyyy, HH:mm' }}</div>
-            <p class="trial-desc">Îmbunătățește acum și continuă cu Pro după trial.</p>
+            <div class="pill success">{{ 'upgrade.trialActive' | translate }}</div>
+            <div class="trial-title">{{ 'upgrade.expiresIn' | translate }} {{ trialCountdown() }}</div>
+            <div class="trial-desc text-slate-600">{{ 'upgrade.validUntil' | translate }} {{ auth.trialEndsAt() | date:'d MMMM yyyy, HH:mm' }}</div>
+            <p class="trial-desc">{{ 'upgrade.tryNow' | translate }}</p>
           </div>
           <div class="trial-actions">
-            <a class="btn-primary" routerLink="/" queryParamsHandling="preserve">Intră în aplicație</a>
+            <a class="btn-primary" routerLink="/" queryParamsHandling="preserve">{{ 'upgrade.enterApp' | translate }}</a>
           </div>
         </div>
       </div>
@@ -31,9 +31,9 @@
       <div class="trial-card muted">
         <div class="trial-row">
           <div class="trial-copy">
-            <div class="pill">Perioadă de probă folosită</div>
-            <div class="trial-title">Ai folosit deja perioada de probă gratuită</div>
-            <p class="trial-desc">Poți îmbunătăți la Pro sau continua versiunea gratuită.</p>
+            <div class="pill">{{ 'upgrade.usedTrial' | translate }}</div>
+            <div class="trial-title">{{ 'upgrade.usedTrialMessage' | translate }}</div>
+            <p class="trial-desc">{{ 'upgrade.canUpgrade' | translate }}</p>
           </div>
         </div>
       </div>
@@ -41,19 +41,19 @@
       <div class="trial-card muted">
         <div class="trial-row">
           <div class="trial-copy">
-            <div class="pill">Nou</div>
-            <div class="trial-title">Încearcă Pro gratuit 10 zile</div>
+            <div class="pill">{{ 'common.new' | translate }}</div>
+            <div class="trial-title">{{ 'upgrade.startTrial' | translate }}</div>
             <p class="trial-desc">{{ 'upgrade.trialDescription' | translate }}</p>
           </div>
           <div class="trial-actions">
             <button class="btn-trial" (click)="startTrial()" [disabled]="startingTrial">
-              <span *ngIf="!startingTrial">Activează perioada de probă</span>
+              <span *ngIf="!startingTrial">{{ 'upgrade.startTrial' | translate }}</span>
               <span *ngIf="startingTrial" class="flex items-center gap-2">
                 <span class="loader"></span>
-                Se activează...
+                {{ 'upgrade.activating' | translate }}
               </span>
             </button>
-            <div class="trial-note">Nu cerem card. Perioadă de probă disponibilă o singură dată per cont.</div>
+            <div class="trial-note">{{ 'upgrade.noCreditCard' | translate }}</div>
             <div *ngIf="trialError" class="trial-error">{{ trialError }}</div>
           </div>
         </div>
@@ -71,15 +71,15 @@
           <h3 class="plan-name">{{ plan.name }}</h3>
           <div class="plan-price">
             <span class="amount">{{ plan.price }}</span>
-            <span class="currency">lei</span>
+            <span class="currency">{{ 'common.currency' | translate }}</span>
           </div>
           <div class="plan-interval">{{ plan.interval }}</div>
           <div *ngIf="plan.savings" class="savings">{{ plan.savings }}</div>
         </div>
 
         <div class="price-per-month" *ngIf="plan.id !== 'lifetime'">
-          <span class="amount">~{{ getPricePerMonth(plan) }} lei</span>
-          <span class="text">/lună</span>
+          <span class="amount">~{{ getPricePerMonth(plan) }} {{ 'common.currency' | translate }}</span>
+          <span class="text">{{ 'upgrade.pricePerMonth' | translate }}</span>
         </div>
 
         <button 
@@ -87,13 +87,13 @@
           [class.btn-popular]="plan.popular"
           (click)="startCheckout(plan.priceId, plan.id, plan.name, plan.id === 'lifetime' ? 'payment' : 'subscription')" 
           [disabled]="isLoading">
-          <span *ngIf="!isLoading">Alege {{ plan.name }}</span>
+          <span *ngIf="!isLoading">{{ 'upgrade.choosePlan' | translate: { name: plan.name } }}</span>
           <span *ngIf="isLoading" class="flex items-center justify-center gap-2">
             <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            Se încarcă...
+            {{ 'upgrade.loading' | translate }}
           </span>
         </button>
       </div>
@@ -103,32 +103,32 @@
       <div class="feature">
         <span class="icon">📈</span>
         <div>
-          <div class="title">Timeline + măsurători pro</div>
-          <div class="desc">Grafice și istoric complet pentru creștere și sănătate.</div>
+          <div class="title">{{ 'upgrade.timelineFeature' | translate }}</div>
+          <div class="desc">{{ 'upgrade.timelineDesc' | translate }}</div>
         </div>
       </div>
       <div class="feature">
         <span class="icon">🥕</span>
         <div>
-          <div class="title">Diversificare și rețete</div>
-          <div class="desc">Planificator de mese și progres pe alimente.</div>
+          <div class="title">{{ 'upgrade.diversifyFeature' | translate }}</div>
+          <div class="desc">{{ 'upgrade.diversifyDesc' | translate }}</div>
         </div>
       </div>
       <div class="feature">
         <span class="icon">🍼</span>
         <div>
-          <div class="title">Alimentație & dentiție</div>
-          <div class="desc">Monitorizare mese, episoade de erupție dentară și recomandări.</div>
+          <div class="title">{{ 'upgrade.feedingFeature' | translate }}</div>
+          <div class="desc">{{ 'upgrade.feedingDesc' | translate }}</div>
         </div>
       </div>
     </div>
 
-    <p class="note">Planurile se aplică per cont. Drive, vaccinări, scutece și lapte praf rămân gratuite.</p>
+    <p class="note">{{ 'upgrade.note' | translate }}</p>
   </div>
 </section>
 
 <app-page-footer
   backRoute="/"
-  backLabel="Înapoi"
+  [backLabel]="'common.back' | translate"
   [showAdd]="false">
 </app-page-footer>

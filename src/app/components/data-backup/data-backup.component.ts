@@ -1,7 +1,7 @@
 import { Component, inject, signal, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { GoogleDriveService } from '../../services/google-drive.service';
 import { StorageService } from '../../services/storage.service';
 import { ToastService } from '../../services/toast.service';
@@ -23,6 +23,7 @@ export class DataBackupComponent {
   private toast = inject(ToastService);
   private router = inject(Router);
   modal = inject(ModalService);
+  private translate = inject(TranslateService);
 
   uploadState = signal<'idle' | 'running' | 'success' | 'error'>('idle');
   downloadState = signal<'idle' | 'running' | 'success' | 'error'>('idle');
@@ -359,11 +360,11 @@ export class DataBackupComponent {
       await this.drive.syncToDrive(payload);
       this.uploadState.set('success');
       this.lastMessage.set('Datele au fost încărcate manual în Google Drive.');
-      this.toast.success('Backup urcat cu succes.');
+      this.toast.success(this.translate.instant('toasts.success.backupUploaded'));
     } catch (err: any) {
       this.uploadState.set('error');
       this.lastMessage.set(err?.message || 'Nu am putut încărca datele.');
-      this.toast.error('Nu am putut încărca datele.');
+      this.toast.error(this.translate.instant('toasts.error.uploadFailed'));
     }
     this.fullPageLoading.set(false);
     this.fullPageMessage.set('');
@@ -371,13 +372,13 @@ export class DataBackupComponent {
 
   async downloadFromDrive(): Promise<void> {
     if (!this.isLoggedIn()) {
-      this.toast.warning('Conectează-te la Google Drive pentru a descărca datele.');
+      this.toast.warning(this.translate.instant('toasts.warning.connectGoogleDrive'));
       this.drive.login();
       return;
     }
 
     if (this.reauthNeeded()) {
-      this.toast.warning('Reautentifică-te în Google Drive.');
+      this.toast.warning(this.translate.instant('toasts.warning.reauthGoogleDrive'));
       this.drive.login();
       return;
     }
@@ -392,7 +393,7 @@ export class DataBackupComponent {
       await this.storage.loadFromDriveFiltered(selectedIds);
       this.downloadState.set('success');
       this.lastMessage.set('Am descărcat datele din Google Drive și le-am aplicat local.');
-      this.toast.success('Date încărcate din Drive.');
+      this.toast.success(this.translate.instant('toasts.success.dataDownloaded'));
     } catch (err: any) {
       this.downloadState.set('error');
       const msg = err?.message === 'AUTH_EXPIRED'

@@ -9,7 +9,7 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
 import { TermsComponent } from '../terms/terms.component';
 import { PrivacyComponent } from '../privacy/privacy.component';
 import { StorageService } from '../../services/storage.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login',
@@ -24,6 +24,7 @@ export class LoginComponent {
   private route = inject(ActivatedRoute);
   private storage = inject(StorageService);
   modal = inject(ModalService);
+  private translate = inject(TranslateService);
 
   email = '';
   password = '';
