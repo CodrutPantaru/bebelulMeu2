@@ -407,11 +407,13 @@ export class DiapersComponent implements OnInit {
   }
 
   getSizeLabel(size: string): string {
-    return DIAPER_SIZES.find(s => s.value === size)?.label || size;
+    const labelKey = DIAPER_SIZES.find(s => s.value === size)?.labelKey;
+    return labelKey ? this.translate.instant(labelKey) : size;
   }
 
   getBrandLabel(brand: string): string {
-    return DIAPER_BRANDS.find(b => b.value === brand)?.label || brand;
+    const labelKey = DIAPER_BRANDS.find(b => b.value === brand)?.labelKey;
+    return labelKey ? this.translate.instant(labelKey) : brand;
   }
 
   getNumericSizeLabel(brand: DiaperBrand): string {

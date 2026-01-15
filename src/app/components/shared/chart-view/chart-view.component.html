@@ -15,7 +15,7 @@
     <button *ngFor="let period of periods" 
             (click)="onPeriodChange(period.type)" 
             [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + getAccentClasses(currentPeriod === period.type)">
-      {{ period.icon }} {{ period.label }}
+      {{ period.icon }} {{ period.label | translate }}
     </button>
   </div>
 

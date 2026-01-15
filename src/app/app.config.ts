@@ -13,6 +13,7 @@ import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
 import { GlobalErrorHandler } from './core/global-error-handler';
 import { I18nService } from './services/i18n.service';
+import { AuthService } from './services/auth.service';
 
 // Register locales used by date pipes
 registerLocaleData(localeRo);
@@ -30,6 +31,20 @@ export class CustomTranslateLoader implements TranslateLoader {
 
 function initLanguage(i18n: I18nService): () => void {
   return () => i18n.init();
+}
+
+function initAuth(auth: AuthService): () => Promise<void> {
+  return () => new Promise((resolve) => {
+    // Wait until auth loading is complete
+    const checkAuth = () => {
+      if (!auth.loading()) {
+        resolve();
+      } else {
+        setTimeout(checkAuth, 50);
+      }
+    };
+    checkAuth();
+  });
 }
 
 // Keep Angular locale formatting in sync with the chosen app language
@@ -60,10 +75,16 @@ export const appConfig: ApplicationConfig = {
       useFactory: initLanguage,
       deps: [I18nService]
     },
+    {
+      provide: APP_INITIALIZER,
+      multi: true,
+      useFactory: initAuth,
+      deps: [AuthService]
+    },
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
     importProvidersFrom(
       TranslateModule.forRoot({
-        defaultLanguage: 'it',
+        defaultLanguage: 'ro',
         loader: {
           provide: TranslateLoader,
           useClass: CustomTranslateLoader,

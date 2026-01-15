@@ -17,18 +17,18 @@ export interface Diaper {
   lastModified: Date | string; // ISO string pentru sincronizare
 }
 
-export const DIAPER_SIZES: { label: string; value: DiaperSize }[] = [
-  { label: 'Newborn (0-5 kg)', value: 'newborn' },
-  { label: 'Small (5-8 kg)', value: 'small' },
-  { label: 'Medium (8-12 kg)', value: 'medium' },
-  { label: 'Large (12-18 kg)', value: 'large' },
-  { label: 'XLarge (18+ kg)', value: 'xlarge' }
+export const DIAPER_SIZES: { labelKey: string; value: DiaperSize }[] = [
+  { labelKey: 'diapers.sizes.newborn', value: 'newborn' },
+  { labelKey: 'diapers.sizes.small', value: 'small' },
+  { labelKey: 'diapers.sizes.medium', value: 'medium' },
+  { labelKey: 'diapers.sizes.large', value: 'large' },
+  { labelKey: 'diapers.sizes.xlarge', value: 'xlarge' }
 ];
 
-export const DIAPER_BRANDS: { label: string; value: DiaperBrand }[] = [
-  { label: 'Pampers', value: 'pampers' },
-  { label: 'Pampers Premium Care', value: 'pampers-premium' },
-  { label: 'Huggies', value: 'huggies' },
-  { label: 'Libero', value: 'libero' },
-  { label: 'Alt brand', value: 'other' }
+export const DIAPER_BRANDS: { labelKey: string; value: DiaperBrand }[] = [
+  { labelKey: 'diapers.brands.pampers', value: 'pampers' },
+  { labelKey: 'diapers.brands.pampersPremium', value: 'pampers-premium' },
+  { labelKey: 'diapers.brands.huggies', value: 'huggies' },
+  { labelKey: 'diapers.brands.libero', value: 'libero' },
+  { labelKey: 'diapers.brands.other', value: 'other' }
 ];

@@ -335,17 +335,6 @@ export class LandingComponent implements OnInit, OnDestroy {
         color: 'green',
         isPro: false,
         action: () => this.navigateToDiaperHistory()
-      },
-      {
-        id: 'delete',
-        title: 'toolButton.deleteChild',
-        icon: '<path d="M3 6h18"/><path d="M8 6V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/><path d="M5 6l1 14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-14"/><path d="M10 11v9"/><path d="M14 11v9"/>',
-        color: 'red',
-        isPro: false,
-        action: () => {
-          const child = this.selectedChild();
-          if (child) this.openDeleteChild(child);
-        }
       }
     ];
 
@@ -1539,7 +1528,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/timeline'], { queryParams: { drawer: 'open' } });
+    this.router.navigate(['/timeline']);
   }
 
   navigateToMeasurements() {
@@ -1554,7 +1543,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/measurements'], { queryParams: { drawer: 'open' } });
+    this.router.navigate(['/measurements']);
   }
 
   navigateToDiversificare() {
@@ -1569,7 +1558,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/diversificare'], { queryParams: { drawer: 'open' } });
+    this.router.navigate(['/diversificare']);
   }
 
   navigateToTeething() {
@@ -1584,7 +1573,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/teething'], { queryParams: { drawer: 'open' } });
+    this.router.navigate(['/teething']);
   }
 
   navigateToFeeding() {
@@ -1599,21 +1588,21 @@ export class LandingComponent implements OnInit, OnDestroy {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/feeding'], { queryParams: { drawer: 'open' } });
+    this.router.navigate(['/feeding']);
   }
 
   navigateToSleeping() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/sleeping'], { queryParams: { drawer: 'open' } });
+    this.router.navigate(['/sleeping']);
   }
 
   navigateToTreatments() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/treatments'], { queryParams: { drawer: 'open' } });
+    this.router.navigate(['/treatments']);
   }
 
   isTrackingSleep(childId: string): boolean {
@@ -1652,7 +1641,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
-    this.router.navigate(['/development'], { queryParams: { drawer: 'open' } });
+    this.router.navigate(['/development']);
   }
 
   navigateToExport() {

@@ -10,7 +10,7 @@ import { FormulaStock } from '../models/formula.model';
 import { SleepEntry } from '../models/sleep.model';
 import { ChildMilestone } from '../models/development.model';
 import { Treatment, TreatmentDose } from '../models/treatment.model';
-import { UsefulNumber, DEFAULT_USEFUL_NUMBERS } from '../models/useful-number.model';
+import { UsefulNumber, DEFAULT_USEFUL_NUMBERS_RO, DEFAULT_USEFUL_NUMBERS_EN, DEFAULT_USEFUL_NUMBERS_IT } from '../models/useful-number.model';
 import { GoogleDriveService } from './google-drive.service';
 import { MeasurementService } from './measurement.service';
 import { MedicineService } from './medicine.service';
@@ -23,6 +23,7 @@ import { SleepService } from './sleep.service';
 import { DevelopmentService } from './development.service';
 import { TreatmentService } from './treatment.service';
 import { UserScopedStorageService } from './user-scoped-storage.service';
+import { I18nService } from './i18n.service';
 
 export interface StorageData {
   children: Child[];
@@ -43,6 +44,7 @@ export class StorageService {
   private developmentService = inject(DevelopmentService);
   private treatmentService = inject(TreatmentService);
   private scopedStorage = inject(UserScopedStorageService);
+  private i18nService = inject(I18nService);
 
   // Folosim semnale pentru a monitoriza copiii și copilul activ
   children = signal<Child[]>(this.loadChildren());
@@ -214,9 +216,22 @@ export class StorageService {
       if (stored) {
         return JSON.parse(stored);
       }
-      return DEFAULT_USEFUL_NUMBERS;
+      return this.getDefaultNumbersByLanguage();
     } catch (err) {
-      return DEFAULT_USEFUL_NUMBERS;
+      return this.getDefaultNumbersByLanguage();
+    }
+  }
+
+  private getDefaultNumbersByLanguage(): UsefulNumber[] {
+    const lang = this.i18nService.getLanguage();
+    switch (lang) {
+      case 'en':
+        return DEFAULT_USEFUL_NUMBERS_EN;
+      case 'it':
+        return DEFAULT_USEFUL_NUMBERS_IT;
+      case 'ro':
+      default:
+        return DEFAULT_USEFUL_NUMBERS_RO;
     }
   }
 
@@ -256,7 +271,7 @@ export class StorageService {
   }
 
   resetUsefulNumbers(): void {
-    this.saveUsefulNumbers(DEFAULT_USEFUL_NUMBERS);
+    this.saveUsefulNumbers(this.getDefaultNumbersByLanguage());
   }
 
   exportAllDataForDrive(): any {

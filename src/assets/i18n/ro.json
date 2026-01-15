@@ -63,7 +63,7 @@
     "development": "Dezvoltare",
     "reports": "Rapoarte",
     "diaperHistory": "Istoric Scutece",
-    "deleteChild": "Șterge copilul"
+    "deleteChild": "Șterge profilul"
   },
   "auth": {
     "login": "Conectare",
@@ -144,6 +144,20 @@
   "diapers": {
     "title": "Scutece",
     "subtitle": "Stoc și recomandări",
+    "sizes": {
+      "newborn": "Newborn (0-5 kg)",
+      "small": "Small (5-8 kg)",
+      "medium": "Medium (8-12 kg)",
+      "large": "Large (12-18 kg)",
+      "xlarge": "XLarge (18+ kg)"
+    },
+    "brands": {
+      "pampers": "Pampers",
+      "pampersPremium": "Pampers Premium Care",
+      "huggies": "Huggies",
+      "libero": "Libero",
+      "other": "Alt brand"
+    },
     "noDiapers": "Nu ai adăugat nicio schimbare de scutec",
     "noBatches": "Niciun pachet de scutece definit.",
     "noChildrenAvailable": "Mai întâi trebuie să adaugi un profil de copil.",
@@ -530,6 +544,11 @@
   "measurements": {
     "title": "Măsurători",
     "subtitle": "Percentile OMS",
+    "categories": {
+      "height": "Înălțime",
+      "weight": "Greutate",
+      "headCircumference": "Circumferința Cap"
+    },
     "confirmDelete": "Confirmare ștergere",
     "confirmDeleteMessage": "Sigur doriți să ștergeți această măsurare?",
     "chartTitle": "Grafic Tendință cu Referințe OMS",
@@ -561,7 +580,20 @@
     "existingMeasurement": "Măsurare existentă",
     "existingMeasurementMessage": "Ai deja o măsurare de {{type}} pentru ziua de {{date}}. Poți edita măsurarea existentă sau alege o altă dată.",
     "chartValue": "Valoare",
-    "chartValueUnit": "Valoare ({{unit}})"
+    "chartValueUnit": "Valoare ({{unit}})",
+    "whoOrg": {
+      "p97": "P97 (OMS)",
+      "p50": "P50 (OMS)",
+      "p3": "P3 (OMS)"
+    },
+    "percentileInfo": "Percentila {{percentile}}% - {{interpretation}}",
+    "interpretation": {
+      "severely-low": "Sub normal (sub P3)",
+      "low": "Limită inferioară (P3-P10)",
+      "normal": "Normal",
+      "high": "Limită superioară (P90-P97)",
+      "severely-high": "Peste normal (peste P97)"
+    }
   },
   "monthlyReports": {
     "title": "Rapoarte Lunare",
@@ -1476,6 +1508,7 @@
     "months": "luni",
     "description": "Descriere",
     "tips": "💡 Sfaturi & Activități",
+    "source": "Sursă",
     "notesTitle": "📝 Note personale",
     "recommendedProductsTitle": "🛍️ Produse recomandate",
     "noProducts": "Nu sunt produse recomandate pentru intervalul {{range}}.",

@@ -7,6 +7,7 @@ import { StorageService } from '../../services/storage.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { ToastService } from '../../services/toast.service';
 import { ModalService } from '../../services/modal.service';
+import { WHODataService, WHODataType } from '../../services/who-data.service';
 import { WHOPercentileService } from '../../services/who-percentile.service';
 import { Measurement, MEASUREMENT_CATEGORIES } from '../../models/measurement.model';
 import { BaseChartDirective } from 'ng2-charts';
@@ -36,8 +37,10 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   private measurementService = inject(MeasurementService);
   modal = inject(ModalService);
   private whoService = inject(WHOPercentileService);
+  private whoDataService = inject(WHODataService);
   private router = inject(Router);
   private translate = inject(TranslateService);
+  private toastService = inject(ToastService);
 
   activeChild = computed(() => this.storageService.getActiveChild());
   measurements = computed(() => this.measurementService.getAllMeasurements());
@@ -47,10 +50,10 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   chartOffset = signal<number>(0); // 0 = perioada curentă
 
   measurementPeriods: ChartPeriodConfig[] = [
-    { type: 'daily', label: this.translate.instant('measurements.periods.daily'), icon: '📅' },
-    { type: 'weekly', label: this.translate.instant('measurements.periods.weekly'), icon: '📊' },
-    { type: 'monthly', label: this.translate.instant('measurements.periods.monthly'), icon: '📆' },
-    { type: 'yearly', label: this.translate.instant('measurements.periods.yearly'), icon: '📈' }
+    { type: 'daily', label: 'measurements.periods.daily', icon: '📅' },
+    { type: 'weekly', label: 'measurements.periods.weekly', icon: '📊' },
+    { type: 'monthly', label: 'measurements.periods.monthly', icon: '📆' },
+    { type: 'yearly', label: 'measurements.periods.yearly', icon: '📈' }
   ];
 
   chartViewData = computed(() => ({ labels: this.chartLabels(), datasets: this.chartDatasets() }));
@@ -305,7 +308,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
     const datasets: any[] = [
       {
         type: 'line',
-        label: 'P97 (OMS)',
+        label: this.translate.instant('measurements.whoOrg.p97'),
         data: whoCurves.p97,
         borderColor: 'rgba(239, 68, 68, 0.6)',
         borderWidth: 2,
@@ -316,7 +319,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
       },
       {
         type: 'line',
-        label: 'P50 (OMS)',
+        label: this.translate.instant('measurements.whoOrg.p50'),
         data: whoCurves.p50,
         borderColor: 'rgba(107, 114, 128, 0.7)',
         borderWidth: 2,
@@ -327,7 +330,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
       },
       {
         type: 'line',
-        label: 'P3 (OMS)',
+        label: this.translate.instant('measurements.whoOrg.p3'),
         data: whoCurves.p3,
         borderColor: 'rgba(59, 130, 246, 0.6)',
         borderWidth: 2,
@@ -499,31 +502,82 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
     const ageInMonths = Math.floor(
       (measurementDate.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 30)
     );
+    const ageInDays = Math.floor(
+      (measurementDate.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24)
+    );
 
-    if (editingId) {
-      // Update existing measurement
-      this.measurementService.updateMeasurement(editingId, {
-        type: form.type as 'height' | 'weight' | 'headCircumference',
-        value,
-        date: measurementDate,
-        notes: form.notes,
-        ageInMonths
-      });
-    } else {
-      // Add new measurement
-      this.measurementService.addMeasurement({
-        childId: child.id,
-        type: form.type as 'height' | 'weight' | 'headCircumference',
-        value,
-        date: measurementDate,
-        notes: form.notes,
-        ageInMonths
-      });
-    }
+    // Map measurement type to WHO data type
+    const whoType: WHODataType = 
+      form.type === 'height' ? 'length-for-age' :
+      form.type === 'weight' ? 'weight-for-age' :
+      'head-circumference';
 
-    this.resetForm();
-    this.editingId.set(null);
-    this.modal.closeAddMeasurement();
+    // Get sex (1=male, 2=female)
+    const sex: 1 | 2 = child.sex === 'male' ? 1 : 2;
+
+    // Calculate WHO percentile
+    this.whoDataService.calculatePercentile(whoType, value, sex, ageInDays).subscribe({
+      next: (result) => {
+        const measurementData = {
+          type: form.type as 'height' | 'weight' | 'headCircumference',
+          value,
+          date: measurementDate,
+          notes: form.notes,
+          ageInMonths,
+          percentile: result?.percentile,
+          zScore: result?.zScore,
+          interpretation: result?.interpretation
+        };
+
+        if (editingId) {
+          // Update existing measurement
+          this.measurementService.updateMeasurement(editingId, measurementData);
+        } else {
+          // Add new measurement
+          this.measurementService.addMeasurement({
+            childId: child.id,
+            ...measurementData
+          });
+        }
+
+        // Show success message with percentile info
+        if (result) {
+          const percentileMsg = this.translate.instant('measurements.percentileInfo', {
+            percentile: result.percentile.toFixed(1),
+            interpretation: this.translate.instant(`measurements.interpretation.${result.interpretation}`)
+          });
+          this.toastService.success(percentileMsg);
+        }
+
+        this.resetForm();
+        this.editingId.set(null);
+        this.modal.closeAddMeasurement();
+      },
+      error: (error) => {
+        console.error('Error calculating WHO percentile:', error);
+        // Still save measurement without percentile
+        const measurementData = {
+          type: form.type as 'height' | 'weight' | 'headCircumference',
+          value,
+          date: measurementDate,
+          notes: form.notes,
+          ageInMonths
+        };
+
+        if (editingId) {
+          this.measurementService.updateMeasurement(editingId, measurementData);
+        } else {
+          this.measurementService.addMeasurement({
+            childId: child.id,
+            ...measurementData
+          });
+        }
+
+        this.resetForm();
+        this.editingId.set(null);
+        this.modal.closeAddMeasurement();
+      }
+    });
   }
 
   openModal(): void {
@@ -597,7 +651,8 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   getCategoryLabel(type: string): string {
-    return this.measurementCategories.find(c => c.type === type)?.label || '';
+    const labelKey = this.measurementCategories.find(c => c.type === type)?.labelKey;
+    return labelKey ? this.translate.instant(labelKey) : '';
   }
 
   getCategoryUnit(type: string): string {

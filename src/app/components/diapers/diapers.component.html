@@ -195,7 +195,7 @@
               @for (size of diaper_sizes; track size.value) {
                 <button (click)="onFormChange('size', size.value)"
                   [class]="'btn text-sm ' + (form().size === size.value ? 'btn-success text-white shadow-lg' : 'btn-secondary')">
-                  {{ size.label }}
+                  {{ size.labelKey | translate }}
                 </button>
               }
             </div>
@@ -208,7 +208,7 @@
               @for (brand of diaper_brands; track brand.value) {
                 <button (click)="onFormChange('brand', brand.value)"
                   [class]="'btn text-sm ' + (form().brand === brand.value ? 'btn-success text-white shadow-lg' : 'btn-secondary')">
-                  {{ brand.label }}
+                  {{ brand.labelKey | translate }}
                 </button>
               }
             </div>

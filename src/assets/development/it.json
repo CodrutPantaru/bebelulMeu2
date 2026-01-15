@@ -1,0 +1,466 @@
+{
+  "categories": {
+    "motor-gross": {
+      "label": "Motricità Grossa",
+      "emoji": "🏃"
+    },
+    "motor-fine": {
+      "label": "Motricità Fine",
+      "emoji": "✋"
+    },
+    "language": {
+      "label": "Linguaggio",
+      "emoji": "🗣️"
+    },
+    "social-cognitive": {
+      "label": "Socio-Cognitivo",
+      "emoji": "🧠"
+    }
+  },
+  "milestones": {
+    "mg_rm_0_2": {
+      "title": "Recupera peso iniziale",
+      "description": "Può perdere 5-10% del peso alla nascita nelle prime 2 settimane e lo recupera; alimentazione e sonno dominano.",
+      "tips": [
+        "Monitorare peso e idratazione; consultare il medico se la perdita supera il 10%."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_2": {
+      "title": "Solleva testa brevemente sulla pancia",
+      "description": "Tiene la testa sollevata brevemente sulla pancia, muove più spesso gli arti e porta le mani alla bocca.",
+      "tips": [
+        "Tummy time sorvegliato più volte al giorno su superficie solida."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_3": {
+      "title": "Testa su da seduto",
+      "description": "Sostiene la testa in verticale (riflesso tonico cervicale); crescita media ~25 g/giorno.",
+      "tips": [
+        "Sostieni brevemente il bambino sulla spalla; evita tempo prolungato su seggiolini reclinabili."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_4_gross": {
+      "title": "Rotolamento e testa stabile",
+      "description": "Si rotola sulla schiena, solleva la testa a 90° sulla pancia, il dondolio della testa scompare.",
+      "tips": [
+        "Posiziona giocattoli lateralmente per incoraggiare il rotolamento; tummy time quotidiano."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_4_fine": {
+      "title": "Afferra con tutto il palmo",
+      "description": "Tiene un oggetto, lo porta alla bocca e gioca brevemente (presa palmare).",
+      "tips": [
+        "Offri giocattoli leggeri, sicuri per la bocca, con texture diverse."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_5": {
+      "title": "Seduto con supporto",
+      "description": "Sta seduto con supporto (seggiolone, seggiolino auto reclinabile).",
+      "tips": [
+        "Usa supporto laterale/cuscini, sorvegliato; limita il tempo su sedili rigidi."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_6": {
+      "title": "Seduto senza supporto e rotolamenti",
+      "description": "Si gira dalla schiena alla pancia e viceversa; sta seduto senza supporto e si muove nella culla in più direzioni.",
+      "tips": [
+        "Crea uno spazio morbido e sicuro; incoraggia il rotolamento con giocattoli posizionati lateralmente."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_7": {
+      "title": "Si solleva su mani e ginocchia",
+      "description": "Prova a mettersi su mani e ginocchia con supporto e si dondola come facendo flessioni.",
+      "tips": [
+        "Fornisci mobili bassi e stabili; posiziona giocattoli leggermente più in alto per motivarlo."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_9": {
+      "title": "Si alza in piedi",
+      "description": "Si arrampica e si alza in piedi senza supporto; ha il riflesso del 'paracadute' quando si piega.",
+      "tips": [
+        "Assicura che i mobili siano ancorati; lascia spazio libero per alzarsi e abbassarsi in modo controllato."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_9": {
+      "title": "Presa fine e auto-alimentazione",
+      "description": "Afferra con pollice e indice (presa a pinza), batte e lancia oggetti, può auto-alimentarsi con pezzetti.",
+      "tips": [
+        "Offri pezzetti morbidi/sicuri per l'auto-alimentazione; giochi di impilamento/scuotimento per destrezza."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_12": {
+      "title": "Passi e stare in piedi",
+      "description": "Sta in piedi senza supporto brevemente, fa passi da solo o tenuto per mano; peso ~triplicato e lunghezza ~50% in più rispetto alla nascita.",
+      "tips": [
+        "Scarpe morbide/flessibili; camminare scalzi in casa su superfici sicure per l'equilibrio."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_12": {
+      "title": "Presa con punta delle dita",
+      "description": "Afferra con la punta delle dita, batte due giocattoli insieme e li trasferisce tra le mani.",
+      "tips": [
+        "Offri pezzi piccoli ma sicuri (senza rischio di soffocamento) da trasferire tra le mani."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_15": {
+      "title": "Camminata indipendente e scale con supporto",
+      "description": "Cammina da solo, si alza in piedi senza aiuto, sale 1-2 gradini con supporto.",
+      "tips": [
+        "Usa ringhiere/giocattoli da spingere; proteggi angoli e scale."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_18": {
+      "title": "Inizia a correre e spinge/tira",
+      "description": "La corsa diventa visibile; spinge o tira giocattoli con ruote, si arrampica su mobili bassi.",
+      "tips": [
+        "Fornisci percorsi sicuri per spingere/tirare; evita mobili instabili per arrampicarsi."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_21": {
+      "title": "Scale con ringhiera e calcio alla palla",
+      "description": "Sale/scende scale con ringhiera, calcia la palla, più controllo nell'arrampicata.",
+      "tips": [
+        "Pratica scale con supporto; giochi con palla leggera per coordinazione."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_24": {
+      "title": "Corsa stabile e salto sul posto",
+      "description": "Corre più stabilmente, salta con entrambi i piedi sul posto, calcia la palla con più controllo.",
+      "tips": [
+        "Giochi di salto su linee/marcatori; palline morbide per calci."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_27": {
+      "title": "Scale piede dopo piede",
+      "description": "Sale/scende scale mettendo un piede per gradino (con/senza supporto).",
+      "tips": [
+        "Pratica su scale basse; tieni la mano o la ringhiera per sicurezza."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_30": {
+      "title": "Salti brevi e calci in movimento",
+      "description": "Salta da un gradino piccolo, calcia la palla in movimento, equilibrio sempre migliore.",
+      "tips": [
+        "Tappetini/giochi di salto; brevi corse con calcio alla palla."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_33": {
+      "title": "Pedala il triciclo (inizio)",
+      "description": "Prova/pedala il triciclo con aiuto, migliore coordinazione.",
+      "tips": [
+        "Triciclo con manubrio stabile; spingi delicatamente all'inizio finché non impara a pedalare."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mg_rm_36": {
+      "title": "Salta e sta su un piede brevemente",
+      "description": "Salta brevi distanze su entrambi i piedi, sta in equilibrio qualche secondo su un piede.",
+      "tips": [
+        "Giochi di equilibrio su una linea; salti su marcatori tipo campana."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_15": {
+      "title": "Mette e toglie oggetti",
+      "description": "Mette e toglie oggetti da scatole, rovescia, inizia a usare il cucchiaio con piccole fuoriuscite.",
+      "tips": [
+        "Scatole con coperchi grandi, gioco di riempimento/svuotamento; cucchiaio con ciotola profonda."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_18": {
+      "title": "Torre di 3-4 cubi e coperchi",
+      "description": "Costruisce torre di 3-4 cubi, apre/chiude coperchi, usa il cucchiaio più pulitamente.",
+      "tips": [
+        "Cubi morbidi/legno leggero; barattoli con coperchi semplici da aprire/chiudere."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_21": {
+      "title": "Linee semplici e trasferimento contenitori",
+      "description": "Disegna linee semplici, sposta oggetti tra contenitori, coordinazione più precisa.",
+      "tips": [
+        "Pastelli grossi; giochi di trasferimento con perline grandi/figure sicure."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_24": {
+      "title": "Torre di 5-6 cubi e forme semplici",
+      "description": "Costruisce torre di 5-6 cubi, abbina forme semplici, sfoglia pagine una alla volta.",
+      "tips": [
+        "Giochi di ordinamento forme; libri cartonati per sfogliare da solo."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_27": {
+      "title": "Linee verticali/orizzontali e forchetta",
+      "description": "Imita linee verticali/orizzontali, usa la forchetta, perline grandi su cordoncino corto.",
+      "tips": [
+        "Carta fissata e pastelli corti; perline grandi/cordoncino spesso sotto supervisione."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_30": {
+      "title": "Puzzle semplice e torre 6+",
+      "description": "Puzzle 3-6 pezzi, torre più alta, controlla meglio le posate.",
+      "tips": [
+        "Puzzle con pezzi grandi/guide; posate leggere per praticare."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_33": {
+      "title": "Imita cerchi e forbici sicure",
+      "description": "Imita cerchi, taglia grossolanamente con forbici di sicurezza, migliore coordinazione bimanuale.",
+      "tips": [
+        "Forbici con punta arrotondata; carta sottile facile da tagliare."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "mf_rm_36": {
+      "title": "Presa corretta della matita",
+      "description": "Tiene la matita più correttamente, fa puzzle semplici e maneggia pezzi piccoli con precisione.",
+      "tips": [
+        "Matite triangolari corte; puzzle con pezzi piccoli sotto supervisione."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "lang_rm_15": {
+      "title": "Prime 3-5 parole",
+      "description": "Usa 3-5 parole con significato, indica oggetti familiari su richiesta, capisce comandi semplici.",
+      "tips": [
+        "Parla in modo semplice e ripetuto; nomina gli oggetti quando li offri."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "lang_rm_18": {
+      "title": "10-20 parole e gesti",
+      "description": "Espande il vocabolario, combina gesti con parole, usa 'no'/'sì' intenzionalmente.",
+      "tips": [
+        "Leggi libri brevi quotidianamente; offri scelte con 2 opzioni per risposta verbale."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "lang_rm_21": {
+      "title": "Combinazioni di 2 parole",
+      "description": "20-50 parole, combina 2 parole ('mamma acqua'), nomina oggetti familiari.",
+      "tips": [
+        "Modella frasi di 2 parole ('vuoi acqua'); chiedi 'cos'è?' indicando oggetti."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "lang_rm_24": {
+      "title": "Frasi brevi e pronomi",
+      "description": "Frasi di 2-3 parole, domande semplici 'cos'è questo?', usa io/tu.",
+      "tips": [
+        "Espandi le risposte del bambino ('sì, macchina rossa'); nomina azioni quotidiane."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "lang_rm_27": {
+      "title": "Vocabolario in espansione",
+      "description": "50-200 parole, frasi più chiare, inizia plurali e verbi al presente, segue comandi in 2 passi.",
+      "tips": [
+        "Dai istruzioni in due passi; ripeti correttamente, non criticare la pronuncia."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "lang_rm_30": {
+      "title": "Frasi più lunghe",
+      "description": "Frasi di 3 parole, racconta molto brevemente cosa ha fatto, intelligibilità in crescita.",
+      "tips": [
+        "Fai domande aperte ('cosa hai fatto?'); incoraggia il racconto di immagini."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "lang_rm_33": {
+      "title": "Domande 'perché'",
+      "description": "Chiede 'perché?', frasi di 3-4 parole, racconta brevemente eventi.",
+      "tips": [
+        "Rispondi in modo semplice e concreto a 'perché'; usa libri con storie brevi."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "lang_rm_36": {
+      "title": "Storie brevi intelligibili",
+      "description": "Racconta brevemente attività, >75% intelligibile per estranei, usa frasi di 4+ parole.",
+      "tips": [
+        "Incoraggia racconti quotidiani ('cosa hai fatto oggi?'); correggi gentilmente riformulando."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "sc_rm_15": {
+      "title": "Saluta e imita gesti",
+      "description": "Fa 'ciao', saluta, imita gesti semplici, gioca a riempire/svuotare.",
+      "tips": [
+        "Incoraggia il saluto e il 'ciao' nella routine; giochi di riempimento/svuotamento sorvegliati."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "sc_rm_18": {
+      "title": "Imita attività domestiche",
+      "description": "Porta oggetti su richiesta, imita attività domestiche, gioca a dare-e-prendere.",
+      "tips": [
+        "Includilo in routine semplici (pulire tavolo, mettere via giocattoli); loda l'imitazione."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "sc_rm_21": {
+      "title": "Gioco parallelo e ruolo semplice",
+      "description": "Gioca in parallelo accanto ad altri bambini, imita azioni con bambole/figurine, riconosce parti del corpo.",
+      "tips": [
+        "Nomina parti del corpo; gioca a 'dai da mangiare alla bambola' per ruoli semplici."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "sc_rm_24": {
+      "title": "Gioco simbolico semplice",
+      "description": "Dà da mangiare alla bambola, aspetta brevemente il turno, mostra interesse per oggetti/attività.",
+      "tips": [
+        "Pratica l'attesa con minuti brevi; giochi di ruolo con oggetti reali piccoli."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "sc_rm_27": {
+      "title": "Gioco immaginativo più ricco",
+      "description": "Segue routine semplici, identifica emozioni di base (felice/triste), gioco immaginativo più elaborato.",
+      "tips": [
+        "Nomina emozioni in contesti quotidiani; offri oggetti semplici per gioco di ruolo."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "sc_rm_30": {
+      "title": "Condivide e rispetta regole semplici",
+      "description": "Tollera meglio la condivisione di giocattoli, segue regole semplici del gioco.",
+      "tips": [
+        "Introduci giochi con regole chiare e brevi; modella la condivisione e loda la cooperazione."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "sc_rm_33": {
+      "title": "Cooperazione breve",
+      "description": "Gioco cooperativo breve, inventa scenari, accetta di giocare ruoli semplici.",
+      "tips": [
+        "Giochi di squadra molto brevi; scambia i ruoli (dottore/paziente) per flessibilità."
+      ],
+      "source": "Ministero della Salute Italia"
+    },
+    "sc_rm_36": {
+      "title": "Regole ed empatia iniziale",
+      "description": "Capisce regole di base, riconosce emozioni negli altri, partecipa di più a giochi con regole.",
+      "tips": [
+        "Discuti le regole prima del gioco; chiedi 'come pensi che si sente?' per praticare empatia."
+      ],
+      "source": "Ministero della Salute Italia"
+    }
+  },
+  "products": {
+    "activity_mat": {
+      "title": "Tappeto attività",
+      "subtitle": "Stimolazione visiva e uditiva",
+      "searchQuery": "tappeto attività neonato"
+    },
+    "texture_books": {
+      "title": "Libri con texture",
+      "subtitle": "Esplorazione tattile",
+      "searchQuery": "libri texture neonato"
+    },
+    "rattle": {
+      "title": "Sonaglio alto contrasto",
+      "subtitle": "Vista e presa",
+      "searchQuery": "sonaglio neonato"
+    },
+    "mobile": {
+      "title": "Giostrina musicale",
+      "subtitle": "Stimolazione uditiva",
+      "searchQuery": "giostrina musicale neonato"
+    },
+    "grip_toys": {
+      "title": "Giocattoli da afferrare con texture",
+      "subtitle": "Sviluppo motricità fine",
+      "searchQuery": "giocattoli presa neonato"
+    },
+    "mirror": {
+      "title": "Specchio sicuro per neonato",
+      "subtitle": "Esplorazione di sé",
+      "searchQuery": "specchio neonato"
+    },
+    "soft_balls": {
+      "title": "Palle morbide e giocattoli rotolanti",
+      "subtitle": "Motricità grossa ed esplorativo",
+      "searchQuery": "palle morbide neonato"
+    },
+    "soft_blocks": {
+      "title": "Cubi morbidi da impilare",
+      "subtitle": "Costruzione e coordinazione",
+      "searchQuery": "cubi morbidi neonato"
+    },
+    "picture_books": {
+      "title": "Libri con immagini grandi",
+      "subtitle": "Sviluppo linguaggio",
+      "searchQuery": "libri immagini neonato"
+    },
+    "push_toy": {
+      "title": "Giocattolo da spingere con suoni",
+      "subtitle": "Causa ed effetto",
+      "searchQuery": "giocattolo spingere suoni neonato"
+    },
+    "pull_toys": {
+      "title": "Giocattoli da trainare",
+      "subtitle": "Motricità grossa ed esplorativo",
+      "searchQuery": "giocattoli trainare bambini"
+    },
+    "board_books": {
+      "title": "Libri cartonati con pagine spesse",
+      "subtitle": "Durabilità e linguaggio",
+      "searchQuery": "libri cartonati bambini"
+    },
+    "puzzles": {
+      "title": "Puzzle con pezzi grandi",
+      "subtitle": "Problem solving",
+      "searchQuery": "puzzle bambini pezzi grandi"
+    },
+    "songs": {
+      "title": "Canzoni e filastrocche per bambini",
+      "subtitle": "Linguaggio e ritmo",
+      "searchQuery": "filastrocche canzoni bambini"
+    },
+    "tricycle": {
+      "title": "Triciclo piccolo",
+      "subtitle": "Motricità grossa ed equilibrio",
+      "searchQuery": "triciclo bambini"
+    },
+    "story_books": {
+      "title": "Libri di storie",
+      "subtitle": "Linguaggio e fantasia",
+      "searchQuery": "libri storie bambini"
+    },
+    "building_blocks": {
+      "title": "Blocchi da costruzione",
+      "subtitle": "Creatività e ingegneria",
+      "searchQuery": "blocchi costruzione bambini"
+    },
+    "musical_instruments": {
+      "title": "Strumenti musicali per bambini",
+      "subtitle": "Creatività e ritmo",
+      "searchQuery": "strumenti musicali bambini"
+    }
+  }
+}

@@ -144,6 +144,20 @@
   "diapers": {
     "title": "Pannolini",
     "subtitle": "Scorte e consigli",
+    "sizes": {
+      "newborn": "Newborn (0-5 kg)",
+      "small": "Small (5-8 kg)",
+      "medium": "Medium (8-12 kg)",
+      "large": "Large (12-18 kg)",
+      "xlarge": "XLarge (18+ kg)"
+    },
+    "brands": {
+      "pampers": "Pampers",
+      "pampersPremium": "Pampers Premium Care",
+      "huggies": "Huggies",
+      "libero": "Libero",
+      "other": "Altra marca"
+    },
     "noDiapers": "Nessun cambio pannolino aggiunto",
     "noBatches": "Nessun pacco di pannolini definito.",
     "noChildrenAvailable": "Devi prima aggiungere un profilo bambino.",
@@ -530,6 +544,11 @@
   "measurements": {
     "title": "Misurazioni",
     "subtitle": "Percentili OMS",
+    "categories": {
+      "height": "Altezza",
+      "weight": "Peso",
+      "headCircumference": "Circonferenza Cranica"
+    },
     "confirmDelete": "Conferma eliminazione",
     "confirmDeleteMessage": "Sicuro di voler eliminare questa misurazione?",
     "chartTitle": "Grafico Tendenza con Riferimenti OMS",
@@ -561,7 +580,20 @@
     "existingMeasurement": "Misurazione esistente",
     "existingMeasurementMessage": "Hai già una misurazione di {{type}} per il giorno {{date}}. Puoi modificarla o scegliere un'altra data.",
     "chartValue": "Valore",
-    "chartValueUnit": "Valore ({{unit}})"
+    "chartValueUnit": "Valore ({{unit}})",
+    "whoOrg": {
+      "p97": "P97 (OMS)",
+      "p50": "P50 (OMS)",
+      "p3": "P3 (OMS)"
+    },
+    "percentileInfo": "Percentile {{percentile}}% - {{interpretation}}",
+    "interpretation": {
+      "severely-low": "Sotto la norma (sotto P3)",
+      "low": "Limite inferiore (P3-P10)",
+      "normal": "Normale",
+      "high": "Limite superiore (P90-P97)",
+      "severely-high": "Sopra la norma (oltre P97)"
+    }
   },
   "monthlyReports": {
     "title": "Rapporti Mensili",
@@ -1476,6 +1508,7 @@
     "months": "mesi",
     "description": "Descrizione",
     "tips": "💡 Consigli e Attività",
+    "source": "Fonte",
     "notesTitle": "📝 Note personali",
     "recommendedProductsTitle": "🛍️ Prodotti consigliati",
     "noProducts": "Nessun prodotto per la fascia {{range}}.",

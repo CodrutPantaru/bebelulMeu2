@@ -5,11 +5,12 @@ import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { DevelopmentService } from '../../services/development.service';
+import { DevelopmentTranslationService } from '../../services/development-translation.service';
 import { ModalService } from '../../services/modal.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
-import { DEVELOPMENT_PRODUCTS, MILESTONES } from '../../models/development.model';
+import { DEVELOPMENT_PRODUCTS, MILESTONES, Milestone, DevelopmentProduct } from '../../models/development.model';
 import { buildAffiliateLink } from '../../config/affiliate.config';
 
 export interface AgeRange {
@@ -38,6 +39,7 @@ const AGE_RANGES: AgeRange[] = [
 export class DevelopmentComponent implements OnInit {
   private storage = inject(StorageService);
   private developmentService = inject(DevelopmentService);
+  private devTranslation = inject(DevelopmentTranslationService);
   private router = inject(Router);
   private translate = inject(TranslateService);
   modal = inject(ModalService);
@@ -71,7 +73,7 @@ export class DevelopmentComponent implements OnInit {
     const range = this.selectedAgeRange();
     const milestones = MILESTONES.filter(
       m => m.ageMonths >= range.minMonths && m.ageMonths <= range.maxMonths
-    ).sort((a, b) => a.ageMonths - b.ageMonths || a.title.localeCompare(b.title));
+    ).sort((a, b) => a.ageMonths - b.ageMonths || a.id.localeCompare(b.id));
 
     return milestones.map(milestone => {
       const record = this.childMilestones().find(cm => cm.milestoneId === milestone.id);
@@ -155,19 +157,41 @@ export class DevelopmentComponent implements OnInit {
   }
 
   getCategoryEmoji(category: string): string {
-    const emojiMap: { [key: string]: string } = {
-      'motor-gross': '🏃',
-      'motor-fine': '✋',
-      'language': '🗣️',
-      'social-cognitive': '🧠'
-    };
-    return emojiMap[category] || '📌';
+    const translation = this.devTranslation.getCategoryTranslation(category as any);
+    return translation.emoji || '📌';
   }
 
   getCategoryLabel(category: string): string {
-    const key = `development.categories.${category}`;
-    const translated = this.translate.instant(key);
-    return translated && translated !== key ? translated : category;
+    const translation = this.devTranslation.getCategoryTranslation(category as any);
+    return translation.label || category;
+  }
+
+  getMilestoneTitle(milestoneId: string): string {
+    return this.devTranslation.getMilestoneTranslation(milestoneId).title;
+  }
+
+  getMilestoneDescription(milestoneId: string): string {
+    return this.devTranslation.getMilestoneTranslation(milestoneId).description;
+  }
+
+  getMilestoneTips(milestoneId: string): string[] {
+    return this.devTranslation.getMilestoneTranslation(milestoneId).tips || [];
+  }
+
+  getMilestoneSource(milestoneId: string): string | undefined {
+    return this.devTranslation.getMilestoneSource(milestoneId);
+  }
+
+  getProductTitle(productId: string): string {
+    return this.devTranslation.getProductTranslation(productId).title;
+  }
+
+  getProductSubtitle(productId: string): string {
+    return this.devTranslation.getProductTranslation(productId).subtitle;
+  }
+
+  getProductSearchQuery(productId: string): string {
+    return this.devTranslation.getProductTranslation(productId).searchQuery;
   }
 
   getProductIcon(icon: string): string {

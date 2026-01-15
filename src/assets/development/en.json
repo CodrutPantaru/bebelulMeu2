@@ -1,0 +1,466 @@
+{
+  "categories": {
+    "motor-gross": {
+      "label": "Gross Motor",
+      "emoji": "🏃"
+    },
+    "motor-fine": {
+      "label": "Fine Motor",
+      "emoji": "✋"
+    },
+    "language": {
+      "label": "Language",
+      "emoji": "🗣️"
+    },
+    "social-cognitive": {
+      "label": "Social-Cognitive",
+      "emoji": "🧠"
+    }
+  },
+  "milestones": {
+    "mg_rm_0_2": {
+      "title": "Regains birth weight",
+      "description": "May lose 5-10% of birth weight in first 2 weeks and regains it; feeding and sleeping dominate.",
+      "tips": [
+        "Monitor weight and hydration; seek medical advice if loss exceeds 10%."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_2": {
+      "title": "Lifts head briefly on tummy",
+      "description": "Holds head up briefly on tummy, moves limbs more, brings hands to mouth.",
+      "tips": [
+        "Supervised tummy time several times daily on firm surface."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_3": {
+      "title": "Holds head up while sitting",
+      "description": "Supports head upright (tonic neck reflex); average growth ~0.9 oz/day.",
+      "tips": [
+        "Support baby briefly on your shoulder; avoid prolonged time in reclined seats."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_4_gross": {
+      "title": "Rolling and steady head",
+      "description": "Rolls onto back, lifts head to 90° on tummy, head wobble disappears.",
+      "tips": [
+        "Place toys to the side to encourage rolling; daily tummy time."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_4_fine": {
+      "title": "Grasps with whole palm",
+      "description": "Holds an object, brings it to mouth and plays briefly (palmar grasp).",
+      "tips": [
+        "Offer lightweight, safe-to-mouth toys with varied textures."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_5": {
+      "title": "Sits with support",
+      "description": "Sits with support (high chair, reclinable car seat).",
+      "tips": [
+        "Use lateral support/cushions, supervised; limit time in rigid seats."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_6": {
+      "title": "Sits without support and rolls",
+      "description": "Rolls from back to tummy and vice versa; sits without support and moves in crib in multiple directions.",
+      "tips": [
+        "Create a soft, safe space; encourage rolling with toys placed to the side."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_7": {
+      "title": "Pushes up on hands and knees",
+      "description": "Tries to get up on hands and knees with support and rocks like doing push-ups.",
+      "tips": [
+        "Provide low, stable furniture; place toys slightly higher to motivate."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_9": {
+      "title": "Pulls to standing",
+      "description": "Climbs and pulls to standing without support; has 'parachute' reflex when leaning forward.",
+      "tips": [
+        "Ensure furniture is anchored; leave clear space for controlled pull-ups and lowering."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_9": {
+      "title": "Pincer grasp and self-feeding",
+      "description": "Grasps with thumb and index (pincer grip), bangs and throws objects, can self-feed finger foods.",
+      "tips": [
+        "Offer soft/safe finger foods for self-feeding; play with stacking/shaking toys for dexterity."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_12": {
+      "title": "Steps and standing",
+      "description": "Stands without support briefly, takes steps alone or holding hands; weight ~tripled and length ~50% more than at birth.",
+      "tips": [
+        "Soft/flexible shoes; barefoot walking indoors on safe surfaces for balance."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_12": {
+      "title": "Fingertip grasp",
+      "description": "Grasps with fingertips, bangs two toys together and transfers between hands.",
+      "tips": [
+        "Offer small but safe pieces (no choking risk) to transfer between hands."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_15": {
+      "title": "Independent walking and stairs with support",
+      "description": "Walks alone, stands up without help, climbs 1-2 stairs with support.",
+      "tips": [
+        "Use railings/push toys; protect corners and stairs."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_18": {
+      "title": "Beginning to run and push/pull",
+      "description": "Running becomes visible; pushes or pulls wheeled toys, climbs on low furniture.",
+      "tips": [
+        "Provide safe routes for pushing/pulling; avoid unstable furniture for climbing."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_21": {
+      "title": "Stairs with railing and kicks ball",
+      "description": "Goes up/down stairs with railing, kicks ball, more control when climbing.",
+      "tips": [
+        "Practice stairs with support; play with lightweight ball for coordination."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_24": {
+      "title": "Steady running and jumping in place",
+      "description": "Runs more steadily, jumps with both feet in place, kicks ball with more control.",
+      "tips": [
+        "Games jumping on lines/markers; soft balls for kicking."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_27": {
+      "title": "Stairs foot-over-foot",
+      "description": "Goes up/down stairs placing one foot per step (with/without support).",
+      "tips": [
+        "Practice on low stairs; hold hand or railing for safety."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_30": {
+      "title": "Short jumps and kicking while moving",
+      "description": "Jumps off small step, kicks ball while moving, increasingly better balance.",
+      "tips": [
+        "Mats/hopping games; short races with ball kicking."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_33": {
+      "title": "Pedals tricycle (beginning)",
+      "description": "Tries/pedals tricycle with help, better coordination.",
+      "tips": [
+        "Tricycle with stable handlebars; gently push at start until pedaling is mastered."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mg_rm_36": {
+      "title": "Jumps and balances on one foot briefly",
+      "description": "Jumps short distances on both feet, balances a few seconds on one foot.",
+      "tips": [
+        "Balance games on a line; jumps on markers like hopscotch."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_15": {
+      "title": "Puts objects in and out",
+      "description": "Puts objects in/out of boxes, tips over, begins using spoon with small spills.",
+      "tips": [
+        "Boxes with large lids, fill/empty play; spoon with deep bowl."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_18": {
+      "title": "Tower of 3-4 blocks and lids",
+      "description": "Builds tower of 3-4 blocks, opens/closes lids, uses spoon more neatly.",
+      "tips": [
+        "Soft/light wooden blocks; jars with simple lids to open/close."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_21": {
+      "title": "Simple lines and container transfer",
+      "description": "Draws simple lines, moves objects between containers, more precise coordination.",
+      "tips": [
+        "Thick crayons; transfer games with large/safe beads."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_24": {
+      "title": "Tower of 5-6 blocks and simple shapes",
+      "description": "Builds tower of 5-6 blocks, matches simple shapes, turns pages one at a time.",
+      "tips": [
+        "Shape sorting games; board books for independent page turning."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_27": {
+      "title": "Vertical/horizontal lines and fork",
+      "description": "Imitates vertical/horizontal lines, uses fork, large beads on short string.",
+      "tips": [
+        "Fixed paper and short crayons; large beads/thick string under supervision."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_30": {
+      "title": "Simple puzzle and tower 6+",
+      "description": "3-6 piece puzzles, taller towers, better control of table utensils.",
+      "tips": [
+        "Puzzles with large pieces/guides; lightweight utensils for practice."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_33": {
+      "title": "Imitates circles and safe scissors",
+      "description": "Imitates circles, cuts roughly with safety scissors, better bimanual coordination.",
+      "tips": [
+        "Blunt-tipped scissors; thin, easy-to-cut paper."
+      ],
+      "source": "CDC / NHS"
+    },
+    "mf_rm_36": {
+      "title": "Correct pencil grip",
+      "description": "Holds pencil more correctly, does simple puzzles and handles small pieces precisely.",
+      "tips": [
+        "Short triangular pencils; puzzles with small pieces under supervision."
+      ],
+      "source": "CDC / NHS"
+    },
+    "lang_rm_15": {
+      "title": "First 3-5 words",
+      "description": "Uses 3-5 meaningful words, points to familiar objects on request, understands simple commands.",
+      "tips": [
+        "Speak simply and repeatedly; name objects when offering them."
+      ],
+      "source": "CDC / NHS"
+    },
+    "lang_rm_18": {
+      "title": "10-20 words and gestures",
+      "description": "Expands vocabulary, combines gestures with words, uses 'no'/'yes' intentionally.",
+      "tips": [
+        "Read short books daily; offer 2-option choices for verbal response."
+      ],
+      "source": "CDC / NHS"
+    },
+    "lang_rm_21": {
+      "title": "2-word combinations",
+      "description": "20-50 words, combines 2 words ('mommy water'), names familiar objects.",
+      "tips": [
+        "Model 2-word phrases ('want water'); ask 'what is it?' pointing to objects."
+      ],
+      "source": "CDC / NHS"
+    },
+    "lang_rm_24": {
+      "title": "Short sentences and pronouns",
+      "description": "2-3 word sentences, simple questions 'what's this?', uses me/you.",
+      "tips": [
+        "Expand child's responses ('yes, red car'); name daily actions."
+      ],
+      "source": "CDC / NHS"
+    },
+    "lang_rm_27": {
+      "title": "Expanding vocabulary",
+      "description": "50-200 words, clearer sentences, begins plurals and present tense verbs, follows 2-step commands.",
+      "tips": [
+        "Give 2-step instructions; repeat correctly, don't criticize pronunciation."
+      ],
+      "source": "CDC / NHS"
+    },
+    "lang_rm_30": {
+      "title": "Longer phrases",
+      "description": "3-word phrases, tells very briefly what they did, increasing intelligibility.",
+      "tips": [
+        "Ask open questions ('what did you do?'); encourage picture storytelling."
+      ],
+      "source": "CDC / NHS"
+    },
+    "lang_rm_33": {
+      "title": "'Why' questions",
+      "description": "Asks 'why?', 3-4 word phrases, briefly tells about events.",
+      "tips": [
+        "Answer simply and concretely to 'why'; use books with short stories."
+      ],
+      "source": "CDC / NHS"
+    },
+    "lang_rm_36": {
+      "title": "Intelligible short stories",
+      "description": "Briefly relates activities, >75% intelligible to strangers, uses 4+ word sentences.",
+      "tips": [
+        "Encourage daily storytelling ('what did you do today?'); gently correct through rephrasing."
+      ],
+      "source": "CDC / NHS"
+    },
+    "sc_rm_15": {
+      "title": "Waves and imitates gestures",
+      "description": "Waves 'bye', greets, imitates simple gestures, plays fill/empty.",
+      "tips": [
+        "Encourage greeting and waving in routine; supervised fill/empty games."
+      ],
+      "source": "CDC / NHS"
+    },
+    "sc_rm_18": {
+      "title": "Imitates household activities",
+      "description": "Brings objects on request, imitates household activities, plays give-and-take.",
+      "tips": [
+        "Include in simple routines (wiping table, putting away toys); praise imitation."
+      ],
+      "source": "CDC / NHS"
+    },
+    "sc_rm_21": {
+      "title": "Parallel play and simple role",
+      "description": "Plays parallel next to children, imitates actions with dolls/figures, recognizes body parts.",
+      "tips": [
+        "Name body parts; play 'feed the doll' for simple roles."
+      ],
+      "source": "CDC / NHS"
+    },
+    "sc_rm_24": {
+      "title": "Simple symbolic play",
+      "description": "Feeds doll, waits turn briefly, shows interest in objects/activities.",
+      "tips": [
+        "Practice waiting with short timers; role play with small real objects."
+      ],
+      "source": "CDC / NHS"
+    },
+    "sc_rm_27": {
+      "title": "Richer imaginative play",
+      "description": "Follows simple routines, identifies basic emotions (happy/sad), more elaborate imaginative play.",
+      "tips": [
+        "Name emotions in daily contexts; offer simple props for role play."
+      ],
+      "source": "CDC / NHS"
+    },
+    "sc_rm_30": {
+      "title": "Shares and follows simple rules",
+      "description": "Tolerates sharing toys better, follows simple game rules.",
+      "tips": [
+        "Introduce games with clear, short rules; model sharing and praise cooperation."
+      ],
+      "source": "CDC / NHS"
+    },
+    "sc_rm_33": {
+      "title": "Brief cooperation",
+      "description": "Brief cooperative play, invents scenarios, accepts playing simple roles.",
+      "tips": [
+        "Very short team games; switch roles (doctor/patient) for flexibility."
+      ],
+      "source": "CDC / NHS"
+    },
+    "sc_rm_36": {
+      "title": "Rules and emerging empathy",
+      "description": "Understands basic rules, recognizes emotions in others, participates more in rule-based games.",
+      "tips": [
+        "Discuss rules before play; ask 'how do you think they feel?' to practice empathy."
+      ],
+      "source": "CDC / NHS"
+    }
+  },
+  "products": {
+    "activity_mat": {
+      "title": "Activity mat",
+      "subtitle": "Visual and audio stimulation",
+      "searchQuery": "baby activity mat"
+    },
+    "texture_books": {
+      "title": "Texture books",
+      "subtitle": "Tactile exploration",
+      "searchQuery": "baby texture books"
+    },
+    "rattle": {
+      "title": "High-contrast rattle",
+      "subtitle": "Vision and grasping",
+      "searchQuery": "baby rattle"
+    },
+    "mobile": {
+      "title": "Musical mobile",
+      "subtitle": "Audio stimulation",
+      "searchQuery": "baby musical mobile"
+    },
+    "grip_toys": {
+      "title": "Textured grip toys",
+      "subtitle": "Fine motor development",
+      "searchQuery": "baby grip toys"
+    },
+    "mirror": {
+      "title": "Safe baby mirror",
+      "subtitle": "Self-exploration",
+      "searchQuery": "baby mirror"
+    },
+    "soft_balls": {
+      "title": "Soft balls and rolling toys",
+      "subtitle": "Gross motor and exploratory",
+      "searchQuery": "soft baby balls"
+    },
+    "soft_blocks": {
+      "title": "Soft stacking blocks",
+      "subtitle": "Building and coordination",
+      "searchQuery": "soft baby blocks"
+    },
+    "picture_books": {
+      "title": "Large picture books",
+      "subtitle": "Language development",
+      "searchQuery": "baby picture books"
+    },
+    "push_toy": {
+      "title": "Push toy with sounds",
+      "subtitle": "Cause and effect",
+      "searchQuery": "baby push toy sounds"
+    },
+    "pull_toys": {
+      "title": "Pull-along toys",
+      "subtitle": "Gross motor and exploratory",
+      "searchQuery": "toddler pull toys"
+    },
+    "board_books": {
+      "title": "Board books with thick pages",
+      "subtitle": "Durability and language",
+      "searchQuery": "toddler board books"
+    },
+    "puzzles": {
+      "title": "Large piece puzzles",
+      "subtitle": "Problem solving",
+      "searchQuery": "toddler large puzzles"
+    },
+    "songs": {
+      "title": "Songs and nursery rhymes",
+      "subtitle": "Language and rhythm",
+      "searchQuery": "nursery rhymes children"
+    },
+    "tricycle": {
+      "title": "Small tricycle",
+      "subtitle": "Gross motor and balance",
+      "searchQuery": "toddler tricycle"
+    },
+    "story_books": {
+      "title": "Story books",
+      "subtitle": "Language and imagination",
+      "searchQuery": "children story books"
+    },
+    "building_blocks": {
+      "title": "Building blocks",
+      "subtitle": "Creativity and engineering",
+      "searchQuery": "children building blocks"
+    },
+    "musical_instruments": {
+      "title": "Children's musical instruments",
+      "subtitle": "Creativity and rhythm",
+      "searchQuery": "children musical instruments"
+    }
+  }
+}
