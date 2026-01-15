@@ -17,7 +17,7 @@ html {
 
 .page-content-wrapper {
     overflow: auto;
-    max-height: calc(100vh - 180px - env(safe-area-inset-bottom));
+    max-height: calc(100vh - 180px);
 }
 
 body { 
