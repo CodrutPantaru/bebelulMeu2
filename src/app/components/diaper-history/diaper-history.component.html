@@ -2,8 +2,8 @@
   <app-header
     [showBack]="true"
     backRoute="/"
-    title="Istoric Scutece"
-    subtitle="Grafice și statistici"
+    [title]="'diaperHistory.title' | translate"
+    [subtitle]="'diaperHistory.subtitle' | translate"
     icon="📊">
   </app-header>
 
@@ -12,7 +12,7 @@
       <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-6 text-center">
         <p class="text-red-700 font-semibold">❌ {{ 'diapers.noActiveChild' | translate }}</p>
         <button (click)="goBack()" class="mt-4 px-6 py-2 rounded-xl bg-red-500 text-white font-bold">
-          Înapoi
+          {{ 'common.back' | translate }}
         </button>
       </div>
     }
@@ -23,7 +23,7 @@
         <div class="flex items-center justify-between gap-2">
           <button (click)="previousPeriod()"
             class="px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 font-bold transition">
-            ← Înapoi
+            ← {{ 'common.previous' | translate }}
           </button>
           
           <div class="flex-1 text-center">
@@ -32,7 +32,7 @@
 
           <button (click)="nextPeriod()" [disabled]="!canGoNext()"
             class="px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 disabled:opacity-50 font-bold transition">
-            Înainte →
+            {{ 'common.next' | translate }} →
           </button>
         </div>
 
@@ -41,19 +41,19 @@
             [class]="chartPeriod() === 'daily' 
               ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
               : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
-            7 Zile
+            {{ 'diaperHistory.periods.daily' | translate }}
           </button>
           <button (click)="setPeriod('weekly')"
             [class]="chartPeriod() === 'weekly' 
               ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
               : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
-            4 Săptămâni
+            {{ 'diaperHistory.periods.weekly' | translate }}
           </button>
           <button (click)="setPeriod('monthly')"
             [class]="chartPeriod() === 'monthly' 
               ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
               : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
-            Lunar
+            {{ 'diaperHistory.periods.monthly' | translate }}
           </button>
         </div>
       </div>
@@ -61,23 +61,23 @@
       <!-- Stats Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-500">
-          <p class="text-xs text-green-600 font-bold uppercase">Total</p>
+          <p class="text-xs text-green-600 font-bold uppercase">{{ 'diaperHistory.stats.total' | translate }}</p>
           <p class="text-3xl font-black text-green-900">{{ getStats().total }}</p>
         </div>
         <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-blue-500">
-          <p class="text-xs text-blue-600 font-bold uppercase">💧 Umed</p>
+          <p class="text-xs text-blue-600 font-bold uppercase">{{ 'diaperHistory.stats.wet' | translate }}</p>
           <p class="text-3xl font-black text-blue-900">{{ getStats().wet }}</p>
         </div>
         <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-orange-500">
-          <p class="text-xs text-orange-600 font-bold uppercase">💩 Scaun</p>
+          <p class="text-xs text-orange-600 font-bold uppercase">{{ 'diaperHistory.stats.poop' | translate }}</p>
           <p class="text-3xl font-black text-orange-900">{{ getStats().poop }}</p>
         </div>
         <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-gray-500">
-          <p class="text-xs text-gray-600 font-bold uppercase">✨ Curat</p>
+          <p class="text-xs text-gray-600 font-bold uppercase">{{ 'diaperHistory.stats.dry' | translate }}</p>
           <p class="text-3xl font-black text-gray-900">{{ getStats().dry }}</p>
         </div>
         <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-400">
-          <p class="text-xs text-green-600 font-bold uppercase">Medie/Zi</p>
+          <p class="text-xs text-green-600 font-bold uppercase">{{ 'diaperHistory.stats.averagePerDay' | translate }}</p>
           <p class="text-3xl font-black text-green-900">{{ getStats().avgPerDay }}</p>
         </div>
       </div>
@@ -85,10 +85,10 @@
       <!-- Chart -->
       <div class="bg-green-50 rounded-2xl shadow-lg p-6">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-xl font-black text-slate-800">📊 Grafic</h3>
+          <h3 class="text-xl font-black text-slate-800">{{ 'diaperHistory.chart.title' | translate }}</h3>
           <button (click)="openFullScreenChart()"
             class="px-3 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 font-bold text-sm transition">
-            🔍 Mărește
+            {{ 'diaperHistory.chart.expand' | translate }}
           </button>
         </div>
         <div class="h-64">
@@ -102,12 +102,12 @@
 
       <!-- History List -->
       <div class="bg-green-50 rounded-2xl shadow-lg p-6">
-        <h3 class="text-xl font-black text-slate-800 mb-4">📜 Ultimele 20 de schimburi</h3>
+        <h3 class="text-xl font-black text-slate-800 mb-4">{{ 'diaperHistory.history.title' | translate }}</h3>
         
         @if (diaperChanges().length === 0) {
           <div class="text-center py-8 text-slate-500">
-            <p class="text-lg font-semibold">Nicio schimbare înregistrată</p>
-            <p class="text-sm mt-2">Schimbările de scutece vor apărea aici.</p>
+            <p class="text-lg font-semibold">{{ 'diaperHistory.history.emptyTitle' | translate }}</p>
+            <p class="text-sm mt-2">{{ 'diaperHistory.history.emptySubtitle' | translate }}</p>
           </div>
         } @else {
           <div class="space-y-3 max-h-96 overflow-y-auto">
@@ -121,9 +121,9 @@
                 <div class="flex-1">
                   <div class="flex items-center justify-between">
                     <p class="font-bold text-slate-800">
-                      @if (change.type === 'wet') { Umed }
-                      @else if (change.type === 'poop') { Scaun }
-                      @else { Curat }
+                      @if (change.type === 'wet') { {{ 'diaperHistory.changeTypes.wet' | translate }} }
+                      @else if (change.type === 'poop') { {{ 'diaperHistory.changeTypes.poop' | translate }} }
+                      @else { {{ 'diaperHistory.changeTypes.dry' | translate }} }
                     </p>
                     <span class="text-xs text-slate-500">
                       {{ formatDate(change.timestamp) }}
@@ -134,7 +134,7 @@
                   }
                   <p class="text-xs text-slate-500 mt-1">
                     @if (change.consumedFromStock) {
-                      📦 Consumat din stoc
+                      {{ 'diaperHistory.stock.consumed' | translate }}
                     } @else {
                       💡 {{ 'treatments.withoutStockConsumption' | translate }}
                     }
@@ -144,11 +144,11 @@
                 <div class="flex flex-col gap-2">
                   <button (click)="onEditChange(change)" 
                     class="px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white text-xs rounded-lg transition-colors">
-                    ✏️ Editează
+                    {{ 'diaperHistory.actions.edit' | translate }}
                   </button>
                   <button (click)="onDeleteChange(change.id)" 
                     class="px-3 py-1 bg-red-500 hover:bg-red-600 text-white text-xs rounded-lg transition-colors">
-                    🗑️ Șterge
+                    {{ 'diaperHistory.actions.delete' | translate }}
                   </button>
                 </div>
               </div>
@@ -161,18 +161,18 @@
 
   <!-- Edit Modal -->
   <app-modal-layout *ngIf="showEditModal()"
-    [title]="'Editează schimbare'"
+    [title]="'diaperHistory.modals.editTitle' | translate"
     [icon]="'✏️'"
     [theme]="'green'"
     [showSaveButton]="true"
-    [saveLabel]="'Salvează'"
-    [closeLabel]="'Anulează'"
+    [saveLabel]="'common.save' | translate"
+    [closeLabel]="'common.cancel' | translate"
     (save)="saveEditedChange()"
     (close)="closeEditModal()">
     <div content class="space-y-4">
       <!-- Diaper type selection -->
       <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
-        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">Tip scutec</label>
+        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'diaperHistory.modals.typeLabel' | translate }}</label>
         <div class="grid grid-cols-3 gap-2">
           <button type="button" (click)="editType.set('wet')"
             [class]="editType() === 'wet' 
@@ -180,7 +180,7 @@
               : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 transition-all'">
             <div class="flex items-center gap-2 justify-center">
               <span class="text-lg">💧</span>
-              <span>Umed</span>
+              <span>{{ 'diaperHistory.changeTypes.wet' | translate }}</span>
             </div>
           </button>
           <button type="button" (click)="editType.set('poop')"
@@ -189,7 +189,7 @@
               : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-300 transition-all'">
             <div class="flex items-center gap-2 justify-center">
               <span class="text-lg">💩</span>
-              <span>Scaun</span>
+              <span>{{ 'diaperHistory.changeTypes.poop' | translate }}</span>
             </div>
           </button>
           <button type="button" (click)="editType.set('dry')"
@@ -198,7 +198,7 @@
               : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-gray-300 transition-all'">
             <div class="flex items-center gap-2 justify-center">
               <span class="text-lg">✨</span>
-              <span>Curat</span>
+              <span>{{ 'diaperHistory.changeTypes.dry' | translate }}</span>
             </div>
           </button>
         </div>
@@ -206,17 +206,17 @@
 
       <!-- Notes -->
       <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
-        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">Notițe</label>
+        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'diaperHistory.modals.notesLabel' | translate }}</label>
         <input type="text" autofocus (focus)="$any($event.target).select()"
           [ngModel]="editNotes()"
           (ngModelChange)="editNotes.set($event)"
           class="w-full px-3 py-2 rounded-lg border-2 border-slate-200 focus:border-green-400 focus:ring-2 focus:ring-green-200 outline-none text-sm"
-          placeholder="Ex: normal" />
-        <p class="text-[11px] text-slate-500">Implicit: „normal".</p>
+          [placeholder]="'diaperHistory.modals.notesPlaceholder' | translate" />
+        <p class="text-[11px] text-slate-500">{{ 'diaperHistory.modals.notesHint' | translate }}</p>
       </div>
 
       <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 space-y-3">
-        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">📦 Lot scutece</label>
+        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'diaperHistory.modals.diaperLot' | translate }}</label>
 
         @if (availableDiapers().length > 0) {
           <div class="space-y-2 relative max-h-60 overflow-y-auto pr-1">
@@ -234,7 +234,7 @@
                           {{ diaper.brand }} - {{ diaper.size }}
                         </div>
                         <div class="text-green-100 text-xs mt-1">
-                          Stoc disponibil: {{ diaper.stockCount }} scutece
+                          {{ 'diaperHistory.stock.availableStock' | translate:{ count: diaper.stockCount } }}
                         </div>
                       </div>
                     </div>
@@ -252,8 +252,8 @@
                       </span>
                     </button>
                     <div class="flex-1">
-                      <p class="text-xs font-bold text-white">Scade din stoc</p>
-                      <p class="text-[10px] text-green-100">{{ editConsumedFromStock() ? 'Stocul va scădea cu 1' : 'Nu afectează stocul' }}</p>
+                      <p class="text-xs font-bold text-white">{{ 'diaperHistory.stock.selectedLabel' | translate }}</p>
+                      <p class="text-[10px] text-green-100">{{ editConsumedFromStock() ? ('diaperHistory.stock.selectedDescriptionOn' | translate) : ('diaperHistory.stock.selectedDescriptionOff' | translate) }}</p>
                     </div>
                   </div>
                 </div>
@@ -273,7 +273,7 @@
                         {{ diaper.brand }} - {{ diaper.size }}
                       </div>
                       <div class="text-green-600 text-xs mt-1">
-                        Stoc: {{ diaper.stockCount }} scutece
+                        {{ 'diaperHistory.stock.stock' | translate:{ count: diaper.stockCount } }}
                       </div>
                     </div>
                   </div>
@@ -283,8 +283,8 @@
           </div>
         } @else {
           <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-center">
-            <p class="text-sm text-slate-600">Nu ai loturi de scutece disponibile.</p>
-            <p class="text-xs text-slate-500 mt-1">Creează un lot nou în secțiunea Scutece.</p>
+            <p class="text-sm text-slate-600">{{ 'diaperHistory.stock.noBatchesTitle' | translate }}</p>
+            <p class="text-xs text-slate-500 mt-1">{{ 'diaperHistory.stock.noBatchesSubtitle' | translate }}</p>
           </div>
         }
       </div>
@@ -293,27 +293,27 @@
 
   <!-- Delete Confirmation Modal -->
   <app-modal-layout *ngIf="showDeleteConfirm()"
-    [title]="'Confirmare ștergere'"
+    [title]="'diaperHistory.modals.deleteTitle' | translate"
     [icon]="'⚠️'"
     [theme]="'red'"
     [showSaveButton]="true"
-    [saveLabel]="'Șterge'"
-    [closeLabel]="'Anulează'"
+    [saveLabel]="'common.delete' | translate"
+    [closeLabel]="'common.cancel' | translate"
     (save)="confirmDelete()"
     (close)="closeDeleteConfirm()">
     <div content>
-      <p class="text-slate-700">Ești sigur că vrei să ștergi această înregistrare?</p>
-      <p class="text-sm text-slate-500 mt-2">Stocul va fi reîncărcat automat dacă a fost consumat.</p>
+      <p class="text-slate-700">{{ 'diaperHistory.modals.deleteMessage' | translate }}</p>
+      <p class="text-sm text-slate-500 mt-2">{{ 'diaperHistory.modals.deleteHint' | translate }}</p>
     </div>
   </app-modal-layout>
 
   <!-- Full Screen Chart Modal -->
   <app-modal-layout *ngIf="fullScreenChartOpen()"
-    [title]="'Grafic Scutece - ' + getPeriodLabel()"
+    [title]="('diaperHistory.chart.fullTitle' | translate:{ period: getPeriodLabel() })"
     [icon]="'📊'"
     [theme]="'amber'"
     [showSaveButton]="false"
-    [closeLabel]="'Închide'"
+    [closeLabel]="'common.close' | translate"
     (close)="closeFullScreenChart()">
     <div content class="h-[60vh]">
       <canvas baseChart
@@ -326,7 +326,7 @@
 
   <app-page-footer 
     backRoute="/" 
-    backLabel="Înapoi"
+    [backLabel]="'common.back' | translate"
     [showAdd]="false"
     buttonColor="amber">
   </app-page-footer>

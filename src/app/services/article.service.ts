@@ -1,5 +1,6 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { Article, ArticleCategory } from '../models/article.model';
 
@@ -10,8 +11,8 @@ export class ArticleService {
   private articles = signal<Article[]>([]);
   private isLoaded = signal(false);
   private loadPromise: Promise<void>;
-
-  constructor(private http: HttpClient) {
+  private translate = inject(TranslateService);
+  constructor(private readonly http: HttpClient){
     // Keep a promise reference so consumers can await data readiness
     this.loadPromise = this.loadArticles();
   }
@@ -61,13 +62,24 @@ export class ArticleService {
       }
     });
 
-    return Array.from(categoryMap.entries()).map(([name, data]) => ({
-      id: this.slugify(name),
-      name,
-      description: this.getCategoryDescription(name),
-      icon: data.icon,
-      count: data.count
-    }));
+    return Array.from(categoryMap.entries()).map(([roName, data]) => {
+      const keyMap: Record<string, string> = {
+        'Sănătate & Dezvoltare': 'health',
+        'Vaccin & Imunizare': 'vaccines',
+        'Nutriție & Hrănire': 'nutrition',
+        'Somn & Rutină': 'sleep',
+        'Piele & Erupții': 'skin',
+        'Digestie & Scaun': 'digestion',
+      };
+      const categoryKey = keyMap[roName] || 'health';
+      return {
+        id: this.slugify(roName),
+        name: this.translate.instant(`articles.categories.${categoryKey}.name`),
+        description: this.getCategoryDescription(roName),
+        icon: data.icon,
+        count: data.count
+      };
+    });
   });
 
   // Get article by slug (sync, assumes data already loaded)
@@ -159,7 +171,7 @@ export class ArticleService {
   }
 
   private getCategoryIcon(category: string): string {
-    const icons: Record<string, string> = {
+    const categoryMap: Record<string, string> = {
       'Sănătate & Dezvoltare': '🏥',
       'Vaccin & Imunizare': '💉',
       'Nutriție & Hrănire': '🍼',
@@ -167,18 +179,19 @@ export class ArticleService {
       'Piele & Erupții': '🔴',
       'Digestie & Scaun': '💩',
     };
-    return icons[category] || '📄';
+    return categoryMap[category] || '📄';
   }
 
   private getCategoryDescription(category: string): string {
-    const descriptions: Record<string, string> = {
-      'Sănătate & Dezvoltare': 'Articole despre creștere, dezvoltare și sănătatea bebelușului',
-      'Vaccin & Imunizare': 'Informații despre programul de vaccinare și imunizare',
-      'Nutriție & Hrănire': 'Ghiduri pentru alăptare, formulă și diversificare',
-      'Somn & Rutină': 'Sfaturi pentru un somn sănătos și rutine eficiente',
-      'Piele & Erupții': 'Ghiduri pentru rashes, dermatite și probleme ale pielii',
-      'Digestie & Scaun': 'Informații despre constipație și probleme digestive',
+    const keyMap: Record<string, string> = {
+      'Sănătate & Dezvoltare': 'health',
+      'Vaccin & Imunizare': 'vaccines',
+      'Nutriție & Hrănire': 'nutrition',
+      'Somn & Rutină': 'sleep',
+      'Piele & Erupții': 'skin',
+      'Digestie & Scaun': 'digestion',
     };
-    return descriptions[category] || 'Articole informative pentru părinți';
+    const categoryKey = keyMap[category] || 'health';
+    return this.translate.instant(`articles.categories.${categoryKey}.description`);
   }
 }

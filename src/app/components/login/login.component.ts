@@ -174,12 +174,12 @@ export class LoginComponent {
     const status = e?.status || e?.code;
 
     if (message.includes('invalid login') || message.includes('invalid email') || message.includes('invalid credentials') || status === 400 || message.includes('invalid_grant')) {
-      return 'Email sau parolă incorecte, sau contul nu a fost confirmat. Verifică emailul pentru link-ul de confirmare.';
+      return this.translate.instant('login.invalidCredentials');
     }
     if (message.includes('network') || message.includes('fetch')) {
-      return 'Nu te-am putut conecta. Verifică conexiunea la internet.';
+      return this.translate.instant('login.networkError');
     }
-    return e?.message || 'A apărut o eroare.';
+    return e?.message || this.translate.instant('login.genericError');
   }
 
   private showToast(message: string, kind: 'success' | 'error' = 'error', durationMs = 5000) {
@@ -222,7 +222,7 @@ export class LoginComponent {
     
     // Check T&C for register mode
     if (this.mode === 'register' && !this.agreedToTerms) {
-      this.error = 'Trebuie să accept Termenii și Condițiile pentru a crea un cont.';
+      this.error = this.translate.instant('login.mustAcceptTerms');
       this.showToast(this.error, 'error');
       return;
     }
@@ -232,7 +232,7 @@ export class LoginComponent {
       if (this.mode === 'login') {
         await this.auth.signIn(this.email, this.password);
         if (!this.auth.user()) {
-          this.error = 'Autentificare eșuată.';
+          this.error = this.translate.instant('login.authFailed');
           this.showToast(this.error, 'error');
           return;
         }
@@ -240,16 +240,16 @@ export class LoginComponent {
         // Check for guest data and offer to merge (App modal layout)
         if (this.hasGuestData()) {
           const confirmed = await this.modal.openConfirm(
-            'Date guest detectate',
-            `Ai date salvate ca guest. Le adăugăm în contul tău (${this.auth.user()?.email || 'autentificat'})?`,
-            'Da, adaugă în cont',
-            'Nu, șterge guest'
+            this.translate.instant('login.guestDataDetected'),
+            this.translate.instant('login.guestDataMessage', { email: this.auth.user()?.email || this.translate.instant('login.authenticated') }),
+            this.translate.instant('login.mergeGuest'),
+            this.translate.instant('login.deleteGuest')
           );
 
           if (confirmed) {
             await this.mergeGuestDataWithUser();
             this.storage.reloadFromScopedStorage();
-            this.showToast('Datele guest au fost unite cu contul tău!', 'success', 3000);
+            this.showToast(this.translate.instant('login.guestDataMerged'), 'success', 3000);
             // Reload app so all scoped services re-read user data
             setTimeout(() => window.location.reload(), 200);
           } else {
@@ -258,7 +258,7 @@ export class LoginComponent {
             for (const key of guestKeys) {
               localStorage.removeItem(key);
             }
-            this.showToast('Datele guest au fost șterse.', 'success', 2000);
+            this.showToast(this.translate.instant('login.guestDataDeleted'), 'success', 2000);
           }
         }
 
@@ -271,7 +271,7 @@ export class LoginComponent {
       
       // Check if account was actually created or just acknowledged
       if (result.user?.identities?.length === 0) {
-        this.error = 'Email-ul este deja înregistrat. Te rugăm să te autentifici.';
+        this.error = this.translate.instant('login.emailAlreadyRegistered');
         this.showToast(this.error, 'error');
         this.mode = 'login';
         this.password = '';
@@ -281,7 +281,7 @@ export class LoginComponent {
       this.mode = 'login';
       this.password = '';
       this.error = '';
-      this.showToast('Cont creat. Verifică emailul pentru confirmare, apoi autentifică-te.', 'success');
+      this.showToast(this.translate.instant('login.accountCreated'), 'success');
       return;
     } catch (e: any) {
       this.error = this.mapAuthError(e);

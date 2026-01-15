@@ -98,10 +98,10 @@
     <app-history-list
       [items]="sleepEntries().slice(0, 10)"
       [config]="{ 
-        title: 'Istoric recent',
+        title: 'sleeping.recentHistory' | translate,
         emptyIcon: '😴',
-        emptyMessage: 'Nicio înregistrare de somn',
-        emptySubtitle: 'Apasă pe butonul + pentru a adăuga prima intrare'
+        emptyMessage: 'sleeping.noSleepRecords' | translate,
+        emptySubtitle: 'sleeping.addFirstEntry' | translate
       }"
       [itemTemplate]="sleepItemTemplate"
       (edit)="editSleep($event)"
@@ -133,24 +133,24 @@
   <!-- Confirm Delete Modal (global, not inside list) -->
   <app-modal-layout
     *ngIf="pendingDeleteId()"
-    [title]="'Confirmare ștergere'"
+    [title]="'sleeping.confirmDelete' | translate"
     [icon]="'🗑️'"
     [theme]="'orange'"
-    [closeLabel]="'Anulează'"
-    [saveLabel]="'Șterge'"
+    [closeLabel]="'common.cancel' | translate"
+    [saveLabel]="'common.delete' | translate"
     [isSaveDisabled]="false"
     (close)="cancelDelete()"
     (save)="doDelete()">
     <div content class="space-y-3">
-      <p class="text-slate-700 font-semibold">Sigur doriți să ștergeți această înregistrare de somn?</p>
+      <p class="text-slate-700 font-semibold">{{ 'sleeping.confirmDeleteMessage' | translate }}</p>
     </div>
   </app-modal-layout>
 
   <!-- Page Footer -->
   <app-page-footer
     backRoute="/"
-    backLabel="Înapoi"
-    addLabel="Adaugă somn"
+    [backLabel]="'common.back' | translate"
+    [addLabel]="'sleeping.addSleep' | translate"
     buttonColor="blue"
     [hidden]="modal.modalState().addSleep || fullScreenChartOpen()"
     (add)="openModal()">
@@ -159,18 +159,18 @@
   <!-- Add/Edit Modal -->
   <div *ngIf="modal.modalState().addSleep">
     <app-modal-layout
-      [title]="(editingId() ? 'Editează' : 'Adaugă') + ' Somn'"
+      [title]="(editingId() ? ('common.edit' | translate) : ('common.add' | translate)) + ' ' + ('sleeping.sleep' | translate)"
       [icon]="'😴'"
       [theme]="'blue'"
-      [closeLabel]="'Închide'"
-      [saveLabel]="'Salvează'"
+      [closeLabel]="'common.close' | translate"
+      [saveLabel]="'common.save' | translate"
       [isSaveDisabled]="!isSleepFormValid()"
       (save)="saveSleep()"
       (close)="closeModal()">
       
       <div content class="space-y-5">
         <div>
-          <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Data <span class="text-red-600">*</span></label>
+          <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.date' | translate }} <span class="text-red-600">*</span></label>
           <input type="date"
                  [value]="form().date"
                  (change)="updateFormDate($any($event.target).value)"
@@ -179,14 +179,14 @@
 
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Ora start <span class="text-red-600">*</span></label>
+            <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.startTime' | translate }} <span class="text-red-600">*</span></label>
             <input type="time"
                    [value]="form().startTime"
                    (change)="updateFormStartTime($any($event.target).value)"
                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
           </div>
           <div>
-            <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Ora final <span class="text-red-600">*</span></label>
+            <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.endTime' | translate }} <span class="text-red-600">*</span></label>
             <input type="time"
                    [value]="form().endTime"
                    (change)="updateFormEndTime($any($event.target).value)"
@@ -195,23 +195,23 @@
         </div>
 
         <div>
-          <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Calitate somn</label>
+          <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.sleepQuality' | translate }}</label>
           <select [value]="form().quality"
                   (change)="updateFormQuality($any($event.target).value)"
                   class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-slate-700">
-            <option value="excellent">⭐⭐⭐⭐⭐ Excelent</option>
-            <option value="good">⭐⭐⭐⭐ Bun</option>
-            <option value="fair">⭐⭐⭐ Acceptabil</option>
-            <option value="poor">⭐⭐ Prost</option>
-            <option value="very-poor">⭐ Foarte prost</option>
+            <option value="excellent">⭐⭐⭐⭐⭐ {{ 'sleeping.qualityExcellent' | translate }}</option>
+            <option value="good">⭐⭐⭐⭐ {{ 'sleeping.qualityGood' | translate }}</option>
+            <option value="fair">⭐⭐⭐ {{ 'sleeping.qualityFair' | translate }}</option>
+            <option value="poor">⭐⭐ {{ 'sleeping.qualityPoor' | translate }}</option>
+            <option value="very-poor">⭐ {{ 'sleeping.qualityVeryPoor' | translate }}</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Note (opțional)</label>
+          <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.notesOptional' | translate }}</label>
           <textarea [value]="form().notes"
                     (input)="updateFormNotes($any($event.target).value)"
-                    placeholder="Ex: insomnii, ceva nou în cameră, etc"
+                    [placeholder]="'sleeping.notesPlaceholder' | translate"
                     class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold resize-none"
                     rows="2"></textarea>
         </div>
@@ -224,8 +224,8 @@
     <!-- Header -->
     <div class="bg-white/10 backdrop-blur-xl border-b border-white/20 px-6 py-4 flex justify-between items-center">
       <div>
-        <h2 class="text-2xl font-black text-white">Grafic Somn Săptămânal</h2>
-        <p class="text-sm text-gray-300 mt-1">Ore de somn pe fiecare zi din ultima săptămână</p>
+        <h2 class="text-2xl font-black text-white">{{ 'sleeping.weeklySleepChart' | translate }}</h2>
+        <p class="text-sm text-gray-300 mt-1">{{ 'sleeping.weeklySleepChartSubtitle' | translate }}</p>
       </div>
       <button (click)="toggleFullScreenChart()" class="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-2xl transition-all">
         ✕
@@ -249,15 +249,15 @@
       <div class="flex flex-wrap gap-4 justify-center text-sm text-gray-200">
         <span class="inline-flex items-center gap-2">
           <span class="w-8 h-3 bg-blue-500 rounded"></span>
-          Ore dormite
+          {{ 'sleeping.hoursSlept' | translate }}
         </span>
         <span class="inline-flex items-center gap-2">
           <span class="w-8 border-t-2 border-dashed border-green-400"></span>
-          Țintă recomandată
+          {{ 'sleeping.recommendedTarget' | translate }}
         </span>
         @if (recommendedSleep()) {
           <span class="px-3 py-1 bg-white/20 rounded-lg font-bold">
-            {{ recommendedSleep()?.min }}-{{ recommendedSleep()?.max }} ore
+            {{ recommendedSleep()?.min }}-{{ recommendedSleep()?.max }} {{ 'sleeping.hours' | translate }}
           </span>
         }
       </div>

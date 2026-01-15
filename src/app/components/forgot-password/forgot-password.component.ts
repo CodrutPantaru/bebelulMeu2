@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { BehaviorSubject } from 'rxjs';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-forgot-password',
@@ -16,6 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
 export class ForgotPasswordComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
 
   email = '';
   error = '';
@@ -66,7 +67,7 @@ export class ForgotPasswordComponent {
     this.error = '';
 
     if (!this.email.trim()) {
-      this.error = 'Te rugăm să introduci adresa de email.';
+      this.error = this.translate.instant('auth.email_required');
       this.showToast(this.error, 'error');
       return;
     }
@@ -75,14 +76,14 @@ export class ForgotPasswordComponent {
     try {
       await this.auth.requestPasswordReset(this.email);
       this.success = true;
-      this.showToast('Email de resetare trimis! Verifică-ți inboxul.', 'success', 5000);
+      this.showToast(this.translate.instant('auth.forgot_password_sent'), 'success', 5000);
 
       // Redirect to login after 3 seconds
       setTimeout(() => {
         this.router.navigate(['/login']);
       }, 3000);
     } catch (e: any) {
-      this.error = e?.message || 'A apărut o eroare la trimiterea emailului.';
+      this.error = e?.message || this.translate.instant('auth.forgot_password_error');
       this.showToast(this.error, 'error');
     } finally {
       this.loading$.next(false);

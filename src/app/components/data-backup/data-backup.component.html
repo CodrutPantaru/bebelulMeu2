@@ -13,7 +13,7 @@
       <svg class="w-11 h-11 animate-spin" viewBox="0 0 48 48" role="status" aria-live="polite">
         <path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/>
       </svg>
-      <p class="text-base md:text-lg font-black text-slate-900 tracking-tight">{{ fullPageMessage() || 'Se procesează cererea...' }}</p>
+      <p class="text-base md:text-lg font-black text-slate-900 tracking-tight">{{ fullPageMessage() || ('backup.messages.processing' | translate) }}</p>
     </div>
   </div>
 
@@ -87,13 +87,13 @@
     (close)="showUploadConfirm.set(false)" 
     (save)="uploadToDrive()">
     <div content class="flex flex-col gap-4">
-      <p class="text-sm font-semibold text-slate-600">Selectează copiii pentru care vrei să salvezi datele:</p>
+      <p class="text-sm font-semibold text-slate-600">{{ 'backup.modal.selectChildrenUpload' | translate }}</p>
       
       <!-- Section 1: Children found locally -->
       <div class="bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 rounded-2xl p-4">
         <h4 class="flex items-center gap-2.5 text-[15px] font-black text-slate-900 tracking-tight mb-3.5">
           <span class="text-xl drop-shadow-sm">📱</span>
-          Copii de pe telefon
+          {{ 'backup.modal.localChildren' | translate }}
         </h4>
         <div class="flex flex-col gap-2.5">
           <div *ngFor="let child of children()" 
@@ -122,7 +122,7 @@
       <div *ngIf="driveChildren().length > 0" class="bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 rounded-2xl p-4">
         <h4 class="flex items-center gap-2.5 text-[15px] font-black text-slate-900 tracking-tight mb-3.5">
           <span class="text-xl drop-shadow-sm">☁️</span>
-          Copii din Drive
+          {{ 'backup.modal.driveChildren' | translate }}
         </h4>
         <div class="flex flex-col gap-2.5">
           <div *ngFor="let child of driveChildren()" 
@@ -152,7 +152,7 @@
       <div class="flex items-start gap-3 p-4 bg-gradient-to-br from-amber-50 to-amber-100/80 border border-amber-300 rounded-2xl shadow-md shadow-amber-500/10">
         <span class="text-2xl leading-none drop-shadow-sm flex-shrink-0">⚠️</span>
         <p class="text-sm text-amber-900 leading-relaxed flex-1 font-semibold tracking-tight">
-          <strong class="font-black">Important:</strong> Doar datele copiilor bifați vor fi salvate în Drive.
+          <strong class="font-black">{{ 'backup.modal.important' | translate }}</strong> {{ 'backup.modal.uploadWarning' | translate }}
           <br><br>
           <strong class="font-black">ℹ️ {{ 'backup.autoMerge' | translate }}</strong> {{ 'backup.autoMergeNote' | translate }}
         </p>
@@ -171,15 +171,15 @@
     (close)="showDownloadConfirm.set(false)" 
     (save)="downloadFromDrive()">
     <div content class="flex flex-col gap-4">
-      <p class="text-sm font-semibold text-slate-600" *ngIf="!driveFileDetected() && !checkingDrive()">Nu există date salvate în Drive.</p>
-      <p class="text-sm font-semibold text-slate-600" *ngIf="driveChildren().length === 0 && driveFileDetected()">Am găsit date în Drive, dar nu conțin copii.</p>
-      <p class="text-sm font-semibold text-slate-600" *ngIf="checkingDrive()">⏳ Verificăm ce date sunt salvate...</p>
+      <p class="text-sm font-semibold text-slate-600" *ngIf="!driveFileDetected() && !checkingDrive()">{{ 'backup.modal.noDriveData' | translate }}</p>
+      <p class="text-sm font-semibold text-slate-600" *ngIf="driveChildren().length === 0 && driveFileDetected()">{{ 'backup.modal.driveNoChildren' | translate }}</p>
+      <p class="text-sm font-semibold text-slate-600" *ngIf="checkingDrive()">⏳ {{ 'backup.modal.checking' | translate }}</p>
 
       <!-- Section 2: Children found in Drive -->
       <div *ngIf="driveChildren().length > 0" class="bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 rounded-2xl p-4">
         <h4 class="flex items-center gap-2.5 text-[15px] font-black text-slate-900 tracking-tight mb-3.5">
           <span class="text-xl drop-shadow-sm">☁️</span>
-          Copii din Drive
+          {{ 'backup.modal.driveChildren' | translate }}
         </h4>
         <div class="flex flex-col gap-2.5">
           <div *ngFor="let child of driveChildren()" 
@@ -207,7 +207,7 @@
       <div *ngIf="driveFileDetected()" class="flex items-start gap-3 p-4 bg-gradient-to-br from-amber-50 to-amber-100/80 border border-amber-300 rounded-2xl shadow-md shadow-amber-500/10">
         <span class="text-2xl leading-none drop-shadow-sm flex-shrink-0">⚠️</span>
         <p class="text-sm text-amber-900 leading-relaxed flex-1 font-semibold tracking-tight">
-          <strong class="font-black">Important:</strong> Doar datele copiilor bifați vor fi recuperate din Drive.
+          <strong class="font-black">{{ 'backup.modal.important' | translate }}</strong> {{ 'backup.modal.downloadWarning' | translate }}
         </p>
       </div>
     </div>
@@ -215,7 +215,7 @@
 
   <app-page-footer
     [backRoute]="'/'"
-    [backLabel]="'Acasă'"
+    [backLabel]="'common.back' | translate"
     [showAdd]="false"
   ></app-page-footer>
 </div>

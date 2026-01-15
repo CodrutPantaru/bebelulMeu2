@@ -69,6 +69,8 @@ export class LandingComponent implements OnInit, OnDestroy {
   babyName = '';
   birthDate = new Date().toISOString().split('T')[0];
   babySex: 'male' | 'female' = 'male';
+  babyCountry: 'ro' | 'en' | 'it' = 'ro';
+  editChildCountry: 'ro' | 'en' | 'it' = 'ro';
   showChildDrawer = signal(false);
   selectedChildId = signal<string | null>(null);
   
@@ -451,11 +453,11 @@ export class LandingComponent implements OnInit, OnDestroy {
       'other': 'Altele'
     };
     const sizeLabels: Record<string, string> = {
-      'newborn': 'Nou născut',
-      'small': 'Mic (S)',
-      'medium': 'Mediu (M)',
-      'large': 'Mare (L)',
-      'xlarge': 'Extra Mare (XL)'
+      'newborn': this.translate.instant('landing.diaperSizes.newborn'),
+      'small': this.translate.instant('landing.diaperSizes.small'),
+      'medium': this.translate.instant('landing.diaperSizes.medium'),
+      'large': this.translate.instant('landing.diaperSizes.large'),
+      'xlarge': this.translate.instant('landing.diaperSizes.xlarge')
     };
     return `${brandLabels[diaper.brand] || diaper.brand} - ${sizeLabels[diaper.size] || diaper.size}`;
   }
@@ -463,15 +465,15 @@ export class LandingComponent implements OnInit, OnDestroy {
   canSaveQuickFeeding(): boolean {
     const form = this.quickFeedingForm();
     
-    // Pentru alăptare directă, trebuie să fie completă (oprit cronometrul)
+    // For direct breastfeeding, must be complete (timer stopped)
     if (form.type === 'breastmilk') {
       return this.breastfeedingCompleted();
     }
     
-    // Pentru lapte muls, oricând e valid
+    // For pumped milk, always valid
     if (form.type === 'pumped') return true;
     
-    // Pentru formulă, validăm porții și consumul efectiv
+    // For formula, validate portions and actual consumption
     if (form.type === 'formula') {
       const portions = form.portions || 0;
       const preparedVolume = portions > 0 ? portions * 30 : 0;
@@ -557,13 +559,11 @@ export class LandingComponent implements OnInit, OnDestroy {
         // Show notification at configured interval (fallback if push fails)
         const notificationInterval = this.breastfeedingNotificationInterval() * 60; // Convert to seconds
         if (elapsed === notificationInterval) {
-          this.showBreastfeedingNotification(`⏱️ Timer de alăptare rulează de ${this.breastfeedingNotificationInterval()} minute. ${this.getBreastfeedingDuration()} acumulat.`);
           this.toast.info(this.translate.instant('toasts.info.timerRunning', { interval: this.breastfeedingNotificationInterval(), duration: this.getBreastfeedingDuration() }), 5000);
         }
 
         // Auto-stop at 3 hours (safety limit)
         if (elapsed >= 10800) { // 3 * 60 * 60 seconds
-          this.showBreastfeedingNotification('⏰ Timer de alăptare a ajuns la 3 ore. Oprit automat pentru siguranță.');
           this.toast.warning(this.translate.instant('toasts.warning.timerAutoStopped'), 5000);
           this.stopBreastfeedingTimer();
         }
@@ -667,14 +667,14 @@ export class LandingComponent implements OnInit, OnDestroy {
     
     let breastInfo = '';
     if (leftMins > 0 || leftSecs > 0) {
-      breastInfo += `Sân stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
+      breastInfo += `${this.translate.instant('landing.leftBreast')}: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
     }
     if (rightMins > 0 || rightSecs > 0) {
       if (breastInfo) breastInfo += ' | ';
-      breastInfo += `Sân drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
+      breastInfo += `${this.translate.instant('landing.rightBreast')}: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
     }
     
-    const notes = `Alăptare - ${breastInfo} (~${volumeMl}ml estimat)`;
+    const notes = this.translate.instant('landing.breastfeedingNote', { info: breastInfo, volume: volumeMl });
 
     this.feedingService.addFeeding({
       childId,
@@ -774,7 +774,6 @@ export class LandingComponent implements OnInit, OnDestroy {
       
       if (totalElapsed >= notificationInterval && state.lastNotificationTime < state.startTime) {
         // Show notification for missed interval
-        this.showBreastfeedingNotification(`⏱️ Timer de alăptare a depășit ${this.breastfeedingNotificationInterval()} minute în background!`);
         this.toast.info(this.translate.instant('toasts.info.timerExceeded', { interval: this.breastfeedingNotificationInterval() }), 5000);
       }
 
@@ -980,17 +979,17 @@ export class LandingComponent implements OnInit, OnDestroy {
       
       let breastInfo = '';
       if (leftMins > 0 || leftSecs > 0) {
-        breastInfo += `Sân stâng: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
+        breastInfo += `${this.translate.instant('landing.leftBreast')}: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
       }
       if (rightMins > 0 || rightSecs > 0) {
         if (breastInfo) breastInfo += ' | ';
-        breastInfo += `Sân drept: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
+        breastInfo += `${this.translate.instant('landing.rightBreast')}: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
       }
       
-      notes = `Alăptare - ${breastInfo} (~${volumeMl}ml estimat)`;
+      notes = this.translate.instant('landing.breastfeedingNote', { info: breastInfo, volume: volumeMl });
     } else if (form.type === 'pumped') {
       volumeMl = form.pumpedVolume;
-      notes = `Alăptare - lapte muls (${volumeMl}ml)`;
+      notes = this.translate.instant('landing.pumpedMilkNote', { volume: volumeMl });
     } else {
       // Formula: calculate prepared vs. consumed
       const scoops = form.portions;
@@ -999,8 +998,8 @@ export class LandingComponent implements OnInit, OnDestroy {
       const safeConsumed = Math.max(0, Math.min(consumed, preparedVolume));
       volumeMl = safeConsumed;
       notes = safeConsumed < preparedVolume
-        ? `Alimentare rapidă - ${scoops} linguriți (${scoops * 5}g praf), a băut ${safeConsumed}ml din ${preparedVolume}ml`
-        : `Alimentare rapidă - ${scoops} linguriți (${scoops * 5}g praf)`;
+        ? this.translate.instant('landing.formulaNoteFull', { scoops, grams: scoops * 5, consumed: safeConsumed, prepared: preparedVolume })
+        : this.translate.instant('landing.formulaNoteShort', { scoops, grams: scoops * 5 });
     }
 
     // Add feeding record
@@ -1060,7 +1059,8 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   getFormulaLabel(formula: any): string {
-    return `${formula.brand}${formula.variant ? ' - Variant ' + formula.variant : ''} - ${formula.doseMl}ml/porție`;
+    const variant = formula.variant ? ` - ${this.translate.instant('landing.variant')} ${formula.variant}` : '';
+    return `${formula.brand}${variant} - ${formula.doseMl}ml/${this.translate.instant('landing.portion')}`;
   }
 
   @HostListener('window:popstate', ['$event'])
@@ -1399,7 +1399,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!child) return '';
     const birth = new Date(child.birthDate);
     const recommendedStart = new Date(birth.getTime() + 4 * 30 * 24 * 60 * 60 * 1000);
-    return recommendedStart.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
+    return recommendedStart.toLocaleDateString(this.translate.currentLang ||'ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
   startJourney() {
@@ -1409,6 +1409,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         name: this.babyName,
         birthDate: this.birthDate,
         sex: this.babySex,
+        country: this.babyCountry,
         createdAt: new Date().toISOString(),
         lastModified: new Date().toISOString()
       };
@@ -1417,6 +1418,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.babyName = '';
       this.birthDate = new Date().toISOString().split('T')[0];
       this.babySex = 'male';
+      this.babyCountry = 'ro';
       this.modal.closeAddChild();
       // No automatic redirect - user stays on landing page to choose action
       try {
@@ -1769,14 +1771,14 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   deleteNumber(id: string) {
-    if (confirm('Sigur vrei să ștergi acest număr?')) {
+    if (confirm(this.translate.instant('landing.confirmDeleteNumber'))) {
       this.storage.deleteUsefulNumber(id);
       this.usefulNumbers.set(this.storage.getUsefulNumbers());
     }
   }
 
   resetToDefaults() {
-    if (confirm('Sigur vrei să resetezi numerele la valorile implicite?')) {
+    if (confirm(this.translate.instant('landing.confirmResetNumbers'))) {
       this.storage.resetUsefulNumbers();
       this.usefulNumbers.set(this.storage.getUsefulNumbers());
     }
@@ -1825,6 +1827,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.childEditingName.set(child);
     this.editChildNameValue = child.name;
     this.editChildBirthDate = child.birthDate;
+    this.editChildCountry = child.country || 'ro';
     this.modal.openEditChild();
   }
 
@@ -1850,7 +1853,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         return recordDate.getTime() < newBirthDateTime;
       });
       if (invalidMeasurements.length > 0) {
-        invalidRecords.push(`${invalidMeasurements.length} măsurători`);
+        invalidRecords.push(this.translate.instant('landing.recordType.measurements', { count: invalidMeasurements.length }));
       }
 
       // Check feedings
@@ -1860,7 +1863,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         return recordDate.getTime() < newBirthDateTime;
       });
       if (invalidFeedings.length > 0) {
-        invalidRecords.push(`${invalidFeedings.length} hrăniri`);
+        invalidRecords.push(this.translate.instant('landing.recordType.feedings', { count: invalidFeedings.length }));
       }
 
       // Check diapers - look at diaper changes (timestamp field)
@@ -1888,9 +1891,10 @@ export class LandingComponent implements OnInit, OnDestroy {
       // If there are invalid records, show error and don't save
       if (invalidRecords.length > 0) {
         const recordsList = invalidRecords.join(', ');
+        const formattedDate = new Date(newBirthDate).toLocaleDateString(this.translate.currentLang, { day: '2-digit', month: 'long', year: 'numeric' });
         this.modal.openError(
-          'Nu se poate modifica data nașterii',
-          `Există ${recordsList} cu date înainte de noua dată a nașterii (${new Date(newBirthDate).toLocaleDateString('ro-RO', { day: '2-digit', month: 'long', year: 'numeric' })}). Șterge sau modifică aceste înregistrări mai întâi.`
+          this.translate.instant('landing.cannotChangeBirthDate'),
+          this.translate.instant('landing.invalidRecordsMessage', { records: recordsList, date: formattedDate })
         );
         return;
       }
@@ -1899,7 +1903,8 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.storage.updateChild(child.id, {
       ...child,
       name: this.editChildNameValue.trim(),
-      birthDate: newBirthDate
+      birthDate: newBirthDate,
+      country: this.editChildCountry
     });
 
     this.modal.closeEditChild();
@@ -1913,6 +1918,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.childEditingName.set(null);
     this.editChildNameValue = '';
     this.editChildBirthDate = '';
+    this.editChildCountry = 'ro';
   }
 
   // PWA Push Notifications

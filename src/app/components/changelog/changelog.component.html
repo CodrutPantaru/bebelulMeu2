@@ -2,8 +2,8 @@
   <app-header
     [showBack]="true"
     backRoute="/"
-    title="Changelog"
-    subtitle="Vezi ce s-a schimbat"
+    [title]="'changelog.title' | translate"
+    [subtitle]="'changelog.subtitle' | translate"
     icon="📝">
   </app-header>
 </div>
@@ -14,7 +14,7 @@
     <!-- Current Version Badge -->
     <div class="mb-8">
       <div class="bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl shadow-lg p-6 text-white">
-        <p class="text-sm font-bold opacity-90 mb-1">Versiunea curentă</p>
+        <p class="text-sm font-bold opacity-90 mb-1">{{ 'changelog.currentVersion' | translate }}</p>
         <h1 class="text-4xl font-black">v{{ currentVersion }}</h1>
       </div>
     </div>
@@ -30,7 +30,7 @@
               <p class="text-sm text-slate-500 font-semibold">📅 {{ entry.date }}</p>
             </div>
             @if (entry.version === currentVersion) {
-              <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-black">LATEST</span>
+              <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-black">{{ 'changelog.latest' | translate }}</span>
             }
           </div>
 
@@ -41,7 +41,7 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('features') }}</span>
-                  {{ getLabel('features') }}
+                  {{ 'changelog.sections.features' | translate }}
                 </h3>
                 <ul class="space-y-2">
                   @for (feature of entry.features; track feature) {
@@ -59,7 +59,7 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('proFeatures') }}</span>
-                  {{ getLabel('proFeatures') }}
+                  {{ 'changelog.sections.proFeatures' | translate }}
                 </h3>
                 <ul class="space-y-2">
                   @for (p of entry.proFeatures; track p) {
@@ -77,7 +77,7 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('fixes') }}</span>
-                  {{ getLabel('fixes') }}
+                  {{ 'changelog.sections.fixes' | translate }}
                 </h3>
                 <ul class="space-y-2">
                   @for (fix of entry.fixes; track fix) {
@@ -95,7 +95,7 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('uiImprovements') }}</span>
-                  {{ getLabel('uiImprovements') }}
+                  {{ 'changelog.sections.uiImprovements' | translate }}
                 </h3>
                 <ul class="space-y-2">
                   @for (item of entry.uiImprovements; track item) {
@@ -113,7 +113,7 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('components') }}</span>
-                  {{ getLabel('components') }}
+                  {{ 'changelog.sections.components' | translate }}
                 </h3>
                 <ul class="space-y-2">
                   @for (comp of entry.components; track comp) {
@@ -131,7 +131,7 @@
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('technical') }}</span>
-                  {{ getLabel('technical') }}
+                  {{ 'changelog.sections.technical' | translate }}
                 </h3>
                 <ul class="space-y-2">
                   @for (tech of entry.technical; track tech) {
@@ -154,7 +154,7 @@
 <div class="no-print">
   <app-page-footer
     backRoute="/settings"
-    backLabel="Înapoi"
+    [backLabel]="'common.back' | translate"
     [showAdd]="false">
   </app-page-footer>
 </div>

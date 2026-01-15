@@ -13,8 +13,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class PageFooterComponent {
   @Input() backRoute: string = '/';
-  @Input() backLabel: string = '← Înapoi';
-  @Input() addLabel: string = '+ Adaugă';
+  @Input() backLabel: string = 'common.back';
+  @Input() addLabel: string = 'common.add';
   @Input() addIcon: string = '+';
   @Input() addIconSvg: SafeHtml | null = null;
   @Input() showAdd: boolean = true;

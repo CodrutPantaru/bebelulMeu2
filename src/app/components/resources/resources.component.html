@@ -1,8 +1,8 @@
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Resurse"
-  subtitle="Articole și ghiduri"
+  [title]="'resources.title' | translate"
+  [subtitle]="'resources.subtitle' | translate"
   icon="📚">
 </app-header>
 
@@ -15,7 +15,7 @@
         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl">🔍</span>
         <input
           type="text"
-          placeholder="Caută articole..."
+          [placeholder]="'resources.searchPlaceholder' | translate"
           class="w-full pl-12 pr-4 py-3.5 rounded-2xl text-slate-900 text-sm font-medium shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white placeholder:text-slate-400"
           [value]="searchQuery()"
           (input)="onSearch($event)"
@@ -32,7 +32,7 @@
           : 'bg-white text-slate-600 hover:bg-slate-50 shadow-md'"
         (click)="selectCategory(null)"
       >
-        Toate ({{ articleService.allArticles().length }})
+        {{ 'resources.all' | translate }} ({{ articleService.allArticles().length }})
       </button>
       @for (category of categories(); track category.id) {
         <button
@@ -52,9 +52,9 @@
     @if (articles().length === 0) {
       <div class="bg-white rounded-3xl shadow-xl p-12 text-center">
         <div class="text-6xl mb-4">🔍</div>
-        <h3 class="text-2xl font-black text-slate-900 mb-2">Nu am găsit articole</h3>
+        <h3 class="text-2xl font-black text-slate-900 mb-2">{{ 'resources.noArticlesFound' | translate }}</h3>
         <p class="text-slate-600 mb-6 max-w-sm mx-auto">
-          Încearcă o altă căutare sau selectează o altă categorie
+          {{ 'resources.tryDifferentSearch' | translate }}
         </p>
         <button
           class="px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition-colors"
@@ -117,7 +117,7 @@
 
               <!-- CTA -->
               <div class="pt-4 flex items-center gap-2 text-indigo-600 font-bold text-sm group-hover:text-indigo-700">
-                Citește →
+                {{ 'resources.readMore' | translate }} →
               </div>
             </div>
           </div>
@@ -129,6 +129,6 @@
 
 <app-page-footer
   backRoute="/"
-  backLabel="Acasă"
+  [backLabel]="'common.back' | translate"
   [showAdd]="false">
 </app-page-footer>

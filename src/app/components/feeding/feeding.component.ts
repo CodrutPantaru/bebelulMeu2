@@ -161,11 +161,11 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   minOffset = computed(() => {
     const period = this.chartPeriod();
-    // Permite navigarea în viitor în funcție de tipul perioadei
-    if (period === 'daily') return -1; // Până la 1 perioadă în viitor (7 zile cu proiecții)
-    if (period === 'weekly') return -1; // Până la 1 perioadă în viitor (4 săpt + 3 viitor)
-    if (period === 'monthly') return -1; // Până la 1 perioadă în viitor (12 luni + 3 viitor)
-    return -1; // Până la 1 perioadă în viitor (3 ani + 2 viitor)
+    // Allow limited forward navigation based on period type
+    if (period === 'daily') return -1; // Up to one period ahead (7 days with projections)
+    if (period === 'weekly') return -1; // Up to one period ahead (4 weeks + 3 future)
+    if (period === 'monthly') return -1; // Up to one period ahead (12 months + 3 future)
+    return -1; // Up to one period ahead (3 years + 2 future)
   });
   
   get latestWeightKg(): number | null {
@@ -376,18 +376,18 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     const data = this.weeklyTotals();
     
     if (period === 'daily') {
-      return data.map((t: { date: string; total: number }) => new Date(t.date).toLocaleDateString('ro-RO', { weekday: 'short', day: '2-digit' }));
+      return data.map((t: { date: string; total: number }) => new Date(t.date).toLocaleDateString(this.getLocale(), { weekday: 'short', day: '2-digit' }));
     } else if (period === 'weekly') {
       return data.map((t: { date: string; total: number }) => {
         const endDate = new Date(t.date);
         const startDate = new Date(endDate);
         startDate.setDate(endDate.getDate() - 6);
-        const start = startDate.toLocaleDateString('ro-RO', { month: 'short', day: '2-digit' });
-        const end = endDate.toLocaleDateString('ro-RO', { month: 'short', day: '2-digit' });
+        const start = startDate.toLocaleDateString(this.getLocale(), { month: 'short', day: '2-digit' });
+        const end = endDate.toLocaleDateString(this.getLocale(), { month: 'short', day: '2-digit' });
         return `${start} - ${end}`;
       });
     } else if (period === 'monthly') {
-      return data.map((t: { date: string; total: number }) => new Date(t.date).toLocaleDateString('ro-RO', { month: 'short' }));
+      return data.map((t: { date: string; total: number }) => new Date(t.date).toLocaleDateString(this.getLocale(), { month: 'short' }));
     } else {
       // Yearly - show years
       return data.map((t: { date: string; total: number }) => new Date(t.date).getFullYear().toString());
@@ -409,7 +409,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     
     return [
       {
-        label: 'Consum (ml)',
+        label: this.translate.instant('feeding.chart.datasets.consumption'),
         data: data,
         borderColor: 'rgb(59, 130, 246)',
         backgroundColor: 'rgba(59, 130, 246, 0.15)',
@@ -422,7 +422,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
         pointBorderWidth: 2
       },
       {
-        label: 'Ținta recomandată',
+        label: this.translate.instant('feeding.chart.datasets.recommendedTarget'),
         data: data.map(() => target),
         borderColor: 'rgba(16, 185, 129, 0.8)',
         borderDash: [6, 6],
@@ -432,7 +432,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
         tension: 0
       },
       {
-        label: 'Interval (±20%)',
+        label: this.translate.instant('feeding.chart.datasets.interval'),
         data: data.map(() => maxTarget),
         borderColor: 'rgba(34, 197, 94, 0.3)',
         borderDash: [3, 3],
@@ -442,7 +442,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
         tension: 0
       },
       {
-        label: 'Minimum',
+        label: this.translate.instant('feeding.chart.datasets.minimum'),
         data: data.map(() => minTarget),
         borderColor: 'rgba(239, 68, 68, 0.4)',
         borderDash: [3, 3],
@@ -482,7 +482,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
         beginAtZero: true,
         title: {
           display: true,
-          text: 'Cantitate (ml)',
+          text: this.translate.instant('feeding.chart.yAxisLabel'),
           color: '#475569',
           font: { size: 12, weight: 'bold' }
         },
@@ -651,7 +651,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     today.setHours(23, 59, 59, 999);
 
     if (timestamp < birthDate) {
-      this.modal.openError(this.translate.instant('modals.errors.title'), this.translate.instant('modals.errors.feedingBeforeBirth', { birthDate: birthDate.toLocaleDateString('ro-RO', { day: '2-digit', month: 'long', year: 'numeric' }) }));
+      this.modal.openError(this.translate.instant('modals.errors.title'), this.translate.instant('modals.errors.feedingBeforeBirth', { birthDate: birthDate.toLocaleDateString(this.getLocale(), { day: '2-digit', month: 'long', year: 'numeric' }) }));
       return;
     }
 
@@ -732,9 +732,31 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
   get deficitText(): string {
     const target = this.dailyTarget();
     const today = this.todayTotal();
-    if (today >= target) return 'Ținta de azi este atinsă';
+    if (today >= target) return this.translate.instant('feeding.summary.targetReached');
     const remaining = Math.max(target - today, 0);
-    return `Mai lipsesc ${Math.round(remaining)} ml pentru ținta zilnică`;
+    return this.translate.instant('feeding.summary.remaining', { ml: Math.round(remaining) });
+  }
+
+  getChartPeriodLabel(): string {
+    const period = this.chartPeriod();
+    return this.translate.instant(`feeding.chart.periodLabels.${period}`);
+  }
+
+  getChartConsumptionLabel(): string {
+    const period = this.chartPeriod();
+    return this.translate.instant(`feeding.chart.consumptionLabels.${period}`);
+  }
+
+  getFeedingTypeLabel(type: FeedingType): string {
+    return this.translate.instant(`feeding.types.${type}`);
+  }
+
+  getLocale(): string {
+    const lang = this.translate.currentLang || this.translate.getDefaultLang() || 'ro';
+    if (lang.startsWith('en')) return 'en-US';
+    if (lang.startsWith('it')) return 'it-IT';
+    if (lang.startsWith('ro')) return 'ro-RO';
+    return lang;
   }
 
   toggleFullScreenChart(): void {
@@ -768,8 +790,8 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
       end.setDate(end.getDate() - offset);
       const start = new Date(end);
       start.setDate(end.getDate() - 6);
-      const startLabel = start.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
-      const endLabel = end.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      const startLabel = start.toLocaleDateString(this.getLocale(), { day: '2-digit', month: 'short' });
+      const endLabel = end.toLocaleDateString(this.getLocale(), { day: '2-digit', month: 'short' });
       return `${startLabel} - ${endLabel}`;
     }
     
@@ -779,8 +801,8 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
       end.setDate(end.getDate() - offset * 7);
       const start = new Date(end);
       start.setDate(end.getDate() - 27);
-      const startLabel = start.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
-      const endLabel = end.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      const startLabel = start.toLocaleDateString(this.getLocale(), { day: '2-digit', month: 'short' });
+      const endLabel = end.toLocaleDateString(this.getLocale(), { day: '2-digit', month: 'short' });
       return `${startLabel} - ${endLabel}`;
     }
     
@@ -790,8 +812,8 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
       current.setMonth(current.getMonth() - offset);
       const startDate = new Date(current.getFullYear(), current.getMonth() - 11, 1);
       const endDate = new Date(current.getFullYear(), current.getMonth() + 1, 0);
-      const startLabel = startDate.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
-      const endLabel = endDate.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
+      const startLabel = startDate.toLocaleDateString(this.getLocale(), { month: 'short', year: 'numeric' });
+      const endLabel = endDate.toLocaleDateString(this.getLocale(), { month: 'short', year: 'numeric' });
       return `${startLabel} - ${endLabel}`;
     }
     

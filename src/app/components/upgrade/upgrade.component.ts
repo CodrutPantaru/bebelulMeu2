@@ -26,59 +26,63 @@ export class UpgradeComponent implements OnInit {
   private countdownTimer: any = null;
   private toast = inject(ToastService);
   private translate = inject(TranslateService);
-  
-  plans = [
-    {
-      id: 'monthly',
-      name: 'Lunar',
-      price: 10,
-      interval: 'pe lună',
-      priceId: environment.stripe.priceIds.monthly,
-      popular: false,
-      savings: null,
-      discount: 0
-    },
-    {
-      id: 'quarterly',
-      name: '3 Luni',
-      price: 28,
-      interval: 'la 3 luni',
-      priceId: environment.stripe.priceIds.quarterly,
-      popular: false,
-      savings: '7% economie',
-      discount: 7
-    },
-    {
-      id: 'biannual',
-      name: '6 Luni',
-      price: 53,
-      interval: 'la 6 luni',
-      priceId: environment.stripe.priceIds.biannual,
-      popular: false,
-      savings: '12% economie',
-      discount: 12
-    },
-    {
-      id: 'annual',
-      name: 'Anual',
-      price: 100,
-      interval: 'pe an',
-      priceId: environment.stripe.priceIds.annual,
-      popular: true,
-      savings: '17% economie',
-      discount: 17
-    },
-    {
-      id: 'lifetime',
-      name: 'Permanent',
-      price: 200,
-      interval: 'o dată',
-      priceId: environment.stripe.priceIds.lifetime,
-      popular: false,
-      savings: 'Acces pe viață',
-      discount: null
-    }
-  ];
+
+  getPlans() {
+    return [
+      {
+        id: 'monthly',
+        name: this.translate.instant('upgrade.plans.monthly'),
+        price: 10,
+        interval: this.translate.instant('upgrade.plans.monthlyInterval'),
+        priceId: environment.stripe.priceIds.monthly,
+        popular: false,
+        savings: null,
+        discount: 0
+      },
+      {
+        id: 'quarterly',
+        name: this.translate.instant('upgrade.plans.quarterly'),
+        price: 28,
+        interval: this.translate.instant('upgrade.plans.quarterlyInterval'),
+        priceId: environment.stripe.priceIds.quarterly,
+        popular: false,
+        savings: this.translate.instant('upgrade.plans.quarterlyDiscount'),
+        discount: 7
+      },
+      {
+        id: 'biannual',
+        name: this.translate.instant('upgrade.plans.biannual'),
+        price: 53,
+        interval: this.translate.instant('upgrade.plans.biannualInterval'),
+        priceId: environment.stripe.priceIds.biannual,
+        popular: false,
+        savings: this.translate.instant('upgrade.plans.biannualDiscount'),
+        discount: 12
+      },
+      {
+        id: 'annual',
+        name: this.translate.instant('upgrade.plans.annual'),
+        price: 100,
+        interval: this.translate.instant('upgrade.plans.annualInterval'),
+        priceId: environment.stripe.priceIds.annual,
+        popular: true,
+        savings: this.translate.instant('upgrade.plans.annualDiscount'),
+        discount: 17
+      },
+      {
+        id: 'lifetime',
+        name: this.translate.instant('upgrade.plans.lifetime'),
+        price: 200,
+        interval: this.translate.instant('upgrade.plans.lifetimeInterval'),
+        priceId: environment.stripe.priceIds.lifetime,
+        popular: false,
+        savings: this.translate.instant('upgrade.plans.lifetimeAccess'),
+        discount: null
+      }
+    ];
+  }
+
+  plans = this.getPlans();
 
   constructor(
     private route: ActivatedRoute,
@@ -126,7 +130,7 @@ export class UpgradeComponent implements OnInit {
     }
     // Prevent starting trial again if user already used it
     if (this.auth.hasUsedTrial()) {
-      this.trialError = 'Ai folosit deja trialul gratuit.';
+      this.trialError = this.translate.instant('upgrade.errors.alreadyUsedTrial');
       return;
     }
 
@@ -136,7 +140,7 @@ export class UpgradeComponent implements OnInit {
     try {
       await this.auth.startTrial(10);
     } catch (error) {
-      this.trialError = error instanceof Error ? error.message : 'Nu am putut porni trialul gratuit.';
+      this.trialError = error instanceof Error ? error.message : this.translate.instant('upgrade.errors.cannotStartTrial');
     } finally {
       this.startingTrial = false;
     }
@@ -182,7 +186,7 @@ export class UpgradeComponent implements OnInit {
         const result: any = await this.stripe.schedulePlanChange(priceId);
 
         const end = result?.currentPeriodEnd ? new Date(result.currentPeriodEnd * 1000) : null;
-        const endLabel = end ? end.toLocaleString('ro-RO', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+        const endLabel = end ? end.toLocaleString(this.translate.currentLang ||'ro-RO', { dateStyle: 'medium', timeStyle: 'short' }) : '';
 
         if (result?.unchanged) {
           this.toast.info(this.translate.instant('toasts.success.planActive'));
@@ -238,7 +242,7 @@ export class UpgradeComponent implements OnInit {
     const update = () => {
       const diffMs = endsAt.getTime() - Date.now();
       if (diffMs <= 0) {
-        this.trialCountdown.set('expirat');
+        this.trialCountdown.set(this.translate.instant('upgrade.countdown.expired'));
         this.stopCountdown();
         return;
       }
@@ -250,7 +254,11 @@ export class UpgradeComponent implements OnInit {
       const seconds = totalSeconds % 60;
 
       const pad = (n: number) => n.toString().padStart(2, '0');
-      const dayPart = days > 0 ? `${days} ${days === 1 ? 'zi' : 'zile'} ` : '';
+      let dayPart = '';
+      if (days > 0) {
+        const dayLabel = days === 1 ? this.translate.instant('upgrade.countdown.day') : this.translate.instant('upgrade.countdown.days');
+        dayPart = `${days} ${dayLabel} `;
+      }
       this.trialCountdown.set(`${dayPart}${pad(hours)}:${pad(minutes)}:${pad(seconds)}`);
     };
 

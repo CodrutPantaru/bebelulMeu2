@@ -1,8 +1,10 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode, LOCALE_ID, ErrorHandler, importProvidersFrom } from '@angular/core';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode, LOCALE_ID, ErrorHandler, importProvidersFrom, APP_INITIALIZER } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { registerLocaleData } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import localeRo from '@angular/common/locales/ro';
+import localeIt from '@angular/common/locales/it';
+import localeEn from '@angular/common/locales/en';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -10,9 +12,12 @@ import { Observable } from 'rxjs';
 import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
 import { GlobalErrorHandler } from './core/global-error-handler';
+import { I18nService } from './services/i18n.service';
 
-// Register Romanian locale
+// Register locales used by date pipes
 registerLocaleData(localeRo);
+registerLocaleData(localeIt);
+registerLocaleData(localeEn);
 
 // Custom loader implementation
 export class CustomTranslateLoader implements TranslateLoader {
@@ -23,12 +28,38 @@ export class CustomTranslateLoader implements TranslateLoader {
   }
 }
 
+function initLanguage(i18n: I18nService): () => void {
+  return () => i18n.init();
+}
+
+// Keep Angular locale formatting in sync with the chosen app language
+export function localeIdFactory(i18nService: I18nService): string {
+  const lang = i18nService.getLanguage();
+  const localeMap: Record<string, string> = {
+    ro: 'ro-RO',
+    en: 'en-US',
+    it: 'it-IT'
+  };
+
+  return localeMap[lang] ?? 'ro-RO';
+}
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
     provideRouter(routes), 
-    { provide: LOCALE_ID, useValue: 'ro-RO' },
+    {
+      provide: LOCALE_ID,
+      useFactory: localeIdFactory,
+      deps: [I18nService]
+    },
+    {
+      provide: APP_INITIALIZER,
+      multi: true,
+      useFactory: initLanguage,
+      deps: [I18nService]
+    },
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
     importProvidersFrom(
       TranslateModule.forRoot({

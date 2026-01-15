@@ -63,6 +63,7 @@ export class DiversificareComponent implements OnInit {
   food_stages = FOOD_STAGES;
   food_categories = FOOD_CATEGORIES;
   recommended_foods = RECOMMENDED_FOODS;
+  allergens = ['gluten', 'lactose', 'nuts', 'eggs', 'fish', 'soy'];
 
   private getChildAgeMonths(): number | null {
     const child = this.activeChild();
@@ -152,8 +153,16 @@ export class DiversificareComponent implements OnInit {
     return this.diversificareService.getStageDescription(stage);
   }
 
-  getCategoryEmoji(category: string): string {
-    return this.food_categories.find(c => c.label === category)?.emoji || '🍽️';
+  getCategoryEmoji(categoryKey: string): string {
+    return this.food_categories.find(c => c.labelKey === categoryKey)?.emoji || '🍽️';
+  }
+
+  getCategoryLabel(categoryKey: string): string {
+    return this.translate.instant(categoryKey);
+  }
+
+  getAllergenLabel(allergen: string): string {
+    return this.translate.instant(`diversificare.allergens.${allergen}`);
   }
 
   toggleForm(food?: FoodItem): void {
@@ -252,12 +261,12 @@ export class DiversificareComponent implements OnInit {
     this.diversificareService.markFoodRejected(id);
   }
 
-  getRecommendedFoods(stage: FoodStage): { category: string; foods: string[] }[] {
+  getRecommendedFoods(stage: FoodStage): { categoryKey: string; foodKeys: string[] }[] {
     return this.recommended_foods
       .filter(r => r.stage === stage)
       .map(r => ({
-        category: r.category,
-        foods: r.foods
+        categoryKey: r.categoryKey,
+        foodKeys: r.foodKeys
       }));
   }
 

@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { signal, computed, effect } from '@angular/core';
 import { FoodItem, FoodStage, ChildDiversificare, FOOD_STAGES } from '../models/diversificare.model';
 import { UserScopedStorageService } from './user-scoped-storage.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +13,7 @@ export class DiversificareService {
   private foodsStorageKey = 'diversificare_foods';
   private diversificareStorageKey = 'diversificare_records';
   private scopedStorage = inject(UserScopedStorageService);
+  private translate = inject(TranslateService);
 
   constructor() {
     this.loadFromStorage();
@@ -193,10 +195,12 @@ export class DiversificareService {
   }
 
   getStageLabel(stage: FoodStage): string {
-    return FOOD_STAGES.find(s => s.value === stage)?.label || stage;
+    const stageInfo = FOOD_STAGES.find(s => s.value === stage);
+    return stageInfo ? this.translate.instant(stageInfo.labelKey) : stage;
   }
 
   getStageDescription(stage: FoodStage): string {
-    return FOOD_STAGES.find(s => s.value === stage)?.description || '';
+    const stageInfo = FOOD_STAGES.find(s => s.value === stage);
+    return stageInfo ? this.translate.instant(stageInfo.descriptionKey) : '';
   }
 }

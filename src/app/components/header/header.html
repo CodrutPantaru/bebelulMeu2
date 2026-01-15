@@ -33,6 +33,16 @@
 
     <!-- Right: Actions -->
     <div class="actions flex items-center gap-2">
+      <!-- Language selector -->
+      <select
+        class="lang-select text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl px-3 py-1.5 shadow-sm hover:border-blue-300 hover:shadow transition"
+        [value]="currentLanguage()"
+        (change)="onLanguageChange($event)">
+        <option *ngFor="let lang of i18n.getAvailableLanguages()" [value]="lang">
+          {{ ('languages.' + lang) | translate }}
+        </option>
+      </select>
+
       <!-- PWA Install Button (header CTA) -->
        {{'landing.diapers' | translate}}
       @if (pwa.showInstallCta()) {

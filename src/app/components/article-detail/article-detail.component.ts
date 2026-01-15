@@ -6,6 +6,7 @@ import { SeoService } from '../../services/seo.service';
 import { Article, ContentBlock } from '../../models/article.model';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 interface TableOfContentsItem {
   id: string;
@@ -16,7 +17,7 @@ interface TableOfContentsItem {
 @Component({
   selector: 'app-article-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header, PageFooterComponent],
+  imports: [CommonModule, RouterModule, Header, PageFooterComponent, TranslateModule],
   templateUrl: './article-detail.component.html',
   styleUrl: './article-detail.component.css'
 })
@@ -26,6 +27,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
   private articleService = inject(ArticleService);
   private seo = inject(SeoService);
   private elementRef = inject(ElementRef);
+  private t = inject(TranslateService);
 
   article = signal<Article | null>(null);
   relatedArticles = signal<Article[]>([]);
@@ -49,12 +51,6 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
       // Re-run scroll animations now that the DOM has the content blocks
       queueMicrotask(() => this.setupScrollAnimations());
 
-      // Debug log
-      console.log('Article loaded:', {
-        title: article.title,
-        premiumFeature: article.premiumFeature,
-        hasPremiumFeature: !!article.premiumFeature
-      });
 
       // SEO with article-specific meta tags
       this.seo.updateMetaTags({
@@ -110,7 +106,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
 
     const url = window.location.href;
     const title = article.title;
-    const text = `${article.excerpt}\n\n📱 Citit pe Bebelul Meu - Monitorizare Dezvoltare Bebe`;
+    const text = `${article.excerpt}\n\n📱 ${this.t.instant('article.share.readOnApp')} - ${this.t.instant('article.share.brandTagline')}`;
     const logoUrl = '/assets/icons/appIcon-192.png'; // Logo aplicației
 
     // Setează meta tags pentru share (Open Graph)
@@ -137,28 +133,25 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
   }
 
   private shareViaClipboard(article: Article) {
-    const shareText = `📚 ${article.title}\n\n${article.excerpt}\n\n👉 Citit pe Bebelul Meu:\n${window.location.href}`;
-    
+    const shareText = `📚 ${article.title}\n\n${article.excerpt}\n\n👉 ${this.t.instant('article.share.readOnApp')}:\n${window.location.href}`;
+
     navigator.clipboard.writeText(shareText).then(() => {
-      alert('✅ Articol copiat în clipboard!\n\nPoți să-l pui în WhatsApp, Messenger, etc.');
+      alert(`${this.t.instant('article.copiedToClipboard')}\n\n${this.t.instant('article.shareNote')}`);
     }).catch(() => {
-      // Fallback - copia doar URL-ul
+      // Fallback - copy only URL
       navigator.clipboard.writeText(window.location.href).then(() => {
-        alert('✅ Link copiat în clipboard! 📋');
+        alert(this.t.instant('article.linkCopied'));
       });
     });
   }
 
   getPremiumBadgeText(premiumFeature: string): string {
-    const features: Record<string, string> = {
-      'measurements': 'Măsurători Pro',
-      'diversificare': 'Diversificare Pro',
-      'feeding': 'Hrănire Pro',
-      'teething': 'Dințișori Pro',
-      'development': 'Dezvoltare Pro',
-      'treatments': 'Tratamente Pro'
-    };
-    return features[premiumFeature] || 'Pro Feature';
+    const key = `article.badge.${premiumFeature}`;
+    const translated = this.t.instant(key);
+    if (translated && translated !== key) {
+      return translated;
+    }
+    return this.t.instant('article.badge.default');
   }
 
   applyInlineFormatting(text: string | undefined): string {

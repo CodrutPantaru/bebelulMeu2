@@ -1,5 +1,5 @@
 ﻿import { CommonModule } from '@angular/common';
-import { Component, inject, effect, Input, signal, HostListener, ElementRef } from '@angular/core';
+import { Component, inject, Input, signal, HostListener, ElementRef, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
@@ -33,7 +33,7 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
 export class Header {
   @Input() title: string = 'Bebelul Meus';
   @Input() subtitle: string = 'Monitorizare dezvoltare bebe';
-  @Input() icon: string = 'ðŸ‘¶';
+  @Input() icon: string = '👶';
   @Input() logoSrc: string = 'assets/icons/appHeader.png';
   @Input() showBack: boolean = false;
   @Input() backRoute: string = '/';
@@ -64,7 +64,7 @@ export class Header {
   private translate = inject(TranslateService);
   menuOpen = signal(false);
   isLoggingOut = signal(false);
-  currentLanguage = signal('ro');
+  currentLanguage = computed(() => this.i18n.currentLanguage());
   showNotificationBanner = signal(false);
   showIOSInstallBanner = signal(false);
   notificationPermission = signal<NotificationPermission>('default');
@@ -250,14 +250,12 @@ export class Header {
 
   ngOnInit() {
     this.isTestDataEnabled.set(this.testData.isTestDataEnabled());
-    this.currentLanguage.set(this.i18n.getLanguage());
   }
 
   onLanguageChange(event: Event) {
     const selectElement = event.target as HTMLSelectElement;
     const newLanguage = selectElement.value;
     this.i18n.setLanguage(newLanguage);
-    this.currentLanguage.set(newLanguage);
     this.closeMenu();
   }
 }

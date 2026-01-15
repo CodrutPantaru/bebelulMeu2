@@ -1,6 +1,7 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { TranslateModule } from '@ngx-translate/core';
 
 export interface ToolButtonConfig {
   id: string;
@@ -14,7 +15,7 @@ export interface ToolButtonConfig {
 @Component({
   selector: 'app-tool-button',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslateModule],
   styles: [`
     .ribbon-wrap {
       position: relative;
@@ -95,7 +96,7 @@ export interface ToolButtonConfig {
         [class.locked]="config.isPro && !hasProAccess">
         <div [innerHTML]="getSafeIcon()"></div>
         <span class="text-[10px] font-black uppercase tracking-wide" [class]="getTextClass()">
-          {{ config.title }}
+          {{ config.title | translate}}
         </span>
       </button>
       <span *ngIf="config.isPro && !hasProAccess" class="pro-ribbon">PRO</span>
@@ -107,7 +108,7 @@ export interface ToolButtonConfig {
         [class.locked]="config.isPro && !hasProAccess">
         <div [innerHTML]="getSafeIcon()"></div>
         <span class="text-[10px] font-black uppercase tracking-wide" [class]="getTextClass()">
-          {{ config.title }}
+          {{ config.title | translate }}
         </span>
       </button>
     </div>

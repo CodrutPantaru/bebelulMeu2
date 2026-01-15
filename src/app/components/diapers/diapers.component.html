@@ -1,21 +1,21 @@
 <!-- Confirm Delete Modal -->
 <app-modal-layout
   *ngIf="pendingDeleteId()"
-  [title]="'Confirmă ștergerea'"
+  [title]="'diapers.delete.title' | translate"
   [icon]="'⚠️'"
   [theme]="'red'"
-  [closeLabel]="'Anulează'"
-  [saveLabel]="'Șterge'"
+  [closeLabel]="'common.cancel' | translate"
+  [saveLabel]="'common.delete' | translate"
   [isSaveDisabled]="false"
   (close)="cancelDelete()"
   (save)="doDelete()">
   <div content class="space-y-4">
     <p class="text-sm text-slate-700">
-      Ești sigur că vrei să ștergi acest lot de scutece?
+      {{ 'diapers.delete.message' | translate }}
     </p>
     <div class="bg-red-50 border-2 border-red-200 rounded-xl p-4">
-      <p class="text-sm font-bold text-red-700">⚠️ Atenție</p>
-      <p class="text-xs text-red-600 mt-1">Această acțiune nu poate fi anulată. Toate datele despre acest lot vor fi șterse permanent.</p>
+      <p class="text-sm font-bold text-red-700">⚠️ {{ 'diapers.delete.warningTitle' | translate }}</p>
+      <p class="text-xs text-red-600 mt-1">{{ 'diapers.delete.warningBody' | translate }}</p>
     </div>
   </div>
 </app-modal-layout>
@@ -23,16 +23,16 @@
 <!-- Assign Children Modal -->
 <app-modal-layout
   *ngIf="assignModalOpenId()"
-  [title]="'Atribuie scutece copiilor'"
+  [title]="'diapers.assign.title' | translate"
   [icon]="'👶'"
   [theme]="'green'"
-  [closeLabel]="'Anulează'"
-  [saveLabel]="'Salvează'"
+  [closeLabel]="'common.cancel' | translate"
+  [saveLabel]="'common.save' | translate"
   [isSaveDisabled]="false"
   (close)="cancelAssignModal()"
   (save)="saveAssignModal()">
   <div content class="space-y-4">
-    <p class="text-sm text-slate-600">Selectați copiii care folosesc acest lot de scutece.</p>
+    <p class="text-sm text-slate-600">{{ 'diapers.assign.description' | translate }}</p>
     <div class="grid gap-2">
       <label *ngFor="let child of assignModalOptions()" class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer">
         <input type="checkbox" [checked]="assignSelection().includes(child.id)" (change)="toggleAssignChild(child.id)" class="w-4 h-4" />
@@ -46,8 +46,8 @@
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Scutece"
-  subtitle="Stoc și recomandări"
+  [title]="'diapers.title' | translate"
+  [subtitle]="'diapers.subtitle' | translate"
   icon="👶">
 </app-header>
 
@@ -84,20 +84,20 @@
                 <div class="flex flex-col items-end gap-2">
                   <div class="text-right">
                     <p class="text-4xl font-black text-emerald-700 leading-none">{{ diaper.stockCount }}</p>
-                    <p class="text-xs text-slate-500 font-semibold">Scutece rămase</p>
+                    <p class="text-xs text-slate-500 font-semibold">{{ 'diapers.list.stockRemaining' | translate }}</p>
                   </div>
                 </div>
               </div>
 
               <!-- Children Badge -->
               <div class="mt-4">
-                <p class="text-xs text-slate-500 font-semibold mb-2">Folosit de</p>
+                <p class="text-xs text-slate-500 font-semibold mb-2">{{ 'diapers.list.usedBy' | translate }}</p>
                 <button (click)="openAssignModal(diaper)" class="w-full flex items-center justify-between gap-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 px-5 py-3 shadow-lg shadow-emerald-200 transition-all active:scale-[0.98] cursor-pointer">
                   <div class="flex items-center gap-3">
                     <span class="text-2xl">👶</span>
                     <div class="text-left">
                       <p class="text-xl font-black text-white leading-none">{{ (diaper.usedBy || []).length }}</p>
-                      <p class="text-[10px] text-emerald-100 font-bold uppercase tracking-wide">copii</p>
+                      <p class="text-[10px] text-emerald-100 font-bold uppercase tracking-wide">{{ 'diapers.list.children' | translate }}</p>
                     </div>
                   </div>
                   <span class="text-white opacity-70">▾</span>
@@ -107,24 +107,24 @@
               <!-- Info Grid -->
               <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <div class="info-tile">
-                  <p class="info-label">Consum zilnic</p>
+                  <p class="info-label">{{ 'diapers.list.dailyConsumption' | translate }}</p>
                   <p class="info-value">{{ getRealDailyUsage(diaper) }}</p>
                 </div>
                 <div class="info-tile">
-                  <p class="info-label">Zile rămase</p>
+                  <p class="info-label">{{ 'diapers.list.daysLeft' | translate }}</p>
                   <p class="info-value">{{ days === Infinity ? '∞' : days }}</p>
                 </div>
                 <div class="info-tile">
-                  <p class="info-label">Ultima actualizare</p>
+                  <p class="info-label">{{ 'diapers.list.lastUpdate' | translate }}</p>
                   <p class="info-value">{{ diaper.lastRestockDate | date:'dd MMM' }}</p>
                 </div>
                 <div class="info-tile sm:col-span-2 lg:col-span-3">
-                  <p class="info-label">Mărime scutec</p>
+                  <p class="info-label">{{ 'diapers.list.size' | translate }}</p>
                   <p class="info-value">#{{ numericSize.number }} ({{ getSizeLabel(diaper.size) }})</p>
                 </div>
                 @if (diaper.notes) {
                   <div class="info-tile sm:col-span-2 lg:col-span-2">
-                    <p class="info-label">Note</p>
+                    <p class="info-label">{{ 'diapers.list.notes' | translate }}</p>
                     <p class="info-value text-sm text-slate-600">{{ diaper.notes }}</p>
                   </div>
                 }
@@ -134,15 +134,15 @@
               <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
                 <a [href]="getAffiliateLink(diaper)" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-200 text-amber-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
                   <span class="text-lg">🛒</span>
-                  <span>Cumpără</span>
+                  <span>{{ 'diapers.list.buy' | translate }}</span>
                 </a>
                 <button (click)="toggleForm(diaper)" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
                   <span class="text-lg">✏️</span>
-                  <span>Editează</span>
+                  <span>{{ 'common.edit' | translate }}</span>
                 </button>
                 <button (click)="confirmDelete(diaper.id)" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-red-50 border-2 border-red-200 text-red-600 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
                   <span class="text-lg">🗑️</span>
-                  <span>Șterge</span>
+                  <span>{{ 'common.delete' | translate }}</span>
                 </button>
               </div>
             </div>
@@ -160,7 +160,7 @@
             </svg>
           </div>
           <p class="font-bold">{{ 'diapers.noDiapers' | translate }}</p>
-          <p class="text-sm mt-1">Apasă pe butonul din dreapta jos pentru a adăuga primele scutece</p>
+          <p class="text-sm mt-1">{{ 'diapers.emptyHint' | translate }}</p>
         </div>
       }
     </div>
@@ -169,8 +169,8 @@
   <!-- Page Footer -->
   <app-page-footer 
     backRoute="/"
-    backLabel="Înapoi"
-    addLabel="Scutece"
+    [backLabel]="'common.back' | translate"
+    [addLabel]="'diapers.addButton' | translate"
     buttonColor="emerald"
     (add)="toggleForm()">
   </app-page-footer>
@@ -178,11 +178,11 @@
   <!-- Modal Form -->
   @if (modal.modalState().addDiaper) {
     <app-modal-layout
-      [title]="(editingId() ? 'Editează' : 'Adaugă') + ' Scutece'"
+      [title]="editingId() ? ('diapers.modal.editTitle' | translate) : ('diapers.modal.addTitle' | translate)"
       [icon]="'🧤'"
       [theme]="'green'"
-      [closeLabel]="'Închide'"
-      [saveLabel]="'Salvează'"
+      [closeLabel]="'common.close' | translate"
+      [saveLabel]="'common.save' | translate"
       [isSaveDisabled]="!isFormValid()"
       (save)="save()"
       (close)="modal.closeAddDiaper()">
@@ -190,7 +190,7 @@
       <div content class="space-y-5">
           <!-- Size Selection -->
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Mărime <span class="text-red-600">*</span></label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'diapers.form.size' | translate }} <span class="text-red-600">*</span></label>
             <div class="grid grid-cols-2 gap-2">
               @for (size of diaper_sizes; track size.value) {
                 <button (click)="onFormChange('size', size.value)"
@@ -203,7 +203,7 @@
 
           <!-- Brand Selection -->
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Brand <span class="text-red-600">*</span></label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'diapers.form.brand' | translate }} <span class="text-red-600">*</span></label>
             <div class="grid grid-cols-2 gap-2">
               @for (brand of diaper_brands; track brand.value) {
                 <button (click)="onFormChange('brand', brand.value)"
@@ -216,25 +216,25 @@
 
           <!-- Stock Count -->
           <div>
-            <label class="form-label">Număr de scutece <span class="text-red-600">*</span></label>
+            <label class="form-label">{{ 'diapers.form.stockCount' | translate }} <span class="text-red-600">*</span></label>
             <input type="number" 
                    [value]="form().stockCount"
                    (input)="onFormChange('stockCount', $any($event.target).value)"
                    min="0"
-                   placeholder="Ex: 120"
+                   [placeholder]="'diapers.form.stockPlaceholder' | translate"
                    class="input font-bold text-lg"
                    appSelectOnFocus>
           </div>
 
           <!-- Average Daily Usage -->
           <div>
-            <label class="form-label">Media zilnică (scutece/zi) <span class="text-red-600">*</span></label>
+            <label class="form-label">{{ 'diapers.form.avgDailyUsage' | translate }} <span class="text-red-600">*</span></label>
             <input type="number" 
                    [value]="form().avgDailyUsage"
                    (input)="onFormChange('avgDailyUsage', $any($event.target).value)"
                    min="0.1"
                    step="0.5"
-                   placeholder="Ex: 8"
+                   [placeholder]="'diapers.form.avgDailyPlaceholder' | translate"
                    class="input font-bold text-lg"
                    appSelectOnFocus>
           </div>
@@ -242,10 +242,10 @@
 
           <!-- Notes -->
           <div>
-            <label class="form-label">Note (opțional)</label>
+            <label class="form-label">{{ 'diapers.form.notes' | translate }}</label>
             <textarea [value]="form().notes"
                       (input)="onFormChange('notes', $any($event.target).value)"
-                      placeholder="Ex: loc de cumpărare, preferințe"
+                      [placeholder]="'diapers.form.notesPlaceholder' | translate"
                       class="input font-bold resize-none"
                       rows="2"></textarea>
           </div>

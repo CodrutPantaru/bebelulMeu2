@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { ChangelogService } from '../../services/changelog.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -8,7 +9,7 @@ import { PageFooterComponent } from '../page-footer/page-footer.component';
 @Component({
   selector: 'app-changelog',
   standalone: true,
-  imports: [CommonModule, RouterModule, Header, PageFooterComponent],
+  imports: [CommonModule, RouterModule, Header, PageFooterComponent, TranslateModule],
   templateUrl: './changelog.component.html',
   styleUrls: ['./changelog.component.css']
 })
@@ -27,17 +28,5 @@ export class ChangelogComponent {
       'components': '📦'
     };
     return icons[section] || '•';
-  }
-
-  getLabel(section: string): string {
-    const labels: Record<string, string> = {
-      'features': 'Noutăți',
-      'proFeatures': 'Funcționalități Pro',
-      'fixes': 'Corecții',
-      'technical': 'Îmbunătățiri Tehnice',
-      'uiImprovements': 'Îmbunătățiri Interfață',
-      'components': 'Secțiuni Actualizate'
-    };
-    return labels[section] || section;
   }
 }

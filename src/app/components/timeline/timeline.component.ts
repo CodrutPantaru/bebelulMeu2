@@ -2,7 +2,7 @@ import { Component, inject, signal, computed, effect, OnInit } from '@angular/co
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { VaccineService } from '../../services/vaccine.service';
 import { StorageService } from '../../services/storage.service';
 import { ModalService } from '../../services/modal.service';
@@ -23,15 +23,16 @@ export class TimelineComponent implements OnInit {
   public storage = inject(StorageService);
   public modal = inject(ModalService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
 
   // Map of childId -> array of vaccine ids marked done (scoped per user via StorageService)
   doneMap = this.storage.vaccineDoneMap;
-  currentFilter = signal<'toate' | 'viitoare' | 'efectuate' | any>('toate');
+  currentFilter = signal<'timeline.allVaccines' | 'timeline.upcoming' | 'timeline.completed' | string>('timeline.allVaccines');
   selectedVaccine = signal<any | null>(null);
   newVaccineName = signal('');
   newVaccineDate = signal('');
   newVaccineDiseases = signal('');
-  newVaccineLocation = signal('Medic familie');
+  newVaccineLocation = signal(this.translate.instant('timeline.location.familyDoctor'));
   
   isVaccineFormValid = computed(() => {
     return this.newVaccineName().trim().length > 0 && this.newVaccineDate().trim().length > 0;
@@ -93,10 +94,10 @@ export class TimelineComponent implements OnInit {
     // Sort by due date
     const sorted = allWithStatus.sort((a, b) => a.dueDate.getTime() - b.dueDate.getTime());
 
-    if (filter === 'viitoare') {
+    if (filter === 'timeline.upcoming') {
       return sorted.filter(v => !v.isDone);
     }
-    if (filter === 'efectuate') {
+    if (filter === 'timeline.completed') {
       return sorted.filter(v => v.isDone);
     }
     return sorted;
@@ -148,9 +149,9 @@ export class TimelineComponent implements OnInit {
     const item = this.pendingCalendarItem();
     if (!item) return;
     
-    const childName = this.activeChild?.name || 'Bebeluș';
-    const title = encodeURIComponent(`Vaccinare ${item.name} - ${childName}`);
-    const details = encodeURIComponent(`Programare pentru ${item.diseases}. Locație: ${item.location}`);
+    const childName = this.activeChild?.name || this.translate.instant('timeline.baby');
+    const title = encodeURIComponent(this.translate.instant('timeline.calendarTitle', { name: item.name, child: childName }));
+    const details = encodeURIComponent(this.translate.instant('timeline.calendarDetails', { diseases: item.diseases, location: item.location }));
     const dateStr = item.dueDate.toISOString().replace(/-|:|\.\d\d\d/g, "");
     const googleCalendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&dates=${dateStr}/${dateStr}`;
     window.open(googleCalendarUrl, '_blank');
@@ -208,9 +209,9 @@ export class TimelineComponent implements OnInit {
       childId: activeChildId,
       name: this.newVaccineName(),
       ageInMonths: 0,
-      diseases: this.newVaccineDiseases() || 'Protecție suplimentară',
-      administration: 'Injecție',
-      sideEffects: ['Posibile reacții ușoare'],
+      diseases: this.newVaccineDiseases() || this.translate.instant('timeline.optionalProtection'),
+      administration: this.translate.instant('timeline.administrationType'),
+      sideEffects: [this.translate.instant('timeline.defaultSideEffect')],
       location: this.newVaccineLocation(),
       painLevel: 4,
       dueDate: new Date(this.newVaccineDate()),
@@ -221,7 +222,7 @@ export class TimelineComponent implements OnInit {
     this.newVaccineName.set('');
     this.newVaccineDate.set('');
     this.newVaccineDiseases.set('');
-    this.newVaccineLocation.set('Medic familie');
+    this.newVaccineLocation.set(this.translate.instant('timeline.location.familyDoctor'));
     this.modal.toggleAddVaccine();
   }
 

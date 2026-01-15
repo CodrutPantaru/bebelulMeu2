@@ -48,8 +48,8 @@
         </div>
 
         <div class="flex justify-between items-center mt-3">
-          <p class="text-sm font-black text-slate-600">{{ progress().percentage | number:'1.0-0' }}% complet</p>
-          <p class="text-xs text-slate-500 font-semibold">{{ progress().total - progress().emerged }} dinți rămași</p>
+          <p class="text-sm font-black text-slate-600">{{ progress().percentage | number:'1.0-0' }}% {{ 'teething.complete' | translate }}</p>
+          <p class="text-xs text-slate-500 font-semibold">{{ progress().total - progress().emerged }} {{ 'teething.teethRemaining' | translate }}</p>
         </div>
       </div>
     </div>
@@ -59,12 +59,10 @@
     <section class="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 text-white rounded-3xl p-6 shadow-2xl border-2 border-white/40">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <p class="text-xs uppercase tracking-[0.18em] font-black text-white/80">Recomandări</p>
-          <p class="text-xl font-black">Calmare și igienă</p>
+          <p class="text-xs uppercase tracking-[0.18em] font-black text-white/80">{{ 'teething.recommendations' | translate }}</p>
+          <p class="text-xl font-black">{{ 'teething.soothingAndHygiene' | translate }}</p>
         </div>
-        <span class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/15 border border-white/20">
-          Sugestii afiliate
-        </span>
+        <span class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/15 border border-white/20">{{ 'teething.affiliateSuggestions' | translate }}</span>
       </div>
       <div class="grid sm:grid-cols-3 gap-3">
         @for (prod of recommendedProducts(); track prod.title) {
@@ -111,7 +109,7 @@
                 <p class="text-[11px] text-slate-600 font-semibold leading-snug">{{ prod.subtitle }}</p>
               </div>
             </div>
-            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 mt-1">Vezi opțiuni ➜</span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 mt-1">{{ 'teething.viewOptions' | translate }} ➜</span>
           </a>
         }
       </div>
@@ -121,34 +119,34 @@
       <div class="calendar-card">
         <div class="calendar-card__header">
           <div>
-            <p class="eyebrow">Calendar erupții</p>
-            <p class="title">Ordine, vârste și status</p>
+            <p class="eyebrow">{{ 'teething.eruptionCalendar' | translate }}</p>
+            <p class="title">{{ 'teething.orderAgesStatus' | translate }}</p>
             <p class="subtitle">{{ 'teething.subtitle' | translate }}</p>
           </div>
           <div class="header-actions">
-            <span class="chip chip--info">{{ childAgeMonths() ?? 0 }} luni</span>
+            <span class="chip chip--info">{{ childAgeMonths() ?? 0 }} {{ 'teething.months' | translate }}</span>
             <button type="button" (click)="toggleCalendarSection()" class="btn-ghost">
               {{ calendarCollapsed() ? ('teething.showSection' | translate) : ('teething.hideSection' | translate) }}
             </button>
           </div>
         </div>
 
-        <div class="calendar-card__legend" aria-label="Legendă statut erupție">
+        <div class="calendar-card__legend" [attr.aria-label]="'teething.legendLabel' | translate">
           <span class="legend-item">
             <span class="legend-dot legend-dot--done"></span>
-            Erupt
+            {{ 'teething.erupted' | translate }}
           </span>
           <span class="legend-item">
             <span class="legend-dot legend-dot--soon"></span>
-            Curând
+            {{ 'teething.soon' | translate }}
           </span>
           <span class="legend-item">
             <span class="legend-dot legend-dot--late"></span>
-            Întârziat
+            {{ 'teething.late' | translate }}
           </span>
           <span class="legend-item">
             <span class="legend-dot legend-dot--pending"></span>
-            În așteptare
+            {{ 'teething.pending' | translate }}
           </span>
         </div>
 
@@ -163,7 +161,7 @@
                     [class.tooth-check--done]="isToothEmerged(item.tooth.id)"
                     (click)="toggleTooth(item.tooth); $event.stopPropagation()"
                     [attr.aria-pressed]="isToothEmerged(item.tooth.id)"
-                    [attr.aria-label]="isToothEmerged(item.tooth.id) ? 'Debifează: ' + item.tooth.name : 'Marchează erupt: ' + item.tooth.name">
+                    [attr.aria-label]="isToothEmerged(item.tooth.id) ? ('teething.uncheck' | translate) + ': ' + item.tooth.name : ('teething.markErupted' | translate) + ': ' + item.tooth.name">
                     <span class="checkmark">✓</span>
                   </button>
                   <div class="tooth-card__icon" aria-hidden="true">🦷</div>
@@ -173,12 +171,12 @@
                   <div class="tooth-card__title-row">
                     <p class="tooth-card__name">{{ item.tooth.name }}</p>
                     <span class="status-pill" [class]="'status-pill--' + item.status">
-                      {{ item.status === 'done' ? 'Erupt' : item.status === 'soon' ? 'Curând' : item.status === 'late' ? 'Întârziat' : 'În așteptare' }}
+                      {{ item.status === 'done' ? ('teething.erupted' | translate) : item.status === 'soon' ? ('teething.soon' | translate) : item.status === 'late' ? ('teething.late' | translate) : ('teething.pending' | translate) }}
                     </span>
                   </div>
-                  <p class="tooth-card__meta">{{ item.tooth.typicalAgeMonths }} luni · {{ formatMonth(item.expectedDate) }}</p>
+                  <p class="tooth-card__meta">{{ item.tooth.typicalAgeMonths }} {{ 'teething.months' | translate }} · {{ formatMonth(item.expectedDate) }}</p>
                   @if (item.emergedAt) {
-                    <p class="tooth-card__emerged">A ieșit: {{ item.emergedAt | date:'dd MMM yyyy' }}</p>
+                    <p class="tooth-card__emerged">{{ 'teething.emerged' | translate }}: {{ item.emergedAt | date:'dd MMM yyyy' }}</p>
                   }
                 </div>
 
@@ -189,20 +187,20 @@
 
               <div class="tooth-details collapsible" [class.collapsed]="expandedToothId() !== item.tooth.id">
                 <div class="flex items-center justify-between mb-4">
-                  <h4 class="font-black text-slate-800">Detalii</h4>
+                  <h4 class="font-black text-slate-800">{{ 'teething.details' | translate }}</h4>
                   <button type="button" (click)="toggleAccordion(item.tooth.id)" class="w-8 h-8 flex items-center justify-center hover:bg-slate-100 rounded-lg transition text-slate-600">✕</button>
                 </div>
                 <div class="detail-row">
-                  <span class="detail-label">Descriere</span>
+                  <span class="detail-label">{{ 'teething.description' | translate }}</span>
                   <span class="detail-value">{{ getToothDescription(item.tooth) }}</span>
                 </div>
                 <div class="detail-row">
-                  <span class="detail-label">Estimare</span>
+                  <span class="detail-label">{{ 'teething.estimate' | translate }}</span>
                   <span class="detail-value">{{ formatMonth(item.expectedDate) }}</span>
                 </div>
                 @if (item.emergedAt) {
                   <div class="detail-row">
-                    <span class="detail-label">Confirmat</span>
+                    <span class="detail-label">{{ 'teething.confirmed' | translate }}</span>
                     @if (editingDateToothId() === item.tooth.id) {
                       <div class="flex items-center gap-2">
                         <input type="date"
@@ -210,13 +208,13 @@
                                [max]="today()"
                                (change)="editingDateValue.set($any($event.target).value)"
                                class="px-3 py-1.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:outline-none text-sm">
-                        <button (click)="saveEditDate(item.tooth.id)" class="px-3 py-1.5 bg-blue-500 text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition">Salvează</button>
-                        <button (click)="cancelEditDate()" class="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300 transition">Anulează</button>
+                        <button (click)="saveEditDate(item.tooth.id)" class="px-3 py-1.5 bg-blue-500 text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition">{{ 'teething.save' | translate }}</button>
+                        <button (click)="cancelEditDate()" class="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300 transition">{{ 'teething.cancel' | translate }}</button>
                       </div>
                     } @else {
                       <div class="flex items-center gap-2">
                         <span class="detail-value detail-value--success">{{ item.emergedAt | date:'dd MMM yyyy' }}</span>
-                        <button (click)="startEditDate(item.tooth.id, item.emergedAt)" class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded hover:bg-slate-200 transition">✏️ Editează</button>
+                        <button (click)="startEditDate(item.tooth.id, item.emergedAt)" class="text-xs px-2 py-1 bg-slate-100 text-slate-600 rounded hover:bg-slate-200 transition">✏️ {{ 'teething.edit' | translate }}</button>
                       </div>
                     }
                   </div>
@@ -224,7 +222,7 @@
                   <p class="detail-hint">{{ 'teething.tapForDetails' | translate }}</p>
                 }
                 @if (item.notes) {
-                  <div class="detail-note">Notițe: {{ item.notes }}</div>
+                  <div class="detail-note">{{ 'teething.notes' | translate }}: {{ item.notes }}</div>
                 }
               </div>
             </div>
@@ -232,9 +230,7 @@
         </div>
 
         @if (calendarCollapsed()) {
-          <div class="collapsed-hint">
-            Calendarul este ascuns. Apasă „Arată secțiunea” pentru a vedea dinții.
-          </div>
+          <div class="collapsed-hint">{{ 'teething.calendarHidden' | translate }}</div>
         }
       </div>
     </section>
@@ -243,9 +239,4 @@
 </div>
 
 <!-- Page Footer -->
-<app-page-footer 
-  backRoute="/" 
-  backLabel="Înapoi"
-  [showAdd]="false"
-  buttonColor="blue">
-</app-page-footer>
+<app-page-footer backRoute="/" [backLabel]="'teething.back' | translate" [showAdd]="false" buttonColor="blue"></app-page-footer>

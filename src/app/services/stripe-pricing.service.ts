@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
+import { TranslateService } from '@ngx-translate/core';
 
 export type BillingPeriod = 'monthly' | 'quarterly' | 'biannual' | 'annual' | 'lifetime';
 
@@ -16,6 +17,19 @@ export interface PriceInfo {
   popular?: boolean;
 }
 
+interface PriceDefinition {
+  id: string;
+  period: BillingPeriod;
+  amount: number;
+  currency: string;
+  discountPercent?: number;
+  popular?: boolean;
+  displayKey: string;
+  descriptionKey: string;
+  discountKey?: string;
+  intervalKey: string;
+}
+
 /**
  * Service pentru gestionarea prețurilor Stripe
  * Centralizează logica de selecție și afișare a prețurilor
@@ -25,66 +39,67 @@ export interface PriceInfo {
   providedIn: 'root'
 })
 export class StripePricingService {
+  private translate = inject(TranslateService);
   /**
    * Prețurile disponibile cu informații de afișare
    * Sincronizate cu upgrade.component.ts
    */
-  private readonly prices: PriceInfo[] = [
+  private readonly priceDefinitions: PriceDefinition[] = [
     {
       id: environment.stripe.priceIds.monthly,
       period: 'monthly',
-      displayName: 'Lunar',
-      description: 'Plată lunară',
       amount: 10,
       currency: 'RON',
-      interval: 'pe lună',
+      intervalKey: 'upgrade.plans.monthlyInterval',
+      displayKey: 'upgrade.plans.monthly',
+      descriptionKey: 'upgrade.plans.monthlyDescription',
       popular: false
     },
     {
       id: environment.stripe.priceIds.quarterly,
       period: 'quarterly',
-      displayName: '3 Luni',
-      description: 'Plată la 3 luni',
       amount: 28,
       currency: 'RON',
-      discount: '7% economie',
       discountPercent: 7,
-      interval: 'la 3 luni',
+      intervalKey: 'upgrade.plans.quarterlyInterval',
+      displayKey: 'upgrade.plans.quarterly',
+      descriptionKey: 'upgrade.plans.quarterlyDescription',
+      discountKey: 'upgrade.plans.quarterlyDiscount',
       popular: false
     },
     {
       id: environment.stripe.priceIds.biannual,
       period: 'biannual',
-      displayName: '6 Luni',
-      description: 'Plată la 6 luni',
       amount: 53,
       currency: 'RON',
-      discount: '12% economie',
       discountPercent: 12,
-      interval: 'la 6 luni',
+      intervalKey: 'upgrade.plans.biannualInterval',
+      displayKey: 'upgrade.plans.biannual',
+      descriptionKey: 'upgrade.plans.biannualDescription',
+      discountKey: 'upgrade.plans.biannualDiscount',
       popular: false
     },
     {
       id: environment.stripe.priceIds.annual,
       period: 'annual',
-      displayName: 'Anual',
-      description: 'Plată anuală',
       amount: 100,
       currency: 'RON',
-      discount: '17% economie',
       discountPercent: 17,
-      interval: 'pe an',
+      intervalKey: 'upgrade.plans.annualInterval',
+      displayKey: 'upgrade.plans.annual',
+      descriptionKey: 'upgrade.plans.annualDescription',
+      discountKey: 'upgrade.plans.annualDiscount',
       popular: true
     },
     {
       id: environment.stripe.priceIds.lifetime,
       period: 'lifetime',
-      displayName: 'Permanent',
-      description: 'Plată unică',
       amount: 200,
       currency: 'RON',
-      discount: 'Acces pe viață',
-      interval: 'o dată',
+      intervalKey: 'upgrade.plans.lifetimeInterval',
+      displayKey: 'upgrade.plans.lifetime',
+      descriptionKey: 'upgrade.plans.lifetimeDescription',
+      discountKey: 'upgrade.plans.lifetimeAccess',
       popular: false
     }
   ];
@@ -93,14 +108,15 @@ export class StripePricingService {
    * Obține toate prețurile disponibile
    */
   getAllPrices(): PriceInfo[] {
-    return [...this.prices];
+    return this.priceDefinitions.map(def => this.toPriceInfo(def));
   }
 
   /**
    * Obține un preț specific după period
    */
   getPriceByPeriod(period: BillingPeriod): PriceInfo | undefined {
-    return this.prices.find(p => p.period === period);
+    const def = this.priceDefinitions.find(p => p.period === period);
+    return def ? this.toPriceInfo(def) : undefined;
   }
 
   /**
@@ -121,8 +137,8 @@ export class StripePricingService {
    * Calculează economii pentru annual față de monthly
    */
   getAnnualSavings(): number {
-    const monthly = this.prices.find(p => p.period === 'monthly');
-    const annual = this.prices.find(p => p.period === 'annual');
+    const monthly = this.priceDefinitions.find(p => p.period === 'monthly');
+    const annual = this.priceDefinitions.find(p => p.period === 'annual');
     
     if (!monthly?.amount || !annual?.amount) {
       return 0;
@@ -162,7 +178,8 @@ export class StripePricingService {
    * Obține prețul recomandat (cel mai popular)
    */
   getRecommendedPrice(): PriceInfo {
-    return this.prices.find(p => p.period === 'annual') || this.prices[0];
+    const def = this.priceDefinitions.find(p => p.period === 'annual') || this.priceDefinitions[0];
+    return this.toPriceInfo(def);
   }
 
   /**
@@ -172,8 +189,10 @@ export class StripePricingService {
     if (!price.amount || !price.currency) {
       return 'Contact pentru preț';
     }
-    
-    const formatted = new Intl.NumberFormat('ro-RO', {
+    const localeMap: Record<string, string> = { ro: 'ro-RO', en: 'en-US', it: 'it-IT' };
+    const locale = localeMap[this.translate.currentLang] || 'ro-RO';
+
+    const formatted = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: price.currency
     }).format(price.amount);
@@ -187,13 +206,28 @@ export class StripePricingService {
   getPlanDescription(period: BillingPeriod): string {
     const price = this.getPriceByPeriod(period);
     if (!price) return '';
-    
+
     let description = price.description;
-    
+
     if (price.discount) {
       description += ` - ${price.discount}`;
     }
-    
+
     return description;
+  }
+
+  private toPriceInfo(def: PriceDefinition): PriceInfo {
+    return {
+      id: def.id,
+      period: def.period,
+      amount: def.amount,
+      currency: def.currency,
+      discountPercent: def.discountPercent,
+      popular: def.popular,
+      displayName: this.translate.instant(def.displayKey),
+      description: this.translate.instant(def.descriptionKey),
+      discount: def.discountKey ? this.translate.instant(def.discountKey) : undefined,
+      interval: this.translate.instant(def.intervalKey)
+    };
   }
 }

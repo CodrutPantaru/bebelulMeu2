@@ -1,5 +1,6 @@
 import { Injectable, signal, inject, OnDestroy } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 
 export interface ModalState {
@@ -31,6 +32,7 @@ export interface ModalState {
 @Injectable({ providedIn: 'root' })
 export class ModalService implements OnDestroy {
   private router = inject(Router);
+  private translate = inject(TranslateService);
   private popstateListener: (() => void) | null = null;
   
   modalState = signal<ModalState>({
@@ -59,7 +61,7 @@ export class ModalService implements OnDestroy {
     freeTrialWelcome: false
   });
 
-  errorTitle = signal('Eroare');
+  errorTitle = signal(this.translate.instant('common.error'));
   errorMessage = signal('');
 
   confirmTitle = signal('');
@@ -281,22 +283,22 @@ export class ModalService implements OnDestroy {
   closeAddSleep() { this.closeModal('addSleep'); }
 
   openError(title: string, message: string) {
-    this.errorTitle.set(title || 'Eroare');
-    this.errorMessage.set(message || 'A apărut o eroare.');
+    this.errorTitle.set(title || this.translate.instant('common.error'));
+    this.errorMessage.set(message || this.translate.instant('common.errorOccurred'));
     this.modalState.update(state => ({ ...state, errorModal: true }));
   }
 
   closeError() {
-    this.errorTitle.set('Eroare');
+    this.errorTitle.set(this.translate.instant('common.error'));
     this.errorMessage.set('');
     this.modalState.update(state => ({ ...state, errorModal: false }));
   }
 
-  openConfirm(title: string, message: string, yesLabel = 'Da', noLabel = 'Nu'): Promise<boolean> {
+  openConfirm(title: string, message: string, yesLabel = '', noLabel = ''): Promise<boolean> {
     this.confirmTitle.set(title);
     this.confirmMessage.set(message);
-    this.confirmYesLabel.set(yesLabel);
-    this.confirmNoLabel.set(noLabel);
+    this.confirmYesLabel.set(yesLabel || this.translate.instant('common.yes'));
+    this.confirmNoLabel.set(noLabel || this.translate.instant('common.no'));
     this.modalState.update(state => ({ ...state, confirmModal: true }));
 
     return new Promise<boolean>((resolve) => {

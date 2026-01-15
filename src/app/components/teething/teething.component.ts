@@ -2,7 +2,7 @@ import { Component, OnInit, computed, signal, inject, effect } from '@angular/co
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { TeethingService } from '../../services/teething.service';
 import { Header } from '../header/header';
@@ -21,6 +21,7 @@ export class TeethingComponent implements OnInit {
   private storage = inject(StorageService);
   private teethingService = inject(TeethingService);
   private router = inject(Router);
+    private translate = inject(TranslateService);
   private readonly calendarStateKey = 'teething_calendar_collapsed';
   private readonly lastToothKey = 'teething_last_tooth';
 
@@ -76,20 +77,20 @@ export class TeethingComponent implements OnInit {
     const isMolars = upcoming?.tooth.type === 'molar';
     const queries = [
       {
-        title: 'Gel gingival calmant',
-        desc: 'Pentru pusee dureroase și iritații',
+        title: this.translate.instant('teething.products.gel.title'),
+        desc: this.translate.instant('teething.products.gel.description'),
         q: 'gel gingival bebe calmant',
         icon: 'gel'
       },
       {
-        title: isMolars ? 'Inel răcoritor molari' : 'Inel răcoritor dentiție',
-        desc: 'Se răcește la frigider, masaj pe gingii',
+        title: isMolars ? this.translate.instant('teething.products.ringMolars.title') : this.translate.instant('teething.products.ring.title'),
+        desc: this.translate.instant('teething.products.ring.description'),
         q: isMolars ? 'inel dentitie racoritor molari' : 'inel dentitie racoritor bebe',
         icon: 'ring'
       },
       {
-        title: age >= 12 ? 'Periuță silicon pe deget' : 'Șervețele gingii bebe',
-        desc: age >= 12 ? 'Curățare blândă după erupție' : 'Curățare delicată înainte de periaj',
+        title: age >= 12 ? this.translate.instant('teething.products.brush.title') : this.translate.instant('teething.products.wipes.title'),
+        desc: age >= 12 ? this.translate.instant('teething.products.brush.description') : this.translate.instant('teething.products.wipes.description'),
         q: age >= 12 ? 'periuta silicon bebelusi deget' : 'servetele calmare gingii bebe',
         icon: age >= 12 ? 'brush' : 'wipe'
       }
@@ -173,23 +174,23 @@ export class TeethingComponent implements OnInit {
   }
 
   getToothDescription(tooth: Tooth): string {
-    const sideText = tooth.side === 'right' ? 'Partea dreaptă' : 'Partea stângă';
-    const positionText = tooth.position === 'upper' ? 'sus' : 'jos';
+    const sideText = tooth.side === 'right' ? this.translate.instant('teething.rightSide') : this.translate.instant('teething.leftSide');
+    const positionText = tooth.position === 'upper' ? this.translate.instant('teething.upper') : this.translate.instant('teething.lower');
     
     switch (tooth.type) {
       case 'incisor':
-        return `Dinte din față pentru tăiat • ${sideText} ${positionText}`;
+        return `${this.translate.instant('teething.toothTypes.incisor')} • ${sideText} ${positionText}`;
       case 'canine':
-        return `Dinte ascuțit pentru rupt • ${sideText} ${positionText}`;
+        return `${this.translate.instant('teething.toothTypes.canine')} • ${sideText} ${positionText}`;
       case 'molar':
-        return `Dinte din spate pentru mestecat • ${sideText} ${positionText}`;
+        return `${this.translate.instant('teething.toothTypes.molar')} • ${sideText} ${positionText}`;
       default:
         return `${sideText} ${positionText}`;
     }
   }
 
   formatMonth(date: Date): string {
-    return date.toLocaleDateString('ro-RO', { month: 'long', year: 'numeric' });
+    return date.toLocaleDateString(this.translate.currentLang || 'ro-RO', { month: 'long', year: 'numeric' });
   }
 
   today(): string {

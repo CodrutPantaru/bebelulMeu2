@@ -2,6 +2,7 @@ import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -11,7 +12,7 @@ import { NumberInputDirective } from '../../directives/number-input.directive';
 @Component({
   selector: 'app-config',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, SelectOnFocusDirective],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, SelectOnFocusDirective, TranslateModule],
   templateUrl: './config.component.html',
   styleUrls: ['./config.component.css']
 })

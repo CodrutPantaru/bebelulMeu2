@@ -1,6 +1,6 @@
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
   <app-header
-    [title]="'Rapoarte Lunare'"
+    [title]="'monthlyReports.title' | translate"
     [icon]="'📊'"
     [showBack]="false"
     (onBrandClick)="onGoHome()"
@@ -15,7 +15,7 @@
             [disabled]="isAtBirthMonth()"
             class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-50 font-bold transition"
           >
-            ← Înapoi
+            ← {{ 'common.previous' | translate }}
           </button>
           <div class="text-center min-w-48">
             <p class="text-sm font-semibold text-slate-500 uppercase">
@@ -30,7 +30,7 @@
             [disabled]="isCurrentMonth()"
             class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-50 font-bold transition"
           >
-            Înainte →
+            {{ 'common.next' | translate }} →
           </button>
         </div>
       </div>
@@ -41,7 +41,7 @@
         <div class="inline-block animate-spin">
           <span class="text-4xl">⏳</span>
         </div>
-        <p class="text-slate-600 font-semibold mt-2">Se încarcă...</p>
+        <p class="text-slate-600 font-semibold mt-2">{{ 'common.loading' | translate }}</p>
       </div>
     }
 
@@ -56,7 +56,7 @@
         <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-md border border-blue-200 p-6">
           <div class="flex items-center justify-between">
             <div>
-              <p class="text-sm font-semibold text-blue-600 uppercase">Vârsta în luni</p>
+              <p class="text-sm font-semibold text-blue-600 uppercase">{{ 'monthlyReports.ageInMonths' | translate }}</p>
               <p class="text-3xl font-black text-blue-900">{{ monthlySummary()?.ageInMonths }}</p>
             </div>
             <div class="text-5xl">👶</div>
@@ -66,25 +66,25 @@
         @if (monthlySummary()) {
           <div class="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-purple-500">
             <div class="flex items-center justify-between mb-4">
-              <h3 class="text-xl font-black text-slate-800">😴 Somn</h3>
+              <h3 class="text-xl font-black text-slate-800">{{ 'monthlyReports.sleep.title' | translate }}</h3>
               <span class="text-3xl">{{ getTrendEmoji(monthlySummary()!.sleep.trend) }}</span>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div class="bg-purple-50 rounded-xl p-3">
-                <p class="text-xs text-purple-600 font-bold uppercase">Total ore</p>
+                <p class="text-xs text-purple-600 font-bold uppercase">{{ 'monthlyReports.sleep.totalHours' | translate }}</p>
                 <p class="text-2xl font-black text-purple-900">{{ monthlySummary()!.sleep.totalHours }}h</p>
               </div>
               <div class="bg-purple-50 rounded-xl p-3">
-                <p class="text-xs text-purple-600 font-bold uppercase">Nopți</p>
+                <p class="text-xs text-purple-600 font-bold uppercase">{{ 'monthlyReports.sleep.nights' | translate }}</p>
                 <p class="text-2xl font-black text-purple-900">{{ monthlySummary()!.sleep.totalNights }}</p>
               </div>
               <div class="bg-purple-50 rounded-xl p-3">
-                <p class="text-xs text-purple-600 font-bold uppercase">Medie/noapte</p>
+                <p class="text-xs text-purple-600 font-bold uppercase">{{ 'monthlyReports.sleep.avgPerNight' | translate }}</p>
                 <p class="text-2xl font-black text-purple-900">{{ monthlySummary()!.sleep.avgHoursPerNight }}h</p>
               </div>
               <div class="bg-purple-50 rounded-xl p-3">
-                <p class="text-xs text-purple-600 font-bold uppercase">Reprize zi</p>
+                <p class="text-xs text-purple-600 font-bold uppercase">{{ 'monthlyReports.sleep.naps' | translate }}</p>
                 <p class="text-2xl font-black text-purple-900">{{ monthlySummary()!.sleep.totalNaps }}</p>
               </div>
             </div>
@@ -92,15 +92,15 @@
             <div class="mt-4 pt-4 border-t border-slate-200">
               <div class="grid grid-cols-3 gap-4 text-sm">
                 <div>
-                  <p class="text-slate-600 font-semibold">Cea mai scurtă noapte</p>
+                  <p class="text-slate-600 font-semibold">{{ 'monthlyReports.sleep.shortestNight' | translate }}</p>
                   <p class="text-lg font-black text-slate-800">{{ monthlySummary()!.sleep.shortestNight }}h</p>
                 </div>
                 <div>
-                  <p class="text-slate-600 font-semibold">Cea mai lungă noapte</p>
+                  <p class="text-slate-600 font-semibold">{{ 'monthlyReports.sleep.longestNight' | translate }}</p>
                   <p class="text-lg font-black text-slate-800">{{ monthlySummary()!.sleep.longestNight }}h</p>
                 </div>
                 <div>
-                  <p class="text-slate-600 font-semibold">Medie somn zi</p>
+                  <p class="text-slate-600 font-semibold">{{ 'monthlyReports.sleep.avgNapDuration' | translate }}</p>
                   <p class="text-lg font-black text-slate-800">{{ monthlySummary()!.sleep.avgNapDuration }}h</p>
                 </div>
               </div>
@@ -111,25 +111,25 @@
         @if (monthlySummary()) {
           <div class="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-pink-500">
             <div class="flex items-center justify-between mb-4">
-              <h3 class="text-xl font-black text-slate-800">🍼 Hrănire</h3>
+              <h3 class="text-xl font-black text-slate-800">{{ 'monthlyReports.feeding.title' | translate }}</h3>
               <span class="text-3xl">{{ getTrendEmoji(monthlySummary()!.feeding.trend) }}</span>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div class="bg-pink-50 rounded-xl p-3">
-                <p class="text-xs text-pink-600 font-bold uppercase">Sesiuni</p>
+                <p class="text-xs text-pink-600 font-bold uppercase">{{ 'monthlyReports.feeding.sessions' | translate }}</p>
                 <p class="text-2xl font-black text-pink-900">{{ monthlySummary()!.feeding.totalSessions }}</p>
               </div>
               <div class="bg-pink-50 rounded-xl p-3">
-                <p class="text-xs text-pink-600 font-bold uppercase">Total ml</p>
+                <p class="text-xs text-pink-600 font-bold uppercase">{{ 'monthlyReports.feeding.totalMl' | translate }}</p>
                 <p class="text-2xl font-black text-pink-900">{{ monthlySummary()!.feeding.totalVolume }}</p>
               </div>
               <div class="bg-pink-50 rounded-xl p-3">
-                <p class="text-xs text-pink-600 font-bold uppercase">Medie sesiune</p>
+                <p class="text-xs text-pink-600 font-bold uppercase">{{ 'monthlyReports.feeding.avgPerSession' | translate }}</p>
                 <p class="text-2xl font-black text-pink-900">{{ monthlySummary()!.feeding.avgVolumePerSession }}ml</p>
               </div>
               <div class="bg-pink-50 rounded-xl p-3">
-                <p class="text-xs text-pink-600 font-bold uppercase">Per zi</p>
+                <p class="text-xs text-pink-600 font-bold uppercase">{{ 'monthlyReports.feeding.perDay' | translate }}</p>
                 <p class="text-2xl font-black text-pink-900">{{ monthlySummary()!.feeding.avgSessionsPerDay }}</p>
               </div>
             </div>
@@ -137,15 +137,15 @@
             <div class="mt-4 pt-4 border-t border-slate-200">
               <div class="grid grid-cols-3 gap-4 text-sm">
                 <div>
-                  <p class="text-slate-600 font-semibold">🤱 Alăptare</p>
+                  <p class="text-slate-600 font-semibold">{{ 'monthlyReports.feeding.breastfeeding' | translate }}</p>
                   <p class="text-lg font-black text-slate-800">{{ monthlySummary()!.feeding.breastfeedingSessions }}</p>
                 </div>
                 <div>
-                  <p class="text-slate-600 font-semibold">🍶 Formulă</p>
+                  <p class="text-slate-600 font-semibold">{{ 'monthlyReports.feeding.formula' | translate }}</p>
                   <p class="text-lg font-black text-slate-800">{{ monthlySummary()!.feeding.formulaSessions }}</p>
                 </div>
                 <div>
-                  <p class="text-slate-600 font-semibold">🥣 Mixt</p>
+                  <p class="text-slate-600 font-semibold">{{ 'monthlyReports.feeding.mixed' | translate }}</p>
                   <p class="text-lg font-black text-slate-800">{{ monthlySummary()!.feeding.mixedSessions }}</p>
                 </div>
               </div>
@@ -155,15 +155,15 @@
 
         @if (monthlySummary()) {
           <div class="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-green-500">
-            <h3 class="text-xl font-black text-slate-800 mb-4">📏 Măsurători & Percentile WHO</h3>
+            <h3 class="text-xl font-black text-slate-800 mb-4">{{ 'monthlyReports.measurements.title' | translate }}</h3>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="bg-green-50 rounded-xl p-4">
-                <p class="text-xs text-green-600 font-bold uppercase mb-2">Greutate</p>
+                <p class="text-xs text-green-600 font-bold uppercase mb-2">{{ 'monthlyReports.measurements.weight' | translate }}</p>
                 @if (monthlySummary()!.measurements.latestWeight) {
                   <p class="text-2xl font-black text-green-900">{{ monthlySummary()!.measurements.latestWeight }}kg</p>
                   <p class="text-xs text-green-600 mt-1">
-                    Percentilă P{{ monthlySummary()!.measurements.whoWeightPercentile || 'N/A' }}
+                    {{ 'monthlyReports.measurements.percentile' | translate }} P{{ monthlySummary()!.measurements.whoWeightPercentile || 'N/A' }}
                   </p>
                   @if (monthlySummary()!.measurements.weightChange !== null) {
                     <p class="text-sm font-semibold mt-2" [ngClass]="monthlySummary()!.measurements.weightChange! > 0 ? 'text-green-600' : 'text-red-600'">
@@ -172,16 +172,16 @@
                     </p>
                   }
                 } @else {
-                  <p class="text-slate-500 italic">Nicio măsurare</p>
+                  <p class="text-slate-500 italic">{{ 'monthlyReports.measurements.noData' | translate }}</p>
                 }
               </div>
 
               <div class="bg-green-50 rounded-xl p-4">
-                <p class="text-xs text-green-600 font-bold uppercase mb-2">Înălțime</p>
+                <p class="text-xs text-green-600 font-bold uppercase mb-2">{{ 'monthlyReports.measurements.height' | translate }}</p>
                 @if (monthlySummary()!.measurements.latestHeight) {
                   <p class="text-2xl font-black text-green-900">{{ monthlySummary()!.measurements.latestHeight }}cm</p>
                   <p class="text-xs text-green-600 mt-1">
-                    Percentilă P{{ monthlySummary()!.measurements.whoHeightPercentile || 'N/A' }}
+                    {{ 'monthlyReports.measurements.percentile' | translate }} P{{ monthlySummary()!.measurements.whoHeightPercentile || 'N/A' }}
                   </p>
                   @if (monthlySummary()!.measurements.heightChange) {
                     <p class="text-sm font-semibold mt-2 text-green-600">
@@ -189,19 +189,19 @@
                     </p>
                   }
                 } @else {
-                  <p class="text-slate-500 italic">Nicio măsurare</p>
+                  <p class="text-slate-500 italic">{{ 'monthlyReports.measurements.noData' | translate }}</p>
                 }
               </div>
 
               <div class="bg-green-50 rounded-xl p-4">
-                <p class="text-xs text-green-600 font-bold uppercase mb-2">Circumferință cap</p>
+                <p class="text-xs text-green-600 font-bold uppercase mb-2">{{ 'monthlyReports.measurements.headCircumference' | translate }}</p>
                 @if (monthlySummary()!.measurements.latestHeadCircumference) {
                   <p class="text-2xl font-black text-green-900">{{ monthlySummary()!.measurements.latestHeadCircumference }}cm</p>
                   <p class="text-xs text-green-600 mt-1">
-                    Percentilă P{{ monthlySummary()!.measurements.whoHeadCircumferencePercentile || 'N/A' }}
+                    {{ 'monthlyReports.measurements.percentile' | translate }} P{{ monthlySummary()!.measurements.whoHeadCircumferencePercentile || 'N/A' }}
                   </p>
                 } @else {
-                  <p class="text-slate-500 italic">Nicio măsurare</p>
+                  <p class="text-slate-500 italic">{{ 'monthlyReports.measurements.noData' | translate }}</p>
                 }
               </div>
             </div>
@@ -210,30 +210,30 @@
 
         @if (monthlySummary()) {
           <div class="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-yellow-500">
-            <h3 class="text-xl font-black text-slate-800 mb-4">🧷 Scutece</h3>
+            <h3 class="text-xl font-black text-slate-800 mb-4">{{ 'monthlyReports.diapers.title' | translate }}</h3>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div class="bg-yellow-50 rounded-xl p-3">
-                <p class="text-xs text-yellow-600 font-bold uppercase">Total</p>
+                <p class="text-xs text-yellow-600 font-bold uppercase">{{ 'monthlyReports.diapers.total' | translate }}</p>
                 <p class="text-2xl font-black text-yellow-900">{{ monthlySummary()!.diapers.totalDiapers }}</p>
               </div>
               <div class="bg-yellow-50 rounded-xl p-3">
-                <p class="text-xs text-yellow-600 font-bold uppercase">Umede</p>
+                <p class="text-xs text-yellow-600 font-bold uppercase">{{ 'monthlyReports.diapers.wet' | translate }}</p>
                 <p class="text-2xl font-black text-yellow-900">{{ monthlySummary()!.diapers.wetDiapers }}</p>
               </div>
               <div class="bg-yellow-50 rounded-xl p-3">
-                <p class="text-xs text-yellow-600 font-bold uppercase">Scaun</p>
+                <p class="text-xs text-yellow-600 font-bold uppercase">{{ 'monthlyReports.diapers.poop' | translate }}</p>
                 <p class="text-2xl font-black text-yellow-900">{{ monthlySummary()!.diapers.poopDiapers }}</p>
               </div>
               <div class="bg-yellow-50 rounded-xl p-3">
-                <p class="text-xs text-yellow-600 font-bold uppercase">Per zi</p>
+                <p class="text-xs text-yellow-600 font-bold uppercase">{{ 'monthlyReports.diapers.perDay' | translate }}</p>
                 <p class="text-2xl font-black text-yellow-900">{{ monthlySummary()!.diapers.avgPerDay }}</p>
               </div>
             </div>
 
             @if (monthlySummary()!.diapers.totalCost > 0) {
               <div class="mt-4 pt-4 border-t border-slate-200">
-                <p class="text-slate-600 font-semibold">💰 Cost lunar: <span class="text-lg font-black text-slate-800">{{ monthlySummary()!.diapers.totalCost | currency: 'RON': 'symbol': '1.2-2' }}</span></p>
+                <p class="text-slate-600 font-semibold">{{ 'monthlyReports.diapers.monthlyCost' | translate }} <span class="text-lg font-black text-slate-800">{{ monthlySummary()!.diapers.totalCost | currency: 'RON': 'symbol': '1.2-2' }}</span></p>
               </div>
             }
           </div>
@@ -241,15 +241,15 @@
 
         <div class="grid grid-cols-2 gap-4">
           <div class="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-blue-500">
-            <h3 class="text-lg font-black text-slate-800 mb-4">💉 Vaccinuri</h3>
+            <h3 class="text-lg font-black text-slate-800 mb-4">{{ 'monthlyReports.vaccines.title' | translate }}</h3>
             <p class="text-3xl font-black text-blue-900">{{ monthlySummary()?.vaccinesCompleted }}</p>
-            <p class="text-sm text-blue-600 mt-2">Administrate în această lună</p>
+            <p class="text-sm text-blue-600 mt-2">{{ 'monthlyReports.vaccines.administeredThisMonth' | translate }}</p>
           </div>
 
           <div class="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-orange-500">
-            <h3 class="text-lg font-black text-slate-800 mb-4">💊 Tratamente</h3>
+            <h3 class="text-lg font-black text-slate-800 mb-4">{{ 'monthlyReports.treatments.title' | translate }}</h3>
             <p class="text-3xl font-black text-orange-900">{{ monthlySummary()?.treatmentsActive }}</p>
-            <p class="text-sm text-orange-600 mt-2">Active în această lună</p>
+            <p class="text-sm text-orange-600 mt-2">{{ 'monthlyReports.treatments.activeThisMonth' | translate }}</p>
           </div>
         </div>
 
@@ -258,13 +258,13 @@
             (click)="exportToPDF()"
             class="flex-1 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-black shadow-lg hover:shadow-xl active:scale-95 transition"
           >
-            📥 Export PDF
+            {{ 'monthlyReports.exportPDF' | translate }}
           </button>
           <button
             (click)="shareReport()"
             class="flex-1 px-6 py-3 rounded-xl bg-gradient-to-r from-green-600 to-green-700 text-white font-black shadow-lg hover:shadow-xl active:scale-95 transition"
           >
-            📤 Trimite raport
+            {{ 'monthlyReports.shareReport' | translate }}
           </button>
         </div>
       </div>
@@ -273,7 +273,7 @@
 
 <app-page-footer 
   backRoute="/" 
-  backLabel="Acasă"
+  [backLabel]="'common.back' | translate"
   [showAdd]="false"
   buttonColor="blue">
 </app-page-footer>

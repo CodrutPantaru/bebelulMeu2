@@ -65,7 +65,7 @@
     <!-- Plans Grid -->
     <div class="plans-grid">
       <div *ngFor="let plan of plans" class="plan-card" [class.popular]="plan.popular">
-        <div *ngIf="plan.popular" class="badge">Cel mai popular</div>
+        <div *ngIf="plan.popular" class="badge">{{ 'upgrade.mostPopular' | translate }}</div>
         
         <div class="plan-header">
           <h3 class="plan-name">{{ plan.name }}</h3>

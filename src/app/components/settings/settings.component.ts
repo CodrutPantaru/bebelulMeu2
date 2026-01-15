@@ -90,7 +90,7 @@ export class SettingsComponent {
       this.router.navigate(['/login'], { replaceUrl: true });
     } catch (err: any) {
       this.deleteError.set(
-        err.message || 'A apărut o eroare la ștergerea contului.'
+        err.message || this.translate.instant('settings.deleteAccountError')
       );
       this.isDeleting.set(false);
     }

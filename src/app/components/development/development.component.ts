@@ -2,7 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { DevelopmentService } from '../../services/development.service';
 import { ModalService } from '../../services/modal.service';
@@ -13,19 +13,19 @@ import { DEVELOPMENT_PRODUCTS, MILESTONES } from '../../models/development.model
 import { buildAffiliateLink } from '../../config/affiliate.config';
 
 export interface AgeRange {
-  label: string;
+  labelKey: string;
   minMonths: number;
   maxMonths: number;
 }
 
 const AGE_RANGES: AgeRange[] = [
-  { label: '0-3 luni', minMonths: 0, maxMonths: 3 },
-  { label: '4-8 luni', minMonths: 4, maxMonths: 8 },
-  { label: '9-12 luni', minMonths: 9, maxMonths: 12 },
-  { label: '13-18 luni', minMonths: 13, maxMonths: 18 },
-  { label: '19-24 luni', minMonths: 19, maxMonths: 24 },
-  { label: '25-30 luni', minMonths: 25, maxMonths: 30 },
-  { label: '31-36 luni', minMonths: 31, maxMonths: 36 }
+  { labelKey: '0_3', minMonths: 0, maxMonths: 3 },
+  { labelKey: '4_8', minMonths: 4, maxMonths: 8 },
+  { labelKey: '9_12', minMonths: 9, maxMonths: 12 },
+  { labelKey: '13_18', minMonths: 13, maxMonths: 18 },
+  { labelKey: '19_24', minMonths: 19, maxMonths: 24 },
+  { labelKey: '25_30', minMonths: 25, maxMonths: 30 },
+  { labelKey: '31_36', minMonths: 31, maxMonths: 36 }
 ];
 
 @Component({
@@ -39,6 +39,7 @@ export class DevelopmentComponent implements OnInit {
   private storage = inject(StorageService);
   private developmentService = inject(DevelopmentService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
   modal = inject(ModalService);
 
   activeChild = computed(() => this.storage.getActiveChild());
@@ -164,13 +165,9 @@ export class DevelopmentComponent implements OnInit {
   }
 
   getCategoryLabel(category: string): string {
-    const labelMap: { [key: string]: string } = {
-      'motor-gross': 'Motor Gross',
-      'motor-fine': 'Motor Fine',
-      'language': 'Limbaj',
-      'social-cognitive': 'Social-Cognitiv'
-    };
-    return labelMap[category] || category;
+    const key = `development.categories.${category}`;
+    const translated = this.translate.instant(key);
+    return translated && translated !== key ? translated : category;
   }
 
   getProductIcon(icon: string): string {

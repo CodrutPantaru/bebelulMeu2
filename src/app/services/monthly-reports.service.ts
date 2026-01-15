@@ -10,6 +10,7 @@ import { WHOPercentileService } from './who-percentile.service';
 import { Measurement } from '../models/measurement.model';
 import { SleepEntry } from '../models/sleep.model';
 import { FeedingEntry } from '../models/feeding.model';
+import { TranslateService } from '@ngx-translate/core';
 
 export interface MonthlySleepStats {
   totalHours: number;
@@ -87,6 +88,7 @@ export class MonthlyReportsService {
   private treatmentService = inject(TreatmentService);
   private diaperService = inject(DiaperService);
   private whoService = inject(WHOPercentileService);
+  private translate = inject(TranslateService);
 
   /**
    * Get monthly summary for a specific month
@@ -101,7 +103,7 @@ export class MonthlyReportsService {
     const endDate = new Date(year, month, 0, 23, 59, 59, 999);
     
     const ageInMonths = this.calculateAgeInMonths(new Date(child.birthDate), startDate);
-    const monthName = new Intl.DateTimeFormat('ro-RO', { month: 'long' }).format(startDate);
+    const monthName = new Intl.DateTimeFormat(this.translate.currentLang ||'ro-RO', { month: 'long' }).format(startDate);
 
     return {
       year,

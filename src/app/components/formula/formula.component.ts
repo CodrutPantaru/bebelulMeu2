@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FormulaService } from '../../services/formula.service';
 import { FeedingService } from '../../services/feeding.service';
 import { ModalService } from '../../services/modal.service';
@@ -28,6 +28,7 @@ export class FormulaComponent implements OnInit {
   private formulaService = inject(FormulaService);
   private feedingService = inject(FeedingService);
   private storageService = inject(StorageService);
+  private translate = inject(TranslateService);
   modal = inject(ModalService);
   protected readonly Infinity = Infinity;
   readonly Math = Math;
@@ -206,7 +207,7 @@ export class FormulaComponent implements OnInit {
 
   save() {
     const payload = {
-      brand: this.form().brand || 'Formula',
+      brand: this.form().brand || this.translate.instant('formula.defaultName'),
       variant: this.form().variant || undefined,
       numberOfPackages: Number(this.form().numberOfPackages) || 1,
       packageGrams: this.resolvePackageGrams(),
@@ -285,10 +286,10 @@ export class FormulaComponent implements OnInit {
 
   getStatusBadge(item: FormulaStock): { bg: string; text: string; label: string } {
     const status = this.getStatus(item);
-    if (status === 'critical') return { bg: 'bg-red-100', text: 'text-red-700', label: '⚠️ Urgent' };
-    if (status === 'low') return { bg: 'bg-yellow-100', text: 'text-yellow-700', label: '📉 Mic' };
-    if (status === 'unknown') return { bg: 'bg-slate-100', text: 'text-slate-600', label: 'ℹ️ Setează mese/zi' };
-    return { bg: 'bg-green-100', text: 'text-green-700', label: '✓ OK' };
+    if (status === 'critical') return { bg: 'bg-red-100', text: 'text-red-700', label: this.translate.instant('formula.status.critical') };
+    if (status === 'low') return { bg: 'bg-yellow-100', text: 'text-yellow-700', label: this.translate.instant('formula.status.low') };
+    if (status === 'unknown') return { bg: 'bg-slate-100', text: 'text-slate-600', label: this.translate.instant('formula.status.unknown') };
+    return { bg: 'bg-green-100', text: 'text-green-700', label: this.translate.instant('formula.status.ok') };
   }
 
   decrementStock(id: string, amount: number = 1) {
@@ -306,7 +307,8 @@ export class FormulaComponent implements OnInit {
   }
 
   getAffiliateLink(item: FormulaStock) {
-    const query = `lapte praf ${item.brand || 'bebelus'}`;
+    const brand = item.brand || this.translate.instant('formula.searchBrandFallback');
+    const query = this.translate.instant('formula.searchQuery', { brand });
     return buildAffiliateLink(query);
   }
 

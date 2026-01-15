@@ -53,26 +53,34 @@ export class TreatmentsComponent {
 
   Math = Math;
 
+  private getDefaultConditionLabel(): string {
+    return this.translate.instant('treatments.defaultCondition');
+  }
+
+  private isDefaultConditionLabel(condition: string): boolean {
+    return condition === this.getDefaultConditionLabel();
+  }
+
   availableMedicines = computed(() => {
     return this.medicineService.getAll()().filter(m => m.status === 'active');
   });
 
   dosagePlaceholder = computed(() => {
     const unit = this.medicineUnit();
-    if (!unit) return 'Ex: 5ml/zi, 1 comprimat/zi';
+    if (!unit) return this.translate.instant('treatments.placeholders.dosage.default');
     switch (unit) {
       case 'ml':
-        return 'Ex: 5ml/zi, 10ml';
+        return this.translate.instant('treatments.placeholders.dosage.ml');
       case 'comprimate':
-        return 'Ex: 1 comprimat/zi, 2 comprimate';
+        return this.translate.instant('treatments.placeholders.dosage.pills');
       case 'capsule':
-        return 'Ex: 1 capsulă/zi, 2 capsule';
+        return this.translate.instant('treatments.placeholders.dosage.capsules');
       case 'plicuri':
-        return 'Ex: 1 plic/zi, 2 plicuri';
+        return this.translate.instant('treatments.placeholders.dosage.sachets');
       case 'doze':
-        return 'Ex: 1 doză/zi, 2 doze';
+        return this.translate.instant('treatments.placeholders.dosage.doses');
       default:
-        return 'Introducere dosajul';
+        return this.translate.instant('treatments.placeholders.dosage.default');
     }
   });
 
@@ -181,9 +189,10 @@ export class TreatmentsComponent {
   groupedTreatments = computed(() => {
     const treatments = this.treatments();
     const groups = new Map<string, Treatment[]>();
+    const defaultCondition = this.getDefaultConditionLabel();
     
     treatments.forEach(treatment => {
-      const key = treatment.condition || 'Fără afecțiune specificată';
+      const key = treatment.condition || defaultCondition;
       if (!groups.has(key)) {
         groups.set(key, []);
       }
@@ -205,7 +214,8 @@ export class TreatmentsComponent {
   });
 
   isConditionHealed(condition: string): boolean {
-    const treatmentsInCondition = this.treatments().filter(t => (t.condition || 'Fără afecțiune specificată') === condition);
+    const defaultCondition = this.getDefaultConditionLabel();
+    const treatmentsInCondition = this.treatments().filter(t => (t.condition || defaultCondition) === condition);
     return treatmentsInCondition.length > 0 && treatmentsInCondition.every(t => t.status === 'healed');
   }
 
@@ -256,7 +266,8 @@ export class TreatmentsComponent {
 
   openTreatmentModalWithCondition(condition: string) {
     // Check if all treatments in this condition are healed
-    const treatmentsInCondition = this.treatments().filter(t => (t.condition || 'Fără afecțiune specificată') === condition);
+    const defaultCondition = this.getDefaultConditionLabel();
+    const treatmentsInCondition = this.treatments().filter(t => (t.condition || defaultCondition) === condition);
     const allHealed = treatmentsInCondition.length > 0 && treatmentsInCondition.every(t => t.status === 'healed');
     
     if (allHealed) {
@@ -267,7 +278,7 @@ export class TreatmentsComponent {
     this.editingTreatmentId.set(null);
     this.treatmentForm.set({ 
       ...this.defaultTreatmentForm,
-      condition: condition === 'Fără afecțiune specificată' ? '' : condition
+      condition: this.isDefaultConditionLabel(condition) ? '' : condition
     });
     this.medicineInputMode.set('manual');
     this.formMedicineProducer = '';
@@ -462,14 +473,8 @@ export class TreatmentsComponent {
 
   updateTreatmentStatus(id: string, status: TreatmentStatus) {
     this.treatmentService.updateTreatment(id, { status });
-    const statusLabels: Record<TreatmentStatus, string> = {
-      'active': 'Activ',
-      'completed': 'Finalizat',
-      'paused': 'Pauzat',
-      'cancelled': 'Anulat',
-      'healed': 'Vindecată'
-    };
-    this.toast.success(this.translate.instant('toasts.success.treatmentStatus', { status: statusLabels[status] }));
+    const statusLabel = this.getStatusLabel(status);
+    this.toast.success(this.translate.instant('toasts.success.treatmentStatus', { status: statusLabel }));
   }
 
   markConditionAsHealed(condition: string) {
@@ -486,7 +491,8 @@ export class TreatmentsComponent {
     const condition = this.conditionToHeal();
     if (!condition) return;
 
-    const treatmentsInCondition = this.treatments().filter(t => (t.condition || 'Fără afecțiune specificată') === condition);
+    const defaultCondition = this.getDefaultConditionLabel();
+    const treatmentsInCondition = this.treatments().filter(t => (t.condition || defaultCondition) === condition);
     treatmentsInCondition.forEach(t => {
       this.treatmentService.updateTreatment(t.id, { status: 'healed' });
     });
@@ -495,7 +501,8 @@ export class TreatmentsComponent {
   }
 
   reactivateCondition(condition: string) {
-    const treatmentsInCondition = this.treatments().filter(t => (t.condition || 'Fără afecțiune specificată') === condition);
+    const defaultCondition = this.getDefaultConditionLabel();
+    const treatmentsInCondition = this.treatments().filter(t => (t.condition || defaultCondition) === condition);
     treatmentsInCondition.forEach(t => {
       this.treatmentService.updateTreatment(t.id, { status: 'active' });
     });
@@ -553,7 +560,11 @@ export class TreatmentsComponent {
         // Check if medicine quantity is sufficient
         if (medicine.quantity < dosageNumber) {
           this.toast.error(
-            `❌ Stoc insuficient de "${medicine.name}"! Disponibil: ${medicine.quantity}, Necesar: ${dosageNumber}`,
+            this.translate.instant('toasts.error.insufficientStock', {
+              name: medicine.name,
+              available: medicine.quantity,
+              required: dosageNumber
+            }),
             4000
           );
           // Don't update medicine if quantity is insufficient
@@ -579,31 +590,11 @@ export class TreatmentsComponent {
   }
 
   getFrequencyLabel(frequency: TreatmentFrequency): string {
-    const labels: Record<TreatmentFrequency, string> = {
-      'once': 'O singură dată',
-      'daily': 'Zilnic',
-      'twice-daily': '2x/zi',
-      'three-times-daily': '3x/zi',
-      'four-times-daily': '4x/zi',
-      'every-6h': 'La 6 ore',
-      'every-8h': 'La 8 ore',
-      'every-12h': 'La 12 ore',
-      'weekly': 'Săptămânal',
-      'custom': 'Custom',
-      'as-needed': 'La nevoie'
-    };
-    return labels[frequency];
+    return this.translate.instant(`treatments.frequencyLabels.${frequency}`);
   }
 
   getStatusLabel(status: TreatmentStatus): string {
-    const labels: Record<TreatmentStatus, string> = {
-      'active': 'Activ',
-      'completed': 'Finalizat',
-      'paused': 'Pauzat',
-      'cancelled': 'Anulat',
-      'healed': 'Vindecată'
-    };
-    return labels[status];
+    return this.translate.instant(`treatments.statusLabels.${status}`);
   }
 
   getStatusColor(status: TreatmentStatus): string {
@@ -780,24 +771,29 @@ export class TreatmentsComponent {
 
   // Format time until next dose
   formatTimeUntilDose(nextDoseTime: Date | null): string {
-    if (!nextDoseTime) return '—';
+    if (!nextDoseTime) return this.translate.instant('treatments.time.notScheduled');
 
     const now = this.currentTime();
     const diff = nextDoseTime.getTime() - now.getTime();
 
-    if (diff <= 0) return '🔴 Acum!';
+    if (diff <= 0) return this.translate.instant('treatments.time.now');
 
     const hours = Math.floor(diff / (1000 * 60 * 60));
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
     if (hours > 0) {
-      return `în ${hours}h ${minutes}m`;
+      return this.translate.instant('treatments.time.inHoursMinutes', { hours, minutes });
     } else if (minutes > 0) {
-      return `în ${minutes}m ${seconds}s`;
-    } else {
-      return `în ${seconds}s`;
+      return this.translate.instant('treatments.time.inMinutesSeconds', { minutes, seconds });
     }
+    return this.translate.instant('treatments.time.inSeconds', { seconds });
+  }
+
+  isDoseDue(nextDoseTime: Date | null): boolean {
+    if (!nextDoseTime) return false;
+    const now = this.currentTime();
+    return nextDoseTime.getTime() - now.getTime() <= 0;
   }
 
   getUnitIconSVG(unit: string): SafeHtml {

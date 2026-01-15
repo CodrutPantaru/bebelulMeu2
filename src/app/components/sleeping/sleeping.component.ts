@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal, computed, ViewChildren, QueryList, H
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { SleepService } from '../../services/sleep.service';
 import { ModalService } from '../../services/modal.service';
@@ -30,6 +30,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   private sleepService = inject(SleepService);
   private router = inject(Router);
   modal = inject(ModalService);
+  private translate = inject(TranslateService);
 
   activeChild = computed(() => this.storage.getActiveChild());
   sleepEntries = computed(() => {
@@ -290,22 +291,22 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     const data = this.weeklySummary();
     
     if (period === 'daily') {
-      return data.map(day => new Date(day.date).toLocaleDateString('ro-RO', { weekday: 'short', day: '2-digit' }));
+      return data.map(day => new Date(day.date).toLocaleDateString(this.translate.currentLang || 'ro-RO', { weekday: 'short', day: '2-digit' }));
     } else if (period === 'weekly') {
       return data.map((day: { date: string; totalHours: number }) => {
         const endDate = new Date(day.date);
         const startDate = new Date(endDate);
         startDate.setDate(endDate.getDate() - 6);
-        const start = startDate.toLocaleDateString('ro-RO', { month: 'short', day: '2-digit' });
-        const end = endDate.toLocaleDateString('ro-RO', { month: 'short', day: '2-digit' });
+        const start = startDate.toLocaleDateString(this.translate.currentLang || 'ro-RO', { month: 'short', day: '2-digit' });
+        const end = endDate.toLocaleDateString(this.translate.currentLang || 'ro-RO', { month: 'short', day: '2-digit' });
         return `${start} - ${end}`;
       });
     } else if (period === 'monthly') {
-      return data.map(day => new Date(day.date).toLocaleDateString('ro-RO', { month: 'short' }));
+      return data.map(day => new Date(day.date).toLocaleDateString(this.translate.currentLang || 'ro-RO', { month: 'short' }));
     } else {
       return data.map(day => {
         const ageYears = parseInt(day.date.replace('age-', ''));
-        return ageYears === 0 ? 'An 1' : `An ${ageYears + 1}`;
+        return ageYears === 0 ? this.translate.instant('sleeping.year1') : this.translate.instant('sleeping.yearN', { n: ageYears + 1 });
       });
     }
   });
@@ -318,7 +319,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
 
     return [
       {
-        label: 'Ore dormite',
+        label: this.translate.instant('sleeping.hoursSlept'),
         data: summary.map(day => day.totalHours),
         backgroundColor: 'rgba(59, 130, 246, 0.8)',
         borderColor: 'rgba(59, 130, 246, 1)',
@@ -327,7 +328,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
         hoverBackgroundColor: 'rgba(59, 130, 246, 1)',
       },
       {
-        label: 'Maximum recomandat',
+        label: this.translate.instant('sleeping.maxRecommended'),
         data: summary.map(() => maxHours),
         borderColor: 'rgba(34, 197, 94, 0.6)',
         borderDash: [5, 5],
@@ -337,7 +338,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
         type: 'line'
       },
       {
-        label: 'Minimum recomandat',
+        label: this.translate.instant('sleeping.minRecommended'),
         data: summary.map(() => minHours),
         borderColor: 'rgba(239, 68, 68, 0.6)',
         borderDash: [5, 5],
@@ -507,7 +508,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   getQualityLabel(quality: string): string {
-    return SLEEP_QUALITY_LABELS[quality] || 'Necunoscut';
+    return SLEEP_QUALITY_LABELS[quality] || this.translate.instant('sleeping.unknownQuality');
   }
 
   formatDuration(hours: number): string {
@@ -568,8 +569,8 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
       end.setDate(end.getDate() - offset);
       const start = new Date(end);
       start.setDate(end.getDate() - 6);
-      const startLabel = start.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
-      const endLabel = end.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      const startLabel = start.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' });
+      const endLabel = end.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' });
       return `${startLabel} - ${endLabel}`;
     }
     
@@ -579,8 +580,8 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
       end.setDate(end.getDate() - offset * 7);
       const start = new Date(end);
       start.setDate(end.getDate() - 27);
-      const startLabel = start.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
-      const endLabel = end.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      const startLabel = start.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' });
+      const endLabel = end.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' });
       return `${startLabel} - ${endLabel}`;
     }
     
@@ -590,8 +591,8 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
       current.setMonth(current.getMonth() - offset);
       const startDate = new Date(current.getFullYear(), current.getMonth() - 11, 1);
       const endDate = new Date(current.getFullYear(), current.getMonth() + 1, 0);
-      const startLabel = startDate.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
-      const endLabel = endDate.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
+      const startLabel = startDate.toLocaleDateString(this.translate.currentLang || 'ro-RO', { month: 'short', year: 'numeric' });
+      const endLabel = endDate.toLocaleDateString(this.translate.currentLang || 'ro-RO', { month: 'short', year: 'numeric' });
       return `${startLabel} - ${endLabel}`;
     }
     

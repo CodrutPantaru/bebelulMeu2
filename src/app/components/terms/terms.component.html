@@ -4,13 +4,13 @@
       <div class="flex items-center gap-3">
         <img src="/assets/icons/appHeader.png" alt="Bebelul Meu" class="h-8 w-8 rounded-md shadow-sm" />
         <div>
-          <h1 class="text-sm font-black text-slate-800">Termeni și Condiții</h1>
-          <p class="text-xs text-slate-500">Utilizare serviciu</p>
+          <h1 class="text-sm font-black text-slate-800">{{ 'terms.title' | translate }}</h1>
+          <p class="text-xs text-slate-500">{{ 'terms.subtitle' | translate }}</p>
         </div>
       </div>
       <button type="button" (click)="closeWindow()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100">
         <span class="text-lg">✕</span>
-        <span class="text-sm font-medium">Închide</span>
+        <span class="text-sm font-medium">{{ 'terms.close' | translate }}</span>
       </button>
     </div>
     </header>
@@ -21,196 +21,196 @@
 
     <!-- Last Updated -->
     <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
-      <p class="text-xs font-black uppercase tracking-widest text-blue-600">Ultima actualizare</p>
-      <p class="text-sm text-blue-900">3 ianuarie 2026</p>
+      <p class="text-xs font-black uppercase tracking-widest text-blue-600">{{ 'terms.lastUpdated' | translate }}</p>
+      <p class="text-sm text-blue-900">{{ 'terms.lastUpdatedDate' | translate }}</p>
     </div>
 
     <!-- 1. Acceptare Termeni -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">1. Acceptare Termeni</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.acceptTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed">
-        Prin accesarea și utilizarea acestei aplicații ("Bebelul Meu"), ești de acord cu toți termenii și condițiile expuși. Dacă nu ești de acord cu vreo parte a acestor termeni, nu poți utiliza serviciul.
+        {{ 'terms.acceptText' | translate }}
       </p>
     </div>
 
     <!-- 2. Servicii Oferite -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">2. Descrierea Serviciilor</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.servicesTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed mb-4">
-        Bebelul Meu oferă funcționalități pentru urmărirea dezvoltării și sănătății copiilor, inclusiv:
+        {{ 'terms.servicesIntro' | translate }}
       </p>
       <ul class="space-y-2 text-slate-700">
         <li class="flex gap-3">
           <span>•</span>
-          <span>Urmărire măsurători (înălțime, greutate, circumferință cap)</span>
+          <span>{{ 'terms.servicesMeasurements' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span>•</span>
-          <span>Calendar și tracker de vaccinări</span>
+          <span>{{ 'terms.servicesVaccines' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span>•</span>
-          <span>Urmărire alimentației și introduceri de alimente noi</span>
+          <span>{{ 'terms.servicesFeeding' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span>•</span>
-          <span>Tracker de dentiție și alte funcționalități de sănătate</span>
+          <span>{{ 'terms.servicesTeething' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span>•</span>
-          <span>Sincronizare cu Google Drive</span>
+          <span>{{ 'terms.servicesDriveSync' | translate }}</span>
         </li>
       </ul>
     </div>
 
     <!-- 3. Cont Utilizator -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">3. Responsabilități Cont Utilizator</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.accountTitle' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
           <span class="text-xl">✓</span>
-          <span><strong>Parolă sigură:</strong> Ești responsabil de păstrarea confidențialității parolei</span>
+          <span>{{ 'terms.accountPassword' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">✓</span>
-          <span><strong>Informații exacte:</strong> Trebuie să furnizezi informații corecte la înregistrare</span>
+          <span>{{ 'terms.accountAccuracy' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">✓</span>
-          <span><strong>Activitate contului:</strong> Ești responsabil pentru orice activitate sub contul tău</span>
+          <span>{{ 'terms.accountActivity' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">✓</span>
-          <span><strong>Vârsta:</strong> Trebuie să ai cel puțin 18 ani pentru a utiliza serviciul</span>
+          <span>{{ 'terms.accountAge' | translate }}</span>
         </li>
       </ul>
     </div>
 
     <!-- 4. Utilizare Acceptabilă -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">4. Utilizare Acceptabilă</h2>
-      <p class="text-slate-700 leading-relaxed mb-4">Nu este permis:</p>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.acceptableUseTitle' | translate }}</h2>
+      <p class="text-slate-700 leading-relaxed mb-4">{{ 'terms.acceptableUseIntro' | translate }}</p>
       <ul class="space-y-2 text-slate-700">
         <li class="flex gap-3">
           <span>❌</span>
-          <span>Utilizarea pentru scopuri ilegale sau neautorizate</span>
+          <span>{{ 'terms.acceptableUseIllegal' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span>❌</span>
-          <span>Accesul neautorizat la alte conturi sau sisteme</span>
+          <span>{{ 'terms.acceptableUseUnauthorized' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span>❌</span>
-          <span>Distribuirea malware sau software dăunător</span>
+          <span>{{ 'terms.acceptableUseMalware' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span>❌</span>
-          <span>Utilizarea bot-urilor sau script-urilor automatizate</span>
+          <span>{{ 'terms.acceptableUseBots' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span>❌</span>
-          <span>Hărțuire, abuz verbal sau amenințări</span>
+          <span>{{ 'terms.acceptableUseHarassment' | translate }}</span>
         </li>
       </ul>
     </div>
 
     <!-- 5. Proprietatea Intelectuală -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">5. Proprietatea Intelectuală</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.ipTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed mb-4">
-        Toate conținuturile aplicației, inclusiv logo-uri, text, grafice și software, sunt proprietatea noastră sau a licențiatorilor și protejate de legile privind copyright.
+        {{ 'terms.ipContent' | translate }}
       </p>
       <p class="text-slate-700 leading-relaxed">
-        Datele tale (măsurători, informații despre copilul tău) rămân în întregime proprietatea ta.
+        {{ 'terms.ipDataOwnership' | translate }}
       </p>
     </div>
 
     <!-- 6. Limitări de Responsabilitate -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">6. Limitări de Responsabilitate</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.liabilityTitle' | translate }}</h2>
       <div class="space-y-4 text-slate-700">
         <p>
-          <strong>DISCLAIMER MEDICAL:</strong> Aplicația este un instrument de organizare și urmărire a datelor. NU constituie consiliu medical și nu ar trebui folosită ca înlocuitor al unui medic profesionist. Consultă întotdeauna un medic pentru diagnostic și tratament.
+          <strong>{{ 'terms.medicalDisclaimerLabel' | translate }}</strong> {{ 'terms.medicalDisclaimer' | translate }}
         </p>
         <p>
-          Serviciul este furnizat "ca atare" fără garanții de niciun fel, exprese sau implicite.
+          {{ 'terms.asIs' | translate }}
         </p>
         <p>
-          Nu suntem responsabili pentru:
+          {{ 'terms.notResponsible' | translate }}
         </p>
         <ul class="space-y-2 ml-4">
-          <li>• Pierderi de date sau întreruperi de serviciu</li>
-          <li>• Erori sau inacuratețe în informații</li>
-          <li>• Daune indirecte sau consecutive</li>
-          <li>• Decizii medicale bazate pe datele din aplicație</li>
+          <li>• {{ 'terms.notResponsibleDataLoss' | translate }}</li>
+          <li>• {{ 'terms.notResponsibleErrors' | translate }}</li>
+          <li>• {{ 'terms.notResponsibleDamages' | translate }}</li>
+          <li>• {{ 'terms.notResponsibleMedical' | translate }}</li>
         </ul>
       </div>
     </div>
 
     <!-- 7. Plăți și Abonamente -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">7. Plăți și Abonamente PRO</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.paymentsTitle' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
           <span class="text-xl">💳</span>
-          <span>Plățile sunt procesate prin Stripe</span>
+          <span>{{ 'terms.paymentsStripe' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">🔄</span>
-          <span>Abonamentele se reînnoiesc automat la fiecare ciclu</span>
+          <span>{{ 'terms.paymentsRenewal' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">❌</span>
-          <span>Poți anula oricând din Setări</span>
+          <span>{{ 'terms.paymentsCancel' | translate }}</span>
         </li>
         <li class="flex gap-3">
           <span class="text-xl">📧</span>
-          <span>Primești confirmare prin email pentru orice tranzacție</span>
+          <span>{{ 'terms.paymentsEmail' | translate }}</span>
         </li>
       </ul>
     </div>
 
     <!-- 8. Drepturi de Rescindare -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">8. Drepturi de Rescindare</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.terminationTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed mb-4">
-        Putem rescinde sau suspenda accesul tău la serviciu fără notificare prealabilă dacă:
+        {{ 'terms.terminationIntro' | translate }}
       </p>
       <ul class="space-y-2 text-slate-700">
-        <li>• Încalci acești termeni</li>
-        <li>• Utilizezi serviciul în mod ilegal sau neautorizat</li>
-        <li>• Comportament dăunător sau abuziv</li>
-        <li>• Non-plată a abonamentului</li>
+        <li>• {{ 'terms.terminationBreach' | translate }}</li>
+        <li>• {{ 'terms.terminationIllegal' | translate }}</li>
+        <li>• {{ 'terms.terminationAbuse' | translate }}</li>
+        <li>• {{ 'terms.terminationNonPayment' | translate }}</li>
       </ul>
     </div>
 
     <!-- 9. Modificări Termeni -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">9. Modificări Termeni și Servicii</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.changesTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed">
-        Ne rezervăm dreptul de a modifica acești termeni oricând. Modificările semnificative vor fi comunicate prin email. Utilizarea continuă a serviciului după modificări constituie acceptarea noilor termeni.
+        {{ 'terms.changesText' | translate }}
       </p>
     </div>
 
     <!-- 10. Legea Aplicabilă -->
     <div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-6">
-      <h2 class="text-2xl font-black text-amber-900 mb-4">10. Legea Aplicabilă și Jurisdicție</h2>
+      <h2 class="text-2xl font-black text-amber-900 mb-4">{{ 'terms.governingLawTitle' | translate }}</h2>
       <p class="text-amber-900 leading-relaxed mb-4">
-        Acești termeni sunt reglementați de legile României și vor fi interpretați în conformitate cu acestea.
+        {{ 'terms.governingLawText1' | translate }}
       </p>
       <p class="text-amber-900 leading-relaxed">
-        Orice dispută va fi rezolvată prin mijloace amiabile sau prin instanțele competente din România.
+        {{ 'terms.governingLawText2' | translate }}
       </p>
     </div>
 
     <!-- Contact -->
     <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">Contact</h2>
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.contactTitle' | translate }}</h2>
       <p class="text-slate-700 mb-4">
-        Dacă ai întrebări despre acești termeni:
+        {{ 'terms.contactQuestion' | translate }}
       </p>
       <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
-        <p class="text-sm text-slate-600">📧 Email: bebelulmeu.ro@gmail.com</p>
+        <p class="text-sm text-slate-600">📧 {{ 'terms.contactEmail' | translate }}</p>
       </div>
     </div>
 

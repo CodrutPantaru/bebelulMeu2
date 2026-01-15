@@ -20,7 +20,6 @@ import { ConfigComponent } from './components/config/config.component';
 import { DataBackupComponent } from './components/data-backup/data-backup.component';
 import { PrivacyComponent } from './components/privacy/privacy.component';
 import { TermsComponent } from './components/terms/terms.component';
-import { ExportPdfComponent } from './components/export-pdf/export-pdf.component';
 import { ChangelogComponent } from './components/changelog/changelog.component';
 import { ResourcesComponent } from './components/resources/resources.component';
 import { ArticleDetailComponent } from './components/article-detail/article-detail.component';
@@ -43,7 +42,6 @@ export const routes: Routes = [
   { path: 'changelog', component: ChangelogComponent },
   { path: 'resources', component: ResourcesComponent }, // Resources & Articles (SEO)
   { path: 'resources/:slug', component: ArticleDetailComponent }, // Article detail
-  { path: 'export-pdf', component: ExportPdfComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'monthly-reports', component: MonthlyReportsComponent, canActivate: [authGuard, proGuard] }, // Pro - Monthly reports with WHO percentiles
   { path: 'diaper-history', component: DiaperHistoryComponent }, // Free - Diaper change history with charts
   { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline

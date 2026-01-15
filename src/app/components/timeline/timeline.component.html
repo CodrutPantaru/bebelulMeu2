@@ -65,7 +65,7 @@
               } @else {
                 <div class="text-center">
                   <div class="text-slate-600 text-sm font-black">{{ item.ageInMonths }}</div>
-                  <div class="text-[8px] text-slate-400 font-bold -mt-0.5">luni</div>
+                  <div class="text-[8px] text-slate-400 font-bold -mt-0.5">{{ 'timeline.months' | translate }}</div>
                 </div>
               }
             </div>
@@ -103,7 +103,7 @@
               <div class="flex justify-center items-start mb-3 gap-2">
                 @if (item.isOptional) {
                   <span class="text-[9px] font-black px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 shadow-sm">
-                    ⭐ OPȚIONAL
+                    ⭐ {{ 'timeline.optional' | translate }}
                   </span>
                 }
                 <span [class]="'text-[11px] font-black px-3 py-1.5 rounded-xl border shadow-sm ' + 
@@ -124,7 +124,7 @@
                             (item.isDone ? 'text-green-600 bg-green-50' : 
                              item.isUpcoming ? 'text-white bg-gradient-to-r from-orange-600 to-red-600 shadow-orange-300' : 
                              'text-slate-400 bg-slate-50')">
-                {{ item.isDone ? '✓ EFECTUAT' : item.isUpcoming ? '⚡ URGENT' : '⏳ PROGRAMEAZĂ' }}
+                {{ item.isDone ? ('timeline.statusDone' | translate) : item.isUpcoming ? ('timeline.statusUrgent' | translate) : ('timeline.statusSchedule' | translate) }}
               </span>
               <button (click)="toggleDone(item.id, $event)"
                       [class]="'w-12 h-12 rounded-2xl border-3 flex items-center justify-center transition-all active:scale-90 shadow-md ' + 
@@ -144,7 +144,7 @@
             <span class="text-5xl">✨</span>
           </div>
           <p class="text-slate-600 font-bold text-lg">{{ 'timeline.noVaccines' | translate }}</p>
-          <p class="text-slate-400 text-sm mt-2">Încearcă alt filtru</p>
+          <p class="text-slate-400 text-sm mt-2">{{ 'timeline.tryAnotherFilter' | translate }}</p>
         </div>
       }
     </div>
@@ -172,23 +172,23 @@
         <div class="space-y-6">
           <div class="grid grid-cols-2 gap-4">
             <div class="bg-slate-50 p-4 rounded-3xl">
-              <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">📍 Locație</span>
+              <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">📍 {{ 'timeline.locationLabel' | translate }}</span>
               <p class="text-slate-700 text-xs font-bold">{{ v.location }}</p>
             </div>
             <div class="bg-slate-50 p-4 rounded-3xl">
-              <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">💉 Tip</span>
+              <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">💉 {{ 'timeline.typeLabel' | translate }}</span>
               <p class="text-slate-700 text-xs font-bold">{{ v.administration.split(' ')[0] }}</p>
             </div>
           </div>
 
           <div class="bg-blue-50/40 p-5 rounded-[2rem] border border-blue-50">
-            <p class="text-[9px] text-blue-400 font-black uppercase tracking-widest mb-2 px-1">Procedură de administrare</p>
+            <p class="text-[9px] text-blue-400 font-black uppercase tracking-widest mb-2 px-1">{{ 'timeline.procedureLabel' | translate }}</p>
             <p class="text-slate-700 text-xs leading-relaxed font-medium italic">"{{ v.administration }}"</p>
           </div>
 
           <div>
             <div class="flex justify-between items-end mb-3 px-1">
-              <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Disconfort estimat</span>
+              <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">{{ 'timeline.discomfort' | translate }}</span>
               <span class="text-sm font-black text-slate-800">{{ v.painLevel }}/10</span>
             </div>
             <div class="flex gap-1.5 h-2.5">
@@ -201,7 +201,7 @@
           </div>
 
           <div>
-            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-3 px-1">Reacții posibile</span>
+            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-3 px-1">{{ 'timeline.reactions' | translate }}</span>
             <div class="flex flex-wrap gap-2">
               @for (effect of v.sideEffects; track effect) {
                 <span class="px-4 py-2 bg-red-50 text-red-600 text-[10px] font-black rounded-2xl border border-red-100/30 shadow-sm shadow-red-50">
@@ -214,7 +214,7 @@
 
         <button (click)="selectedVaccine.set(null)" 
                 class="w-full mt-10 py-5 bg-slate-900 text-white rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-slate-200 active:scale-95 transition-all">
-          Am Înțeles
+          {{ 'timeline.gotIt' | translate }}
         </button>
       </div>
     </div>
@@ -223,27 +223,27 @@
   <!-- Add Vaccine Modal -->
   @if (modal.modalState().addVaccine) {
     <app-modal-layout
-      title="Vaccin Opțional"
+      [title]="'timeline.addOptionalTitle' | translate"
       [icon]="'💉'"
       [theme]="'purple'"
-      [closeLabel]="'Închide'"
-      [saveLabel]="'Salvează'"
+      [closeLabel]="'timeline.close' | translate"
+      [saveLabel]="'timeline.save' | translate"
       [isSaveDisabled]="!isVaccineFormValid()"
       (save)="addOptionalVaccine()"
       (close)="modal.toggleAddVaccine()">
       
       <div content class="space-y-5">
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume vaccin <span class="text-red-600">*</span></label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'timeline.vaccineNameLabel' | translate }} <span class="text-red-600">*</span></label>
           <input 
             [(ngModel)]="newVaccineName"
             type="text" 
-            placeholder="Ex: Rotavirus, Varicelă"
+            [placeholder]="'timeline.vaccineNamePlaceholder' | translate"
             class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
         </div>
 
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Data programării <span class="text-red-600">*</span></label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'timeline.dateLabel' | translate }} <span class="text-red-600">*</span></label>
           <input 
             [(ngModel)]="newVaccineDate"
             type="date" 
@@ -252,23 +252,23 @@
         </div>
 
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Protejează împotriva (opțional)</label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'timeline.diseasesLabel' | translate }}</label>
           <input 
             [(ngModel)]="newVaccineDiseases"
             type="text" 
-            placeholder="Ex: Gastroenterită"
+            [placeholder]="'timeline.diseasesPlaceholder' | translate"
             class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
         </div>
 
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Locație</label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'timeline.locationLabel' | translate }}</label>
           <select 
             [(ngModel)]="newVaccineLocation"
             class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
-            <option value="Medic familie">Medic familie</option>
-            <option value="Clinică privată">Clinică privată</option>
-            <option value="Spital">Spital</option>
-            <option value="Cabinet pediatrie">Cabinet pediatrie</option>
+            <option [value]="'Medic familie'">{{ 'timeline.location.familyDoctor' | translate }}</option>
+            <option [value]="'Clinică privată'">{{ 'timeline.location.privateClinic' | translate }}</option>
+            <option [value]="'Spital'">{{ 'timeline.location.hospital' | translate }}</option>
+            <option [value]="'Cabinet pediatrie'">{{ 'timeline.location.pediatricsOffice' | translate }}</option>
           </select>
         </div>
       </div>
@@ -287,19 +287,19 @@
           <span class="text-4xl">🔔</span>
         </div>
 
-        <h3 class="text-xl font-black text-slate-800 text-center mb-3">Adaugă în Calendar?</h3>
+        <h3 class="text-xl font-black text-slate-800 text-center mb-3">{{ 'timeline.calendarQuestion' | translate }}</h3>
         <p class="text-sm text-slate-500 text-center mb-8 leading-relaxed">
-          Vei fi redirecționat către Google Calendar pentru a programa această vaccinare.
+          {{ 'timeline.calendarInfo' | translate }}
         </p>
 
         <div class="flex gap-3">
           <button (click)="showCalendarConfirm.set(false)" 
                   class="flex-1 py-3 bg-slate-100 text-slate-700 rounded-2xl font-bold text-sm active:scale-95 transition-all">
-            Anulează
+            {{ 'timeline.cancel' | translate }}
           </button>
           <button (click)="confirmCalendarReminder()" 
                   class="flex-1 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-200 active:scale-95 transition-all">
-            Continuă
+            {{ 'timeline.continue' | translate }}
           </button>
         </div>
       </div>
@@ -318,19 +318,19 @@
           <span class="text-4xl">🗑️</span>
         </div>
 
-        <h3 class="text-xl font-black text-slate-800 text-center mb-3">Ștergi vaccinul?</h3>
+        <h3 class="text-xl font-black text-slate-800 text-center mb-3">{{ 'timeline.deleteQuestion' | translate }}</h3>
         <p class="text-sm text-slate-500 text-center mb-8 leading-relaxed">
-          Această acțiune nu poate fi anulată. Vaccinul opțional va fi șters definitiv.
+          {{ 'timeline.deleteWarning' | translate }}
         </p>
 
         <div class="flex gap-3">
           <button (click)="showDeleteConfirm.set(false)" 
                   class="flex-1 py-3 bg-slate-100 text-slate-700 rounded-2xl font-bold text-sm active:scale-95 transition-all">
-            Anulează
+            {{ 'timeline.cancel' | translate }}
           </button>
           <button (click)="confirmDeleteVaccine()" 
                   class="flex-1 py-3 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-red-200 active:scale-95 transition-all">
-            Șterge
+            {{ 'timeline.delete' | translate }}
           </button>
         </div>
       </div>
@@ -340,8 +340,8 @@
   <!-- Page Footer -->
   <app-page-footer 
     backRoute="/" 
-    backLabel="Înapoi" 
-    addLabel="Vaccinări" 
+    [backLabel]="'timeline.back' | translate" 
+    [addLabel]="'timeline.add' | translate" 
     buttonColor="purple"
     [hidden]="modal.modalState().addVaccine || selectedVaccine()"
     (add)="modal.toggleAddVaccine()">

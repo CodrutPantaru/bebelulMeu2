@@ -4,7 +4,7 @@
     <button (click)="onBack()"
             class="flex flex-col items-center justify-center gap-0.5 px-3 md:px-4 py-2 bg-gradient-to-r from-slate-100 to-slate-200 hover:from-slate-200 hover:to-slate-300 text-slate-700 rounded-xl font-black shadow-lg shadow-slate-200/50 transition-all active:scale-95 uppercase tracking-wide">
       <span class="text-base">←</span>
-      <span class="text-[8px] md:text-[9px]">{{ backLabel }}</span>
+      <span class="text-[8px] md:text-[9px]">{{ backLabel | translate }}</span>
     </button>
 
     <!-- Add Button -->
@@ -24,7 +24,7 @@
       <ng-template #loadingIcon>
         <span class="text-lg">⏳</span>
       </ng-template>
-      <span class="text-[10px] md:text-xs">{{ isLoading ? ('common.adding' | translate) : addLabel }}</span>
+      <span class="text-[10px] md:text-xs">{{ isLoading ? ('common.adding' | translate) : (addLabel | translate) }}</span>
     </button>
   </div>
 </footer>

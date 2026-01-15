@@ -12,6 +12,7 @@ import { FeedingEntry } from '../models/feeding.model';
 import { Treatment, TreatmentDose } from '../models/treatment.model';
 import { Diaper } from '../models/diaper.model';
 import { UserScopedStorageService } from './user-scoped-storage.service';
+import { TranslateService } from '@ngx-translate/core';
 
 export interface ExportData {
   child: any;
@@ -61,6 +62,7 @@ export class ExportService {
   private treatmentService = inject(TreatmentService);
   private diaperService = inject(DiaperService);
   private scopedStorage = inject(UserScopedStorageService);
+  private translate = inject(TranslateService);
 
   /**
    * Get export data for a child in date range
@@ -297,7 +299,7 @@ export class ExportService {
    */
   formatDate(date: Date | string): string {
     const d = typeof date === 'string' ? new Date(date) : date;
-    return d.toLocaleDateString('ro-RO', { 
+    return d.toLocaleDateString(this.translate.currentLang ||'ro-RO', { 
       year: 'numeric', 
       month: 'long', 
       day: 'numeric' 
@@ -309,7 +311,7 @@ export class ExportService {
    */
   formatTime(date: Date | string): string {
     const d = typeof date === 'string' ? new Date(date) : date;
-    return d.toLocaleTimeString('ro-RO', { 
+    return d.toLocaleTimeString(this.translate.currentLang ||'ro-RO', { 
       hour: '2-digit', 
       minute: '2-digit' 
     });

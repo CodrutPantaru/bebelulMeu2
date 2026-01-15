@@ -89,7 +89,7 @@ export class MedsComponent implements OnInit {
       case 'doze':
         return 'Ex: 1, 2';
       default:
-        return 'Introducere doza';
+        return this.translate.instant('meds.enterDose');
     }
   });
 
@@ -179,7 +179,11 @@ export class MedsComponent implements OnInit {
     
     if (activeTreatments.length > 0) {
       this.toast.error(
-        `❌ Nu poți șterge "${medicine.name}" - este folosit în ${activeTreatments.length} tratament${activeTreatments.length > 1 ? 'e' : ''}!`,
+        this.translate.instant('meds.cannotDeleteInUse', { 
+          name: medicine.name, 
+          count: activeTreatments.length,
+          plural: activeTreatments.length > 1 ? this.translate.instant('meds.treatments') : this.translate.instant('meds.treatment')
+        }),
         4000
       );
       return;
@@ -197,14 +201,14 @@ export class MedsComponent implements OnInit {
   }
 
   getChildName(childId: string | undefined | null): string {
-    if (!childId) return 'Copil necunoscut';
-    return this.storage.getChild(childId)?.name || 'Copil necunoscut';
+    if (!childId) return this.translate.instant('meds.unknownChild');
+    return this.storage.getChild(childId)?.name || this.translate.instant('meds.unknownChild');
   }
 
   statusLabel(m: Medicine) {
-    if (m.status === 'discarded') return 'Aruncat';
-    if (m.status === 'expired') return 'Expirat';
-    return 'Activ';
+    if (m.status === 'discarded') return this.translate.instant('meds.status.discarded');
+    if (m.status === 'expired') return this.translate.instant('meds.status.expired');
+    return this.translate.instant('meds.status.active');
   }
 
   badgeClass(days: number, status: string) {
@@ -216,11 +220,11 @@ export class MedsComponent implements OnInit {
   }
 
   badgeText(days: number, status: string) {
-    if (status === 'discarded') return 'Aruncat';
-    if (status === 'expired' || days < 0) return 'Expirat';
-    if (days === 0) return 'Expiră azi';
-    if (days === 1) return 'Expiră mâine';
-    return `În ${days} zile`;
+    if (status === 'discarded') return this.translate.instant('meds.status.discarded');
+    if (status === 'expired' || days < 0) return this.translate.instant('meds.status.expired');
+    if (days === 0) return this.translate.instant('meds.expiresTo day');
+    if (days === 1) return this.translate.instant('meds.expiresTomorrow');
+    return this.translate.instant('meds.expiresInDays', { days });
   }
 
   getCardStatus(med: Medicine & { expiresIn: number }): 'critical' | 'low' | 'ok' {

@@ -7,11 +7,12 @@ import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { MonthlyReportsService, MonthlySummary } from '../../services/monthly-reports.service';
 import { StorageService } from '../../services/storage.service';
 import { ToastService, ToastMessage } from '../../services/toast.service';
+import { TranslateService, TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-monthly-reports',
   standalone: true,
-  imports: [CommonModule, FormsModule, Header, PageFooterComponent],
+  imports: [CommonModule, FormsModule, Header, PageFooterComponent, TranslateModule],
   templateUrl: './monthly-reports.component.html',
   styleUrls: ['./monthly-reports.component.css']
 })
@@ -21,6 +22,7 @@ export class MonthlyReportsComponent implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private toastService = inject(ToastService);
+  private translate = inject(TranslateService);
 
   currentMonth = signal<number>(new Date().getMonth() + 1);
   currentYear = signal<number>(new Date().getFullYear());
@@ -46,18 +48,20 @@ export class MonthlyReportsComponent implements OnInit {
   }
   
   monthName = computed(() => {
-    const monthsRO = [
-      'Ianuarie', 'Februarie', 'Martie', 'Aprilie', 'Mai', 'Iunie',
-      'Iulie', 'August', 'Septembrie', 'Octombrie', 'Noiembrie', 'Decembrie'
+    const monthKeys = [
+      'monthlyReports.months.january', 'monthlyReports.months.february', 'monthlyReports.months.march',
+      'monthlyReports.months.april', 'monthlyReports.months.may', 'monthlyReports.months.june',
+      'monthlyReports.months.july', 'monthlyReports.months.august', 'monthlyReports.months.september',
+      'monthlyReports.months.october', 'monthlyReports.months.november', 'monthlyReports.months.december'
     ];
-    return monthsRO[this.currentMonth() - 1];
+    return this.translate.instant(monthKeys[this.currentMonth() - 1]);
   });
 
   ngOnInit(): void {
     const children = this.storage.children();
 
     if (children.length === 0) {
-      this.error.set('Nu sunt copii salvați. Adaugă un copil pentru a vedea rapoartele lunare.');
+      this.error.set(this.translate.instant('monthlyReports.errors.noChildren'));
       return;
     }
 
@@ -74,7 +78,7 @@ export class MonthlyReportsComponent implements OnInit {
         this.selectedChildId.set(childId);
         this.loadMonthlySummary();
       } else {
-        this.error.set('Selectează un copil.');
+        this.error.set(this.translate.instant('monthlyReports.errors.selectChild'));
       }
     });
   }
@@ -82,7 +86,7 @@ export class MonthlyReportsComponent implements OnInit {
   loadMonthlySummary(): void {
     const childId = this.selectedChildId();
     if (!childId) {
-      this.error.set('Selectează un copil.');
+      this.error.set(this.translate.instant('monthlyReports.errors.selectChild'));
       return;
     }
 
@@ -97,7 +101,7 @@ export class MonthlyReportsComponent implements OnInit {
       );
       this.monthlySummary.set(summary);
     } catch (err: any) {
-      this.error.set(err.message || 'Eroare la încărcarea raportului.');
+      this.error.set(err.message || this.translate.instant('monthlyReports.errors.loadError'));
     } finally {
       this.isLoading.set(false);
     }
@@ -116,7 +120,7 @@ export class MonthlyReportsComponent implements OnInit {
     if (birth) {
       const beforeBirth = year < birth.year || (year === birth.year && month < birth.month);
       if (beforeBirth) {
-        this.toastService.show('Nu există date înainte de luna nașterii.', 'info');
+        this.toastService.show(this.translate.instant('monthlyReports.errors.noDataBeforeBirth'), 'info');
         return;
       }
     }
@@ -182,9 +186,9 @@ export class MonthlyReportsComponent implements OnInit {
         printWindow.print();
       }
 
-      this.toastService.show('✅ Raport exportat cu succes!', 'success');
+      this.toastService.show(this.translate.instant('monthlyReports.exportSuccess'), 'success');
     } catch (err) {
-      this.toastService.show('❌ Eroare la export', 'error');
+      this.toastService.show(this.translate.instant('monthlyReports.exportError'), 'error');
     }
   }
 
@@ -220,12 +224,12 @@ ${summary.monthName} ${summary.year}
       }).catch(() => {
         // Fallback to copy to clipboard
         navigator.clipboard.writeText(text);
-        this.toastService.show('✅ Raport copiat în clipboard!', 'success');
+        this.toastService.show(this.translate.instant('monthlyReports.copiedToClipboard'), 'success');
       });
     } else {
       // Fallback to copy to clipboard
       navigator.clipboard.writeText(text);
-      this.toastService.show('✅ Raport copiat în clipboard!', 'success');
+      this.toastService.show(this.translate.instant('monthlyReports.copiedToClipboard'), 'success');
     }
   }
 
@@ -361,7 +365,7 @@ ${summary.monthName} ${summary.year}
   </div>
 
   <div class="footer">
-    <p>Raport generat de Bebelul Meu pe ${new Date().toLocaleDateString('ro-RO')}</p>
+    <p>${this.translate.instant('monthlyReports.pdf.generatedBy', { date: new Date().toLocaleDateString(this.translate.currentLang || 'ro-RO') })}</p>
   </div>
 </body>
 </html>

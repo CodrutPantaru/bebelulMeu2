@@ -1,7 +1,7 @@
 import { Component, inject, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ArticleService } from '../../services/article.service';
 import { SeoService } from '../../services/seo.service';
 import { Header } from '../header/header';
@@ -19,6 +19,7 @@ export class ResourcesComponent {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private seo = inject(SeoService);
+  private translate = inject(TranslateService);
 
   searchQuery = signal('');
   selectedCategory = signal<string | null>(null);
@@ -44,10 +45,10 @@ export class ResourcesComponent {
 
   constructor() {
     this.seo.updateMetaTags({
-      title: 'Resurse & Articole - Bebelul Meu',
-      description: 'Ghiduri complete pentru părinți: vaccinări, diversificare, somn, dezvoltare bebeluș. Articole scrise de medici pediatri și specialiști în nutriție.',
-      keywords: 'articole bebeluș, ghid părinți, vaccinări copii, diversificare, somn bebeluș, dezvoltare copil, hrănire bebeluș, măsurători copii',
-      author: 'Echipa Bebelul Meu',
+      title: this.translate.instant('resources.seo.title'),
+      description: this.translate.instant('resources.seo.description'),
+      keywords: this.translate.instant('resources.seo.keywords'),
+      author: this.translate.instant('resources.seo.author'),
       type: 'website'
     });
 
@@ -80,13 +81,13 @@ export class ResourcesComponent {
 
   getPremiumBadgeText(premiumFeature: string): string {
     const features: Record<string, string> = {
-      'measurements': 'Măsurători Pro',
-      'diversificare': 'Diversificare Pro',
-      'feeding': 'Hrănire Pro',
-      'teething': 'Dințișori Pro',
-      'development': 'Dezvoltare Pro',
-      'treatments': 'Tratamente Pro'
+      'measurements': this.translate.instant('resources.premiumFeatures.measurements'),
+      'diversificare': this.translate.instant('resources.premiumFeatures.diversificare'),
+      'feeding': this.translate.instant('resources.premiumFeatures.feeding'),
+      'teething': this.translate.instant('resources.premiumFeatures.teething'),
+      'development': this.translate.instant('resources.premiumFeatures.development'),
+      'treatments': this.translate.instant('resources.premiumFeatures.treatments')
     };
-    return features[premiumFeature] || 'Pro Feature';
+    return features[premiumFeature] || this.translate.instant('resources.premiumFeatures.default');
   }
 }

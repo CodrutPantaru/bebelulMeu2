@@ -45,39 +45,54 @@
     "stock": "Stock",
     "day": "day",
     "new": "New",
-    "currency": "lei"
+    "currency": "USD",
+    "errorOccurred": "An error occurred."
+  },
+  "toolButton": {
+    "vaccines": "Vaccines",
+    "measurements": "Measurements",
+    "feeding": "Feeding",
+    "diversification": "Diversification",
+    "teething": "Teething",
+    "sleep": "Sleep",
+    "treatments": "Treatments",
+    "development": "Development",
+    "reports": "Reports",
+    "diaperHistory": "Diaper History",
+    "deleteChild": "Delete profile"
   },
   "auth": {
-    "login": "Sign In",
-    "register": "New Account",
-    "secureAccess": "Access your data securely",
+    "login": "Login",
+    "register": "New account",
+    "secureAccess": "Securely access your data",
     "email": "Email address",
     "password": "Password",
-    "forgotPassword": "Forgot your password?",
-    "acceptTerms": "Accept",
+    "forgotPassword": "Forgot password?",
+    "acceptTerms": "I accept",
     "and": "and",
     "noAccount": "Don't have an account? Register here.",
-    "hasAccount": "Already have an account? Log in.",
+    "hasAccount": "Already have an account? Login.",
     "continueAsGuest": "Continue as guest",
     "guestNote": "You can use basic features as a visitor",
     "email_placeholder": "name@example.com",
     "password_placeholder": "Min. 12 characters (A, a, 1)",
-    "invalid_credentials": "Incorrect email or password. If you recently created an account, check if you confirmed it via email.",
+    "email_required": "Please enter your email address.",
+    "invalid_credentials": "Incorrect email or password. If you recently created an account, please check your email for confirmation.",
     "network_error": "Connection error. Please check your internet.",
-    "auth_error": "An authentication error occurred.",
-    "create_account_success": "Account created successfully! Check your email for confirmation before logging in.",
-    "forgot_password_title": "Password Recovery",
+    "auth_error": "An error occurred during authentication.",
+    "create_account_success": "Account successfully created! Check your email to confirm before logging in.",
+    "forgot_password_title": "Password recovery",
     "forgot_password_description": "We will send you an email with reset instructions.",
     "forgot_password_sent": "Email sent! Please check your inbox.",
     "forgot_password_error": "Could not send reset email.",
     "forgot_password_check": "Follow the link in the email to set a new password.",
     "forgot_password_spam": "If you can't find the email, check your Spam folder.",
     "sendResetEmail": "Send reset link",
-    "toLogin": "back to login",
+    "toLogin": "Back to login",
     "resetPassword": "Set new password",
     "confirmPasswordPlaceholder": "Repeat new password",
     "reset_password_use_new": "You can now log in using your new password.",
-    "reset_password_title": "Reset Password",
+    "reset_password_title": "Reset password",
     "reset_password_description": "Enter a new password for your account.",
     "new_password": "New password",
     "password_requirements": "Minimum 12 characters",
@@ -89,8 +104,21 @@
     "password_missing_uppercase": "Add at least one uppercase letter.",
     "password_missing_lowercase": "Add at least one lowercase letter.",
     "password_missing_digit": "Add at least one digit.",
-    "reset_password_success": "Password has been reset!",
-    "backToLogin": "Back to login"
+    "reset_password_success": "Password successfully reset!",
+    "passwordMinLength": "Password must be at least 12 characters long.",
+    "passwordMustHaveLowercase": "Password must contain lowercase letters (a-z).",
+    "passwordMustHaveUppercase": "Password must contain uppercase letters (A-Z).",
+    "passwordMustHaveDigit": "Password must contain digits (0-9).",
+    "enterNewPassword": "Please enter your new password.",
+    "passwordResetSuccess": "Password reset successfully!",
+    "resetLinkExpired": "Reset link has expired. Please request a new reset.",
+    "resetPasswordError": "An error occurred while resetting the password.",
+    "backToLogin": "Back to login",
+    "errors": {
+      "emailAlreadyRegistered": "Email already registered. Please login or recover your password.",
+      "authRequiredForTrial": "You must be logged in to activate the trial.",
+      "couldNotStartTrial": "Could not start the trial period."
+    }
   },
   "menu": {
     "upgradeToPro": "Upgrade to PRO",
@@ -102,75 +130,552 @@
     "usefulNumbers": "Useful numbers",
     "backupGoogleDrive": "Google Drive Backup",
     "generateTestData": "Generate demo data",
-    "clearTestData": "Delete demo data"
+    "clearTestData": "Clear demo data"
   },
   "badge": {
     "pro": "⭐ PRO",
     "trial": "🎁 TRIAL",
     "free": "🌟 FREE"
   },
-  "treatments": {
-    "title": "Treatments",
-    "noTreatments": "No active treatments",
-    "addFirst": "Add the first treatment for",
-    "newTreatment": "New treatment",
-    "editTreatment": "Edit treatment",
-    "deleteTreatment": "Delete treatment?",
-    "deleteMessage": "This action will delete the treatment and all dose history.",
-    "addTreatment": "Add treatment",
-    "newMedicineDetails": "Medication details",
-    "withoutStockConsumption": "Do not decrease from stock",
-    "stockNote": "If unchecked, the dose will be saved without affecting available stock."
-  },
-  "development": {
-    "title": "Development",
-    "selectAgeRange": "Choose age range",
-    "noNotesAdded": "No notes added yet...",
-    "addPersonalNotes": "Add your observations here..."
-  },
   "diapers": {
     "title": "Diapers",
-    "noDiapers": "You haven't added any diaper changes",
-    "noBatches": "No diaper packs defined.",
+    "subtitle": "Stock and recommendations",
+    "noDiapers": "No diaper changes added",
+    "noBatches": "No diaper batches defined.",
     "noChildrenAvailable": "You must first add a child profile.",
-    "runningOut": "Stock exhausted! You are out of diapers.",
-    "noActiveChild": "No child selected."
+    "runningOut": "Out of stock! You have no more diapers.",
+    "noActiveChild": "No child selected.",
+    "emptyHint": "Tap the button at the bottom right to add your first diapers",
+    "addButton": "Diapers",
+    "list": {
+      "stockRemaining": "Diapers left",
+      "usedBy": "Used by",
+      "children": "children",
+      "dailyConsumption": "Daily usage",
+      "daysLeft": "Days left",
+      "lastUpdate": "Last update",
+      "size": "Diaper size",
+      "notes": "Notes",
+      "buy": "Buy"
+    },
+    "delete": {
+      "title": "Confirm deletion",
+      "message": "Are you sure you want to delete this diaper lot?",
+      "warningTitle": "Warning",
+      "warningBody": "This action cannot be undone. All data for this lot will be permanently deleted."
+    },
+    "assign": {
+      "title": "Assign diapers to children",
+      "description": "Select the children who use this diaper lot."
+    },
+    "form": {
+      "size": "Size",
+      "brand": "Brand",
+      "stockCount": "Number of diapers",
+      "stockPlaceholder": "Ex: 120",
+      "avgDailyUsage": "Daily average (diapers/day)",
+      "avgDailyPlaceholder": "Ex: 8",
+      "notes": "Notes (optional)",
+      "notesPlaceholder": "Ex: purchase location, preferences"
+    },
+    "modal": {
+      "addTitle": "Add Diapers",
+      "editTitle": "Edit Diapers"
+    },
+    "usage": {
+      "daily": "{{value}}/day",
+      "real": "{{value}}/day (real)"
+    },
+    "statusBadge": {
+      "critical": "⚠️ Urgent!",
+      "low": "📉 Low",
+      "ok": "✓ OK"
+    }
+  },
+  "diaperHistory": {
+    "title": "Diaper History",
+    "subtitle": "Charts and statistics",
+    "periods": {
+      "daily": "7 Days",
+      "weekly": "4 Weeks",
+      "monthly": "Monthly",
+      "weekLabel": "W{{index}}",
+      "tooltip": "{{label}}: {{value}}"
+    },
+    "stats": {
+      "total": "Total",
+      "wet": "💧 Wet",
+      "poop": "💩 Poop",
+      "dry": "✨ Dry",
+      "averagePerDay": "Avg/Day"
+    },
+    "chart": {
+      "title": "📊 Chart",
+      "expand": "🔍 Expand",
+      "fullTitle": "Diaper Chart - {{period}}"
+    },
+    "history": {
+      "title": "📜 Last 20 changes",
+      "emptyTitle": "No changes recorded",
+      "emptySubtitle": "Diaper changes will appear here."
+    },
+    "changeTypes": {
+      "wet": "Wet",
+      "poop": "Poop",
+      "dry": "Dry"
+    },
+    "stock": {
+      "consumed": "📦 Consumed from stock",
+      "availableStock": "Available stock: {{count}} diapers",
+      "stock": "Stock: {{count}} diapers",
+      "selectedLabel": "Subtract from stock",
+      "selectedDescriptionOn": "Stock will decrease by 1",
+      "selectedDescriptionOff": "Does not affect stock",
+      "noBatchesTitle": "No diaper lots available.",
+      "noBatchesSubtitle": "Create a new lot in the Diapers section."
+    },
+    "actions": {
+      "edit": "✏️ Edit",
+      "delete": "Delete"
+    },
+    "modals": {
+      "editTitle": "Edit change",
+      "typeLabel": "Diaper type",
+      "notesLabel": "Notes",
+      "notesPlaceholder": "Ex: normal",
+      "notesHint": "Default: \"normal\".",
+      "diaperLot": "📦 Diaper lot",
+      "deleteTitle": "Confirm deletion",
+      "deleteMessage": "Are you sure you want to delete this record?",
+      "deleteHint": "Stock will be automatically refilled if it was consumed."
+    }
   },
   "formula": {
     "title": "Formula",
-    "noFormula": "No formula stock added",
-    "noBatches": "No formula containers registered.",
-    "orderInTime": "Order in time to avoid running out of stock."
+    "subtitle": "Stock and daily consumption",
+    "noFormula": "You haven't added any formula stock",
+    "noBatches": "No formula boxes recorded.",
+    "orderInTime": "Order in time so you don't run out of stock.",
+    "emptyHint": "Tap the button at the bottom right to add your first formula boxes",
+    "defaultName": "Formula",
+    "searchQuery": "baby formula {{brand}}",
+    "searchBrandFallback": "baby",
+    "units": {
+      "boxes": "boxes"
+    },
+    "card": {
+      "variantShort": "Var",
+      "boxInfo": "{{grams}}g Box • {{dose}}g/serving",
+      "remainingPortions": "Portions left",
+      "childrenLabel": "children",
+      "halfBox": "Approx. half a box left",
+      "daysLeft": "Days left",
+      "dailyConsumption": "Daily usage",
+      "portionsPerDay": "portions/day",
+      "portionsPerBox": "Total portions/box",
+      "notes": "Notes"
+    },
+    "tip": {
+      "portionsPerDay": "💡 Portions (scoops)/day = how many scoops of formula you use daily to estimate remaining days."
+    },
+    "actions": {
+      "addBox": "Add 1 box",
+      "buy": "Buy",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "modal": {
+      "addTitle": "Add lot",
+      "editTitle": "Edit lot"
+    },
+    "form": {
+      "brandLabel": "Formula name",
+      "brandPlaceholder": "Ex: Enfamil",
+      "variantLabel": "Variant (1-4)",
+      "packageLabel": "Box weight",
+      "package400": "400 g",
+      "package800": "800 g",
+      "packageOther": "Other weight",
+      "otherPlaceholder": "Ex: 900",
+      "doseLabel": "Weight per portion (g)",
+      "dosePlaceholder": "Ex: 5",
+      "targetMealsLabel": "Target daily meals",
+      "targetMealsPlaceholder": "Ex: 6",
+      "estimateTitle": "📊 Box estimation:",
+      "estimatePortions": "• {{portions}} portions (scoops) per box",
+      "estimateBottles": "≈ {{min}}-{{max}} bottles if you use 3-4 scoops/meal",
+      "notesLabel": "Notes (optional)",
+      "notesPlaceholder": "Ex: lot, expiration, preferences",
+      "editInfo": "ℹ️ Box weight (cannot be modified)",
+      "editInfoValues": "{{grams}}g/box • {{dose}}g/portion",
+      "numBoxesLabel": "Number of boxes",
+      "numBoxesPlaceholder": "Ex: 2",
+      "numBoxesHelp": "Change the number of boxes to update the available stock."
+    },
+    "assignModal": {
+      "title": "Assign children",
+      "description": "Select the children who use this formula lot:",
+      "noChildren": "You haven't added any children to the app yet."
+    },
+    "deleteModal": {
+      "title": "Confirm deletion",
+      "message": "Are you sure you want to delete this formula lot?",
+      "warningTitle": "⚠️ Warning",
+      "warningBody": "This action cannot be undone. All data for this lot will be permanently deleted."
+    },
+    "status": {
+      "critical": "⚠️ Urgent",
+      "low": "📉 Low",
+      "unknown": "ℹ️ Set meals/day",
+      "ok": "✓ OK"
+    }
   },
-  "diversificare": {
-    "title": "Solid Foods",
-    "noFoods": "No foods added yet"
+  "freeTrial": {
+    "title": "🎉 Welcome!",
+    "thanks": "Thank you!",
+    "welcome": "Thank you for choosing <span class='font-bold text-blue-900'>My Baby</span>!",
+    "feature1": {
+      "title": "10 days free",
+      "description": "Without needing to add your card."
+    },
+    "feature2": {
+      "title": "Full access",
+      "description": "All features, unrestricted."
+    },
+    "feature3": {
+      "title": "Cancel anytime",
+      "description": "Even if your support person doesn't add your card."
+    },
+    "footer": "After the trial period ends, you can continue with a limited free plan or subscribe for unrestricted access."
+  },
+  "diversification": {
+    "title": "Diversification",
+    "subtitle": "Introducing new foods",
+    "noFoods": "You haven't added any foods yet",
+    "emptyHint": "Tap the button at the bottom right to add your first record",
+    "addButton": "Diversification",
+    "delete": {
+      "title": "Confirm deletion",
+      "message": "Are you sure you want to delete this record?"
+    },
+    "readiness": {
+      "tooEarly": {
+        "title": "Child is too young for diversification",
+        "description": "The recommended start date is {{date}} (at 6 months of age; WHO recommendation)."
+      },
+      "ready": {
+        "title": "✅ Child is ready for diversification!",
+        "description": "You can start introducing foods gradually and safely.",
+        "startButton": "🚀 Start now"
+      },
+      "started": {
+        "title": "Diversification in progress",
+        "description": "Add and track the new foods your child is trying."
+      },
+      "currentAge": "Current age: {{months}} months",
+      "age": "Age: {{months}} months"
+    },
+    "progress": {
+      "label": "Progress",
+      "accepted": "{{liked}}/{{total}} foods accepted",
+      "recommendationsTitle": "💡 Recommendations for {{stage}}"
+    },
+    "foodItem": {
+      "introducedAt": "Introduced on",
+      "allergen": "Allergen",
+      "lastTried": "Last try",
+      "notes": "Notes",
+      "liked": "❤️ Liked it",
+      "rejected": "😞 Rejected it",
+      "edit": "✏️ Edit",
+      "delete": "Delete"
+    },
+    "modal": {
+      "addTitle": "Add Food",
+      "editTitle": "Edit Food"
+    },
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Ex: Carrot",
+      "category": "Category",
+      "stage": "Stage",
+      "allergen": "Potential allergen",
+      "notes": "Notes",
+      "notesPlaceholder": "Ex: reaction, texture, preference"
+    },
+    "allergens": {
+      "gluten": "Gluten",
+      "lactose": "Lactose",
+      "nuts": "Nuts",
+      "eggs": "Eggs",
+      "fish": "Fish",
+      "soy": "Soy"
+    },
+    "stages": {
+      "stage1": {
+        "label": "Stage 1",
+        "ageRange": "4-6 months",
+        "description": "Cereals, vegetable purees, no salt, no sugar"
+      },
+      "stage2": {
+        "label": "Stage 2",
+        "ageRange": "6-8 months",
+        "description": "Fruits, lean meat, dairy"
+      },
+      "stage3": {
+        "label": "Stage 3",
+        "ageRange": "8-12 months",
+        "description": "Fish, eggs, more diverse fruits and vegetables"
+      },
+      "stage4": {
+        "label": "Stage 4",
+        "ageRange": "12+ months",
+        "description": "Family food, more complex textures"
+      }
+    },
+    "categories": {
+      "cereals": "Cereals",
+      "vegetables": "Vegetables",
+      "fruits": "Fruits",
+      "meat": "Meat",
+      "fish": "Fish",
+      "dairy": "Dairy",
+      "eggs": "Eggs",
+      "legumes": "Legumes"
+    },
+    "foods": {
+      "rice": "Rice",
+      "corn": "Corn",
+      "wholeWheat": "Whole wheat",
+      "oats": "Oats",
+      "carrots": "Carrots",
+      "zucchini": "Zucchini",
+      "sweetPotato": "Sweet potato",
+      "parsnip": "Parsnip",
+      "banana": "Banana",
+      "apple": "Apple",
+      "pear": "Pear",
+      "peach": "Peach",
+      "chicken": "Chicken",
+      "beef": "Beef",
+      "lamb": "Lamb",
+      "salmon": "Salmon",
+      "cod": "Cod",
+      "trout": "Trout",
+      "boiledEgg": "Boiled egg",
+      "scrambledEgg": "Scrambled egg",
+      "lentils": "Lentils",
+      "peas": "Peas",
+      "beans": "Beans",
+      "cheese": "Cheese",
+      "yogurt": "Yogurt",
+      "cowMilk": "Cow's milk"
+    }
   },
   "medicine": {
     "title": "Pharmacy",
-    "noMedicine": "No medications in list"
+    "noMedicine": "No medicine in your list"
   },
   "meds": {
     "title": "Medicines",
-    "subtitle": "Countdown medicines",
+    "subtitle": "Medicine expiration",
     "openedAt": "Opened on",
     "remaining": "remaining",
     "dose": "Dose",
     "fullCourse": "Full course",
     "soon": "Soon",
     "expired": "Expired",
-    "noMedicines": "No medicines in your list"
+    "noMedicines": "You haven't added any medicines yet",
+    "addFirstMedicine": "Tap the button at the bottom right to add your first medicine",
+    "medicine": "Medicine",
+    "enterDose": "Enter dose",
+    "cannotDeleteInUse": "❌ Cannot delete \"{{name}}\" - it is used in {{count}} {{plural}}!",
+    "treatment": "treatment",
+    "treatments": "treatments",
+    "unknownChild": "Unknown child",
+    "status": {
+      "label": "Status",
+      "discarded": "Discarded",
+      "expired": "Expired",
+      "active": "Active"
+    },
+    "expiresToday": "Expires today",
+    "expiresTomorrow": "Expires tomorrow",
+    "expiresInDays": "In {{days}} days",
+    "validDays": "Valid",
+    "days": "days",
+    "expires": "Expires",
+    "unopened": "Unopened",
+    "usedInTreatments": "Used in treatments:",
+    "treatmentStatus": {
+      "paused": "Paused",
+      "active": "Active"
+    },
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Ex: Ibuprofen",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "medicineIsOpened": "Medicine is opened",
+      "openedAt": "Opened on",
+      "validDays": "Validity (days)",
+      "notes": "Notes",
+      "notesPlaceholder": "Ex: lot, prescription, symptoms"
+    }
+  },
+  "measurements": {
+    "title": "Measurements",
+    "subtitle": "WHO Percentiles",
+    "confirmDelete": "Confirm deletion",
+    "confirmDeleteMessage": "Are you sure you want to delete this measurement?",
+    "chartTitle": "Trend Chart with WHO References",
+    "chartSubtitle": "Tracking progress",
+    "withWhoLines": "with WHO percentile lines (P3, P50, P97)",
+    "noMeasurements": "No measurements",
+    "childData": "Child data",
+    "editMeasurement": "Edit measurement",
+    "addMeasurement": "Add new measurement",
+    "measurementType": "Measurement type",
+    "value": "Value",
+    "date": "Date",
+    "notes": "Notes (optional)",
+    "notesPlaceholder": "Ex: measured at clinic",
+    "history": "History",
+    "months": "months",
+    "noMeasurementsFor": "No measurements for",
+    "legend": {
+      "p97": "P97 (WHO) – upper limit",
+      "p50": "P50 (WHO) – median",
+      "p3": "P3 (WHO) – lower limit"
+    },
+    "periods": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "existingMeasurement": "Existing measurement",
+    "existingMeasurementMessage": "You already have a {{type}} measurement for {{date}}. You can edit the existing one or choose a different date.",
+    "chartValue": "Value",
+    "chartValueUnit": "Value ({{unit}})"
+  },
+  "monthlyReports": {
+    "title": "📊 Monthly Reports",
+    "ageInMonths": "Age in months",
+    "exportPDF": "📥 Export PDF",
+    "shareReport": "📤 Share report",
+    "exportSuccess": "✅ Report exported successfully!",
+    "exportError": "❌ Export error",
+    "copiedToClipboard": "✅ Report copied to clipboard!",
+    "months": {
+      "january": "January",
+      "february": "February",
+      "march": "March",
+      "april": "April",
+      "may": "May",
+      "june": "June",
+      "july": "July",
+      "august": "August",
+      "september": "September",
+      "october": "October",
+      "november": "November",
+      "december": "December"
+    },
+    "errors": {
+      "noChildren": "No children saved. Add a child to see monthly reports.",
+      "selectChild": "Select a child.",
+      "loadError": "Error loading the report.",
+      "noDataBeforeBirth": "No data available before birth date."
+    },
+    "sleep": {
+      "title": "😴 Sleep",
+      "totalHours": "Total hours",
+      "nights": "Nights",
+      "avgPerNight": "Avg/night",
+      "naps": "Naps",
+      "shortestNight": "Shortest night",
+      "longestNight": "Longest night",
+      "avgNapDuration": "Avg nap duration"
+    },
+    "feeding": {
+      "title": "🍼 Feeding",
+      "sessions": "Sessions",
+      "totalMl": "Total ml",
+      "avgPerSession": "Avg session",
+      "perDay": "Per day",
+      "breastfeeding": "🤱 Breastfeeding",
+      "formula": "🍶 Formula",
+      "mixed": "🥣 Mixed"
+    },
+    "measurements": {
+      "title": "📏 WHO Measurements & Percentiles",
+      "weight": "Weight",
+      "height": "Height",
+      "headCircumference": "Head circumference",
+      "percentile": "Percentile",
+      "noData": "No measurement"
+    },
+    "diapers": {
+      "title": "🧷 Diapers",
+      "total": "Total",
+      "wet": "Wet",
+      "poop": "Poop",
+      "perDay": "Per day",
+      "monthlyCost": "💰 Monthly cost:"
+    },
+    "vaccines": {
+      "title": "💉 Vaccines",
+      "administeredThisMonth": "Administered this month"
+    },
+    "treatments": {
+      "title": "💊 Treatments",
+      "activeThisMonth": "Active this month"
+    },
+    "pdf": {
+      "generatedBy": "Report generated by My Baby on {{date}}"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Account and preferences",
+    "yourAccount": "Your Account",
+    "email": "Email",
+    "accountType": "Account Type",
+    "trialDaysRemaining": "{{days}} days left",
+    "manageSubscription": "💳 Manage Subscription",
+    "upgradeToPro": "⭐ Upgrade to PRO",
+    "logout": "Logout",
+    "notAuthenticated": "Not authenticated",
+    "login": "🔐 Login",
+    "language": "Language",
+    "languageLabel": "App Language",
+    "about": "About",
+    "version": "Version",
+    "platform": "Platform",
+    "resourcesArticles": "📚 Resources & Articles",
+    "changelog": "📝 What's new - Changelog",
+    "privacyPolicy": "📋 Privacy Policy",
+    "deleteAccount": "Delete Account",
+    "deleteAccountDescription": "Deleting your account is permanent and cannot be undone. All your data will be deleted.",
+    "deleteAccountButton": "🗑️ Permanently Delete Account",
+    "confirmDelete": "Confirm Deletion",
+    "confirmDeleteMessage": "Are you sure you want to permanently delete your account and all associated data?",
+    "deleteAccountWarning": "This action cannot be undone.",
+    "deleting": "⏳ Deleting...",
+    "deletePermanent": "🗑️ Delete Permanently",
+    "deleteAccountError": "An error occurred while deleting the account.",
+    "chooseLanguage": "Choose language"
   },
   "treatments": {
     "title": "Treatments",
-    "subtitle": "Monitor medicines",
+    "subtitle": "Treatment monitoring",
     "treatmentsFor": "Treatments for",
-    "active": "active",
-    "activeMultiple": "active",
+    "active": "active treatment",
+    "activeMultiple": "active treatments",
     "configureNotifications": "Configure notifications in",
     "settings": "Settings",
-    "noTreatments": "No active treatments",
-    "addFirst": "Add your first treatment for",
+    "noTreatments": "No active treatment",
+    "addFirst": "Add the first treatment for",
     "newTreatment": "New treatment",
     "editTreatment": "Edit treatment",
     "deleteTreatment": "Delete treatment?",
@@ -178,14 +683,127 @@
     "addTreatment": "Add treatment",
     "condition": "Condition",
     "medicine": "Medicine",
-    "dosesRemaining": "Doses remaining",
+    "dosesRemaining": "Doses left",
     "newMedicineDetails": "Medicine details",
-    "withoutStockConsumption": "Don't decrease stock",
-    "stockNote": "If unchecked, the dose will be saved without affecting available stock."
+    "withoutStockConsumption": "Do not subtract from stock",
+    "stockNote": "If unchecked, the dose will be saved without affecting available stock.",
+    "defaultCondition": "Unspecified condition",
+    "medicineCount": "{{count}} active medicines",
+    "statusLabels": {
+      "active": "Active",
+      "completed": "Completed",
+      "paused": "Paused",
+      "cancelled": "Cancelled",
+      "healed": "Healed"
+    },
+    "frequencyLabels": {
+      "once": "Once",
+      "daily": "Daily",
+      "twice-daily": "2x/day",
+      "three-times-daily": "3x/day",
+      "four-times-daily": "4x/day",
+      "every-6h": "Every 6 hours",
+      "every-8h": "Every 8 hours",
+      "every-12h": "Every 12 hours",
+      "weekly": "Weekly",
+      "custom": "Custom",
+      "as-needed": "As needed"
+    },
+    "frequencyOptions": {
+      "once": "One time only",
+      "daily": "Daily (1x/day)",
+      "twiceDaily": "2x/day (every 12h)",
+      "threeTimesDaily": "3x/day (every 8h)",
+      "fourTimesDaily": "4x/day (every 6h)",
+      "weekly": "Weekly",
+      "custom": "⚙️ Custom (minutes)",
+      "asNeeded": "As needed"
+    },
+    "labels": {
+      "start": "Start",
+      "nextDose": "Next dose",
+      "duration": "Duration",
+      "days": "days",
+      "remainingShort": "remaining",
+      "frequency": "Frequency",
+      "notes": "Notes"
+    },
+    "buttons": {
+      "addMedicine": "+ Medicine",
+      "markHealed": "✓ Healed",
+      "reactivate": "↩ Reactivate",
+      "recordDose": "✓ Dose",
+      "complete": "Complete",
+      "pause": "Pause",
+      "resume": "Resume"
+    },
+    "units": {
+      "generic": "units"
+    },
+    "form": {
+      "medicine": "Medicine *",
+      "newMedicineOption": "📝 New medicine",
+      "medicineName": "Medicine name",
+      "nameRequired": "Name *",
+      "quantity": "Quantity *",
+      "unit": "Unit *",
+      "medicineOpened": "Medicine is opened",
+      "openedAt": "Opened on *",
+      "shelfLife": "Shelf life (days) *",
+      "notes": "Notes",
+      "dosagePerAdministration": "Dosage per administration *",
+      "frequency": "Frequency *",
+      "customInterval": "Interval (minutes) *",
+      "customIntervalHint": "Minutes between doses",
+      "startDate": "Start date *",
+      "startTime": "Start time",
+      "durationDays": "Duration (days) *"
+    },
+    "placeholders": {
+      "dosage": {
+        "default": "Ex: 5ml/day, 1 pill/day",
+        "ml": "Ex: 5ml/day, 10ml",
+        "pills": "Ex: 1 pill/day, 2 pills",
+        "capsules": "Ex: 1 capsule/day, 2 capsules",
+        "sachets": "Ex: 1 sachet/day, 2 sachets",
+        "doses": "Ex: 1 dose/day, 2 doses"
+      },
+      "medicineName": "Ex: Motrin",
+      "medicineNotes": "Ex: lot, prescription",
+      "customMinutes": "Ex: 30, 60, 90",
+      "treatmentNotes": "Notes about treatment...",
+      "doseNotes": "Observations about dose...",
+      "newCondition": "Ex: Cold, Fever, Ear infection..."
+    },
+    "time": {
+      "notScheduled": "—",
+      "now": "🔴 Now!",
+      "inHoursMinutes": "in {{hours}}h {{minutes}}m",
+      "inMinutesSeconds": "in {{minutes}}m {{seconds}}s",
+      "inSeconds": "in {{seconds}}s"
+    },
+    "doseModal": {
+      "title": "Record dose",
+      "date": "Date",
+      "time": "Time",
+      "markSkipped": "Mark as skipped (not administered)",
+      "notes": "Notes"
+    },
+    "healModal": {
+      "title": "Mark as healed?",
+      "description": "This will mark the condition \"{{condition}}\" and all its medicines as healed. You can reactivate the condition anytime if it reappears.",
+      "confirm": "Healed"
+    },
+    "conditionModal": {
+      "title": "New condition",
+      "description": "Select an existing condition or create a new one",
+      "existing": "Existing conditions:",
+      "newCondition": "New condition"
+    }
   },
   "sleeping": {
     "title": "Sleep",
-    "subtitle": "Monitor hours of sleep",
+    "subtitle": "Sleep tracking",
     "noRecordsToday": "No records for today",
     "today": "Today",
     "recommendedRange": "recommended hours",
@@ -200,100 +818,336 @@
     "perWeek": "per week (4 weeks)",
     "perMonth": "per month (12 months)",
     "perYear": "per year (3 years)",
-    "fullscreen": "Full-screen",
+    "fullscreen": "Full screen",
     "daily": "Daily",
     "weekly": "Weekly",
     "monthly": "Monthly",
     "yearly": "Yearly",
-    "recentEntries": "Recent entries"
+    "recentEntries": "Recent entries",
+    "recentHistory": "Recent history",
+    "noSleepRecords": "No sleep records",
+    "addFirstEntry": "Tap the + button to add the first entry",
+    "confirmDelete": "Confirm deletion",
+    "confirmDeleteMessage": "Are you sure you want to delete this sleep record?",
+    "addSleep": "Add sleep",
+    "sleep": "Sleep",
+    "date": "Date",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "sleepQuality": "Sleep quality",
+    "qualityExcellent": "Excellent",
+    "qualityGood": "Good",
+    "qualityFair": "Fair",
+    "qualityPoor": "Poor",
+    "qualityVeryPoor": "Very poor",
+    "notesOptional": "Notes (optional)",
+    "notesPlaceholder": "Ex: insomnia, something new in the room, etc.",
+    "weeklySleepChart": "Weekly Sleep Chart",
+    "weeklySleepChartSubtitle": "Hours of sleep for each day of the last week",
+    "hoursSlept": "Hours slept",
+    "recommendedTarget": "Recommended target",
+    "hours": "hours",
+    "maxRecommended": "Recommended maximum",
+    "minRecommended": "Recommended minimum",
+    "unknownQuality": "Unknown",
+    "year1": "Year 1",
+    "yearN": "Year {{n}}"
   },
   "feeding": {
     "title": "Feeding",
-    "emptyMessage": "No feedings recorded"
-  },
-  "timeline": {
-    "title": "Vaccinations",
-    "subtitle": "Personalized schedule",
-    "protectionLevel": "Protection level",
-    "allVaccines": "all",
-    "upcoming": "upcoming",
-    "completed": "completed",
-    "upcoming6months": "Upcoming (6 months)",
-    "daysUntil": "days",
-    "months": "months",
-    "noVaccines": "No vaccines in this section",
-    "deleteOptional": "Delete optional vaccine",
-    "scheduleReminder": "Schedule reminder"
+    "subtitle": "Track milk consumption",
+    "emptyMessage": "No feeding recorded",
+    "summary": {
+      "today": "Today",
+      "weight": "Weight",
+      "estimated": "estimated",
+      "target": "Target",
+      "dailyTarget": "Daily target",
+      "targetReached": "Today's target reached",
+      "remaining": "{{ml}} ml left for the daily target"
+    },
+    "form": {
+      "type": "Type",
+      "breastmilkVolume": "Breast milk volume (ml)",
+      "pumpedVolume": "Pumped milk volume (ml)",
+      "volumePlaceholder": "ex: 120",
+      "formulaPortions": "Formula scoops (1-10)",
+      "selectLot": "Choose formula lot",
+      "selectLotPlaceholder": "Select lot",
+      "portionsRemaining": "portions remaining",
+      "stockNote": "Stock will be subtracted from the selected lot when saving.",
+      "consumedVolume": "Actual quantity drunk (ml)",
+      "consumedPlaceholder": "ex: 85",
+      "consumedNote": "You can note exactly how much was drunk, even if you prepared more.",
+      "portionHint": "~{{ml}} ml ({{grams}}g powder)",
+      "variant": "Var",
+      "grams": "g",
+      "notesPlaceholder": "sleep, appetite, etc."
+    },
+    "types": {
+      "breastmilk": "Breast",
+      "pumped": "Pumped",
+      "formula": "Formula"
+    },
+    "chart": {
+      "title": "Chart",
+      "fullscreen": "Full screen",
+      "yAxisLabel": "Quantity (ml)",
+      "consumptionLabel": "Daily consumption (ml)",
+      "periods": {
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly",
+        "yearly": "Yearly"
+      },
+      "periodLabels": {
+        "daily": "daily",
+        "weekly": "weekly",
+        "monthly": "monthly",
+        "yearly": "yearly"
+      },
+      "consumptionLabels": {
+        "daily": "Daily consumption (7 days)",
+        "weekly": "Weekly consumption (4 weeks)",
+        "monthly": "Monthly consumption (12 months)",
+        "yearly": "Yearly consumption (3 years)"
+      },
+      "recommendedTarget": "Recommended target",
+      "datasets": {
+        "consumption": "Consumption (ml)",
+        "recommendedTarget": "Recommended target",
+        "interval": "Interval (±20%)",
+        "minimum": "Minimum"
+      },
+      "emptyMessage": "Add first meals to see the chart",
+      "fullscreenTitle": "Feeding Consumption Chart"
+    },
+    "history": {
+      "title": "Full history",
+      "emptySubtitle": "Tap + to add first feeding",
+      "prepared": "Prepared",
+      "consumed": "Drunk"
+    },
+    "deleteConfirmMessage": "Are you sure you want to delete this feeding?"
   },
   "teething": {
     "title": "Teething",
-    "subtitle": "Track the emergence of all 20 baby teeth. Check to mark eruption.",
+    "subtitle": "Track the eruption of the 20 baby teeth. Check to mark eruption.",
     "showSection": "Show section",
     "hideSection": "Hide section",
-    "tapForDetails": "Tap a tooth for details or to mark eruption date.",
+    "tapForDetails": "Tap a tooth for details or to mark the eruption date.",
     "progress": "Teething progress",
-    "teeth": "primary teeth",
+    "teeth": "baby teeth",
     "notEruptedYet": "Not erupted yet",
     "erupted": "Erupted",
-    "upcoming6months": "Upcoming (6 months)",
-    "detailsLabel": "Tooth details"
+    "upcoming6months": "Upcoming achievements (6 months)",
+    "detailsLabel": "Tooth details",
+    "complete": "complete",
+    "teethRemaining": "teeth left",
+    "recommendations": "Recommendations",
+    "soothingAndHygiene": "Soothing and hygiene",
+    "affiliateSuggestions": "Affiliate suggestions",
+    "viewOptions": "View options",
+    "eruptionCalendar": "Eruption calendar",
+    "orderAgesStatus": "Order, ages, and status",
+    "months": "months",
+    "legendLabel": "Eruption status legend",
+    "soon": "Soon",
+    "late": "Late",
+    "pending": "Pending",
+    "uncheck": "Uncheck",
+    "markErupted": "Mark as erupted",
+    "emerged": "Emerged",
+    "details": "Details",
+    "description": "Description",
+    "estimate": "Estimate",
+    "confirmed": "Confirmed",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "notes": "Notes",
+    "calendarHidden": "Calendar is hidden. Tap 'Show section' to see the teeth.",
+    "back": "Back",
+    "rightSide": "Right side",
+    "leftSide": "Left side",
+    "upper": "upper",
+    "lower": "lower",
+    "toothTypes": {
+      "incisor": "Incisor (front tooth for cutting)",
+      "canine": "Canine (pointed tooth for tearing)",
+      "molar": "Molar (back tooth for chewing)"
+    },
+    "products": {
+      "gel": {
+        "title": "Soothing gum gel",
+        "description": "For painful eruptions and irritation"
+      },
+      "ring": {
+        "title": "Cooling teething ring",
+        "description": "Cools in the fridge, massages gums"
+      },
+      "ringMolars": {
+        "title": "Cooling ring for molars"
+      },
+      "brush": {
+        "title": "Silicone finger brush",
+        "description": "Gentle cleaning after eruption"
+      },
+      "wipes": {
+        "title": "Baby gum wipes",
+        "description": "Delicate cleaning before brushing"
+      }
+    }
   },
-  "settings": {
-    "title": "Settings",
-    "subtitle": "Account and sync",
-    "yourAccount": "Your Account",
-    "email": "Email",
-    "accountType": "Account Type",
-    "trialDaysRemaining": "{{days}} trial days remaining",
-    "manageSubscription": "Manage Subscription",
-    "upgradeToPro": "Upgrade to Pro",
-    "logout": "Log Out",
-    "language": "Language",
-    "languageLabel": "Choose language",
-    "chooseLanguage": "Choose language",
-    "notAuthenticated": "You are not authenticated",
-    "login": "Sign In",
-    "about": "About App",
-    "deleteAccountWarning": "Warning! This action is irreversible. All child data, measurements, and history will be permanently deleted."
+  "terms": {
+    "title": "Terms and Conditions",
+    "subtitle": "Service usage",
+    "close": "Close",
+    "lastUpdated": "Last updated",
+    "lastUpdatedDate": "January 3, 2026",
+    "acceptTitle": "1. Acceptance of Terms",
+    "acceptText": "By accessing and using this application (\"My Baby\"), you agree to all terms and conditions set forth. If you do not agree with any part of these terms, you may not use the service.",
+    "servicesTitle": "2. Description of Services",
+    "servicesIntro": "My Baby offers features for tracking children's development and health, including:",
+    "servicesMeasurements": "Tracking measurements (height, weight, head circumference)",
+    "servicesVaccines": "Vaccination calendar and tracker",
+    "servicesFeeding": "Tracking feeding and introduction of new foods",
+    "servicesTeething": "Teething tracker and other health features",
+    "servicesDriveSync": "Synchronization with Google Drive",
+    "accountTitle": "3. User Account Responsibilities",
+    "accountPassword": "Secure password: you are responsible for maintaining password confidentiality",
+    "accountAccuracy": "Accurate information: you must provide correct info at registration",
+    "accountActivity": "Account activity: you are responsible for any activity under your account",
+    "accountAge": "Age: you must be at least 18 years old to use the service",
+    "acceptableUseTitle": "4. Acceptable Use",
+    "acceptableUseIntro": "It is not allowed:",
+    "acceptableUseIllegal": "Usage for illegal or unauthorized purposes",
+    "acceptableUseUnauthorized": "Unauthorized access to other accounts or systems",
+    "acceptableUseMalware": "Distribution of malware or harmful software",
+    "acceptableUseBots": "Use of bots or automated scripts",
+    "acceptableUseHarassment": "Harassment, verbal abuse, or threats",
+    "ipTitle": "5. Intellectual Property",
+    "ipContent": "All app content, including logos, text, graphics, and software, are our property or that of licensors and protected by copyright laws.",
+    "ipDataOwnership": "Your data (measurements, child info) remains entirely your property.",
+    "liabilityTitle": "6. Limitation of Liability",
+    "medicalDisclaimerLabel": "MEDICAL DISCLAIMER:",
+    "medicalDisclaimer": "The app is a tool for data organization. It DOES NOT constitute medical advice and should not replace a professional doctor. Always consult a doctor for diagnosis and treatment.",
+    "asIs": "The service is provided \"as is\" without warranties of any kind.",
+    "notResponsible": "We are not responsible for:",
+    "notResponsibleDataLoss": "Data loss or service interruptions",
+    "notResponsibleErrors": "Errors or inaccuracies in information",
+    "notResponsibleDamages": "Indirect or consequential damages",
+    "notResponsibleMedical": "Medical decisions based on app data",
+    "paymentsTitle": "7. Payments and PRO Subscriptions",
+    "paymentsStripe": "Payments are processed through Stripe",
+    "paymentsRenewal": "Subscriptions renew automatically each cycle",
+    "paymentsCancel": "You can cancel anytime from Settings",
+    "paymentsEmail": "You receive email confirmation for every transaction",
+    "terminationTitle": "8. Termination Rights",
+    "terminationIntro": "We may terminate or suspend your access to the service without prior notice if:",
+    "terminationBreach": "You violate these terms",
+    "terminationIllegal": "You use the service illegally",
+    "terminationAbuse": "Harmful or abusive behavior",
+    "terminationNonPayment": "Non-payment of subscription",
+    "changesTitle": "9. Changes to Terms and Services",
+    "changesText": "We reserve the right to modify these terms anytime. Significant changes will be communicated via email. Continued use of the service after changes constitutes acceptance.",
+    "governingLawTitle": "10. Governing Law and Jurisdiction",
+    "governingLawText1": "These terms are governed by the laws of Romania.",
+    "governingLawText2": "Any dispute will be resolved amicably or by competent courts in Romania.",
+    "contactTitle": "Contact",
+    "contactQuestion": "If you have questions about these terms:",
+    "contactEmail": "Email: bebelulmeu.ro@gmail.com"
+  },
+  "timeline": {
+    "title": "Vaccination Calendar",
+    "subtitle": "Scheduling, reminders, and status",
+    "protectionLevel": "Protection level",
+    "allVaccines": "All",
+    "upcoming": "Upcoming",
+    "completed": "Completed",
+    "months": "months",
+    "optional": "Optional",
+    "statusDone": "✓ Completed",
+    "statusUrgent": "⚡ Urgent",
+    "statusSchedule": "⏳ Schedule",
+    "tryAnotherFilter": "Try another filter",
+    "locationLabel": "Location",
+    "typeLabel": "Type",
+    "procedureLabel": "Administration procedure",
+    "discomfort": "Estimated discomfort",
+    "reactions": "Possible reactions",
+    "gotIt": "Got it",
+    "addOptionalTitle": "Optional vaccine",
+    "close": "Close",
+    "save": "Save",
+    "vaccineNameLabel": "Vaccine name",
+    "vaccineNamePlaceholder": "Ex: Rotavirus, Varicella",
+    "dateLabel": "Appointment date",
+    "diseasesLabel": "Protects against (optional)",
+    "diseasesPlaceholder": "Ex: Gastroenteritis",
+    "location": {
+      "familyDoctor": "Family doctor",
+      "privateClinic": "Private clinic",
+      "hospital": "Hospital",
+      "pediatricsOffice": "Pediatrician office"
+    },
+    "calendarQuestion": "Add to Calendar?",
+    "calendarInfo": "You will be redirected to Google Calendar to schedule this vaccination.",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "deleteQuestion": "Delete vaccine?",
+    "deleteWarning": "This action cannot be undone. The optional vaccine will be permanently deleted.",
+    "delete": "Delete",
+    "back": "Back",
+    "add": "Vaccinations",
+    "baby": "Baby",
+    "calendarTitle": "{{name}} Vaccination - {{child}}",
+    "calendarDetails": "Appointment for {{diseases}}. Location: {{location}}",
+    "optionalProtection": "Extra protection",
+    "administrationType": "Injection",
+    "defaultSideEffect": "Possible mild reactions",
+    "scheduleReminder": "Schedule reminder",
+    "daysUntil": "days",
+    "deleteOptional": "Delete optional vaccine"
   },
   "toasts": {
     "success": {
-      "diaperBatchAssigned": "Diaper batch assigned to child!",
+      "diaperBatchAssigned": "Diaper lot has been assigned to child!",
       "breastfeedingSaved": "Breastfeeding saved: {{volume}}ml",
       "feedingSaved": "Feeding added: {{volume}}ml",
-      "formulaBatchAssigned": "Formula batch assigned to child!",
+      "formulaBatchAssigned": "Formula lot has been assigned to child!",
       "demoDataLoaded": "Demo data loaded! Explore the app 🎉",
       "sleepRecorded": "Sleep recorded: {{hours}}h {{minutes}}m",
-      "diaperRecorded": "Diaper recorded (no stock consumed).",
-      "diaperStockDecreased": "Decreased 1 diaper from active batch.",
+      "diaperRecorded": "Diaper recorded (without stock consumption).",
+      "diaperStockDecreased": "Subtracted 1 diaper from active lot.",
       "notificationsEnabled": "✅ Push notifications enabled!",
       "notificationInterval": "✅ Notification interval: {{minutes}} minutes",
       "doseAdministered": "✅ Dose administered!",
-      "medNotificationsEnabled": "✅ Medication notifications enabled!",
+      "medNotificationsEnabled": "✅ Medicine notifications enabled!",
       "medNotificationsBefore": "✅ Notifications set for {{minutes}} minutes before",
-      "medDeleted": "✅ Medication deleted!",
+      "medDeleted": "✅ Medicine deleted!",
       "treatmentUpdated": "Treatment updated!",
       "treatmentAdded": "Treatment added!",
       "treatmentDeleted": "Treatment deleted!",
       "treatmentStatus": "Treatment marked as {{status}}!",
-      "conditionCured": "Condition \"{{condition}}\" marked as cured!",
+      "conditionCured": "Condition \"{{condition}}\" marked as healed!",
       "conditionReactivated": "Condition \"{{condition}}\" reactivated!",
       "doseRecorded": "Dose recorded!",
       "doseSkipped": "Dose marked as skipped!",
       "backupUploaded": "Backup uploaded successfully.",
-      "dataDownloaded": "Data downloaded from Drive.",
+      "dataDownloaded": "Data loaded from Drive.",
       "planActive": "Plan is already active.",
-      "notificationsDisabled": "✅ Medication notifications disabled!"
+      "notificationsDisabled": "✅ Medicine notifications disabled!"
     },
     "warning": {
-      "halfBoxRemaining": "⚠️ Approximately half a box remaining. Recommendation: order in time so you don't run out of stock.",
-      "timerAutoStopped": "⏰ Breastfeeding timer reached 3 hours. Stopped automatically for safety.",
+      "halfBoxRemaining": "⚠️ Approx. half a box left. Recommendation: order in time so you don't run out of stock.",
+      "timerAutoStopped": "⏰ Breastfeeding timer reached 3 hours. Auto-stopped for safety.",
       "enableNotifications": "Enable notifications for background alerts",
       "loginForNotifications": "Log in for background notifications",
-      "noDiaperBatch": "No diaper batch assigned. Stock will not be affected.",
-      "lowDiaperStock": "⚠️ Warning! You only have {{count}} diapers left. Consider buying soon.",
+      "noDiaperBatch": "No diaper lot assigned. Stock will not be affected.",
+      "lowDiaperStock": "⚠️ Warning! Only {{count}} diapers left. Consider buying soon.",
       "connectGoogleDrive": "Connect to Google Drive to download data.",
-      "reauthGoogleDrive": "Re-authenticate to Google Drive."
+      "reauthGoogleDrive": "Re-authenticate Google Drive."
     },
     "info": {
       "timerRunning": "⏱️ Breastfeeding timer running for {{interval}} minutes. {{duration}} accumulated.",
@@ -301,10 +1155,11 @@
       "timerReactivated": "⏱️ Breastfeeding timer reactivated. {{duration}} accumulated."
     },
     "error": {
-      "medExpired": "❌ Medication expired! Cannot be administered.",
+      "medExpired": "❌ Medicine has expired! It cannot be administered.",
       "uploadFailed": "Could not upload data.",
       "genericError": "An error occurred. Check your data and try again.",
-      "connectionError": "Connection error. Check your internet connection."
+      "connectionError": "Connection error. Check your internet connection.",
+      "insufficientStock": "❌ Insufficient stock for \"{{name}}\"! Available: {{available}}, Required: {{required}}"
     }
   },
   "modals": {
@@ -317,80 +1172,313 @@
       "feedingBeforeBirth": "Feeding cannot be before birth date ({{birthDate}})",
       "feedingInFuture": "Feeding date cannot be in the future",
       "enterNameCategory": "Enter name and category",
-      "paymentError": "Payment Error",
+      "paymentError": "Payment error",
       "paymentInitError": "Error initiating payment.",
-      "planError": "Plan Error",
+      "planError": "Plan error",
       "planChangeError": "Could not schedule plan change.",
       "portalError": "Could not open management portal.",
       "portalOpenError": "Error opening management portal.",
-      "conditionCured": "Condition is marked as cured. Mark as not cured to add medications."
+      "conditionCured": "The condition is marked as healed. Mark as not healed to add medicines."
     }
   },
   "backup": {
     "title": "Google Drive Backup",
     "subtitle": "Google Drive Sync",
-    "saveInfo": "Save your baby's data safely on Google Drive.",
-    "saveDetails": "All data will be saved: children, measurements, treatments, sleep, feeding, solid foods, diapers and vaccinations. If you saved data before, it will be updated.",
+    "saveInfo": "Securely save your baby's data on Google Drive.",
+    "saveDetails": "All data will be saved: children, measurements, treatments, sleep, feeding, diversification, diapers, and vaccines. If you previously saved data, it will be updated.",
     "uploadTitle": "Send data to Drive",
     "downloadTitle": "Download from Drive",
-    "downloadLabel": "Retrieve previously saved data from Google Drive.",
-    "lastSync": "Last sync",
+    "downloadLabel": "Recover previously saved data from Google Drive.",
+    "lastSync": "Last synchronization",
     "syncNow": "Sync now",
-    "syncing": "Syncing...",
+    "syncing": "Synchronizing...",
     "success": "Sync complete",
     "error": "Sync error",
-    "downloadButton": "Download from Drive",
-    "mergeNote": "Cloud data will be synchronized with your phone, keeping the latest version.",
-    "noLocalChildren": "No local child data found.",
+    "downloadButton": "Recover from Drive",
+    "mergeNote": "Cloud data will be synced with phone data, keeping the newest version.",
+    "noLocalChildren": "No local child data exists.",
     "autoMerge": "Auto-sync:",
-    "autoMergeNote": "Data will be intelligently merged between devices to avoid duplication.",
-    "noDriveData": "No data found in Drive."
-  },
-  "install": {
-    "title": "Install App",
-    "offlineNote": "The app works even without an internet connection."
+    "autoMergeNote": "Data will be intelligently combined between devices, avoiding duplication.",
+    "noDriveData": "No saved data found in Drive.",
+    "messages": {
+      "checkingExisting": "Checking for existing backup in Drive...",
+      "foundInDrive": "Backup found in Drive.",
+      "noneInDrive": "No backup exists in Drive.",
+      "verifyFailed": "Could not verify Drive backup.",
+      "uploading": "Uploading backup to Google Drive... This may take a moment.",
+      "uploaded": "Data manually uploaded to Google Drive.",
+      "uploadFailed": "Upload failed.",
+      "downloading": "Downloading and applying Drive data... This may take a moment.",
+      "downloaded": "Data downloaded from Drive and applied locally.",
+      "downloadFailed": "Download failed.",
+      "sessionExpired": "Google session expired. Please log in again.",
+      "processing": "Processing request..."
+    },
+    "modal": {
+      "selectChildrenUpload": "Select children to save data for:",
+      "localChildren": "Children on phone",
+      "driveChildren": "Children in Drive",
+      "important": "Important:",
+      "uploadWarning": "Only checked children's data will be saved to Drive.",
+      "downloadWarning": "Only checked children's data will be recovered from Drive.",
+      "noDriveData": "No data saved in Drive.",
+      "driveNoChildren": "Data found in Drive, but it contains no children.",
+      "checking": "Checking saved data..."
+    }
   },
   "upgrade": {
     "title": "Upgrade Pro",
     "subtitle": "Choose your plan",
-    "trialDescription": "No credit card required. Full access to Timeline, Measurements, and Solid Food Plan.",
-    "intro": "Advanced timeline, detailed measurements, meal planning with recipes, feeding tracking, teething insights and more. Google Drive sync remains free.",
+    "trialDescription": "No credit card required. Full access to Timeline, Measurements, and Diversification.",
+    "intro": "Advanced timeline, detailed measurements, diversification & recipes, feeding, teething, and more. Google Drive sync remains free.",
     "trialActive": "Trial period active",
     "expiresIn": "Expires in",
     "validUntil": "Valid until",
     "tryNow": "Upgrade now and continue with Pro after trial.",
     "enterApp": "Enter app",
     "usedTrial": "Trial period used",
-    "usedTrialMessage": "You've already used your free trial period",
+    "usedTrialMessage": "You have already used the free trial period",
     "canUpgrade": "You can upgrade to Pro or continue with the free version.",
-    "startTrial": "Activate free trial",
+    "startTrial": "Activate trial period",
     "activating": "Activating...",
-    "noCreditCard": "No credit card required. Trial period available once per account.",
+    "noCreditCard": "No card required. Trial available once per account.",
     "mostPopular": "Most popular",
     "pricePerMonth": "/month",
     "choosePlan": "Choose {{name}}",
     "loading": "Loading...",
     "timelineFeature": "Timeline + pro measurements",
-    "timelineDesc": "Complete charts and history for growth and health.",
-    "diversifyFeature": "Meal planning and recipes",
-    "diversifyDesc": "Meal planner and food introduction progress tracker.",
+    "timelineDesc": "Charts and full history for growth and health.",
+    "diversifyFeature": "Diversification & recipes",
+    "diversifyDesc": "Meal planner and food progress.",
     "feedingFeature": "Feeding & teething",
-    "feedingDesc": "Track meals, teething episodes and get recommendations.",
-    "note": "Plans apply per account. Drive, vaccinations, diapers and formula remain free."
+    "feedingDesc": "Feeding monitor, teething episodes, and recommendations.",
+    "note": "Plans apply per account. Drive, vaccines, diapers, and formula remain free.",
+    "plans": {
+      "monthly": "Monthly",
+      "monthlyInterval": "per month",
+      "quarterly": "3 Months",
+      "quarterlyInterval": "every 3 months",
+      "quarterlyDiscount": "7% savings",
+      "biannual": "6 Months",
+      "biannualInterval": "every 6 months",
+      "biannualDiscount": "12% savings",
+      "annual": "Annual",
+      "annualInterval": "per year",
+      "annualDiscount": "17% savings",
+      "lifetime": "Permanent",
+      "lifetimeInterval": "one time",
+      "lifetimeAccess": "Lifetime access",
+      "monthlyDescription": "Flexible monthly subscription",
+      "quarterlyDescription": "Pay every 3 months and save 7%",
+      "biannualDescription": "Pay every 6 months and save 12%",
+      "annualDescription": "Most popular: save 17% yearly",
+      "lifetimeDescription": "One-time payment, lifetime access",
+      "lifetimeDiscount": "Lifetime access"
+    },
+    "errors": {
+      "alreadyUsedTrial": "You have already used the free trial.",
+      "cannotStartTrial": "Could not start free trial."
+    },
+    "countdown": {
+      "expired": "expired",
+      "day": "day",
+      "days": "days"
+    }
   },
   "resources": {
     "title": "Resources",
-    "seeAllArticles": "See all articles"
+    "subtitle": "Articles and guides",
+    "searchPlaceholder": "Search articles...",
+    "all": "All",
+    "noArticlesFound": "No articles found",
+    "tryDifferentSearch": "Try a different search or select another category",
+    "seeAllArticles": "See all articles",
+    "readMore": "Read more",
+    "seo": {
+      "title": "Resources & Articles - My Baby",
+      "description": "Complete guides for parents: vaccinations, diversification, sleep, baby development. Articles written by pediatricians and nutrition specialists.",
+      "keywords": "baby articles, parent guide, child vaccinations, diversification, baby sleep, child development, baby feeding, child measurements",
+      "author": "My Baby Team"
+    },
+    "premiumFeatures": {
+      "measurements": "Pro Measurements",
+      "diversification": "Pro Diversification",
+      "feeding": "Pro Feeding",
+      "teething": "Pro Teething",
+      "development": "Pro Development",
+      "treatments": "Pro Treatments",
+      "default": "Pro Feature"
+    }
   },
   "article": {
     "copiedToClipboard": "Article copied!",
-    "shareNote": "You can now send it via WhatsApp or Messenger.",
-    "linkCopied": "Link has been copied!"
+    "shareNote": "You can now send it on WhatsApp or Messenger.",
+    "linkCopied": "Link copied!",
+    "share": {
+      "readOnApp": "Read on My Baby",
+      "brandTagline": "Baby Development Monitor"
+    },
+    "badge": {
+      "measurements": "Pro Measurements",
+      "diversification": "Pro Diversification",
+      "feeding": "Pro Feeding",
+      "teething": "Pro Teething",
+      "development": "Pro Development",
+      "treatments": "Pro Treatments",
+      "default": "Pro Feature"
+    }
+  },
+  "articleDetail": {
+    "title": "Article",
+    "tocTitle": "Content",
+    "tocButtonTitle": "Table of Contents",
+    "tags": "Tags",
+    "relatedArticles": "Similar articles",
+    "backLabel": "Articles",
+    "cta": {
+      "title": "Try My Baby app",
+      "desc": "Track your baby's development with full measurement, diversification features and more!",
+      "openApp": "Open app"
+    }
+  },
+  "changelog": {
+    "title": "Change Log",
+    "subtitle": "See what changed",
+    "currentVersion": "Current version",
+    "latest": "LATEST",
+    "sections": {
+      "features": "News",
+      "proFeatures": "Pro Features",
+      "fixes": "Fixes",
+      "technical": "Technical Improvements",
+      "uiImprovements": "UI Improvements",
+      "components": "Updated Sections"
+    }
+  },
+  "config": {
+    "header": {
+      "title": "Settings",
+      "subtitle": "Notifications and preferences"
+    },
+    "common": {
+      "off": "off",
+      "customMinutes": "custom minutes"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "status": {
+        "off": "Notifications off",
+        "onMinutes": "{{minutes}} minutes",
+        "disabled": "Disabled"
+      },
+      "breastfeeding": {
+        "tag": "Breastfeeding",
+        "intervalLabel": "Timer notification interval"
+      },
+      "meds": {
+        "tag": "Medicines",
+        "reminderLabel": "Reminder before dose",
+        "permission": "Allow notifications to enable",
+        "beforeMinutes": "{{minutes}} min before"
+      }
+    },
+    "breastfeeding": {
+      "title": "Breastfeeding Preferences",
+      "leftFlow": "Left Breast Flow",
+      "rightFlow": "Right Breast Flow",
+      "flowHint": "ml/min (first 10 minutes)",
+      "customFlow": "custom ml/min",
+      "flowSummary": "{{rate}} ml/min (then 10 ml/min)"
+    },
+    "volume": {
+      "title": "Volume Calculation Mode",
+      "subtitle": "How we estimate volume",
+      "options": {
+        "time": {
+          "title": "By time",
+          "desc": "Flow × duration for each breast"
+        },
+        "age": {
+          "title": "By age",
+          "desc": "Fixed volume based on child's age"
+        },
+        "blend": {
+          "title": "Combined (recommended)",
+          "desc": "By time, limited to 1.5× expected volume"
+        },
+        "custom": {
+          "title": "Custom",
+          "desc": "Set a fixed estimated volume"
+        }
+      },
+      "customFixed": "fixed ml volume",
+      "summary": {
+        "time": "Calculation based on flow and time",
+        "age": "Calculation based on child's age",
+        "blend": "Combined calculation (time + age)",
+        "custom": "Custom fixed volume"
+      }
+    },
+    "info": {
+      "title": "Flow varies naturally:",
+      "bullet1": "Each breast may have a different flow",
+      "bullet2": "Flow changes over time (fatigue, stress, etc.)",
+      "bullet3": "First 10 minutes: higher flow",
+      "bullet4": "After 10 minutes: ~10 ml/min for both breasts"
+    },
+    "footer": {
+      "home": "Home"
+    }
+  },
+  "development": {
+    "header": {
+      "title": "Psychomotor Development",
+      "subtitle": "Progress by age range"
+    },
+    "title": "Development",
+    "noNotesAdded": "No notes added yet...",
+    "addPersonalNotes": "Add your observations here...",
+    "progressButton": "See progress",
+    "selectAgeRange": "Choose age range",
+    "milestonesTitle": "Milestones",
+    "noMilestones": "No milestones in this age range.",
+    "months": "months",
+    "description": "Description",
+    "tips": "💡 Tips & Activities",
+    "notesTitle": "📝 Personal notes",
+    "recommendedProductsTitle": "🛍️ Recommended products",
+    "noProducts": "No recommended products for range {{range}}.",
+    "seeOffer": "See offer",
+    "ageRanges": {
+      "0_3": "0-3 months",
+      "4_8": "4-8 months",
+      "9_12": "9-12 months",
+      "13_18": "13-18 months",
+      "19_24": "19-24 months",
+      "25_30": "25-30 months",
+      "31_36": "31-36 months"
+    },
+    "categories": {
+      "motor-gross": "Gross motor",
+      "motor-fine": "Fine motor",
+      "language": "Language",
+      "social-cognitive": "Social-cognitive"
+    },
+    "progressModal": {
+      "title": "Development progress",
+      "overallTitle": "Overall progress",
+      "completed": "Completed",
+      "currentAge": "Current age",
+      "selectedRange": "Selected range",
+      "rangeProgress": "Range progress",
+      "completedCount": "Completed",
+      "remaining": "Remaining"
+    }
   },
   "chart": {
     "chart": "Chart",
-    "fullscreen": "Full-screen",
-    "noPeriodData": "No data available for the selected period"
+    "fullscreen": "Full screen",
+    "noPeriodData": "No data for the selected period"
   },
   "privacy": {
     "title": "Privacy Policy",
@@ -399,30 +1487,30 @@
     "lastUpdated": "Last updated",
     "lastUpdatedDate": "January 5, 2026",
     "introduction": "Introduction",
-    "introText": "Bebelul Meu does not collect or store child data on our servers. We only process your email address for authentication. Child data remains on your device and, optionally, in your private Google Drive folder; we do not keep copies on our servers.",
+    "introText": "My Baby does not collect or store child data on our servers. We only process your email address for authentication. Child data remains on your device and, optionally, in a private folder in your Google Drive account; we do not keep copies on our servers.",
     "dataCollection": "1. What data we collect",
     "email": "Email address:",
     "emailDesc": "used only for authentication and Pro access.",
     "notCollected": "We do not collect:",
-    "notCollectedDesc": "child names, health data, measurements, vaccinations, feeding records, teething data. These remain strictly yours.",
+    "notCollectedDesc": "child names, health data, measurements, vaccinations, feeding, teething. These stay strictly with you.",
     "dataStorage": "2. How data is stored",
     "onDevice": "On your device:",
-    "onDeviceDesc": "Child data is stored locally (browser) and remains on your device.",
+    "onDeviceDesc": "Child data is stored locally (browser) and stays on your device.",
     "googleDrive": "Google Drive (optional):",
     "googleDriveDesc": "If you enable sync, data is stored in the private appDataFolder of your Google Drive account. Only you have access to this folder.",
     "encryption": "Encryption:",
-    "encryptionDesc": "Transfer to Google Drive is done via HTTPS. We do not keep copies of your data on our servers.",
+    "encryptionDesc": "Transmission to Google Drive is done via HTTPS. We do not keep copies of data on our servers.",
     "weStore": "What we store:",
-    "weStoreDesc": "Only your email address (for your account). We do not store child data, measurements, vaccinations, feeding records or other personal child information.",
+    "weStoreDesc": "Only your email address (for the account). We do not store child data, measurements, vaccines, feeding, or other personal child info.",
     "dataAccess": "3. Data access",
-    "onlyYou": "You are the only one with access to your data",
+    "onlyYou": "You are the only one who has access to your data",
     "noShare": "We do not share data with third parties without your consent",
-    "noTracking": "We do not use data for advertising or behavioral analytics",
+    "noTracking": "We do not use data for advertising or behavioral analysis",
     "userRights": "4. Your rights",
-    "rightInfo": "Right to information:",
+    "rightInfo": "Right to info:",
     "rightInfoDesc": "You can access your data anytime",
     "rightCorrection": "Right to correction:",
-    "rightCorrectionDesc": "You can modify or update your data",
+    "rightCorrectionDesc": "You can modify or update data",
     "rightDeletion": "Right to deletion:",
     "rightDeletionDesc": "You can delete any data anytime",
     "rightPortability": "Right to portability:",
@@ -430,37 +1518,53 @@
     "security": "5. Security measures",
     "httpsSecure": "HTTPS for all communications",
     "oauth": "OAuth 2.0 for Google authentication",
-    "tokens": "Google tokens are used only on your device for sync; we do not store them on our servers.",
-    "noTracking2": "We do not use tracking/analytics on child personal data.",
-    "childrenData": "6. Child data protection",
-    "childrenDataDesc": "The app is designed for adults who want to track their children's health. We do not collect or store child data on our servers and never collect data directly from children. Data you enter remains on your device and, optionally, in your private Google Drive folder and is not shared with third parties.",
+    "tokens": "Google tokens are used only on the device for sync; we do not store them on our servers.",
+    "noTracking2": "We do not use tracking/analytics on child's personal data.",
+    "children": "6. Protection of children's data",
+    "childrenDataDesc": "The app is intended for adults who wish to track child health. We do not collect or store child data on our servers and never collect data directly from children.",
     "contact": "7. Contact and complaints"
   },
   "modal": {
     "close": "Close"
   },
   "install": {
-    "title": "Install Bebelul Meu",
+    "title": "Install My Baby",
     "description": "Add the app to your home screen for faster access and more reliable notifications.",
     "install": "Install",
     "later": "Later",
     "offline": "Works offline",
     "offlineDesc": "The app works even without an internet connection.",
     "sync": "Sync with Drive",
-    "syncDesc": "Keep everything safely in the cloud.",
+    "syncDesc": "Keep everything safe in the cloud.",
     "fast": "Fast opening",
-    "fastDesc": "Direct shortcut from your screen."
+    "fastDesc": "Direct shortcut from the screen."
+  },
+  "login": {
+    "mustAcceptTerms": "You must accept Terms and Conditions to create an account.",
+    "authFailed": "Authentication failed.",
+    "guestDataDetected": "Guest data detected",
+    "guestDataMessage": "You have guest data saved. Add them to your account ({{email}})?",
+    "authenticated": "authenticated",
+    "mergeGuest": "Yes, add to account",
+    "deleteGuest": "No, delete guest",
+    "guestDataMerged": "Guest data has been merged with your account!",
+    "guestDataDeleted": "Guest data has been deleted.",
+    "emailAlreadyRegistered": "Email is already registered. Please log in.",
+    "accountCreated": "Account created. Check email for confirmation, then log in.",
+    "invalidCredentials": "Incorrect email or password, or account not confirmed.",
+    "networkError": "Could not connect. Check internet connection.",
+    "genericError": "An error occurred."
   },
   "landing": {
-    "appTitle": "My Baby",
+    "appTitle": "Bebelul",
     "dashboard": "Dashboard",
     "laterButton": "Later",
     "buyNowButton": "Buy now",
     "noDiapersInStock": "Zero diaper stock!",
-    "wantToSeeOffers": "Want to see diaper deals?",
-    "searchDiapers": "💡 We'll automatically search for age-appropriate diapers for your child.",
+    "wantToSeeOffers": "Want to see diaper offers?",
+    "searchDiapers": "💡 We automatically search for suitable diapers for your child's age.",
     "assignDiaperBatch": "Assign diaper pack",
-    "selectBatch": "Choose the pack used by this child:",
+    "selectBatch": "Select the pack used by this child:",
     "stockShort": "Stock:",
     "diapersCount": "pieces",
     "addNewBatch": "Add a new pack",
@@ -468,21 +1572,21 @@
     "use": "Use",
     "diaperType": "Diaper status",
     "wet": "Wet",
-    "poop": "Poopy",
-    "dry": "Clean",
+    "poop": "Poop",
+    "dry": "Dry",
     "notesLabel": "Observations",
-    "normalPlaceholder": "E.g., Normal",
-    "diaperBatchLabel": "📦 Diaper Pack",
+    "normalPlaceholder": "Ex: Normal",
+    "diaperBatchLabel": "📦 Diaper pack",
     "hasActiveDiaper": "In stock: {{count}} pieces",
-    "decreaseFromStock": "Decrease from stock",
-    "willDecrease": "Quantity will be automatically decreased from the pack.",
+    "decreaseFromStock": "Subtract from stock",
+    "willDecrease": "Quantity will be automatically subtracted from pack.",
     "wontAffect": "Stock will not be modified.",
-    "noDiaperBatches": "No diaper packs configured.",
+    "noDiaperBatches": "You have no diaper packs configured.",
     "createNewInSection": "Add a new pack from the Diapers section.",
     "quickFeeding": "Quick feed",
     "feed": "Feeding",
     "selectTypeAndQuantity": "Choose type and quantity:",
-    "feedingType": "Feed type *",
+    "feedingType": "Feeding type *",
     "breastmilk": "Breast",
     "pumped": "Breast milk (bottle)",
     "formula": "Formula",
@@ -492,55 +1596,55 @@
     "startBreastfeeding": "▶️ Start breastfeeding",
     "configureBreastflow": "⚙️ Configure flow",
     "currentBreast": "Breast used:",
-    "switch": "🔄 Switch sides",
+    "switch": "🔄 Switch breast",
     "stop": "⏹️ Stop",
     "orientativeVolume": "Estimated volume: ~{{volume}} ml",
     "pumpedMilkVolume": "Milk quantity (ml) *",
-    "exPumpedVolume": "E.g., 120 ml",
+    "exPumpedVolume": "Ex: 120 ml",
     "anyValueAccepted": "You can enter any value",
     "spoonsFeedingFormula": "Formula scoops *",
-    "actualQuantity": "Actual quantity consumed (ml) *",
-    "exQuantity": "E.g., 150 ml",
+    "actualQuantity": "Consumed quantity (ml) *",
+    "exQuantity": "Ex: 150 ml",
     "ifPreparedMore": "Complete if the baby left milk in the bottle.",
-    "formulaBatch": "Formula container",
-    "availablePortions": "{{count}} servings left",
-    "decreaseStockLabel": "Decrease stock",
-    "stockWillDecrease": "Stock will be updated automatically.",
-    "portions": "servings",
-    "canAddFeedingAnyway": "You can record the feed even without stock.",
+    "formulaBatch": "Formula box",
+    "availablePortions": "{{count}} portions left",
+    "decreaseStockLabel": "Subtract from stock",
+    "stockWillDecrease": "Stock will be automatically updated.",
+    "portions": "portions",
+    "canAddFeedingAnyway": "You can record the meal even without stock.",
     "childIsSleeping": "Check if sleeping",
     "born": "Born on",
-    "diversificationLabel": "🥣 Solid Foods:",
-    "diversificationStarted": "Solid foods started",
-    "diversificationReady": "Ready for solids ({{months}} months)",
+    "diversificationLabel": "🥣 Diversification:",
+    "diversificationStarted": "Diversification started",
+    "diversificationReady": "Ready for diversification ({{months}} months)",
     "diversificationRecommended": "Recommended age: {{date}}",
     "editProfile": "Edit profile",
-    "articlesResources": "Articles & Resources",
-    "medicalGuides": "Medical guides & tips",
+    "articlesResources": "Articles and Resources",
+    "medicalGuides": "Medical guides and tips",
     "premiumTrialPill": "✨ Free Trial Period",
     "unlockAdvancedFeatures": "Unlock all features",
-    "premiumFeatures": "PDF Reports, solid food plan, advanced stats, and cloud backup.",
-    "discoverPlans": "View available plans",
+    "premiumFeatures": "PDF reports, diversification plan, advanced stats, and cloud backup.",
+    "discoverPlans": "See available plans",
     "quickActions": "Quick actions",
     "sleepInProgress": "Sleep in progress",
     "startSleepTracking": "Start sleep tracking",
     "useDiaper": "Diaper",
-    "feedAction": "Feed",
+    "feedAction": "Feeding",
     "administrateMedicine": "Administer medicine",
     "medicineAction": "New dose",
     "timeRemaining": "Time remaining",
     "childTools": "Tools",
     "welcomeMessage": "Welcome!",
-    "addFirstChild": "Add your first child to start the adventure",
+    "addFirstChild": "Add first child to start the adventure",
     "startNow": "Start now",
-    "medications": "MEDICATIONS",
+    "medications": "MEDICINES",
     "diapers": "DIAPERS",
     "formulaMilk": "FORMULA",
     "closeOptions": "Close",
     "vaccinations": "VACCINATIONS",
     "measurements": "MEASUREMENTS",
     "feeding": "FEEDING",
-    "diversification": "SOLIDS",
+    "diversification": "DIVERSIFICATION",
     "teething": "TEETHING",
     "sleep": "SLEEP",
     "treatments": "TREATMENTS",
@@ -550,25 +1654,25 @@
     "addChild": "Add child",
     "addAnotherChild": "Add another child",
     "childNameLabel": "Child's name *",
-    "exampleNameMaria": "E.g., Maria",
-    "exampleNameLuca": "E.g., Luca",
+    "exampleNameMaria": "Ex: Maria",
+    "exampleNameLuca": "Ex: Luca",
     "sexLabel": "Sex",
-    "boy": "Boy 👦",
-    "girl": "Girl 👧",
+    "boy": "Boy",
+    "girl": "Girl",
     "birthDateLabel": "Birth date *",
     "loadDemoData": "Load demo data",
     "seeAppWithData": "Test the app with pre-filled data",
     "emergencyNumbers": "EMERGENCIES",
     "usefulNumbers": "Useful numbers",
-    "manageUsefulNumbers": "Manage phone numbers",
+    "manageUsefulNumbers": "Manage numbers",
     "title": "Title",
-    "exampleEmergency": "E.g., Pediatrician",
+    "exampleEmergency": "Ex: Pediatrician",
     "phoneNumber": "Phone number",
-    "examplePhone": "E.g., 555-0123",
+    "examplePhone": "Ex: 555-0100",
     "category": "Category",
     "medical": "Medical",
     "support": "Support",
-    "other": "Others",
+    "other": "Other",
     "emergency": "Emergency",
     "color": "Color",
     "red": "Red",
@@ -586,50 +1690,71 @@
     "name": "Name",
     "required": "(required)",
     "birthDate": "Birth date",
-    "exampleNameAndrei": "E.g., Andrew",
+    "exampleNameAndrei": "Ex: Andrew",
     "administerDose": "Administer dose",
     "condition": "Reason for administration",
-    "consumeFromStock": "Decrease from pharmacy stock",
-    "doseWillBeRecorded": "The dose will be saved in history.",
-    "stockAutoUpdated": "Stock will be updated automatically.",
+    "consumeFromStock": "Subtract from pharmacy stock",
+    "doseWillBeRecorded": "Dose will be saved in history.",
+    "stockAutoUpdated": "Stock will be automatically updated.",
     "stockWontChange": "Stock will remain unchanged.",
-    "withoutStockConsumption": "Do not decrease stock",
+    "withoutStockConsumption": "Without stock subtraction",
     "options": "OPTIONS",
     "confirmDelete": "CONFIRM DELETION",
-    "deleteChildConfirm": "Delete profile permanently?",
+    "deleteChildConfirm": "Do you want to permanently delete the profile?",
     "deleteChildMessage": "All associated data will be lost.",
     "deleteProfile": "Delete profile",
-    "done": "Done"
+    "done": "Done",
+    "diaperSizes": {
+      "newborn": "Newborn",
+      "small": "Small (S)",
+      "medium": "Medium (M)",
+      "large": "Large (L)",
+      "xlarge": "Extra Large (XL)"
+    },
+    "breastfeedingNote": "Breastfeeding - {{info}} (~{{volume}}ml estimated)",
+    "pumpedMilkNote": "Breastfeeding - pumped milk ({{volume}}ml)",
+    "formulaNoteShort": "Quick feed - {{scoops}} scoops ({{grams}}g powder)",
+    "formulaNoteFull": "Quick feed - {{scoops}} scoops ({{grams}}g powder), drank {{consumed}}ml from {{prepared}}ml",
+    "variant": "Variant",
+    "portion": "portion",
+    "confirmDeleteNumber": "Are you sure you want to delete this number?",
+    "confirmResetNumbers": "Are you sure you want to reset numbers to defaults?",
+    "recordType": {
+      "measurements": "{{count}} measurements",
+      "feedings": "{{count}} feedings"
+    },
+    "cannotChangeBirthDate": "Birth date cannot be modified",
+    "invalidRecordsMessage": "There are {{records}} records with dates before the new birth date ({{date}}). Delete or modify these records first."
   },
   "alerts": {
     "deleteNumber": "Are you sure you want to delete this number?",
-    "resetNumbers": "Do you want to return to standard emergency numbers?",
-    "deleteTestData": "Delete the test child and all associated data?",
-    "testDataGenerated": "Demo data has been generated!",
-    "testDataDeleted": "Demo data has been deleted.",
-    "testModeEnabled": "Demo Mode enabled. Refresh the page.",
+    "resetNumbers": "Want to go back to standard emergency numbers?",
+    "deleteTestData": "Delete test child and all associated data?",
+    "testDataGenerated": "Demo data generated!",
+    "testDataDeleted": "Demo data deleted.",
+    "testModeEnabled": "Demo Mode enabled. Reload page.",
     "testModeDisabled": "Demo Mode disabled.",
     "sleepInProgress": "Baby is sleeping...",
-    "canAddFeedingAnyway": "You can record the feed anyway or add a new container in the Formula page.",
-    "diversificationLabel": "🥣 Solids:",
+    "canAddFeedingAnyway": "You can record the meal or add a new box in the Formula page.",
+    "diversificationLabel": "🥣 Diversification:",
     "diversificationStarted": "started",
     "diversificationReady": "ready ({{months}} months)",
     "diversificationRecommended": "recommended after {{date}}",
     "premiumTrialPill": "✨ Free Trial Period",
-    "unlockAdvancedFeatures": "Enable Premium Features",
+    "unlockAdvancedFeatures": "Activate Premium features",
     "premiumFeatures": "PDF reports, development charts, and cloud backup.",
-    "discoverPlans": "View plans",
+    "discoverPlans": "See plans",
     "formulaMilk": "Formula",
-    "appTitle": "My Baby",
+    "appTitle": "Baby",
     "dashboard": "Dashboard",
-    "articlesResources": "Articles & Resources",
+    "articlesResources": "Articles and Resources",
     "medicalGuides": "Medical guides",
     "moveUp": "Up",
     "moveDown": "Down",
     "assignDiaperBatch": "Choose diaper pack",
     "notesLabel": "Notes",
     "normal": "normal",
-    "normalPlaceholder": "E.g., normal appearance",
+    "normalPlaceholder": "Ex: normal appearance",
     "diaperBatchLabel": "📦 Diaper pack",
     "born": "Born:",
     "quickActions": "Quick actions",
@@ -640,7 +1765,7 @@
     "vaccinations": "Vaccinations",
     "measurements": "Measurements",
     "feeding": "Feeding",
-    "diversification": "Solids",
+    "diversification": "Diversification",
     "teething": "Teething",
     "sleep": "Sleep",
     "treatments": "Treatments",
@@ -651,10 +1776,10 @@
     "category": "Category",
     "medical": "Medical",
     "support": "Support",
-    "other": "Others",
+    "other": "Other",
     "color": "Color",
     "red": "Red",
-    "purple": "Purple",
+    "purple": "Violet",
     "blue": "Blue",
     "yellow": "Yellow",
     "green": "Green",
@@ -662,37 +1787,37 @@
     "resetToDefaults": "Reset",
     "condition": "Condition",
     "sleepInProgressTime": "Sleeping since",
-    "decreaseStockLabel": "Decrease stock",
+    "decreaseStockLabel": "Subtract stock",
     "defaultLabel": "Standard",
     "childIsSleeping": "Baby is sleeping",
-    "exampleNameMaria": "E.g., Maria",
-    "exampleNameLuca": "E.g., Luca",
-    "examplePhone": "E.g., 555-xxxx",
-    "exampleNameAndrei": "E.g., Andrew"
+    "exampleNameMaria": "Ex: Maria",
+    "exampleNameLuca": "Ex: Luca",
+    "examplePhone": "Ex: 555-0101",
+    "exampleNameAndrei": "Ex: Andrew"
   },
   "app": {
     "syncChoice": {
       "importFrom": "Choose what to import from Drive",
-      "keepLocal": "Cancel (keep phone data)",
-      "chooseHow": "How would you like to handle data differences between cloud and phone?",
+      "keepLocal": "Cancel (keep data on phone)",
+      "chooseHow": "How do you want to manage data differences between cloud and phone?",
       "local": "Phone",
       "drive": "Drive",
       "importFromDrive": "Use Drive data",
       "importDesc": "Replaces local data with cloud data.",
       "keepDevice": "Keep local data",
-      "keepDeviceDesc": "Phone data will overwrite the Drive copy.",
-      "mergeAndKeep": "Merge and keep all",
+      "keepDeviceDesc": "Phone data will overwrite Drive copy.",
+      "mergeAndKeep": "Merge and keep everything",
       "mergeDesc": "Combines both sources and keeps the most recent version of each record."
     },
     "syncConfirm": {
-      "title": "⚠️ Overwrite Drive Data",
+      "title": "⚠️ Overwrite Drive data",
       "confirm": "Yes, overwrite",
-      "warning": "Data on this phone will permanently replace your Google Drive backup!",
-      "info": "If you have data saved from another phone, it will be lost.",
+      "warning": "Phone data will permanently replace the Google Drive copy!",
+      "info": "If you saved data from another phone, it will be lost.",
       "sure": "Are you absolutely sure?"
     },
     "proSuccess": {
-      "title": "You are a PRO member!",
+      "title": "You're a PRO member!",
       "desc": "Your subscription has been activated. Thanks for your support!",
       "button": "Let's start!"
     }
@@ -701,7 +1826,7 @@
     "title": "Measurements",
     "height": "Height",
     "weight": "Weight",
-    "headCircumference": "Head circumference",
+    "headCircumference": "Head Circumference",
     "date": "Date",
     "addMeasurement": "Add measurement",
     "chart": "Chart",
@@ -712,18 +1837,18 @@
   "header": {
     "install": "Install",
     "notificationTitle": "Enable alerts",
-    "notificationDesc": "Receive reminders for feedings, sleep, or treatments.",
+    "notificationDesc": "Receive reminders for feeding, sleep, or treatments.",
     "enableNotifications": "Enable now",
     "later": "Maybe later",
     "iosInstallTitle": "Install for full notifications!",
     "iosInstallDesc": "On iPhone, to receive alerts:",
     "iosStep1": "Tap the Share button",
-    "iosStep2": "Choose \"Add to Home Screen\"",
-    "iosStep3": "Open the app from your Home Screen",
+    "iosStep2": "Choose \"Add to home screen\"",
+    "iosStep3": "Open the app from the home screen",
     "badgePro": "⭐ PRO",
     "badgeTrial": "🎁 TRIAL",
     "badgeFree": "🌟 FREE",
-    "upgradeToPro": "Upgrade to Pro",
+    "upgradeToPro": "Upgrade to PRO",
     "manageSubscription": "Manage subscription",
     "monthlyReports": "Monthly reports",
     "exportPdf": "Export PDF",
@@ -733,5 +1858,47 @@
     "backupGoogleDrive": "Drive Sync",
     "generateTestData": "Generate demo data",
     "clearTestData": "Clear demo data"
+  },
+  "stripe": {
+    "errors": {
+      "authRequired": "You must be logged in to upgrade.",
+      "checkoutUrlMissing": "Checkout URL not received.",
+      "notAuthenticated": "Not authenticated.",
+      "portalUrlMissing": "Portal URL not received.",
+      "schedulePlanAuthRequired": "You must be logged in to schedule plan change."
+    }
+  },
+  "articles": {
+    "categories": {
+      "health": {
+        "name": "Health & Development",
+        "description": "Articles about baby growth, development and health"
+      },
+      "vaccines": {
+        "name": "Vaccine & Immunization",
+        "description": "Information about vaccination and immunization program"
+      },
+      "nutrition": {
+        "name": "Nutrition & Feeding",
+        "description": "Guides for breastfeeding, formula and weaning"
+      },
+      "sleep": {
+        "name": "Sleep & Routine",
+        "description": "Tips for healthy sleep and efficient routines"
+      },
+      "skin": {
+        "name": "Skin & Rashes",
+        "description": "Guides for rashes, dermatitis and skin issues"
+      },
+      "digestion": {
+        "name": "Digestion & Stool",
+        "description": "Information about constipation and digestive issues"
+      }
+    }
+  },
+  "languages": {
+    "ro": "Romanian",
+    "en": "English",
+    "it": "Italian"
   }
 }

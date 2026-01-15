@@ -47,10 +47,10 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   chartOffset = signal<number>(0); // 0 = perioada curentă
 
   measurementPeriods: ChartPeriodConfig[] = [
-    { type: 'daily', label: 'Zilnic', icon: '📅' },
-    { type: 'weekly', label: 'Săptămânal', icon: '📊' },
-    { type: 'monthly', label: 'Lunar', icon: '📆' },
-    { type: 'yearly', label: 'Anual', icon: '📈' }
+    { type: 'daily', label: this.translate.instant('measurements.periods.daily'), icon: '📅' },
+    { type: 'weekly', label: this.translate.instant('measurements.periods.weekly'), icon: '📊' },
+    { type: 'monthly', label: this.translate.instant('measurements.periods.monthly'), icon: '📆' },
+    { type: 'yearly', label: this.translate.instant('measurements.periods.yearly'), icon: '📈' }
   ];
 
   chartViewData = computed(() => ({ labels: this.chartLabels(), datasets: this.chartDatasets() }));
@@ -99,7 +99,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
           continue;
         }
         
-        const label = d.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+        const label = d.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' });
         const ageMonths = (d.getTime() - birth.getTime()) / msDay / 30;
         buckets.push({ label, start: d, end: d, ageMonths });
       }
@@ -126,7 +126,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
           continue;
         }
         
-        const label = `${weekStart.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' })} - ${weekEnd.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' })}`;
+        const label = `${weekStart.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' })} - ${weekEnd.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' })}`;
         const mid = new Date(weekStart);
         mid.setDate(weekStart.getDate() + 3);
         const ageMonths = (mid.getTime() - birth.getTime()) / msDay / 30;
@@ -151,7 +151,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
       while (currentMonth <= endMonth && monthCount < 12) {
         const start = new Date(currentMonth);
         const end = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 0);
-        const label = currentMonth.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
+        const label = currentMonth.toLocaleDateString(this.translate.currentLang || 'ro-RO', { month: 'short', year: 'numeric' });
         const mid = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 15);
         const ageMonths = (mid.getTime() - birth.getTime()) / msDay / 30;
         buckets.push({ label, start, end, ageMonths });
@@ -391,7 +391,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
           beginAtZero: false,
           title: {
             display: true,
-            text: unit ? `Valoare (${unit})` : 'Valoare',
+            text: unit ? this.translate.instant('measurements.chartValueUnit', { unit }) : this.translate.instant('measurements.chartValue'),
             color: '#475569',
             font: { size: 12, weight: 'bold' }
           },
@@ -486,8 +486,11 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
 
       if (existingMeasurement) {
         this.modal.openError(
-          'Măsurare existentă',
-          `Deja ai o măsurare de ${this.getCategoryLabel(form.type).toLowerCase()} pentru ziua ${new Date(form.date).toLocaleDateString('ro-RO', { day: '2-digit', month: 'long', year: 'numeric' })}. Poți edita măsurarea existentă sau alege o altă dată.`
+          this.translate.instant('measurements.existingMeasurement'),
+          this.translate.instant('measurements.existingMeasurementMessage', {
+            type: this.getCategoryLabel(form.type).toLowerCase(),
+            date: new Date(form.date).toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'long', year: 'numeric' })
+          })
         );
         return;
       }
@@ -766,22 +769,22 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
     
     if (period === 'daily') {
       // Show: 12 ian - 18 ian
-      const startLabel = first.start.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
-      const endLabel = last.end.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      const startLabel = first.start.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' });
+      const endLabel = last.end.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' });
       return `${startLabel} - ${endLabel}`;
     }
     
     if (period === 'weekly') {
       // Show: 12 ian - 18 ian (week start - week end)
-      const startLabel = first.start.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
-      const endLabel = last.end.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      const startLabel = first.start.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' });
+      const endLabel = last.end.toLocaleDateString(this.translate.currentLang || 'ro-RO', { day: '2-digit', month: 'short' });
       return `${startLabel} - ${endLabel}`;
     }
     
     if (period === 'monthly') {
       // Show: ian 2025 - dec 2025
-      const startLabel = first.start.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
-      const endLabel = last.end.toLocaleDateString('ro-RO', { month: 'short', year: 'numeric' });
+      const startLabel = first.start.toLocaleDateString(this.translate.currentLang || 'ro-RO', { month: 'short', year: 'numeric' });
+      const endLabel = last.end.toLocaleDateString(this.translate.currentLang || 'ro-RO', { month: 'short', year: 'numeric' });
       return `${startLabel} - ${endLabel}`;
     }
     

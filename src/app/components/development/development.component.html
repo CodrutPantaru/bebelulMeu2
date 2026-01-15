@@ -1,8 +1,8 @@
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Dezvoltare Psihomotoare"
-  subtitle="Progres pe intervale de vârstă"
+  [title]="'development.header.title' | translate"
+  [subtitle]="'development.header.subtitle' | translate"
   icon="🧠">
 </app-header>
 
@@ -19,7 +19,7 @@
         (click)="toggleProgressModal()"
         class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-white bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 hover:shadow-xl transition-all duration-300 hover:scale-105"
       >
-        📊 Vezi Progres
+        📊 {{ 'development.progressButton' | translate }}
       </button>
     </div>
 
@@ -40,17 +40,17 @@
           [class.text-slate-800]="selectedAgeRange() !== range"
           class="py-4 px-4 rounded-2xl font-bold transition-all duration-300 shadow-lg border-2 border-transparent hover:scale-105"
         >
-          <div class="text-lg">{{ range.label }}</div>
+          <div class="text-lg">{{ ('development.ageRanges.' + range.labelKey) | translate }}</div>
         </button>
       </div>
     </section>
 
     <!-- Milestones List -->
     <section class="space-y-4">
-      <h2 class="text-xl font-black text-slate-800 px-2">Milestone-uri</h2>
+      <h2 class="text-xl font-black text-slate-800 px-2">{{ 'development.milestonesTitle' | translate }}</h2>
       
       <div *ngIf="rangedMilestones().length === 0" class="text-center py-12">
-        <p class="text-slate-500 text-lg">Nu sunt milestone-uri în acest interval de vârstă.</p>
+        <p class="text-slate-500 text-lg">{{ 'development.noMilestones' | translate }}</p>
       </div>
 
       <div
@@ -73,7 +73,7 @@
             <h4 class="font-bold text-slate-800 text-lg">{{ item.milestone.title }}</h4>
             <div class="flex items-center gap-3 mt-2">
               <span class="text-xs bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-semibold">
-                {{ item.milestone.ageMonths }} luni
+                {{ item.milestone.ageMonths }} {{ 'development.months' | translate }}
               </span>
               <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-semibold whitespace-nowrap">
                 {{ getCategoryEmoji(item.milestone.category) }} {{ getCategoryLabel(item.milestone.category) }}
@@ -92,7 +92,7 @@
           
           <!-- Description -->
           <div>
-            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-2">Descriere</h5>
+            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-2">{{ 'development.description' | translate }}</h5>
             <p class="text-sm text-slate-700 leading-relaxed bg-white/60 rounded-lg p-3 border-l-4 border-purple-400">
               {{ item.milestone.description }}
             </p>
@@ -100,7 +100,7 @@
 
           <!-- Tips -->
           <div>
-            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-2">💡 Sfaturi & Activități</h5>
+            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-2">{{ 'development.tips' | translate }}</h5>
             <p class="text-sm text-slate-700 leading-relaxed bg-white/60 rounded-lg p-3 border-l-4 border-blue-400">
               {{ item.milestone.tips }}
             </p>
@@ -108,7 +108,7 @@
 
           <!-- Notes -->
           <div>
-            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-3">📝 Note Personale</h5>
+            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-3">{{ 'development.notesTitle' | translate }}</h5>
             <div *ngIf="editingNotesId() !== item.milestone.id">
               <div *ngIf="!item.record?.notes" class="text-sm text-slate-500 italic bg-white/60 rounded-lg p-3 border-l-4 border-slate-300">
                 {{ 'development.noNotesAdded' | translate }}
@@ -153,10 +153,10 @@
 
     <!-- Recommended Products Section -->
     <section class="space-y-4">
-      <h2 class="text-xl font-black text-slate-800 px-2">🛍️ Produse Recomandate</h2>
+      <h2 class="text-xl font-black text-slate-800 px-2">{{ 'development.recommendedProductsTitle' | translate }}</h2>
       
       <div *ngIf="recommendedProducts().length === 0" class="text-center py-8 bg-white/90 rounded-2xl border-2 border-slate-100">
-        <p class="text-slate-500">Nu sunt produse recomandate pentru intervalul {{ selectedAgeRange().label }}.</p>
+        <p class="text-slate-500">{{ 'development.noProducts' | translate:{range: ('development.ageRanges.' + selectedAgeRange().labelKey) | translate} }}</p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -169,9 +169,9 @@
         >
           <div class="text-5xl mb-3 group-hover:scale-125 transition-transform duration-300">{{ getProductIcon(product.icon) }}</div>
           <h4 class="font-bold text-sm text-slate-800 line-clamp-2 mb-1">{{ product.title }}</h4>
-          <p class="text-xs text-slate-600 mb-3">{{ product.minAgeMonths }}-{{ product.maxAgeMonths || '36' }} luni</p>
+          <p class="text-xs text-slate-600 mb-3">{{ product.minAgeMonths }}-{{ product.maxAgeMonths || '36' }} {{ 'development.months' | translate }}</p>
           <div class="text-xs text-purple-600 font-bold group-hover:text-purple-700">
-            Vezi oferta →
+            {{ 'development.seeOffer' | translate }} →
           </div>
         </a>
       </div>
@@ -183,7 +183,7 @@
   <!-- Progress Modal -->
   <app-modal-layout
     *ngIf="modal.modalState().showProgressModal"
-    title="Progres Dezvoltare"
+    [title]="'development.progressModal.title' | translate"
     icon="📊"
     theme="purple"
     [showFooter]="true"
@@ -198,7 +198,7 @@
       <section class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-6 border-2 border-purple-200">
         <div class="flex justify-between items-center mb-4">
           <div>
-            <p class="text-xs uppercase tracking-[0.15em] font-black text-purple-600 mb-2">Progres Total</p>
+            <p class="text-xs uppercase tracking-[0.15em] font-black text-purple-600 mb-2">{{ 'development.progressModal.overallTitle' | translate }}</p>
             <p class="text-3xl font-black text-purple-900">
               {{ progress().completed }} / {{ progress().total }}
             </p>
@@ -210,25 +210,25 @@
           <div class="h-full bg-gradient-to-r from-purple-500 to-blue-600 transition-all duration-1000"
             [style.width.%]="progress().percentage"></div>
         </div>
-        <p class="text-center text-lg font-black text-purple-700">{{ progress().percentage }}% Complet</p>
+        <p class="text-center text-lg font-black text-purple-700">{{ progress().percentage }}% {{ 'development.progressModal.completed' | translate }}</p>
       </section>
 
       <!-- Age and Interval Info -->
       <div class="grid grid-cols-2 gap-3">
         <div class="bg-gradient-to-br from-purple-100 to-purple-50 rounded-xl p-4 text-center border border-purple-200">
-          <p class="text-xs font-bold text-purple-600 uppercase mb-1">Vârsta Actuală</p>
-          <p class="text-2xl font-black text-purple-900">{{ childAgeMonths() }} luni</p>
+          <p class="text-xs font-bold text-purple-600 uppercase mb-1">{{ 'development.progressModal.currentAge' | translate }}</p>
+          <p class="text-2xl font-black text-purple-900">{{ childAgeMonths() }} {{ 'development.months' | translate }}</p>
         </div>
         <div class="bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl p-4 text-center border border-blue-200">
-          <p class="text-xs font-bold text-blue-600 uppercase mb-1">Interval Selectat</p>
-          <p class="text-lg font-black text-blue-900">{{ selectedAgeRange().label }}</p>
+          <p class="text-xs font-bold text-blue-600 uppercase mb-1">{{ 'development.progressModal.selectedRange' | translate }}</p>
+          <p class="text-lg font-black text-blue-900">{{ ('development.ageRanges.' + selectedAgeRange().labelKey) | translate }}</p>
         </div>
       </div>
 
       <!-- Range Progress -->
       <section class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 border-2 border-blue-200">
-        <p class="text-xs uppercase tracking-[0.15em] font-black text-blue-600 mb-3">Progres Interval</p>
-        <p class="text-xl font-black text-blue-900 mb-4">{{ selectedAgeRange().label }}</p>
+        <p class="text-xs uppercase tracking-[0.15em] font-black text-blue-600 mb-3">{{ 'development.progressModal.rangeProgress' | translate }}</p>
+        <p class="text-xl font-black text-blue-900 mb-4">{{ ('development.ageRanges.' + selectedAgeRange().labelKey) | translate }}</p>
         
         <div class="flex items-center gap-4 mb-4">
           <div class="flex-1">
@@ -247,11 +247,11 @@
       <!-- Summary Stats -->
       <div class="grid grid-cols-2 gap-3">
         <div class="bg-green-100 rounded-xl p-4 text-center border border-green-200">
-          <p class="text-xs font-bold text-green-600 uppercase">Completate</p>
+          <p class="text-xs font-bold text-green-600 uppercase">{{ 'development.progressModal.completedCount' | translate }}</p>
           <p class="text-2xl font-black text-green-700">{{ progress().completed }}</p>
         </div>
         <div class="bg-amber-100 rounded-xl p-4 text-center border border-amber-200">
-          <p class="text-xs font-bold text-amber-600 uppercase">Rămas</p>
+          <p class="text-xs font-bold text-amber-600 uppercase">{{ 'development.progressModal.remaining' | translate }}</p>
           <p class="text-2xl font-black text-amber-700">{{ progress().total - progress().completed }}</p>
         </div>
       </div>

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "v1",
+    "name": "HepB (Hepatitis B) - Birth Dose",
+    "ageInMonths": 0,
+    "diseases": "Hepatitis B",
+    "administration": "Intramuscular injection",
+    "sideEffects": ["Sleepiness", "Mild fever"],
+    "location": "Hospital/Maternity",
+    "painLevel": 2
+  },
+  {
+    "id": "v2",
+    "name": "Hexavalent 1 (DTPa-IPV-Hib-HepB)",
+    "ageInMonths": 2,
+    "diseases": "Diphtheria, Tetanus, Pertussis, Polio, Hib, Hepatitis B",
+    "administration": "Intramuscular injection (thigh)",
+    "sideEffects": ["Fever", "Irritability", "Local swelling"],
+    "location": "General Practitioner",
+    "painLevel": 5
+  },
+  {
+    "id": "v3",
+    "name": "Pneumococcal 1 (PCV13)",
+    "ageInMonths": 2,
+    "diseases": "Pneumococcal pneumonia, meningitis, otitis",
+    "administration": "Intramuscular injection (thigh)",
+    "sideEffects": ["Fever", "Loss of appetite"],
+    "location": "General Practitioner",
+    "painLevel": 5
+  },
+  {
+    "id": "v4",
+    "name": "Rotavirus 1",
+    "ageInMonths": 2,
+    "diseases": "Rotavirus gastroenteritis",
+    "administration": "Oral dose",
+    "sideEffects": ["Mild diarrhea", "Irritability"],
+    "location": "General Practitioner",
+    "painLevel": 1
+  },
+  {
+    "id": "v5",
+    "name": "Hexavalent 2",
+    "ageInMonths": 4,
+    "diseases": "Diphtheria, Tetanus, Pertussis, Polio, Hib, Hepatitis B",
+    "administration": "Intramuscular injection (thigh)",
+    "sideEffects": ["Fever", "Local redness"],
+    "location": "General Practitioner",
+    "painLevel": 5
+  },
+  {
+    "id": "v6",
+    "name": "Pneumococcal 2 (PCV13)",
+    "ageInMonths": 4,
+    "diseases": "Pneumococcal booster",
+    "administration": "Intramuscular injection",
+    "sideEffects": ["Mild fever"],
+    "location": "General Practitioner",
+    "painLevel": 5
+  },
+  {
+    "id": "v7",
+    "name": "Rotavirus 2",
+    "ageInMonths": 4,
+    "diseases": "Rotavirus gastroenteritis",
+    "administration": "Oral dose",
+    "sideEffects": ["Mild diarrhea"],
+    "location": "General Practitioner",
+    "painLevel": 1
+  },
+  {
+    "id": "v8",
+    "name": "Hexavalent 3",
+    "ageInMonths": 11,
+    "diseases": "Diphtheria, Tetanus, Pertussis, Polio, Hib, Hepatitis B",
+    "administration": "Intramuscular injection",
+    "sideEffects": ["Transient irritability"],
+    "location": "General Practitioner",
+    "painLevel": 5
+  },
+  {
+    "id": "v9",
+    "name": "Pneumococcal 3 (PCV13)",
+    "ageInMonths": 11,
+    "diseases": "Pneumococcal booster",
+    "administration": "Intramuscular injection",
+    "sideEffects": ["Local sensitivity"],
+    "location": "General Practitioner",
+    "painLevel": 5
+  },
+  {
+    "id": "v10",
+    "name": "MMR 1 (Measles-Mumps-Rubella)",
+    "ageInMonths": 12,
+    "diseases": "Measles, Mumps, Rubella",
+    "administration": "Subcutaneous injection (arm)",
+    "sideEffects": ["Mild rash after 5 days", "Fever"],
+    "location": "General Practitioner",
+    "painLevel": 4
+  }
+]

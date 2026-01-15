@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { BehaviorSubject } from 'rxjs';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-reset-password',
@@ -17,6 +17,7 @@ export class ResetPasswordComponent implements OnInit {
   private auth = inject(AuthService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private translate = inject(TranslateService);
 
   newPassword = '';
   confirmPassword = '';
@@ -86,16 +87,16 @@ export class ResetPasswordComponent implements OnInit {
 
   private validatePasswordStrength(password: string): string | null {
     if (password.length < 12) {
-      return 'Parola trebuie să aibă cel puțin 12 caractere.';
+      return this.translate.instant('auth.passwordMinLength');
     }
     if (!/[a-z]/.test(password)) {
-      return 'Parola trebuie să conțină litere mici (a-z).';
+      return this.translate.instant('auth.passwordMustHaveLowercase');
     }
     if (!/[A-Z]/.test(password)) {
-      return 'Parola trebuie să conțină litere mari (A-Z).';
+      return this.translate.instant('auth.passwordMustHaveUppercase');
     }
     if (!/[0-9]/.test(password)) {
-      return 'Parola trebuie să conțină cifre (0-9).';
+      return this.translate.instant('auth.passwordMustHaveDigit');
     }
     return null;
   }
@@ -117,7 +118,7 @@ export class ResetPasswordComponent implements OnInit {
     this.error = '';
 
     if (!this.newPassword.trim()) {
-      this.error = 'Te rugăm să introduci noua parolă.';
+      this.error = this.translate.instant('auth.enterNewPassword');
       this.showToast(this.error, 'error');
       return;
     }
@@ -130,7 +131,7 @@ export class ResetPasswordComponent implements OnInit {
     }
 
     if (this.newPassword !== this.confirmPassword) {
-      this.error = 'Parolele nu se potrivesc.';
+      this.error = this.translate.instant('auth.password_mismatch');
       this.showToast(this.error, 'error');
       return;
     }
@@ -139,7 +140,7 @@ export class ResetPasswordComponent implements OnInit {
     try {
       await this.auth.updatePassword(this.newPassword);
       this.success = true;
-      this.showToast('Parola resetată cu succes!', 'success', 5000);
+      this.showToast(this.translate.instant('auth.passwordResetSuccess'), 'success', 5000);
 
       // Redirect to login after 3 seconds
       setTimeout(() => {
@@ -148,9 +149,9 @@ export class ResetPasswordComponent implements OnInit {
     } catch (e: any) {
       const message = (e?.message || '').toLowerCase();
       if (message.includes('session')) {
-        this.error = 'Link-ul de resetare a expirat. Te rugăm să ceri o nouă resetare.';
+        this.error = this.translate.instant('auth.resetLinkExpired');
       } else {
-        this.error = e?.message || 'A apărut o eroare la resetarea parolei.';
+        this.error = e?.message || this.translate.instant('auth.resetPasswordError');
       }
       this.showToast(this.error, 'error');
     } finally {

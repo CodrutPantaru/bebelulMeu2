@@ -1,8 +1,8 @@
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Alimentație"
-  subtitle="Monitorizează laptele băut"
+  [title]="'feeding.title' | translate"
+  [subtitle]="'feeding.subtitle' | translate"
   icon="🍼"
   bgGradient="from-blue-50 to-emerald-50">
 </app-header>
@@ -13,7 +13,7 @@
     <section class="summary-card">
       <div class="flex justify-between items-start gap-4 flex-wrap">
         <div>
-          <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500">Astăzi</p>
+          <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500">{{ 'feeding.summary.today' | translate }}</p>
           <p class="text-4xl font-black text-slate-800 leading-tight">
             {{ todayTotal() | number:'1.0-0' }} ml
             <span class="text-sm text-slate-400 font-bold">/ {{ dailyTarget() | number:'1.0-0' }} ml</span>
@@ -21,13 +21,13 @@
           <p class="text-sm font-semibold text-slate-500">{{ deficitText }}</p>
         </div>
         <div class="rounded-2xl bg-white border border-emerald-100 shadow-lg px-4 py-3 text-sm font-bold text-emerald-700 space-y-1">
-          <div>{{ childAgeMonths ?? '—' }} luni</div>
+          <div>{{ childAgeMonths ?? '—' }} {{ 'common.months' | translate }}</div>
           <div>
-            Greutate: {{ latestWeightKg ? (latestWeightKg | number:'1.1-2') : '—' }} kg
-            <span *ngIf="isWeightEstimated()" class="text-[10px] text-amber-600 font-semibold">(estimat)</span>
+            {{ 'feeding.summary.weight' | translate }}: {{ latestWeightKg ? (latestWeightKg | number:'1.1-2') : '—' }} kg
+            <span *ngIf="isWeightEstimated()" class="text-[10px] text-amber-600 font-semibold">({{ 'feeding.summary.estimated' | translate }})</span>
           </div>
           <div class="text-[12px] font-semibold text-emerald-600">
-            Țintă: {{ dailyTarget() | number:'1.0-0' }} ml
+            {{ 'feeding.summary.target' | translate }}: {{ dailyTarget() | number:'1.0-0' }} ml
             <span *ngIf="isWeightEstimated()" class="text-[10px] text-slate-500">(~150 ml/kg)</span>
           </div>
         </div>
@@ -43,79 +43,79 @@
       <!-- Modal -->
       <div *ngIf="modal.modalState().addFeeding">
         <app-modal-layout
-          [title]="editingId() ? 'Editează alimentație' : 'Adaugă alimentație'"
+          [title]="editingId() ? ('feeding.modal.editTitle' | translate) : ('feeding.modal.addTitle' | translate)"
           [icon]="'🍼'"
           [theme]="'emerald'"
-          [closeLabel]="'Închide'"
-          [saveLabel]="'Salvează'"
+          [closeLabel]="'common.close' | translate"
+          [saveLabel]="'common.save' | translate"
           [isSaveDisabled]="!isFeedingFormValid()"
           (save)="addFeeding(); closeModal()"
           (close)="closeModal()">
           
           <div content class="space-y-5">
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Tip <span class="text-red-600">*</span></label>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'feeding.form.type' | translate }} <span class="text-red-600">*</span></label>
               <div class="grid grid-cols-3 gap-2">
-                <button type="button" (click)="toggleType('breastmilk')" [class]="typeButtonClass('breastmilk')">🤱 Matern</button>
-                <button type="button" (click)="toggleType('pumped')" [class]="typeButtonClass('pumped')">🍼 Muls</button>
-                <button type="button" (click)="toggleType('formula')" [class]="typeButtonClass('formula')">🍼 Formulă</button>
+                <button type="button" (click)="toggleType('breastmilk')" [class]="typeButtonClass('breastmilk')">🤱 {{ 'feeding.types.breastmilk' | translate }}</button>
+                <button type="button" (click)="toggleType('pumped')" [class]="typeButtonClass('pumped')">🍼 {{ 'feeding.types.pumped' | translate }}</button>
+                <button type="button" (click)="toggleType('formula')" [class]="typeButtonClass('formula')">🍼 {{ 'feeding.types.formula' | translate }}</button>
               </div>
             </div>
 
             <div *ngIf="form().type === 'breastmilk'">
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum lapte matern (ml) <span class="text-red-600">*</span></label>
-              <input type="text" inputmode="decimal" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" placeholder="ex: 120" appSelectOnFocus class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'feeding.form.breastmilkVolume' | translate }} <span class="text-red-600">*</span></label>
+              <input type="text" inputmode="decimal" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" [placeholder]="'feeding.form.volumePlaceholder' | translate" appSelectOnFocus class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
             </div>
 
             <div *ngIf="form().type === 'pumped'">
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Volum lapte muls (ml) <span class="text-red-600">*</span></label>
-                <input type="text" inputmode="decimal" min="0" [ngModel]="form().pumpedVolume" (ngModelChange)="updateForm('pumpedVolume', $event)" placeholder="ex: 110" appSelectOnFocus class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'feeding.form.pumpedVolume' | translate }} <span class="text-red-600">*</span></label>
+                <input type="text" inputmode="decimal" min="0" [ngModel]="form().pumpedVolume" (ngModelChange)="updateForm('pumpedVolume', $event)" [placeholder]="'feeding.form.volumePlaceholder' | translate" appSelectOnFocus class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
             </div>
 
             <div *ngIf="form().type === 'formula'">
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Lingurițe formulă (1-10) *</label>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'feeding.form.formulaPortions' | translate }} *</label>
               <div class="flex items-center gap-3 mb-2">
                 <button type="button" (click)="updateForm('portions', Math.max(1, (form().portions || 1) - 1))" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">−</button>
                 <div class="flex-1 text-center">
                   <span class="text-3xl font-black text-emerald-600">{{ form().portions || 1 }}</span>
                   <span class="text-lg font-bold text-slate-400 ml-1">🥄</span>
-                  <p class="text-xs text-slate-500 mt-1">~{{ (form().portions || 1) * 30 }} ml ({{ (form().portions || 1) * 5 }}g praf)</p>
+                  <p class="text-xs text-slate-500 mt-1">{{ 'feeding.form.portionHint' | translate:{ ml: (form().portions || 1) * 30, grams: (form().portions || 1) * 5 } }}</p>
                 </div>
                 <button type="button" (click)="updateForm('portions', Math.min(10, (form().portions || 1) + 1))" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">+</button>
               </div>
 
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2 mt-4">Alege lotul de formulă</label>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2 mt-4">{{ 'feeding.form.selectLot' | translate }}</label>
               <select [ngModel]="form().formulaLotId" (ngModelChange)="updateForm('formulaLotId', $event)"
                       class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold bg-white">
-                <option value="" disabled>Selecționează lotul</option>
+                <option value="" disabled>{{ 'feeding.form.selectLotPlaceholder' | translate }}</option>
                 <option *ngFor="let lot of formulaLots()" [value]="lot.id">
-                  {{ lot.brand }} • Var {{ lot.variant || '—' }} • {{ lot.packageGrams || '—' }} g • {{ getRemainingPortions(lot) }} porții rămase
+                  {{ lot.brand }} • {{ 'feeding.form.variant' | translate }} {{ lot.variant || '—' }} • {{ lot.packageGrams || '—' }} {{ 'feeding.form.grams' | translate }} • {{ getRemainingPortions(lot) }} {{ 'feeding.form.portionsRemaining' | translate }}
                 </option>
               </select>
-              <p class="text-[11px] text-slate-500 font-semibold mt-1">Scădem stocul din lotul selectat când salvezi hrănirea.</p>
+              <p class="text-[11px] text-slate-500 font-semibold mt-1">{{ 'feeding.form.stockNote' | translate }}</p>
 
               <div class="mt-4">
-                <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate băută efectiv (ml) *</label>
+                <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'feeding.form.consumedVolume' | translate }} *</label>
                 <input type="text"
                        inputmode="decimal"
                        min="0"
                        [ngModel]="form().consumedVolume || ((form().portions || 1) * 30)"
                        (ngModelChange)="updateForm('consumedVolume', $event)"
-                       placeholder="ex: 85"
+                       [placeholder]="'feeding.form.consumedPlaceholder' | translate"
                     appSelectOnFocus
                     class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
-                <p class="text-[11px] text-slate-500 font-semibold mt-1">Poți nota exact cât a băut, chiar dacă ai preparat mai mult.</p>
+                <p class="text-[11px] text-slate-500 font-semibold mt-1">{{ 'feeding.form.consumedNote' | translate }}</p>
               </div>
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Dată și oră <span class="text-red-600">*</span></label>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'common.dateTime' | translate }} <span class="text-red-600">*</span></label>
               <input type="datetime-local" [min]="minDateTime()" [max]="maxDateTime()" [ngModel]="form().time" (ngModelChange)="updateForm('time', $event)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold" />
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Notițe (opțional)</label>
-              <input type="text" [ngModel]="form().notes" (ngModelChange)="updateForm('notes', $event)" placeholder="somn, apetit, etc" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold" />
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'common.notes' | translate }}</label>
+              <input type="text" [ngModel]="form().notes" (ngModelChange)="updateForm('notes', $event)" [placeholder]="'feeding.form.notesPlaceholder' | translate" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold" />
             </div>
           </div>
         </app-modal-layout>
@@ -124,12 +124,12 @@
       <div class="card">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <p class="eyebrow">Grafic {{ chartPeriod() === 'daily' ? 'zilnic' : chartPeriod() === 'weekly' ? 'săptămânal' : chartPeriod() === 'monthly' ? 'lunar' : 'anual' }}</p>
-            <p class="title-sm">Consum {{ chartPeriod() === 'daily' ? 'zilnic (7 zile)' : chartPeriod() === 'weekly' ? 'săptămânal (4 săpt)' : chartPeriod() === 'monthly' ? 'lunar (12 luni)' : 'anual (3 ani)' }}</p>
+            <p class="eyebrow">{{ 'feeding.chart.title' | translate }} {{ getChartPeriodLabel() }}</p>
+            <p class="title-sm">{{ getChartConsumptionLabel() }}</p>
           </div>
           <div class="flex items-center gap-2">
             <button (click)="toggleFullScreenChart()" class="px-2 py-2 md:px-3 md:py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
-              <span class="hidden md:inline">🖥️ Full-screen</span>
+              <span class="hidden md:inline">🖥️ {{ 'feeding.chart.fullscreen' | translate }}</span>
               <span class="md:hidden">🖥️</span>
             </button>
           </div>
@@ -138,16 +138,16 @@
         <!-- Period Selector -->
         <div class="flex gap-2 mb-4">
           <button (click)="setChartPeriod('daily')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'daily' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-            📅 Zilnic
+            📅 {{ 'feeding.chart.periods.daily' | translate }}
           </button>
           <button (click)="setChartPeriod('weekly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'weekly' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-            📊 Săptămânal
+            📊 {{ 'feeding.chart.periods.weekly' | translate }}
           </button>
           <button (click)="setChartPeriod('monthly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'monthly' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-            📅 Lunar
+            📅 {{ 'feeding.chart.periods.monthly' | translate }}
           </button>
           <button (click)="setChartPeriod('yearly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'yearly' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-            📈 Anual
+            📈 {{ 'feeding.chart.periods.yearly' | translate }}
           </button>
         </div>
 
@@ -171,11 +171,11 @@
           </canvas>
         </div>
         <ng-template #emptyChart>
-          <p class="text-sm text-slate-500">Adaugă primele mese pentru a vedea graficul.</p>
+          <p class="text-sm text-slate-500">{{ 'feeding.chart.emptyMessage' | translate }}</p>
         </ng-template>
         <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-4 text-xs font-bold text-slate-600">
           <div *ngFor="let day of weeklyTotals()" class="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 flex flex-col gap-1">
-            <span class="text-[11px] uppercase tracking-[0.12em] text-slate-400">{{ day.date | date:'dd MMM' }}</span>
+            <span class="text-[11px] uppercase tracking-[0.12em] text-slate-400">{{ day.date | date:'dd MMM':undefined:getLocale() }}</span>
             <span class="text-slate-800">{{ day.total | number:'1.0-0' }} ml</span>
           </div>
         </div>
@@ -186,10 +186,10 @@
       <app-history-list
         [items]="feedings()"
         [config]="{ 
-          title: 'Istoric complet',
+          title: translate.instant('feeding.history.title'),
           emptyIcon: '🍼',
           emptyMessage: translate.instant('feeding.emptyMessage'),
-          emptySubtitle: 'Apasă + pentru a adăuga prima alimentație'
+          emptySubtitle: translate.instant('feeding.history.emptySubtitle')
         }"
         [itemTemplate]="feedingItemTemplate"
         (edit)="startEdit($event)"
@@ -204,10 +204,10 @@
             <span *ngIf="item.type === 'formula'">🍼</span>
           </div>
           <div>
-            <p class="text-sm font-black text-slate-800">{{ item.volumeMl }} ml • {{ item.type === 'breastmilk' ? 'Lapte matern' : item.type === 'pumped' ? 'Lapte muls' : 'Formulă' }}</p>
+            <p class="text-sm font-black text-slate-800">{{ item.volumeMl }} ml • {{ getFeedingTypeLabel(item.type) }}</p>
             <p class="text-[12px] text-slate-500 font-semibold">{{ item.timestamp | date:'dd MMM, HH:mm' }}</p>
             <p *ngIf="item.type === 'formula' && item.preparedVolumeMl && item.preparedVolumeMl !== item.volumeMl" class="text-[12px] text-amber-700 font-semibold">
-              Preparat: {{ item.preparedVolumeMl }} ml • Băut: {{ item.volumeMl }} ml
+              {{ 'feeding.history.prepared' | translate }}: {{ item.preparedVolumeMl }} ml • {{ 'feeding.history.consumed' | translate }}: {{ item.volumeMl }} ml
             </p>
             <p *ngIf="item.notes" class="text-[12px] text-slate-600">{{ item.notes }}</p>
           </div>
@@ -218,16 +218,16 @@
     <!-- Confirm Delete Modal (global, not inside list) -->
     <app-modal-layout
       *ngIf="pendingDeleteId()"
-      [title]="'Confirmare ștergere'"
+      [title]="'common.confirmDelete' | translate"
       [icon]="'🗑️'"
       [theme]="'orange'"
-      [closeLabel]="'Anulează'"
-      [saveLabel]="'Șterge'"
+      [closeLabel]="'common.cancel' | translate"
+      [saveLabel]="'common.delete' | translate"
       [isSaveDisabled]="false"
       (close)="cancelDelete()"
       (save)="doDelete()">
       <div content class="space-y-3">
-        <p class="text-slate-700 font-semibold">Sigur doriți să ștergeți această alimentație?</p>
+        <p class="text-slate-700 font-semibold">{{ 'feeding.deleteConfirmMessage' | translate }}</p>
       </div>
     </app-modal-layout>
 
@@ -236,8 +236,8 @@
   <!-- Page Footer -->
   <app-page-footer 
     backRoute="/" 
-    backLabel="Înapoi" 
-    addLabel="Alimentație" 
+    [backLabel]="'common.back' | translate" 
+    [addLabel]="'feeding.title' | translate" 
     buttonColor="emerald"
     [hidden]="modal.modalState().addFeeding || fullScreenChartOpen()"
     (add)="openModal()">
@@ -248,8 +248,8 @@
     <!-- Header -->
     <div class="bg-white/10 backdrop-blur-xl border-b border-white/20 px-6 py-4 flex justify-between items-center">
       <div>
-        <h2 class="text-2xl font-black text-white">Grafic Consum Alimentație</h2>
-        <p class="text-sm text-gray-300 mt-1">Ultimele 7 zile - Consum zilnic</p>
+        <h2 class="text-2xl font-black text-white">{{ 'feeding.chart.fullscreenTitle' | translate }}</h2>
+        <p class="text-sm text-gray-300 mt-1">{{ getChartConsumptionLabel() }}</p>
       </div>
       <button (click)="toggleFullScreenChart()" class="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-2xl transition-all">
         ✕
@@ -273,11 +273,11 @@
       <div class="flex flex-wrap gap-4 justify-center text-sm text-gray-200">
         <span class="inline-flex items-center gap-2">
           <span class="w-8 h-1 bg-gradient-to-r from-emerald-500 to-green-500"></span>
-          Consum zilnic (ml)
+          {{ 'feeding.chart.consumptionLabel' | translate }}
         </span>
         <span class="inline-flex items-center gap-2">
           <span class="px-3 py-1 bg-white/20 rounded-lg font-bold">{{ dailyTarget() | number:'1.0-0' }} ml</span>
-          Țintă zilnică
+          {{ 'feeding.summary.dailyTarget' | translate }}
         </span>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { Injectable, signal, computed, inject, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { SupabaseService } from './supabase.service';
 import { StorageService } from './storage.service';
 import { Session } from '@supabase/supabase-js';
@@ -9,6 +10,7 @@ export class AuthService implements OnDestroy {
   private supabase = inject(SupabaseService).getClient();
   private router = inject(Router);
   private storage = inject(StorageService);
+  private translate = inject(TranslateService);
   private visibilityChangeListener: (() => void) | null = null;
 
   session = signal<Session | null>(null);
@@ -139,7 +141,7 @@ export class AuthService implements OnDestroy {
     // Supabase returns success but no session if email already exists
     // This happens when email confirmation is required
     if (!data.session && !data.user?.identities?.length) {
-      throw new Error('Email deja înregistrat. Autentifică-te sau recuperează parola.');
+      throw new Error(this.translate.instant('auth.errors.emailAlreadyRegistered'));
     }
     
     this.session.set(data.session);
@@ -149,7 +151,7 @@ export class AuthService implements OnDestroy {
   async startTrial(days = 10) {
     const user = this.user();
     if (!user) {
-      throw new Error('Trebuie să fii autentificat pentru a activa trialul.');
+      throw new Error(this.translate.instant('auth.errors.authRequiredForTrial'));
     }
 
     const clampedDays = Math.min(Math.max(Math.floor(days), 1), 30);
@@ -164,7 +166,7 @@ export class AuthService implements OnDestroy {
     const { data, error } = await this.supabase.functions.invoke('start-trial', invokeOptions);
 
     if (error) {
-      throw new Error(error.message || 'Nu am putut porni trialul.');
+      throw new Error(error.message || this.translate.instant('auth.errors.couldNotStartTrial'));
     }
 
     await this.refreshSession();

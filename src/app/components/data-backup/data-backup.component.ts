@@ -86,7 +86,7 @@ export class DataBackupComponent {
     this.checkingDrive.set(true);
     this.driveFileDetected.set(null);
     this.driveChildren.set([]);
-    this.fullPageMessage.set('Verificăm backup-ul existent în Drive...');
+    this.fullPageMessage.set(this.translate.instant('backup.messages.checkingExisting'));
     this.fullPageLoading.set(true);
     
     try {
@@ -115,7 +115,7 @@ export class DataBackupComponent {
       this.selectedFromLocal.set(allLocalIds);
       this.selectedFromDrive.set(allDriveIds);
       
-      this.lastMessage.set(!!data ? 'Backup găsit în Drive.' : 'Nu există backup în Drive.');
+      this.lastMessage.set(!!data ? this.translate.instant('backup.messages.foundInDrive') : this.translate.instant('backup.messages.noneInDrive'));
     } catch (err: any) {
       this.driveFileDetected.set(false);
       this.driveChildren.set([]);
@@ -126,7 +126,7 @@ export class DataBackupComponent {
       const allLocalIds = new Set(this.children().map((c: any) => c.id));
       this.selectedFromLocal.set(allLocalIds);
       this.selectedFromDrive.set(new Set());
-      this.lastMessage.set(err?.message || 'Nu am putut verifica backup-ul din Drive.');
+      this.lastMessage.set(err?.message || this.translate.instant('backup.messages.verifyFailed'));
     } finally {
       this.checkingDrive.set(false);
       this.fullPageLoading.set(false);
@@ -151,7 +151,7 @@ export class DataBackupComponent {
     this.checkingDrive.set(true);
     this.driveFileDetected.set(null);
     this.driveChildren.set([]);
-    this.fullPageMessage.set('Verificăm backup-ul existent în Drive...');
+    this.fullPageMessage.set(this.translate.instant('backup.messages.checkingExisting'));
     this.fullPageLoading.set(true);
     try {
       const localChildren = this.children();
@@ -178,7 +178,7 @@ export class DataBackupComponent {
       this.selectedFromLocal.set(allLocalIds);
       this.selectedFromDrive.set(allDriveIds);
       
-      this.lastMessage.set(!!data ? 'Backup găsit în Drive.' : 'Nu există backup în Drive.');
+      this.lastMessage.set(!!data ? this.translate.instant('backup.messages.foundInDrive') : this.translate.instant('backup.messages.noneInDrive'));
     } catch (err: any) {
       this.driveFileDetected.set(false);
       this.driveChildren.set([]);
@@ -189,7 +189,7 @@ export class DataBackupComponent {
       const allLocalIds = new Set(this.children().map((c: any) => c.id as string));
       this.selectedFromLocal.set(allLocalIds);
       this.selectedFromDrive.set(new Set());
-      this.lastMessage.set(err?.message || 'Nu am putut verifica backup-ul din Drive.');
+      this.lastMessage.set(err?.message || this.translate.instant('backup.messages.verifyFailed'));
     } finally {
       this.checkingDrive.set(false);
       this.fullPageLoading.set(false);
@@ -256,7 +256,7 @@ export class DataBackupComponent {
 
   async uploadToDrive(): Promise<void> {
     this.showUploadConfirm.set(false);
-    this.fullPageMessage.set('Se încarcă backup-ul în Google Drive... Poate dura câteva momente.');
+    this.fullPageMessage.set(this.translate.instant('backup.messages.uploading'));
     this.fullPageLoading.set(true);
     this.uploadState.set('running');
     this.lastMessage.set('');
@@ -359,11 +359,11 @@ export class DataBackupComponent {
       
       await this.drive.syncToDrive(payload);
       this.uploadState.set('success');
-      this.lastMessage.set('Datele au fost încărcate manual în Google Drive.');
+      this.lastMessage.set(this.translate.instant('backup.messages.uploaded'));
       this.toast.success(this.translate.instant('toasts.success.backupUploaded'));
     } catch (err: any) {
       this.uploadState.set('error');
-      this.lastMessage.set(err?.message || 'Nu am putut încărca datele.');
+      this.lastMessage.set(err?.message || this.translate.instant('backup.messages.uploadFailed'));
       this.toast.error(this.translate.instant('toasts.error.uploadFailed'));
     }
     this.fullPageLoading.set(false);
@@ -385,20 +385,20 @@ export class DataBackupComponent {
 
     this.downloadState.set('running');
     this.lastMessage.set('');
-    this.fullPageMessage.set('Se descarcă și aplică datele din Google Drive... Poate dura câteva momente.');
+    this.fullPageMessage.set(this.translate.instant('backup.messages.downloading'));
     this.fullPageLoading.set(true);
     try {
       // Use only children selected from Drive in the modal
       const selectedIds = Array.from(this.selectedFromDrive());
       await this.storage.loadFromDriveFiltered(selectedIds);
       this.downloadState.set('success');
-      this.lastMessage.set('Am descărcat datele din Google Drive și le-am aplicat local.');
+      this.lastMessage.set(this.translate.instant('backup.messages.downloaded'));
       this.toast.success(this.translate.instant('toasts.success.dataDownloaded'));
     } catch (err: any) {
       this.downloadState.set('error');
       const msg = err?.message === 'AUTH_EXPIRED'
-        ? 'Sesiunea Google a expirat. Te rugăm să te reconectezi.'
-        : (err?.message || 'Nu am putut descărca datele.');
+        ? this.translate.instant('backup.messages.sessionExpired')
+        : (err?.message || this.translate.instant('backup.messages.downloadFailed'));
       this.lastMessage.set(msg);
       this.toast.error(msg);
     }

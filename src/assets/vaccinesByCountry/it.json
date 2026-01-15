@@ -1,0 +1,102 @@
+[
+  {
+    "id": "v1",
+    "name": "HepB (Epatite B) - Dose alla nascita",
+    "ageInMonths": 0,
+    "diseases": "Epatite B",
+    "administration": "Iniezione intramuscolare",
+    "sideEffects": ["Sonnolenza", "Febbre lieve"],
+    "location": "Ospedale/Maternità",
+    "painLevel": 2
+  },
+  {
+    "id": "v2",
+    "name": "Esavalente 1 (DTPa-IPV-Hib-HepB)",
+    "ageInMonths": 2,
+    "diseases": "Difterite, Tetano, Pertosse, Polio, Hib, Epatite B",
+    "administration": "Iniezione intramuscolare (coscia)",
+    "sideEffects": ["Febbre", "Irritabilità", "Gonfiore locale"],
+    "location": "Medico di base",
+    "painLevel": 5
+  },
+  {
+    "id": "v3",
+    "name": "Pneumococcica 1 (PCV13)",
+    "ageInMonths": 2,
+    "diseases": "Polmonite pneumococcica, meningite, otite",
+    "administration": "Iniezione intramuscolare (coscia)",
+    "sideEffects": ["Febbre", "Perdita di appetito"],
+    "location": "Medico di base",
+    "painLevel": 5
+  },
+  {
+    "id": "v4",
+    "name": "Rotavirus 1",
+    "ageInMonths": 2,
+    "diseases": "Gastroenterite da rotavirus",
+    "administration": "Dose orale",
+    "sideEffects": ["Diarrea lieve", "Irritabilità"],
+    "location": "Medico di base",
+    "painLevel": 1
+  },
+  {
+    "id": "v5",
+    "name": "Esavalente 2",
+    "ageInMonths": 4,
+    "diseases": "Difterite, Tetano, Pertosse, Polio, Hib, Epatite B",
+    "administration": "Iniezione intramuscolare (coscia)",
+    "sideEffects": ["Febbre", "Rossore locale"],
+    "location": "Medico di base",
+    "painLevel": 5
+  },
+  {
+    "id": "v6",
+    "name": "Pneumococcica 2 (PCV13)",
+    "ageInMonths": 4,
+    "diseases": "Richiamo pneumococcico",
+    "administration": "Iniezione intramuscolare",
+    "sideEffects": ["Febbre lieve"],
+    "location": "Medico di base",
+    "painLevel": 5
+  },
+  {
+    "id": "v7",
+    "name": "Rotavirus 2",
+    "ageInMonths": 4,
+    "diseases": "Gastroenterite da rotavirus",
+    "administration": "Dose orale",
+    "sideEffects": ["Diarrea lieve"],
+    "location": "Medico di base",
+    "painLevel": 1
+  },
+  {
+    "id": "v8",
+    "name": "Esavalente 3",
+    "ageInMonths": 11,
+    "diseases": "Difterite, Tetano, Pertosse, Polio, Hib, Epatite B",
+    "administration": "Iniezione intramuscolare",
+    "sideEffects": ["Irritabilità transitoria"],
+    "location": "Medico di base",
+    "painLevel": 5
+  },
+  {
+    "id": "v9",
+    "name": "Pneumococcica 3 (PCV13)",
+    "ageInMonths": 11,
+    "diseases": "Richiamo pneumococcico",
+    "administration": "Iniezione intramuscolare",
+    "sideEffects": ["Sensibilità locale"],
+    "location": "Medico di base",
+    "painLevel": 5
+  },
+  {
+    "id": "v10",
+    "name": "MPR 1 (Morbillo-Parotite-Rosolia)",
+    "ageInMonths": 12,
+    "diseases": "Morbillo, Parotite, Rosolia",
+    "administration": "Iniezione sottocutanea (braccio)",
+    "sideEffects": ["Eruzione cutanea lieve dopo 5 giorni", "Febbre"],
+    "location": "Medico di base",
+    "painLevel": 4
+  }
+]

@@ -8,16 +8,25 @@ export class I18nService {
   private translate = inject(TranslateService);
   currentLanguage = signal<string>('ro');
   availableLanguages = ['ro', 'en', 'it'];
+  private initialized = false;
   
   private readonly LANGUAGE_KEY = 'app-language';
 
   constructor() {
+    this.init();
+  }
+
+  init(): void {
+    if (this.initialized) {
+      return;
+    }
+    this.initialized = true;
     this.initializeLanguage();
   }
 
   private initializeLanguage(): void {
     // Get saved language or use browser language or default to Romanian
-    const savedLanguage = localStorage.getItem(this.LANGUAGE_KEY);
+    const savedLanguage = localStorage.getItem(this.LANGUAGE_KEY)?.split('-')[0].toLowerCase();
     let languageToUse = 'it'; // Default
 
     if (savedLanguage && this.availableLanguages.includes(savedLanguage)) {
@@ -39,6 +48,8 @@ export class I18nService {
   }
 
   setLanguage(language: string): void {
+    language = language.split('-')[0].toLowerCase();
+
     if (!this.availableLanguages.includes(language)) {
       console.warn(`Language ${language} not available. Using 'ro'.`);
       language = 'ro';
@@ -59,11 +70,6 @@ export class I18nService {
   }
 
   getLanguageName(code: string): string {
-    const names: Record<string, string> = {
-      'ro': 'Română',
-      'en': 'English',
-      'it': 'Italiano'
-    };
-    return names[code] || code;
+    return this.translate.instant(`languages.${code}`);
   }
 }

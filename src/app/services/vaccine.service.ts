@@ -1,8 +1,10 @@
 import { Injectable, inject, computed, signal, effect } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { StorageService } from './storage.service';
 import { VaccineItem } from '../models/vaccine-item.model';
 import { Child } from '../models/child.model';
 import { UserScopedStorageService } from './user-scoped-storage.service';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -10,92 +12,75 @@ import { UserScopedStorageService } from './user-scoped-storage.service';
 export class VaccineService {
   private storage = inject(StorageService);
   private scopedStorage = inject(UserScopedStorageService);
+  private http = inject(HttpClient);
   private optionalVaccinesVersion = signal(0);
+  private vaccineScheduleCache = signal<Map<string, any[]>>(new Map());
+
+  private personalizedTimelineState = signal<VaccineItem[]>([]);
 
   constructor() {
     effect(() => {
       this.scopedStorage.scope();
       this.optionalVaccinesVersion.update(v => v + 1);
     });
-  }
 
-  /**
-   * Datele brute conform Calendarului Național de Vaccinare din România.
-   * Am omis 'dueDate' aici deoarece este calculat dinamic în funcție de naștere.
-   */
-  private readonly rawSchedule: Omit<VaccineItem, 'dueDate' | 'childId'>[] = [
-    { 
-      id: 'v1', name: 'HepB (Hepatitic B)', ageInMonths: 0, 
-      diseases: 'Hepatita B', administration: 'Injecție intramusculară', 
-      sideEffects: ['Somnolență', 'Febră ușoară'], location: 'Maternitate', painLevel: 2 
-    },
-    { 
-      id: 'v2', name: 'BCG (Tuberculoză)', ageInMonths: 0, 
-      diseases: 'Tuberculoza (forme grave)', administration: 'Injecție intradermică (braț stâng)', 
-      sideEffects: ['Mică ulcerație locală', 'Nodul'], location: 'Maternitate', painLevel: 3 
-    },
-    { 
-      id: 'v3', name: 'Hexavalent 1 (DTPa-VPI-Hib-HepB)', ageInMonths: 2, 
-      diseases: 'Difterie, Tetanos, Pertussis, Polio, Hib, HepB', administration: 'Injecție intramusculară (coapsă)', 
-      sideEffects: ['Febră', 'Iritabilitate', 'Indurație locală'], location: 'Medic familie', painLevel: 5 
-    },
-    { 
-      id: 'v4', name: 'Pneumococic 1', ageInMonths: 2, 
-      diseases: 'Pneumonii, Otite, Meningite pneumococice', administration: 'Injecție intramusculară (coapsă)', 
-      sideEffects: ['Scăderea poftei de mâncare', 'Febră'], location: 'Medic familie', painLevel: 5 
-    },
-    { 
-      id: 'v5', name: 'Hexavalent 2', ageInMonths: 4, 
-      diseases: 'Difterie, Tetanos, Pertussis, Polio, Hib, HepB', administration: 'Injecție intramusculară (coapsă)', 
-      sideEffects: ['Febră', 'Roșeață locală'], location: 'Medic familie', painLevel: 5 
-    },
-    { 
-      id: 'v6', name: 'Pneumococic 2', ageInMonths: 4, 
-      diseases: 'Rapel pneumococic', administration: 'Injecție intramusculară', 
-      sideEffects: ['Febră ușoară'], location: 'Medic familie', painLevel: 5 
-    },
-    { 
-      id: 'v7', name: 'Hexavalent 3', ageInMonths: 11, 
-      diseases: 'Rapel final hexavalent', administration: 'Injecție intramusculară', 
-      sideEffects: ['Iritabilitate tranzitorie'], location: 'Medic familie', painLevel: 5 
-    },
-    { 
-      id: 'v8', name: 'Pneumococic 3', ageInMonths: 11, 
-      diseases: 'Rapel final pneumococic', administration: 'Injecție intramusculară', 
-      sideEffects: ['Sensibilitate locală'], location: 'Medic familie', painLevel: 5 
-    },
-    { 
-      id: 'v9', name: 'ROR 1 (Rujeolă-Oreion-Rubeolă)', ageInMonths: 12, 
-      diseases: 'Rujeolă, Oreion, Rubeolă', administration: 'Injecție subcutanată (braț)', 
-      sideEffects: ['Erupție ușoară după 5 zile', 'Febră'], location: 'Medic familie', painLevel: 4 
-    },
-    { 
-      id: 'v10', name: 'DTPa 1 (Tetravalent)', ageInMonths: 60, 
-      diseases: 'Difterie, Tetanos, Pertussis, Polio', administration: 'Injecție intramusculară', 
-      sideEffects: ['Durere locală', 'Febră'], location: 'Medic familie', painLevel: 6 
-    }
-  ];
+    // Load vaccines when active child changes
+    effect(async () => {
+      const activeChild = this.storage.getActiveChild();
+      if (!activeChild || !activeChild.birthDate) {
+        this.personalizedTimelineState.set([]);
+        return;
+      }
+
+      const birthDate = new Date(activeChild.birthDate);
+      const country = activeChild.country || 'ro';
+      const rawSchedule = await this.loadVaccineSchedule(country);
+
+      const timeline = rawSchedule.map(vaccine => {
+        const dueDate = new Date(birthDate);
+        dueDate.setMonth(dueDate.getMonth() + vaccine.ageInMonths);
+        return {
+          ...vaccine,
+          childId: activeChild.id,
+          dueDate: dueDate
+        } as VaccineItem;
+      });
+
+      this.personalizedTimelineState.set(timeline);
+    });
+  }
 
   /**
    * SIGNAL COMPUTED: Generează calendarul personalizat pentru copilul activ.
    * Se declanșează automat când se schimbă copilul activ sau lista de copii.
    */
-  personalizedTimeline = computed(() => {
-    const activeChild = this.storage.getActiveChild();
-    if (!activeChild || !activeChild.birthDate) {
+  personalizedTimeline = computed(() => this.personalizedTimelineState());
+
+  /**
+   * Load vaccine schedule for a specific country
+   */
+  private async loadVaccineSchedule(country: string = 'ro'): Promise<any[]> {
+    const cache = this.vaccineScheduleCache();
+    if (cache.has(country)) {
+      return cache.get(country) || [];
+    }
+
+    try {
+      const schedule = await firstValueFrom(
+        this.http.get<any[]>(`/assets/vaccinesByCountry/${country}.json`)
+      );
+      cache.set(country, schedule);
+      this.vaccineScheduleCache.set(new Map(cache));
+      return schedule;
+    } catch (error) {
+      console.error(`Failed to load vaccine schedule for ${country}:`, error);
+      // Fallback to Romanian schedule
+      if (country !== 'ro') {
+        return this.loadVaccineSchedule('ro');
+      }
       return [];
     }
-    const birthDate = new Date(activeChild.birthDate);
-    return this.rawSchedule.map(vaccine => {
-      const dueDate = new Date(birthDate);
-      dueDate.setMonth(dueDate.getMonth() + vaccine.ageInMonths);
-      return {
-        ...vaccine,
-        childId: activeChild.id,
-        dueDate: dueDate
-      } as VaccineItem;
-    });
-  });
+  }
 
   /**
    * Metodă utilitară pentru a verifica dacă un vaccin este "întârziat"

@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, computed, inject, signal, ViewChildren, QueryList, AfterViewInit } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ViewChildren, QueryList, AfterViewInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, LineController, BarController } from 'chart.js';
 import { StorageService } from '../../services/storage.service';
@@ -10,6 +10,7 @@ import { DiaperService, DiaperChange } from '../../services/diaper.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
+import { Subscription } from 'rxjs';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, LineController, BarController);
 
@@ -20,12 +21,13 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement
   templateUrl: './diaper-history.component.html',
   styleUrl: './diaper-history.component.css'
 })
-export class DiaperHistoryComponent implements OnInit, AfterViewInit {
+export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChildren(BaseChartDirective) charts?: QueryList<BaseChartDirective>;
   
   fullScreenChartOpen = signal(false);
   chartPeriod = signal<'daily' | 'weekly' | 'monthly'>('daily');
   chartOffset = signal(0);
+  lang = signal('ro');
   
   // Edit/delete state
   editingChange = signal<DiaperChange | null>(null);
@@ -42,14 +44,16 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit {
   private storage = inject(StorageService);
   private diaperService = inject(DiaperService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
+  private langSub?: Subscription;
   protected readonly Math = Math;
 
   formatDate(timestamp: string): string {
-    return new Date(timestamp).toLocaleString('ro-RO', { 
-      day: 'numeric', 
-      month: 'short', 
-      hour: '2-digit', 
-      minute: '2-digit' 
+    return new Date(timestamp).toLocaleString(this.lang(), {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit'
     });
   }
 
@@ -65,8 +69,9 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit {
     const changes = this.diaperChanges();
     const period = this.chartPeriod();
     const offset = this.chartOffset();
-    
-    return this.buildChartData(changes, period, offset);
+    const lang = this.lang();
+
+    return this.buildChartData(changes, period, offset, lang);
   });
 
   chartOptions: ChartOptions<'bar'> = {
@@ -81,7 +86,10 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit {
         callbacks: {
           label: (context) => {
             const label = context.dataset.label || '';
-            return `${label}: ${context.parsed.y}`;
+            return this.translate.instant('diaperHistory.periods.tooltip', {
+              label,
+              value: context.parsed.y
+            });
           }
         }
       }
@@ -100,6 +108,12 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit {
     if (!this.activeChild()) {
       this.router.navigate(['/']);
     }
+
+    this.lang.set(this.translate.currentLang || 'ro');
+    this.langSub = this.translate.onLangChange.subscribe(event => {
+      this.lang.set(event.lang);
+      setTimeout(() => this.updateCharts(), 50);
+    });
   }
 
   ngAfterViewInit(): void {
@@ -110,11 +124,18 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit {
     this.charts?.forEach(chart => chart.update());
   }
 
-  private buildChartData(changes: DiaperChange[], period: 'daily' | 'weekly' | 'monthly', offset: number) {
+  ngOnDestroy(): void {
+    this.langSub?.unsubscribe();
+  }
+
+  private buildChartData(changes: DiaperChange[], period: 'daily' | 'weekly' | 'monthly', offset: number, lang: string) {
     const now = new Date();
     let startDate: Date;
     let endDate: Date;
     let labels: string[] = [];
+    const wetLabel = `💧 ${this.translate.instant('diaperHistory.changeTypes.wet')}`;
+    const poopLabel = `💩 ${this.translate.instant('diaperHistory.changeTypes.poop')}`;
+    const dryLabel = `✨ ${this.translate.instant('diaperHistory.changeTypes.dry')}`;
 
     if (period === 'daily') {
       endDate = new Date(now);
@@ -125,7 +146,7 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit {
       for (let i = 0; i < 7; i++) {
         const d = new Date(startDate);
         d.setDate(d.getDate() + i);
-        labels.push(d.toLocaleDateString('ro-RO', { weekday: 'short' }));
+        labels.push(d.toLocaleDateString(lang, { weekday: 'short' }));
       }
     } else if (period === 'weekly') {
       endDate = new Date(now);
@@ -136,7 +157,7 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit {
       for (let i = 0; i < 4; i++) {
         const weekStart = new Date(startDate);
         weekStart.setDate(weekStart.getDate() + (i * 7));
-        labels.push(`S${i + 1}`);
+        labels.push(this.translate.instant('diaperHistory.periods.weekLabel', { index: i + 1 }));
       }
     } else {
       endDate = new Date(now.getFullYear(), now.getMonth() - offset, 1);
@@ -179,21 +200,21 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit {
       labels,
       datasets: [
         {
-          label: '💧 Umed',
+          label: wetLabel,
           data: wetData,
           backgroundColor: 'rgba(59, 130, 246, 0.6)',
           borderColor: 'rgb(59, 130, 246)',
           borderWidth: 1
         },
         {
-          label: '💩 Scaun',
+          label: poopLabel,
           data: poopData,
           backgroundColor: 'rgba(245, 158, 11, 0.6)',
           borderColor: 'rgb(245, 158, 11)',
           borderWidth: 1
         },
         {
-          label: '✨ Curat',
+          label: dryLabel,
           data: dryData,
           backgroundColor: 'rgba(107, 114, 128, 0.6)',
           borderColor: 'rgb(107, 114, 128)',
@@ -235,16 +256,16 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit {
       endDate.setDate(endDate.getDate() - offset);
       const startDate = new Date(endDate);
       startDate.setDate(startDate.getDate() - 6);
-      return `${startDate.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' })} - ${endDate.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' })}`;
+      return `${startDate.toLocaleDateString(this.lang(), { day: 'numeric', month: 'short' })} - ${endDate.toLocaleDateString(this.lang(), { day: 'numeric', month: 'short' })}`;
     } else if (period === 'weekly') {
       const endDate = new Date(now);
       endDate.setDate(endDate.getDate() - (offset * 7));
       const startDate = new Date(endDate);
       startDate.setDate(startDate.getDate() - 27);
-      return `${startDate.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' })} - ${endDate.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' })}`;
+      return `${startDate.toLocaleDateString(this.lang(), { day: 'numeric', month: 'short' })} - ${endDate.toLocaleDateString(this.lang(), { day: 'numeric', month: 'short' })}`;
     } else {
       const targetDate = new Date(now.getFullYear(), now.getMonth() - offset, 1);
-      return targetDate.toLocaleDateString('ro-RO', { month: 'long', year: 'numeric' });
+        return targetDate.toLocaleDateString(this.lang(), { month: 'long', year: 'numeric' });
     }
   }
 

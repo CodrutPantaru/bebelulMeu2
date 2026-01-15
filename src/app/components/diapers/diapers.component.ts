@@ -390,19 +390,19 @@ export class DiapersComponent implements OnInit {
   getRealDailyUsage(diaper: Diaper): string {
     const real = this.diaperService.getRealDailyUsage(diaper.id);
     if (real === null) {
-      return `${diaper.avgDailyUsage}/zi`;
+      return this.translate.instant('diapers.usage.daily', { value: diaper.avgDailyUsage });
     }
-    return `${real}/zi (real)`;
+    return this.translate.instant('diapers.usage.real', { value: real });
   }
 
   getStatusBadge(status: DiaperStatus): { bg: string; text: string; label: string } {
     switch (status) {
       case 'critical':
-        return { bg: 'bg-red-100', text: 'text-red-700', label: '⚠️ Urgent!' };
+        return { bg: 'bg-red-100', text: 'text-red-700', label: this.translate.instant('diapers.statusBadge.critical') };
       case 'low':
-        return { bg: 'bg-yellow-100', text: 'text-yellow-700', label: '📉 Mic' };
+        return { bg: 'bg-yellow-100', text: 'text-yellow-700', label: this.translate.instant('diapers.statusBadge.low') };
       case 'ok':
-        return { bg: 'bg-green-100', text: 'text-green-700', label: '✓ OK' };
+        return { bg: 'bg-green-100', text: 'text-green-700', label: this.translate.instant('diapers.statusBadge.ok') };
     }
   }
 

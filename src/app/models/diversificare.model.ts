@@ -32,83 +32,83 @@ export interface DiversificareStatus {
   recommendedStartDate: string; // data recomandată de început (4+ luni)
 }
 
-export const FOOD_STAGES: { value: FoodStage; label: string; ageRange: string; description: string }[] = [
+export const FOOD_STAGES: { value: FoodStage; labelKey: string; ageRangeKey: string; descriptionKey: string }[] = [
   {
     value: 'stage1',
-    label: 'Etapa 1 (4-6 luni)',
-    ageRange: '4-6 luni',
-    description: 'Cereale, legume puree, fără sare, fără zahăr'
+    labelKey: 'diversificare.stages.stage1.label',
+    ageRangeKey: 'diversificare.stages.stage1.ageRange',
+    descriptionKey: 'diversificare.stages.stage1.description'
   },
   {
     value: 'stage2',
-    label: 'Etapa 2 (6-8 luni)',
-    ageRange: '6-8 luni',
-    description: 'Fructe, carne magra, lactate'
+    labelKey: 'diversificare.stages.stage2.label',
+    ageRangeKey: 'diversificare.stages.stage2.ageRange',
+    descriptionKey: 'diversificare.stages.stage2.description'
   },
   {
     value: 'stage3',
-    label: 'Etapa 3 (8-12 luni)',
-    ageRange: '8-12 luni',
-    description: 'Pește, ouă, legume și fructe mai diverse'
+    labelKey: 'diversificare.stages.stage3.label',
+    ageRangeKey: 'diversificare.stages.stage3.ageRange',
+    descriptionKey: 'diversificare.stages.stage3.description'
   },
   {
     value: 'stage4',
-    label: 'Etapa 4 (12+ luni)',
-    ageRange: '12+ luni',
-    description: 'Mâncare familia, texturi mai complexe'
+    labelKey: 'diversificare.stages.stage4.label',
+    ageRangeKey: 'diversificare.stages.stage4.ageRange',
+    descriptionKey: 'diversificare.stages.stage4.description'
   }
 ];
 
-export const FOOD_CATEGORIES: { label: string; emoji: string }[] = [
-  { label: 'Cereale', emoji: '🌾' },
-  { label: 'Legume', emoji: '🥦' },
-  { label: 'Fructe', emoji: '🍎' },
-  { label: 'Carne', emoji: '🍗' },
-  { label: 'Pește', emoji: '🐟' },
-  { label: 'Lactate', emoji: '🥛' },
-  { label: 'Ouă', emoji: '🥚' },
-  { label: 'Leguminoase', emoji: '🫘' }
+export const FOOD_CATEGORIES: { labelKey: string; emoji: string }[] = [
+  { labelKey: 'diversificare.categories.cereals', emoji: '🌾' },
+  { labelKey: 'diversificare.categories.vegetables', emoji: '🥦' },
+  { labelKey: 'diversificare.categories.fruits', emoji: '🍎' },
+  { labelKey: 'diversificare.categories.meat', emoji: '🍗' },
+  { labelKey: 'diversificare.categories.fish', emoji: '🐟' },
+  { labelKey: 'diversificare.categories.dairy', emoji: '🥛' },
+  { labelKey: 'diversificare.categories.eggs', emoji: '🥚' },
+  { labelKey: 'diversificare.categories.legumes', emoji: '🫘' }
 ];
 
-export const RECOMMENDED_FOODS: { stage: FoodStage; category: string; foods: string[] }[] = [
+export const RECOMMENDED_FOODS: { stage: FoodStage; categoryKey: string; foodKeys: string[] }[] = [
   {
     stage: 'stage1',
-    category: 'Cereale',
-    foods: ['Orez', 'Porumb', 'Grâu integral', 'Ovăz']
+    categoryKey: 'diversificare.categories.cereals',
+    foodKeys: ['diversificare.foods.rice', 'diversificare.foods.corn', 'diversificare.foods.wholeWheat', 'diversificare.foods.oats']
   },
   {
     stage: 'stage1',
-    category: 'Legume',
-    foods: ['Morcovi', 'Dovlecei', 'Cartof dulce', 'Păstârnac']
+    categoryKey: 'diversificare.categories.vegetables',
+    foodKeys: ['diversificare.foods.carrots', 'diversificare.foods.zucchini', 'diversificare.foods.sweetPotato', 'diversificare.foods.parsnip']
   },
   {
     stage: 'stage2',
-    category: 'Fructe',
-    foods: ['Banan', 'Măr', 'Pere', 'Piersici']
+    categoryKey: 'diversificare.categories.fruits',
+    foodKeys: ['diversificare.foods.banana', 'diversificare.foods.apple', 'diversificare.foods.pear', 'diversificare.foods.peach']
   },
   {
     stage: 'stage2',
-    category: 'Carne',
-    foods: ['Pui', 'Vită', 'Miel']
+    categoryKey: 'diversificare.categories.meat',
+    foodKeys: ['diversificare.foods.chicken', 'diversificare.foods.beef', 'diversificare.foods.lamb']
   },
   {
     stage: 'stage3',
-    category: 'Pește',
-    foods: ['Somon', 'Cod', 'Nisetă']
+    categoryKey: 'diversificare.categories.fish',
+    foodKeys: ['diversificare.foods.salmon', 'diversificare.foods.cod', 'diversificare.foods.trout']
   },
   {
     stage: 'stage3',
-    category: 'Ouă',
-    foods: ['Ou fiert', 'Ou scrambled']
+    categoryKey: 'diversificare.categories.eggs',
+    foodKeys: ['diversificare.foods.boiledEgg', 'diversificare.foods.scrambledEgg']
   },
   {
     stage: 'stage4',
-    category: 'Leguminoase',
-    foods: ['Lintile', 'Mazăre', 'Fasole']
+    categoryKey: 'diversificare.categories.legumes',
+    foodKeys: ['diversificare.foods.lentils', 'diversificare.foods.peas', 'diversificare.foods.beans']
   },
   {
     stage: 'stage4',
-    category: 'Lactate',
-    foods: ['Brânză', 'Iaurt', 'Lapte de vacă']
+    categoryKey: 'diversificare.categories.dairy',
+    foodKeys: ['diversificare.foods.cheese', 'diversificare.foods.yogurt', 'diversificare.foods.cowMilk']
   }
 ];

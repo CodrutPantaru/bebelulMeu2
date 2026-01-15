@@ -2,7 +2,7 @@
   <app-header
     [showBack]="true"
     backRoute="/"
-    title="Articol"
+    [title]="'articleDetail.title' | translate"
     [icon]="'📖'">
   </app-header>
 
@@ -15,7 +15,7 @@
           class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-2xl hover:shadow-3xl hover:scale-110 transition-all active:scale-95 flex items-center justify-center text-xl md:text-2xl font-bold toc-button"
           [class.toc-open]="showTOC()"
           (click)="showTOC.set(!showTOC())"
-          title="Table of Contents"
+          [attr.title]="('articleDetail.tocButtonTitle' | translate)"
         >
           @if (showTOC()) {
             ✕
@@ -27,7 +27,7 @@
         <!-- TOC Menu -->
         @if (showTOC()) {
           <div class="absolute right-0 bottom-20 bg-white rounded-2xl shadow-2xl p-6 w-72 max-h-96 overflow-y-auto toc-menu">
-            <h3 class="text-lg font-black text-slate-900 mb-4">📚 Conținut</h3>
+            <h3 class="text-lg font-black text-slate-900 mb-4">📚 {{ 'articleDetail.tocTitle' | translate }}</h3>
             <ul class="space-y-1">
               @for (item of tableOfContents(); let itemIdx = $index; track item.id) {
                 <li class="toc-item" [style.animation-delay.ms]="itemIdx * 50">
@@ -150,7 +150,7 @@
 
         <!-- Tags -->
         <div class="mt-12 pt-8 border-t border-slate-200">
-          <h3 class="text-lg font-black text-slate-900 mb-4">🏷️ Tags</h3>
+          <h3 class="text-lg font-black text-slate-900 mb-4">🏷️ {{ 'articleDetail.tags' | translate }}</h3>
           <div class="flex flex-wrap gap-1.5 md:gap-2">
             @for (tag of art.tags; track tag) {
               <span class="px-2.5 py-1 text-xs md:text-sm bg-slate-100 text-slate-700 font-semibold rounded-full">
@@ -163,15 +163,15 @@
         <!-- App CTA - Primary -->
         <div class="mt-12 p-8 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl text-center">
           <div class="text-5xl mb-4">📱</div>
-          <h3 class="text-2xl font-black text-white mb-3">Încearcă Aplicația Bebelul Meu</h3>
+          <h3 class="text-2xl font-black text-white mb-3">{{ 'articleDetail.cta.title' | translate }}</h3>
           <p class="text-indigo-100 mb-6 max-w-2xl mx-auto">
-            Monitorizează dezvoltarea bebelușului tău cu funcții complete de măsurători, diversificare, și multe altele!
+            {{ 'articleDetail.cta.desc' | translate }}
           </p>
           <a
             routerLink="/"
             class="inline-block px-10 py-5 bg-white text-indigo-600 font-black text-lg rounded-xl hover:shadow-2xl hover:scale-105 transition-all shadow-xl"
           >
-            Deschide Aplicația →
+            {{ 'articleDetail.cta.openApp' | translate }} →
           </a>
         </div>
       </div>
@@ -179,7 +179,7 @@
       <!-- Related Articles -->
       @if (relatedArticles().length > 0) {
         <div class="mt-16">
-          <h2 class="text-3xl font-black text-slate-900 mb-8">📚 Articole Similare</h2>
+          <h2 class="text-3xl font-black text-slate-900 mb-8">📚 {{ 'articleDetail.relatedArticles' | translate }}</h2>
           <div class="grid md:grid-cols-2 gap-6">
             @for (related of relatedArticles(); track related.id) {
               <div
@@ -209,7 +209,7 @@
 
   <app-page-footer
     backRoute="/resources"
-    backLabel="Articole"
+    [backLabel]="'articleDetail.backLabel' | translate"
     [showAdd]="false">
   </app-page-footer>
 }

@@ -51,11 +51,11 @@
                     <p class="info-value">{{ med.openedAt | date:'dd MMM yyyy' }}</p>
                   </div>
                   <div class="info-tile">
-                    <p class="info-label">Valabil</p>
-                    <p class="info-value">{{ med.shelfLifeDays }} zile</p>
+                    <p class="info-label">{{ 'meds.validDays' | translate }}</p>
+                    <p class="info-value">{{ med.shelfLifeDays }} {{ 'meds.days' | translate }}</p>
                   </div>
                   <div class="info-tile">
-                    <p class="info-label">Expiră</p>
+                    <p class="info-label">{{ 'meds.expires' | translate }}</p>
                     <p class="info-value" [ngClass]="{
                       'text-red-600': status === 'critical',
                       'text-orange-600': status === 'low',
@@ -64,8 +64,8 @@
                   </div>
                 } @else {
                   <div class="info-tile sm:col-span-2 lg:col-span-3">
-                    <p class="info-label">Status</p>
-                    <p class="info-value text-slate-600">📦 Nedeschis</p>
+                    <p class="info-label">{{ 'meds.status.label' | translate }}</p>
+                    <p class="info-value text-slate-600">📦 {{ 'meds.unopened' | translate }}</p>
                   </div>
                 }
               </div>
@@ -73,16 +73,16 @@
               <!-- Usage in treatments -->
               @if (getTreatmentsForMedicine(med).length > 0) {
                 <div class="mt-6 bg-indigo-50 border-2 border-indigo-200 rounded-xl p-4">
-                  <p class="text-xs font-black uppercase tracking-widest text-indigo-700 mb-3">Folosit în tratamente:</p>
+                  <p class="text-xs font-black uppercase tracking-widest text-indigo-700 mb-3">{{ 'meds.usedInTreatments' | translate }}</p>
                   <div class="space-y-2">
                     @for (treatment of getTreatmentsForMedicine(med); track treatment.id) {
                       <div class="flex items-center justify-between gap-3 bg-white/70 border border-indigo-200 rounded-lg px-3 py-2">
                         <div class="min-w-0">
-                          <p class="text-sm font-bold text-indigo-900 truncate">{{ treatment.condition || 'Tratament' }}</p>
+                          <p class="text-sm font-bold text-indigo-900 truncate">{{ treatment.condition || ('meds.treatment' | translate) }}</p>
                           <p class="text-xs text-indigo-700 truncate">{{ treatment.dosage }} • {{ getChildName(treatment.childId) }}</p>
                         </div>
                         <span class="text-[11px] font-black px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 whitespace-nowrap">
-                          {{ treatment.status === 'paused' ? 'Pauză' : 'Activ' }}
+                          {{ treatment.status === 'paused' ? ('meds.treatmentStatus.paused' | translate) : ('meds.treatmentStatus.active' | translate) }}
                         </span>
                       </div>
                     }
@@ -94,11 +94,11 @@
               <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
                 <button (click)="toggleForm(med)" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
                   <span class="text-lg">✏️</span>
-                  <span>Editează</span>
+                  <span>{{ 'common.edit' | translate }}</span>
                 </button>
                 <button (click)="delete(med.id)" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-red-50 border-2 border-red-200 text-red-600 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
                   <span class="text-lg">🗑️</span>
-                  <span>Șterge</span>
+                  <span>{{ 'common.delete' | translate }}</span>
                 </button>
               </div>
             </div>
@@ -122,16 +122,16 @@
           <ellipse cx="16" cy="9" rx="1.5" ry="2" fill="rgba(0,0,0,0.1)"/>
         </svg>
       </div>
-      <p class="font-bold">Nu ai adăugat medicamente încă</p>
-      <p class="text-sm mt-1">Apasă pe butonul din dreapta jos pentru a adăuga primul medicament</p>
+      <p class="font-bold">{{ 'meds.noMedicines' | translate }}</p>
+      <p class="text-sm mt-1">{{ 'meds.addFirstMedicine' | translate }}</p>
     </div>
   </div>
 
   <!-- Page Footer -->
   <app-page-footer 
     backRoute="/"
-    backLabel="Înapoi"
-    addLabel="Medicament"
+    [backLabel]="'common.back' | translate"
+    [addLabel]="'meds.medicine' | translate"
     buttonColor="emerald"
     (add)="toggleForm()">
   </app-page-footer>
@@ -139,28 +139,28 @@
   <!-- Modal Form -->
   @if (modal.modalState().addMedicine) {
     <app-modal-layout
-      [title]="(editingId() ? 'Editează' : 'Adaugă') + ' Medicament'"
+      [title]="(editingId() ? ('common.edit' | translate) : ('common.add' | translate)) + ' ' + ('meds.medicine' | translate)"
       [icon]="'💊'"
       [theme]="'emerald'"
-      [closeLabel]="'Închide'"
-      [saveLabel]="'Salvează'"
+      [closeLabel]="'common.close' | translate"
+      [saveLabel]="'common.save' | translate"
       [isSaveDisabled]="!isFormValid()"
       (save)="save()"
       (close)="modal.closeAddMedicine()">
       
       <div content class="space-y-5">
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume <span class="text-red-600">*</span></label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'meds.form.name' | translate }} <span class="text-red-600">*</span></label>
             <input type="text"
                    [value]="form().name"
                    (input)="onFormChange('name', $any($event.target).value)"
-                   placeholder="Ex: Nurofen"
+                   [placeholder]="'meds.form.namePlaceholder' | translate"
                    class="w-full px-4 py-3 -4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
           </div>
 
           <div class="grid md:grid-cols-2 gap-4">
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Cantitate <span class="text-red-600">*</span></label>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'meds.form.quantity' | translate }} <span class="text-red-600">*</span></label>
               <input type="number"
                      min="0"
                      step="0.1"
@@ -171,7 +171,7 @@
                      class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
             </div>
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Unitate <span class="text-red-600">*</span></label>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'meds.form.unit' | translate }} <span class="text-red-600">*</span></label>
               <select [value]="form().unit"
                       (change)="onFormChange('unit', $any($event.target).value)"
                       class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg bg-white">
@@ -190,13 +190,13 @@
                      [checked]="form().isOpened"
                      (change)="onFormChange('isOpened', $any($event.target).checked)"
                      class="w-5 h-5 rounded">
-              <span class="text-sm font-black text-slate-700">📦 Medicamentul este deschis</span>
+              <span class="text-sm font-black text-slate-700">📦 {{ 'meds.form.medicineIsOpened' | translate }}</span>
             </label>
           </div>
 
           @if (form().isOpened) {
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Deschis la <span class="text-red-600">*</span></label>
+              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'meds.form.openedAt' | translate }} <span class="text-red-600">*</span></label>
               <input type="date"
                      lang="ro"
                      [value]="form().openedAt"
@@ -206,7 +206,7 @@
           }
 
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Valabil (zile) <span class="text-red-600">*</span></label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'meds.form.validDays' | translate }} <span class="text-red-600">*</span></label>
             <input type="number"
                    min="1"
                    [value]="form().shelfLifeDays"
@@ -218,10 +218,10 @@
           </div>
 
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Note</label>
+            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'meds.form.notes' | translate }}</label>
             <textarea [value]="form().notes"
                       (input)="onFormChange('notes', $any($event.target).value)"
-                      placeholder="Ex: lot, prescripție, simptome"
+                      [placeholder]="'meds.form.notesPlaceholder' | translate"
                       class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold resize-none"
                       rows="2"></textarea>
           </div>

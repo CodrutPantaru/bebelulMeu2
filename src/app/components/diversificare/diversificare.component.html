@@ -1,23 +1,23 @@
 <!-- Confirm Delete Modal -->
 <app-modal-layout
   *ngIf="pendingDeleteId()"
-  [title]="'Confirmare ștergere'"
+  [title]="'diversificare.delete.title' | translate"
   [icon]="'🗑️'"
   [theme]="'orange'"
-  [closeLabel]="'Anulează'"
-  [saveLabel]="'Șterge'"
+  [closeLabel]="'common.cancel' | translate"
+  [saveLabel]="'common.delete' | translate"
   [isSaveDisabled]="false"
   (close)="cancelDelete()"
   (save)="doDelete()">
   <div content class="space-y-3">
-    <p class="text-slate-700 font-semibold">Sigur doriți să ștergeți această înregistrare?</p>
+    <p class="text-slate-700 font-semibold">{{ 'diversificare.delete.message' | translate }}</p>
   </div>
 </app-modal-layout>
 <app-header
   [showBack]="true"
   backRoute="/"
-  title="Diversificare"
-  subtitle="Introdu antren diversificat"
+  [title]="'diversificare.title' | translate"
+  [subtitle]="'diversificare.subtitle' | translate"
   icon="🥕">
 </app-header>
 
@@ -28,12 +28,11 @@
         <div class="flex items-start gap-4">
           <span class="text-4xl">⏰</span>
           <div class="flex-1">
-            <h2 class="font-black text-slate-900 text-lg">Copilul este prea mic pentru diversificare</h2>
+            <h2 class="font-black text-slate-900 text-lg">{{ 'diversificare.readiness.tooEarly.title' | translate }}</h2>
             <p class="text-slate-600 mt-2">
-              Data recomandată de început este <strong>{{ recommendedStartDate() | date:'dd MMMM yyyy' }}</strong> 
-              (la 4 luni de viață).
+              {{ 'diversificare.readiness.tooEarly.description' | translate:{ date: (recommendedStartDate() | date:'dd MMMM yyyy') } }}
             </p>
-            <p class="text-xs text-slate-500 mt-2">Vârsta actuală: {{ diversificareReadiness().ageMonths }} luni</p>
+            <p class="text-xs text-slate-500 mt-2">{{ 'diversificare.readiness.currentAge' | translate:{ months: diversificareReadiness().ageMonths } }}</p>
           </div>
         </div>
       </div>
@@ -42,14 +41,14 @@
         <div class="flex items-start gap-4 justify-between">
           <div class="flex-1">
             <div class="flex items-center gap-2 mb-2">
-              <h2 class="font-black text-slate-900 text-lg">✅ Copilul este gata pentru diversificare!</h2>
+              <h2 class="font-black text-slate-900 text-lg">{{ 'diversificare.readiness.ready.title' | translate }}</h2>
             </div>
-            <p class="text-slate-600 mt-2">Poate fi inceput introducerea alimentelor treptat și sigur.</p>
-            <p class="text-xs text-slate-500 mt-2">Vârsta: {{ diversificareReadiness().ageMonths }} luni</p>
+            <p class="text-slate-600 mt-2">{{ 'diversificare.readiness.ready.description' | translate }}</p>
+            <p class="text-xs text-slate-500 mt-2">{{ 'diversificare.readiness.age' | translate:{ months: diversificareReadiness().ageMonths } }}</p>
           </div>
           <button (click)="startDiversification()"
                   class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-xl font-black whitespace-nowrap transition-all active:scale-95">
-            🚀 Începe acum
+            {{ 'diversificare.readiness.ready.startButton' | translate }}
           </button>
         </div>
       </div>
@@ -58,8 +57,8 @@
         <div class="flex items-start gap-4">
           <span class="text-4xl">🥕</span>
           <div>
-            <h2 class="font-black text-slate-900 text-lg">Diversificare în curs</h2>
-            <p class="text-slate-600 mt-2">Adaugă și urmărește noile alimente pe care le încerci copilul.</p>
+            <h2 class="font-black text-slate-900 text-lg">{{ 'diversificare.readiness.started.title' | translate }}</h2>
+            <p class="text-slate-600 mt-2">{{ 'diversificare.readiness.started.description' | translate }}</p>
           </div>
         </div>
       </div>
@@ -77,8 +76,8 @@
       
       <div class="mb-4">
         <div class="flex justify-between mb-2">
-          <span class="text-xs font-bold text-slate-600">Progres</span>
-          <span class="text-sm font-bold text-slate-800">{{ stageProgress().liked }}/{{ stageProgress().total }} alimente acceptate</span>
+          <span class="text-xs font-bold text-slate-600">{{ 'diversificare.progress.label' | translate }}</span>
+          <span class="text-sm font-bold text-slate-800">{{ 'diversificare.progress.accepted' | translate:{ liked: stageProgress().liked, total: stageProgress().total } }}</span>
         </div>
         <div class="w-full bg-slate-200 rounded-full h-3">
           <div class="bg-gradient-to-r from-green-500 to-emerald-500 h-3 rounded-full transition-all"
@@ -89,14 +88,14 @@
 
       <!-- Recommended Foods for Current Stage -->
       <div class="mt-6 pt-6 border-t border-slate-100">
-        <h3 class="text-sm font-black text-slate-700 mb-3">💡 Recomandări pentru {{ getStageLabel(currentStage()) }}</h3>
+        <h3 class="text-sm font-black text-slate-700 mb-3">{{ 'diversificare.progress.recommendationsTitle' | translate:{ stage: getStageLabel(currentStage()) } }}</h3>
         <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
-          @for (rec of getRecommendedFoods(currentStage()); track rec.category) {
+          @for (rec of getRecommendedFoods(currentStage()); track rec.categoryKey) {
             <div class="bg-amber-50 rounded-lg p-3">
-              <p class="text-xs font-bold text-slate-600 mb-2">{{ rec.category }}</p>
+              <p class="text-xs font-bold text-slate-600 mb-2">{{ rec.categoryKey | translate }}</p>
               <div class="text-xs text-slate-700 space-y-1">
-                @for (food of rec.foods; track food) {
-                  <div>• {{ food }}</div>
+                @for (foodKey of rec.foodKeys; track foodKey) {
+                  <div>• {{ foodKey | translate }}</div>
                 }
               </div>
             </div>
@@ -117,7 +116,7 @@
                   <span class="text-2xl">{{ getCategoryEmoji(food.category) }}</span>
                   <div>
                     <h3 class="font-bold text-slate-900">{{ food.name }}</h3>
-                    <p class="text-xs text-slate-500">{{ food.category }} • {{ getStageLabel(food.stage) }}</p>
+                    <p class="text-xs text-slate-500">{{ getCategoryLabel(food.category) }} • {{ getStageLabel(food.stage) }}</p>
                   </div>
                 </div>
               </div>
@@ -135,28 +134,28 @@
             <!-- Info Grid -->
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4 p-4 bg-slate-50 rounded-xl">
               <div>
-                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Introdusă la</span>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">{{ 'diversificare.foodItem.introducedAt' | translate }}</span>
                 <p class="text-sm font-bold text-slate-700">{{ food.introducedAt | date:'dd MMM' }}</p>
               </div>
               <div>
-                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Alergen</span>
+                <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">{{ 'diversificare.foodItem.allergen' | translate }}</span>
                 <p class="text-sm font-bold text-slate-700">
                   @if (food.allergens && food.allergens.length > 0) {
                     {{ food.allergens.join(', ') }}
                   } @else {
-                    Nu
+                    {{ 'common.no' | translate }}
                   }
                 </p>
               </div>
               @if (food.lastTried) {
                 <div>
-                  <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Ultima încercare</span>
+                  <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">{{ 'diversificare.foodItem.lastTried' | translate }}</span>
                   <p class="text-sm font-bold text-slate-700">{{ food.lastTried | date:'dd MMM' }}</p>
                 </div>
               }
               @if (food.notes) {
                 <div class="md:col-span-2">
-                  <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">Note</span>
+                  <span class="text-xs uppercase tracking-wide text-slate-400 font-bold">{{ 'diversificare.foodItem.notes' | translate }}</span>
                   <p class="text-sm font-bold text-slate-700">{{ food.notes }}</p>
                 </div>
               }
@@ -167,20 +166,20 @@
               <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
                 <button (click)="markLiked(food.id)"
                         [class]="'py-2 rounded-lg text-sm font-bold transition-all ' + (food.liked ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
-                  ❤️ I-a plăcut
+                  {{ 'diversificare.foodItem.liked' | translate }}
                 </button>
                 <button (click)="markRejected(food.id)"
                         [class]="'py-2 rounded-lg text-sm font-bold transition-all ' + (food.rejected ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
-                  😞 A refuzat
+                  {{ 'diversificare.foodItem.rejected' | translate }}
                 </button>
                 <button (click)="toggleForm(food)"
                         class="py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-lg text-sm font-bold transition-all active:scale-95">
-                  ✏️ Editează
+                  {{ 'diversificare.foodItem.edit' | translate }}
                 </button>
               </div>
               <button (click)="confirmDelete(food.id)"
                       class="w-full py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg text-sm font-bold transition-all active:scale-95">
-                🗑️ Șterge
+                {{ 'diversificare.foodItem.delete' | translate }}
               </button>
             </div>
           </div>
@@ -191,7 +190,7 @@
             <span class="text-4xl">🥕</span>
           </div>
           <p class="font-bold">{{ 'diversificare.noFoods' | translate }}</p>
-          <p class="text-sm mt-1">Apasă pe butonul din dreapta jos pentru a adăuga prima înregistrare</p>
+          <p class="text-sm mt-1">{{ 'diversificare.emptyHint' | translate }}</p>
         </div>
       }
     </div>
@@ -200,8 +199,8 @@
   <!-- Page Footer -->
   <app-page-footer 
     backRoute="/" 
-    backLabel="Înapoi" 
-    addLabel="Diversificare" 
+    [backLabel]="'common.back' | translate" 
+    [addLabel]="'diversificare.addButton' | translate" 
     buttonColor="amber"
     [hidden]="modal.modalState().addFood"
     (add)="toggleForm()">
@@ -210,11 +209,11 @@
   <!-- Modal Form -->
   @if (modal.modalState().addFood) {
     <app-modal-layout
-      [title]="(editingId() ? 'Editează' : 'Adaugă') + ' Mâncare'"
+      [title]="editingId() ? ('diversificare.modal.editTitle' | translate) : ('diversificare.modal.addTitle' | translate)"
       [icon]="'🥕'"
       [theme]="'amber'"
-      [closeLabel]="'Închide'"
-      [saveLabel]="'Salvează'"
+      [closeLabel]="'common.close' | translate"
+      [saveLabel]="'common.save' | translate"
       [isSaveDisabled]="!isFormValid()"
       (save)="save()"
       (close)="modal.closeAddFood()">
@@ -222,23 +221,23 @@
       <div content class="space-y-5">
         <!-- Name -->
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Nume <span class="text-red-600">*</span></label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'diversificare.form.name' | translate }} <span class="text-red-600">*</span></label>
           <input type="text"
                  [value]="form().name"
                  (input)="onFormChange('name', $any($event.target).value)"
-                 placeholder="Ex: Morcov"
+                 [placeholder]="'diversificare.form.namePlaceholder' | translate"
                  class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-lg">
         </div>
 
         <!-- Category -->
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Categorie <span class="text-red-600">*</span></label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'diversificare.form.category' | translate }} <span class="text-red-600">*</span></label>
           <div class="grid grid-cols-2 gap-2">
-            @for (cat of food_categories; track cat.label) {
-              <button (click)="onFormChange('category', cat.label)"
+            @for (cat of food_categories; track cat.labelKey) {
+              <button (click)="onFormChange('category', cat.labelKey)"
                       [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + 
-                               (form().category === cat.label ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
-                {{ cat.emoji }} {{ cat.label }}
+                               (form().category === cat.labelKey ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
+                {{ cat.emoji }} {{ cat.labelKey | translate }}
               </button>
             }
           </div>
@@ -246,13 +245,13 @@
 
         <!-- Stage -->
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Etapa <span class="text-red-600">*</span></label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'diversificare.form.stage' | translate }} <span class="text-red-600">*</span></label>
           <div class="grid grid-cols-2 gap-2">
             @for (stage of food_stages; track stage.value) {
               <button (click)="onFormChange('stage', stage.value)"
                       [class]="'py-3 rounded-xl font-bold text-sm transition-all ' + 
                                (form().stage === stage.value ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
-                {{ stage.label }}
+                {{ stage.labelKey | translate }}
               </button>
             }
           </div>
@@ -260,13 +259,13 @@
 
         <!-- Allergens -->
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">Alergen potențial</label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'diversificare.form.allergen' | translate }}</label>
           <div class="grid grid-cols-2 gap-2">
-            @for (allergen of ['gluten', 'lactoză', 'nuci', 'ouă', 'pește', 'soia']; track allergen) {
+            @for (allergen of allergens; track allergen) {
               <button (click)="toggleAllergen(allergen)"
                       [class]="'px-3 py-2 rounded-lg text-xs font-bold transition-all ' + 
                                (form().allergens.includes(allergen) ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200')">
-                {{ allergen }}
+                {{ getAllergenLabel(allergen) }}
               </button>
             }
           </div>
@@ -274,10 +273,10 @@
 
         <!-- Notes -->
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">Note</label>
+          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'diversificare.form.notes' | translate }}</label>
           <textarea [value]="form().notes"
                     (input)="onFormChange('notes', $any($event.target).value)"
-                    placeholder="Ex: cum reacționează copilul, textură, preferință"
+                    [placeholder]="'diversificare.form.notesPlaceholder' | translate"
                     class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold resize-none"
                     rows="2"></textarea>
         </div>

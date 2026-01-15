@@ -1,5 +1,6 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-modal-footer',
@@ -23,8 +24,10 @@ import { CommonModule } from '@angular/common';
   styles: []
 })
 export class ModalFooterComponent {
-  @Input() saveLabel = 'Salvează';
-  @Input() closeLabel = 'Închide';
+  private translate = inject(TranslateService);
+  
+  @Input() saveLabel = this.translate.instant('common.save');
+  @Input() closeLabel = this.translate.instant('common.close');
   @Input() isLoading = false;
   @Input() isSaveDisabled = false;
   @Input() theme: 'blue' | 'orange' | 'green' | 'purple' | 'amber' | 'emerald' = 'blue';
