@@ -560,7 +560,7 @@
     "chartValueUnit": "Valoare ({{unit}})"
   },
   "monthlyReports": {
-    "title": "📊 Rapoarte Lunare",
+    "title": "Rapoarte Lunare",
     "ageInMonths": "Vârsta în luni",
     "exportPDF": "📥 Export PDF",
     "shareReport": "📤 Trimite raport",
@@ -632,7 +632,34 @@
       "activeThisMonth": "Active în această lună"
     },
     "pdf": {
-      "generatedBy": "Raport generat de Bebelul Meu pe {{date}}"
+      "generatedBy": "Raport generat de Bebelul Meu pe {{date}}",
+      "monthlyReport": "Raport Lunar",
+      "age": "Vârsta",
+      "months": "luni",
+      "totalHours": "Total ore",
+      "trend": "Trend",
+      "avgPerNight": "Avg",
+      "perNight": "noapte",
+      "naps": "Puiu",
+      "avgNapDuration": "Avg",
+      "nightRange": "Range nopți",
+      "shortest": "Cel mai scurt",
+      "longest": "Cel mai lung",
+      "sessions": "Sesiuni",
+      "perDay": "zi",
+      "totalVolume": "Total volum",
+      "perSession": "sesiune",
+      "measurementsWho": "Măsurători & WHO Percentile",
+      "measurement": "Măsurare",
+      "value": "Valoare",
+      "whoPercentile": "WHO Percentil",
+      "weight": "Greutate",
+      "height": "Înălțime",
+      "headCircumference": "Circumferință cap",
+      "total": "Total",
+      "wet": "Umedate",
+      "dirty": "Murdare",
+      "cost": "Cost"
     }
   },
   "settings": {
@@ -1660,6 +1687,7 @@
     "boy": "Băiat",
     "girl": "Fată",
     "birthDateLabel": "Data nașterii *",
+    "vaccineSchedule": "Schema de vaccinări",
     "loadDemoData": "Încarcă date demo",
     "seeAppWithData": "Testează aplicația cu date precompletate",
     "emergencyNumbers": "URGENȚE",

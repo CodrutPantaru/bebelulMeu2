@@ -560,7 +560,7 @@
     "chartValueUnit": "Valore ({{unit}})"
   },
   "monthlyReports": {
-    "title": "📊 Rapporti Mensili",
+    "title": "Rapporti Mensili",
     "ageInMonths": "Età in mesi",
     "exportPDF": "📥 Esporta PDF",
     "shareReport": "📤 Invia rapporto",
@@ -632,7 +632,34 @@
       "activeThisMonth": "Attivi questo mese"
     },
     "pdf": {
-      "generatedBy": "Rapporto generato da Bebelul Meu il {{date}}"
+      "generatedBy": "Rapporto generato da Bebelul Meu il {{date}}",
+      "monthlyReport": "Rapporto Mensile",
+      "age": "Età",
+      "months": "mesi",
+      "totalHours": "Ore totali",
+      "trend": "Tendenza",
+      "avgPerNight": "Media",
+      "perNight": "notte",
+      "naps": "Pisolini",
+      "avgNapDuration": "Media",
+      "nightRange": "Range notturno",
+      "shortest": "Più breve",
+      "longest": "Più lungo",
+      "sessions": "Sessioni",
+      "perDay": "giorno",
+      "totalVolume": "Volume totale",
+      "perSession": "sessione",
+      "measurementsWho": "Misure e Percentili OMS",
+      "measurement": "Misurazione",
+      "value": "Valore",
+      "whoPercentile": "Percentile OMS",
+      "weight": "Peso",
+      "height": "Altezza",
+      "headCircumference": "Circonferenza cranica",
+      "total": "Totale",
+      "wet": "Bagnati",
+      "dirty": "Sporchi",
+      "cost": "Costo"
     }
   },
   "settings": {
@@ -1660,6 +1687,7 @@
     "boy": "Maschio",
     "girl": "Femmina",
     "birthDateLabel": "Data di nascita *",
+    "vaccineSchedule": "Schema di vaccinazione",
     "loadDemoData": "Carica dati demo",
     "seeAppWithData": "Prova l'app con dati precompilati",
     "emergencyNumbers": "EMERGENZE",

@@ -1,5 +1,5 @@
 ﻿import { CommonModule } from '@angular/common';
-import { Component, inject, Input, signal, HostListener, ElementRef, computed } from '@angular/core';
+import { Component, inject, Input, signal, HostListener, ElementRef, effect } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
@@ -31,7 +31,7 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
   styleUrl: './header.css',
 })
 export class Header {
-  @Input() title: string = 'Bebelul Meus';
+  @Input() title: string = 'Bebelul Meu';
   @Input() subtitle: string = 'Monitorizare dezvoltare bebe';
   @Input() icon: string = '👶';
   @Input() logoSrc: string = 'assets/icons/appHeader.png';
@@ -64,7 +64,7 @@ export class Header {
   private translate = inject(TranslateService);
   menuOpen = signal(false);
   isLoggingOut = signal(false);
-  currentLanguage = computed(() => this.i18n.currentLanguage());
+  langModel: string = 'ro';
   showNotificationBanner = signal(false);
   showIOSInstallBanner = signal(false);
   notificationPermission = signal<NotificationPermission>('default');
@@ -91,6 +91,11 @@ export class Header {
     
     // Check notification permission at startup
     this.checkNotificationStatus();
+
+    // Keep dropdown model synced with global language signal
+    effect(() => {
+      this.langModel = this.i18n.currentLanguage();
+    });
   }
 
   async logout() {
@@ -250,13 +255,31 @@ export class Header {
 
   ngOnInit() {
     this.isTestDataEnabled.set(this.testData.isTestDataEnabled());
+
+    // Ensure saved language is applied on first load
+    try {
+      const raw = localStorage.getItem('app-language');
+      const saved = raw ? raw.split('-')[0].toLowerCase() : null;
+      if (saved && saved !== this.i18n.getLanguage()) {
+        this.i18n.setLanguage(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
   }
 
-  onLanguageChange(event: Event) {
-    const selectElement = event.target as HTMLSelectElement;
-    const newLanguage = selectElement.value;
-    this.i18n.setLanguage(newLanguage);
+  onLanguageChange(language: string) {
+    this.i18n.setLanguage(language);
     this.closeMenu();
+  }
+
+  flagForLanguage(lang: string): string {
+    const map: Record<string, string> = {
+      ro: '🇷🇴',
+      en: '🇬🇧',
+      it: '🇮🇹'
+    };
+    return map[lang] || '🌐';
   }
 }
 

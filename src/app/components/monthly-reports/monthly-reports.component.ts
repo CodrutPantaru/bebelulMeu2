@@ -234,11 +234,12 @@ ${summary.monthName} ${summary.year}
   }
 
   private generatePDFContent(summary: MonthlySummary): string {
+    const t = (key: string) => this.translate.instant(key);
     return `
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Raport Lunar - ${summary.childName}</title>
+  <title>${t('monthlyReports.pdf.monthlyReport')} - ${summary.childName}</title>
   <style>
     body { font-family: Arial, sans-serif; padding: 20px; color: #333; }
     .header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #3b82f6; padding-bottom: 20px; }
@@ -260,81 +261,81 @@ ${summary.monthName} ${summary.year}
 </head>
 <body>
   <div class="header">
-    <h1>📊 Raport Lunar</h1>
+    <h1>📊 ${t('monthlyReports.pdf.monthlyReport')}</h1>
     <p><strong>${summary.childName}</strong> - ${summary.monthName} ${summary.year}</p>
-    <p>Vârsta: ${summary.ageInMonths} luni</p>
+    <p>${t('monthlyReports.pdf.age')}: ${summary.ageInMonths} ${t('monthlyReports.pdf.months')}</p>
   </div>
 
   <div class="section">
-    <h2>😴 Somn</h2>
+    <h2>${t('monthlyReports.sleep.title')}</h2>
     <div class="stats">
       <div class="stat-box">
-        <div class="stat-label">Total ore</div>
+        <div class="stat-label">${t('monthlyReports.pdf.totalHours')}</div>
         <div class="stat-value">${summary.sleep.totalHours}h</div>
-        <div class="stat-detail">Trend: ${summary.sleep.trend}</div>
+        <div class="stat-detail">${t('monthlyReports.pdf.trend')}: ${summary.sleep.trend}</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Nopți</div>
+        <div class="stat-label">${t('monthlyReports.sleep.nights')}</div>
         <div class="stat-value">${summary.sleep.totalNights}</div>
-        <div class="stat-detail">Avg: ${summary.sleep.avgHoursPerNight}h/noapte</div>
+        <div class="stat-detail">${t('monthlyReports.pdf.avgPerNight')}: ${summary.sleep.avgHoursPerNight}h/${t('monthlyReports.pdf.perNight')}</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Puiu</div>
+        <div class="stat-label">${t('monthlyReports.pdf.naps')}</div>
         <div class="stat-value">${summary.sleep.totalNaps}</div>
-        <div class="stat-detail">Avg: ${summary.sleep.avgNapDuration}h</div>
+        <div class="stat-detail">${t('monthlyReports.pdf.avgNapDuration')}: ${summary.sleep.avgNapDuration}h</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Range nopți</div>
+        <div class="stat-label">${t('monthlyReports.pdf.nightRange')}</div>
         <div class="stat-value">${summary.sleep.shortestNight}h - ${summary.sleep.longestNight}h</div>
-        <div class="stat-detail">Cel mai scurt - Cel mai lung</div>
+        <div class="stat-detail">${t('monthlyReports.pdf.shortest')} - ${t('monthlyReports.pdf.longest')}</div>
       </div>
     </div>
   </div>
 
   <div class="section">
-    <h2>🍼 Hrănire</h2>
+    <h2>${t('monthlyReports.feeding.title')}</h2>
     <div class="stats">
       <div class="stat-box">
-        <div class="stat-label">Sesiuni</div>
+        <div class="stat-label">${t('monthlyReports.pdf.sessions')}</div>
         <div class="stat-value">${summary.feeding.totalSessions}</div>
-        <div class="stat-detail">Avg: ${summary.feeding.avgSessionsPerDay}/zi</div>
+        <div class="stat-detail">${t('monthlyReports.pdf.avgPerNight')}: ${summary.feeding.avgSessionsPerDay}/${t('monthlyReports.pdf.perDay')}</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Total volum</div>
+        <div class="stat-label">${t('monthlyReports.pdf.totalVolume')}</div>
         <div class="stat-value">${summary.feeding.totalVolume}ml</div>
-        <div class="stat-detail">Avg: ${summary.feeding.avgVolumePerSession}ml/sesiune</div>
+        <div class="stat-detail">${t('monthlyReports.pdf.avgPerNight')}: ${summary.feeding.avgVolumePerSession}ml/${t('monthlyReports.pdf.perSession')}</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">🤱 Alăptare</div>
+        <div class="stat-label">${t('monthlyReports.feeding.breastfeeding')}</div>
         <div class="stat-value">${summary.feeding.breastfeedingSessions}</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">🍶 Formulă</div>
+        <div class="stat-label">${t('monthlyReports.feeding.formula')}</div>
         <div class="stat-value">${summary.feeding.formulaSessions}</div>
       </div>
     </div>
   </div>
 
   <div class="section">
-    <h2>📏 Măsurători & WHO Percentile</h2>
+    <h2>${t('monthlyReports.pdf.measurementsWho')}</h2>
     <table>
       <tr>
-        <th>Măsurare</th>
-        <th>Valoare</th>
-        <th>WHO Percentil</th>
+        <th>${t('monthlyReports.pdf.measurement')}</th>
+        <th>${t('monthlyReports.pdf.value')}</th>
+        <th>${t('monthlyReports.pdf.whoPercentile')}</th>
       </tr>
       <tr>
-        <td>Greutate</td>
+        <td>${t('monthlyReports.pdf.weight')}</td>
         <td>${summary.measurements.latestWeight ? summary.measurements.latestWeight + 'kg' : 'N/A'}</td>
         <td>P${summary.measurements.whoWeightPercentile || 'N/A'}</td>
       </tr>
       <tr>
-        <td>Înălțime</td>
+        <td>${t('monthlyReports.pdf.height')}</td>
         <td>${summary.measurements.latestHeight ? summary.measurements.latestHeight + 'cm' : 'N/A'}</td>
         <td>P${summary.measurements.whoHeightPercentile || 'N/A'}</td>
       </tr>
       <tr>
-        <td>Circumferință cap</td>
+        <td>${t('monthlyReports.pdf.headCircumference')}</td>
         <td>${summary.measurements.latestHeadCircumference ? summary.measurements.latestHeadCircumference + 'cm' : 'N/A'}</td>
         <td>P${summary.measurements.whoHeadCircumferencePercentile || 'N/A'}</td>
       </tr>
@@ -342,30 +343,30 @@ ${summary.monthName} ${summary.year}
   </div>
 
   <div class="section">
-    <h2>🩷 Scutece</h2>
+    <h2>${t('monthlyReports.diapers.title')}</h2>
     <div class="stats">
       <div class="stat-box">
-        <div class="stat-label">Total</div>
+        <div class="stat-label">${t('monthlyReports.pdf.total')}</div>
         <div class="stat-value">${summary.diapers.totalDiapers}</div>
-        <div class="stat-detail">Avg: ${summary.diapers.avgPerDay}/zi</div>
+        <div class="stat-detail">${t('monthlyReports.pdf.avgPerNight')}: ${summary.diapers.avgPerDay}/${t('monthlyReports.pdf.perDay')}</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Umedate</div>
+        <div class="stat-label">${t('monthlyReports.pdf.wet')}</div>
         <div class="stat-value">${summary.diapers.wetDiapers}</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Murdare</div>
+        <div class="stat-label">${t('monthlyReports.pdf.dirty')}</div>
         <div class="stat-value">${summary.diapers.poopDiapers}</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Cost</div>
+        <div class="stat-label">${t('monthlyReports.pdf.cost')}</div>
         <div class="stat-value">${summary.diapers.totalCost} RON</div>
       </div>
     </div>
   </div>
 
   <div class="footer">
-    <p>${this.translate.instant('monthlyReports.pdf.generatedBy', { date: new Date().toLocaleDateString(this.translate.currentLang || 'ro-RO') })}</p>
+    <p>${t('monthlyReports.pdf.generatedBy').replace('{{date}}', new Date().toLocaleDateString(this.translate.currentLang || 'ro-RO'))}</p>
   </div>
 </body>
 </html>

@@ -33,18 +33,7 @@
 
     <!-- Right: Actions -->
     <div class="actions flex items-center gap-2">
-      <!-- Language selector -->
-      <select
-        class="lang-select text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl px-3 py-1.5 shadow-sm hover:border-blue-300 hover:shadow transition"
-        [value]="currentLanguage()"
-        (change)="onLanguageChange($event)">
-        <option *ngFor="let lang of i18n.getAvailableLanguages()" [value]="lang">
-          {{ ('languages.' + lang) | translate }}
-        </option>
-      </select>
-
       <!-- PWA Install Button (header CTA) -->
-       {{'landing.diapers' | translate}}
       @if (pwa.showInstallCta()) {
         <button (click)="pwa.installPwa()"
                 class="px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 text-white text-sm font-black shadow-md hover:shadow-lg active:scale-95 transition flex items-center gap-1.5">
@@ -123,17 +112,6 @@
                 </a>
               }
 
-              <!-- Export PDF (Pro) -->
-              @if (auth.isPro()) {
-                <a routerLink="/export-pdf" (click)="closeMenu()" 
-                   class="block px-4 py-2 hover:bg-slate-50 transition-colors">
-                  <div class="flex items-center gap-2.5 text-sm font-semibold text-slate-700">
-                    <span class="text-base">📥</span>
-                    <span>{{ 'header.exportPdf' | translate }}</span>
-                  </div>
-                </a>
-              }
-
               <div class="h-px bg-slate-100 my-1.5"></div>
 
               <!-- Account -->
@@ -153,6 +131,27 @@
                   <span>{{ 'header.settings' | translate }}</span>
                 </div>
               </a>
+
+              <div class="h-px bg-slate-100 my-1.5"></div>
+
+              <!-- Language Selector -->
+              <div class="px-4 py-2 hover:bg-slate-50 transition-colors">
+                <div class="flex items-center justify-between gap-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-base">🌍</span>
+                    <span class="text-sm font-semibold text-slate-700">{{ 'settings.language' | translate }}</span>
+                  </div>
+                  <select
+                    class="lang-select-menu text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg px-2 py-1 shadow-sm hover:border-blue-300 transition"
+                    [(ngModel)]="langModel"
+                    (ngModelChange)="onLanguageChange($event)"
+                    (click)="$event.stopPropagation()">
+                    <option *ngFor="let lang of i18n.getAvailableLanguages()" [value]="lang">
+                      {{ flagForLanguage(lang) }} {{ ('languages.' + lang) | translate }}
+                    </option>
+                  </select>
+                </div>
+              </div>
 
               <div class="h-px bg-slate-100 my-1.5"></div>
 

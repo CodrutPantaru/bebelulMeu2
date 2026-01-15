@@ -9,14 +9,13 @@ import { StorageService } from '../../services/storage.service';
 import { AppInfoService } from '../../services/app-info.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
-import { LanguageSelectorComponent } from '../language-selector/language-selector.component';
 import { APP_VERSION } from '../../version';
 import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, LanguageSelectorComponent],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent],
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.css']
 })

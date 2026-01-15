@@ -6,7 +6,19 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class I18nService {
   private translate = inject(TranslateService);
-  currentLanguage = signal<string>('ro');
+  private initialLanguage = (() => {
+    try {
+      const raw = localStorage.getItem('app-language');
+      if (raw) {
+        return raw.split('-')[0].toLowerCase();
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'it';
+  })();
+
+  currentLanguage = signal<string>(this.initialLanguage);
   availableLanguages = ['ro', 'en', 'it'];
   private initialized = false;
   
@@ -26,7 +38,7 @@ export class I18nService {
 
   private initializeLanguage(): void {
     // Get saved language or use browser language or default to Romanian
-    const savedLanguage = localStorage.getItem(this.LANGUAGE_KEY)?.split('-')[0].toLowerCase();
+    const savedLanguage = this.getSavedLanguage();
     let languageToUse = 'it'; // Default
 
     if (savedLanguage && this.availableLanguages.includes(savedLanguage)) {
@@ -47,6 +59,15 @@ export class I18nService {
     return this.availableLanguages.includes(browserLang) ? browserLang : 'ro';
   }
 
+  private getSavedLanguage(): string | null {
+    try {
+      const raw = localStorage.getItem(this.LANGUAGE_KEY);
+      return raw ? raw.split('-')[0].toLowerCase() : null;
+    } catch {
+      return null;
+    }
+  }
+
   setLanguage(language: string): void {
     language = language.split('-')[0].toLowerCase();
 
@@ -55,14 +76,25 @@ export class I18nService {
       language = 'ro';
     }
 
-    this.translate.setDefaultLang('ro');
+    this.translate.addLangs(this.availableLanguages);
+    this.translate.setDefaultLang(language);
     this.translate.use(language);
     this.currentLanguage.set(language);
-    localStorage.setItem(this.LANGUAGE_KEY, language);
+    try {
+      localStorage.setItem(this.LANGUAGE_KEY, language);
+    } catch {
+      // ignore storage errors (Safari private mode, etc.)
+    }
   }
 
   getLanguage(): string {
     return this.currentLanguage();
+  }
+
+  getLocale(): string {
+    const map: Record<string, string> = { ro: 'ro-RO', en: 'en-US', it: 'it-IT' };
+    const lang = this.currentLanguage();
+    return map[lang] || 'ro-RO';
   }
 
   getAvailableLanguages(): string[] {

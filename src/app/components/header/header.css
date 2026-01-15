@@ -306,4 +306,11 @@
   cursor: pointer;
   background-position: right 0.8rem center;
   background-repeat: no-repeat;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.lang-select-menu {
+  min-width: 110px;
+  cursor: pointer;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }

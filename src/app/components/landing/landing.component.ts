@@ -30,6 +30,7 @@ import { filter, Subject, takeUntil } from "rxjs";
 import { SelectOnFocusDirective } from "../../directives/select-on-focus.directive";
 import { NumberInputDirective } from "../../directives/number-input.directive";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
+import { I18nService } from "../../services/i18n.service";
 
 @Component({
   selector: 'app-landing',
@@ -61,10 +62,14 @@ export class LandingComponent implements OnInit, OnDestroy {
   private demoData = inject(DemoDataService);
   private pushNotification = inject(PushNotificationService);
   private translate = inject(TranslateService);
+  private i18n = inject(I18nService);
   auth = inject(AuthService);
   modal = inject(ModalService);
   private sanitizer = inject(DomSanitizer);
   Math = Math;
+
+  // Locale used for date pipes, tied to current i18n language
+  dateLocale = computed(() => this.i18n.getLocale());
 
   babyName = '';
   birthDate = new Date().toISOString().split('T')[0];
