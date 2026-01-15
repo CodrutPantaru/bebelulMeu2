@@ -39,17 +39,17 @@
           <!-- Sections -->
           <div class="space-y-6">
             <!-- Features -->
-            @if (entry.features.length > 0) {
+            @if (entry.featuresKeys.length > 0) {
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('features') }}</span>
                   {{ 'changelog.sections.features' | translate }}
                 </h3>
                 <ul class="space-y-2">
-                  @for (feature of entry.features; track feature) {
+                  @for (featureKey of entry.featuresKeys; track featureKey) {
                     <li class="flex gap-3 text-slate-700">
                       <span class="text-blue-500 font-bold mt-0.5">+</span>
-                      <span>{{ feature }}</span>
+                      <span>{{ featureKey | translate }}</span>
                     </li>
                   }
                 </ul>
@@ -57,17 +57,17 @@
             }
 
             <!-- Pro Features -->
-            @if (entry.proFeatures && entry.proFeatures.length > 0) {
+            @if (entry.proFeaturesKeys && entry.proFeaturesKeys.length > 0) {
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('proFeatures') }}</span>
                   {{ 'changelog.sections.proFeatures' | translate }}
                 </h3>
                 <ul class="space-y-2">
-                  @for (p of entry.proFeatures; track p) {
+                  @for (pKey of entry.proFeaturesKeys; track pKey) {
                     <li class="flex gap-3 text-slate-700">
                       <span class="text-amber-500 font-bold mt-0.5">★</span>
-                      <span>{{ p }}</span>
+                      <span>{{ pKey | translate }}</span>
                     </li>
                   }
                 </ul>
@@ -75,17 +75,17 @@
             }
 
             <!-- Fixes -->
-            @if (entry.fixes.length > 0) {
+            @if (entry.fixesKeys.length > 0) {
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('fixes') }}</span>
                   {{ 'changelog.sections.fixes' | translate }}
                 </h3>
                 <ul class="space-y-2">
-                  @for (fix of entry.fixes; track fix) {
+                  @for (fixKey of entry.fixesKeys; track fixKey) {
                     <li class="flex gap-3 text-slate-700">
                       <span class="text-amber-500 font-bold mt-0.5">✓</span>
-                      <span>{{ fix }}</span>
+                      <span>{{ fixKey | translate }}</span>
                     </li>
                   }
                 </ul>
@@ -93,17 +93,17 @@
             }
 
             <!-- UI/UX Improvements -->
-            @if (entry.uiImprovements && entry.uiImprovements.length > 0) {
+            @if (entry.uiImprovementsKeys && entry.uiImprovementsKeys.length > 0) {
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('uiImprovements') }}</span>
                   {{ 'changelog.sections.uiImprovements' | translate }}
                 </h3>
                 <ul class="space-y-2">
-                  @for (item of entry.uiImprovements; track item) {
+                  @for (itemKey of entry.uiImprovementsKeys; track itemKey) {
                     <li class="flex gap-3 text-slate-700">
                       <span class="text-pink-500 font-bold mt-0.5">●</span>
-                      <span>{{ item }}</span>
+                      <span>{{ itemKey | translate }}</span>
                     </li>
                   }
                 </ul>
@@ -111,17 +111,17 @@
             }
 
             <!-- Components Updated -->
-            @if (entry.components && entry.components.length > 0) {
+            @if (entry.componentsKeys && entry.componentsKeys.length > 0) {
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('components') }}</span>
                   {{ 'changelog.sections.components' | translate }}
                 </h3>
                 <ul class="space-y-2">
-                  @for (comp of entry.components; track comp) {
+                  @for (compKey of entry.componentsKeys; track compKey) {
                     <li class="flex gap-3 text-slate-700">
                       <span class="text-green-500 font-bold mt-0.5">✓</span>
-                      <span>{{ comp }}</span>
+                      <span>{{ compKey | translate }}</span>
                     </li>
                   }
                 </ul>
@@ -129,17 +129,17 @@
             }
 
             <!-- Technical -->
-            @if (entry.technical.length > 0) {
+            @if (entry.technicalKeys.length > 0) {
               <div>
                 <h3 class="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
                   <span>{{ getIcon('technical') }}</span>
                   {{ 'changelog.sections.technical' | translate }}
                 </h3>
                 <ul class="space-y-2">
-                  @for (tech of entry.technical; track tech) {
+                  @for (techKey of entry.technicalKeys; track techKey) {
                     <li class="flex gap-3 text-slate-700">
                       <span class="text-purple-500 font-bold mt-0.5">◆</span>
-                      <span>{{ tech }}</span>
+                      <span>{{ techKey | translate }}</span>
                     </li>
                   }
                 </ul>

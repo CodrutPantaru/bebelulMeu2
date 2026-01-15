@@ -7,12 +7,12 @@ import { APP_VERSION } from '../version';
 export interface ChangelogEntry {
   version: string;
   date: string;
-  features: string[];
-  proFeatures: string[];
-  fixes: string[];
-  technical: string[];
-  uiImprovements: string[];
-  components: string[];
+  featuresKeys: string[];
+  proFeaturesKeys: string[];
+  fixesKeys: string[];
+  technicalKeys: string[];
+  uiImprovementsKeys: string[];
+  componentsKeys: string[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -54,12 +54,12 @@ export class ChangelogService {
       const entry: ChangelogEntry = {
         version,
         date,
-        features: [],
-        proFeatures: [],
-        fixes: [],
-        technical: [],
-        uiImprovements: [],
-        components: []
+        featuresKeys: [],
+        proFeaturesKeys: [],
+        fixesKeys: [],
+        technicalKeys: [],
+        uiImprovementsKeys: [],
+        componentsKeys: []
       };
 
       let currentSection: keyof ChangelogEntry | null = null;
@@ -70,19 +70,19 @@ export class ChangelogService {
         // Detect section headers; default unknown headings to features
         if (line.startsWith('###')) {
           if (line.startsWith('### Features') || line.startsWith('### New Features')) {
-            currentSection = 'features';
+            currentSection = 'featuresKeys';
           } else if (line.startsWith('### Pro Features') || line.startsWith('### Pro')) {
-            currentSection = 'proFeatures';
+            currentSection = 'proFeaturesKeys';
           } else if (line.startsWith('### Fixes') || line.startsWith('### Bug Fixes')) {
-            currentSection = 'fixes';
+            currentSection = 'fixesKeys';
           } else if (line.startsWith('### Technical')) {
-            currentSection = 'technical';
+            currentSection = 'technicalKeys';
           } else if (line.startsWith('### UI/UX Improvements') || line.startsWith('### UI Improvements')) {
-            currentSection = 'uiImprovements';
+            currentSection = 'uiImprovementsKeys';
           } else if (line.startsWith('### Components Updated') || line.startsWith('### Components')) {
-            currentSection = 'components';
+            currentSection = 'componentsKeys';
           } else {
-            currentSection = 'features';
+            currentSection = 'featuresKeys';
           }
           continue;
         }

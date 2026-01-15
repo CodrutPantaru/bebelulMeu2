@@ -705,8 +705,8 @@
     "email": "Email",
     "accountType": "Account Type",
     "trialDaysRemaining": "{{days}} days left",
-    "manageSubscription": "💳 Manage Subscription",
-    "upgradeToPro": "⭐ Upgrade to PRO",
+    "manageSubscription": "Manage Subscription",
+    "upgradeToPro": "Upgrade to PRO",
     "logout": "Logout",
     "notAuthenticated": "Not authenticated",
     "login": "🔐 Login",
@@ -1438,6 +1438,61 @@
       "technical": "Technical Improvements",
       "uiImprovements": "UI Improvements",
       "components": "Updated Sections"
+    },
+    "entries": {
+      "v1_0_2": {
+        "uiImprovements": {
+          "i1": "Updated icons to SVG and clearer color palettes for tools",
+          "i2": "App remembers selected child; if none, automatically selects the first",
+          "i3": "Immediate access to Vaccinations, Measurements, and Diversification on entry (where permitted)",
+          "i4": "'Delete child' buttons available in tools, with auto-scroll to top after actions",
+          "i5": "Subtle animations on child switching and selection circles",
+          "i6": "Language correction: 'After 10 minutes: ~10 ml/min for both breasts'",
+          "i7": "Export simplification: removed diaper price from forms and all costs from PDF"
+        }
+      },
+      "v1_0_1": {
+        "uiImprovements": {
+          "i1": "Edit and delete buttons in sleep history are now always visible (no hover required)",
+          "i2": "More responsive buttons, easy to use on mobile devices",
+          "i3": "Consistent labels in Romanian for all options",
+          "i4": "Preferences auto-saved to your phone (works offline)",
+          "i5": "Cleaner interface, easier to navigate"
+        },
+        "features": {
+          "f1": "Mark medical conditions as 'Cured' with a single tap",
+          "f2": "Cured conditions can be reactivated anytime",
+          "f3": "New medications are blocked for cured conditions (awaiting reactivation)",
+          "f4": "Separate, reorganized settings page for more clarity",
+          "f5": "Custom notification intervals for breastfeeding and medications (off, 15 min, 30 min)",
+          "f6": "Custom flow rate for each breast (5-60 ml/min)",
+          "f7": "Milk volume calculation mode: by time, by age, mixed, or fixed volume",
+          "f8": "Custom fixed milk volume (10-300 ml) per session"
+        }
+      },
+      "v1_0_0": {
+        "features": {
+          "f1": "Backup and restore children to Google Drive",
+          "f2": "Multi-child profiles with active child and guest→account merge at login",
+          "f3": "Installable PWA with service worker and offline support",
+          "f4": "Children: create/edit, persistent activeChildId",
+          "f5": "Sleep tracking: intervals with duration and quality",
+          "f6": "Diaper log: diaper journal + stock with low/zero alerts and batch per child",
+          "f7": "Formula stock: batches with child assignment and status badges",
+          "f8": "Vaccines: calendar/status; no reminders for completed doses",
+          "f9": "Secure payment with Stripe"
+        },
+        "proFeatures": {
+          "p1": "Detailed measurements (weight, height, head circumference, complete history)",
+          "p2": "Complete feeding + breastfeeding timers with notifications",
+          "p3": "Diversification plan with foods and stages",
+          "p4": "Teething monitoring",
+          "p5": "Development stages with recommendations",
+          "p6": "Treatments/medication with notifications",
+          "p7": "PDF exports with detailed statistics",
+          "p8": "Grouped notifications in Settings, with disable option"
+        }
+      }
     }
   },
   "config": {

@@ -705,11 +705,11 @@
     "email": "Email",
     "accountType": "Tipo Account",
     "trialDaysRemaining": "{{days}} giorni rimasti",
-    "manageSubscription": "💳 Gestisci Abbonamento",
-    "upgradeToPro": "⭐ Passa a PRO",
+    "manageSubscription": "Gestisci Abbonamento",
+    "upgradeToPro": "Passa a PRO",
     "logout": "Disconnetti",
     "notAuthenticated": "Non autenticato",
-    "login": "🔐 Accedi",
+    "login": "Accedi",
     "language": "Lingua",
     "languageLabel": "Lingua dell'App",
     "about": "Informazioni",
@@ -1438,6 +1438,61 @@
       "technical": "Miglioramenti Tecnici",
       "uiImprovements": "Interfaccia",
       "components": "Sezioni Aggiornate"
+    },
+    "entries": {
+      "v1_0_2": {
+        "uiImprovements": {
+          "i1": "Icone aggiornate a SVG e palette di colori più chiare per gli strumenti",
+          "i2": "L'app ricorda il bambino selezionato; se nessuno, seleziona automaticamente il primo",
+          "i3": "Accesso immediato a Vaccinazioni, Misurazioni e Diversificazione all'ingresso (dove consentito)",
+          "i4": "Pulsanti 'Elimina bambino' disponibili negli strumenti, con scroll automatico in alto dopo le azioni",
+          "i5": "Animazioni discrete al cambio bambino e nei cerchi di selezione",
+          "i6": "Correzione linguistica: 'Dopo 10 minuti: ~10 ml/min per entrambi i seni'",
+          "i7": "Semplificazione esportazione: rimosso prezzo pannolini dai moduli e tutti i costi dal PDF"
+        }
+      },
+      "v1_0_1": {
+        "uiImprovements": {
+          "i1": "I pulsanti di modifica ed eliminazione nella cronologia del sonno sono ora sempre visibili (senza hover)",
+          "i2": "Pulsanti più reattivi e facili da usare su dispositivi mobili",
+          "i3": "Etichette coerenti in rumeno per tutte le opzioni",
+          "i4": "Preferenze salvate automaticamente sul tuo telefono (funziona offline)",
+          "i5": "Interfaccia più pulita e facile da navigare"
+        },
+        "features": {
+          "f1": "Segna le condizioni mediche come 'Guarite' con un solo tap",
+          "f2": "Le condizioni guarite possono essere riattivate in qualsiasi momento",
+          "f3": "I nuovi farmaci sono bloccati per le condizioni guarite (in attesa di riattivazione)",
+          "f4": "Pagina delle impostazioni separata e riorganizzata per maggiore chiarezza",
+          "f5": "Intervalli di notifica personalizzati per allattamento e farmaci (off, 15 min, 30 min)",
+          "f6": "Velocità di flusso personalizzata per ciascun seno (5-60 ml/min)",
+          "f7": "Modalità di calcolo del volume di latte: per tempo, per età, misto o volume fisso",
+          "f8": "Volume fisso personalizzato di latte (10-300 ml) per sessione"
+        }
+      },
+      "v1_0_0": {
+        "features": {
+          "f1": "Backup e ripristino dei bambini su Google Drive",
+          "f2": "Profili multi-bambino con bambino attivo e merge guest→account al login",
+          "f3": "PWA installabile con service worker e supporto offline",
+          "f4": "Bambini: crea/modifica, activeChildId persistente",
+          "f5": "Tracciamento sonno: intervalli con durata e qualità",
+          "f6": "Registro pannolini: diario pannolini + scorte con avvisi basso/zero e lotto per bambino",
+          "f7": "Scorte formula: lotti con assegnazione bambini e badge di stato",
+          "f8": "Vaccini: calendario/stato; nessun promemoria per dosi completate",
+          "f9": "Pagamento sicuro con Stripe"
+        },
+        "proFeatures": {
+          "p1": "Misurazioni dettagliate (peso, altezza, circonferenza testa, cronologia completa)",
+          "p2": "Alimentazione completa + timer allattamento con notifiche",
+          "p3": "Piano di diversificazione con cibi e fasi",
+          "p4": "Monitoraggio dentizione",
+          "p5": "Fasi di sviluppo con raccomandazioni",
+          "p6": "Trattamenti/farmaci con notifiche",
+          "p7": "Esportazioni PDF con statistiche dettagliate",
+          "p8": "Notifiche raggruppate nelle Impostazioni, con opzione di disattivazione"
+        }
+      }
     }
   },
   "config": {
