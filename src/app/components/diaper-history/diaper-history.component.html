@@ -7,6 +7,9 @@
     icon="📊">
   </app-header>
 
+
+  <div class="page-content-wrapper">
+
   <main class="px-4 space-y-6 pt-6 pb-8">
     @if (!activeChild()) {
       <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-6 text-center">
@@ -324,6 +327,7 @@
     </div>
   </app-modal-layout>
 
+ </div>
   <app-page-footer 
     backRoute="/" 
     [backLabel]="'common.back' | translate"

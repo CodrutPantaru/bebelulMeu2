@@ -8,6 +8,15 @@ html {
   padding: 0;
   /* Suport pentru safe area Android și iOS */
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  /* Oprește comportamentul de bounce pe iOS */
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  position: fixed;
+  width: 100%;
+}
+
+.page-content-wrapper {
+    margin-bottom: 78px;
 }
 
 body { 
@@ -20,6 +29,10 @@ body {
   overflow: hidden;
   /* Evită conținutul să apară sub navigation bar Android */
   position: relative;
+  /* Oprește pull-to-refresh și bounce pe iOS */
+  overscroll-behavior-y: none;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
 main {

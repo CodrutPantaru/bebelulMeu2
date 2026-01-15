@@ -7,6 +7,8 @@
     [backRoute]="'/'"
   ></app-header>
 
+  <div class="page-content-wrapper">
+
   <!-- Loading Overlay -->
   <div *ngIf="fullPageLoading()" class="fixed inset-0 bg-white/60 backdrop-blur-xl flex items-center justify-center z-40 animate-fade-in">
     <div class="bg-white/95 backdrop-blur-2xl border border-slate-200/80 rounded-3xl p-6 md:p-8 shadow-2xl shadow-slate-900/10 flex items-center gap-4 animate-slide-up">
@@ -213,6 +215,7 @@
     </div>
   </app-modal-layout>
 
+ </div>
   <app-page-footer
     [backRoute]="'/'"
     [backLabel]="'common.back' | translate"

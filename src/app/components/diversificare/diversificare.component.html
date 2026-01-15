@@ -21,6 +21,8 @@
   icon="🥕">
 </app-header>
 
+  <div class="page-content-wrapper">
+
 <div class="bg-gradient-to-br from-amber-50 to-orange-50/30 min-h-screen pb-24">
   <div class="max-w-5xl mx-auto px-6 pt-8">
     @if (diversificareReadiness().readiness === 'too-early') {
@@ -197,6 +199,7 @@
   </div>
 
   <!-- Page Footer -->
+ </div>
   <app-page-footer 
     backRoute="/" 
     [backLabel]="'common.back' | translate" 
