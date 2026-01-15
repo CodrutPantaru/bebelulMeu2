@@ -366,7 +366,7 @@
     },
     "footer": "Al termine della prova, potrai continuare con un piano gratuito limitato o abbonarti per l'accesso illimitato."
   },
-  "diversification": {
+  "diversificare": {
     "title": "Svezzamento",
     "subtitle": "Introduzione nuovi alimenti",
     "noFoods": "Non hai ancora aggiunto alimenti",
@@ -1035,6 +1035,28 @@
     "leftSide": "Lato sinistro",
     "upper": "superiore",
     "lower": "inferiore",
+    "names": {
+      "t1": "Incisivo centrale superiore destro",
+      "t2": "Incisivo centrale superiore sinistro",
+      "t3": "Incisivo laterale superiore destro",
+      "t4": "Incisivo laterale superiore sinistro",
+      "t5": "Canino superiore destro",
+      "t6": "Canino superiore sinistro",
+      "t7": "Primo molare superiore destro",
+      "t8": "Primo molare superiore sinistro",
+      "t9": "Secondo molare superiore destro",
+      "t10": "Secondo molare superiore sinistro",
+      "t11": "Incisivo centrale inferiore destro",
+      "t12": "Incisivo centrale inferiore sinistro",
+      "t13": "Incisivo laterale inferiore destro",
+      "t14": "Incisivo laterale inferiore sinistro",
+      "t15": "Canino inferiore destro",
+      "t16": "Canino inferiore sinistro",
+      "t17": "Primo molare inferiore destro",
+      "t18": "Primo molare inferiore sinistro",
+      "t19": "Secondo molare inferiore destro",
+      "t20": "Secondo molare inferiore sinistro"
+    },
     "toothTypes": {
       "incisor": "Incisivo (dente frontale per tagliare)",
       "canine": "Canino (dente appuntito per strappare)",

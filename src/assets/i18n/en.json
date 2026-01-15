@@ -366,7 +366,7 @@
     },
     "footer": "After the trial period ends, you can continue with a limited free plan or subscribe for unrestricted access."
   },
-  "diversification": {
+  "diversificare": {
     "title": "Diversification",
     "subtitle": "Introducing new foods",
     "noFoods": "You haven't added any foods yet",
@@ -1035,6 +1035,28 @@
     "leftSide": "Left side",
     "upper": "upper",
     "lower": "lower",
+    "names": {
+      "t1": "Upper right central incisor",
+      "t2": "Upper left central incisor",
+      "t3": "Upper right lateral incisor",
+      "t4": "Upper left lateral incisor",
+      "t5": "Upper right canine",
+      "t6": "Upper left canine",
+      "t7": "Upper right first molar",
+      "t8": "Upper left first molar",
+      "t9": "Upper right second molar",
+      "t10": "Upper left second molar",
+      "t11": "Lower right central incisor",
+      "t12": "Lower left central incisor",
+      "t13": "Lower right lateral incisor",
+      "t14": "Lower left lateral incisor",
+      "t15": "Lower right canine",
+      "t16": "Lower left canine",
+      "t17": "Lower right first molar",
+      "t18": "Lower left first molar",
+      "t19": "Lower right second molar",
+      "t20": "Lower left second molar"
+    },
     "toothTypes": {
       "incisor": "Incisor (front tooth for cutting)",
       "canine": "Canine (pointed tooth for tearing)",

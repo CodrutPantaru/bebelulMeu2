@@ -161,7 +161,7 @@
                     [class.tooth-check--done]="isToothEmerged(item.tooth.id)"
                     (click)="toggleTooth(item.tooth); $event.stopPropagation()"
                     [attr.aria-pressed]="isToothEmerged(item.tooth.id)"
-                    [attr.aria-label]="isToothEmerged(item.tooth.id) ? ('teething.uncheck' | translate) + ': ' + item.tooth.name : ('teething.markErupted' | translate) + ': ' + item.tooth.name">
+                    [attr.aria-label]="isToothEmerged(item.tooth.id) ? ('teething.uncheck' | translate) + ': ' + (item.tooth.nameKey | translate) : ('teething.markErupted' | translate) + ': ' + (item.tooth.nameKey | translate)">
                     <span class="checkmark">✓</span>
                   </button>
                   <div class="tooth-card__icon" aria-hidden="true">🦷</div>
@@ -169,7 +169,7 @@
 
                 <div class="tooth-card__body">
                   <div class="tooth-card__title-row">
-                    <p class="tooth-card__name">{{ item.tooth.name }}</p>
+                    <p class="tooth-card__name">{{ item.tooth.nameKey | translate }}</p>
                     <span class="status-pill" [class]="'status-pill--' + item.status">
                       {{ item.status === 'done' ? ('teething.erupted' | translate) : item.status === 'soon' ? ('teething.soon' | translate) : item.status === 'late' ? ('teething.late' | translate) : ('teething.pending' | translate) }}
                     </span>
