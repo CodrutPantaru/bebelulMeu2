@@ -7,6 +7,7 @@
     "register": "Creează cont",
     "logout": "Deconectare",
     "back": "Înapoi",
+    "backToStart": "Înapoi la început",
     "save": "Salvează",
     "cancel": "Anulează",
     "close": "Închide",
@@ -47,6 +48,9 @@
     "new": "Nou",
     "currency": "lei",
     "errorOccurred": "A apărut o eroare."
+  },
+  "errors": {
+    "waitForDriveData": "Așteaptă să se încarce datele din Drive."
   },
   "toolButton": {
     "vaccines": "Vaccinări",
@@ -1549,7 +1553,11 @@
     "noTracking2": "Nu folosim tracking/analytics pe datele personale ale copilului.",
     "childrenData": "6. Protecția datelor copiilor",
     "childrenDataDesc": "Aplicația este destinată adulților care doresc să urmărească sănătatea copiilor. Nu colectăm și nu stocăm date despre copii pe serverele noastre și nu colectăm niciodată date direct de la copii. Datele introduse de tine rămân pe dispozitivul tău și, opțional, în folderul tău privat Google Drive și nu sunt partajate cu terți.",
-    "contact": "7. Contact și plângeri"
+    "contact": "7. Contact și plângeri",
+    "contactDescription": "Dacă ai întrebări despre această politică sau preocupări legate de confidențialitate:",
+    "termsTitle": "Termeni și Condiții",
+    "termsAcceptance": "Prin utilizarea acestei aplicații, ești de acord cu colectarea și utilizarea informațiilor conform acestei politici. Ne rezervăm dreptul de a actualiza această politică oricând. Vei fi notificat despre orice schimbări semnificative.",
+    "disclaimer": "Aplicația este furnizată \"ca atare\", fără garanții. Nu suntem responsabili pentru deciziile medicale bazate pe datele din aplicație. Consultă întotdeauna un medic pentru diagnostic și tratament."
   },
   "modal": {
     "close": "Închide"

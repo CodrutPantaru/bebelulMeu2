@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter, TemplateRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 export interface HistoryListConfig {
   title: string;
@@ -31,7 +32,7 @@ export interface HistoryListConfig {
 @Component({
   selector: 'app-history-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslateModule],
   template: `
     <section>
       <h3 class="text-lg font-black text-slate-800 px-2 mb-4">{{ config.title }}</h3>
@@ -45,10 +46,10 @@ export interface HistoryListConfig {
                   <ng-container *ngTemplateOutlet="itemTemplate; context: { item }"></ng-container>
                 </div>
                 <div class="flex gap-2">
-                  <button (click)="onEdit(item)" class="p-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-all" title="Editează">
+                  <button (click)="onEdit(item)" class="p-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-all" [title]="'common.edit' | translate">
                     ✏️
                   </button>
-                  <button (click)="onDelete(item.id)" class="p-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-all" title="Șterge">
+                  <button (click)="onDelete(item.id)" class="p-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-all" [title]="'common.delete' | translate">
                     🗑️
                   </button>
                 </div>

@@ -13,7 +13,7 @@
         </div>
       </ng-template>
       @if (showBack) {
-        <a (click)="goBack()" class="logo-link cursor-pointer" aria-label="Înapoi la început">
+        <a (click)="goBack()" class="logo-link cursor-pointer" [attr.aria-label]="'common.backToStart' | translate">
           <ng-container *ngIf="logoSrc; else iconAvatar">
             <ng-container *ngTemplateOutlet="logoAvatar"></ng-container>
           </ng-container>

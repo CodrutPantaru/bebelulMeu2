@@ -19,8 +19,8 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
   showSaveButton = input<boolean>(true);
   contentPaddingTop = input<string>('pt-6');
   
-  saveLabel = input<string>('Salvează');
-  closeLabel = input<string>('Închide');
+  saveLabel = input<string>('Save');
+  closeLabel = input<string>('Close');
   isLoading = input<boolean>(false);
   isSaveDisabled = input<boolean>(false);
   isCloseDisabled = input<boolean>(false);

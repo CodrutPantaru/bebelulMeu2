@@ -7,6 +7,7 @@
     "register": "Create account",
     "logout": "Logout",
     "back": "Back",
+    "backToStart": "Back to start",
     "save": "Save",
     "cancel": "Cancel",
     "close": "Close",
@@ -47,6 +48,9 @@
     "new": "New",
     "currency": "USD",
     "errorOccurred": "An error occurred."
+  },
+  "errors": {
+    "waitForDriveData": "Please wait for Drive data to load."
   },
   "toolButton": {
     "vaccines": "Vaccines",
@@ -1549,7 +1553,11 @@
     "noTracking2": "We do not use tracking/analytics on child's personal data.",
     "children": "6. Protection of children's data",
     "childrenDataDesc": "The app is intended for adults who wish to track child health. We do not collect or store child data on our servers and never collect data directly from children.",
-    "contact": "7. Contact and complaints"
+    "contact": "7. Contact and complaints",
+    "contactDescription": "If you have any questions about this policy or privacy concerns:",
+    "termsTitle": "Terms and Conditions",
+    "termsAcceptance": "By using this application, you agree to the collection and use of information in accordance with this policy. We reserve the right to update this policy at any time. You will be notified of any significant changes.",
+    "disclaimer": "The application is provided \"as is\", without warranties. We are not responsible for medical decisions based on application data. Always consult a doctor for diagnosis and treatment."
   },
   "modal": {
     "close": "Close"

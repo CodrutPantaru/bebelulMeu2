@@ -36,7 +36,7 @@ import { Treatment, TreatmentDose } from './models/treatment.model';
 import { filter, Subscription } from 'rxjs';
 import { TreatmentService } from './services/treatment.service';
 import { I18nService } from './services/i18n.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-root',
@@ -47,6 +47,7 @@ import { TranslateModule } from '@ngx-translate/core';
 export class AppComponent implements OnInit, OnDestroy {
   protected readonly title = signal('Bebelul Meu');
   private i18n = inject(I18nService); // Initialize translations
+  protected translate = inject(TranslateService);
   modal = inject(ModalService);
   storage = inject(StorageService);
   googleDrive = inject(GoogleDriveService);
@@ -238,7 +239,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     // Protejează împotriva acțiunilor înainte ca datele din Drive să fie încărcate
     if (choice !== 'local' && (this.syncFetchInProgress() || !driveData)) {
-      this.syncFetchError.set('Așteaptă să se încarce datele din Drive.');
+      this.syncFetchError.set(this.translate.instant('errors.waitForDriveData'));
       return;
     }
     const driveChildren = driveData?.children ?? [];

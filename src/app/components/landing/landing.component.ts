@@ -2080,9 +2080,9 @@ export class LandingComponent implements OnInit, OnDestroy {
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
 
     if (hours > 0) {
-      return `în ${hours}h ${minutes}m`;
+      return `${hours}h ${minutes}m`;
     } else {
-      return `în ${minutes}m`;
+      return `${minutes}m`;
     }
   }
 

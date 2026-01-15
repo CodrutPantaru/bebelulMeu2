@@ -265,10 +265,10 @@
           <select 
             [(ngModel)]="newVaccineLocation"
             class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
-            <option [value]="'Medic familie'">{{ 'timeline.location.familyDoctor' | translate }}</option>
-            <option [value]="'Clinică privată'">{{ 'timeline.location.privateClinic' | translate }}</option>
-            <option [value]="'Spital'">{{ 'timeline.location.hospital' | translate }}</option>
-            <option [value]="'Cabinet pediatrie'">{{ 'timeline.location.pediatricsOffice' | translate }}</option>
+            <option value="familyDoctor">{{ 'timeline.location.familyDoctor' | translate }}</option>
+            <option value="privateClinic">{{ 'timeline.location.privateClinic' | translate }}</option>
+            <option value="hospital">{{ 'timeline.location.hospital' | translate }}</option>
+            <option value="pediatricsOffice">{{ 'timeline.location.pediatricsOffice' | translate }}</option>
           </select>
         </div>
       </div>

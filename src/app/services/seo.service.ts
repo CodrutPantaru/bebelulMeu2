@@ -154,9 +154,9 @@ export class SeoService {
    */
   setFeedingPage(): void {
     this.updateMetaTags({
-      title: 'Urmărire Hrănire - Alăptare & Mâncare - Bebelul Meu',
-      description: 'Urmărește alăptarea și alimentația copilului. Ține evidența durată, tip și notițe. Sincronizare automată.',
-      keywords: 'alăptare, hrănire copil, mâncare bebeluș, statistici mâncare',
+      title: 'Baby Feeding Tracker - Breastfeeding & Meals - Bebelul Meu',
+      description: 'Track your baby feeding schedule, breastfeeding sessions, and meal times. Keep detailed records with automatic sync.',
+      keywords: 'breastfeeding tracker, baby feeding, meal tracking, feeding statistics',
       type: 'article',
       url: `${this.baseUrl}/feeding`
     });

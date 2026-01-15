@@ -69,17 +69,17 @@ export class ChangelogService {
         
         // Detect section headers; default unknown headings to features
         if (line.startsWith('###')) {
-          if (line.startsWith('### Noutăți') || line.startsWith('### Features')) {
+          if (line.startsWith('### Features') || line.startsWith('### New Features')) {
             currentSection = 'features';
-          } else if (line.startsWith('### Funcționalități Pro') || line.startsWith('### Pro')) {
+          } else if (line.startsWith('### Pro Features') || line.startsWith('### Pro')) {
             currentSection = 'proFeatures';
           } else if (line.startsWith('### Fixes') || line.startsWith('### Bug Fixes')) {
             currentSection = 'fixes';
           } else if (line.startsWith('### Technical')) {
             currentSection = 'technical';
-          } else if (line.startsWith('### Îmbunătățiri interfață') || line.startsWith('### UI/UX Improvements')) {
+          } else if (line.startsWith('### UI/UX Improvements') || line.startsWith('### UI Improvements')) {
             currentSection = 'uiImprovements';
-          } else if (line.startsWith('### Secțiuni actualizate') || line.startsWith('### Components Updated')) {
+          } else if (line.startsWith('### Components Updated') || line.startsWith('### Components')) {
             currentSection = 'components';
           } else {
             currentSection = 'features';

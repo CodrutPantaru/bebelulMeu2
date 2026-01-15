@@ -7,6 +7,7 @@
     "register": "Crea account",
     "logout": "Disconnetti",
     "back": "Indietro",
+    "backToStart": "Torna all'inizio",
     "save": "Salva",
     "cancel": "Annulla",
     "close": "Chiudi",
@@ -47,6 +48,9 @@
     "new": "Nuovo",
     "currency": "€",
     "errorOccurred": "Si è verificato un errore."
+  },
+  "errors": {
+    "waitForDriveData": "Attendere il caricamento dei dati da Drive."
   },
   "toolButton": {
     "vaccines": "Vaccini",
@@ -1549,7 +1553,11 @@
     "noTracking2": "Nessun tracciamento sui dati personali del bambino.",
     "childrenData": "6. Protezione dati minori",
     "childrenDataDesc": "L'app è per adulti. Non raccogliamo dati direttamente dai minori.",
-    "contact": "7. Contatti"
+    "contact": "7. Contatti",
+    "contactDescription": "Per domande su questa politica o preoccupazioni sulla privacy:",
+    "termsTitle": "Termini e Condizioni",
+    "termsAcceptance": "Utilizzando questa app, accetti la raccolta e l'uso delle informazioni secondo questa politica. Ci riserviamo il diritto di aggiornare questa politica in qualsiasi momento. Sarai informato di eventuali modifiche significative.",
+    "disclaimer": "L'app è fornita 'così com'è', senza garanzie. Non siamo responsabili per decisioni mediche basate sui dati dell'app. Consultare sempre un medico per diagnosi e cure."
   },
   "modal": {
     "close": "Chiudi"

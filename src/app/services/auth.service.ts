@@ -183,7 +183,7 @@ export class AuthService implements OnDestroy {
   async deleteAccount() {
     const user = this.user();
     if (!user) {
-      throw new Error('Nu ești autentificat.');
+      throw new Error('Not authenticated');
     }
 
     const accessToken = this.session()?.access_token ?? null;
@@ -196,7 +196,7 @@ export class AuthService implements OnDestroy {
     const { data, error } = await this.supabase.functions.invoke('delete-account', invokeOptions);
 
     if (error) {
-      throw new Error(error.message || 'Nu am putut șterge contul.');
+      throw new Error(error.message || 'Could not delete account');
     }
 
     if (data && (data as any).error) {

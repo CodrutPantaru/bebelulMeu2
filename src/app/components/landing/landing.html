@@ -1393,7 +1393,7 @@
                   selectedDoseInfo()!.treatment.medicineName }}</p>
                 <div class="flex items-center gap-2 mt-1">
                   <span class="text-xs md:text-sm">📏</span>
-                  <p class="text-xs md:text-sm font-bold text-purple-600">Doză:</p>
+                  <p class="text-xs md:text-sm font-bold text-purple-600">{{ 'treatments.dose' | translate }}:</p>
                   <p class="text-sm md:text-base font-black text-purple-700">
                     {{ selectedDoseInfo()!.treatment.dosage }}
                     @if (selectedDoseInfo()!.medicineUnit) {
