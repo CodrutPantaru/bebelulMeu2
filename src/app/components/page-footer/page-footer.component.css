@@ -8,6 +8,8 @@
 .footer-premium {
   animation: footerSlideUp 0.5s ease-out;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.95) 100%);
+  /* Safe area padding pentru iOS home indicator */
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 @keyframes footerSlideUp {
