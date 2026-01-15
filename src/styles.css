@@ -16,7 +16,8 @@ html {
 }
 
 .page-content-wrapper {
-    margin-bottom: 78px;
+    overflow: auto;
+    max-height: calc(100vh - 180px - env(safe-area-inset-bottom));
 }
 
 body { 
