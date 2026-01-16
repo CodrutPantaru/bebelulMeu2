@@ -74,6 +74,11 @@ export class DiaperService {
     }
   }
 
+  refreshAllDiaperChanges(): void {
+    this.scopedStorage.scope();
+    this.loadFromStorage();
+  }
+
   // Initialize with data
   setDiapers(diapers: Diaper[]) {
     this.diapers.set(diapers.map(d => ({

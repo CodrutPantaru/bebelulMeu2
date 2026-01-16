@@ -61,7 +61,10 @@
     "lastSleep": "Last sleep",
     "justWokeUp": "Just woke up",
     "wokeUpAgo": "Woke up",
-    "awakeFor": "Awake for"
+    "awakeFor": "Awake for",
+    "sleeping": "Sleeping",
+    "ready": "Ready",
+    "tooYoung": "Too young"
   },
   "errors": {
     "waitForDriveData": "Please wait for Drive data to load."
@@ -1758,7 +1761,7 @@
     "leftBreast": "← Left breast",
     "rightBreast": "Right breast →",
     "startBreastfeeding": "▶️ Start breastfeeding",
-    "configureBreastflow": "⚙️ Configure flow",
+    "configureBreastflow": "Configure flow",
     "currentBreast": "Breast used:",
     "switch": "🔄 Switch breast",
     "stop": "⏹️ Stop",
@@ -1778,7 +1781,7 @@
     "canAddFeedingAnyway": "You can record the meal even without stock.",
     "childIsSleeping": "Check if sleeping",
     "born": "Born on",
-    "diversificationLabel": "🥣 Diversification:",
+    "diversificationLabel": "Diversification",
     "diversificationStarted": "Diversification started",
     "diversificationReady": "Ready for diversification ({{months}} months)",
     "diversificationRecommended": "Recommended age: {{date}}",
@@ -1796,6 +1799,7 @@
     "feedAction": "Feeding",
     "administrateMedicine": "Administer medicine",
     "medicineAction": "New dose",
+    "noActiveTreatment": "No active treatment",
     "timeRemaining": "Time remaining",
     "childTools": "Tools",
     "welcomeMessage": "Welcome!",

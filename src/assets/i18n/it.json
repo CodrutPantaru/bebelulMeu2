@@ -61,7 +61,14 @@
     "lastSleep": "Ultimo sonno",
     "justWokeUp": "Si è appena svegliato",
     "wokeUpAgo": "Si è svegliato",
-    "awakeFor": "Sveglio da"
+    "awakeFor": "Sveglio da",
+    "sleeping": "Dorme",
+    "ready": "Pronto",
+    "tooYoung": "Troppo piccolo",
+    "ready_male": "Pronto",
+    "ready_female": "Pronta",
+    "tooYoung_male": "Troppo piccolo",
+    "tooYoung_female": "Troppo piccola"
   },
   "errors": {
     "waitForDriveData": "Attendere il caricamento dei dati da Drive."
@@ -1758,7 +1765,7 @@
     "leftBreast": "← Seno sinistro",
     "rightBreast": "Seno destro →",
     "startBreastfeeding": "▶️ Inizia allattamento",
-    "configureBreastflow": "⚙️ Configura flusso",
+    "configureBreastflow": "Configura flusso",
     "currentBreast": "Seno usato:",
     "switch": "🔄 Cambia seno",
     "stop": "⏹️ Ferma",
@@ -1778,7 +1785,7 @@
     "canAddFeedingAnyway": "Puoi registrare il pasto anche senza scorte.",
     "childIsSleeping": "Segna se dorme",
     "born": "Nato il",
-    "diversificationLabel": "🥣 Svezzamento:",
+    "diversificationLabel": "Svezzamento",
     "diversificationStarted": "Svezzamento iniziato",
     "diversificationReady": "Pronto per svezzamento ({{months}} mesi)",
     "diversificationRecommended": "Età consigliata: {{date}}",
@@ -1796,6 +1803,7 @@
     "feedAction": "Pasto",
     "administrateMedicine": "Somministra medicinale",
     "medicineAction": "Nuova dose",
+    "noActiveTreatment": "Nessuna terapia attiva",
     "timeRemaining": "Tempo rimasto",
     "childTools": "Strumenti",
     "welcomeMessage": "Benvenuto!",

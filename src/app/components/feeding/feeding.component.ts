@@ -57,7 +57,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     portions: 3,
     pumpedVolume: 90,
     consumedVolume: '',
-    time: new Date().toISOString().slice(0, 16),
+    time: this.getLocalIsoMinute(),
     notes: '',
     formulaLotId: ''
   });
@@ -610,10 +610,20 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
       portions: 3,
       pumpedVolume: 90,
       consumedVolume: '',
-      time: new Date().toISOString().slice(0, 16),
+      time: this.getLocalIsoMinute(),
       notes: '',
       formulaLotId: ''
     });
+  }
+
+  /**
+   * Returns a YYYY-MM-DDTHH:mm string in local time (no UTC shift).
+   * This avoids the default toISOString() UTC offset that was making entries appear 2h earlier.
+   */
+  private getLocalIsoMinute(): string {
+    const now = new Date();
+    const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, 16);
   }
 
   addFeeding() {

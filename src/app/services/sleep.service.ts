@@ -34,6 +34,11 @@ export class SleepService {
     this.scopedStorage.setItem('sleep_entries', JSON.stringify(this.sleepEntries()));
   }
 
+  refresh(): void {
+    this.scopedStorage.scope();
+    this.sleepEntries.set(this.loadFromStorage());
+  }
+
   private loadActiveTracking(): { childId: string; startTime: string }[] {
     try {
       const stored = this.scopedStorage.getItem('active_sleep_tracking');
@@ -131,7 +136,11 @@ export class SleepService {
   getSleepByChild(childId: string) {
     return computed(() => 
       this.sleepEntries().filter(entry => entry.childId === childId)
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+        .sort((a, b) => {
+          const dateA = new Date(`${a.date}T${a.endTime}`);
+          const dateB = new Date(`${b.date}T${b.endTime}`);
+          return dateB.getTime() - dateA.getTime();
+        })
     );
   }
 

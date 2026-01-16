@@ -61,7 +61,14 @@
     "lastSleep": "Ultimul somn",
     "justWokeUp": "Abia s-a trezit",
     "wokeUpAgo": "S-a trezit de",
-    "awakeFor": "E treaz de"
+    "awakeFor": "E treaz de",
+    "sleeping": "Doarme",
+    "ready": "Pregătit",
+    "tooYoung": "Prea mic",
+    "ready_male": "Pregătit",
+    "ready_female": "Pregătită",
+    "tooYoung_male": "Prea mic",
+    "tooYoung_female": "Prea mică"
   },
   "errors": {
     "waitForDriveData": "Așteaptă să se încarce datele din Drive."
@@ -1758,7 +1765,7 @@
     "leftBreast": "← Sânul stâng",
     "rightBreast": "Sânul drept →",
     "startBreastfeeding": "▶️ Începe alăptarea",
-    "configureBreastflow": "⚙️ Configurare debit",
+    "configureBreastflow": "Configurare debit",
     "currentBreast": "Sân folosit:",
     "switch": "🔄 Schimbă sânul",
     "stop": "⏹️ Oprește",
@@ -1778,7 +1785,7 @@
     "canAddFeedingAnyway": "Poți înregistra masa chiar și fără stoc.",
     "childIsSleeping": "Bifează dacă doarme",
     "born": "Născut pe",
-    "diversificationLabel": "🥣 Diversificare:",
+    "diversificationLabel": "Diversificare",
     "diversificationStarted": "Diversificarea a început",
     "diversificationReady": "Pregătit pentru diversificare ({{months}} luni)",
     "diversificationRecommended": "Vârstă recomandată: {{date}}",
@@ -1796,6 +1803,7 @@
     "feedAction": "Hrană",
     "administrateMedicine": "Administrează medicament",
     "medicineAction": "Doză nouă",
+    "noActiveTreatment": "Niciun tratament activ",
     "timeRemaining": "Timp rămas",
     "childTools": "Instrumente",
     "welcomeMessage": "Bine ai venit!",

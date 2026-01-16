@@ -519,37 +519,67 @@
       }
     </section>
 
-    <!-- Child Info Card: Birth Date + Edit -->
+    <!-- Child Info Card: Name, Diversification, Weight, Height -->
     <section *ngIf="selectedChild()" class="mb-6" [class.child-swap]="animateSelectedChild()">
-      <div [class]="'rounded-2xl p-4 border-2 shadow-md transition-all ' + 
+      <div [class]="'rounded-2xl p-3 sm:p-4 border-2 shadow-md transition-all ' + 
                     (selectedChild()!.sex === 'male'
                       ? 'bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200'
                       : 'bg-gradient-to-br from-pink-50 to-pink-100 border-pink-200')">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 flex-1 min-w-0">
-            <div [class]="'w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-md ' + 
-                          (selectedChild()!.sex === 'male' 
-                            ? 'bg-gradient-to-br from-blue-100 to-blue-200' 
-                            : 'bg-gradient-to-br from-pink-100 to-pink-200')">
-              {{ selectedChild()!.sex === 'male' ? '👦' : '👧' }}
+        <div class="flex items-start justify-between gap-2 sm:gap-3">
+          <div class="flex-1 min-w-0 space-y-1.5 sm:space-y-2">
+            <!-- Name and Age -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <h3 class="text-sm sm:text-base md:text-lg font-black text-slate-900 truncate">{{ selectedChild()!.name }}</h3>
+              <div class="flex items-center gap-0.5 bg-gradient-to-br from-amber-100 to-orange-100 px-2 py-1 rounded-full shrink-0 border border-amber-200">
+                <span class="text-xs sm:text-sm">🎂</span>
+                <span class="text-xs sm:text-sm font-bold text-amber-900">{{ getChildAge(selectedChild()!) }}</span>
+              </div>
             </div>
-            <div class="flex-1 min-w-0">
-              <h3 class="text-base md:text-lg font-black text-slate-900 truncate">{{ selectedChild()!.name }}</h3>
-              <p class="text-xs md:text-sm font-semibold text-slate-600">📅 {{ 'landing.born' | translate }} {{ selectedChild()!.birthDate | date:'dd MMMM yyyy':'':dateLocale() }}</p>
-              @let diversificare = getDiversificareStatus(selectedChild()!.id);
-              <p class="text-xs md:text-sm font-semibold text-amber-700 flex items-center gap-1">
-                {{ 'landing.diversificationLabel' | translate }}
+            
+            <!-- Diversification Status -->
+            @let diversificare = getDiversificareStatus(selectedChild()!.id);
+            <div class="flex items-start gap-1 sm:gap-1.5">
+              <span class="text-[10px] sm:text-xs font-bold text-slate-600 shrink-0">🍎</span>
+              <div class="flex flex-col sm:flex-row sm:items-center sm:gap-1">
+                <span class="text-[10px] sm:text-xs font-bold text-slate-600">{{ 'landing.diversificationLabel' | translate }}:</span>
                 @switch (diversificare.readiness) {
-                  @case ('started') { {{ 'landing.diversificationStarted' | translate }} }
-                  @case ('ready') { {{ 'landing.diversificationReady' | translate:{months: diversificare.ageMonths} }} }
-                  @default { {{ 'landing.diversificationRecommended' | translate:{date: getRecommendedStartDate(selectedChild()!.id)} }} }
+                  @case ('started') {
+                    <span class="text-[10px] sm:text-xs font-semibold text-green-700">✅ {{ 'landing.diversificationStarted' | translate }}</span>
+                  }
+                  @case ('ready') {
+                    <span class="text-[10px] sm:text-xs font-semibold text-green-600">
+                      {{ (selectedChild()!.sex === 'male' ? 'common.ready_male' : 'common.ready_female') | translate }}
+                    </span>
+                  }
+                  @default {
+                    <span class="text-[10px] sm:text-xs font-semibold text-slate-500">
+                      {{ (selectedChild()!.sex === 'male' ? 'common.tooYoung_male' : 'common.tooYoung_female') | translate }}
+                    </span>
+                  }
                 }
-              </p>
+              </div>
+            </div>
+            
+            <!-- Weight & Height -->
+            <div class="grid grid-cols-2 gap-2">
+              @let latestWeight = getLatestMeasurement(selectedChild()!.id, 'weight');
+              @let latestHeight = getLatestMeasurement(selectedChild()!.id, 'height');
+              
+              <div class="flex items-center gap-1">
+                <img src="/assets/svgIcons/weight.svg" alt="Weight" class="w-3.5 h-3.5 text-slate-600" />
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-700">{{ formatMeasurement(latestWeight, 'weight') }}</span>
+              </div>
+              
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] sm:text-xs font-bold text-slate-600">📏</span>
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-700">{{ formatMeasurement(latestHeight, 'height') }}</span>
+              </div>
             </div>
           </div>
+          
           <button type="button"
             (click)="startEditingChildName(selectedChild()!)"
-            [class]="'w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-md hover:shadow-lg font-black text-lg ' +
+            [class]="'w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-md hover:shadow-lg font-black text-base sm:text-lg shrink-0 ' +
                      (selectedChild()!.sex === 'male'
                        ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700'
                        : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white hover:from-pink-600 hover:to-pink-700')"
@@ -562,31 +592,39 @@
 
     <!-- Last Activities Section -->
     <section *ngIf="selectedChild()" class="mb-6" [class.child-swap]="animateSelectedChild()">
-      <div class="grid grid-cols-3 gap-2">
-        <!-- Last Feeding -->
-        <div class="bg-gradient-to-br from-blue-50 to-indigo-100/50 rounded-xl p-2.5 border border-blue-200/50 shadow-sm flex flex-col h-20">
-          <div class="flex items-center gap-1.5 mb-auto">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-2.5">
+        <!-- Last Feeding - Interactive -->
+        <button (click)="openQuickFeedingModal(selectedChild()!.id, $event)"
+          class="w-full bg-gradient-to-br from-blue-50 to-indigo-100/50 hover:from-blue-100 hover:to-indigo-100 rounded-xl p-2 border-2 border-blue-200/50 hover:border-blue-300 shadow-sm hover:shadow-md flex flex-col h-16 sm:h-18 transition-all active:scale-95 justify-center items-center relative">
+          @if (isFeedingOverdue(selectedChild()!.id)) {
+            <div class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold animate-pulse">!</div>
+          }
+          <div class="flex flex-col items-center gap-1 text-center">
             <svg class="w-4 h-4 text-indigo-700 shrink-0" viewBox="0 0 64 64" fill="currentColor">
               <path d="M50.74,9l-2.41,2.41c-2.8-1.59-5.95-1.71-8.13-.22l-.07-.07a3,3,0,0,0-4.24,0,3,3,0,0,0-.76,1.32,3,3,0,0,0-2.78.8L9,36.6a3,3,0,0,0,0,4.24L23.16,55h0a3,3,0,0,0,4.24,0L50.74,31.65A3,3,0,0,0,51.21,28a2.86,2.86,0,0,0,.94-.64,3,3,0,0,0,.54-3.47c1.6-2.18,1.5-5.4-.12-8.26L55,13.26A3,3,0,0,0,50.74,9Zm-1.42,5.66c2.39,2.39,3.18,5.6,2,7.67l-9.7-9.7C43.72,11.5,46.93,12.29,49.32,14.68Zm-12-2.13a1,1,0,0,1,1.42,0l12,12a1,1,0,0,1,0,1.41,1,1,0,0,1-1.42,0l-12-12a1,1,0,0,1,0-1.42ZM26,53.57a1,1,0,0,1-1.41,0h0L10.43,39.42a1,1,0,0,1,0-1.41l17-17L43,36.6,41.55,38l-5.66-5.66a1,1,0,0,0-1.41,1.42l5.65,5.65L37.3,42.25l-3.53-3.53a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41l3.54,3.54L33.06,46.5,27.4,40.84A1,1,0,0,0,26,42.25l5.66,5.66-2.83,2.83L25.28,47.2a1,1,0,0,0-1.41,0,1,1,0,0,0,0,1.42l3.53,3.53ZM49.32,30.23l-5,4.95L28.82,19.63l5-4.95a1,1,0,0,1,1.41,0l.71.7,12,12,1.41,1.42A1,1,0,0,1,49.32,30.23Zm4.25-18.38L51.45,14,50,12.55l2.12-2.12a1,1,0,0,1,1.42,1.42Z"/>
             </svg>
-            <span class="text-[9px] font-black text-indigo-800 uppercase tracking-wider leading-tight">{{ 'common.lastFeeding' | translate }}</span>
+            <span class="text-[9px] font-black text-indigo-800 uppercase tracking-wider leading-tight">{{ 'landing.feedAction' | translate }}</span>
           </div>
-          <div class="mt-auto text-center">
+          <div class="text-center">
             @if (lastFeeding()) {
-              @if (getRelativeTime(lastFeeding()!.timestamp) === 'now') {
+              @if (getRelativeTime(lastFeeding()!.timestamp, currentTime()) === 'now') {
                 <p class="text-xs font-bold text-indigo-900">{{ 'common.justNow' | translate }}</p>
               } @else {
-                <p class="text-xs font-bold text-indigo-900 font-mono">{{ getRelativeTime(lastFeeding()!.timestamp) }}</p>
+                <p class="text-xs font-bold text-indigo-900 font-mono">{{ getRelativeTime(lastFeeding()!.timestamp, currentTime()) }}</p>
               }
             } @else {
-              <p class="text-[10px] font-bold text-indigo-600/60">{{ 'common.noData' | translate }}</p>
+              <p class="text-[10px] font-bold text-indigo-600/60">📍</p>
             }
           </div>
-        </div>
+        </button>
 
-        <!-- Last Diaper Change -->
-        <div class="bg-gradient-to-br from-green-50 to-emerald-100/50 rounded-xl p-2.5 border border-emerald-200/50 shadow-sm flex flex-col h-20">
-          <div class="flex items-center gap-1.5 mb-auto">
+        <!-- Last Diaper Change - Interactive -->
+        <button (click)="openQuickDiaperModal(selectedChild()!.id, $event)"
+          class="w-full bg-gradient-to-br from-green-50 to-emerald-100/50 hover:from-green-100 hover:to-emerald-100 rounded-xl p-2 border-2 border-emerald-200/50 hover:border-emerald-300 shadow-sm hover:shadow-md flex flex-col h-16 sm:h-18 transition-all active:scale-95 justify-center items-center relative">
+          @if (isDiaperOverdue(selectedChild()!.id)) {
+            <div class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold animate-pulse">!</div>
+          }
+          <div class="flex flex-col items-center gap-1 text-center">
             <svg class="w-4 h-4 text-emerald-700 shrink-0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
               <g transform="translate(1 1)">
                 <path d="M511,253.72c0-11.491-6.963-20.833-17.067-24.224v-9.909c0-23.893-18.773-42.667-42.667-42.667H58.733
@@ -619,9 +657,9 @@
                   C307.053,476.44,306.2,467.907,306.2,458.52z"/>
               </g>
             </svg>
-            <span class="text-[9px] font-black text-emerald-800 uppercase tracking-wider leading-tight">{{ 'common.lastDiaperChange' | translate }}</span>
+            <span class="text-[9px] font-black text-emerald-800 uppercase tracking-wider leading-tight">{{ 'landing.useDiaper' | translate }}</span>
           </div>
-          <div class="mt-auto text-center">
+          <div class="text-center">
             @if (lastDiaperChange()) {
               @if (getRelativeTime(lastDiaperChange()!.timestamp) === 'now') {
                 <p class="text-xs font-bold text-emerald-900">{{ 'common.justNow' | translate }}</p>
@@ -629,15 +667,19 @@
                 <p class="text-xs font-bold text-emerald-900 font-mono">{{ getRelativeTime(lastDiaperChange()!.timestamp) }}</p>
               }
             } @else {
-              <p class="text-[10px] font-bold text-emerald-600/60">{{ 'common.noData' | translate }}</p>
+              <p class="text-[10px] font-bold text-emerald-600/60">📍</p>
             }
           </div>
-        </div>
+        </button>
 
-        <!-- Last Sleep -->
-        <div class="bg-gradient-to-br from-yellow-50 to-amber-100/50 rounded-xl p-2.5 border border-yellow-200/50 shadow-sm flex flex-col h-20">
-          <div class="flex items-center gap-1.5 mb-auto">
-            <svg class="w-4 h-4 text-yellow-700 shrink-0" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+        <!-- Last Sleep - Interactive with Timer -->
+        <button (click)="toggleSleepTracking(selectedChild()!.id, $event)"
+          class="w-full rounded-xl p-2 border-2 shadow-sm hover:shadow-md flex flex-col h-16 sm:h-18 transition-all active:scale-95 justify-center items-center relative" [ngClass]="isTrackingSleep(selectedChild()!.id) ? 'bg-gradient-to-br from-amber-200 to-orange-200 border-amber-400 hover:from-amber-300 hover:to-orange-300 hover:border-orange-400' : 'bg-gradient-to-br from-yellow-50 to-amber-100/50 border-yellow-200/50 hover:from-yellow-100 hover:to-amber-100 hover:border-yellow-300'">
+          @if (isSleepOverdue(selectedChild()!.id)) {
+            <div class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold animate-pulse">!</div>
+          }
+          <div class="flex flex-col items-center gap-1 text-center">
+            <svg class="w-4 h-4 shrink-0" [ngClass]="isTrackingSleep(selectedChild()!.id) ? 'text-orange-700 animate-pulse' : 'text-yellow-700'" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
               <g id="sleep">
                 <circle cx="59" cy="48" r="1"/>
                 <circle cx="9" cy="7" r="1"/>
@@ -652,7 +694,9 @@
                 <path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/>
               </g>
             </svg>
-            @if (lastSleep()) {
+            @if (isTrackingSleep(selectedChild()!.id)) {
+              <span class="text-[9px] font-black text-orange-900 uppercase tracking-wider leading-tight">{{ 'common.sleeping' | translate }}</span>
+            } @else if (lastSleep()) {
               @if (getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime) === 'now') {
                 <span class="text-[9px] font-black text-yellow-800 uppercase tracking-wider leading-tight">{{ 'common.justWokeUp' | translate }}</span>
               } @else {
@@ -662,18 +706,51 @@
               <span class="text-[9px] font-black text-yellow-800 uppercase tracking-wider leading-tight">{{ 'common.lastSleep' | translate }}</span>
             }
           </div>
-          <div class="mt-auto text-center">
-            @if (lastSleep()) {
-              @if (getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime) === 'now') {
+          <div class="text-center">
+            @if (isTrackingSleep(selectedChild()!.id)) {
+              <p class="text-xs font-bold text-orange-900 font-mono">⏱️ {{ getSleepDuration(selectedChild()!.id) }}</p>
+            } @else if (lastSleep()) {
+              @if (getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime, currentTime()) === 'now') {
                 <p class="text-xs font-bold text-yellow-900"></p>
               } @else {
-                <p class="text-xs font-bold text-yellow-900 font-mono">{{ getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime) }}</p>
+                <p class="text-xs font-bold text-yellow-900 font-mono">{{ getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime, currentTime()) }}</p>
               }
             } @else {
-              <p class="text-[10px] font-bold text-yellow-600/60">{{ 'common.noData' | translate }}</p>
+              <p class="text-[10px] font-bold text-yellow-600/60">📍</p>
             }
           </div>
-        </div>
+        </button>
+
+        <!-- Medicine Dose -->
+        <button (click)="openDoseModal(selectedChild()!.id, $event)" [disabled]="!auth.hasProAccess()"
+          class="w-full rounded-xl p-2 border-2 shadow-sm hover:shadow-md flex flex-col h-16 sm:h-18 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed justify-center items-center"
+          [ngClass]="auth.hasProAccess() && getNextMedicationDose(selectedChild()!.id) && formatTimeUntilDose(getNextMedicationDose(selectedChild()!.id)!.nextDoseTime) === 'Acum!' 
+                    ? 'bg-gradient-to-br from-red-100 to-rose-100 border-red-400 hover:from-red-200 hover:to-rose-200 hover:border-rose-400'
+                    : auth.hasProAccess() && getNextMedicationDose(selectedChild()!.id)
+                    ? 'bg-gradient-to-br from-purple-100 to-pink-100 border-purple-300 hover:from-purple-200 hover:to-pink-200 hover:border-purple-400'
+                    : 'bg-gradient-to-br from-slate-100 to-slate-200 border-slate-300 hover:from-slate-200 hover:to-slate-300 hover:border-slate-400'">
+          <div class="flex flex-col items-center gap-1 text-center">
+            <svg class="w-4 h-4 shrink-0" [ngClass]="auth.hasProAccess() && getNextMedicationDose(selectedChild()!.id) ? 'text-purple-700' : 'text-slate-500'" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+              <path d="M29.939 22.98c-0.48-1.792-2.325-2.859-4.117-2.377-5.946 1.598-4.053 1.116-10.117 2.711-1.795 0.472-2.857 2.325-2.377 4.117s2.325 2.857 4.117 2.377c6.057-1.623 4.162-1.148 10.117-2.711 1.795-0.471 2.857-2.325 2.377-4.117zM27.589 26.475l-4.036 1.078c-2.009 0.538-3.403-4.884-1.449-5.408l4.036-1.078c3.234-0.866 4.633 4.555 1.449 5.408zM13.156 9.817c-1.089-1.090-2.858-1.090-3.948 0v0c-3.682 3.682-2.517 2.553-6.15 6.15-1.095 1.084-1.089 2.858 0 3.948s2.859 1.090 3.948 0c3.613-3.618 2.452-2.485 6.15-6.15 1.094-1.085 1.089-2.858 0-3.948zM6.453 19.78c-1.972 1.972-5.238-1.356-3.297-3.297l2.885-2.885c-0.949 0.936 2.168 4.426 3.297 3.297l-2.885 2.885zM25.768 14.288c-1.562-5.714-1.047-3.906-2.608-9.733h0c-0.462-1.724-2.236-2.749-3.961-2.287s-2.757 2.239-2.287 3.961c1.588 5.82 1.079 4.011 2.608 9.733 0.461 1.725 2.236 2.749 3.961 2.287s2.758-2.239 2.287-3.961zM20.075 15.903l-1.211-4.52c0.474 1.768 5.572 0.090 5.166-1.384l1.211 4.52c0.815 3.041-4.338 4.473-5.166 1.384z"/>
+            </svg>
+            @if (auth.hasProAccess() && getNextMedicationDose(selectedChild()!.id)) {
+              <span class="text-[9px] font-black text-purple-900 uppercase tracking-wider leading-tight">{{ 'landing.medicineAction' | translate }}</span>
+            } @else if (!auth.hasProAccess()) {
+              <span class="text-[9px] font-black text-slate-600 uppercase tracking-wider leading-tight">PRO</span>
+            } @else {
+              <span class="text-[9px] font-black text-slate-600 uppercase tracking-wider leading-tight">{{ 'landing.noActiveTreatment' | translate }}</span>
+            }
+          </div>
+          <div class="text-center">
+            @if (auth.hasProAccess() && getNextMedicationDose(selectedChild()!.id)) {
+              <p class="text-xs font-bold text-purple-900 font-mono">{{ formatTimeUntilDose(getNextMedicationDose(selectedChild()!.id)!.nextDoseTime) }}</p>
+            } @else if (!auth.hasProAccess()) {
+              <p class="text-[10px] font-bold text-slate-500">🔒</p>
+            } @else {
+              <p class="text-[10px] font-bold text-slate-400/60"></p>
+            }
+          </div>
+        </button>
       </div>
     </section>
 
@@ -711,168 +788,6 @@
           <button type="button" class="premium-btn-subtle"
             (click)="router.navigate(['/upgrade'], { queryParams: { from: '/landing' } })">{{ 'landing.discoverPlans' | translate }}</button>
         </div>
-      </div>
-    </section>
-
-    <!-- Quick Actions (Top) -->
-    <section *ngIf="selectedChild()" class="mb-8 mt-2 md:mt-4" [class.child-swap]="animateSelectedChild()">
-      <div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
-        <div class="flex items-center gap-3">
-          <span class="section-dot"></span>
-          <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">{{ 'landing.quickActions' | translate }}</h2>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <!-- Sleep Tracking -->
-        @if (isTrackingSleep(selectedChild()!.id)) {
-        <button (click)="toggleSleepTracking(selectedChild()!.id, $event)"
-          class="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white rounded-xl p-3 shadow-lg hover:shadow-xl transition-all active:scale-95 border-2 border-amber-300">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <svg class="w-6 h-6 text-white shrink-0" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-                <g id="sleep">
-                  <circle cx="59" cy="48" r="1"/>
-                  <circle cx="9" cy="7" r="1"/>
-                  <path d="M6.7,15.4561a1,1,0,0,0-1.4141,0l-.7668.7669-.7669-.7669a1,1,0,1,0-1.414,1.414l.7669.7671-.7669.7671a1,1,0,1,0,1.414,1.4141l.7669-.767.7668.767A1,1,0,1,0,6.7,18.4043l-.767-.7671L6.7,16.87A1,1,0,0,0,6.7,15.4561Z"/>
-                  <path d="M17,10a3,3,0,1,0-3-3A3.0033,3.0033,0,0,0,17,10Zm0-4a1,1,0,1,1-1,1A1.0013,1.0013,0,0,1,17,6Z"/>
-                  <path d="M32,11A24,24,0,1,0,56,35,24.0275,24.0275,0,0,0,32,11Zm0,46A22,22,0,1,1,54,35,22.0248,22.0248,0,0,1,32,57Z"/>
-                  <path d="M28.0449,28.43a1,1,0,0,0,.9029.57H33a1,1,0,0,0,0-2H31.0454l2.7315-3.3706A1,1,0,0,0,33,22H29a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,28.0449,28.43Z"/>
-                  <path d="M41,21H39.0454l2.7315-3.3706A1,1,0,0,0,41,16H37a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,36.9478,23H41a1,1,0,0,0,0-2Z"/>
-                  <path d="M46.0449,13.43a1,1,0,0,0,.9029.57H51a1,1,0,0,0,0-2H49.0454l2.7315-3.3706A1,1,0,0,0,51,7H47a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,46.0449,13.43Z"/>
-                  <path d="M27.9556,36.6094a1,1,0,0,0-1.9112-.5889,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,0,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12Z"/>
-                  <path d="M41.2944,35.3594a.9974.9974,0,0,0-1.25.6611,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,1,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12A1,1,0,0,0,41.2944,35.3594Z"/>
-                  <path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/>
-                </g>
-              </svg>
-              <div class="flex flex-col gap-0">
-                <span class="text-xs font-black leading-tight">{{ 'landing.sleepInProgress' | translate }}</span>
-                <span class="text-[10px] font-bold opacity-90">⏱️ {{ getSleepDuration(selectedChild()!.id) }}</span>
-              </div>
-            </div>
-            <span class="text-xs font-bold bg-white/20 px-3 py-1 rounded-lg whitespace-nowrap">
-              {{ getActiveSleepTracking(selectedChild()!.id)?.startTime }}
-            </span>
-          </div>
-        </button>
-        } @else {
-        <button (click)="toggleSleepTracking(selectedChild()!.id, $event)"
-          class="w-full bg-gradient-to-r from-yellow-100 to-amber-100 hover:from-yellow-200 hover:to-amber-200 text-yellow-900 rounded-xl p-3 shadow-sm hover:shadow-md transition-all active:scale-95 border-2 border-yellow-200 hover:border-amber-300">
-          <div class="flex items-center justify-center gap-2">
-            <svg class="w-6 h-6 text-yellow-700 shrink-0" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-              <g id="sleep">
-                <circle cx="59" cy="48" r="1"/>
-                <circle cx="9" cy="7" r="1"/>
-                <path d="M6.7,15.4561a1,1,0,0,0-1.4141,0l-.7668.7669-.7669-.7669a1,1,0,1,0-1.414,1.414l.7669.7671-.7669.7671a1,1,0,1,0,1.414,1.4141l.7669-.767.7668.767A1,1,0,1,0,6.7,18.4043l-.767-.7671L6.7,16.87A1,1,0,0,0,6.7,15.4561Z"/>
-                <path d="M17,10a3,3,0,1,0-3-3A3.0033,3.0033,0,0,0,17,10Zm0-4a1,1,0,1,1-1,1A1.0013,1.0013,0,0,1,17,6Z"/>
-                <path d="M32,11A24,24,0,1,0,56,35,24.0275,24.0275,0,0,0,32,11Zm0,46A22,22,0,1,1,54,35,22.0248,22.0248,0,0,1,32,57Z"/>
-                <path d="M28.0449,28.43a1,1,0,0,0,.9029.57H33a1,1,0,0,0,0-2H31.0454l2.7315-3.3706A1,1,0,0,0,33,22H29a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,28.0449,28.43Z"/>
-                <path d="M41,21H39.0454l2.7315-3.3706A1,1,0,0,0,41,16H37a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,36.9478,23H41a1,1,0,0,0,0-2Z"/>
-                <path d="M46.0449,13.43a1,1,0,0,0,.9029.57H51a1,1,0,0,0,0-2H49.0454l2.7315-3.3706A1,1,0,0,0,51,7H47a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,46.0449,13.43Z"/>
-                <path d="M27.9556,36.6094a1,1,0,0,0-1.9112-.5889,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,0,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12Z"/>
-                <path d="M41.2944,35.3594a.9974.9974,0,0,0-1.25.6611,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,1,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12A1,1,0,0,0,41.2944,35.3594Z"/>
-                <path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/>
-              </g>
-            </svg>
-            <span class="text-xs font-black leading-tight">{{ 'landing.startSleepTracking' | translate }}</span>
-          </div>
-        </button>
-        }
-
-        <!-- Quick diaper-use -->
-        <button (click)="openQuickDiaperModal(selectedChild()!.id, $event)"
-          class="w-full bg-gradient-to-r from-green-500/25 to-emerald-600/20 hover:from-green-500/35 hover:to-emerald-600/30 text-emerald-800 rounded-xl p-3 shadow-lg hover:shadow-xl transition-all active:scale-95 border-2 border-emerald-300">
-          <div class="flex items-center justify-center gap-2">
-            <svg class="w-6 h-6 shrink-0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-              <g transform="translate(1 1)">
-                <path d="M511,253.72c0-11.491-6.963-20.833-17.067-24.224v-9.909c0-23.893-18.773-42.667-42.667-42.667H58.733
-                  c-23.893,0-42.667,18.773-42.667,42.667v9.909C5.963,232.887-1,242.229-1,253.72c0,11.535,7.018,20.906,17.185,24.263
-                  c0.423,14.104,2.078,27.912,4.871,41.317c0.026,0.326,0.065,0.653,0.13,0.98c19.627,92.16,92.16,164.693,184.32,184.32
-                  c0.156,0,0.277,0,0.387,0c15.862,3.348,32.287,5.12,49.107,5.12c16.82,0,33.245-1.772,49.107-5.12c0.109,0,0.231,0,0.386,0
-                  c92.16-19.627,164.693-92.16,184.32-184.32c0.064-0.321,0.103-0.647,0.129-0.975c2.794-13.406,4.449-27.216,4.872-41.322
-                  C503.982,274.626,511,265.255,511,253.72z M485.4,262.253h-51.2c-2.56,0-5.12-1.707-6.827-3.413
-                  c-1.398-1.398-1.647-3.371-1.693-5.446c0.025-0.842,0.135-1.639,0.339-2.376c1.342-3.051,5.183-5.832,9.034-5.832H485.4
-                  c5.12,0,8.533,3.413,8.533,8.533S490.52,262.253,485.4,262.253z M24.6,245.187h50.347c3.85,0,7.692,2.781,9.034,5.832
-                  c0.205,0.737,0.315,1.534,0.339,2.376c-0.046,2.075-0.295,4.048-1.693,5.446c-1.483,2.225-3.612,3.159-5.824,3.365
-                  c-0.017,0.002-0.032,0.005-0.049,0.006c-0.317,0.028-0.635,0.042-0.954,0.042H24.6c-5.12,0-8.533-3.413-8.533-8.533
-                  S19.48,245.187,24.6,245.187z M201.24,485.827c-79.36-19.627-141.653-81.92-161.28-161.28c9.387-1.707,17.92-2.56,27.307-2.56
-                  c75.093,0,136.533,61.44,136.533,136.533C203.8,467.053,202.947,476.44,201.24,485.827z M217.758,489.524
-                  c2.063-10.583,3.109-21.052,3.109-31.004c0-84.48-69.12-153.6-153.6-153.6c-10.014,0-20.552,1.06-31.202,3.149
-                  c-1.582-9.396-2.581-18.99-2.932-28.749H75.8c9.988,0,18.358-5.26,22.603-13.271c2.782-4.75,3.656-10.67,2.997-16.596
-                  c-0.357-1.664-0.894-3.271-1.564-4.817C96.296,234.83,87.081,228.12,75.8,228.12h-0.853H33.133v-8.533
-                  c0-14.507,11.093-25.6,25.6-25.6H75.8v17.067c0,5.12,3.413,8.533,8.533,8.533c5.12,0,8.533-3.413,8.533-8.533v-17.067h25.6
-                  v17.067c0,5.12,3.413,8.533,8.533,8.533s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533
-                  s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533c5.12,0,8.533-3.413,8.533-8.533v-17.067h25.6
-                  v17.067c0,5.12,3.413,8.533,8.533,8.533s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533
-                  s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533c5.12,0,8.533-3.413,8.533-8.533v-17.067h25.6
-                  v17.067c0,5.12,3.413,8.533,8.533,8.533s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533
-                  s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533c5.12,0,8.533-3.413,8.533-8.533v-17.067h17.067
-                  c14.507,0,25.6,11.093,25.6,25.6v8.533h-41.813H434.2c-9.151,0-16.94,4.417-21.447,11.318c-2.157,2.972-3.633,6.374-4.153,10.015
-                  c-0.404,3.228-0.226,6.645,0.605,9.984c2.488,11.603,12.465,19.882,24.995,19.882h42.667c-0.351,9.759-1.35,19.353-2.932,28.749
-                  c-10.65-2.089-21.188-3.149-31.202-3.149c-84.48,0-153.6,69.12-153.6,153.6c0,9.952,1.045,20.421,3.109,31.004
-                  c-12.117,2.051-24.558,3.129-37.242,3.129C242.315,492.653,229.875,491.575,217.758,489.524z M306.2,458.52
-                  c0-75.093,61.44-136.533,136.533-136.533c9.387,0,17.92,0.853,27.307,2.56c-19.627,79.36-81.92,141.653-161.28,161.28
-                  C307.053,476.44,306.2,467.907,306.2,458.52z"/>
-                <path d="M448.707,63.427l25.6-25.6V25.88l-25.6-25.6H436.76l-25.6,25.6v11.947l25.6,25.6H448.707z M442.733,18.2l13.653,13.653
-                  l-13.653,13.653L429.08,31.853L442.733,18.2z"/>
-                <path d="M144.067,74.52c14.507,0,25.6,11.093,25.6,25.6c0,5.12,3.413,8.533,8.533,8.533s8.533-3.413,8.533-8.533
-                  c0-14.507,11.093-25.6,25.6-25.6c5.12,0,8.533-3.413,8.533-8.533s-3.413-8.533-8.533-8.533c-14.507,0-25.6-11.093-25.6-25.6
-                  c0-5.12-3.413-8.533-8.533-8.533s-8.533,3.413-8.533,8.533c0,14.507-11.093,25.6-25.6,25.6c-5.12,0-8.533,3.413-8.533,8.533
-                  S138.947,74.52,144.067,74.52z M178.2,57.453c2.56,3.413,5.12,5.973,8.533,8.533c-3.413,2.56-5.973,5.12-8.533,8.533
-                  c-2.56-3.413-5.12-5.973-8.533-8.533C173.08,63.427,175.64,60.867,178.2,57.453z"/>
-                <path d="M331.8,117.187h8.533v8.533c0,5.12,3.413,8.533,8.533,8.533s8.533-3.413,8.533-8.533v-8.533h8.533
-                  c5.12,0,8.533-3.413,8.533-8.533s-3.413-8.533-8.533-8.533H357.4v-8.533c0-5.12-3.413-8.533-8.533-8.533
-                  s-8.533,3.413-8.533,8.533v8.533H331.8c-5.12,0-8.533,3.413-8.533,8.533S326.68,117.187,331.8,117.187z"/>
-                <path d="M101.4,134.253c5.12,0,8.533-3.413,8.533-8.533s-3.413-8.533-8.533-8.533s-8.533,3.413-8.533,8.533
-                  S96.28,134.253,101.4,134.253z"/>
-                <path d="M33.133,48.92c5.12,0,8.533-3.413,8.533-8.533s-3.413-8.533-8.533-8.533c-5.12,0-8.533,3.413-8.533,8.533
-                  S28.013,48.92,33.133,48.92z"/>
-              </g>
-            </svg>
-            <span class="text-xs font-black leading-tight">{{ 'landing.useDiaper' | translate }}</span>
-          </div>
-        </button>
-
-        <!-- Quick feeding -->
-        <button (click)="openQuickFeedingModal(selectedChild()!.id, $event)"
-          class="w-full bg-gradient-to-r from-blue-500/25 to-indigo-600/20 hover:from-blue-500/35 hover:to-indigo-600/30 text-indigo-800 rounded-xl p-3 shadow-lg hover:shadow-xl transition-all active:scale-95 border-2 border-blue-300">
-          <div class="flex items-center justify-center gap-2">
-            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-indigo-700 shrink-0" viewBox="0 0 64 64" fill="currentColor">
-              <path d="M50.74,9l-2.41,2.41c-2.8-1.59-5.95-1.71-8.13-.22l-.07-.07a3,3,0,0,0-4.24,0,3,3,0,0,0-.76,1.32,3,3,0,0,0-2.78.8L9,36.6a3,3,0,0,0,0,4.24L23.16,55h0a3,3,0,0,0,4.24,0L50.74,31.65A3,3,0,0,0,51.21,28a2.86,2.86,0,0,0,.94-.64,3,3,0,0,0,.54-3.47c1.6-2.18,1.5-5.4-.12-8.26L55,13.26A3,3,0,0,0,50.74,9Zm-1.42,5.66c2.39,2.39,3.18,5.6,2,7.67l-9.7-9.7C43.72,11.5,46.93,12.29,49.32,14.68Zm-12-2.13a1,1,0,0,1,1.42,0l12,12a1,1,0,0,1,0,1.41,1,1,0,0,1-1.42,0l-12-12a1,1,0,0,1,0-1.42ZM26,53.57a1,1,0,0,1-1.41,0h0L10.43,39.42a1,1,0,0,1,0-1.41l17-17L43,36.6,41.55,38l-5.66-5.66a1,1,0,0,0-1.41,1.42l5.65,5.65L37.3,42.25l-3.53-3.53a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41l3.54,3.54L33.06,46.5,27.4,40.84A1,1,0,0,0,26,42.25l5.66,5.66-2.83,2.83L25.28,47.2a1,1,0,0,0-1.41,0,1,1,0,0,0,0,1.42l3.53,3.53ZM49.32,30.23l-5,4.95L28.82,19.63l5-4.95a1,1,0,0,1,1.41,0l.71.7,12,12,1.41,1.42A1,1,0,0,1,49.32,30.23Zm4.25-18.38L51.45,14,50,12.55l2.12-2.12a1,1,0,0,1,1.42,1.42Z"/>
-            </svg>
-            <span class="text-xs font-black leading-tight">{{ 'landing.feedAction' | translate }}</span>
-          </div>
-        </button>
-
-        <!-- Next Medication Dose -->
-        @if (getNextMedicationDose(selectedChild()!.id)) {
-        <div class="relative">
-          <button (click)="openDoseModal(selectedChild()!.id, $event)" [disabled]="!auth.hasProAccess()"
-            [ngClass]="auth.hasProAccess() && formatTimeUntilDose(getNextMedicationDose(selectedChild()!.id)!.nextDoseTime) === 'Acum!' 
-                      ? 'enabled:bg-gradient-to-br enabled:from-red-500 enabled:via-red-600 enabled:to-rose-600 enabled:border-red-400 enabled:animate-pulse'
-                      : 'enabled:bg-gradient-to-br enabled:from-purple-500 enabled:via-purple-600 enabled:to-pink-600 enabled:border-purple-400'"
-            class="w-full text-white rounded-2xl p-2.5 sm:p-3 shadow-xl hover:shadow-2xl transition-all active:scale-95 border-2 group hover:scale-[1.02] relative overflow-hidden disabled:opacity-40 disabled:cursor-not-allowed bg-gradient-to-br from-slate-400 to-slate-500 border-slate-400">
-            <div class="absolute inset-0 bg-white/5 backdrop-blur-sm"></div>
-            <div class="relative flex items-center justify-between gap-1.5 sm:gap-2">
-              <div class="min-w-0 text-left">
-                <div class="text-[11px] sm:text-xs font-black leading-tight">{{ 'landing.administrateMedicine' | translate }}</div>
-                <div class="text-[10px] opacity-90 mt-0.5 font-bold leading-tight">{{ 'landing.medicineAction' | translate }}</div>
-              </div>
-              <div class="flex-shrink-0 text-right">
-                <div class="text-[10px] opacity-90 font-bold leading-tight">{{ 'landing.timeRemaining' | translate }}</div>
-                <div class="text-[11px] sm:text-xs font-black leading-tight">{{
-                  formatTimeUntilDose(getNextMedicationDose(selectedChild()!.id)!.nextDoseTime) }}</div>
-              </div>
-            </div>
-          </button>
-          @if (!auth.hasProAccess()) {
-          <div
-            class="absolute -top-2 -right-2 bg-gradient-to-br from-amber-400 to-orange-500 text-white px-2 py-1 rounded-full text-xs font-black shadow-lg border-2 border-amber-300">
-            PRO
-          </div>
-          }
-        </div>
-        }
       </div>
     </section>
 

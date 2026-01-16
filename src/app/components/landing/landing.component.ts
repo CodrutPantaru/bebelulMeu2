@@ -163,9 +163,10 @@ export class LandingComponent implements OnInit, OnDestroy {
   lastFeeding = computed(() => {
     const child = this.selectedChild();
     if (!child) return null;
-    const feedings = this.feedingService.getFeedingsByChild(child.id)();
-    if (feedings.length === 0) return null;
-    return feedings.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())[0];
+    const feedings = this.feedingService.allFeedings()
+      .filter(f => f.childId === child.id)
+      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+    return feedings.length > 0 ? feedings[0] : null;
   });
 
   lastDiaperChange = computed(() => {
@@ -179,14 +180,10 @@ export class LandingComponent implements OnInit, OnDestroy {
   lastSleep = computed(() => {
     const child = this.selectedChild();
     if (!child) return null;
-    const sleeps = this.sleepService.getSleepByChild(child.id)();
-    if (sleeps.length === 0) return null;
-    // Sort by end time to find when the child woke up most recently
-    return sleeps.sort((a, b) => {
-      const dateA = new Date(`${a.date}T${a.endTime}`);
-      const dateB = new Date(`${b.date}T${b.endTime}`);
-      return dateB.getTime() - dateA.getTime();
-    })[0];
+    const sleeps = this.sleepService.getAllSleep()
+      .filter(s => s.childId === child.id)
+      .sort((a, b) => (new Date(b.endTime).getTime() || new Date(b.startTime).getTime()) - (new Date(a.endTime).getTime() || new Date(a.startTime).getTime()));
+    return sleeps.length > 0 ? sleeps[0] : null;
   });
 
   // UI animation state
@@ -410,10 +407,10 @@ export class LandingComponent implements OnInit, OnDestroy {
     return this.newNumberTitle.trim().length > 0 && this.newNumberPhone.trim().length > 0;
   }
 
-  getRelativeTime(timestamp: string | Date): string {
-    const now = this.currentTime();
+  getRelativeTime(timestamp: string | Date, now?: Date): string {
+    const nowTime = now || this.currentTime();
     const past = new Date(timestamp);
-    const diffMs = now.getTime() - past.getTime();
+    const diffMs = nowTime.getTime() - past.getTime();
     
     const totalSeconds = Math.floor(diffMs / 1000);
     const hours = Math.floor(totalSeconds / 3600);
@@ -430,6 +427,16 @@ export class LandingComponent implements OnInit, OnDestroy {
     const SS = seconds.toString().padStart(2, '0');
 
     return `${HH}:${MM}:${SS}`;
+  }
+
+  /**
+   * Local ISO string with seconds (YYYY-MM-DDTHH:mm:ss) without UTC shift.
+   * Used for quick feeding timestamps to avoid 2h offset on save.
+   */
+  private getLocalIsoSeconds(): string {
+    const now = new Date();
+    const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, 19);
   }
 
   hasActiveDiaper(childId: string): boolean {
@@ -853,7 +860,12 @@ export class LandingComponent implements OnInit, OnDestroy {
         this.saveBreastfeedingState();
       }
     } else {
-      // App comes to foreground - verify timer still running
+      // App comes to foreground - refresh data from other pages
+      this.feedingService.refresh();
+      this.sleepService.refresh();
+      this.diaperService.refreshAllDiaperChanges();
+      
+      // Verify breastfeeding timer still running
       if (this.isBreastfeedingActive()) {
         // Timer is already running, no need to do anything
         return;
@@ -1055,7 +1067,8 @@ export class LandingComponent implements OnInit, OnDestroy {
       preparedVolumeMl: form.type === 'formula' ? form.portions * 30 : undefined,
       preparedPortions: form.type === 'formula' ? form.portions : undefined,
       type: form.type,
-      timestamp: new Date().toISOString(),
+      // Use local time (no UTC shift) so timer resets correctly for formula/pumped/mixt
+      timestamp: this.getLocalIsoSeconds(),
       notes,
       formulaLotId: form.type === 'formula' && activeFormula ? activeFormula.id : undefined
     });
@@ -1129,6 +1142,11 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Clear navigation history - replace all previous entries with landing
     this.clearNavigationHistory();
     
+    // Load all data from localStorage first
+    this.feedingService.refresh();
+    this.sleepService.refresh();
+    this.diaperService.refreshAllDiaperChanges();
+    
     // Ensure child selection with a small delay for Android compatibility
     this.ensureChildSelection();
     
@@ -1137,23 +1155,18 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.ensureChildSelection();
     }, 100);
     
-    // Removed drawer logic: no queryParam-driven drawer opening
+    // Listen for navigation to landing page to refresh data when returning from other pages
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      filter((event: any) => event.urlAfterRedirects === '/' || event.url === '/'),
+      takeUntil(this.destroy$)
+    ).subscribe(() => {
+      // Refresh data when landing page is navigated to
+      this.feedingService.refresh();
+      this.sleepService.refresh();
+      this.diaperService.refreshAllDiaperChanges();
+    });
     
-    // Load useful numbers
-    this.usefulNumbers.set(this.storage.getUsefulNumbers());
-
-    // Check for demo mode in URL
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('demo') === 'true' && this.storage.children().length === 0) {
-      this.initializeDemo();
-    }
-
-    // Restore breastfeeding timer state from localStorage
-    this.restoreBreastfeedingTimer();
-
-    // Handle visibility changes (app goes to background/foreground)
-    this.visibilityChangeListener = () => this.handleVisibilityChange();
-    document.addEventListener('visibilitychange', this.visibilityChangeListener);
 
     // Check notification permission status at startup
     this.checkNotificationPermission();
@@ -1448,6 +1461,39 @@ export class LandingComponent implements OnInit, OnDestroy {
     return recommendedStart.toLocaleDateString(this.translate.currentLang ||'ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
+  getChildAge(child: Child): string {
+    const birth = new Date(child.birthDate);
+    const now = new Date();
+    const ageMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
+    const years = Math.floor(ageMonths / 12);
+    const months = ageMonths % 12;
+    
+    if (years > 0) {
+      return months > 0 ? `${years}a ${months}l` : `${years}a`;
+    }
+    return `${months}l`;
+  }
+
+  getLatestMeasurement(childId: string, type: 'weight' | 'height' | 'headCircumference') {
+    const measurements = this.measurementService.getMeasurementsByType(childId, type)();
+    if (measurements.length === 0) return null;
+    return measurements[measurements.length - 1];
+  }
+
+  formatMeasurement(measurement: any, type: 'weight' | 'height' | 'headCircumference'): string {
+    if (!measurement) return '-';
+    
+    if (type === 'weight') {
+      // Convert grams to kg (1 kg = 1000 g)
+      const kg = measurement.value / 1000;
+      return kg.toFixed(2) + ' kg';
+    } else if (type === 'height') {
+      return measurement.value + ' cm';
+    } else {
+      return measurement.value + ' cm';
+    }
+  }
+
   startJourney() {
     if (this.babyName && this.birthDate && this.babySex) {
       const child = {
@@ -1681,6 +1727,8 @@ export class LandingComponent implements OnInit, OnDestroy {
       const entry = this.sleepService.stopSleepTracking(childId);
       if (entry) {
         this.toast.success(this.translate.instant('toasts.success.sleepRecorded', { hours: Math.floor(entry.duration / 60), minutes: entry.duration % 60 }));
+        // Refresh sleep data to show updated lastSleep
+        this.sleepService.refresh();
       }
     } else {
       // Start tracking
@@ -2316,5 +2364,26 @@ export class LandingComponent implements OnInit, OnDestroy {
     };
     const svg = svgs[unit] || `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><circle cx="7" cy="8" r="3" fill="#7e22ce"/><path d="M17 8c0-1.66-1.34-3-3-3-1.65 0-3 1.34-3 3 0 1.66 1.35 3 3 3 1.66 0 3-1.34 3-3zM10 12H5c-2.76 0-5 2.24-5 5v7h20v-7c0-2.76-2.24-5-5-5h-5z" fill="#7e22ce"/>`;
     return this.sanitizer.bypassSecurityTrustHtml(svg);
+  }
+
+  isFeedingOverdue(childId: string): boolean {
+    const lastFeed = this.lastFeeding();
+    if (!lastFeed) return false;
+    const diffHours = (this.currentTime().getTime() - new Date(lastFeed.timestamp).getTime()) / (1000 * 60 * 60);
+    return diffHours > 4; // 4 hours recommended
+  }
+
+  isDiaperOverdue(childId: string): boolean {
+    const lastDiaper = this.lastDiaperChange();
+    if (!lastDiaper) return false;
+    const diffHours = (this.currentTime().getTime() - new Date(lastDiaper.timestamp).getTime()) / (1000 * 60 * 60);
+    return diffHours > 3; // 3 hours recommended
+  }
+
+  isSleepOverdue(childId: string): boolean {
+    const lastSleep = this.lastSleep();
+    if (!lastSleep) return false;
+    const diffHours = (this.currentTime().getTime() - new Date(lastSleep.date + 'T' + lastSleep.endTime).getTime()) / (1000 * 60 * 60);
+    return diffHours > 4; // 4 hours since last wakeup
   }
 }
