@@ -50,7 +50,16 @@
     "errorOccurred": "An error occurred.",
     "dateTime": "Date & Time",
     "notes": "Notes",
-    "continue": "Continue"
+    "continue": "Continue",
+    "justNow": "just now",
+    "minutesAgo": "{{count}} min ago",
+    "hoursAgo": "{{count}}h ago",
+    "yesterday": "yesterday",
+    "daysAgo": "{{count}} days ago",
+    "lastFeeding": "Last feeding",
+    "lastDiaperChange": "Last diaper",
+    "lastSleep": "Last sleep",
+    "noData": "No data"
   },
   "errors": {
     "waitForDriveData": "Please wait for Drive data to load."

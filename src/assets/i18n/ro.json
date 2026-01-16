@@ -50,7 +50,16 @@
     "errorOccurred": "A apărut o eroare.",
     "dateTime": "Dată & Oră",
     "notes": "Note",
-    "continue": "Continuă"
+    "continue": "Continuă",
+    "justNow": "chiar acum",
+    "minutesAgo": "acum {{count}} min",
+    "hoursAgo": "acum {{count}}h",
+    "yesterday": "ieri",
+    "daysAgo": "acum {{count}} zile",
+    "lastFeeding": "Ultima masă",
+    "lastDiaperChange": "Ultimul scutec",
+    "lastSleep": "Ultimul somn",
+    "noData": "Fără date"
   },
   "errors": {
     "waitForDriveData": "Așteaptă să se încarce datele din Drive."

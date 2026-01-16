@@ -159,6 +159,35 @@ export class LandingComponent implements OnInit, OnDestroy {
     return id ? this.storage.getChild(id) ?? null : null;
   });
 
+  // Last activities for selected child
+  lastFeeding = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    const feedings = this.feedingService.getFeedingsByChild(child.id)();
+    if (feedings.length === 0) return null;
+    return feedings.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())[0];
+  });
+
+  lastDiaperChange = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    const changes = this.diaperService.allDiaperChanges().filter(d => d.childId === child.id);
+    if (changes.length === 0) return null;
+    return changes.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())[0];
+  });
+
+  lastSleep = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    const sleeps = this.sleepService.getSleepByChild(child.id)();
+    if (sleeps.length === 0) return null;
+    return sleeps.sort((a, b) => {
+      const dateA = new Date(`${a.date}T${a.startTime}`);
+      const dateB = new Date(`${b.date}T${b.startTime}`);
+      return dateB.getTime() - dateA.getTime();
+    })[0];
+  });
+
   // UI animation state
   animateSelectedChild = signal(false);
   
@@ -332,7 +361,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         id: 'diapers',
         title: 'toolButton.diaperHistory',
         icon: '<path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/><path d="M220,180c0,8-6,12-12,12H180c-6,0-12-4-12-12v-4c0-4,2-8,6-10l12-6c2-1,4-1,6,0l12,6c4,2,6,6,6,10v4Z" opacity="0.9"/><ellipse cx="196" cy="170" rx="18" ry="8" opacity="0.7"/>',
-        color: 'green',
+        color: 'emerald',
         isPro: false,
         action: () => this.navigateToDiaperHistory()
       }
@@ -378,6 +407,23 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   isNumberFormValid(): boolean {
     return this.newNumberTitle.trim().length > 0 && this.newNumberPhone.trim().length > 0;
+  }
+
+  getRelativeTime(timestamp: string | Date): string {
+    const now = this.currentTime();
+    const past = new Date(timestamp);
+    const diffMs = now.getTime() - past.getTime();
+    
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    const HH = hours.toString().padStart(2, '0');
+    const MM = minutes.toString().padStart(2, '0');
+    const SS = seconds.toString().padStart(2, '0');
+
+    return `${HH}:${MM}:${SS}`;
   }
 
   hasActiveDiaper(childId: string): boolean {
@@ -1443,6 +1489,13 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.selectedChildId.set(null);
     }
     this.modal.closeDeleteChild();
+    
+    // Close edit modal if it's open
+    this.modal.closeEditChild();
+    this.childEditingName.set(null);
+    this.editChildNameValue = '';
+    this.editChildBirthDate = '';
+    
     this.showChildDrawer.set(false);
     this.childPendingDelete.set(null);
 

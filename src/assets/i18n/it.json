@@ -50,7 +50,16 @@
     "errorOccurred": "Si è verificato un errore.",
     "dateTime": "Data e Ora",
     "notes": "Note",
-    "continue": "Continua"
+    "continue": "Continua",
+    "justNow": "proprio ora",
+    "minutesAgo": "{{count}} min fa",
+    "hoursAgo": "{{count}}h fa",
+    "yesterday": "ieri",
+    "daysAgo": "{{count}} giorni fa",
+    "lastFeeding": "Ultimo pasto",
+    "lastDiaperChange": "Ultimo pannolino",
+    "lastSleep": "Ultimo sonno",
+    "noData": "Nessun dato"
   },
   "errors": {
     "waitForDriveData": "Attendere il caricamento dei dati da Drive."
