@@ -66,8 +66,8 @@ export class TemperatureComponent implements OnInit, OnDestroy {
   // Edit state
   editingId = signal<string | null>(null);
   editValue = signal<number>(37.0);
-  editDate = signal<string>(new Date().toISOString().split('T')[0]);
-  editTime = signal<string>(new Date().toTimeString().slice(0, 5));
+  editDate = signal<string>(this.getLocalDate());
+  editTime = signal<string>(this.getLocalTime());
   editNotes = signal<string>('');
 
   // History config
@@ -355,8 +355,16 @@ export class TemperatureComponent implements OnInit, OnDestroy {
     const displayValue = this.temperatureService.convertTemperature(temp.value, 'C', this.selectedUnit());
     this.editingId.set(temp.id);
     this.editValue.set(displayValue);
-    this.editDate.set(temp.date.toISOString().split('T')[0]);
-    this.editTime.set(temp.date.toTimeString().slice(0, 5));
+    
+    // Extract date and time in local timezone to avoid UTC shift
+    const year = temp.date.getFullYear();
+    const month = String(temp.date.getMonth() + 1).padStart(2, '0');
+    const day = String(temp.date.getDate()).padStart(2, '0');
+    const hours = String(temp.date.getHours()).padStart(2, '0');
+    const minutes = String(temp.date.getMinutes()).padStart(2, '0');
+    
+    this.editDate.set(`${year}-${month}-${day}`);
+    this.editTime.set(`${hours}:${minutes}`);
     this.editNotes.set(temp.notes || '');
   }
 
@@ -419,6 +427,21 @@ export class TemperatureComponent implements OnInit, OnDestroy {
     if (formElement) {
       formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+
+  private getLocalDate(): string {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  private getLocalTime(): string {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    return `${hours}:${minutes}`;
   }
 
   openModal(): void {

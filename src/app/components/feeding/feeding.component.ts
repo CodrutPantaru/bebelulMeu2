@@ -119,8 +119,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
   });
 
   maxDateTime = computed(() => {
-    const now = new Date();
-    return now.toISOString().slice(0, 16);
+    return this.getLocalIsoMinute();
   });
 
   get childAgeMonths(): number | null {
@@ -526,7 +525,8 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     this.editingId.set(feed.id);
     
     // Populate form with existing data
-    const timestamp = new Date(feed.timestamp).toISOString().slice(0, 16);
+    const date = new Date(feed.timestamp);
+    const timestamp = this.dateToLocalIsoMinute(date);
     
     if (feed.type === 'breastmilk') {
       this.form.set({
@@ -623,6 +623,14 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
   private getLocalIsoMinute(): string {
     const now = new Date();
     const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, 16);
+  }
+
+  /**
+   * Converts a Date object to YYYY-MM-DDTHH:mm string in local time.
+   */
+  private dateToLocalIsoMinute(date: Date): string {
+    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
     return local.toISOString().slice(0, 16);
   }
 
