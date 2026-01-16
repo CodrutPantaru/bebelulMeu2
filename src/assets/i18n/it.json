@@ -79,6 +79,7 @@
   "toolButton": {
     "vaccines": "Vaccini",
     "measurements": "Misurazioni",
+    "temperature": "Temperatura",
     "feeding": "Alimentazione",
     "diversification": "Svezzamento",
     "teething": "Dentizione",
@@ -622,6 +623,25 @@
       "high": "Limite superiore (P85-P97)",
       "severely-high": "Sopra la norma (oltre P97)"
     }
+  },
+  "temperature": {
+    "title": "Temperatura",
+    "save": "Salva temperatura",
+    "saved": "Temperatura salvata!",
+    "updated": "Temperatura aggiornata!",
+    "deleted": "Temperatura eliminata!",
+    "confirmDelete": "Sei sicuro di voler eliminare questa registrazione della temperatura?",
+    "directInput": "Inserimento diretto",
+    "notes": "Note (facoltativo)",
+    "notesPlaceholder": "Es: dopo il pasto, febbre, raffreddore...",
+    "history": "Cronologia Temperatura",
+    "noRecords": "Nessuna registrazione di temperatura",
+    "status": "Stato",
+    "statusLow": "Bassa",
+    "statusNormalLow": "Normale (leggermente bassa)",
+    "statusNormal": "Normale",
+    "statusElevated": "Leggermente Elevata",
+    "statusFever": "Febbre"
   },
   "monthlyReports": {
     "title": "Rapporti Mensili",

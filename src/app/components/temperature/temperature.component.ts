@@ -1,0 +1,270 @@
+import { CommonModule } from '@angular/common';
+import { Component, inject, signal, computed, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { Header } from '../header/header';
+import { AuthService } from '../../services/auth.service';
+import { StorageService } from '../../services/storage.service';
+import { TemperatureService } from '../../services/temperature.service';
+import { Temperature } from '../../models/temperature.model';
+import { ToastService } from '../../services/toast.service';
+
+@Component({
+  selector: 'app-temperature',
+  standalone: true,
+  imports: [CommonModule, FormsModule, Header, TranslatePipe],
+  templateUrl: './temperature.component.html',
+  styleUrls: ['./temperature.component.css']
+})
+export class TemperatureComponent implements OnInit {
+  auth = inject(AuthService);
+  private storage = inject(StorageService);
+  temperatureService = inject(TemperatureService);
+  private router = inject(Router);
+  private toast = inject(ToastService);
+  private translate = inject(TranslateService);
+
+  selectedUnit = signal<'C' | 'F' | 'K'>('C');
+  inputTemperature = signal<number>(37.0);
+  selectedDate = signal<string>(new Date().toISOString().split('T')[0]);
+  selectedTime = signal<string>(new Date().toTimeString().slice(0, 5));
+  notes = signal<string>('');
+
+  activeChild = computed(() => this.storage.getActiveChild());
+  temperatures = computed(() => {
+    const child = this.activeChild();
+    if (!child) return [];
+    return this.temperatureService.getTemperaturesByChild(child.id)();
+  });
+
+  // Temperature bar configuration
+  minTemp = 35.0;
+  maxTemp = 42.0;
+  normalTemp = 37.0;
+
+  // Temperature ranges for color coding (in Celsius)
+  lowTemp = 36.0;
+  highTemp = 38.0;
+  veryHighTemp = 39.0;
+
+  // Available units for template
+  units: ('C' | 'F' | 'K')[] = ['C', 'F', 'K'];
+
+  // Drag state
+  private isDragging = false;
+
+  // Edit state
+  editingId = signal<string | null>(null);
+  editValue = signal<number>(37.0);
+  editDate = signal<string>(new Date().toISOString().split('T')[0]);
+  editTime = signal<string>(new Date().toTimeString().slice(0, 5));
+  editNotes = signal<string>('');
+
+  ngOnInit(): void {
+    setTimeout(() => window.scrollTo(0, 0), 500);
+  }
+
+  getTemperatureInCurrentUnit(celsius: number): number {
+    return this.temperatureService.convertTemperature(celsius, 'C', this.selectedUnit());
+  }
+
+  convertToDisplayValue(celsius: number): number {
+    return this.getTemperatureInCurrentUnit(celsius);
+  }
+
+  getBarPosition(): number {
+    const temp = this.inputTemperature();
+    const unit = this.selectedUnit();
+    
+    // Convert to Celsius for calculation
+    const celsiusValue = this.temperatureService.convertTemperature(temp, unit, 'C');
+    
+    // Clamp between min and max
+    const clamped = Math.max(this.minTemp, Math.min(this.maxTemp, celsiusValue));
+    
+    // Calculate percentage (inverted because bar goes from top to bottom)
+    const percentage = ((clamped - this.minTemp) / (this.maxTemp - this.minTemp)) * 100;
+    return percentage;
+  }
+
+  getBarColor(): string {
+    const temp = this.inputTemperature();
+    const unit = this.selectedUnit();
+    const celsiusValue = this.temperatureService.convertTemperature(temp, unit, 'C');
+
+    if (celsiusValue < this.lowTemp) return '#60a5fa'; // blue - low
+    if (celsiusValue < this.normalTemp) return '#34d399'; // green - normal low
+    if (celsiusValue < this.highTemp) return '#10b981'; // green - normal
+    if (celsiusValue < this.veryHighTemp) return '#fb923c'; // orange - elevated
+    return '#ef4444'; // red - high fever
+  }
+
+  onBarClick(event: MouseEvent): void {
+    this.updateTemperatureFromPosition(event.currentTarget as HTMLElement, event.clientY);
+  }
+
+  onBarMouseDown(event: MouseEvent): void {
+    this.isDragging = true;
+    event.preventDefault();
+  }
+
+  onBarMouseMove(event: MouseEvent): void {
+    if (!this.isDragging) return;
+    this.updateTemperatureFromPosition(event.currentTarget as HTMLElement, event.clientY);
+  }
+
+  onBarMouseUp(): void {
+    this.isDragging = false;
+  }
+
+  onBarTouchStart(event: TouchEvent): void {
+    this.isDragging = true;
+    event.preventDefault();
+  }
+
+  onBarTouchMove(event: TouchEvent): void {
+    if (!this.isDragging || event.touches.length === 0) return;
+    const touch = event.touches[0];
+    this.updateTemperatureFromPosition(event.currentTarget as HTMLElement, touch.clientY);
+  }
+
+  onBarTouchEnd(): void {
+    this.isDragging = false;
+  }
+
+  private updateTemperatureFromPosition(bar: HTMLElement, clientY: number): void {
+    const rect = bar.getBoundingClientRect();
+    const y = clientY - rect.top;
+    const percentage = Math.max(0, Math.min(100, (y / rect.height) * 100));
+    
+    // Convert percentage to temperature in Celsius (inverted)
+    const celsiusValue = this.minTemp + ((100 - percentage) / 100) * (this.maxTemp - this.minTemp);
+    
+    // Convert to selected unit
+    const unitValue = this.temperatureService.convertTemperature(celsiusValue, 'C', this.selectedUnit());
+    this.inputTemperature.set(Number(unitValue.toFixed(1)));
+  }
+
+  changeUnit(unit: 'C' | 'F' | 'K'): void {
+    const currentCelsius = this.temperatureService.convertTemperature(
+      this.inputTemperature(),
+      this.selectedUnit(),
+      'C'
+    );
+    this.selectedUnit.set(unit);
+    const newValue = this.temperatureService.convertTemperature(currentCelsius, 'C', unit);
+    this.inputTemperature.set(Number(newValue.toFixed(1)));
+  }
+
+  incrementTemperature(delta: number): void {
+    this.inputTemperature.update(val => Number((val + delta).toFixed(1)));
+  }
+
+  saveTemperature(): void {
+    const child = this.activeChild();
+    if (!child) {
+      this.toast.error(this.translate.instant('common.noActiveChild'));
+      return;
+    }
+
+    // Convert to Celsius for storage
+    const celsiusValue = this.temperatureService.convertTemperature(
+      this.inputTemperature(),
+      this.selectedUnit(),
+      'C'
+    );
+
+    const dateTime = new Date(`${this.selectedDate()}T${this.selectedTime()}`);
+
+    this.temperatureService.addTemperature({
+      childId: child.id,
+      value: celsiusValue,
+      unit: this.selectedUnit(),
+      date: dateTime,
+      notes: this.notes() || undefined
+    });
+
+    this.toast.success(this.translate.instant('temperature.saved'));
+    
+    // Reset form
+    this.inputTemperature.set(37.0);
+    this.selectedDate.set(new Date().toISOString().split('T')[0]);
+    this.selectedTime.set(new Date().toTimeString().slice(0, 5));
+    this.notes.set('');
+  }
+
+  deleteTemperature(id: string): void {
+    if (confirm(this.translate.instant('temperature.confirmDelete'))) {
+      this.temperatureService.deleteTemperature(id);
+      this.toast.success(this.translate.instant('temperature.deleted'));
+    }
+  }
+
+  startEdit(temp: Temperature): void {
+    const displayValue = this.temperatureService.convertTemperature(temp.value, 'C', this.selectedUnit());
+    this.editingId.set(temp.id);
+    this.editValue.set(displayValue);
+    this.editDate.set(temp.date.toISOString().split('T')[0]);
+    this.editTime.set(temp.date.toTimeString().slice(0, 5));
+    this.editNotes.set(temp.notes || '');
+  }
+
+  cancelEdit(): void {
+    this.editingId.set(null);
+  }
+
+  saveEdit(id: string): void {
+    const celsiusValue = this.temperatureService.convertTemperature(
+      this.editValue(),
+      this.selectedUnit(),
+      'C'
+    );
+    const dateTime = new Date(`${this.editDate()}T${this.editTime()}`);
+
+    this.temperatureService.updateTemperature(id, {
+      value: celsiusValue,
+      unit: this.selectedUnit(),
+      date: dateTime,
+      notes: this.editNotes() || undefined
+    });
+
+    this.toast.success(this.translate.instant('temperature.updated'));
+    this.editingId.set(null);
+  }
+
+  getTemperatureStatus(celsius: number): string {
+    if (celsius < this.lowTemp) return this.translate.instant('temperature.statusLow');
+    if (celsius < this.normalTemp) return this.translate.instant('temperature.statusNormalLow');
+    if (celsius < this.highTemp) return this.translate.instant('temperature.statusNormal');
+    if (celsius < this.veryHighTemp) return this.translate.instant('temperature.statusElevated');
+    return this.translate.instant('temperature.statusFever');
+  }
+
+  getStatusColor(celsius: number): string {
+    if (celsius < this.lowTemp) return 'text-blue-500';
+    if (celsius < this.normalTemp) return 'text-green-400';
+    if (celsius < this.highTemp) return 'text-green-500';
+    if (celsius < this.veryHighTemp) return 'text-orange-500';
+    return 'text-red-500';
+  }
+
+  formatDate(date: Date): string {
+    return new Date(date).toLocaleDateString(this.translate.currentLang || 'ro', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+
+  getUnitSymbol(): string {
+    const unit = this.selectedUnit();
+    return unit === 'C' ? '°C' : unit === 'F' ? '°F' : 'K';
+  }
+
+  goBack(): void {
+    this.router.navigate(['/landing']);
+  }
+}

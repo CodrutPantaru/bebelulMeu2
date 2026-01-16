@@ -1,0 +1,373 @@
+<app-header></app-header>
+
+<div class="min-h-screen bg-gradient-to-br from-rose-50 via-white to-pink-50 pb-20">
+  <div class="container mx-auto px-4 py-6 max-w-4xl">
+    
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+      <button
+        (click)="goBack()"
+        class="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>{{ 'common.back' | translate }}</span>
+      </button>
+      <h1 class="text-2xl font-bold text-gray-900">
+        🌡️ {{ 'temperature.title' | translate }}
+      </h1>
+    </div>
+
+    @if (!activeChild()) {
+      <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-center">
+        <p class="text-yellow-800">{{ 'common.noActiveChild' | translate }}</p>
+      </div>
+    } @else {
+      
+      <!-- Temperature Input Card -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+        
+        <!-- Unit Selector -->
+        <div class="flex justify-center gap-2 mb-6">
+          <button
+            *ngFor="let unit of units"
+            (click)="changeUnit(unit)"
+            [class.bg-rose-500]="selectedUnit() === unit"
+            [class.text-white]="selectedUnit() === unit"
+            [class.bg-gray-100]="selectedUnit() !== unit"
+            [class.text-gray-700]="selectedUnit() !== unit"
+            class="px-6 py-2 rounded-lg font-semibold transition-all hover:scale-105"
+          >
+            {{ unit === 'C' ? '°C' : unit === 'F' ? '°F' : 'K' }}
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          
+          <!-- Vertical Temperature Bar -->
+          <div class="flex flex-col items-center">
+            <div class="text-2xl font-bold mb-4 text-gray-900">
+              {{ inputTemperature() | number:'1.1-1' }} {{ getUnitSymbol() }}
+            </div>
+
+            <div class="relative">
+              <!-- Temperature Bar Container -->
+              <div 
+                (click)="onBarClick($event)"
+                (mousedown)="onBarMouseDown($event)"
+                (mousemove)="onBarMouseMove($event)"
+                (mouseup)="onBarMouseUp()"
+                (mouseleave)="onBarMouseUp()"
+                (touchstart)="onBarTouchStart($event)"
+                (touchmove)="onBarTouchMove($event)"
+                (touchend)="onBarTouchEnd()"
+                class="relative w-3 h-64 bg-gray-200 rounded-full cursor-pointer overflow-visible shadow-inner select-none"
+              >
+                <!-- Graduated marks and labels -->
+                <div class="absolute inset-0 pointer-events-none">
+                  @for (mark of [42, 41, 40, 39, 38, 37, 36, 35]; track mark) {
+                    @let displayValue = getTemperatureInCurrentUnit(mark);
+                    @let position = ((mark - minTemp) / (maxTemp - minTemp)) * 100;
+                    <div 
+                      class="absolute w-full flex items-center"
+                      [style.bottom.%]="position"
+                    >
+                      <!-- Left mark -->
+                      <div class="w-2 h-0.5 bg-gray-400"></div>
+                      <!-- Label -->
+                      <div class="absolute -left-8 text-xs font-medium text-gray-600">
+                        {{ displayValue | number:'1.0-0' }}
+                      </div>
+                      <!-- Right mark -->
+                      <div class="w-2 h-0.5 bg-gray-400 absolute right-0"></div>
+                    </div>
+                  }
+                </div>
+
+                <!-- Temperature Fill -->
+                <div 
+                  class="absolute bottom-0 w-full transition-all duration-300 rounded-full overflow-hidden"
+                  [style.height.%]="getBarPosition()"
+                  [style.background-color]="getBarColor()"
+                >
+                  <!-- Ice Animation (Low Temperature) - Inside bar -->
+                  @let celsiusTemp = temperatureService.convertTemperature(inputTemperature(), selectedUnit(), 'C');
+                  @if (celsiusTemp < lowTemp) {
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ice-animation pointer-events-none">
+                      <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none">
+                        <g class="ice-crystal">
+                          <path d="M50 10 L50 90 M20 30 L80 70 M20 70 L80 30" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round"/>
+                          <circle cx="50" cy="50" r="8" fill="#f0f9ff" opacity="0.9"/>
+                          <circle cx="50" cy="20" r="5" fill="#f0f9ff" opacity="0.8"/>
+                          <circle cx="50" cy="80" r="5" fill="#f0f9ff" opacity="0.8"/>
+                          <circle cx="30" cy="35" r="4" fill="#f0f9ff" opacity="0.7"/>
+                          <circle cx="70" cy="35" r="4" fill="#f0f9ff" opacity="0.7"/>
+                          <circle cx="30" cy="65" r="4" fill="#f0f9ff" opacity="0.7"/>
+                          <circle cx="70" cy="65" r="4" fill="#f0f9ff" opacity="0.7"/>
+                        </g>
+                      </svg>
+                    </div>
+                  }
+
+                  <!-- Flame Animation (High Temperature) - Inside bar -->
+                  @if (celsiusTemp >= veryHighTemp) {
+                    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 flame-animation pointer-events-none">
+                      <svg class="w-8 h-10" viewBox="0 0 100 120" fill="none">
+                        <g class="flame flame-1">
+                          <path d="M50 10 Q35 30 40 50 Q45 70 50 90 Q55 70 60 50 Q65 30 50 10" 
+                                fill="url(#flameGradient1)" opacity="0.95"/>
+                        </g>
+                        <g class="flame flame-2">
+                          <path d="M50 20 Q40 35 43 50 Q46 65 50 80 Q54 65 57 50 Q60 35 50 20" 
+                                fill="url(#flameGradient2)" opacity="0.9"/>
+                        </g>
+                        <g class="flame flame-3">
+                          <path d="M50 30 Q45 40 47 50 Q48 60 50 70 Q52 60 53 50 Q55 40 50 30" 
+                                fill="url(#flameGradient3)" opacity="0.85"/>
+                        </g>
+                        <defs>
+                          <linearGradient id="flameGradient1" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#fef3c7;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#fde68a;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#fcd34d;stop-opacity:1" />
+                          </linearGradient>
+                          <linearGradient id="flameGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#fef9c3;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#fef08a;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#fde047;stop-opacity:1" />
+                          </linearGradient>
+                          <linearGradient id="flameGradient3" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#fffbeb;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#fef3c7;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#fde68a;stop-opacity:1" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+                  }
+                </div>
+
+                <!-- Bulb at bottom -->
+                <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full transition-colors duration-300"
+                     [style.background-color]="getBarColor()">
+                </div>
+              </div>
+
+              <!-- Fine adjustment buttons -->
+              <div class="flex flex-col gap-2 mt-4">
+                <button
+                  (click)="incrementTemperature(0.1)"
+                  class="bg-rose-500 text-white px-3 py-1 text-sm rounded-lg hover:bg-rose-600 transition-colors font-semibold"
+                >
+                  +0.1
+                </button>
+                <button
+                  (click)="incrementTemperature(-0.1)"
+                  class="bg-blue-500 text-white px-3 py-1 text-sm rounded-lg hover:bg-blue-600 transition-colors font-semibold"
+                >
+                  -0.1
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Form -->
+          <div class="flex flex-col gap-4">
+            
+            <!-- Direct Input -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                {{ 'temperature.directInput' | translate }}
+              </label>
+              <input
+                type="number"
+                step="0.1"
+                [(ngModel)]="inputTemperature"
+                class="w-full px-4 py-3 text-lg font-semibold border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-white text-gray-900"
+              />
+            </div>
+
+            <!-- Date -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                {{ 'common.date' | translate }}
+              </label>
+              <input
+                type="date"
+                [(ngModel)]="selectedDate"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-white text-gray-900"
+              />
+            </div>
+
+            <!-- Time -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                {{ 'common.time' | translate }}
+              </label>
+              <input
+                type="time"
+                [(ngModel)]="selectedTime"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-white text-gray-900"
+              />
+            </div>
+
+            <!-- Notes -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                {{ 'temperature.notes' | translate }}
+              </label>
+              <textarea
+                [(ngModel)]="notes"
+                rows="3"
+                placeholder="{{ 'temperature.notesPlaceholder' | translate }}"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-white text-gray-900 resize-none"
+              ></textarea>
+            </div>
+
+            <!-- Save Button -->
+            <button
+              (click)="saveTemperature()"
+              class="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-4 rounded-xl font-semibold hover:from-rose-600 hover:to-pink-600 transition-all transform hover:scale-105 shadow-lg"
+            >
+              {{ 'temperature.save' | translate }}
+            </button>
+
+            <!-- Temperature Status Info -->
+            @let celsiusValue = temperatureService.convertTemperature(inputTemperature(), selectedUnit(), 'C');
+            <div class="mt-4 p-4 rounded-lg bg-gray-50">
+              <div class="text-center">
+                <div class="text-sm text-gray-600 mb-1">
+                  {{ 'temperature.status' | translate }}
+                </div>
+                <div class="text-lg font-bold" [ngClass]="getStatusColor(celsiusValue)">
+                  {{ getTemperatureStatus(celsiusValue) }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Temperature History -->
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">
+          {{ 'temperature.history' | translate }}
+        </h2>
+
+        @if (temperatures().length === 0) {
+          <div class="text-center py-8 text-gray-500">
+            {{ 'temperature.noRecords' | translate }}
+          </div>
+        } @else {
+          <div class="space-y-3">
+            @for (temp of temperatures(); track temp.id) {
+              @if (editingId() === temp.id) {
+                <!-- Edit Mode -->
+                <div class="border border-blue-300 bg-blue-50 rounded-lg p-4">
+                  <div class="space-y-3">
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="text-sm font-medium text-gray-700">{{ 'temperature.directInput' | translate }}</label>
+                        <input
+                          type="number"
+                          step="0.1"
+                          [(ngModel)]="editValue"
+                          class="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-blue-500 bg-white"
+                        />
+                      </div>
+                      <div>
+                        <label class="text-sm font-medium text-gray-700">{{ 'common.date' | translate }}</label>
+                        <input
+                          type="date"
+                          [(ngModel)]="editDate"
+                          class="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-blue-500 bg-white"
+                        />
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="text-sm font-medium text-gray-700">{{ 'common.time' | translate }}</label>
+                        <input
+                          type="time"
+                          [(ngModel)]="editTime"
+                          class="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-blue-500 bg-white"
+                        />
+                      </div>
+                      <div>
+                        <label class="text-sm font-medium text-gray-700">{{ 'temperature.notes' | translate }}</label>
+                        <input
+                          type="text"
+                          [(ngModel)]="editNotes"
+                          class="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-blue-500 bg-white"
+                        />
+                      </div>
+                    </div>
+                    <div class="flex gap-2 justify-end">
+                      <button
+                        (click)="cancelEdit()"
+                        class="px-4 py-2 bg-gray-300 text-gray-900 rounded-lg hover:bg-gray-400 transition-colors font-semibold text-sm"
+                      >
+                        {{ 'common.cancel' | translate }}
+                      </button>
+                      <button
+                        (click)="saveEdit(temp.id)"
+                        class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-semibold text-sm"
+                      >
+                        {{ 'common.save' | translate }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              } @else {
+                <!-- View Mode -->
+                <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                  <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                      <div class="flex items-center gap-3 mb-2">
+                        <div class="text-2xl font-bold text-gray-900">
+                          {{ getTemperatureInCurrentUnit(temp.value) | number:'1.1-1' }} {{ getUnitSymbol() }}
+                        </div>
+                        <div class="text-sm font-semibold px-3 py-1 rounded-full" [ngClass]="getStatusColor(temp.value)">
+                          {{ getTemperatureStatus(temp.value) }}
+                        </div>
+                      </div>
+                      <div class="text-sm text-gray-600">
+                        📅 {{ formatDate(temp.date) }}
+                      </div>
+                      @if (temp.notes) {
+                        <div class="text-sm text-gray-700 mt-2 italic">
+                          "{{ temp.notes }}"
+                        </div>
+                      }
+                    </div>
+                    <div class="flex gap-2">
+                      <button
+                        (click)="startEdit(temp)"
+                        class="text-blue-500 hover:text-blue-700 p-2"
+                        title="{{ 'common.edit' | translate }}"
+                      >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                        </svg>
+                      </button>
+                      <button
+                        (click)="deleteTemperature(temp.id)"
+                        class="text-red-500 hover:text-red-700 p-2"
+                        title="{{ 'common.delete' | translate }}"
+                      >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              }
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

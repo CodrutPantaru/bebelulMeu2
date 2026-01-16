@@ -79,6 +79,7 @@
   "toolButton": {
     "vaccines": "Vaccinări",
     "measurements": "Măsurători",
+    "temperature": "Temperatură",
     "feeding": "Hrănire",
     "diversification": "Diversificare",
     "teething": "Dentiție",
@@ -622,6 +623,25 @@
       "high": "Limită superioară (P85-P97)",
       "severely-high": "Peste normal (peste P97)"
     }
+  },
+  "temperature": {
+    "title": "Temperatură",
+    "save": "Salvează temperatura",
+    "saved": "Temperatura a fost salvată!",
+    "updated": "Temperatura a fost actualizată!",
+    "deleted": "Temperatura a fost ștearsă!",
+    "confirmDelete": "Sigur doriți să ștergeți această înregistrare de temperatură?",
+    "directInput": "Introducere directă",
+    "notes": "Notițe (opțional)",
+    "notesPlaceholder": "Ex: după masă, febră, răceală...",
+    "history": "Istoric Temperatură",
+    "noRecords": "Nicio înregistrare de temperatură",
+    "status": "Stare",
+    "statusLow": "Scăzută",
+    "statusNormalLow": "Normal (ușor scăzută)",
+    "statusNormal": "Normal",
+    "statusElevated": "Ușor Crescută",
+    "statusFever": "Febră"
   },
   "monthlyReports": {
     "title": "Rapoarte Lunare",

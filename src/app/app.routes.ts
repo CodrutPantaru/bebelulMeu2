@@ -25,6 +25,7 @@ import { ResourcesComponent } from './components/resources/resources.component';
 import { ArticleDetailComponent } from './components/article-detail/article-detail.component';
 import { MonthlyReportsComponent } from './components/monthly-reports/monthly-reports.component';
 import { DiaperHistoryComponent } from './components/diaper-history/diaper-history.component';
+import { TemperatureComponent } from './components/temperature/temperature.component';
 import { authGuard } from './guards/auth.guard';
 import { proGuard } from './guards/pro.guard';
 
@@ -46,6 +47,7 @@ export const routes: Routes = [
   { path: 'diaper-history', component: DiaperHistoryComponent }, // Free - Diaper change history with charts
   { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline
   { path: 'measurements', component: MeasurementsComponent }, // Free/guest; charts remain PRO
+  { path: 'temperature', component: TemperatureComponent }, // Free - temperature tracking
   { path: 'meds', component: MedsComponent }, // Free - medicine cabinet
   { path: 'diapers', component: DiapersComponent }, // Free - global diapers inventory
   { path: 'diversificare', component: DiversificareComponent, canActivate: [authGuard, proGuard] }, // Pro
