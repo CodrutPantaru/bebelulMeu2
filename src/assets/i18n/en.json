@@ -59,7 +59,9 @@
     "lastFeeding": "Last feeding",
     "lastDiaperChange": "Last diaper",
     "lastSleep": "Last sleep",
-    "noData": "No data"
+    "justWokeUp": "Just woke up",
+    "wokeUpAgo": "Woke up",
+    "awakeFor": "Awake for"
   },
   "errors": {
     "waitForDriveData": "Please wait for Drive data to load."
@@ -603,7 +605,7 @@
       "severely-low": "Below normal (under P3)",
       "low": "Lower limit (P3-P10)",
       "normal": "Normal",
-      "high": "Upper limit (P90-P97)",
+      "high": "Upper limit (P85-P97)",
       "severely-high": "Above normal (over P97)"
     }
   },

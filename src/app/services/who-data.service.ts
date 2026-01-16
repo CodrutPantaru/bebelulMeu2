@@ -111,21 +111,30 @@ export class WHODataService {
     const d = 0.3989423 * Math.exp(-zScore * zScore / 2);
     const probability = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
     
+    let percentile: number;
     if (zScore >= 0) {
-      return (1 - probability) * 100;
+      percentile = (1 - probability) * 100;
     } else {
-      return probability * 100;
+      percentile = probability * 100;
     }
+    
+    // Cap percentile at 99.4 to avoid displaying P100 after rounding
+    return Math.min(99.4, Math.max(0.1, percentile));
   }
 
   /**
    * Interpret z-score for health assessment
+   * WHO Guidelines:
+   * - Z < -3: severely underweight/stunted
+   * - Z < -2: underweight/stunted  
+   * - Z > +2: risk of overweight
+   * - Z > +3: overweight/obese
    */
   private interpretZScore(zScore: number): PercentileResult['interpretation'] {
     if (zScore < -3) return 'severely-low';
     if (zScore < -2) return 'low';
+    if (zScore > 2) return 'high';        // Changed from > 3 to > 2 (P97 threshold)
     if (zScore > 3) return 'severely-high';
-    if (zScore > 2) return 'high';
     return 'normal';
   }
 

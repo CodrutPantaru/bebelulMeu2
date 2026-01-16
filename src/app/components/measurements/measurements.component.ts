@@ -42,6 +42,8 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   private translate = inject(TranslateService);
   private toastService = inject(ToastService);
 
+  Math=Math;
+
   activeChild = computed(() => this.storageService.getActiveChild());
   measurements = computed(() => this.measurementService.getAllMeasurements());
   
@@ -512,11 +514,21 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
       form.type === 'weight' ? 'weight-for-age' :
       'head-circumference';
 
+    // Convert value to WHO units (kg for weight, cm for height/circumference)
+    let whoValue = value;
+    if (form.type === 'weight') {
+      whoValue = value / 1000; // Convert grams to kg
+    } else if (form.type === 'height') {
+      whoValue = value; // Already in cm
+    } else if (form.type === 'headCircumference') {
+      whoValue = value; // Already in cm
+    }
+
     // Get sex (1=male, 2=female)
     const sex: 1 | 2 = child.sex === 'male' ? 1 : 2;
 
     // Calculate WHO percentile
-    this.whoDataService.calculatePercentile(whoType, value, sex, ageInDays).subscribe({
+    this.whoDataService.calculatePercentile(whoType, whoValue, sex, ageInDays).subscribe({
       next: (result) => {
         const measurementData = {
           type: form.type as 'height' | 'weight' | 'headCircumference',

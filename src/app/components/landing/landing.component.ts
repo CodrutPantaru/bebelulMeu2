@@ -181,9 +181,10 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!child) return null;
     const sleeps = this.sleepService.getSleepByChild(child.id)();
     if (sleeps.length === 0) return null;
+    // Sort by end time to find when the child woke up most recently
     return sleeps.sort((a, b) => {
-      const dateA = new Date(`${a.date}T${a.startTime}`);
-      const dateB = new Date(`${b.date}T${b.startTime}`);
+      const dateA = new Date(`${a.date}T${a.endTime}`);
+      const dateB = new Date(`${b.date}T${b.endTime}`);
       return dateB.getTime() - dateA.getTime();
     })[0];
   });
@@ -418,6 +419,11 @@ export class LandingComponent implements OnInit, OnDestroy {
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
+
+    // Return "now" when hours and minutes are both 0 (less than 1 minute)
+    if (hours === 0 && minutes === 0) {
+      return 'now';
+    }
 
     const HH = hours.toString().padStart(2, '0');
     const MM = minutes.toString().padStart(2, '0');

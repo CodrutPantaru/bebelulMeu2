@@ -7,10 +7,13 @@ import { VaccineService } from './vaccine.service';
 import { TreatmentService } from './treatment.service';
 import { DiaperService } from './diaper.service';
 import { WHOPercentileService } from './who-percentile.service';
+import { WHODataService, WHODataType } from './who-data.service';
 import { Measurement } from '../models/measurement.model';
 import { SleepEntry } from '../models/sleep.model';
 import { FeedingEntry } from '../models/feeding.model';
 import { TranslateService } from '@ngx-translate/core';
+import { forkJoin, of } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 export interface MonthlySleepStats {
   totalHours: number;
@@ -88,6 +91,7 @@ export class MonthlyReportsService {
   private treatmentService = inject(TreatmentService);
   private diaperService = inject(DiaperService);
   private whoService = inject(WHOPercentileService);
+  private whoDataService = inject(WHODataService);
   private translate = inject(TranslateService);
 
   /**
@@ -347,23 +351,22 @@ export class MonthlyReportsService {
       ? latestHeadCircumference - (headCircumferenceMeasurements[1].value || 0)
       : null;
 
-    // WHO Percentiles
+    // WHO Percentiles - use stored percentile from measurements if available
     const child = this.storage.getChild(childId);
-    const ageInMonths = child ? this.calculateAgeInMonths(new Date(child.birthDate), new Date(year, month - 1, 15)) : 0;
-    const isMale = child?.sex === 'male';
 
     let whoWeightPercentile: number | null = null;
     let whoHeightPercentile: number | null = null;
     let whoHeadCircumferencePercentile: number | null = null;
 
-    if (latestWeight) {
-      whoWeightPercentile = this.calculatePercentile(latestWeight * 1000, this.whoService.getPercentiles('weight', ageInMonths, isMale ? 'male' : 'female')); // Convert back to grams for comparison
+    // Get percentile from the latest measurement if it was calculated
+    if (weightMeasurements.length > 0 && weightMeasurements[0].percentile !== undefined) {
+      whoWeightPercentile = Math.round(weightMeasurements[0].percentile);
     }
-    if (latestHeight) {
-      whoHeightPercentile = this.calculatePercentile(latestHeight, this.whoService.getPercentiles('height', ageInMonths, isMale ? 'male' : 'female'));
+    if (heightMeasurements.length > 0 && heightMeasurements[0].percentile !== undefined) {
+      whoHeightPercentile = Math.round(heightMeasurements[0].percentile);
     }
-    if (latestHeadCircumference) {
-      whoHeadCircumferencePercentile = this.calculatePercentile(latestHeadCircumference, this.whoService.getPercentiles('headCircumference', ageInMonths, isMale ? 'male' : 'female'));
+    if (headCircumferenceMeasurements.length > 0 && headCircumferenceMeasurements[0].percentile !== undefined) {
+      whoHeadCircumferencePercentile = Math.round(headCircumferenceMeasurements[0].percentile);
     }
 
     return {
@@ -446,35 +449,5 @@ export class MonthlyReportsService {
     const months = referenceDate.getMonth() - birthDate.getMonth() + 
       (referenceDate.getFullYear() - birthDate.getFullYear()) * 12;
     return Math.max(0, months);
-  }
-
-  /**
-   * Calculate percentile rank based on WHO data
-   * Returns which percentile the value falls closest to (P3, P5, P10, P25, P50, P75, P90, P95, P97)
-   */
-  private calculatePercentile(value: number, whoData: any): number | null {
-    if (!whoData) return null;
-
-    const percentiles = [
-      { p: 3, v: whoData.p3 },
-      { p: 5, v: whoData.p5 },
-      { p: 10, v: whoData.p10 },
-      { p: 25, v: whoData.p25 },
-      { p: 50, v: whoData.p50 },
-      { p: 75, v: whoData.p75 },
-      { p: 90, v: whoData.p90 },
-      { p: 95, v: whoData.p95 },
-      { p: 97, v: whoData.p97 }
-    ];
-
-    // Find closest percentile
-    let closest = percentiles[0];
-    for (const perc of percentiles) {
-      if (Math.abs(perc.v - value) < Math.abs(closest.v - value)) {
-        closest = perc;
-      }
-    }
-
-    return closest.p;
   }
 }

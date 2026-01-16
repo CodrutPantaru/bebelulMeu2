@@ -8,7 +8,5 @@ export const authGuard: CanActivateFn = async (route, state): Promise<boolean | 
   const supabaseSvc = inject(SupabaseService);
   // Wait briefly for secure rehydration to complete to avoid flicker
   await supabaseSvc.waitForRehydration(1500);
-  const x = auth.requireAuth(state.url);
-  console.log(x);
   return auth.requireAuth(state.url);
 };

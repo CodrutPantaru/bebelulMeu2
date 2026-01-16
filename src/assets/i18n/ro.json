@@ -59,7 +59,9 @@
     "lastFeeding": "Ultima masă",
     "lastDiaperChange": "Ultimul scutec",
     "lastSleep": "Ultimul somn",
-    "noData": "Fără date"
+    "justWokeUp": "Abia s-a trezit",
+    "wokeUpAgo": "S-a trezit de",
+    "awakeFor": "E treaz de"
   },
   "errors": {
     "waitForDriveData": "Așteaptă să se încarce datele din Drive."
@@ -603,7 +605,7 @@
       "severely-low": "Sub normal (sub P3)",
       "low": "Limită inferioară (P3-P10)",
       "normal": "Normal",
-      "high": "Limită superioară (P90-P97)",
+      "high": "Limită superioară (P85-P97)",
       "severely-high": "Peste normal (peste P97)"
     }
   },

@@ -59,7 +59,9 @@
     "lastFeeding": "Ultimo pasto",
     "lastDiaperChange": "Ultimo pannolino",
     "lastSleep": "Ultimo sonno",
-    "noData": "Nessun dato"
+    "justWokeUp": "Si è appena svegliato",
+    "wokeUpAgo": "Si è svegliato",
+    "awakeFor": "Sveglio da"
   },
   "errors": {
     "waitForDriveData": "Attendere il caricamento dei dati da Drive."
@@ -603,7 +605,7 @@
       "severely-low": "Sotto la norma (sotto P3)",
       "low": "Limite inferiore (P3-P10)",
       "normal": "Normale",
-      "high": "Limite superiore (P90-P97)",
+      "high": "Limite superiore (P85-P97)",
       "severely-high": "Sopra la norma (oltre P97)"
     }
   },

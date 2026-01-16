@@ -573,7 +573,11 @@
           </div>
           <div class="mt-auto text-center">
             @if (lastFeeding()) {
-              <p class="text-xs font-bold text-indigo-900 font-mono">{{ getRelativeTime(lastFeeding()!.timestamp) }}</p>
+              @if (getRelativeTime(lastFeeding()!.timestamp) === 'now') {
+                <p class="text-xs font-bold text-indigo-900">{{ 'common.justNow' | translate }}</p>
+              } @else {
+                <p class="text-xs font-bold text-indigo-900 font-mono">{{ getRelativeTime(lastFeeding()!.timestamp) }}</p>
+              }
             } @else {
               <p class="text-[10px] font-bold text-indigo-600/60">{{ 'common.noData' | translate }}</p>
             }
@@ -619,7 +623,11 @@
           </div>
           <div class="mt-auto text-center">
             @if (lastDiaperChange()) {
-              <p class="text-xs font-bold text-emerald-900 font-mono">{{ getRelativeTime(lastDiaperChange()!.timestamp) }}</p>
+              @if (getRelativeTime(lastDiaperChange()!.timestamp) === 'now') {
+                <p class="text-xs font-bold text-emerald-900">{{ 'common.justNow' | translate }}</p>
+              } @else {
+                <p class="text-xs font-bold text-emerald-900 font-mono">{{ getRelativeTime(lastDiaperChange()!.timestamp) }}</p>
+              }
             } @else {
               <p class="text-[10px] font-bold text-emerald-600/60">{{ 'common.noData' | translate }}</p>
             }
@@ -644,11 +652,23 @@
                 <path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/>
               </g>
             </svg>
-            <span class="text-[9px] font-black text-yellow-800 uppercase tracking-wider leading-tight">{{ 'common.lastSleep' | translate }}</span>
+            @if (lastSleep()) {
+              @if (getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime) === 'now') {
+                <span class="text-[9px] font-black text-yellow-800 uppercase tracking-wider leading-tight">{{ 'common.justWokeUp' | translate }}</span>
+              } @else {
+                <span class="text-[9px] font-black text-yellow-800 uppercase tracking-wider leading-tight">{{ 'common.wokeUpAgo' | translate }}</span>
+              }
+            } @else {
+              <span class="text-[9px] font-black text-yellow-800 uppercase tracking-wider leading-tight">{{ 'common.lastSleep' | translate }}</span>
+            }
           </div>
           <div class="mt-auto text-center">
             @if (lastSleep()) {
-              <p class="text-xs font-bold text-yellow-900 font-mono">{{ getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.startTime) }}</p>
+              @if (getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime) === 'now') {
+                <p class="text-xs font-bold text-yellow-900"></p>
+              } @else {
+                <p class="text-xs font-bold text-yellow-900 font-mono">{{ getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime) }}</p>
+              }
             } @else {
               <p class="text-[10px] font-bold text-yellow-600/60">{{ 'common.noData' | translate }}</p>
             }
