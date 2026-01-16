@@ -23,6 +23,7 @@ import { ToastService } from "../../services/toast.service";
 import { ModalService } from "../../services/modal.service";
 import { DemoDataService } from "../../services/demo-data.service";
 import { PushNotificationService } from "../../services/push-notification.service";
+import { TimerNotificationService } from "../../services/timer-notification.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
 import { ToolButtonComponent, ToolButtonConfig } from "../shared/tool-button/tool-button.component";
@@ -61,6 +62,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
   private pushNotification = inject(PushNotificationService);
+  private timerNotification = inject(TimerNotificationService);
   private translate = inject(TranslateService);
   private i18n = inject(I18nService);
   auth = inject(AuthService);
@@ -612,11 +614,25 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Save timer to database for cron job notifications
     this.saveTimerToDatabase();
 
+    // Register timer with notification service (3 hours max, notify at 5 min before)
+    const maxBreastfeedingTime = 10800; // 3 hours in seconds
+    this.timerNotification.registerTimer(
+      'breastfeeding-timer',
+      this.translate.instant('landing.breastfeedingTimer'),
+      maxBreastfeedingTime,
+      maxBreastfeedingTime,
+      300 // Notify 5 minutes before limit
+    );
+
     this.breastfeedingTimer = setInterval(() => {
       const start = this.breastfeedingStartTime();
       if (start) {
         const elapsed = Math.floor((Date.now() - start) / 1000);
         this.breastfeedingElapsed.set(elapsed);
+
+        // Update timer notification with current elapsed time
+        const timeRemaining = maxBreastfeedingTime - elapsed;
+        this.timerNotification.updateTimer('breastfeeding-timer', Math.max(0, timeRemaining));
 
         // Show notification at configured interval (fallback if push fails)
         const notificationInterval = this.breastfeedingNotificationInterval() * 60; // Convert to seconds
@@ -656,6 +672,9 @@ export class LandingComponent implements OnInit, OnDestroy {
       clearInterval(this.breastfeedingTimer);
       this.breastfeedingTimer = null;
     }
+
+    // Unregister timer from notification service
+    this.timerNotification.unregisterTimer('breastfeeding-timer');
 
     // Delete timer from database
     this.deleteTimerFromDatabase();

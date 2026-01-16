@@ -2128,6 +2128,13 @@
       }
     }
   },
+  "timers": {
+    "oneMinute": "1 minut",
+    "minutes": "{{count}} minute",
+    "timerAlert": "Alarmă timerului",
+    "aboutToExpire": "{{title}} expiră în {{time}}",
+    "timerExpired": "{{title}} a expirat!"
+  },
   "languages": {
     "ro": "Română",
     "en": "English",
