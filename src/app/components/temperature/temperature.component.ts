@@ -1,35 +1,42 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal, computed, OnInit } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Header } from '../header/header';
+import { HistoryListComponent, HistoryListConfig } from '../shared/history-list/history-list.component';
+import { PageFooterComponent } from '../page-footer/page-footer.component';
+import { ModalService } from '../../services/modal.service';
 import { AuthService } from '../../services/auth.service';
 import { StorageService } from '../../services/storage.service';
 import { TemperatureService } from '../../services/temperature.service';
 import { Temperature } from '../../models/temperature.model';
 import { ToastService } from '../../services/toast.service';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 
 @Component({
   selector: 'app-temperature',
   standalone: true,
-  imports: [CommonModule, FormsModule, Header, TranslatePipe],
+  imports: [CommonModule, FormsModule, Header, TranslatePipe, HistoryListComponent, PageFooterComponent, ModalLayoutComponent],
   templateUrl: './temperature.component.html',
   styleUrls: ['./temperature.component.css']
 })
-export class TemperatureComponent implements OnInit {
+export class TemperatureComponent implements OnInit, OnDestroy {
   auth = inject(AuthService);
   private storage = inject(StorageService);
   temperatureService = inject(TemperatureService);
-  private router = inject(Router);
   private toast = inject(ToastService);
   private translate = inject(TranslateService);
+  modal = inject(ModalService);
+  private destroy$ = new Subject<void>();
 
   selectedUnit = signal<'C' | 'F' | 'K'>('C');
   inputTemperature = signal<number>(37.0);
   selectedDate = signal<string>(new Date().toISOString().split('T')[0]);
   selectedTime = signal<string>(new Date().toTimeString().slice(0, 5));
   notes = signal<string>('');
+  addTemperatureModal = signal<boolean>(false);
 
   activeChild = computed(() => this.storage.getActiveChild());
   temperatures = computed(() => {
@@ -61,8 +68,31 @@ export class TemperatureComponent implements OnInit {
   editTime = signal<string>(new Date().toTimeString().slice(0, 5));
   editNotes = signal<string>('');
 
+  // History config
+  historyConfig: HistoryListConfig = {
+    title: 'temperature.history',
+    emptyIcon: '🌡️',
+    emptyMessage: 'temperature.noRecords',
+    emptySubtitle: 'temperature.addFirst'
+  };
+
   ngOnInit(): void {
     setTimeout(() => window.scrollTo(0, 0), 500);
+    // SeupdateHistoryTitle();
+    
+    // Subscribe to language changes
+    this.translate.onLangChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => this.updateHistoryTitle());
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  private updateHistoryTitle(): void {
+    this.historyConfig.title = this.translate.instant('temperature.history');
   }
 
   getTemperatureInCurrentUnit(celsius: number): number {
@@ -201,6 +231,15 @@ export class TemperatureComponent implements OnInit {
     }
   }
 
+  onHistoryEdit(temp: Temperature): void {
+    this.startEdit(temp);
+  }
+
+  onHistoryDelete(id: string): void {
+    this.deleteTemperature(id);
+
+  }
+
   startEdit(temp: Temperature): void {
     const displayValue = this.temperatureService.convertTemperature(temp.value, 'C', this.selectedUnit());
     this.editingId.set(temp.id);
@@ -264,7 +303,28 @@ export class TemperatureComponent implements OnInit {
     return unit === 'C' ? '°C' : unit === 'F' ? '°F' : 'K';
   }
 
-  goBack(): void {
-    this.router.navigate(['/landing']);
+  scrollToForm(): void {
+    const formElement = document.querySelector('[id="temperature-input-card"]');
+    if (formElement) {
+      formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  openModal(): void {
+    this.editingId.set(null);
+    this.addTemperatureModal.set(true);
+  }
+
+  closeModal(): void {
+    this.addTemperatureModal.set(false);
+    this.editingId.set(null);
+    this.resetForm();
+  }
+
+  private resetForm(): void {
+    this.inputTemperature.set(37.0);
+    this.selectedDate.set(new Date().toISOString().split('T')[0]);
+    this.selectedTime.set(new Date().toTimeString().slice(0, 5));
+    this.notes.set('');
   }
 }

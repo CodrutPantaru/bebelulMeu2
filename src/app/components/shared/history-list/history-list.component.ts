@@ -35,7 +35,7 @@ export interface HistoryListConfig {
   imports: [CommonModule, TranslateModule],
   template: `
     <section>
-      <h3 class="text-lg font-black text-slate-800 px-2 mb-4">{{ config.title }}</h3>
+      <h3 class="text-lg font-black text-slate-800 px-2 mb-4">{{ config.title | translate }}</h3>
       
       @if (items.length > 0) {
         <div class="space-y-3">
@@ -62,8 +62,8 @@ export interface HistoryListConfig {
           <div class="w-24 h-24 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
             <span class="text-4xl">{{ config.emptyIcon }}</span>
           </div>
-          <p class="text-slate-600 font-bold text-lg">{{ config.emptyMessage }}</p>
-          <p class="text-slate-400 text-sm mt-2">{{ config.emptySubtitle }}</p>
+          <p class="text-slate-600 font-bold text-lg">{{ config.emptyMessage | translate }}</p>
+          <p class="text-slate-400 text-sm mt-2">{{ config.emptySubtitle | translate }}</p>
         </div>
       }
     </section>
