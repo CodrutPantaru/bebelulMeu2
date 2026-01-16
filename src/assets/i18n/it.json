@@ -68,7 +68,9 @@
     "ready_male": "Pronto",
     "ready_female": "Pronta",
     "tooYoung_male": "Troppo piccolo",
-    "tooYoung_female": "Troppo piccola"
+    "tooYoung_female": "Troppo piccola",
+    "years": "anni",
+    "months": "mesi"
   },
   "errors": {
     "waitForDriveData": "Attendere il caricamento dei dati da Drive."

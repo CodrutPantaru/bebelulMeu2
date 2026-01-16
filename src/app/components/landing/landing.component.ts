@@ -1467,11 +1467,13 @@ export class LandingComponent implements OnInit, OnDestroy {
     const ageMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
     const years = Math.floor(ageMonths / 12);
     const months = ageMonths % 12;
+    const yearLabel = this.translate.instant('common.years');
+    const monthLabel = this.translate.instant('common.months');
     
     if (years > 0) {
-      return months > 0 ? `${years}a ${months}l` : `${years}a`;
+      return months > 0 ? `${years}${yearLabel} ${months}${monthLabel}` : `${years}${yearLabel}`;
     }
-    return `${months}l`;
+    return `${months}${monthLabel}`;
   }
 
   getLatestMeasurement(childId: string, type: 'weight' | 'height' | 'headCircumference') {

@@ -422,6 +422,9 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   });
 
   ngOnInit(): void {
+    // Scroll to top when entering the page (with delay to ensure render)
+    setTimeout(() => window.scrollTo(0, 0), 500);
+    
     // Guard: redirect if no active child
     const child = this.storageService.getActiveChild();
     if (!child) {

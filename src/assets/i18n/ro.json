@@ -68,7 +68,9 @@
     "ready_male": "Pregătit",
     "ready_female": "Pregătită",
     "tooYoung_male": "Prea mic",
-    "tooYoung_female": "Prea mică"
+    "tooYoung_female": "Prea mică",
+    "years": "ani",
+    "months": "luni"
   },
   "errors": {
     "waitForDriveData": "Așteaptă să se încarce datele din Drive."

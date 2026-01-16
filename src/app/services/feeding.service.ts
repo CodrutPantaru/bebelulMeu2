@@ -24,9 +24,7 @@ export class FeedingService {
   private loadFromStorage() {
     try {
       const stored = this.scopedStorage.getItem(this.storageKey);
-      console.log('[FeedingService] loadFromStorage - key:', this.storageKey, 'stored:', stored);
       if (!stored) {
-        console.log('[FeedingService] No data in storage');
         return;
       }
       const parsed = JSON.parse(stored) as FeedingEntry[];
@@ -37,15 +35,12 @@ export class FeedingService {
         preparedPortions: item.preparedPortions !== undefined ? Number(item.preparedPortions) || 0 : undefined,
         timestamp: typeof item.timestamp === 'string' ? item.timestamp : new Date(item.timestamp).toISOString()
       }));
-      console.log('[FeedingService] Loaded', normalized.length, 'entries');
       this.feedingsSignal.set(normalized);
     } catch (err) {
-      console.error('[FeedingService] Load failed:', err);
     }
   }
 
   refresh() {
-    console.log('[FeedingService] refresh() called');
     this.scopedStorage.scope();
     this.loadFromStorage();
   }
@@ -67,9 +62,7 @@ export class FeedingService {
       preparedPortions: entry.preparedPortions !== undefined ? Number(entry.preparedPortions) || 0 : undefined,
       timestamp: new Date(entry.timestamp).toISOString()
     };
-    console.log('[FeedingService] addFeeding:', newEntry);
     this.feedingsSignal.update(list => [...list, newEntry]);
-    console.log('[FeedingService] Signal updated, total entries:', this.feedingsSignal().length);
     return newEntry;
   }
 

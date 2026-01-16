@@ -64,7 +64,13 @@
     "awakeFor": "Awake for",
     "sleeping": "Sleeping",
     "ready": "Ready",
-    "tooYoung": "Too young"
+    "tooYoung": "Too young",
+    "ready_male": "Ready",
+    "ready_female": "Ready",
+    "tooYoung_male": "Too young",
+    "tooYoung_female": "Too young",
+    "years": "years",
+    "months": "months"
   },
   "errors": {
     "waitForDriveData": "Please wait for Drive data to load."
