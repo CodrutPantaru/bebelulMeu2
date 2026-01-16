@@ -336,4 +336,16 @@ export class DiaperService {
   setDiapersFromDrive(diapers: Diaper[]) {
     this.setDiapers(diapers);
   }
+
+  setDiaperChangesFromDrive(changes: DiaperChange[]) {
+    const normalized = changes.map(c => ({
+      ...c,
+      timestamp: c.timestamp ? (typeof c.timestamp === 'string' ? c.timestamp : new Date(c.timestamp).toISOString()) : new Date().toISOString()
+    }));
+    this.diaperChanges.set(normalized);
+  }
+
+  getAllDiaperChanges() {
+    return computed(() => this.diaperChanges());
+  }
 }

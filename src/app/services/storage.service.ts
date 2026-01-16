@@ -20,6 +20,7 @@ import { TeethingService } from './teething.service';
 import { FeedingService } from './feeding.service';
 import { FormulaService } from './formula.service';
 import { SleepService } from './sleep.service';
+import { TemperatureService } from './temperature.service';
 import { DevelopmentService } from './development.service';
 import { TreatmentService } from './treatment.service';
 import { UserScopedStorageService } from './user-scoped-storage.service';
@@ -41,6 +42,7 @@ export class StorageService {
   private feedingService = inject(FeedingService);
   private formulaService = inject(FormulaService);
   private sleepService = inject(SleepService);
+  private temperatureService = inject(TemperatureService);
   private developmentService = inject(DevelopmentService);
   private treatmentService = inject(TreatmentService);
   private scopedStorage = inject(UserScopedStorageService);
@@ -283,12 +285,14 @@ export class StorageService {
       treatments: this.treatmentService.allTreatments(),
       treatmentDoses: this.treatmentService.allDoses(),
       diapers: this.diaperService.allDiapers(),
+      diaperChanges: this.diaperService.getAllDiaperChanges()(),
       foods: this.diversificareService.getFoods()(),
       childDiversificare: this.diversificareService.getChildDiversificare()(),
       childTeeth: this.teethingService.exportData(),
       feedings: this.feedingService.exportData(),
       formulas: this.formulaService.exportData(),
       sleeps: this.sleepService.exportData(),
+      temperatures: this.temperatureService.getAllTemperatures()(),
       developments: this.developmentService.exportData(),
       vaccineDoneMap: this.vaccineDoneMap(),
       exportedAt: new Date().toISOString()
@@ -320,6 +324,8 @@ export class StorageService {
         feedings: this.feedingService.exportData().length,
         formulas: this.formulaService.exportData().length,
         sleeps: this.sleepService.exportData().length,
+        temperatures: this.temperatureService.getAllTemperatures()().length,
+        diaperChanges: this.diaperService.getAllDiaperChanges()().length,
         developments: this.developmentService.exportData().length,
         vaccines: Object.keys(this.getVaccineDoneMap()).length
       };
@@ -360,6 +366,11 @@ export class StorageService {
         this.diaperService.setDiapersFromDrive(data.diapers);
       }
 
+      // Load diaper changes
+      if (data.diaperChanges && Array.isArray(data.diaperChanges)) {
+        this.diaperService.setDiaperChangesFromDrive(data.diaperChanges);
+      }
+
       // Load diversificare foods
       if (data.foods && Array.isArray(data.foods)) {
         this.diversificareService.setFoodsFromDrive(data.foods);
@@ -390,6 +401,11 @@ export class StorageService {
         this.sleepService.setFromDrive(data.sleeps);
       }
 
+      // Load temperatures
+      if (data.temperatures && Array.isArray(data.temperatures)) {
+        this.temperatureService.setTemperaturesFromDrive(data.temperatures);
+      }
+
       // Load developments
       if (data.developments && Array.isArray(data.developments)) {
         this.developmentService.importData(data.developments);
@@ -413,6 +429,8 @@ export class StorageService {
         feedings: (data.feedings || []).length,
         formulas: (data.formulas || []).length,
         sleeps: (data.sleeps || []).length,
+        temperatures: (data.temperatures || []).length,
+        diaperChanges: (data.diaperChanges || []).length,
         developments: (data.developments || []).length,
         vaccines: data.vaccineDoneMap ? Object.keys(data.vaccineDoneMap).length : 0
       };
@@ -555,6 +573,26 @@ export class StorageService {
           this.feedingService.setFeedingsFromDrive(filtered);
         } catch (err) {
           console.error('Error loading feedings from Drive:', err);
+          throw err;
+        }
+      }
+
+      if(data.diaperChanges && Array.isArray(data.diaperChanges)) {
+        try {
+          const filtered = data.diaperChanges.filter((dc: any) => selectedChildIds.includes(dc.childId));
+          this.diaperService.setDiaperChangesFromDrive(filtered);
+        } catch (err) {
+          console.error('Error loading diaper changes from Drive:', err);
+          throw err;
+        }
+      }
+
+      if(data.temperatures && Array.isArray(data.temperatures)) {
+        try {
+          const filtered = data.temperatures.filter((t: any) => selectedChildIds.includes(t.childId));
+          this.temperatureService.setTemperaturesFromDrive(filtered);
+        } catch (err) {
+          console.error('Error loading temperatures from Drive:', err);
           throw err;
         }
       }

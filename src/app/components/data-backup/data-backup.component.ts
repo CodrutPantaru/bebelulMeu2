@@ -293,6 +293,8 @@ export class DataBackupComponent {
       payload.developments = [];
       payload.diapers = [];
       payload.vaccineDoneMap = {};
+      payload.diaperChanges = [];
+      payload.temperatures = [];
       
       // Process children selected from both (merge)
       for (const childId of mergeIds) {
@@ -309,6 +311,8 @@ export class DataBackupComponent {
         payload.sleeps.push(...this.mergeArrays(localData.sleeps, driveData?.sleeps, childId));
         payload.developments.push(...this.mergeArrays(localData.developments, driveData?.developments, childId));
         payload.diapers.push(...this.mergeArrays(localData.diapers, driveData?.diapers, childId));
+        payload.temperatures.push(...this.mergeArrays(localData.temperatures, driveData?.temperatures, childId));
+        payload.diaperChanges.push(...this.mergeArrays(localData.diaperChanges, driveData?.diaperChanges, childId));
         
         if (localData.vaccineDoneMap[childId]) payload.vaccineDoneMap[childId] = localData.vaccineDoneMap[childId];
         else if (driveData?.vaccineDoneMap?.[childId]) payload.vaccineDoneMap[childId] = driveData.vaccineDoneMap[childId];
@@ -328,6 +332,8 @@ export class DataBackupComponent {
         payload.sleeps.push(...localData.sleeps.filter((s: any) => s.childId === childId));
         payload.developments.push(...localData.developments.filter((d: any) => d.childId === childId));
         payload.diapers.push(...localData.diapers.filter((d: any) => d.childId === childId));
+        payload.temperatures.push(...localData.temperatures.filter((t: any) => t.childId === childId));
+        payload.diaperChanges.push(...localData.diaperChanges.filter((dc: any) => dc.childId === childId));
         
         if (localData.vaccineDoneMap[childId]) payload.vaccineDoneMap[childId] = localData.vaccineDoneMap[childId];
       }
@@ -347,6 +353,8 @@ export class DataBackupComponent {
           if (driveData.sleeps) payload.sleeps.push(...driveData.sleeps.filter((s: any) => s.childId === childId));
           if (driveData.developments) payload.developments.push(...driveData.developments.filter((d: any) => d.childId === childId));
           if (driveData.diapers) payload.diapers.push(...driveData.diapers.filter((d: any) => d.childId === childId));
+          if (driveData.temperatures) payload.temperatures.push(...driveData.temperatures.filter((t: any) => t.childId === childId));
+          if (driveData.diaperChanges) payload.diaperChanges.push(...driveData.diaperChanges.filter((dc: any) => dc.childId === childId));
           
           if (driveData.vaccineDoneMap?.[childId]) payload.vaccineDoneMap[childId] = driveData.vaccineDoneMap[childId];
         }

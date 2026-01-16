@@ -13,6 +13,7 @@ import { TeethingService } from './services/teething.service';
 import { FeedingService } from './services/feeding.service';
 import { FormulaService } from './services/formula.service';
 import { SleepService } from './services/sleep.service';
+import { TemperatureService } from './services/temperature.service';
 import { DevelopmentService } from './services/development.service';
 import { AuthService } from './services/auth.service';
 import { PwaService } from './services/pwa.service';
@@ -61,6 +62,7 @@ export class AppComponent implements OnInit, OnDestroy {
   feedingService = inject(FeedingService);
   formulaService = inject(FormulaService);
   sleepService = inject(SleepService);
+  temperatureService = inject(TemperatureService);
   developmentService = inject(DevelopmentService);
   treatmentService = inject(TreatmentService);
   private router = inject(Router);
@@ -82,12 +84,14 @@ export class AppComponent implements OnInit, OnDestroy {
   driveActiveChildId = signal<string | null>(null);
   driveMedicines = signal<Medicine[]>([]);
   driveDiapers = signal<Diaper[]>([]);
+  driveDiaperChanges = signal<any[]>([]);
   driveFoods = signal<FoodItem[]>([]);
   driveChildDiversificare = signal<ChildDiversificare[]>([]);
   driveChildTeeth = signal<ChildTooth[]>([]);
   driveFeedings = signal<FeedingEntry[]>([]);
   driveFormulas = signal<FormulaStock[]>([]);
   driveSleeps = signal<SleepEntry[]>([]);
+  driveTemperatures = signal<any[]>([]);
   driveDevelopments = signal<ChildMilestone[]>([]);
   driveSummary = signal<{ local: any; drive: any } | null>(null);
   syncPromptDismissed = signal<boolean>(false);
@@ -105,12 +109,14 @@ export class AppComponent implements OnInit, OnDestroy {
     this.driveActiveChildId.set(detail.activeChildId || null);
     this.driveMedicines.set(detail.medicines || []);
     this.driveDiapers.set(detail.diapers || []);
+    this.driveDiaperChanges.set((detail.diaperChanges || []).map((c: any) => ({ ...c, timestamp: new Date(c.timestamp) })));
     this.driveFoods.set(detail.foods || []);
     this.driveChildDiversificare.set(detail.childDiversificare || []);
     this.driveChildTeeth.set(detail.childTeeth || []);
     this.driveFeedings.set(detail.feedings || []);
     this.driveFormulas.set(detail.formulas || []);
     this.driveSleeps.set(detail.sleeps || []);
+    this.driveTemperatures.set((detail.temperatures || []).map((t: any) => ({ ...t, date: new Date(t.date) })));
     this.driveDevelopments.set(detail.developments || []);
 
     const localHasData =
@@ -249,11 +255,13 @@ export class AppComponent implements OnInit, OnDestroy {
     const driveDiapers = driveData?.diapers ?? [];
     const driveActive = driveData?.activeChildId ?? null;
     const driveFoods = driveData?.foods ?? [];
+    const driveDiaperChanges = driveData?.diaperChanges ?? [];
     const driveChildDiversificare = driveData?.childDiversificare ?? [];
     const driveChildTeeth = driveData?.childTeeth ?? [];
     const driveFeedings = driveData?.feedings ?? [];
     const driveFormulas = driveData?.formulas ?? [];
     const driveSleeps = driveData?.sleeps ?? [];
+    const driveTemperatures = driveData?.temperatures ?? [];
     const driveDevelopments = driveData?.developments ?? [];
     const driveTreatments = driveData?.treatments ?? [];
     const driveTreatmentDoses = driveData?.treatmentDoses ?? [];
@@ -263,12 +271,14 @@ export class AppComponent implements OnInit, OnDestroy {
     const localVaccines = this.getLocalVaccines();
     const localMedicines = this.medicineService.getAll()();
     const localDiapers = this.diaperService.allDiapers();
+    const localDiaperChanges = this.diaperService.getAllDiaperChanges()();
     const localFoods = this.diversificareService.getFoods()();
     const localChildDiversificare = this.diversificareService.getChildDiversificare()();
     const localChildTeeth = this.teethingService.exportData();
     const localFeedings = this.feedingService.exportData();
     const localFormulas = this.formulaService.exportData();
     const localSleeps = this.sleepService.exportData();
+    const localTemperatures = this.temperatureService.getAllTemperatures()();
     const localDevelopments = this.developmentService.exportData();
     const localTreatments = this.treatmentService.allTreatments();
     const localTreatmentDoses = this.treatmentService.allDoses();
@@ -281,12 +291,14 @@ export class AppComponent implements OnInit, OnDestroy {
         driveVaccines,
         driveMedicines,
         driveDiapers,
+        driveDiaperChanges,
         driveFoods,
         driveChildDiversificare,
         driveChildTeeth,
         driveFormulas,
         driveFeedings,
         driveSleeps,
+        driveTemperatures,
         driveDevelopments,
         driveTreatments,
         driveTreatmentDoses,
@@ -305,12 +317,14 @@ export class AppComponent implements OnInit, OnDestroy {
         localVaccines,
         localMedicines,
         localDiapers,
+        localDiaperChanges,
         localFoods,
         localChildDiversificare,
         localChildTeeth,
         localFormulas,
         localFeedings,
         localSleeps,
+        localTemperatures,
         localDevelopments,
         localTreatments,
         localTreatmentDoses,
@@ -337,6 +351,9 @@ export class AppComponent implements OnInit, OnDestroy {
     // Merge diapers by each item's lastModified
     const mergedDiapers = this.mergeDiapersByRecency(localDiapers, driveDiapers);
 
+    // Merge diaper changes by each item's timestamp
+    const mergedDiaperChanges = this.mergeDiaperChangesByRecency(localDiaperChanges, driveDiaperChanges);
+
     // Merge foods by each item's lastModified
     const mergedFoods = this.mergeFoodsByRecency(localFoods, driveFoods);
 
@@ -355,6 +372,9 @@ export class AppComponent implements OnInit, OnDestroy {
     // Merge sleeps by each item's createdAt
     const mergedSleeps = this.mergeSleepsByRecency(localSleeps, driveSleeps);
 
+    // Merge temperatures by each item's date
+    const mergedTemperatures = this.mergeTemperaturesByRecency(localTemperatures, driveTemperatures);
+
     // Merge developments by each item's completedAt
     const mergedDevelopments = this.mergeDevelopmentsByRecency(localDevelopments, driveDevelopments);
 
@@ -368,12 +388,14 @@ export class AppComponent implements OnInit, OnDestroy {
       mergedVaccines,
       mergedMedicines,
       mergedDiapers,
+      mergedDiaperChanges,
       mergedFoods,
       mergedChildDiversificare,
       mergedChildTeeth,
       mergedFormulas,
       mergedFeedings,
       mergedSleeps,
+      mergedTemperatures,
       mergedDevelopments,
       mergedTreatments,
       mergedTreatmentDoses,
@@ -419,18 +441,20 @@ export class AppComponent implements OnInit, OnDestroy {
     return { mergedChildren, winnerByChild };
   }
 
-  private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], formulas: FormulaStock[], feedings: FeedingEntry[], sleeps: SleepEntry[], developments: ChildMilestone[], treatments: Treatment[], treatmentDoses: TreatmentDose[], activeChildId: string | null) {
+  private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], diaperChanges: any[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], formulas: FormulaStock[], feedings: FeedingEntry[], sleeps: SleepEntry[], temperatures: any[], developments: ChildMilestone[], treatments: Treatment[], treatmentDoses: TreatmentDose[], activeChildId: string | null) {
     this.storage.saveChildren(children);
     this.measurementService.setMeasurementsFromDrive(measurements);
     this.storage.saveVaccineDoneMap(vaccines);
     this.medicineService.setMedicinesFromDrive(medicines);
     this.diaperService.setDiapersFromDrive(diapers);
+    this.diaperService.setDiaperChangesFromDrive(diaperChanges);
     this.diversificareService.setFoodsFromDrive(foods);
     this.diversificareService.setChildDiversificareFromDrive(childDiversificare);
     this.teethingService.importData(childTeeth);
     this.formulaService.setFormulaFromDrive(formulas);
     this.feedingService.setFeedingsFromDrive(feedings);
     this.sleepService.setFromDrive(sleeps);
+    this.temperatureService.setTemperaturesFromDrive(temperatures);
     this.developmentService.importData(developments);
     this.treatmentService.setTreatmentsFromDrive(treatments);
     this.treatmentService.setDosesFromDrive(treatmentDoses);
@@ -698,6 +722,42 @@ export class AppComponent implements OnInit, OnDestroy {
       const newTs = new Date(dev.completedAt || dev.createdAt || 0).getTime();
       if (newTs > existingTs) {
         byId.set(dev.id, dev);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeTemperaturesByRecency(localTemperatures: any[], driveTemperatures: any[]): any[] {
+    const byId = new Map<string, any>();
+    const all = [...localTemperatures, ...driveTemperatures];
+    all.forEach(temp => {
+      const existing = byId.get(temp.id);
+      if (!existing) {
+        byId.set(temp.id, temp);
+        return;
+      }
+      const existingTs = new Date(existing.date || 0).getTime();
+      const newTs = new Date(temp.date || 0).getTime();
+      if (newTs > existingTs) {
+        byId.set(temp.id, temp);
+      }
+    });
+    return Array.from(byId.values());
+  }
+
+  private mergeDiaperChangesByRecency(localChanges: any[], driveChanges: any[]): any[] {
+    const byId = new Map<string, any>();
+    const all = [...localChanges, ...driveChanges];
+    all.forEach(change => {
+      const existing = byId.get(change.id);
+      if (!existing) {
+        byId.set(change.id, change);
+        return;
+      }
+      const existingTs = new Date(existing.timestamp || 0).getTime();
+      const newTs = new Date(change.timestamp || 0).getTime();
+      if (newTs > existingTs) {
+        byId.set(change.id, change);
       }
     });
     return Array.from(byId.values());
