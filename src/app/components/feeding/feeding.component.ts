@@ -525,8 +525,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     this.editingId.set(feed.id);
     
     // Populate form with existing data
-    const date = new Date(feed.timestamp);
-    const timestamp = this.dateToLocalIsoMinute(date);
+    const timestamp = this.dateToLocalIsoMinute(feed.timestamp);
     
     if (feed.type === 'breastmilk') {
       this.form.set({
@@ -627,11 +626,17 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   /**
-   * Converts a Date object to YYYY-MM-DDTHH:mm string in local time.
+   * Converts a Date object or ISO string to YYYY-MM-DDTHH:mm string in local time.
+   * If input is already a Date, extracts values directly to avoid timezone conversion.
    */
-  private dateToLocalIsoMinute(date: Date): string {
-    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-    return local.toISOString().slice(0, 16);
+  private dateToLocalIsoMinute(date: Date | string): string {
+    const d = typeof date === 'string' ? new Date(date) : date;
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    const hours = String(d.getHours()).padStart(2, '0');
+    const minutes = String(d.getMinutes()).padStart(2, '0');
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
   }
 
   addFeeding() {
