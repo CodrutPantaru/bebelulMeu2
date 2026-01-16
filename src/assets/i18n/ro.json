@@ -47,7 +47,10 @@
     "day": "zi",
     "new": "Nou",
     "currency": "lei",
-    "errorOccurred": "A apărut o eroare."
+    "errorOccurred": "A apărut o eroare.",
+    "dateTime": "Dată & Oră",
+    "notes": "Note",
+    "continue": "Continuă"
   },
   "errors": {
     "waitForDriveData": "Așteaptă să se încarce datele din Drive."
@@ -744,6 +747,7 @@
     "deleteTreatment": "Ștergi tratamentul?",
     "deleteMessage": "Această acțiune va șterge tratamentul și tot istoricul de doze.",
     "addTreatment": "Adaugă tratament",
+    "dose": "Doză",
     "condition": "Afecțiune",
     "medicine": "Medicament",
     "dosesRemaining": "Doze rămase",
@@ -991,7 +995,11 @@
       "prepared": "Preparat",
       "consumed": "Băut"
     },
-    "deleteConfirmMessage": "Sigur doriți să ștergeți această alimentație?"
+    "deleteConfirmMessage": "Sigur doriți să ștergeți această alimentație?",
+    "modal": {
+      "addTitle": "Adaugă alimentație",
+      "editTitle": "Editează alimentație"
+    }
   },
   "teething": {
     "title": "Dentiție",
@@ -1838,12 +1846,14 @@
     "birthDate": "Data nașterii",
     "exampleNameAndrei": "Ex: Andrei",
     "administerDose": "Administrare doză",
+    "administer": "Administrare",
     "condition": "Motivul administrării",
-    "consumeFromStock": "Scade din stocul farmaciei",
+    "consumeFromStock": "Scade din stocul de medicamente",
     "doseWillBeRecorded": "Doza va fi salvată în istoric.",
     "stockAutoUpdated": "Stocul va fi actualizat automat.",
     "stockWontChange": "Stocul va rămâne neschimbat.",
     "withoutStockConsumption": "Fără scădere din stoc",
+    "stockNote": "Dacă e deselectat, doza va fi salvată fără a afecta stocul disponibil.",
     "options": "OPȚIUNI",
     "confirmDelete": "CONFIRMĂ ȘTERGEREA",
     "deleteChildConfirm": "Dorești să ștergi profilul definitiv?",

@@ -47,7 +47,10 @@
     "day": "giorno",
     "new": "Nuovo",
     "currency": "€",
-    "errorOccurred": "Si è verificato un errore."
+    "errorOccurred": "Si è verificato un errore.",
+    "dateTime": "Data e Ora",
+    "notes": "Note",
+    "continue": "Continua"
   },
   "errors": {
     "waitForDriveData": "Attendere il caricamento dei dati da Drive."
@@ -744,6 +747,7 @@
     "deleteTreatment": "Elimina trattamento?",
     "deleteMessage": "Questa azione eliminerà il trattamento e tutta la cronologia delle dosi.",
     "addTreatment": "Aggiungi trattamento",
+    "dose": "Dose",
     "condition": "Patologia/Sintomo",
     "medicine": "Medicinale",
     "dosesRemaining": "Dosi rimaste",
@@ -991,7 +995,11 @@
       "prepared": "Preparato",
       "consumed": "Bevuto"
     },
-    "deleteConfirmMessage": "Sicuro di voler eliminare questo pasto?"
+    "deleteConfirmMessage": "Sicuro di voler eliminare questo pasto?",
+    "modal": {
+      "addTitle": "Aggiungi pasto",
+      "editTitle": "Modifica pasto"
+    }
   },
   "teething": {
     "title": "Dentizione",
@@ -1838,12 +1846,14 @@
     "birthDate": "Data di nascita",
     "exampleNameAndrei": "Es: Andrea",
     "administerDose": "Somministrazione dose",
+    "administer": "Somministra",
     "condition": "Motivo somministrazione",
-    "consumeFromStock": "Scala dalle scorte farmacia",
+    "consumeFromStock": "Scala dalle scorte medicinali",
     "doseWillBeRecorded": "Dose salvata in cronologia.",
     "stockAutoUpdated": "Scorte aggiornate automaticamente.",
     "stockWontChange": "Le scorte non cambieranno.",
     "withoutStockConsumption": "Senza scarico scorte",
+    "stockNote": "Se deselezionato, il dosaggio verrà salvato senza influenzare le scorte disponibili.",
     "options": "OPZIONI",
     "confirmDelete": "CONFERMA ELIMINAZIONE",
     "deleteChildConfirm": "Vuoi eliminare il profilo definitivamente?",

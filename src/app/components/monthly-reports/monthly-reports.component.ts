@@ -358,10 +358,6 @@ ${summary.monthName} ${summary.year}
         <div class="stat-label">${t('monthlyReports.pdf.dirty')}</div>
         <div class="stat-value">${summary.diapers.poopDiapers}</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-label">${t('monthlyReports.pdf.cost')}</div>
-        <div class="stat-value">${summary.diapers.totalCost} RON</div>
-      </div>
     </div>
   </div>
 

@@ -47,7 +47,10 @@
     "day": "day",
     "new": "New",
     "currency": "USD",
-    "errorOccurred": "An error occurred."
+    "errorOccurred": "An error occurred.",
+    "dateTime": "Date & Time",
+    "notes": "Notes",
+    "continue": "Continue"
   },
   "errors": {
     "waitForDriveData": "Please wait for Drive data to load."
@@ -744,6 +747,7 @@
     "deleteTreatment": "Delete treatment?",
     "deleteMessage": "This action will delete the treatment and all dose history.",
     "addTreatment": "Add treatment",
+    "dose": "Dose",
     "condition": "Condition",
     "medicine": "Medicine",
     "dosesRemaining": "Doses left",
@@ -991,7 +995,11 @@
       "prepared": "Prepared",
       "consumed": "Drunk"
     },
-    "deleteConfirmMessage": "Are you sure you want to delete this feeding?"
+    "deleteConfirmMessage": "Are you sure you want to delete this feeding?",
+    "modal": {
+      "addTitle": "Add feeding",
+      "editTitle": "Edit feeding"
+    }
   },
   "teething": {
     "title": "Teething",
@@ -1838,12 +1846,14 @@
     "birthDate": "Birth date",
     "exampleNameAndrei": "Ex: Andrew",
     "administerDose": "Administer dose",
+    "administer": "Administer",
     "condition": "Reason for administration",
-    "consumeFromStock": "Subtract from pharmacy stock",
+    "consumeFromStock": "Subtract from medicine stock",
     "doseWillBeRecorded": "Dose will be saved in history.",
     "stockAutoUpdated": "Stock will be automatically updated.",
     "stockWontChange": "Stock will remain unchanged.",
     "withoutStockConsumption": "Without stock subtraction",
+    "stockNote": "If unchecked, the dose will be saved without affecting available stock.",
     "options": "OPTIONS",
     "confirmDelete": "CONFIRM DELETION",
     "deleteChildConfirm": "Do you want to permanently delete the profile?",
