@@ -55,14 +55,17 @@
           <h3 class="text-lg font-black text-slate-800 mb-1">{{ 'sleeping.graphDaily' | translate }} {{ chartPeriod() === 'weekly' ? ('sleeping.graphWeekly' | translate) : chartPeriod() === 'monthly' ? ('sleeping.graphMonthly' | translate) : chartPeriod() === 'yearly' ? ('sleeping.graphYearly' | translate) : '' }}</h3>
           <p class="text-sm text-slate-500">{{ 'sleeping.totalSleep' | translate }} {{ chartPeriod() === 'daily' ? ('sleeping.perDay' | translate) : chartPeriod() === 'weekly' ? ('sleeping.perWeek' | translate) : chartPeriod() === 'monthly' ? ('sleeping.perMonth' | translate) : ('sleeping.perYear' | translate) }}</p>
         </div>
-        <button (click)="toggleFullScreenChart()" class="px-2 py-2 md:px-4 md:py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
-          <span class="hidden md:inline">🖥️ {{ 'sleeping.fullscreen' | translate }}</span>
-          <span class="md:hidden">🖥️</span>
-        </button>
+        @if (auth.hasProAccess()) {
+          <button (click)="toggleFullScreenChart()" class="px-2 py-2 md:px-4 md:py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
+            <span class="hidden md:inline">🖥️ {{ 'sleeping.fullscreen' | translate }}</span>
+            <span class="md:hidden">🖥️</span>
+          </button>
+        }
       </div>
 
-      <!-- Period Selector -->
-      <div class="flex gap-2 mb-4">        <button (click)="setChartPeriod('daily')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'daily' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
+      @if (auth.hasProAccess()) {
+        <!-- Period Selector -->
+        <div class="flex gap-2 mb-4">        <button (click)="setChartPeriod('daily')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'daily' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
           📅 {{ 'sleeping.daily' | translate }}
         </button>        <button (click)="setChartPeriod('weekly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'weekly' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
           📊 {{ 'sleeping.weekly' | translate }}
@@ -75,25 +78,39 @@
         </button>
       </div>
 
-      <!-- Period Navigation -->
-      <div class="flex items-center justify-between gap-2 md:gap-3 mb-4 bg-slate-50 rounded-xl p-2 md:p-3">
-        <button (click)="navigatePeriod('prev')" [disabled]="chartOffset() >= maxOffset()" [class]="'px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm ' + (chartOffset() >= maxOffset() ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-white hover:bg-slate-100 text-slate-700')">
-          ←
-        </button>
-        <span class="text-xs md:text-sm font-bold text-slate-700 text-center flex-1">{{ getCurrentPeriodLabel() }}</span>
-        <button (click)="navigatePeriod('next')" class="px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm bg-white hover:bg-slate-100 text-slate-700">
-          →
-        </button>
-      </div>
+        <!-- Period Navigation -->
+        <div class="flex items-center justify-between gap-2 md:gap-3 mb-4 bg-slate-50 rounded-xl p-2 md:p-3">
+          <button (click)="navigatePeriod('prev')" [disabled]="chartOffset() >= maxOffset()" [class]="'px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm ' + (chartOffset() >= maxOffset() ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-white hover:bg-slate-100 text-slate-700')">
+            ←
+          </button>
+          <span class="text-xs md:text-sm font-bold text-slate-700 text-center flex-1">{{ getCurrentPeriodLabel() }}</span>
+          <button (click)="navigatePeriod('next')" class="px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm bg-white hover:bg-slate-100 text-slate-700">
+            →
+          </button>
+        </div>
 
-      <div class="relative h-[28rem] md:h-80 w-full max-w-full" *ngIf="weeklySummary().length > 0">
-        <canvas baseChart
-          class="max-w-full"
-          type="bar"
-          [data]="{ labels: chartLabels(), datasets: chartDatasets() }"
-          [options]="chartOptions">
-        </canvas>
-      </div>
+        <div class="relative h-[28rem] md:h-80 w-full max-w-full" *ngIf="weeklySummary().length > 0">
+          <canvas baseChart
+            class="max-w-full"
+            type="bar"
+            [data]="{ labels: chartLabels(), datasets: chartDatasets() }"
+            [options]="chartOptions">
+          </canvas>
+        </div>
+      } @else {
+        <div class="rounded-2xl bg-white/90 border border-slate-200 shadow-md p-5 md:p-6 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl font-bold">PRO</div>
+            <div>
+              <p class="text-base font-black text-slate-900">{{ 'sleeping.chartsProOnlyTitle' | translate }}</p>
+              <p class="text-sm text-slate-600">{{ 'sleeping.chartsProOnlyDescription' | translate }}</p>
+            </div>
+          </div>
+          <button (click)="goToUpgrade()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold shadow-lg hover:shadow-xl active:scale-95 transition">
+            {{ 'common.upgradeToPro' | translate }}
+          </button>
+        </div>
+      }
     </section>
 
     <!-- Recent Sleep Entries -->

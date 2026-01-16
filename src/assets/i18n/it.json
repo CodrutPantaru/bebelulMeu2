@@ -70,7 +70,8 @@
     "tooYoung_male": "Troppo piccolo",
     "tooYoung_female": "Troppo piccola",
     "years": "anni",
-    "months": "mesi"
+    "months": "mesi",
+    "upgradeToPro": "Passa a PRO"
   },
   "errors": {
     "waitForDriveData": "Attendere il caricamento dei dati da Drive."
@@ -255,6 +256,8 @@
       "expand": "🔍 Ingrandisci",
       "fullTitle": "Grafico Pannolini - {{period}}"
     },
+    "chartsProOnlyTitle": "I grafici dei pannolini sono solo PRO",
+    "chartsProOnlyDescription": "Aggiungi i cambi pannolino gratis. Sblocca trend e statistiche con PRO.",
     "history": {
       "title": "📜 Ultimi 20 cambi",
       "emptyTitle": "Nessun cambio registrato",
@@ -604,6 +607,8 @@
     "existingMeasurementMessage": "Hai già una misurazione di {{type}} per il giorno {{date}}. Puoi modificarla o scegliere un'altra data.",
     "chartValue": "Valore",
     "chartValueUnit": "Valore ({{unit}})",
+    "chartsProOnlyTitle": "I grafici sono solo PRO",
+    "chartsProOnlyDescription": "Aggiungi e consulta le misurazioni gratis. Sblocca i trend con i percentili OMS in PRO.",
     "whoOrg": {
       "p97": "P97 (OMS)",
       "p50": "P50 (OMS)",
@@ -912,6 +917,8 @@
     "yearly": "Annuale",
     "recentEntries": "Registrazioni recenti",
     "recentHistory": "Cronologia recente",
+    "chartsProOnlyTitle": "I grafici del sonno sono solo PRO",
+    "chartsProOnlyDescription": "Traccia il sonno gratis. Sblocca trend e riepiloghi con PRO.",
     "noSleepRecords": "Nessun dato sul sonno",
     "addFirstEntry": "Clicca sul pulsante + per aggiungere la prima registrazione",
     "confirmDelete": "Conferma eliminazione",

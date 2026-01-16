@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
+import { AuthService } from '../../services/auth.service';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, LineController, BarController } from 'chart.js';
 import { StorageService } from '../../services/storage.service';
 import { DiaperService, DiaperChange } from '../../services/diaper.service';
@@ -45,6 +46,7 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
   private diaperService = inject(DiaperService);
   private router = inject(Router);
   private translate = inject(TranslateService);
+  auth = inject(AuthService);
   private langSub?: Subscription;
   protected readonly Math = Math;
 
@@ -376,6 +378,15 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
   closeDeleteConfirm(): void {
     this.showDeleteConfirm.set(false);
     this.deleteChangeId.set(null);
+  }
+
+  goToUpgrade(): void {
+    const current = this.router.url || '/diaper-history';
+    if (!this.auth.user()) {
+      this.router.navigate(['/login'], { queryParams: { from: current } });
+      return;
+    }
+    this.router.navigate(['/upgrade'], { queryParams: { from: current } });
   }
 
   // Get available diapers for active child

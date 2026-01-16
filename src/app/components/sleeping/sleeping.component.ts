@@ -12,6 +12,7 @@ import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { HistoryListComponent } from '../shared/history-list/history-list.component';
 import { BaseChartDirective } from 'ng2-charts';
+import { AuthService } from '../../services/auth.service';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, BarElement, Title, Tooltip, Legend, BarController } from 'chart.js';
 
 Chart.register(CategoryScale, LinearScale, PointElement, BarElement, Title, Tooltip, Legend, BarController);
@@ -31,6 +32,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   private router = inject(Router);
   modal = inject(ModalService);
   private translate = inject(TranslateService);
+  auth = inject(AuthService);
 
   activeChild = computed(() => this.storage.getActiveChild());
   sleepEntries = computed(() => {
@@ -625,6 +627,15 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.resizeTimeout) {
       clearTimeout(this.resizeTimeout);
     }
+  }
+
+  goToUpgrade(): void {
+    const current = this.router.url || '/sleeping';
+    if (!this.auth.user()) {
+      this.router.navigate(['/login'], { queryParams: { from: current } });
+      return;
+    }
+    this.router.navigate(['/upgrade'], { queryParams: { from: current } });
   }
 
   private updateChart(): void {

@@ -10,6 +10,7 @@ import { ModalService } from '../../services/modal.service';
 import { WHODataService, WHODataType } from '../../services/who-data.service';
 import { WHOPercentileService } from '../../services/who-percentile.service';
 import { Measurement, MEASUREMENT_CATEGORIES } from '../../models/measurement.model';
+import { AuthService } from '../../services/auth.service';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
 import { Header } from '../header/header';
@@ -41,6 +42,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   private router = inject(Router);
   private translate = inject(TranslateService);
   private toastService = inject(ToastService);
+  auth = inject(AuthService);
 
   Math=Math;
 
@@ -887,6 +889,15 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.resizeTimeout) {
       clearTimeout(this.resizeTimeout);
     }
+  }
+
+  goToUpgrade(): void {
+    const current = this.router.url || '/measurements';
+    if (!this.auth.user()) {
+      this.router.navigate(['/login'], { queryParams: { from: current } });
+      return;
+    }
+    this.router.navigate(['/upgrade'], { queryParams: { from: current } });
   }
 
   private updateChart(): void {

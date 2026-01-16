@@ -44,52 +44,68 @@
   </nav>
 
   <main class="px-6">
-    <!-- Chart via shared component -->
+    <!-- Chart via shared component (PRO only) -->
     <div class="mb-8">
-      <app-chart-view
-        [title]="'measurements.chartTitle' | translate"
-        [subtitle]="('measurements.chartSubtitle' | translate) + ' ' + getCategoryLabel(formData().type) + ' ' + ('measurements.withWhoLines' | translate)"
-        chartType="line"
-        [chartData]="chartViewData()"
-        [chartOptions]="chartOptions()"
-        [periods]="measurementPeriods"
-        [currentPeriod]="chartPeriod()"
-        [currentOffset]="chartOffset()"
-        [maxOffset]="maxOffset()"
-        [minOffset]="minOffset()"
-        [periodLabel]="chartPeriodLabel()"
-        [showNavigation]="true"
-        accentColor="blue"
-        (periodChange)="setChartPeriod($event)"
-        (navigate)="navigatePeriod($event)"
-        (fullScreenToggle)="toggleFullScreenChart()"
-      ></app-chart-view>
+      @if (auth.hasProAccess()) {
+        <app-chart-view
+          [title]="'measurements.chartTitle' | translate"
+          [subtitle]="('measurements.chartSubtitle' | translate) + ' ' + getCategoryLabel(formData().type) + ' ' + ('measurements.withWhoLines' | translate)"
+          chartType="line"
+          [chartData]="chartViewData()"
+          [chartOptions]="chartOptions()"
+          [periods]="measurementPeriods"
+          [currentPeriod]="chartPeriod()"
+          [currentOffset]="chartOffset()"
+          [maxOffset]="maxOffset()"
+          [minOffset]="minOffset()"
+          [periodLabel]="chartPeriodLabel()"
+          [showNavigation]="true"
+          [showFullscreen]="auth.hasProAccess()"
+          accentColor="blue"
+          (periodChange)="setChartPeriod($event)"
+          (navigate)="navigatePeriod($event)"
+          (fullScreenToggle)="toggleFullScreenChart()"
+        ></app-chart-view>
 
-      <div class="mt-4 flex flex-wrap gap-2 md:gap-3 text-[10px] md:text-xs text-slate-600">
-        <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl bg-red-50">
-          <span class="w-4 md:w-6 border-t-2 border-dashed border-red-400"></span>
-          <span class="whitespace-nowrap">{{ 'measurements.whoOrg.p97' | translate }}</span>
-        </span>
-        <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl bg-slate-50">
-          <span class="w-4 md:w-6 border-t-2 border-dashed border-slate-400"></span>
-          <span class="whitespace-nowrap">{{ 'measurements.whoOrg.p50' | translate }}</span>
-        </span>
-        <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl bg-blue-50">
-          <span class="w-4 md:w-6 border-t-2 border-dashed border-blue-400"></span>
-          <span class="whitespace-nowrap">{{ 'measurements.whoOrg.p3' | translate }}</span>
-        </span>
-        @if (hasMeasurementsForSelected()) {
+        <div class="mt-4 flex flex-wrap gap-2 md:gap-3 text-[10px] md:text-xs text-slate-600">
+          <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl bg-red-50">
+            <span class="w-4 md:w-6 border-t-2 border-dashed border-red-400"></span>
+            <span class="whitespace-nowrap">{{ 'measurements.whoOrg.p97' | translate }}</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl bg-slate-50">
+            <span class="w-4 md:w-6 border-t-2 border-dashed border-slate-400"></span>
+            <span class="whitespace-nowrap">{{ 'measurements.whoOrg.p50' | translate }}</span>
+          </span>
           <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl bg-blue-50">
-            <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-blue-500"></span>
-            <span class="whitespace-nowrap">{{ 'measurements.childData' | translate }}</span>
+            <span class="w-4 md:w-6 border-t-2 border-dashed border-blue-400"></span>
+            <span class="whitespace-nowrap">{{ 'measurements.whoOrg.p3' | translate }}</span>
           </span>
-        } @else {
-          <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl bg-slate-50 text-slate-500">
-            <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-slate-300"></span>
-            <span class="whitespace-nowrap text-[9px] md:text-xs">{{ 'measurements.noMeasurements' | translate }}</span>
-          </span>
-        }
-      </div>
+          @if (hasMeasurementsForSelected()) {
+            <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl bg-blue-50">
+              <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-blue-500"></span>
+              <span class="whitespace-nowrap">{{ 'measurements.childData' | translate }}</span>
+            </span>
+          } @else {
+            <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl bg-slate-50 text-slate-500">
+              <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-slate-300"></span>
+              <span class="whitespace-nowrap text-[9px] md:text-xs">{{ 'measurements.noMeasurements' | translate }}</span>
+            </span>
+          }
+        </div>
+      } @else {
+        <div class="rounded-2xl bg-white/90 border border-slate-200 shadow-md p-5 md:p-6 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl font-bold">PRO</div>
+            <div>
+              <p class="text-base font-black text-slate-900">{{ 'measurements.chartsProOnlyTitle' | translate }}</p>
+              <p class="text-sm text-slate-600">{{ 'measurements.chartsProOnlyDescription' | translate }}</p>
+            </div>
+          </div>
+          <button (click)="goToUpgrade()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold shadow-lg hover:shadow-xl active:scale-95 transition">
+            {{ 'common.upgradeToPro' | translate }}
+          </button>
+        </div>
+      }
     </div>
 
     <!-- Modal -->

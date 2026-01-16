@@ -45,7 +45,7 @@ export const routes: Routes = [
   { path: 'monthly-reports', component: MonthlyReportsComponent, canActivate: [authGuard, proGuard] }, // Pro - Monthly reports with WHO percentiles
   { path: 'diaper-history', component: DiaperHistoryComponent }, // Free - Diaper change history with charts
   { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline
-  { path: 'measurements', component: MeasurementsComponent, canActivate: [authGuard, proGuard] }, // Pro
+  { path: 'measurements', component: MeasurementsComponent }, // Free/guest; charts remain PRO
   { path: 'meds', component: MedsComponent }, // Free - medicine cabinet
   { path: 'diapers', component: DiapersComponent }, // Free - global diapers inventory
   { path: 'diversificare', component: DiversificareComponent, canActivate: [authGuard, proGuard] }, // Pro

@@ -70,7 +70,8 @@
     "tooYoung_male": "Prea mic",
     "tooYoung_female": "Prea mică",
     "years": "ani",
-    "months": "luni"
+    "months": "luni",
+    "upgradeToPro": "Treci la PRO"
   },
   "errors": {
     "waitForDriveData": "Așteaptă să se încarce datele din Drive."
@@ -255,6 +256,8 @@
       "expand": "🔍 Mărește",
       "fullTitle": "Grafic Scutece - {{period}}"
     },
+    "chartsProOnlyTitle": "Graficele pentru scutece sunt disponibile în PRO",
+    "chartsProOnlyDescription": "Adaugă schimbările de scutec gratuit. Deblochează trendurile și statisticile cu PRO.",
     "history": {
       "title": "📜 Ultimele 20 de schimburi",
       "emptyTitle": "Nicio schimbare înregistrată",
@@ -604,6 +607,8 @@
     "existingMeasurementMessage": "Ai deja o măsurare de {{type}} pentru ziua de {{date}}. Poți edita măsurarea existentă sau alege o altă dată.",
     "chartValue": "Valoare",
     "chartValueUnit": "Valoare ({{unit}})",
+    "chartsProOnlyTitle": "Graficul este disponibil în PRO",
+    "chartsProOnlyDescription": "Adaugă și vezi măsurători gratuit. Deblochează trendurile cu percentilele OMS în PRO.",
     "whoOrg": {
       "p97": "P97 (OMS)",
       "p50": "P50 (OMS)",
@@ -912,6 +917,8 @@
     "yearly": "Anual",
     "recentEntries": "Înregistrări recente",
     "recentHistory": "Istoric recent",
+    "chartsProOnlyTitle": "Graficele de somn sunt disponibile în PRO",
+    "chartsProOnlyDescription": "Înregistrează somnul gratuit. Deblochează trendurile și sumarul cu PRO.",
     "noSleepRecords": "Nicio înregistrare de somn",
     "addFirstEntry": "Apasă pe butonul + pentru a adăuga prima înregistrare",
     "confirmDelete": "Confirmare ștergere",

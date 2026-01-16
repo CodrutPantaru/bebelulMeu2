@@ -53,6 +53,7 @@ export class ChartViewComponent implements AfterViewInit, OnDestroy {
   @Input() minOffset: number = 0;
   @Input() periodLabel: string = '';
   @Input() showNavigation: boolean = true;
+  @Input() showFullscreen: boolean = true;
   @Input() accentColor: 'blue' | 'emerald' | 'slate' = 'blue';
 
   @Output() periodChange = new EventEmitter<ChartPeriodType>();

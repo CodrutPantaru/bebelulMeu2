@@ -70,7 +70,8 @@
     "tooYoung_male": "Too young",
     "tooYoung_female": "Too young",
     "years": "years",
-    "months": "months"
+    "months": "months",
+    "upgradeToPro": "Upgrade to PRO"
   },
   "errors": {
     "waitForDriveData": "Please wait for Drive data to load."
@@ -255,6 +256,8 @@
       "expand": "🔍 Expand",
       "fullTitle": "Diaper Chart - {{period}}"
     },
+    "chartsProOnlyTitle": "Diaper charts are PRO only",
+    "chartsProOnlyDescription": "Add diaper changes for free. Unlock trends and statistics with PRO.",
     "history": {
       "title": "📜 Last 20 changes",
       "emptyTitle": "No changes recorded",
@@ -604,6 +607,8 @@
     "existingMeasurementMessage": "You already have a {{type}} measurement for {{date}}. You can edit the existing one or choose a different date.",
     "chartValue": "Value",
     "chartValueUnit": "Value ({{unit}})",
+    "chartsProOnlyTitle": "Charts are PRO only",
+    "chartsProOnlyDescription": "Add and view measurements for free. Unlock trends with WHO percentiles in PRO.",
     "whoOrg": {
       "p97": "P97 (WHO)",
       "p50": "P50 (WHO)",
@@ -912,6 +917,8 @@
     "yearly": "Yearly",
     "recentEntries": "Recent entries",
     "recentHistory": "Recent history",
+    "chartsProOnlyTitle": "Sleep charts are PRO only",
+    "chartsProOnlyDescription": "Track sleep sessions for free. Unlock trends and summaries with PRO.",
     "noSleepRecords": "No sleep records",
     "addFirstEntry": "Tap the + button to add the first entry",
     "confirmDelete": "Confirm deletion",
