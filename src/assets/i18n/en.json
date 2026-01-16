@@ -649,7 +649,15 @@
     "statusNormalLow": "Normal (slightly low)",
     "statusNormal": "Normal",
     "statusElevated": "Slightly Elevated",
-    "statusFever": "Fever"
+    "statusFever": "Fever",
+    "chart": {
+      "title": "Recent trend",
+      "temperature": "Temperature",
+      "normal": "Normal (37°C)",
+      "fever": "Fever (38°C)",
+      "yAxisLabel": "Temperature (°C)",
+      "all": "All"
+    }
   },
   "monthlyReports": {
     "title": "Monthly Reports",

@@ -2,6 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal, computed, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { BaseChartDirective } from 'ng2-charts';
+import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
 import { Header } from '../header/header';
 import { HistoryListComponent, HistoryListConfig } from '../shared/history-list/history-list.component';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -18,7 +20,7 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
 @Component({
   selector: 'app-temperature',
   standalone: true,
-  imports: [CommonModule, FormsModule, Header, TranslatePipe, HistoryListComponent, PageFooterComponent, ModalLayoutComponent],
+  imports: [CommonModule, FormsModule, Header, TranslatePipe, HistoryListComponent, PageFooterComponent, ModalLayoutComponent, BaseChartDirective],
   templateUrl: './temperature.component.html',
   styleUrls: ['./temperature.component.css']
 })
@@ -75,6 +77,115 @@ export class TemperatureComponent implements OnInit, OnDestroy {
     emptyMessage: 'temperature.noRecords',
     emptySubtitle: 'temperature.addFirst'
   };
+
+  // Chart range selector
+  chartRange = signal<number>(7);
+  chartRangeOptions = [7, 14, 30, 0]; // 0 = all
+
+  // Chart data
+  chartData = computed(() => {
+    const temps = this.temperatures();
+    const range = this.chartRange();
+    const slice = range === 0 ? temps : temps.slice(0, range);
+    return slice.reverse().map(t => t.value);
+  });
+
+  chartLabels = computed(() => {
+    const temps = this.temperatures();
+    const range = this.chartRange();
+    const slice = range === 0 ? temps : temps.slice(0, range);
+    return slice.reverse().map(t => {
+      const date = new Date(t.date);
+      const dateStr = date.toLocaleDateString(this.translate.currentLang || 'ro', { 
+        month: 'short', 
+        day: 'numeric' 
+      });
+      const timeStr = date.toLocaleTimeString(this.translate.currentLang || 'ro', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      return `${dateStr} ${timeStr}`;
+    });
+  });
+
+  chartDatasets = computed(() => [
+    {
+      data: this.chartData(),
+      label: this.translate.instant('temperature.chart.temperature'),
+      borderColor: 'rgb(239, 68, 68)',
+      backgroundColor: 'rgba(239, 68, 68, 0.1)',
+      tension: 0.4,
+      fill: true
+    },
+    {
+      data: new Array(this.chartData().length).fill(37),
+      label: this.translate.instant('temperature.chart.normal'),
+      borderColor: 'rgb(16, 185, 129)',
+      borderDash: [5, 5],
+      pointRadius: 0,
+      tension: 0
+    },
+    {
+      data: new Array(this.chartData().length).fill(38),
+      label: this.translate.instant('temperature.chart.fever'),
+      borderColor: 'rgb(251, 146, 60)',
+      borderDash: [5, 5],
+      pointRadius: 0,
+      tension: 0
+    }
+  ]);
+
+  chartOptions: ChartOptions<'line'> = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: true,
+        position: 'bottom'
+      },
+      tooltip: {
+        callbacks: {
+          label: (context) => {
+            const value = context.parsed.y?.toFixed(1) ?? '0';
+            return `${context.dataset.label}: ${value}°C`;
+          }
+        }
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: false,
+        min: 35,
+        max: 42,
+        ticks: {
+          callback: (value) => `${value}°C`
+        },
+        title: {
+          display: true,
+          text: this.translate.instant('temperature.chart.yAxisLabel')
+        }
+      },
+      x: {
+        title: {
+          display: false
+        }
+      }
+    }
+  };
+
+  constructor() {
+    // Register Chart.js components
+    Chart.register(
+      CategoryScale,
+      LinearScale,
+      PointElement,
+      LineElement,
+      Title,
+      Tooltip,
+      Legend,
+      LineController
+    );
+  }
 
   ngOnInit(): void {
     setTimeout(() => window.scrollTo(0, 0), 500);
@@ -326,5 +437,14 @@ export class TemperatureComponent implements OnInit, OnDestroy {
     this.selectedDate.set(new Date().toISOString().split('T')[0]);
     this.selectedTime.set(new Date().toTimeString().slice(0, 5));
     this.notes.set('');
+  }
+
+  setChartRange(range: number): void {
+    this.chartRange.set(range);
+  }
+
+  getChartRangeLabel(range: number): string {
+    if (range === 0) return this.translate.instant('temperature.chart.all');
+    return `${range}`;
   }
 }

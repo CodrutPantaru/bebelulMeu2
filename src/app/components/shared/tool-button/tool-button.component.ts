@@ -129,6 +129,7 @@ export class ToolButtonComponent {
                      this.config.id === 'sleep' ? '0 0 64 64' :
                      this.config.id === 'feeding' ? '0 0 64 64' :
                      this.config.id === 'teething' ? '0 0 24 24' :
+                     this.config.id === 'temperature' ? '8 4758 12 20' :
                      this.config.id === 'diversificare' || this.config.id === 'vaccines' ? '0 0 512 512' :
                      this.config.id === 'treatments' ? '0 0 50.596 49.994' :
                      '0 0 256 256';

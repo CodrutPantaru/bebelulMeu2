@@ -649,7 +649,15 @@
     "statusNormalLow": "Normal (ușor scăzută)",
     "statusNormal": "Normal",
     "statusElevated": "Ușor Crescută",
-    "statusFever": "Febră"
+    "statusFever": "Febră",
+    "chart": {
+      "title": "Evoluție recentă",
+      "temperature": "Temperatură",
+      "normal": "Normal (37°C)",
+      "fever": "Febră (38°C)",
+      "yAxisLabel": "Temperatură (°C)",
+      "all": "Toate"
+    }
   },
   "monthlyReports": {
     "title": "Rapoarte Lunare",

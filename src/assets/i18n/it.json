@@ -649,7 +649,15 @@
     "statusNormalLow": "Normale (leggermente bassa)",
     "statusNormal": "Normale",
     "statusElevated": "Leggermente Elevata",
-    "statusFever": "Febbre"
+    "statusFever": "Febbre",
+    "chart": {
+      "title": "Tendenza recente",
+      "temperature": "Temperatura",
+      "normal": "Normale (37°C)",
+      "fever": "Febbre (38°C)",
+      "yAxisLabel": "Temperatura (°C)",
+      "all": "Tutte"
+    }
   },
   "monthlyReports": {
     "title": "Rapporti Mensili",
