@@ -627,9 +627,19 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   /**
    * Converts a Date object or ISO string to YYYY-MM-DDTHH:mm string in local time.
-   * If input is already a Date, extracts values directly to avoid timezone conversion.
+   * Parses ISO string manually to avoid timezone conversion issues on mobile.
    */
   private dateToLocalIsoMinute(date: Date | string): string {
+    if (typeof date === 'string') {
+      // Parse ISO string manually without timezone conversion
+      // Format: "2026-01-16T14:30:00.000Z" or "2026-01-16T14:30"
+      const match = date.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+      if (match) {
+        return `${match[1]}-${match[2]}-${match[3]}T${match[4]}:${match[5]}`;
+      }
+    }
+    
+    // Fallback for Date objects
     const d = typeof date === 'string' ? new Date(date) : date;
     const year = d.getFullYear();
     const month = String(d.getMonth() + 1).padStart(2, '0');
