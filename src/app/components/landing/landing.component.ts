@@ -420,15 +420,15 @@ export class LandingComponent implements OnInit, OnDestroy {
     const past = new Date(timestamp);
     const diffMs = nowTime.getTime() - past.getTime();
     
+    // If the feeding is in the future or less than 1 minute ago, show "now"
+    if (diffMs < 60000) {
+      return 'now';
+    }
+    
     const totalSeconds = Math.floor(diffMs / 1000);
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
-
-    // Return "now" when hours and minutes are both 0 (less than 1 minute)
-    if (hours === 0 && minutes === 0) {
-      return 'now';
-    }
 
     const HH = hours.toString().padStart(2, '0');
     const MM = minutes.toString().padStart(2, '0');
@@ -577,7 +577,8 @@ export class LandingComponent implements OnInit, OnDestroy {
     event?.stopPropagation();
     this.childForQuickFeeding.set(childId);
     const defaultPortions = this.getDefaultPortions(childId);
-    this.quickFeedingForm.set({ type: 'breastmilk', portions: defaultPortions, pumpedVolume: 90, consumedMl: null });
+    const defaultType = this.storage.getDefaultFeedingType();
+    this.quickFeedingForm.set({ type: defaultType, portions: defaultPortions, pumpedVolume: 90, consumedMl: null });
     this.showQuickFeedingModal.set(true);
   }
 
@@ -992,6 +993,21 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (type !== 'breastmilk') {
       this.resetBreastfeedingTimer();
     }
+  }
+
+  setAsDefaultFeedingType() {
+    const currentType = this.quickFeedingForm().type;
+    this.storage.setDefaultFeedingType(currentType);
+    this.toast.show(this.translate.instant('landing.defaultTypeSet', { type: this.getFeedingTypeLabel(currentType) }), 'success');
+  }
+
+  private getFeedingTypeLabel(type: 'breastmilk' | 'pumped' | 'formula'): string {
+    const labels = {
+      'breastmilk': this.translate.instant('landing.breastmilk'),
+      'pumped': this.translate.instant('landing.pumped'),
+      'formula': this.translate.instant('landing.formula')
+    };
+    return labels[type];
   }
 
   updatePumpedVolume(volume: number) {

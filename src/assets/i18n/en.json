@@ -723,6 +723,15 @@
       "perDay": "Per day",
       "monthlyCost": "💰 Monthly cost:"
     },
+    "temperatures": {
+      "title": "Temperatures",
+      "totalReadings": "Readings",
+      "average": "Average",
+      "range": "Range",
+      "fever": "Fever (≥37.5°C)",
+      "highFever": "High fever (≥38.5°C)",
+      "noData": "No temperature records"
+    },
     "vaccines": {
       "title": "💉 Vaccines",
       "administeredThisMonth": "Administered this month"
@@ -1012,7 +1021,8 @@
       "portionHint": "~{{ml}} ml ({{grams}}g powder)",
       "variant": "Var",
       "grams": "g",
-      "notesPlaceholder": "sleep, appetite, etc."
+      "notesPlaceholder": "sleep, appetite, etc.",
+      "futureWarning": "Warning! You have selected a future date. This may affect statistics and timers."
     },
     "types": {
       "breastmilk": "Breast",
@@ -1806,6 +1816,8 @@
     "breastmilk": "Breast",
     "pumped": "Breast milk (bottle)",
     "formula": "Formula",
+    "setAsDefault": "Set as default",
+    "defaultTypeSet": "{{type}} set as default type for quick feeding",
     "breastfeedingTimer": "⏱️ Breastfeeding timer",
     "leftBreast": "← Left breast",
     "rightBreast": "Right breast →",

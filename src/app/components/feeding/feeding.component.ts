@@ -70,6 +70,17 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.formulaLots().find(lot => (lot.usedBy || []).includes(child.id)) ?? null;
   });
 
+  isFutureDate = computed(() => {
+    const hasTime = this.form().time.trim().length > 0;
+    if (!hasTime) return false;
+    
+    const rawDate = new Date(this.form().time);
+    if (isNaN(rawDate.getTime())) return false;
+    
+    const now = new Date();
+    return rawDate > now;
+  });
+
   isFeedingFormValid = computed(() => {
     const child = this.activeChild();
     const volume = parseFloat(this.form().volumeMl);
@@ -116,10 +127,6 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     const child = this.activeChild();
     if (!child) return '';
     return child.birthDate + 'T00:00';
-  });
-
-  maxDateTime = computed(() => {
-    return this.getLocalIsoMinute();
   });
 
   get childAgeMonths(): number | null {

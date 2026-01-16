@@ -6,11 +6,13 @@ import { FeedingService } from './feeding.service';
 import { VaccineService } from './vaccine.service';
 import { TreatmentService } from './treatment.service';
 import { DiaperService } from './diaper.service';
+import { TemperatureService } from './temperature.service';
 import { WHOPercentileService } from './who-percentile.service';
 import { WHODataService, WHODataType } from './who-data.service';
 import { Measurement } from '../models/measurement.model';
 import { SleepEntry } from '../models/sleep.model';
 import { FeedingEntry } from '../models/feeding.model';
+import { Temperature } from '../models/temperature.model';
 import { TranslateService } from '@ngx-translate/core';
 import { forkJoin, of } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -62,6 +64,15 @@ export interface MonthlyDiaperStats {
   trend: 'increasing' | 'decreasing' | 'stable';
 }
 
+export interface MonthlyTemperatureStats {
+  totalReadings: number;
+  avgTemperature: number | null;
+  minTemperature: number | null;
+  maxTemperature: number | null;
+  feverCount: number; // Readings >= 37.5°C
+  highFeverCount: number; // Readings >= 38.5°C
+}
+
 export interface MonthlySummary {
   year: number;
   month: number;
@@ -75,6 +86,7 @@ export interface MonthlySummary {
   feeding: MonthlyFeedingStats;
   measurements: MonthlyMeasurementStats;
   diapers: MonthlyDiaperStats;
+  temperatures: MonthlyTemperatureStats;
   vaccinesCompleted: number;
   treatmentsActive: number;
 }
@@ -90,6 +102,7 @@ export class MonthlyReportsService {
   private vaccineService = inject(VaccineService);
   private treatmentService = inject(TreatmentService);
   private diaperService = inject(DiaperService);
+  private temperatureService = inject(TemperatureService);
   private whoService = inject(WHOPercentileService);
   private whoDataService = inject(WHODataService);
   private translate = inject(TranslateService);
@@ -122,6 +135,7 @@ export class MonthlyReportsService {
       feeding: this.calculateFeedingStats(childId, startDate, endDate),
       measurements: this.calculateMeasurementStats(childId, startDate, endDate, year, month),
       diapers: this.calculateDiaperStats(childId, startDate, endDate),
+      temperatures: this.calculateTemperatureStats(childId, startDate, endDate),
       vaccinesCompleted: this.countCompletedVaccines(childId),
       treatmentsActive: this.countActiveTreatments(childId, startDate, endDate)
     };
@@ -443,6 +457,45 @@ export class MonthlyReportsService {
       new Date(t.startDate) <= endDate &&
       (t.status === 'active' || new Date(t.lastModified) >= startDate)
     ).length;
+  }
+
+  private calculateTemperatureStats(childId: string, startDate: Date, endDate: Date): MonthlyTemperatureStats {
+    const allTemperatures = this.temperatureService.getAllTemperatures()();
+    
+    const temperatures = allTemperatures.filter((t: Temperature) =>
+      t.childId === childId &&
+      new Date(t.date) >= startDate &&
+      new Date(t.date) <= endDate
+    );
+
+    if (!temperatures.length) {
+      return {
+        totalReadings: 0,
+        avgTemperature: null,
+        minTemperature: null,
+        maxTemperature: null,
+        feverCount: 0,
+        highFeverCount: 0
+      };
+    }
+
+    const values = temperatures.map(t => t.value); // Values are stored in Celsius
+    const sum = values.reduce((acc, val) => acc + val, 0);
+    const avg = sum / values.length;
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    
+    const feverCount = values.filter(v => v >= 37.5).length;
+    const highFeverCount = values.filter(v => v >= 38.5).length;
+
+    return {
+      totalReadings: temperatures.length,
+      avgTemperature: Math.round(avg * 10) / 10,
+      minTemperature: Math.round(min * 10) / 10,
+      maxTemperature: Math.round(max * 10) / 10,
+      feverCount,
+      highFeverCount
+    };
   }
 
   private calculateAgeInMonths(birthDate: Date, referenceDate: Date): number {

@@ -723,6 +723,15 @@
       "perDay": "Per zi",
       "monthlyCost": "💰 Cost lunar:"
     },
+    "temperatures": {
+      "title": "Temperaturi",
+      "totalReadings": "Înregistrări",
+      "average": "Medie",
+      "range": "Interval",
+      "fever": "Febră (≥37.5°C)",
+      "highFever": "Febră mare (≥38.5°C)",
+      "noData": "Nu există înregistrări de temperatură"
+    },
     "vaccines": {
       "title": "💉 Vaccinuri",
       "administeredThisMonth": "Administrate în această lună"
@@ -1012,7 +1021,8 @@
       "portionHint": "~{{ml}} ml ({{grams}}g praf)",
       "variant": "Var",
       "grams": "g",
-      "notesPlaceholder": "somn, apetit etc."
+      "notesPlaceholder": "somn, apetit etc.",
+      "futureWarning": "Atenție! Ați selectat o dată în viitor. Acest lucru poate afecta statisticile și timerele."
     },
     "types": {
       "breastmilk": "Matern",
@@ -1806,6 +1816,8 @@
     "breastmilk": "Sân",
     "pumped": "Lapte matern (biberon)",
     "formula": "Lapte praf",
+    "setAsDefault": "Setează ca implicit",
+    "defaultTypeSet": "{{type}} setat ca tip implicit pentru hrănirea rapidă",
     "breastfeedingTimer": "⏱️ Cronometru alăptare",
     "leftBreast": "← Sânul stâng",
     "rightBreast": "Sânul drept →",

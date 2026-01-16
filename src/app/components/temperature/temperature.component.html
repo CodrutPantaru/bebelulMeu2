@@ -38,7 +38,14 @@
         <div class="grid md:grid-cols-2 gap-8">
           
           <!-- Vertical Temperature Bar -->
-          <div class="flex flex-col items-center">
+          <div class="flex flex-col items-center"
+          (mousedown)="onBarMouseDown($event)"
+                (mousemove)="onBarMouseMove($event)"
+                (mouseup)="onBarMouseUp()"
+                (mouseleave)="onBarMouseUp()"
+                (touchstart)="onBarTouchStart($event)"
+                (touchmove)="onBarTouchMove($event)"
+                (touchend)="onBarTouchEnd()">
             <div class="text-2xl font-bold mb-4 text-gray-900">
               {{ inputTemperature() | number:'1.1-1' }} {{ getUnitSymbol() }}
             </div>
@@ -47,13 +54,7 @@
               <!-- Temperature Bar Container -->
               <div 
                 (click)="onBarClick($event)"
-                (mousedown)="onBarMouseDown($event)"
-                (mousemove)="onBarMouseMove($event)"
-                (mouseup)="onBarMouseUp()"
-                (mouseleave)="onBarMouseUp()"
-                (touchstart)="onBarTouchStart($event)"
-                (touchmove)="onBarTouchMove($event)"
-                (touchend)="onBarTouchEnd()"
+                
                 class="relative w-3 h-64 bg-gray-200 rounded-full cursor-pointer overflow-visible shadow-inner select-none"
               >
                 <!-- Graduated marks and labels -->

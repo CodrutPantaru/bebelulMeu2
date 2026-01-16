@@ -723,6 +723,15 @@
       "perDay": "Al giorno",
       "monthlyCost": "💰 Costo mensile:"
     },
+    "temperatures": {
+      "title": "Temperature",
+      "totalReadings": "Letture",
+      "average": "Media",
+      "range": "Intervallo",
+      "fever": "Febbre (≥37.5°C)",
+      "highFever": "Febbre alta (≥38.5°C)",
+      "noData": "Nessuna registrazione temperatura"
+    },
     "vaccines": {
       "title": "💉 Vaccini",
       "administeredThisMonth": "Somministrati questo mese"
@@ -1012,7 +1021,8 @@
       "portionHint": "~{{ml}} ml ({{grams}}g polvere)",
       "variant": "Var",
       "grams": "g",
-      "notesPlaceholder": "sonno, appetito, ecc."
+      "notesPlaceholder": "sonno, appetito, ecc.",
+      "futureWarning": "Attenzione! Hai selezionato una data futura. Questo potrebbe influire sulle statistiche e sui timer."
     },
     "types": {
       "breastmilk": "Materno",
@@ -1806,6 +1816,8 @@
     "breastmilk": "Seno",
     "pumped": "Latte materno (biberon)",
     "formula": "Latte artificiale",
+    "setAsDefault": "Imposta come predefinito",
+    "defaultTypeSet": "{{type}} impostato come tipo predefinito per pasto rapido",
     "breastfeedingTimer": "⏱️ Timer allattamento",
     "leftBreast": "← Seno sinistro",
     "rightBreast": "Seno destro →",

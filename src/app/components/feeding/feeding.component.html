@@ -112,7 +112,11 @@
 
             <div>
               <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'common.dateTime' | translate }} <span class="text-red-600">*</span></label>
-              <input type="datetime-local" [min]="minDateTime()" [max]="maxDateTime()" [ngModel]="form().time" (ngModelChange)="updateForm('time', $event)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold" />
+              <input type="datetime-local" [min]="minDateTime()" [ngModel]="form().time" (ngModelChange)="updateForm('time', $event)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold" />
+              <div *ngIf="isFutureDate()" class="mt-2 px-3 py-2 bg-amber-50 border-2 border-amber-300 rounded-lg flex items-start gap-2">
+                <span class="text-amber-600 text-lg flex-shrink-0">⚠️</span>
+                <p class="text-xs font-bold text-amber-800">{{ 'feeding.form.futureWarning' | translate }}</p>
+              </div>
             </div>
 
             <div>
