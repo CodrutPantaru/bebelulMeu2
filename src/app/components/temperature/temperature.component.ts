@@ -86,15 +86,15 @@ export class TemperatureComponent implements OnInit, OnDestroy {
   chartData = computed(() => {
     const temps = this.temperatures();
     const range = this.chartRange();
-    const slice = range === 0 ? temps : temps.slice(0, range);
-    return slice.reverse().map(t => t.value);
+    const slice = range === 0 ? [...temps].reverse() : temps.slice(0, range).reverse();
+    return slice.map(t => t.value);
   });
 
   chartLabels = computed(() => {
     const temps = this.temperatures();
     const range = this.chartRange();
-    const slice = range === 0 ? temps : temps.slice(0, range);
-    return slice.reverse().map(t => {
+    const slice = range === 0 ? [...temps].reverse() : temps.slice(0, range).reverse();
+    return slice.map(t => {
       const date = new Date(t.date);
       const dateStr = date.toLocaleDateString(this.translate.currentLang || 'ro', { 
         month: 'short', 
