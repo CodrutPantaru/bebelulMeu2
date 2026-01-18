@@ -1,5 +1,5 @@
 import { Component, OnInit, computed, signal, inject, effect } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -18,12 +18,17 @@ import { buildAffiliateLink } from '../../config/affiliate.config';
   styleUrl: './teething.component.css'
 })
 export class TeethingComponent implements OnInit {
+  private document = inject(DOCUMENT);
   private storage = inject(StorageService);
   private teethingService = inject(TeethingService);
   private router = inject(Router);
     private translate = inject(TranslateService);
   private readonly calendarStateKey = 'teething_calendar_collapsed';
   private readonly lastToothKey = 'teething_last_tooth';
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   activeChild = computed(() => this.storage.getActiveChild());
   childTeeth = computed(() => {

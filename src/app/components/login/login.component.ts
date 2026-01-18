@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, Renderer2 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
@@ -10,6 +10,7 @@ import { TermsComponent } from '../terms/terms.component';
 import { PrivacyComponent } from '../privacy/privacy.component';
 import { StorageService } from '../../services/storage.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { DOCUMENT } from '@angular/common';
 
 @Component({
   selector: 'app-login',
@@ -25,6 +26,8 @@ export class LoginComponent {
   private storage = inject(StorageService);
   modal = inject(ModalService);
   private translate = inject(TranslateService);
+  private renderer = inject(Renderer2);
+  private document = inject(DOCUMENT);
 
   email = '';
   password = '';
@@ -38,9 +41,35 @@ export class LoginComponent {
   selectedPlan: string | null = null;
   private toastTimeout: any;
   private toastHideTimeout: any;
+  isDarkMode = false;
 
   constructor() {
     this.selectedPlan = this.route.snapshot.queryParamMap.get('plan');
+    // Load dark mode preference from localStorage
+    const savedDarkMode = localStorage.getItem('darkMode');
+    this.isDarkMode = savedDarkMode === 'true';
+    console.log('Dark mode on init:', this.isDarkMode, 'localStorage value:', savedDarkMode);
+    this.applyDarkMode();
+  }
+
+  toggleDarkMode() {
+    this.isDarkMode = !this.isDarkMode;
+    localStorage.setItem('darkMode', this.isDarkMode.toString());
+    this.applyDarkMode();
+    console.log('Dark mode toggled:', this.isDarkMode);
+  }
+
+  private applyDarkMode() {
+    const htmlElement = this.document.documentElement;
+    if (this.isDarkMode) {
+      this.renderer.addClass(htmlElement, 'dark');
+      this.renderer.setAttribute(htmlElement, 'data-theme', 'dark');
+      console.log('Dark mode applied - HTML classes:', htmlElement.className);
+    } else {
+      this.renderer.removeClass(htmlElement, 'dark');
+      this.renderer.setAttribute(htmlElement, 'data-theme', 'light');
+      console.log('Dark mode removed - HTML classes:', htmlElement.className);
+    }
   }
 
   private hasGuestData(): boolean {

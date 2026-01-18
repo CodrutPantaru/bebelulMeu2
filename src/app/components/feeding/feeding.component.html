@@ -9,33 +9,33 @@
 
   <div class="page-content-wrapper">
 
-<div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-emerald-50 pb-20 font-sans">
+<div [ngClass]="isDarkMode ? 'min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900' : 'min-h-screen bg-gradient-to-br from-blue-50 via-white to-emerald-50'" class="pb-20 font-sans">
   <div class="max-w-5xl mx-auto px-6 pt-8 space-y-8">
 
-    <section class="summary-card">
+    <section [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-white'" class="summary-card rounded-2xl shadow-lg p-6 border">
       <div class="flex justify-between items-start gap-4 flex-wrap">
         <div>
-          <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500">{{ 'feeding.summary.today' | translate }}</p>
-          <p class="text-4xl font-black text-slate-800 leading-tight">
+          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs uppercase tracking-[0.15em] font-black">{{ 'feeding.summary.today' | translate }}</p>
+          <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'" class="text-4xl font-black leading-tight">
             {{ todayTotal() | number:'1.0-0' }} ml
-            <span class="text-sm text-slate-400 font-bold">/ {{ dailyTarget() | number:'1.0-0' }} ml</span>
+            <span [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'" class="text-sm font-bold">/ {{ dailyTarget() | number:'1.0-0' }} ml</span>
           </p>
-          <p class="text-sm font-semibold text-slate-500">{{ deficitText }}</p>
+          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-sm font-semibold">{{ deficitText }}</p>
         </div>
-        <div class="rounded-2xl bg-white border border-emerald-100 shadow-lg px-4 py-3 text-sm font-bold text-emerald-700 space-y-1">
+        <div [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-emerald-300' : 'bg-white border-emerald-100 text-emerald-700'" class="rounded-2xl border shadow-lg px-4 py-3 text-sm font-bold space-y-1">
           <div>{{ childAgeMonths ?? '—' }} {{ 'common.months' | translate }}</div>
           <div>
             {{ 'feeding.summary.weight' | translate }}: {{ latestWeightKg ? (latestWeightKg | number:'1.1-2') : '—' }} kg
-            <span *ngIf="isWeightEstimated()" class="text-[10px] text-amber-600 font-semibold">({{ 'feeding.summary.estimated' | translate }})</span>
+            <span *ngIf="isWeightEstimated()" [ngClass]="isDarkMode ? 'text-amber-400' : 'text-amber-600'" class="text-[10px] font-semibold">({{ 'feeding.summary.estimated' | translate }})</span>
           </div>
-          <div class="text-[12px] font-semibold text-emerald-600">
+          <div [ngClass]="isDarkMode ? 'text-emerald-400' : 'text-emerald-600'" class="text-[12px] font-semibold">
             {{ 'feeding.summary.target' | translate }}: {{ dailyTarget() | number:'1.0-0' }} ml
-            <span *ngIf="isWeightEstimated()" class="text-[10px] text-slate-500">(~150 ml/kg)</span>
+            <span [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-[10px]">(~150 ml/kg)</span>
           </div>
         </div>
       </div>
-      <div class="relative w-full h-4 bg-slate-100 rounded-full overflow-hidden mt-5">
-        <div class="absolute inset-0 bg-gradient-to-r from-blue-200 via-emerald-200 to-green-200"></div>
+      <div [ngClass]="isDarkMode ? 'bg-slate-700' : 'bg-slate-100'" class="relative w-full h-4 rounded-full overflow-hidden mt-5">
+        <div [ngClass]="isDarkMode ? 'bg-gradient-to-r from-blue-800/40 via-emerald-800/40 to-green-800/40' : 'bg-gradient-to-r from-blue-200 via-emerald-200 to-green-200'" class="absolute inset-0"></div>
         <div class="relative h-full bg-gradient-to-r from-blue-500 via-emerald-500 to-green-500 transition-all duration-700" [style.width.%]="Math.min((todayTotal() / dailyTarget()) * 100, 120)"></div>
       </div>
     </section>
@@ -56,48 +56,66 @@
           
           <div content class="space-y-5">
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'feeding.form.type' | translate }} <span class="text-red-600">*</span></label>
+              <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'feeding.form.type' | translate }} <span class="text-red-600">*</span></label>
               <div class="grid grid-cols-3 gap-2">
-                <button type="button" (click)="toggleType('breastmilk')" [class]="typeButtonClass('breastmilk')">🤱 {{ 'feeding.types.breastmilk' | translate }}</button>
-                <button type="button" (click)="toggleType('pumped')" [class]="typeButtonClass('pumped')">🍼 {{ 'feeding.types.pumped' | translate }}</button>
-                <button type="button" (click)="toggleType('formula')" [class]="typeButtonClass('formula')">🍼 {{ 'feeding.types.formula' | translate }}</button>
+                <button type="button" (click)="toggleType('breastmilk')"
+                  [class]="form().type === 'breastmilk' 
+                          ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all flex flex-col items-center gap-0.5 sm:gap-1'
+                          : (isDarkMode ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-slate-700 text-slate-300 border-2 border-slate-600 hover:border-emerald-400 transition-all flex flex-col items-center gap-0.5 sm:gap-1' : 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all flex flex-col items-center gap-0.5 sm:gap-1')">
+                  <span class="text-lg sm:text-xl">🤱</span>
+                  <span>{{ 'landing.breastmilk' | translate }}</span>
+                </button>
+                <button type="button" (click)="toggleType('pumped')"
+                  [class]="form().type === 'pumped' 
+                          ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all flex flex-col items-center gap-0.5 sm:gap-1'
+                          : (isDarkMode ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-slate-700 text-slate-300 border-2 border-slate-600 hover:border-emerald-400 transition-all flex flex-col items-center gap-0.5 sm:gap-1' : 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all flex flex-col items-center gap-0.5 sm:gap-1')">
+                  <span class="text-lg sm:text-xl">🍼</span>
+                  <span>{{ 'landing.pumped' | translate }}</span>
+                </button>
+                <button type="button" (click)="toggleType('formula')"
+                  [class]="form().type === 'formula' 
+                          ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all flex flex-col items-center gap-0.5 sm:gap-1'
+                          : (isDarkMode ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-slate-700 text-slate-300 border-2 border-slate-600 hover:border-emerald-400 transition-all flex flex-col items-center gap-0.5 sm:gap-1' : 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all flex flex-col items-center gap-0.5 sm:gap-1')">
+                  <span class="text-lg sm:text-xl">🍼</span>
+                  <span>{{ 'landing.formula' | translate }}</span>
+                </button>
               </div>
             </div>
 
             <div *ngIf="form().type === 'breastmilk'">
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'feeding.form.breastmilkVolume' | translate }} <span class="text-red-600">*</span></label>
-              <input type="text" inputmode="decimal" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" [placeholder]="'feeding.form.volumePlaceholder' | translate" appSelectOnFocus class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+              <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'feeding.form.breastmilkVolume' | translate }} <span class="text-red-600">*</span></label>
+              <input type="text" inputmode="decimal" min="0" [ngModel]="form().volumeMl" (ngModelChange)="updateForm('volumeMl', $event)" [placeholder]="'feeding.form.volumePlaceholder' | translate" appSelectOnFocus [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-emerald-500 text-slate-100 placeholder-slate-400' : 'bg-white border-slate-200 focus:border-emerald-500 text-gray-900 placeholder-slate-400'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg" />
             </div>
 
             <div *ngIf="form().type === 'pumped'">
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'feeding.form.pumpedVolume' | translate }} <span class="text-red-600">*</span></label>
-                <input type="text" inputmode="decimal" min="0" [ngModel]="form().pumpedVolume" (ngModelChange)="updateForm('pumpedVolume', $event)" [placeholder]="'feeding.form.volumePlaceholder' | translate" appSelectOnFocus class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
+              <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'feeding.form.pumpedVolume' | translate }} <span class="text-red-600">*</span></label>
+                <input type="text" inputmode="decimal" min="0" [ngModel]="form().pumpedVolume" (ngModelChange)="updateForm('pumpedVolume', $event)" [placeholder]="'feeding.form.volumePlaceholder' | translate" appSelectOnFocus [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-emerald-500 text-slate-100 placeholder-slate-400' : 'bg-white border-slate-200 focus:border-emerald-500 text-gray-900 placeholder-slate-400'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg" />
             </div>
 
             <div *ngIf="form().type === 'formula'">
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'feeding.form.formulaPortions' | translate }} *</label>
+              <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'feeding.form.formulaPortions' | translate }} *</label>
               <div class="flex items-center gap-3 mb-2">
-                <button type="button" (click)="updateForm('portions', Math.max(1, (form().portions || 1) - 1))" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">−</button>
+                <button type="button" (click)="updateForm('portions', Math.max(1, (form().portions || 1) - 1))" [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 text-slate-200' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'" class="w-10 h-10 rounded-lg font-bold text-lg">−</button>
                 <div class="flex-1 text-center">
-                  <span class="text-3xl font-black text-emerald-600">{{ form().portions || 1 }}</span>
+                  <span [ngClass]="isDarkMode ? 'text-emerald-400' : 'text-emerald-600'" class="text-3xl font-black">{{ form().portions || 1 }}</span>
                   <span class="text-lg font-bold text-slate-400 ml-1">🥄</span>
-                  <p class="text-xs text-slate-500 mt-1">{{ 'feeding.form.portionHint' | translate:{ ml: (form().portions || 1) * 30, grams: (form().portions || 1) * 5 } }}</p>
+                  <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs mt-1">{{ 'feeding.form.portionHint' | translate:{ ml: (form().portions || 1) * 30, grams: (form().portions || 1) * 5 } }}</p>
                 </div>
-                <button type="button" (click)="updateForm('portions', Math.min(10, (form().portions || 1) + 1))" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">+</button>
+                <button type="button" (click)="updateForm('portions', Math.min(10, (form().portions || 1) + 1))" [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 text-slate-200' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'" class="w-10 h-10 rounded-lg font-bold text-lg">+</button>
               </div>
 
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2 mt-4">{{ 'feeding.form.selectLot' | translate }}</label>
+              <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2 mt-4">{{ 'feeding.form.selectLot' | translate }}</label>
               <select [ngModel]="form().formulaLotId" (ngModelChange)="updateForm('formulaLotId', $event)"
-                      class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold bg-white">
+                      [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-emerald-500 text-slate-100' : 'bg-white border-slate-200 focus:border-emerald-500 text-gray-900'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold">
                 <option value="" disabled>{{ 'feeding.form.selectLotPlaceholder' | translate }}</option>
                 <option *ngFor="let lot of formulaLots()" [value]="lot.id">
                   {{ lot.brand }} • {{ 'feeding.form.variant' | translate }} {{ lot.variant || '—' }} • {{ lot.packageGrams || '—' }} {{ 'feeding.form.grams' | translate }} • {{ getRemainingPortions(lot) }} {{ 'feeding.form.portionsRemaining' | translate }}
                 </option>
               </select>
-              <p class="text-[11px] text-slate-500 font-semibold mt-1">{{ 'feeding.form.stockNote' | translate }}</p>
+              <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-[11px] font-semibold mt-1">{{ 'feeding.form.stockNote' | translate }}</p>
 
               <div class="mt-4">
-                <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'feeding.form.consumedVolume' | translate }} *</label>
+                <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'feeding.form.consumedVolume' | translate }} *</label>
                 <input type="text"
                        inputmode="decimal"
                        min="0"
@@ -105,32 +123,36 @@
                        (ngModelChange)="updateForm('consumedVolume', $event)"
                        [placeholder]="'feeding.form.consumedPlaceholder' | translate"
                     appSelectOnFocus
-                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
-                <p class="text-[11px] text-slate-500 font-semibold mt-1">{{ 'feeding.form.consumedNote' | translate }}</p>
+                    [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-emerald-500 text-slate-100 placeholder-slate-400' : 'bg-white border-slate-200 focus:border-emerald-500 text-gray-900 placeholder-slate-400'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg" />
+                <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-[11px] font-semibold mt-1">{{ 'feeding.form.consumedNote' | translate }}</p>
               </div>
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'common.dateTime' | translate }} <span class="text-red-600">*</span></label>
-              <input type="datetime-local" [min]="minDateTime()" [max]="maxDateTime()" [ngModel]="form().time" (ngModelChange)="updateForm('time', $event)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold" />
+              <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'common.dateTime' | translate }} <span class="text-red-600">*</span></label>
+              <input type="datetime-local" [min]="minDateTime()" [ngModel]="form().time" (ngModelChange)="updateForm('time', $event)" [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-emerald-500 text-slate-100' : 'bg-white border-slate-200 focus:border-emerald-500 text-gray-900'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold" />
+              <div *ngIf="isFutureDate()" [ngClass]="isDarkMode ? 'bg-amber-900/30 border-amber-700' : 'bg-amber-50 border-amber-300'" class="mt-2 px-3 py-2 border-2 rounded-lg flex items-start gap-2">
+                <span class="text-amber-600 text-lg flex-shrink-0">⚠️</span>
+                <p [ngClass]="isDarkMode ? 'text-amber-300' : 'text-amber-800'" class="text-xs font-bold">{{ 'feeding.form.futureWarning' | translate }}</p>
+              </div>
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'common.notes' | translate }}</label>
-              <input type="text" [ngModel]="form().notes" (ngModelChange)="updateForm('notes', $event)" [placeholder]="'feeding.form.notesPlaceholder' | translate" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold" />
+              <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'common.notes' | translate }}</label>
+              <input type="text" [ngModel]="form().notes" (ngModelChange)="updateForm('notes', $event)" [placeholder]="'feeding.form.notesPlaceholder' | translate" [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-emerald-500 text-slate-100 placeholder-slate-400' : 'bg-white border-slate-200 focus:border-emerald-500 text-gray-900 placeholder-slate-400'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold" />
             </div>
           </div>
         </app-modal-layout>
       </div>
 
-      <div class="card">
+      <div [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-white'" class="card rounded-2xl shadow-lg p-6 border">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <p class="eyebrow">{{ 'feeding.chart.title' | translate }} {{ getChartPeriodLabel() }}</p>
-            <p class="title-sm">{{ getChartConsumptionLabel() }}</p>
+            <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="eyebrow">{{ 'feeding.chart.title' | translate }} {{ getChartPeriodLabel() }}</p>
+            <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'" class="title-sm">{{ getChartConsumptionLabel() }}</p>
           </div>
           <div class="flex items-center gap-2">
-            <button (click)="toggleFullScreenChart()" class="px-2 py-2 md:px-3 md:py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
+            <button (click)="toggleFullScreenChart()" [ngClass]="isDarkMode ? 'bg-emerald-900/40 hover:bg-emerald-900/60 text-emerald-400' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-700'" class="px-2 py-2 md:px-3 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
               <span class="hidden md:inline">🖥️ {{ 'feeding.chart.fullscreen' | translate }}</span>
               <span class="md:hidden">🖥️</span>
             </button>
@@ -139,27 +161,27 @@
 
         <!-- Period Selector -->
         <div class="flex gap-2 mb-4">
-          <button (click)="setChartPeriod('daily')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'daily' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
+          <button (click)="setChartPeriod('daily')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'daily' ? 'bg-emerald-600 text-white shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 hover:bg-slate-600' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'))">
             📅 {{ 'feeding.chart.periods.daily' | translate }}
           </button>
-          <button (click)="setChartPeriod('weekly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'weekly' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
+          <button (click)="setChartPeriod('weekly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'weekly' ? 'bg-emerald-600 text-white shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 hover:bg-slate-600' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'))">
             📊 {{ 'feeding.chart.periods.weekly' | translate }}
           </button>
-          <button (click)="setChartPeriod('monthly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'monthly' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
+          <button (click)="setChartPeriod('monthly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'monthly' ? 'bg-emerald-600 text-white shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 hover:bg-slate-600' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'))">
             📅 {{ 'feeding.chart.periods.monthly' | translate }}
           </button>
-          <button (click)="setChartPeriod('yearly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'yearly' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
+          <button (click)="setChartPeriod('yearly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'yearly' ? 'bg-emerald-600 text-white shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 hover:bg-slate-600' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'))">
             📈 {{ 'feeding.chart.periods.yearly' | translate }}
           </button>
         </div>
 
         <!-- Period Navigation -->
-        <div class="flex items-center justify-between gap-2 md:gap-3 mb-4 bg-emerald-50 rounded-xl p-2 md:p-3">
-          <button (click)="navigatePeriod('prev')" [disabled]="chartOffset() >= maxOffset()" [class]="'px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm ' + (chartOffset() >= maxOffset() ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-white hover:bg-emerald-50 text-slate-700')">
+        <div [ngClass]="isDarkMode ? 'bg-slate-700/50' : 'bg-emerald-50'" class="flex items-center justify-between gap-2 md:gap-3 mb-4 rounded-xl p-2 md:p-3">
+          <button (click)="navigatePeriod('prev')" [disabled]="chartOffset() >= maxOffset()" [class]="'px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm ' + (chartOffset() >= maxOffset() ? (isDarkMode ? 'bg-slate-600/50 text-slate-500 cursor-not-allowed' : 'bg-slate-200 text-slate-400 cursor-not-allowed') : (isDarkMode ? 'bg-slate-700 hover:bg-slate-600 text-slate-200' : 'bg-white hover:bg-emerald-50 text-slate-700'))">
             ←
           </button>
-          <span class="text-xs md:text-sm font-bold text-slate-700 text-center flex-1">{{ getCurrentPeriodLabel() }}</span>
-          <button (click)="navigatePeriod('next')" class="px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm bg-white hover:bg-emerald-50 text-slate-700">
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="text-xs md:text-sm font-bold text-center flex-1">{{ getCurrentPeriodLabel() }}</span>
+          <button (click)="navigatePeriod('next')" [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 text-slate-200' : 'bg-white hover:bg-emerald-50 text-slate-700'" class="px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm">
             →
           </button>
         </div>
@@ -173,18 +195,18 @@
           </canvas>
         </div>
         <ng-template #emptyChart>
-          <p class="text-sm text-slate-500">{{ 'feeding.chart.emptyMessage' | translate }}</p>
+          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-sm">{{ 'feeding.chart.emptyMessage' | translate }}</p>
         </ng-template>
-        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-4 text-xs font-bold text-slate-600">
-          <div *ngFor="let day of weeklyTotals()" class="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 flex flex-col gap-1">
-            <span class="text-[11px] uppercase tracking-[0.12em] text-slate-400">{{ day.date | date:'dd MMM':undefined:getLocale() }}</span>
-            <span class="text-slate-800">{{ day.total | number:'1.0-0' }} ml</span>
+        <div [ngClass]="isDarkMode ? 'bg-slate-700/40 border-slate-600' : 'bg-slate-50 border-slate-100'" class="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-4 text-xs font-bold border rounded-lg p-3">
+          <div *ngFor="let day of weeklyTotals()" [ngClass]="isDarkMode ? 'bg-slate-700/60 text-slate-200' : 'bg-white text-slate-800'" class="rounded-xl px-3 py-2 flex flex-col gap-1 border" [ngClass]="isDarkMode ? 'border-slate-600' : 'border-slate-200'">
+            <span [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'" class="text-[11px] uppercase tracking-[0.12em]">{{ day.date | date:'dd MMM':undefined:getLocale() }}</span>
+            <span>{{ day.total | number:'1.0-0' }} ml</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="card">
+    <section [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-white'" class="card rounded-2xl shadow-lg p-6 border">
       <app-history-list
         [items]="feedings()"
         [config]="{ 
@@ -200,18 +222,18 @@
 
       <ng-template #feedingItemTemplate let-item="item">
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl bg-white border shadow-sm">
+          <div [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600' : 'bg-white border-slate-100'" class="w-12 h-12 rounded-xl flex items-center justify-center text-xl border shadow-sm">
             <span *ngIf="item.type === 'breastmilk'">🤱</span>
             <span *ngIf="item.type === 'pumped'">🍼</span>
             <span *ngIf="item.type === 'formula'">🍼</span>
           </div>
           <div>
-            <p class="text-sm font-black text-slate-800">{{ item.volumeMl }} ml • {{ getFeedingTypeLabel(item.type) }}</p>
-            <p class="text-[12px] text-slate-500 font-semibold">{{ item.timestamp | date:'dd MMM, HH:mm' }}</p>
-            <p *ngIf="item.type === 'formula' && item.preparedVolumeMl && item.preparedVolumeMl !== item.volumeMl" class="text-[12px] text-amber-700 font-semibold">
+            <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'" class="text-sm font-black">{{ item.volumeMl }} ml • {{ getFeedingTypeLabel(item.type) }}</p>
+            <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-[12px] font-semibold">{{ item.timestamp | date:'dd MMM, HH:mm' }}</p>
+            <p *ngIf="item.type === 'formula' && item.preparedVolumeMl && item.preparedVolumeMl !== item.volumeMl" [ngClass]="isDarkMode ? 'text-amber-400' : 'text-amber-700'" class="text-[12px] font-semibold">
               {{ 'feeding.history.prepared' | translate }}: {{ item.preparedVolumeMl }} ml • {{ 'feeding.history.consumed' | translate }}: {{ item.volumeMl }} ml
             </p>
-            <p *ngIf="item.notes" class="text-[12px] text-slate-600">{{ item.notes }}</p>
+            <p *ngIf="item.notes" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-[12px]">{{ item.notes }}</p>
           </div>
         </div>
       </ng-template>
@@ -229,7 +251,7 @@
       (close)="cancelDelete()"
       (save)="doDelete()">
       <div content class="space-y-3">
-        <p class="text-slate-700 font-semibold">{{ 'feeding.deleteConfirmMessage' | translate }}</p>
+        <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="font-semibold">{{ 'feeding.deleteConfirmMessage' | translate }}</p>
       </div>
     </app-modal-layout>
 
@@ -247,14 +269,14 @@
   </app-page-footer>
 
   <!-- Full-screen Chart Modal -->
-  <div *ngIf="fullScreenChartOpen()" class="fixed inset-0 bg-black/95 backdrop-blur-sm z-[100] flex flex-col">
+  <div *ngIf="fullScreenChartOpen()" [ngClass]="isDarkMode ? 'bg-slate-950/95' : 'bg-black/95'" class="fixed inset-0 backdrop-blur-sm z-[100] flex flex-col">
     <!-- Header -->
-    <div class="bg-white/10 backdrop-blur-xl border-b border-white/20 px-6 py-4 flex justify-between items-center">
+    <div [ngClass]="isDarkMode ? 'bg-slate-800/40 border-slate-700' : 'bg-white/10 border-white/20'" class="backdrop-blur-xl border-b px-6 py-4 flex justify-between items-center">
       <div>
         <h2 class="text-2xl font-black text-white">{{ 'feeding.chart.fullscreenTitle' | translate }}</h2>
-        <p class="text-sm text-gray-300 mt-1">{{ getChartConsumptionLabel() }}</p>
+        <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-300'" class="text-sm mt-1">{{ getChartConsumptionLabel() }}</p>
       </div>
-      <button (click)="toggleFullScreenChart()" class="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-2xl transition-all">
+      <button (click)="toggleFullScreenChart()" [ngClass]="isDarkMode ? 'bg-slate-700/50 hover:bg-slate-600/50' : 'bg-white/20 hover:bg-white/30'" class="w-12 h-12 rounded-full text-white flex items-center justify-center text-2xl transition-all">
         ✕
       </button>
     </div>
@@ -272,14 +294,14 @@
     </div>
 
     <!-- Legend -->
-    <div class="bg-white/10 backdrop-blur-xl border-t border-white/20 px-6 py-4">
-      <div class="flex flex-wrap gap-4 justify-center text-sm text-gray-200">
+    <div [ngClass]="isDarkMode ? 'bg-slate-800/40 border-slate-700' : 'bg-white/10 border-white/20'" class="backdrop-blur-xl border-t px-6 py-4">
+      <div [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-200'" class="flex flex-wrap gap-4 justify-center text-sm">
         <span class="inline-flex items-center gap-2">
           <span class="w-8 h-1 bg-gradient-to-r from-emerald-500 to-green-500"></span>
           {{ 'feeding.chart.consumptionLabel' | translate }}
         </span>
         <span class="inline-flex items-center gap-2">
-          <span class="px-3 py-1 bg-white/20 rounded-lg font-bold">{{ dailyTarget() | number:'1.0-0' }} ml</span>
+          <span [ngClass]="isDarkMode ? 'bg-slate-700/50' : 'bg-white/20'" class="px-3 py-1 rounded-lg font-bold">{{ dailyTarget() | number:'1.0-0' }} ml</span>
           {{ 'feeding.summary.dailyTarget' | translate }}
         </span>
       </div>

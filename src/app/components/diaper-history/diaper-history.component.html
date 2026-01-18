@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 pb-24">
+<div [ngClass]="isDarkMode ? 'min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pb-24' : 'min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 pb-24'">
   <app-header
     [showBack]="true"
     backRoute="/"
@@ -12,9 +12,10 @@
 
   <main class="px-4 space-y-6 pt-6 pb-8">
     @if (!activeChild()) {
-      <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-6 text-center">
-        <p class="text-red-700 font-semibold">❌ {{ 'diapers.noActiveChild' | translate }}</p>
-        <button (click)="goBack()" class="mt-4 px-6 py-2 rounded-xl bg-red-500 text-white font-bold">
+      <div [ngClass]="isDarkMode ? 'bg-red-900/50 border-2 border-red-700 rounded-2xl p-6 text-center' : 'bg-red-50 border-2 border-red-200 rounded-2xl p-6 text-center'">
+        <p [ngClass]="isDarkMode ? 'text-red-300 font-semibold' : 'text-red-700 font-semibold'">❌ {{ 'diapers.noActiveChild' | translate }}</p>
+        <button (click)="goBack()" 
+          [ngClass]="isDarkMode ? 'mt-4 px-6 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold transition' : 'mt-4 px-6 py-2 rounded-xl bg-red-500 text-white font-bold'">
           {{ 'common.back' | translate }}
         </button>
       </div>
@@ -22,19 +23,19 @@
 
     @if (activeChild()) {
       <!-- Period Selector -->
-      <div class="bg-white rounded-2xl shadow-lg p-4">
+      <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-lg p-4 border border-slate-700' : 'bg-white rounded-2xl shadow-lg p-4'">
         <div class="flex items-center justify-between gap-2">
           <button (click)="previousPeriod()"
-            class="px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 font-bold transition">
+            [ngClass]="isDarkMode ? 'px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold transition' : 'px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 font-bold transition'">
             ← {{ 'common.previous' | translate }}
           </button>
           
           <div class="flex-1 text-center">
-            <p class="text-sm font-semibold text-green-600 uppercase">{{ getPeriodLabel() }}</p>
+            <p [ngClass]="isDarkMode ? 'text-sm font-semibold text-green-400 uppercase' : 'text-sm font-semibold text-green-600 uppercase'">{{ getPeriodLabel() }}</p>
           </div>
 
           <button (click)="nextPeriod()" [disabled]="!canGoNext()"
-            class="px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 disabled:opacity-50 font-bold transition">
+            [ngClass]="isDarkMode ? 'px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 disabled:opacity-50 font-bold transition' : 'px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 disabled:opacity-50 font-bold transition'">
             {{ 'common.next' | translate }} →
           </button>
         </div>
@@ -42,20 +43,20 @@
         <div class="flex gap-2 mt-4">
           <button (click)="setPeriod('daily')"
             [class]="chartPeriod() === 'daily' 
-              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
-              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
+              ? (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-600 text-white transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition')
+              : (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-700 text-slate-200 hover:bg-slate-600 transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition')">
             {{ 'diaperHistory.periods.daily' | translate }}
           </button>
           <button (click)="setPeriod('weekly')"
             [class]="chartPeriod() === 'weekly' 
-              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
-              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
+              ? (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-600 text-white transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition')
+              : (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-700 text-slate-200 hover:bg-slate-600 transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition')">
             {{ 'diaperHistory.periods.weekly' | translate }}
           </button>
           <button (click)="setPeriod('monthly')"
             [class]="chartPeriod() === 'monthly' 
-              ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition'
-              : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition'">
+              ? (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-600 text-white transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition')
+              : (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-700 text-slate-200 hover:bg-slate-600 transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition')">
             {{ 'diaperHistory.periods.monthly' | translate }}
           </button>
         </div>
@@ -63,35 +64,35 @@
 
       <!-- Stats Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-500">
-          <p class="text-xs text-green-600 font-bold uppercase">{{ 'diaperHistory.stats.total' | translate }}</p>
-          <p class="text-3xl font-black text-green-900">{{ getStats().total }}</p>
+        <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-md p-4 border-l-4 border-green-500' : 'bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-500'">
+          <p [ngClass]="isDarkMode ? 'text-xs text-green-400 font-bold uppercase' : 'text-xs text-green-600 font-bold uppercase'">{{ 'diaperHistory.stats.total' | translate }}</p>
+          <p [ngClass]="isDarkMode ? 'text-3xl font-black text-green-300' : 'text-3xl font-black text-green-900'">{{ getStats().total }}</p>
         </div>
-        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-blue-500">
-          <p class="text-xs text-blue-600 font-bold uppercase">{{ 'diaperHistory.stats.wet' | translate }}</p>
-          <p class="text-3xl font-black text-blue-900">{{ getStats().wet }}</p>
+        <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-md p-4 border-l-4 border-blue-500' : 'bg-white rounded-2xl shadow-md p-4 border-l-4 border-blue-500'">
+          <p [ngClass]="isDarkMode ? 'text-xs text-blue-400 font-bold uppercase' : 'text-xs text-blue-600 font-bold uppercase'">{{ 'diaperHistory.stats.wet' | translate }}</p>
+          <p [ngClass]="isDarkMode ? 'text-3xl font-black text-blue-300' : 'text-3xl font-black text-blue-900'">{{ getStats().wet }}</p>
         </div>
-        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-orange-500">
-          <p class="text-xs text-orange-600 font-bold uppercase">{{ 'diaperHistory.stats.poop' | translate }}</p>
-          <p class="text-3xl font-black text-orange-900">{{ getStats().poop }}</p>
+        <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-md p-4 border-l-4 border-orange-500' : 'bg-white rounded-2xl shadow-md p-4 border-l-4 border-orange-500'">
+          <p [ngClass]="isDarkMode ? 'text-xs text-orange-400 font-bold uppercase' : 'text-xs text-orange-600 font-bold uppercase'">{{ 'diaperHistory.stats.poop' | translate }}</p>
+          <p [ngClass]="isDarkMode ? 'text-3xl font-black text-orange-300' : 'text-3xl font-black text-orange-900'">{{ getStats().poop }}</p>
         </div>
-        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-gray-500">
-          <p class="text-xs text-gray-600 font-bold uppercase">{{ 'diaperHistory.stats.dry' | translate }}</p>
-          <p class="text-3xl font-black text-gray-900">{{ getStats().dry }}</p>
+        <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-md p-4 border-l-4 border-gray-500' : 'bg-white rounded-2xl shadow-md p-4 border-l-4 border-gray-500'">
+          <p [ngClass]="isDarkMode ? 'text-xs text-gray-400 font-bold uppercase' : 'text-xs text-gray-600 font-bold uppercase'">{{ 'diaperHistory.stats.dry' | translate }}</p>
+          <p [ngClass]="isDarkMode ? 'text-3xl font-black text-gray-300' : 'text-3xl font-black text-gray-900'">{{ getStats().dry }}</p>
         </div>
-        <div class="bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-400">
-          <p class="text-xs text-green-600 font-bold uppercase">{{ 'diaperHistory.stats.averagePerDay' | translate }}</p>
-          <p class="text-3xl font-black text-green-900">{{ getStats().avgPerDay }}</p>
+        <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-md p-4 border-l-4 border-green-400' : 'bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-400'">
+          <p [ngClass]="isDarkMode ? 'text-xs text-green-400 font-bold uppercase' : 'text-xs text-green-600 font-bold uppercase'">{{ 'diaperHistory.stats.averagePerDay' | translate }}</p>
+          <p [ngClass]="isDarkMode ? 'text-3xl font-black text-green-300' : 'text-3xl font-black text-green-900'">{{ getStats().avgPerDay }}</p>
         </div>
       </div>
 
       <!-- Chart (PRO only) -->
       @if (auth.hasProAccess()) {
-        <div class="bg-green-50 rounded-2xl shadow-lg p-6">
+        <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-lg p-6 border border-slate-700' : 'bg-green-50 rounded-2xl shadow-lg p-6'">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-xl font-black text-slate-800">{{ 'diaperHistory.chart.title' | translate }}</h3>
+            <h3 [ngClass]="isDarkMode ? 'text-xl font-black text-slate-100' : 'text-xl font-black text-slate-800'">{{ 'diaperHistory.chart.title' | translate }}</h3>
             <button (click)="openFullScreenChart()"
-              class="px-3 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 font-bold text-sm transition">
+              [ngClass]="isDarkMode ? 'px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition' : 'px-3 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 font-bold text-sm transition'">
               {{ 'diaperHistory.chart.expand' | translate }}
             </button>
           </div>
@@ -104,12 +105,12 @@
           </div>
         </div>
       } @else {
-        <div class="rounded-2xl bg-white/90 border border-slate-200 shadow-md p-5 md:p-6 flex flex-col gap-3">
+        <div [ngClass]="isDarkMode ? 'rounded-2xl bg-slate-800 border border-slate-600 shadow-md p-5 md:p-6 flex flex-col gap-3' : 'rounded-2xl bg-white/90 border border-slate-200 shadow-md p-5 md:p-6 flex flex-col gap-3'">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl font-bold">PRO</div>
+            <div [ngClass]="isDarkMode ? 'w-10 h-10 rounded-xl bg-blue-900/50 text-blue-300 flex items-center justify-center text-xl font-bold' : 'w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl font-bold'">PRO</div>
             <div>
-              <p class="text-base font-black text-slate-900">{{ 'diaperHistory.chartsProOnlyTitle' | translate }}</p>
-              <p class="text-sm text-slate-600">{{ 'diaperHistory.chartsProOnlyDescription' | translate }}</p>
+              <p [ngClass]="isDarkMode ? 'text-base font-black text-slate-100' : 'text-base font-black text-slate-900'">{{ 'diaperHistory.chartsProOnlyTitle' | translate }}</p>
+              <p [ngClass]="isDarkMode ? 'text-sm text-slate-400' : 'text-sm text-slate-600'">{{ 'diaperHistory.chartsProOnlyDescription' | translate }}</p>
             </div>
           </div>
           <button (click)="goToUpgrade()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold shadow-lg hover:shadow-xl active:scale-95 transition">
@@ -119,18 +120,18 @@
       }
 
       <!-- History List -->
-      <div class="bg-green-50 rounded-2xl shadow-lg p-6">
-        <h3 class="text-xl font-black text-slate-800 mb-4">{{ 'diaperHistory.history.title' | translate }}</h3>
+      <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-lg p-6 border border-slate-700' : 'bg-green-50 rounded-2xl shadow-lg p-6'">
+        <h3 [ngClass]="isDarkMode ? 'text-xl font-black text-slate-100 mb-4' : 'text-xl font-black text-slate-800 mb-4'">{{ 'diaperHistory.history.title' | translate }}</h3>
         
         @if (diaperChanges().length === 0) {
-          <div class="text-center py-8 text-slate-500">
+          <div [ngClass]="isDarkMode ? 'text-center py-8 text-slate-400' : 'text-center py-8 text-slate-500'">
             <p class="text-lg font-semibold">{{ 'diaperHistory.history.emptyTitle' | translate }}</p>
             <p class="text-sm mt-2">{{ 'diaperHistory.history.emptySubtitle' | translate }}</p>
           </div>
         } @else {
           <div class="space-y-3 max-h-96 overflow-y-auto">
             @for (change of diaperChanges().slice(0, 20); track change.id) {
-              <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div [ngClass]="isDarkMode ? 'flex items-start gap-3 p-3 rounded-lg bg-slate-700 border border-slate-600' : 'flex items-start gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200'">
                 <div class="text-2xl">
                   @if (change.type === 'wet') { 💧 }
                   @else if (change.type === 'poop') { 💩 }
@@ -138,19 +139,19 @@
                 </div>
                 <div class="flex-1">
                   <div class="flex items-center justify-between">
-                    <p class="font-bold text-slate-800">
+                    <p [ngClass]="isDarkMode ? 'font-bold text-slate-100' : 'font-bold text-slate-800'">
                       @if (change.type === 'wet') { {{ 'diaperHistory.changeTypes.wet' | translate }} }
                       @else if (change.type === 'poop') { {{ 'diaperHistory.changeTypes.poop' | translate }} }
                       @else { {{ 'diaperHistory.changeTypes.dry' | translate }} }
                     </p>
-                    <span class="text-xs text-slate-500">
+                    <span [ngClass]="isDarkMode ? 'text-xs text-slate-400' : 'text-xs text-slate-500'">
                       {{ formatDate(change.timestamp) }}
                     </span>
                   </div>
                   @if (change.notes) {
-                    <p class="text-sm text-slate-600 mt-1">{{ change.notes }}</p>
+                    <p [ngClass]="isDarkMode ? 'text-sm text-slate-300 mt-1' : 'text-sm text-slate-600 mt-1'">{{ change.notes }}</p>
                   }
-                  <p class="text-xs text-slate-500 mt-1">
+                  <p [ngClass]="isDarkMode ? 'text-xs text-slate-400 mt-1' : 'text-xs text-slate-500 mt-1'">
                     @if (change.consumedFromStock) {
                       {{ 'diaperHistory.stock.consumed' | translate }}
                     } @else {
@@ -189,13 +190,13 @@
     (close)="closeEditModal()">
     <div content class="space-y-4">
       <!-- Diaper type selection -->
-      <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
-        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'diaperHistory.modals.typeLabel' | translate }}</label>
+      <div [ngClass]="isDarkMode ? 'bg-slate-700 border-2 border-slate-600 rounded-xl p-4 space-y-2' : 'bg-white border-2 border-green-200 rounded-xl p-4 space-y-2'">
+        <label [ngClass]="isDarkMode ? 'text-xs font-black uppercase tracking-widest text-green-400 block' : 'text-xs font-black uppercase tracking-widest text-green-700 block'">{{ 'diaperHistory.modals.typeLabel' | translate }}</label>
         <div class="grid grid-cols-3 gap-2">
           <button type="button" (click)="editType.set('wet')"
             [class]="editType() === 'wet' 
-              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-blue-500 text-white border-2 border-blue-600 transition-all'
-              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 transition-all'">
+              ? (isDarkMode ? 'px-3 py-3 rounded-lg font-bold text-sm bg-blue-600 text-white border-2 border-blue-500 transition-all' : 'px-3 py-3 rounded-lg font-bold text-sm bg-blue-500 text-white border-2 border-blue-600 transition-all')
+              : (isDarkMode ? 'px-3 py-3 rounded-lg font-bold text-sm bg-slate-600 text-slate-200 border-2 border-slate-500 hover:border-blue-400 transition-all' : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 transition-all')">
             <div class="flex items-center gap-2 justify-center">
               <span class="text-lg">💧</span>
               <span>{{ 'diaperHistory.changeTypes.wet' | translate }}</span>
@@ -203,8 +204,8 @@
           </button>
           <button type="button" (click)="editType.set('poop')"
             [class]="editType() === 'poop' 
-              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-amber-500 text-white border-2 border-amber-600 transition-all'
-              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-300 transition-all'">
+              ? (isDarkMode ? 'px-3 py-3 rounded-lg font-bold text-sm bg-amber-600 text-white border-2 border-amber-500 transition-all' : 'px-3 py-3 rounded-lg font-bold text-sm bg-amber-500 text-white border-2 border-amber-600 transition-all')
+              : (isDarkMode ? 'px-3 py-3 rounded-lg font-bold text-sm bg-slate-600 text-slate-200 border-2 border-slate-500 hover:border-amber-400 transition-all' : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-300 transition-all')">
             <div class="flex items-center gap-2 justify-center">
               <span class="text-lg">💩</span>
               <span>{{ 'diaperHistory.changeTypes.poop' | translate }}</span>
@@ -212,8 +213,8 @@
           </button>
           <button type="button" (click)="editType.set('dry')"
             [class]="editType() === 'dry' 
-              ? 'px-3 py-3 rounded-lg font-bold text-sm bg-gray-500 text-white border-2 border-gray-600 transition-all'
-              : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-gray-300 transition-all'">
+              ? (isDarkMode ? 'px-3 py-3 rounded-lg font-bold text-sm bg-gray-600 text-white border-2 border-gray-500 transition-all' : 'px-3 py-3 rounded-lg font-bold text-sm bg-gray-500 text-white border-2 border-gray-600 transition-all')
+              : (isDarkMode ? 'px-3 py-3 rounded-lg font-bold text-sm bg-slate-600 text-slate-200 border-2 border-slate-500 hover:border-gray-400 transition-all' : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-gray-300 transition-all')">
             <div class="flex items-center gap-2 justify-center">
               <span class="text-lg">✨</span>
               <span>{{ 'diaperHistory.changeTypes.dry' | translate }}</span>
@@ -223,18 +224,18 @@
       </div>
 
       <!-- Notes -->
-      <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
-        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'diaperHistory.modals.notesLabel' | translate }}</label>
+      <div [ngClass]="isDarkMode ? 'bg-slate-700 border-2 border-slate-600 rounded-xl p-4 space-y-2' : 'bg-white border-2 border-green-200 rounded-xl p-4 space-y-2'">
+        <label [ngClass]="isDarkMode ? 'text-xs font-black uppercase tracking-widest text-green-400 block' : 'text-xs font-black uppercase tracking-widest text-green-700 block'">{{ 'diaperHistory.modals.notesLabel' | translate }}</label>
         <input type="text" autofocus (focus)="$any($event.target).select()"
           [ngModel]="editNotes()"
           (ngModelChange)="editNotes.set($event)"
-          class="w-full px-3 py-2 rounded-lg border-2 border-slate-200 focus:border-green-400 focus:ring-2 focus:ring-green-200 outline-none text-sm"
+          [ngClass]="isDarkMode ? 'w-full px-3 py-2 rounded-lg border-2 border-slate-500 bg-slate-600 text-slate-100 placeholder-slate-400 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none text-sm' : 'w-full px-3 py-2 rounded-lg border-2 border-slate-200 focus:border-green-400 focus:ring-2 focus:ring-green-200 outline-none text-sm'"
           [placeholder]="'diaperHistory.modals.notesPlaceholder' | translate" />
-        <p class="text-[11px] text-slate-500">{{ 'diaperHistory.modals.notesHint' | translate }}</p>
+        <p [ngClass]="isDarkMode ? 'text-[11px] text-slate-400' : 'text-[11px] text-slate-500'">{{ 'diaperHistory.modals.notesHint' | translate }}</p>
       </div>
 
-      <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 space-y-3">
-        <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'diaperHistory.modals.diaperLot' | translate }}</label>
+      <div [ngClass]="isDarkMode ? 'bg-slate-700 border-2 border-slate-600 rounded-xl p-4 space-y-3' : 'bg-green-50 border-2 border-green-200 rounded-xl p-4 space-y-3'">
+        <label [ngClass]="isDarkMode ? 'text-xs font-black uppercase tracking-widest text-green-400 block' : 'text-xs font-black uppercase tracking-widest text-green-700 block'">{{ 'diaperHistory.modals.diaperLot' | translate }}</label>
 
         @if (availableDiapers().length > 0) {
           <div class="space-y-2 relative max-h-60 overflow-y-auto pr-1">
@@ -243,7 +244,7 @@
               @if (editDiaperId() === diaper.id) {
                 <!-- Selected diaper with toggle -->
                 <div
-                  class="w-full rounded-xl bg-gradient-to-br from-green-500 to-green-600 border-2 border-green-700 p-4 space-y-3 shadow-lg">
+                  [ngClass]="isDarkMode ? 'w-full rounded-xl bg-gradient-to-br from-green-700 to-green-800 border-2 border-green-600 p-4 space-y-3 shadow-lg' : 'w-full rounded-xl bg-gradient-to-br from-green-500 to-green-600 border-2 border-green-700 p-4 space-y-3 shadow-lg'">
                   <button type="button" (click)="editDiaperId.set(diaper.id)" class="w-full text-left">
                     <div class="flex items-start gap-3">
                       <span class="text-xl">✓</span>
@@ -251,7 +252,7 @@
                         <div class="text-white font-bold text-sm">
                           {{ diaper.brand }} - {{ diaper.size }}
                         </div>
-                        <div class="text-green-100 text-xs mt-1">
+                        <div [ngClass]="isDarkMode ? 'text-green-200 text-xs mt-1' : 'text-green-100 text-xs mt-1'">
                           {{ 'diaperHistory.stock.availableStock' | translate:{ count: diaper.stockCount } }}
                         </div>
                       </div>
@@ -259,19 +260,19 @@
                   </button>
 
                   <!-- Toggle pentru consum din stoc -->
-                  <div class="flex items-center gap-3 p-3 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                  <div [ngClass]="isDarkMode ? 'flex items-center gap-3 p-3 bg-slate-800/50 backdrop-blur-sm rounded-lg border border-slate-600' : 'flex items-center gap-3 p-3 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20'">
                     <button type="button" (click)="editConsumedFromStock.set(!editConsumedFromStock())" 
                       [class]="editConsumedFromStock() 
                         ? 'w-12 h-6 bg-white rounded-full relative transition-all flex-shrink-0'
                         : 'w-12 h-6 bg-green-300 rounded-full relative transition-all flex-shrink-0'">
                       <span [class]="editConsumedFromStock() 
-                        ? 'absolute top-0.5 right-0.5 w-5 h-5 bg-green-600 rounded-full transition-all shadow-sm'
+                        ? (isDarkMode ? 'absolute top-0.5 right-0.5 w-5 h-5 bg-green-700 rounded-full transition-all shadow-sm' : 'absolute top-0.5 right-0.5 w-5 h-5 bg-green-600 rounded-full transition-all shadow-sm')
                         : 'absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-all shadow-sm'">
                       </span>
                     </button>
                     <div class="flex-1">
                       <p class="text-xs font-bold text-white">{{ 'diaperHistory.stock.selectedLabel' | translate }}</p>
-                      <p class="text-[10px] text-green-100">{{ editConsumedFromStock() ? ('diaperHistory.stock.selectedDescriptionOn' | translate) : ('diaperHistory.stock.selectedDescriptionOff' | translate) }}</p>
+                      <p [ngClass]="isDarkMode ? 'text-[10px] text-green-200' : 'text-[10px] text-green-100'">{{ editConsumedFromStock() ? ('diaperHistory.stock.selectedDescriptionOn' | translate) : ('diaperHistory.stock.selectedDescriptionOff' | translate) }}</p>
                     </div>
                   </div>
                 </div>
@@ -283,14 +284,14 @@
               @if (editDiaperId() !== diaper.id) {
                 <!-- Unselected diaper -->
                 <button type="button" (click)="editDiaperId.set(diaper.id)"
-                  class="w-full px-4 py-3 text-left rounded-xl bg-white border-2 border-slate-200 hover:border-green-400 hover:bg-green-50 transition-all duration-200">
+                  [ngClass]="isDarkMode ? 'w-full px-4 py-3 text-left rounded-xl bg-slate-600 border-2 border-slate-500 hover:border-green-500 hover:bg-slate-700 transition-all duration-200' : 'w-full px-4 py-3 text-left rounded-xl bg-white border-2 border-slate-200 hover:border-green-400 hover:bg-green-50 transition-all duration-200'">
                   <div class="flex items-start gap-3">
-                    <span class="text-lg text-slate-400">○</span>
+                    <span [ngClass]="isDarkMode ? 'text-lg text-slate-400' : 'text-lg text-slate-400'">○</span>
                     <div class="flex-1">
-                      <div class="text-green-700 font-bold text-sm">
+                      <div [ngClass]="isDarkMode ? 'text-green-400 font-bold text-sm' : 'text-green-700 font-bold text-sm'">
                         {{ diaper.brand }} - {{ diaper.size }}
                       </div>
-                      <div class="text-green-600 text-xs mt-1">
+                      <div [ngClass]="isDarkMode ? 'text-green-300 text-xs mt-1' : 'text-green-600 text-xs mt-1'">
                         {{ 'diaperHistory.stock.stock' | translate:{ count: diaper.stockCount } }}
                       </div>
                     </div>
@@ -300,9 +301,9 @@
             }
           </div>
         } @else {
-          <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-center">
-            <p class="text-sm text-slate-600">{{ 'diaperHistory.stock.noBatchesTitle' | translate }}</p>
-            <p class="text-xs text-slate-500 mt-1">{{ 'diaperHistory.stock.noBatchesSubtitle' | translate }}</p>
+          <div [ngClass]="isDarkMode ? 'bg-slate-600 border-2 border-slate-500 rounded-xl p-4 text-center' : 'bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-center'">
+            <p [ngClass]="isDarkMode ? 'text-sm text-slate-300' : 'text-sm text-slate-600'">{{ 'diaperHistory.stock.noBatchesTitle' | translate }}</p>
+            <p [ngClass]="isDarkMode ? 'text-xs text-slate-400 mt-1' : 'text-xs text-slate-500 mt-1'">{{ 'diaperHistory.stock.noBatchesSubtitle' | translate }}</p>
           </div>
         }
       </div>
@@ -320,8 +321,8 @@
     (save)="confirmDelete()"
     (close)="closeDeleteConfirm()">
     <div content>
-      <p class="text-slate-700">{{ 'diaperHistory.modals.deleteMessage' | translate }}</p>
-      <p class="text-sm text-slate-500 mt-2">{{ 'diaperHistory.modals.deleteHint' | translate }}</p>
+      <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'">{{ 'diaperHistory.modals.deleteMessage' | translate }}</p>
+      <p [ngClass]="isDarkMode ? 'text-sm text-slate-400 mt-2' : 'text-sm text-slate-500 mt-2'">{{ 'diaperHistory.modals.deleteHint' | translate }}</p>
     </div>
   </app-modal-layout>
 

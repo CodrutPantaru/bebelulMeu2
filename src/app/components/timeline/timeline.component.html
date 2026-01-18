@@ -8,42 +8,37 @@
 
   <div class="page-content-wrapper">
 
-<div class="min-h-screen bg-gradient-to-b from-slate-50 to-blue-50/30 pb-32 font-sans relative overflow-x-hidden">
+<div class="min-h-screen pb-32 font-sans relative overflow-x-hidden timeline-shell" [ngClass]="isDarkMode ? 'timeline-bg-dark text-slate-100' : 'bg-gradient-to-b from-slate-50 to-blue-50/30 text-slate-900'">
   
   <section class="px-6 mb-6">
-    <div class="bg-white/90 backdrop-blur-xl p-6 rounded-3xl shadow-lg shadow-slate-200/50 border border-slate-100">
-      <div class="flex justify-between items-center mb-4">
-        <div>
-          <p class="text-xs uppercase tracking-[0.12em] font-black text-slate-400">{{ 'timeline.protectionLevel' | translate }}</p>
-          <p class="text-2xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            {{ progressPercent() | number:'1.0-0' }}%
-          </p>
-        </div>
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-purple-600 text-white flex items-center justify-center text-2xl shadow-lg">
-          💪
-        </div>
-      </div>
-      <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden shadow-inner relative">
-        <div class="h-full bg-gradient-to-r from-blue-500 via-blue-600 to-purple-600 transition-all duration-700 ease-out shadow-lg relative"
-             [style.width.%]="progressPercent()">
-          <div class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"></div>
-        </div>
-      </div>
+    <div class="p-4 rounded-2xl border shadow-sm"
+         [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100 shadow-black/40' : 'bg-white/90 border-slate-200 text-slate-700'">
+      <p class="text-base font-black tracking-wide"
+         [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">
+        {{ 'timeline.nationalSchemeNote' | translate:{ country: activeVaccineCountryLabel() } }}
+      </p>
     </div>
   </section>
 
-  <nav class="px-6 flex gap-3 mb-8 sticky top-20 z-30 bg-gradient-to-b from-slate-50/95 to-blue-50/70 backdrop-blur-sm py-3 shadow-sm border-b border-white/60">
+  <nav class="px-6 flex gap-3 mb-8 sticky top-20 z-30 backdrop-blur-sm py-3 shadow-sm border-b filter-nav"
+       [ngClass]="isDarkMode ? 'bg-slate-900/80 border-slate-800 shadow-black/30' : 'bg-gradient-to-b from-slate-50/95 to-blue-50/70 border-white/60'">
     @for (f of ['timeline.allVaccines', 'timeline.upcoming', 'timeline.completed']; track f) {
       <button (click)="currentFilter.set(f)"
-              [class]="'flex-1 py-4 rounded-3xl text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300 ' + 
-                       (currentFilter() === f ? 'bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-2xl shadow-slate-400/30 scale-105' : 'bg-white/90 backdrop-blur-md text-slate-400 shadow-lg shadow-slate-200/50 border border-slate-200/50 hover:scale-102')">
+              class="flex-1 py-4 rounded-3xl text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300 filter-btn"
+              [ngClass]="currentFilter() === f 
+                ? (isDarkMode 
+                    ? 'bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-blue-900/50 scale-105' 
+                    : 'bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-2xl shadow-slate-400/30 scale-105')
+                : (isDarkMode 
+                    ? 'bg-slate-800/80 border border-slate-700 text-slate-300 shadow-black/30 hover:border-slate-500 hover:text-white hover:scale-102' 
+                    : 'bg-white/90 backdrop-blur-md text-slate-400 shadow-lg shadow-slate-200/50 border border-slate-200/50 hover:scale-102')">
         {{ f | translate }}
       </button>
     }
   </nav>
 
   <main class="px-6 relative">
-    <div class="absolute left-11 top-2 bottom-4 w-1 bg-gradient-to-b from-blue-200 via-purple-200 to-transparent rounded-full"></div>
+    <div class="absolute left-11 top-2 bottom-4 w-1 bg-gradient-to-b from-blue-200 via-purple-200 to-transparent rounded-full timeline-line" [ngClass]="isDarkMode ? 'from-blue-500/40 via-purple-500/30 to-transparent' : ''"></div>
 
     <div class="space-y-8 relative">
       @for (item of displayList(); track item.id) {
@@ -56,10 +51,18 @@
           }
           
           <div class="relative z-10 flex flex-col items-center pt-1">
-            <div [class]="'w-14 h-14 rounded-2xl flex items-center justify-center border-4 border-white transition-all duration-500 shadow-lg relative ' + 
-                 (item.isDone ? 'bg-gradient-to-br from-green-400 to-green-600 shadow-green-200 scale-110 rotate-6' : 
-                  item.isUpcoming ? 'bg-gradient-to-br from-orange-400 to-red-500 shadow-orange-300' : 
-                  'bg-gradient-to-br from-white to-slate-50 shadow-slate-200 border-slate-200')">
+            <div [class]="'w-14 h-14 rounded-2xl flex items-center justify-center border-4 transition-all duration-500 shadow-lg relative ' + 
+                 (item.isDone 
+                   ? (isDarkMode 
+                       ? 'bg-gradient-to-br from-emerald-600 to-emerald-700 shadow-emerald-900/40 border-emerald-700 scale-110 rotate-6' 
+                       : 'bg-gradient-to-br from-green-400 to-green-600 shadow-green-200 border-white scale-110 rotate-6') 
+                   : item.isUpcoming 
+                     ? (isDarkMode 
+                         ? 'bg-gradient-to-br from-orange-700 to-red-800 shadow-black/40 border-slate-900' 
+                         : 'bg-gradient-to-br from-orange-400 to-red-500 shadow-orange-300 border-white') 
+                     : (isDarkMode 
+                         ? 'bg-gradient-to-br from-slate-800 to-slate-900 shadow-black/40 border-slate-800 text-slate-100' 
+                         : 'bg-gradient-to-br from-white to-slate-50 shadow-slate-200 border-slate-200'))">
               @if (item.isDone) {
                 <span class="text-white text-2xl font-bold animate-in zoom-in duration-300">✓</span>
               } @else if (item.isUpcoming) {
@@ -73,9 +76,14 @@
             </div>
           </div>
 
-          <div [class]="'flex-1 p-6 rounded-[2rem] shadow-xl border relative transition-all hover:shadow-2xl group-hover:scale-[1.02] ' + 
-                       (item.isUpcoming && !item.isDone ? 'bg-gradient-to-br from-orange-50 via-orange-100/30 to-red-50 border-orange-200 shadow-orange-200/50' : 
-                        'bg-white shadow-slate-200/50 border-slate-100')">
+            <div [class]="'flex-1 p-6 rounded-[2rem] shadow-xl border relative transition-all hover:shadow-2xl group-hover:scale-[1.02] timeline-card ' + 
+               (item.isUpcoming && !item.isDone 
+                 ? (isDarkMode 
+                   ? 'bg-gradient-to-br from-orange-900 via-red-900 to-red-950 border-red-800 shadow-black/40 text-orange-100' 
+                   : 'bg-gradient-to-br from-orange-50 via-orange-100/30 to-red-50 border-orange-200 shadow-orange-200/50') 
+                 : (isDarkMode 
+                   ? 'bg-slate-800/80 border-slate-700 shadow-black/40 text-slate-100' 
+                   : 'bg-white shadow-slate-200/50 border-slate-100'))">
             
             <div class="absolute -top-4 -right-3 flex gap-2 z-10">
               @if (item.isOptional) {
@@ -86,7 +94,7 @@
                 </button>
               }
               @if (item.isUpcoming && !item.isDone) {
-                <div class="px-5 py-2.5 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg shadow-orange-300/50 border-4 border-white">
+                <div class="px-5 py-2.5 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg shadow-orange-300/50 border-4" [ngClass]="isDarkMode ? 'border-slate-900 shadow-black/40' : 'border-white'">
                   🔥 {{ item.daysUntil }} {{ 'timeline.daysUntil' | translate }}
                 </div>
               }
@@ -104,33 +112,35 @@
             <div class="mb-4 cursor-pointer active:scale-[0.98] transition-all" (click)="selectedVaccine.set(item)">
               <div class="flex justify-center items-start mb-3 gap-2">
                 @if (item.isOptional) {
-                  <span class="text-[9px] font-black px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 shadow-sm">
+                  <span class="text-[9px] font-black px-3 py-1.5 rounded-xl border shadow-sm" [ngClass]="isDarkMode ? 'bg-purple-900/30 text-purple-200 border-purple-700' : 'bg-purple-50 text-purple-700 border-purple-200'">
                     ⭐ {{ 'timeline.optional' | translate }}
                   </span>
                 }
-                <span [class]="'text-[11px] font-black px-3 py-1.5 rounded-xl border shadow-sm ' + 
-                              (item.isUpcoming && !item.isDone ? 'text-orange-700 bg-orange-50 border-orange-200' : 
-                               'text-blue-600 bg-gradient-to-r from-blue-50 to-purple-50 border-blue-100/50')">
+                <span class="text-[11px] font-black px-3 py-1.5 rounded-xl border shadow-sm date-chip" [ngClass]="item.isUpcoming && !item.isDone
+                    ? (isDarkMode ? 'text-orange-100 bg-gradient-to-r from-orange-700 to-red-700 border-orange-600' : 'text-orange-700 bg-orange-50 border-orange-200')
+                    : (isDarkMode ? 'text-blue-100 bg-gradient-to-r from-slate-800 to-slate-900 border-slate-700' : 'text-blue-600 bg-gradient-to-r from-blue-50 to-purple-50 border-blue-100/50')">
                   📅 {{ item.dueDate | date:'dd MMMM yyyy' }}
                 </span>
               </div>
               <h3 [class]="'font-black text-lg leading-tight mb-2 ' + 
-                          (item.isUpcoming && !item.isDone ? 'text-red-800' : 'text-slate-800')">
+                          (item.isUpcoming && !item.isDone ? 'text-red-800' : 'text-slate-800')" [ngClass]="isDarkMode ? 'text-slate-100' : ''">
                 {{ item.name }}
               </h3>
-              <p class="text-xs text-slate-500 font-semibold leading-relaxed">🛡️ {{ item.diseases }}</p>
+              <p class="text-xs font-semibold leading-relaxed" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">🛡️ {{ item.diseases }}</p>
             </div>
 
-            <div class="flex items-center justify-between pt-4 border-t-2 border-slate-50">
-              <span [class]="'text-[10px] font-black tracking-[0.1em] px-4 py-2 rounded-xl shadow-sm ' + 
-                            (item.isDone ? 'text-green-600 bg-green-50' : 
-                             item.isUpcoming ? 'text-white bg-gradient-to-r from-orange-600 to-red-600 shadow-orange-300' : 
-                             'text-slate-400 bg-slate-50')">
+            <div class="flex items-center justify-between pt-4 border-t-2 border-slate-50" [ngClass]="isDarkMode ? 'border-slate-700' : ''">
+              <span class="text-[10px] font-black tracking-[0.1em] px-4 py-2 rounded-xl shadow-sm status-chip" [ngClass]="item.isDone
+                ? (isDarkMode ? 'text-emerald-200 bg-emerald-900/40 border border-emerald-700 shadow-emerald-900/30' : 'text-green-600 bg-green-50')
+                : item.isUpcoming ? 'text-white bg-gradient-to-r from-orange-600 to-red-600 shadow-orange-300' 
+                : (isDarkMode ? 'text-slate-200 bg-slate-800 border border-slate-700 shadow-black/20' : 'text-slate-400 bg-slate-50')">
                 {{ item.isDone ? ('timeline.statusDone' | translate) : item.isUpcoming ? ('timeline.statusUrgent' | translate) : ('timeline.statusSchedule' | translate) }}
               </span>
               <button (click)="toggleDone(item.id, $event)"
-                      [class]="'w-12 h-12 rounded-2xl border-3 flex items-center justify-center transition-all active:scale-90 shadow-md ' + 
-                               (item.isDone ? 'bg-gradient-to-br from-green-400 to-green-600 border-green-500 shadow-green-200' : 'bg-white border-slate-300 hover:border-slate-400 hover:shadow-lg shadow-slate-200')">
+                      class="w-12 h-12 rounded-2xl border-3 flex items-center justify-center transition-all active:scale-90 shadow-md done-toggle"
+                      [ngClass]="item.isDone 
+                        ? (isDarkMode ? 'bg-gradient-to-br from-emerald-500 to-emerald-700 border-emerald-500 shadow-emerald-900/40' : 'bg-gradient-to-br from-green-400 to-green-600 border-green-500 shadow-green-200') 
+                        : (isDarkMode ? 'bg-slate-800 border-slate-600 hover:border-slate-400 hover:shadow-black/30 text-slate-200' : 'bg-white border-slate-300 hover:border-slate-400 hover:shadow-lg shadow-slate-200')">
                 @if (item.isDone) { 
                   <span class="text-white text-lg font-bold">✓</span> 
                 } @else {
@@ -141,12 +151,12 @@
           </div>
         </div>
       } @empty {
-        <div class="flex flex-col items-center justify-center py-24 text-center">
-          <div class="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-[2rem] flex items-center justify-center mb-6 shadow-xl shadow-blue-100">
+        <div class="flex flex-col items-center justify-center py-24 text-center empty-state" [ngClass]="isDarkMode ? 'text-slate-200' : ''">
+          <div class="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-[2rem] flex items-center justify-center mb-6 shadow-xl shadow-blue-100" [ngClass]="isDarkMode ? 'from-slate-800 to-slate-900 shadow-black/40 text-white' : ''">
             <span class="text-5xl">✨</span>
           </div>
-          <p class="text-slate-600 font-bold text-lg">{{ 'timeline.noVaccines' | translate }}</p>
-          <p class="text-slate-400 text-sm mt-2">{{ 'timeline.tryAnotherFilter' | translate }}</p>
+          <p class="font-bold text-lg" [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-600'">{{ 'timeline.noVaccines' | translate }}</p>
+          <p class="text-sm mt-2" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'">{{ 'timeline.tryAnotherFilter' | translate }}</p>
         </div>
       }
     </div>
@@ -155,58 +165,60 @@
   @if (selectedVaccine(); as v) {
     <div class="fixed inset-0 z-[100] flex items-end justify-center bg-slate-900/60 backdrop-blur-sm transition-all">
       
-      <div class="bg-white w-full max-w-md rounded-t-[3.5rem] p-8 shadow-2xl popup-container transform transition-transform"
+       <div class="w-full max-w-md rounded-t-[3.5rem] p-8 shadow-2xl popup-container transform transition-transform timeline-modal"
+         [ngClass]="isDarkMode ? 'bg-slate-900/95 text-slate-100 shadow-black/60 border border-slate-800' : 'bg-white text-slate-900'"
            [style.transform]="'translateY(' + popupOffset() + 'px)'"
            (mousedown)="onDragStart($event)"
            (touchstart)="onDragStart($event)"
            (click)="$event.stopPropagation()">
         
-        <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8 cursor-grab active:cursor-grabbing"></div>
+        <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8 cursor-grab active:cursor-grabbing" [ngClass]="isDarkMode ? 'bg-slate-600' : ''"></div>
 
         <div class="flex justify-between items-start mb-6">
           <div class="pr-8">
-            <h3 class="text-2xl font-black text-slate-800 leading-tight">{{ v.name }}</h3>
-            <p class="text-blue-500 font-bold text-xs mt-1 uppercase tracking-widest italic">{{ v.diseases }}</p>
+            <h3 class="text-2xl font-black leading-tight" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ v.name }}</h3>
+            <p class="font-bold text-xs mt-1 uppercase tracking-widest italic" [ngClass]="isDarkMode ? 'text-blue-300' : 'text-blue-500'">{{ v.diseases }}</p>
           </div>
-          <button (click)="selectedVaccine.set(null)" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-slate-400">✕</button>
+          <button (click)="selectedVaccine.set(null)" class="w-10 h-10 rounded-full flex items-center justify-center" [ngClass]="isDarkMode ? 'bg-slate-800 text-slate-200' : 'bg-slate-50 text-slate-400'">✕</button>
         </div>
 
         <div class="space-y-6">
           <div class="grid grid-cols-2 gap-4">
-            <div class="bg-slate-50 p-4 rounded-3xl">
-              <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">📍 {{ 'timeline.locationLabel' | translate }}</span>
-              <p class="text-slate-700 text-xs font-bold">{{ v.location }}</p>
+            <div class="p-4 rounded-3xl border" [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-700'">
+              <span class="text-[9px] font-black uppercase tracking-widest block mb-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'">📍 {{ 'timeline.locationLabel' | translate }}</span>
+              <p class="text-xs font-bold" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">{{ v.location }}</p>
             </div>
-            <div class="bg-slate-50 p-4 rounded-3xl">
-              <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1">💉 {{ 'timeline.typeLabel' | translate }}</span>
-              <p class="text-slate-700 text-xs font-bold">{{ v.administration.split(' ')[0] }}</p>
+            <div class="p-4 rounded-3xl border" [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-700'">
+              <span class="text-[9px] font-black uppercase tracking-widest block mb-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'">💉 {{ 'timeline.typeLabel' | translate }}</span>
+              <p class="text-xs font-bold" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">{{ v.administration.split(' ')[0] }}</p>
             </div>
           </div>
 
-          <div class="bg-blue-50/40 p-5 rounded-[2rem] border border-blue-50">
-            <p class="text-[9px] text-blue-400 font-black uppercase tracking-widest mb-2 px-1">{{ 'timeline.procedureLabel' | translate }}</p>
-            <p class="text-slate-700 text-xs leading-relaxed font-medium italic">"{{ v.administration }}"</p>
+          <div class="p-5 rounded-[2rem] border" [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-blue-50/40 border-blue-50'">
+            <p class="text-[9px] font-black uppercase tracking-widest mb-2 px-1" [ngClass]="isDarkMode ? 'text-blue-300' : 'text-blue-400'">{{ 'timeline.procedureLabel' | translate }}</p>
+            <p class="text-xs leading-relaxed font-medium italic" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">"{{ v.administration }}"</p>
           </div>
 
           <div>
             <div class="flex justify-between items-end mb-3 px-1">
-              <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">{{ 'timeline.discomfort' | translate }}</span>
-              <span class="text-sm font-black text-slate-800">{{ v.painLevel }}/10</span>
+              <span class="text-[10px] font-black uppercase tracking-widest" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'">{{ 'timeline.discomfort' | translate }}</span>
+              <span class="text-sm font-black" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ v.painLevel }}/10</span>
             </div>
             <div class="flex gap-1.5 h-2.5">
               @for (step of [1,2,3,4,5,6,7,8,9,10]; track step) {
                 <div [class]="'flex-1 rounded-full transition-all duration-700 ' + 
-                     (step <= v.painLevel ? (v.painLevel <= 3 ? 'bg-green-400' : v.painLevel <= 6 ? 'bg-yellow-400' : 'bg-red-400') : 'bg-slate-100')">
+                     (step <= v.painLevel ? (v.painLevel <= 3 ? 'bg-green-400' : v.painLevel <= 6 ? 'bg-yellow-400' : 'bg-red-400') : 'bg-slate-100')"
+                     [ngClass]="isDarkMode && step > v.painLevel ? 'bg-slate-700' : ''">
                 </div>
               }
             </div>
           </div>
 
           <div>
-            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-3 px-1">{{ 'timeline.reactions' | translate }}</span>
+            <span class="text-[10px] font-black uppercase tracking-widest block mb-3 px-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'">{{ 'timeline.reactions' | translate }}</span>
             <div class="flex flex-wrap gap-2">
               @for (effect of v.sideEffects; track effect) {
-                <span class="px-4 py-2 bg-red-50 text-red-600 text-[10px] font-black rounded-2xl border border-red-100/30 shadow-sm shadow-red-50">
+                <span class="px-4 py-2 text-[10px] font-black rounded-2xl border shadow-sm" [ngClass]="isDarkMode ? 'bg-red-900/30 text-red-100 border-red-700 shadow-red-900/40' : 'bg-red-50 text-red-600 border-red-100/30 shadow-red-50'">
                   {{ effect }}
                 </span>
               }
@@ -215,7 +227,7 @@
         </div>
 
         <button (click)="selectedVaccine.set(null)" 
-                class="w-full mt-10 py-5 bg-slate-900 text-white rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-slate-200 active:scale-95 transition-all">
+                class="w-full mt-10 py-5 rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-xl active:scale-95 transition-all" [ngClass]="isDarkMode ? 'bg-blue-600 text-white shadow-blue-900/50' : 'bg-slate-900 text-white shadow-slate-200'">
           {{ 'timeline.gotIt' | translate }}
         </button>
       </div>
@@ -236,37 +248,41 @@
       
       <div content class="space-y-5">
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'timeline.vaccineNameLabel' | translate }} <span class="text-red-600">*</span></label>
+          <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.vaccineNameLabel' | translate }} <span class="text-red-600">*</span></label>
           <input 
             [(ngModel)]="newVaccineName"
             type="text" 
             [placeholder]="'timeline.vaccineNamePlaceholder' | translate"
-            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+            class="w-full px-4 py-3 border-2 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
+            [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100 placeholder:text-slate-500' : 'bg-slate-50 border-slate-200 text-slate-800 placeholder:text-slate-400'">
         </div>
 
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'timeline.dateLabel' | translate }} <span class="text-red-600">*</span></label>
+          <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.dateLabel' | translate }} <span class="text-red-600">*</span></label>
           <input 
             [(ngModel)]="newVaccineDate"
             type="date" 
             lang="ro" 
-            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+            class="w-full px-4 py-3 border-2 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
+            [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-800'">
         </div>
 
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'timeline.diseasesLabel' | translate }}</label>
+          <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.diseasesLabel' | translate }}</label>
           <input 
             [(ngModel)]="newVaccineDiseases"
             type="text" 
             [placeholder]="'timeline.diseasesPlaceholder' | translate"
-            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+            class="w-full px-4 py-3 border-2 rounded-2xl text-sm font-semibold placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
+            [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100 placeholder:text-slate-500' : 'bg-slate-50 border-slate-200 text-slate-800'">
         </div>
 
         <div>
-          <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'timeline.locationLabel' | translate }}</label>
+          <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.locationLabel' | translate }}</label>
           <select 
             [(ngModel)]="newVaccineLocation"
-            class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+            class="w-full px-4 py-3 border-2 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
+            [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-800'">
             <option value="familyDoctor">{{ 'timeline.location.familyDoctor' | translate }}</option>
             <option value="privateClinic">{{ 'timeline.location.privateClinic' | translate }}</option>
             <option value="hospital">{{ 'timeline.location.hospital' | translate }}</option>
@@ -282,25 +298,25 @@
     <div class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
          (click)="showCalendarConfirm.set(false)">
       
-      <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300"
+      <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300 timeline-modal" [ngClass]="isDarkMode ? 'bg-slate-900/95 text-slate-100 shadow-black/60 border border-slate-800' : ''"
            (click)="$event.stopPropagation()">
         
-        <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+        <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg" [ngClass]="isDarkMode ? 'from-orange-500 to-red-500 shadow-black/40' : ''">
           <span class="text-4xl">🔔</span>
         </div>
 
-        <h3 class="text-xl font-black text-slate-800 text-center mb-3">{{ 'timeline.calendarQuestion' | translate }}</h3>
-        <p class="text-sm text-slate-500 text-center mb-8 leading-relaxed">
+        <h3 class="text-xl font-black text-center mb-3" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ 'timeline.calendarQuestion' | translate }}</h3>
+        <p class="text-sm text-center mb-8 leading-relaxed" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">
           {{ 'timeline.calendarInfo' | translate }}
         </p>
 
         <div class="flex gap-3">
           <button (click)="showCalendarConfirm.set(false)" 
-                  class="flex-1 py-3 bg-slate-100 text-slate-700 rounded-2xl font-bold text-sm active:scale-95 transition-all">
+                  class="flex-1 py-3 rounded-2xl font-bold text-sm active:scale-95 transition-all" [ngClass]="isDarkMode ? 'bg-slate-800 text-slate-100' : 'bg-slate-100 text-slate-700'">
             {{ 'timeline.cancel' | translate }}
           </button>
           <button (click)="confirmCalendarReminder()" 
-                  class="flex-1 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-200 active:scale-95 transition-all">
+                  class="flex-1 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-200 active:scale-95 transition-all" [ngClass]="isDarkMode ? 'shadow-black/40' : ''">
             {{ 'timeline.continue' | translate }}
           </button>
         </div>

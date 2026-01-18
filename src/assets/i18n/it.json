@@ -723,6 +723,15 @@
       "perDay": "Al giorno",
       "monthlyCost": "💰 Costo mensile:"
     },
+    "temperatures": {
+      "title": "Temperature",
+      "totalReadings": "Letture",
+      "average": "Media",
+      "range": "Intervallo",
+      "fever": "Febbre (≥37.5°C)",
+      "highFever": "Febbre alta (≥38.5°C)",
+      "noData": "Nessuna registrazione temperatura"
+    },
     "vaccines": {
       "title": "💉 Vaccini",
       "administeredThisMonth": "Somministrati questo mese"
@@ -1012,7 +1021,8 @@
       "portionHint": "~{{ml}} ml ({{grams}}g polvere)",
       "variant": "Var",
       "grams": "g",
-      "notesPlaceholder": "sonno, appetito, ecc."
+      "notesPlaceholder": "sonno, appetito, ecc.",
+      "futureWarning": "Attenzione! Hai selezionato una data futura. Questo potrebbe influire sulle statistiche e sui timer."
     },
     "types": {
       "breastmilk": "Materno",
@@ -1264,7 +1274,14 @@
     "defaultSideEffect": "Possibili reazioni lievi",
     "scheduleReminder": "Pianifica promemoria",
     "daysUntil": "giorni",
-    "deleteOptional": "Elimina vaccino facoltativo"
+    "deleteOptional": "Elimina vaccino facoltativo",
+    "nationalSchemeNote": "Qui trovi i vaccini consigliati dal calendario nazionale di {{country}}",
+    "noVaccines": "Nessun vaccino programmato ancora"
+  },
+  "countries": {
+    "ro": "Romania",
+    "en": "Regno Unito",
+    "it": "Italia"
   },
   "toasts": {
     "success": {
@@ -1806,6 +1823,8 @@
     "breastmilk": "Seno",
     "pumped": "Latte materno (biberon)",
     "formula": "Latte artificiale",
+    "setAsDefault": "Imposta come predefinito",
+    "defaultTypeSet": "{{type}} impostato come tipo predefinito per pasto rapido",
     "breastfeedingTimer": "⏱️ Timer allattamento",
     "leftBreast": "← Seno sinistro",
     "rightBreast": "Seno destro →",
@@ -1813,7 +1832,7 @@
     "configureBreastflow": "Configura flusso",
     "currentBreast": "Seno usato:",
     "switch": "🔄 Cambia seno",
-    "stop": "⏹️ Ferma",
+    "stop": "Ferma",
     "orientativeVolume": "Volume stimato: ~{{volume}} ml",
     "pumpedMilkVolume": "Quantità latte (ml) *",
     "exPumpedVolume": "Es: 120 ml",
@@ -2056,6 +2075,8 @@
   },
   "header": {
     "install": "Installa",
+    "darkMode": "Modalità scura",
+    "lightMode": "Modalità chiara",
     "notificationTitle": "Attiva avvisi",
     "notificationDesc": "Ricevi promemoria per pasti, sonno o trattamenti.",
     "enableNotifications": "Attiva ora",
@@ -2115,6 +2136,13 @@
         "description": "Informazioni su stitichezza e problemi digestivi"
       }
     }
+  },
+  "timers": {
+    "oneMinute": "1 minuto",
+    "minutes": "{{count}} minuti",
+    "timerAlert": "Avviso Timer",
+    "aboutToExpire": "{{title}} scade tra {{time}}",
+    "timerExpired": "{{title}} è scaduto!"
   },
   "languages": {
     "ro": "Română",

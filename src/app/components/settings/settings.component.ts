@@ -1,5 +1,5 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -27,6 +27,7 @@ export class SettingsComponent {
   appInfo = inject(AppInfoService);
   modal = inject(ModalService);
   private translate = inject(TranslateService);
+  private document = inject(DOCUMENT);
 
   user = this.auth.user;
   hasProAccess = this.auth.hasProAccess;
@@ -43,6 +44,10 @@ export class SettingsComponent {
   constructor() {
     // Clear active child when entering settings
     this.storage.setActiveChild(null);
+  }
+
+  get isDarkMode(): boolean {
+    return (this.document as Document).documentElement.classList.contains('dark');
   }
 
   logout(): void {

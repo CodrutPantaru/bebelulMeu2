@@ -8,11 +8,11 @@
 
   <div class="page-content-wrapper">
 
-<div class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 pb-24">
+<div class="min-h-screen pb-24" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950' : 'bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50'">
   <div class="container mx-auto px-4 md:px-6 py-4 md:py-6 max-w-4xl">
     
     <!-- Notification Section & Child Info -->
-    <div class="bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600 rounded-2xl md:rounded-3xl p-3 md:p-4 mb-4 md:mb-6 shadow-xl relative overflow-hidden">
+    <div class="rounded-2xl md:rounded-3xl p-3 md:p-4 mb-4 md:mb-6 shadow-xl relative overflow-hidden" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 border border-slate-700' : 'bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600'">
       <!-- Decorative background elements -->
       <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
       <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full blur-2xl -ml-12 -mb-12"></div>
@@ -46,26 +46,26 @@
 
     <!-- No Child Selected -->
     @if (!currentChild()) {
-      <div class="bg-white rounded-2xl md:rounded-3xl shadow-lg md:shadow-xl p-6 md:p-8 text-center">
-        <p class="text-slate-600 text-base md:text-lg">{{ 'common.selectChild' | translate }}</p>
+      <div class="rounded-2xl md:rounded-3xl shadow-lg md:shadow-xl p-6 md:p-8 text-center" [ngClass]="isDarkMode ? 'bg-slate-900/80 border border-slate-800 text-slate-300' : 'bg-white text-slate-600'">
+        <p class="text-base md:text-lg" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'">{{ 'common.selectChild' | translate }}</p>
       </div>
     }
 
     <!-- Treatments List -->
     @if (currentChild()) {
       @if (treatments().length === 0) {
-        <div class="bg-white rounded-2xl md:rounded-3xl shadow-lg md:shadow-xl p-6 md:p-8 text-center">
+        <div class="rounded-2xl md:rounded-3xl shadow-lg md:shadow-xl p-6 md:p-8 text-center" [ngClass]="isDarkMode ? 'bg-slate-900/80 border border-slate-800' : 'bg-white'">
           <div class="text-5xl md:text-6xl mb-3 md:mb-4">💊</div>
-          <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2">{{ 'treatments.noTreatments' | translate }}</h3>
-          <p class="text-slate-600 text-sm md:text-base">{{ 'treatments.addFirst' | translate }} {{ currentChild()!.name }}</p>
+          <h3 class="text-lg md:text-xl font-bold mb-2" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ 'treatments.noTreatments' | translate }}</h3>
+          <p class="text-sm md:text-base" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'">{{ 'treatments.addFirst' | translate }} {{ currentChild()!.name }}</p>
         </div>
       } @else {
         <!-- Grouped by condition - New Design -->
         <div class="space-y-4 md:space-y-6">
           @for (group of groupedTreatments(); track group.condition) {
-            <div class="bg-white rounded-2xl md:rounded-3xl overflow-hidden border-2 border-slate-200 shadow-lg md:shadow-xl">
+            <div class="rounded-2xl md:rounded-3xl overflow-hidden border-2 shadow-lg md:shadow-xl" [ngClass]="isDarkMode ? 'bg-slate-900/80 border-slate-800 shadow-black/40' : 'bg-white border-slate-200'">
               <!-- Condition Header - Big and Bold -->
-              <div class="bg-gradient-to-r from-purple-500 via-purple-600 to-pink-600 px-4 md:px-7 py-4 md:py-6">
+              <div class="px-4 md:px-7 py-4 md:py-6" [ngClass]="isDarkMode ? 'bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 border-b border-slate-700' : 'bg-gradient-to-r from-purple-500 via-purple-600 to-pink-600'">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4">
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2 md:gap-3 mb-2">
@@ -99,12 +99,12 @@
               <!-- Treatments List under condition -->
               <div class="divide-y divide-slate-100">
                 @for (treatment of group.treatments; track treatment.id) {
-                  <div class="p-4 md:p-6 hover:bg-slate-50/50 transition-colors border-l-4 border-purple-300">
+                  <div class="p-4 md:p-6 transition-colors border-l-4" [ngClass]="isDarkMode ? 'hover:bg-slate-800/30 border-purple-600' : 'hover:bg-slate-50/50 border-purple-300'">
                     <!-- Medicine Header -->
-                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4 pb-4 border-b" [ngClass]="isDarkMode ? 'border-slate-700' : 'border-slate-100'">
                       <div class="flex-1 min-w-0">
-                        <h4 class="text-lg md:text-xl font-black text-slate-900">{{ treatment.medicineName }}</h4>
-                        <p class="text-sm md:text-base text-slate-600 mt-1 font-bold">{{ treatment.dosage }} • {{ getFrequencyLabel(treatment.frequency) }}</p>
+                        <h4 class="text-lg md:text-xl font-black" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'">{{ treatment.medicineName }}</h4>
+                        <p class="text-sm md:text-base mt-1 font-bold" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'">{{ treatment.dosage }} • {{ getFrequencyLabel(treatment.frequency) }}</p>
                       </div>
                       <span [class]="'px-3 md:px-4 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-black whitespace-nowrap ' + getStatusColor(treatment.status)">
                         {{ getStatusLabel(treatment.status) }}
@@ -112,11 +112,11 @@
                     </div>
 
                     <!-- Medicine Details Grid -->
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 pb-4 border-b border-slate-100">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 pb-4 border-b" [ngClass]="isDarkMode ? 'border-slate-700' : 'border-slate-100'">
                       <!-- Stock Indicator -->
                       @if (getMedicineStock(treatment.medicineName, treatment.medicineId); as stock) {
-                        <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
-                          <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">{{ 'common.stock' | translate }}</p>
+                        <div class="rounded-xl p-3" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-800 to-slate-700 border border-slate-700' : 'bg-gradient-to-br from-slate-50 to-slate-100'">
+                          <p class="text-xs font-bold uppercase tracking-widest mb-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'">{{ 'common.stock' | translate }}</p>
                           <p [ngClass]="stock.quantity! <= 0 ? 'text-red-600' : stock.quantity! <= (stock.initialQuantity! * 0.2) ? 'text-orange-600' : 'text-green-600'"
                              class="text-lg font-black">
                             {{ stock.quantity }} {{ stock.unit }}
@@ -125,16 +125,16 @@
                       }
                       
                       <!-- Start Date -->
-                      <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
-                        <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">{{ 'treatments.labels.start' | translate }}</p>
-                        <p class="text-base font-black text-slate-900">{{ treatment.startDate | date:'dd MMM' }}</p>
+                      <div class="rounded-xl p-3" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-800 to-slate-700 border border-slate-700' : 'bg-gradient-to-br from-slate-50 to-slate-100'">
+                        <p class="text-xs font-bold uppercase tracking-widest mb-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'">{{ 'treatments.labels.start' | translate }}</p>
+                        <p class="text-base font-black" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'">{{ treatment.startDate | date:'dd MMM' }}</p>
                       </div>
 
                       <!-- Next Dose Timer -->
                       @if (getNextDoseTime(treatment); as nextDose) {
-                        <div [class]="'rounded-xl p-3 ' + (isDoseDue(nextDose) ? 'bg-gradient-to-br from-red-50 to-red-100 border-2 border-red-300 animate-pulse' : 'bg-gradient-to-br from-blue-50 to-blue-100')">
-                          <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">{{ 'treatments.labels.nextDose' | translate }}</p>
-                          <p [class]="isDoseDue(nextDose) ? 'text-red-600 text-base font-black' : 'text-blue-600 text-base font-black'">
+                        <div [class]="'rounded-xl p-3 ' + (isDoseDue(nextDose) ? (isDarkMode ? 'bg-gradient-to-br from-red-950/70 to-red-900/70 border-2 border-red-600 animate-pulse' : 'bg-gradient-to-br from-red-50 to-red-100 border-2 border-red-300 animate-pulse') : (isDarkMode ? 'bg-gradient-to-br from-slate-800 to-slate-700 border border-slate-700' : 'bg-gradient-to-br from-blue-50 to-blue-100'))">
+                          <p class="text-xs font-bold uppercase tracking-widest mb-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'">{{ 'treatments.labels.nextDose' | translate }}</p>
+                          <p [class]="isDoseDue(nextDose) ? (isDarkMode ? 'text-red-300 text-base font-black' : 'text-red-600 text-base font-black') : (isDarkMode ? 'text-blue-300 text-base font-black' : 'text-blue-600 text-base font-black')">
                             {{ formatTimeUntilDose(nextDose) }}
                           </p>
                         </div>
@@ -142,29 +142,29 @@
 
                       <!-- Duration -->
                       @if (treatment.durationDays) {
-                        <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
-                          <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">{{ 'treatments.labels.duration' | translate }}</p>
-                          <p class="text-base font-black text-slate-900">
+                        <div class="rounded-xl p-3" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-800 to-slate-700 border border-slate-700' : 'bg-gradient-to-br from-slate-50 to-slate-100'">
+                          <p class="text-xs font-bold uppercase tracking-widest mb-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'">{{ 'treatments.labels.duration' | translate }}</p>
+                          <p class="text-base font-black" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'">
                             {{ treatment.durationDays }}<span class="text-xs font-bold ml-1">{{ 'treatments.labels.days' | translate }}</span>
                           </p>
                           @if (treatment.status === 'active' && getDaysRemaining(treatment) !== null) {
-                            <p class="text-xs text-purple-600 font-bold mt-1">({{ getDaysRemaining(treatment) }} {{ 'treatments.labels.remainingShort' | translate }})</p>
+                            <p class="text-xs font-bold mt-1" [ngClass]="isDarkMode ? 'text-purple-400' : 'text-purple-600'">({{ getDaysRemaining(treatment) }} {{ 'treatments.labels.remainingShort' | translate }})</p>
                           }
                         </div>
                       }
 
                       <!-- Frequency -->
-                      <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl p-3">
-                        <p class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">{{ 'treatments.labels.frequency' | translate }}</p>
-                        <p class="text-base font-black text-slate-900">{{ getFrequencyLabel(treatment.frequency) }}</p>
+                      <div class="rounded-xl p-3" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-800 to-slate-700 border border-slate-700' : 'bg-gradient-to-br from-slate-50 to-slate-100'">
+                        <p class="text-xs font-bold uppercase tracking-widest mb-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'">{{ 'treatments.labels.frequency' | translate }}</p>
+                        <p class="text-base font-black" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'">{{ getFrequencyLabel(treatment.frequency) }}</p>
                       </div>
                     </div>
 
                     <!-- Notes if present -->
                     @if (treatment.notes) {
-                      <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3 mb-4">
-                        <p class="text-xs font-black text-blue-700 uppercase tracking-widest mb-1">📝 {{ 'treatments.labels.notes' | translate }}</p>
-                        <p class="text-sm text-blue-900">{{ treatment.notes }}</p>
+                      <div class="border-2 rounded-xl p-3 mb-4" [ngClass]="isDarkMode ? 'bg-blue-950/50 border-blue-800 text-blue-200' : 'bg-blue-50 border-blue-200'">
+                        <p class="text-xs font-black uppercase tracking-widest mb-1" [ngClass]="isDarkMode ? 'text-blue-300' : 'text-blue-700'">📝 {{ 'treatments.labels.notes' | translate }}</p>
+                        <p class="text-sm" [ngClass]="isDarkMode ? 'text-blue-100' : 'text-blue-900'">{{ treatment.notes }}</p>
                       </div>
                     }
 
@@ -191,7 +191,7 @@
                         </button>
                       }
                       <button (click)="openTreatmentModal(treatment)"
-                              class="px-3 md:px-4 py-2 md:py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-black text-xs md:text-sm transition-all active:scale-95">
+                              class="px-3 md:px-4 py-2 md:py-3 rounded-lg font-black text-xs md:text-sm transition-all active:scale-95" [ngClass]="isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700' : 'bg-slate-200 hover:bg-slate-300 text-slate-700'">
                         ✏️ {{ 'common.edit' | translate }}
                       </button>
                       <button (click)="confirmDeleteTreatment(treatment.id)"
@@ -284,11 +284,11 @@
         </div>
 
         <div>
-          <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border-2 border-slate-200 hover:border-blue-300 transition-colors bg-white">
+          <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border-2 transition-colors" [ngClass]="isDarkMode ? 'border-slate-700 bg-slate-900 hover:border-slate-600' : 'border-slate-200 bg-white hover:border-blue-300'">
             <input type="checkbox"
                    [(ngModel)]="formMedicineIsOpened"
                    class="w-5 h-5 rounded border-2 border-slate-300">
-            <span class="text-sm font-black text-slate-700">📦 {{ 'treatments.form.medicineOpened' | translate }}</span>
+            <span class="text-sm font-black" [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-700'">📦 {{ 'treatments.form.medicineOpened' | translate }}</span>
           </label>
         </div>
 
@@ -445,7 +445,7 @@
         <input type="checkbox"
                [(ngModel)]="doseFormSkipped"
                class="w-5 h-5 rounded border-2 border-slate-300">
-        <span class="text-xs md:text-sm font-bold text-slate-700">{{ 'treatments.doseModal.markSkipped' | translate }}</span>
+        <span class="text-xs md:text-sm font-bold" [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-700'">{{ 'treatments.doseModal.markSkipped' | translate }}</span>
       </label>
     </div>
 

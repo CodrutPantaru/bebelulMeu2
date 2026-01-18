@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal, computed, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, OnDestroy, DOCUMENT } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
@@ -32,6 +32,11 @@ export class TemperatureComponent implements OnInit, OnDestroy {
   private translate = inject(TranslateService);
   modal = inject(ModalService);
   private destroy$ = new Subject<void>();
+  private document = inject(DOCUMENT);
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   selectedUnit = signal<'C' | 'F' | 'K'>('C');
   inputTemperature = signal<number>(37.0);

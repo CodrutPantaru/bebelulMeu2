@@ -723,6 +723,15 @@
       "perDay": "Per zi",
       "monthlyCost": "💰 Cost lunar:"
     },
+    "temperatures": {
+      "title": "Temperaturi",
+      "totalReadings": "Înregistrări",
+      "average": "Medie",
+      "range": "Interval",
+      "fever": "Febră (≥37.5°C)",
+      "highFever": "Febră mare (≥38.5°C)",
+      "noData": "Nu există înregistrări de temperatură"
+    },
     "vaccines": {
       "title": "💉 Vaccinuri",
       "administeredThisMonth": "Administrate în această lună"
@@ -1012,12 +1021,13 @@
       "portionHint": "~{{ml}} ml ({{grams}}g praf)",
       "variant": "Var",
       "grams": "g",
-      "notesPlaceholder": "somn, apetit etc."
+      "notesPlaceholder": "somn, apetit etc.",
+      "futureWarning": "Atenție! Ați selectat o dată în viitor. Acest lucru poate afecta statisticile și timerele."
     },
     "types": {
-      "breastmilk": "Matern",
-      "pumped": "Muls",
-      "formula": "Formulă"
+      "breastmilk": "Sân",
+      "pumped": "Lapte matern (biberon)",
+      "formula": "Lapte praf"
     },
     "chart": {
       "title": "Grafic",
@@ -1264,7 +1274,14 @@
     "defaultSideEffect": "Posibile reacții ușoare",
     "scheduleReminder": "Programează memento",
     "daysUntil": "zile",
-    "deleteOptional": "Șterge vaccin opțional"
+    "deleteOptional": "Șterge vaccin opțional",
+    "nationalSchemeNote": "Mai jos găsești vaccinurile recomandate în schema națională din {{country}}",
+    "noVaccines": "Nu sunt vaccinări programate încă"
+  },
+  "countries": {
+    "ro": "România",
+    "en": "Regatul Unit",
+    "it": "Italia"
   },
   "toasts": {
     "success": {
@@ -1806,6 +1823,8 @@
     "breastmilk": "Sân",
     "pumped": "Lapte matern (biberon)",
     "formula": "Lapte praf",
+    "setAsDefault": "Setează ca implicit",
+    "defaultTypeSet": "{{type}} setat ca tip implicit pentru hrănirea rapidă",
     "breastfeedingTimer": "⏱️ Cronometru alăptare",
     "leftBreast": "← Sânul stâng",
     "rightBreast": "Sânul drept →",
@@ -1813,7 +1832,7 @@
     "configureBreastflow": "Configurare debit",
     "currentBreast": "Sân folosit:",
     "switch": "🔄 Schimbă sânul",
-    "stop": "Oprește",
+    "stop": "⏹Oprește",
     "orientativeVolume": "Volum estimat: ~{{volume}} ml",
     "pumpedMilkVolume": "Cantitate lapte (ml) *",
     "exPumpedVolume": "Ex: 120 ml",
@@ -1932,7 +1951,7 @@
       "xlarge": "Extra Mare (XL)"
     },
     "breastfeedingNote": "Alăptare - {{info}} (~{{volume}}ml estimat)",
-    "pumpedMilkNote": "Alăptare - lapte muls ({{volume}}ml)",
+    "pumpedMilkNote": "Alăptare - lapte matern (biberon) ({{volume}}ml)",
     "formulaNoteShort": "Alimentare rapidă - {{scoops}} măsuri ({{grams}}g praf)",
     "formulaNoteFull": "Alimentare rapidă - {{scoops}} măsuri ({{grams}}g praf), a băut {{consumed}}ml din {{prepared}}ml",
     "variant": "Variantă",
@@ -2056,6 +2075,8 @@
   },
   "header": {
     "install": "Instalează",
+    "darkMode": "Mod noapte",
+    "lightMode": "Mod lumină",
     "notificationTitle": "Activează alertele",
     "notificationDesc": "Primești memento-uri pentru masă, somn sau tratamente.",
     "enableNotifications": "Activează acum",
@@ -2115,6 +2136,13 @@
         "description": "Informații despre constipație și probleme digestive"
       }
     }
+  },
+  "timers": {
+    "oneMinute": "1 minut",
+    "minutes": "{{count}} minute",
+    "timerAlert": "Alarmă timerului",
+    "aboutToExpire": "{{title}} expiră în {{time}}",
+    "timerExpired": "{{title}} a expirat!"
   },
   "languages": {
     "ro": "Română",

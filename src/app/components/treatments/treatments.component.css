@@ -41,6 +41,239 @@
   background: linear-gradient(135deg, rgba(243, 232, 255, 0.9), rgba(255, 255, 255, 0.95), rgba(233, 213, 255, 0.7));
 }
 
+/* Dark Mode Support */
+:host-context(.dark) .treatment-card {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(71, 85, 105, 0.6);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+:host-context(.dark) .treatment-card .card-overlay {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9), rgba(51, 65, 85, 0.7));
+}
+
+:host-context(.dark) .treatment-card.card-critical {
+  border-color: rgba(248, 113, 113, 0.5);
+  box-shadow: 0 20px 50px rgba(248, 113, 113, 0.2);
+}
+
+:host-context(.dark) .treatment-card.card-critical .card-overlay {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.6), rgba(15, 23, 42, 0.9), rgba(185, 28, 28, 0.4));
+}
+
+:host-context(.dark) .treatment-card.card-low {
+  border-color: rgba(250, 204, 21, 0.4);
+  box-shadow: 0 20px 50px rgba(250, 204, 21, 0.15);
+}
+
+:host-context(.dark) .treatment-card.card-low .card-overlay {
+  background: linear-gradient(135deg, rgba(113, 63, 18, 0.5), rgba(15, 23, 42, 0.9), rgba(161, 98, 7, 0.4));
+}
+
+:host-context(.dark) .info-tile {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(71, 85, 105, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+:host-context(.dark) .info-label {
+  color: #94a3b8;
+}
+
+:host-context(.dark) .info-value {
+  color: #e2e8f0;
+}
+
+:host-context(.dark) .chip-button {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(71, 85, 105, 0.6);
+  color: #e2e8f0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(.dark) .chip-button:hover {
+  border-color: rgba(168, 85, 247, 0.5);
+  background: rgba(51, 65, 85, 0.8);
+  color: #c4b5fd;
+}
+
+:host-context(.dark) .chip-primary {
+  background: #7c3aed;
+  border-color: rgba(124, 58, 237, 0.6);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.3);
+}
+
+:host-context(.dark) .chip-primary:hover {
+  background: #6d28d9;
+}
+
+:host-context(.dark) .chip-ghost {
+  background: rgba(88, 28, 135, 0.3);
+  border-color: rgba(168, 85, 247, 0.4);
+  color: #e9d5ff;
+}
+
+:host-context(.dark) .chip-ghost:hover {
+  background: rgba(107, 33, 168, 0.4);
+}
+
+/* Modal Form Inputs - Dark Mode */
+:host-context(.dark) input[type="text"],
+:host-context(.dark) input[type="number"],
+:host-context(.dark) input[type="date"],
+:host-context(.dark) input[type="time"],
+:host-context(.dark) select,
+:host-context(.dark) textarea {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+:host-context(.dark) input[type="text"]:focus,
+:host-context(.dark) input[type="number"]:focus,
+:host-context(.dark) input[type="date"]:focus,
+:host-context(.dark) input[type="time"]:focus,
+:host-context(.dark) select:focus,
+:host-context(.dark) textarea:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+}
+
+:host-context(.dark) input[type="text"]::placeholder,
+:host-context(.dark) textarea::placeholder {
+  color: #64748b;
+}
+
+:host-context(.dark) input[type="text"]:disabled,
+:host-context(.dark) input[type="number"]:disabled {
+  background: #1e293b;
+  color: #64748b;
+  border-color: #334155;
+}
+
+:host-context(.dark) label {
+  color: #cbd5e1;
+}
+
+/* Medicine details panel - Dark Mode */
+:host-context(.dark) .bg-blue-50 {
+  background: rgba(30, 58, 138, 0.2) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+:host-context(.dark) .text-blue-700 {
+  color: #93c5fd !important;
+}
+
+:host-context(.dark) .text-blue-900 {
+  color: #bfdbfe !important;
+}
+
+/* Checkbox dark mode */
+:host-context(.dark) input[type="checkbox"] {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+:host-context(.dark) input[type="checkbox"]:checked {
+  background: #7c3aed;
+  border-color: #7c3aed;
+}
+
+/* Custom interval hints */
+:host-context(.dark) .bg-purple-50 {
+  background: rgba(88, 28, 135, 0.2) !important;
+  border-color: rgba(168, 85, 247, 0.3) !important;
+}
+
+:host-context(.dark) .text-purple-600 {
+  color: #c4b5fd !important;
+}
+
+:host-context(.dark) .text-purple-700 {
+  color: #e9d5ff !important;
+}
+
+:host-context(.dark) .text-purple-900 {
+  color: #f3e8ff !important;
+}
+
+/* Dose modal info panel */
+:host-context(.dark) .border-purple-200 {
+  border-color: rgba(168, 85, 247, 0.3) !important;
+}
+
+/* Confirmation modals - Dark Mode */
+:host-context(.dark) .fixed .bg-white {
+  background: #0f172a !important;
+}
+
+:host-context(.dark) .fixed .text-slate-900 {
+  color: #e2e8f0 !important;
+}
+
+:host-context(.dark) .fixed .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+:host-context(.dark) .fixed .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+:host-context(.dark) .fixed .bg-slate-100 {
+  background: #1e293b !important;
+}
+
+:host-context(.dark) .fixed .bg-slate-100:hover {
+  background: #334155 !important;
+}
+
+/* Existing conditions buttons */
+:host-context(.dark) .border-purple-200.bg-purple-50 {
+  background: rgba(88, 28, 135, 0.2) !important;
+  border-color: rgba(168, 85, 247, 0.4) !important;
+}
+
+:host-context(.dark) .border-purple-200.bg-purple-50:hover {
+  background: rgba(107, 33, 168, 0.3) !important;
+}
+
+:host-context(.dark) .border-purple-200.bg-purple-50.text-purple-900 {
+  color: #e9d5ff !important;
+}
+
+/* Icon backgrounds in modals */
+:host-context(.dark) .bg-red-100 {
+  background: rgba(127, 29, 29, 0.4) !important;
+}
+
+:host-context(.dark) .text-red-600 {
+  color: #fca5a5 !important;
+}
+
+:host-context(.dark) .bg-emerald-100 {
+  background: rgba(6, 78, 59, 0.4) !important;
+}
+
+:host-context(.dark) .text-emerald-600 {
+  color: #6ee7b7 !important;
+}
+
+:host-context(.dark) .bg-purple-100 {
+  background: rgba(88, 28, 135, 0.4) !important;
+}
+
+:host-context(.dark) .text-purple-600 {
+  color: #c4b5fd !important;
+}
+
+/* Dosage unit display */
+:host-context(.dark) .bg-slate-100.border-slate-200 {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
 /* Header Section - Mobile Responsive */
 .header-section {
   border-radius: 24px;

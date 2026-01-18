@@ -1,5 +1,5 @@
-﻿import { CommonModule } from '@angular/common';
-import { Component, inject, Input, signal, HostListener, ElementRef, effect } from '@angular/core';
+﻿import { CommonModule, DOCUMENT } from '@angular/common';
+import { Component, inject, Input, signal, HostListener, ElementRef, effect, Renderer2 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
@@ -60,9 +60,17 @@ export class Header {
   private stripe = inject(StripeService);
   private toast = inject(ToastService);
   private elementRef = inject(ElementRef);
+  private document = inject(DOCUMENT);
+  private renderer = inject(Renderer2);
   modal = inject(ModalService);
   private translate = inject(TranslateService);
   menuOpen = signal(false);
+  private ignoreNextClick = false;
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
+
   isLoggingOut = signal(false);
   langModel: string = 'ro';
   showNotificationBanner = signal(false);
@@ -75,6 +83,10 @@ export class Header {
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
+    if (this.ignoreNextClick) {
+      this.ignoreNextClick = false;
+      return;
+    }
     if (this.menuOpen()) {
       const clickedInside = this.elementRef.nativeElement.contains(event.target);
       if (!clickedInside) {
@@ -145,6 +157,18 @@ export class Header {
 
   closeMenu() {
     this.menuOpen.set(false);
+  }
+
+  toggleDarkMode() {
+    this.ignoreNextClick = true;
+    if (this.isDarkMode) {
+      this.renderer.removeClass(this.document.documentElement, 'dark');
+      localStorage.removeItem('darkMode');
+    } else {
+      this.renderer.addClass(this.document.documentElement, 'dark');
+      localStorage.setItem('darkMode', 'true');
+    }
+    this.closeMenu();
   }
 
   goBack() {

@@ -10,12 +10,12 @@
   (close)="cancelDelete()"
   (save)="doDelete()">
   <div content class="space-y-4">
-    <p class="text-sm text-slate-700">
+    <p [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-700'" class="text-sm">
       {{ 'diapers.delete.message' | translate }}
     </p>
-    <div class="bg-red-50 border-2 border-red-200 rounded-xl p-4">
-      <p class="text-sm font-bold text-red-700">⚠️ {{ 'diapers.delete.warningTitle' | translate }}</p>
-      <p class="text-xs text-red-600 mt-1">{{ 'diapers.delete.warningBody' | translate }}</p>
+    <div [ngClass]="isDarkMode ? 'bg-red-900/40 border-red-700' : 'bg-red-50 border-red-200'" class="border-2 rounded-xl p-4">
+      <p [ngClass]="isDarkMode ? 'text-red-200' : 'text-red-700'" class="text-sm font-bold">⚠️ {{ 'diapers.delete.warningTitle' | translate }}</p>
+      <p [ngClass]="isDarkMode ? 'text-red-300' : 'text-red-600'" class="text-xs mt-1">{{ 'diapers.delete.warningBody' | translate }}</p>
     </div>
   </div>
 </app-modal-layout>
@@ -32,14 +32,14 @@
   (close)="cancelAssignModal()"
   (save)="saveAssignModal()">
   <div content class="space-y-4">
-    <p class="text-sm text-slate-600">{{ 'diapers.assign.description' | translate }}</p>
+    <p [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-600'" class="text-sm">{{ 'diapers.assign.description' | translate }}</p>
     <div class="grid gap-2">
-      <label *ngFor="let child of assignModalOptions()" class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer">
+      <label *ngFor="let child of assignModalOptions()" [ngClass]="isDarkMode ? 'bg-slate-800 hover:bg-slate-700/70 border border-slate-700 text-slate-100' : 'hover:bg-slate-50 border border-transparent text-slate-700'" class="flex items-center gap-3 p-2 rounded-lg cursor-pointer">
         <input type="checkbox" [checked]="assignSelection().includes(child.id)" (change)="toggleAssignChild(child.id)" class="w-4 h-4" />
-        <span class="text-sm font-bold">{{ child.name }} <span class="text-xs text-slate-500">• {{ child.birthDate | date:'MMM yyyy' }}</span></span>
+        <span class="text-sm font-bold">{{ child.name }} <span [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs">• {{ child.birthDate | date:'MMM yyyy' }}</span></span>
       </label>
     </div>
-    <p *ngIf="assignModalOptions().length === 0" class="text-sm text-slate-500 italic">{{ 'diapers.noChildrenAvailable' | translate }}</p>
+    <p *ngIf="assignModalOptions().length === 0" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-sm italic">{{ 'diapers.noChildrenAvailable' | translate }}</p>
   </div>
 </app-modal-layout>
 
@@ -53,7 +53,7 @@
 
   <div class="page-content-wrapper">
 
-<div class="bg-gradient-to-br from-emerald-50 to-green-50/30 min-h-screen pb-24">
+<div [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-950 via-slate-900 to-slate-900' : 'bg-gradient-to-br from-emerald-50 to-green-50/30'" class="min-h-screen pb-24">
   <div class="max-w-5xl mx-auto px-6 pt-8">
 
     <!-- Diapers List -->
@@ -78,22 +78,22 @@
                   </div>
                   <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
-                      <h3 class="text-2xl font-black text-slate-900 tracking-tight">{{ getBrandLabel(diaper.brand) }} — {{ numericSize.range }}</h3>
+                      <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-2xl font-black tracking-tight">{{ getBrandLabel(diaper.brand) }} — {{ numericSize.range }}</h3>
                     </div>
                   </div>
                 </div>
 
                 <div class="flex flex-col items-end gap-2">
                   <div class="text-right">
-                    <p class="text-4xl font-black text-emerald-700 leading-none">{{ diaper.stockCount }}</p>
-                    <p class="text-xs text-slate-500 font-semibold">{{ 'diapers.list.stockRemaining' | translate }}</p>
+                    <p [ngClass]="isDarkMode ? 'text-emerald-300' : 'text-emerald-700'" class="text-4xl font-black leading-none">{{ diaper.stockCount }}</p>
+                    <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-semibold">{{ 'diapers.list.stockRemaining' | translate }}</p>
                   </div>
                 </div>
               </div>
 
               <!-- Children Badge -->
               <div class="mt-4">
-                <p class="text-xs text-slate-500 font-semibold mb-2">{{ 'diapers.list.usedBy' | translate }}</p>
+                <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-semibold mb-2">{{ 'diapers.list.usedBy' | translate }}</p>
                 <button (click)="openAssignModal(diaper)" class="w-full flex items-center justify-between gap-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 px-5 py-3 shadow-lg shadow-emerald-200 transition-all active:scale-[0.98] cursor-pointer">
                   <div class="flex items-center gap-3">
                     <span class="text-2xl">👶</span>
@@ -127,22 +127,28 @@
                 @if (diaper.notes) {
                   <div class="info-tile sm:col-span-2 lg:col-span-2">
                     <p class="info-label">{{ 'diapers.list.notes' | translate }}</p>
-                    <p class="info-value text-sm text-slate-600">{{ diaper.notes }}</p>
+                    <p [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-600'" class="info-value text-sm">{{ diaper.notes }}</p>
                   </div>
                 }
               </div>
 
               <!-- Quick Actions -->
               <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
-                <a [href]="getAffiliateLink(diaper)" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-200 text-amber-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+                <a [href]="getAffiliateLink(diaper)" target="_blank" rel="noopener"
+                  [ngClass]="isDarkMode ? 'bg-slate-800 hover:bg-amber-900/30 border-amber-500/60 text-amber-200 shadow-sm hover:shadow-md' : 'bg-white hover:bg-amber-50 border-2 border-amber-200 text-amber-700 shadow-sm hover:shadow-md'"
+                  class="flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold transition-all active:scale-[0.98]">
                   <span class="text-lg">🛒</span>
                   <span>{{ 'diapers.list.buy' | translate }}</span>
                 </a>
-                <button (click)="toggleForm(diaper)" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+                <button (click)="toggleForm(diaper)"
+                  [ngClass]="isDarkMode ? 'bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-100 shadow-sm hover:shadow-md' : 'bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 shadow-sm hover:shadow-md'"
+                  class="flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold transition-all active:scale-[0.98]">
                   <span class="text-lg">✏️</span>
                   <span>{{ 'common.edit' | translate }}</span>
                 </button>
-                <button (click)="confirmDelete(diaper.id)" class="flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-red-50 border-2 border-red-200 text-red-600 px-4 py-3 text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+                <button (click)="confirmDelete(diaper.id)"
+                  [ngClass]="isDarkMode ? 'bg-slate-800 hover:bg-red-900/30 border-red-600 text-red-200 shadow-sm hover:shadow-md' : 'bg-white hover:bg-red-50 border-2 border-red-200 text-red-600 shadow-sm hover:shadow-md'"
+                  class="flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold transition-all active:scale-[0.98]">
                   <span class="text-lg">🗑️</span>
                   <span>{{ 'common.delete' | translate }}</span>
                 </button>
@@ -151,8 +157,8 @@
           </div>
         }
       } @else {
-        <div class="card text-center text-slate-500">
-          <div class="w-24 h-24 bg-gradient-to-br from-green-100 to-green-200 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <div class="card empty-card text-center" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">
+          <div class="w-24 h-24 bg-gradient-to-br from-green-100 to-green-200 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg empty-icon">
             <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M4 8C4 6.89543 4.89543 6 6 6H18C19.1046 6 20 6.89543 20 8V10C20 11.1046 19.1046 12 18 12H6C4.89543 12 4 11.1046 4 10V8Z" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
               <path d="M5 12C5 12 6 18 12 18C18 18 19 12 19 12" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/>
@@ -161,8 +167,8 @@
               <circle cx="16" cy="9" r="0.8" fill="#059669"/>
             </svg>
           </div>
-          <p class="font-bold">{{ 'diapers.noDiapers' | translate }}</p>
-          <p class="text-sm mt-1">{{ 'diapers.emptyHint' | translate }}</p>
+          <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'" class="font-bold">{{ 'diapers.noDiapers' | translate }}</p>
+          <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-sm mt-1">{{ 'diapers.emptyHint' | translate }}</p>
         </div>
       }
     </div>
@@ -193,7 +199,7 @@
       <div content class="space-y-5">
           <!-- Size Selection -->
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'diapers.form.size' | translate }} <span class="text-red-600">*</span></label>
+            <label [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-3">{{ 'diapers.form.size' | translate }} <span class="text-red-600">*</span></label>
             <div class="grid grid-cols-2 gap-2">
               @for (size of diaper_sizes; track size.value) {
                 <button (click)="onFormChange('size', size.value)"
@@ -206,7 +212,7 @@
 
           <!-- Brand Selection -->
           <div>
-            <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'diapers.form.brand' | translate }} <span class="text-red-600">*</span></label>
+            <label [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-3">{{ 'diapers.form.brand' | translate }} <span class="text-red-600">*</span></label>
             <div class="grid grid-cols-2 gap-2">
               @for (brand of diaper_brands; track brand.value) {
                 <button (click)="onFormChange('brand', brand.value)"
@@ -219,7 +225,7 @@
 
           <!-- Stock Count -->
           <div>
-            <label class="form-label">{{ 'diapers.form.stockCount' | translate }} <span class="text-red-600">*</span></label>
+            <label [ngClass]="isDarkMode ? 'text-slate-200' : ''" class="form-label">{{ 'diapers.form.stockCount' | translate }} <span class="text-red-600">*</span></label>
             <input type="number" 
                    [value]="form().stockCount"
                    (input)="onFormChange('stockCount', $any($event.target).value)"
@@ -231,7 +237,7 @@
 
           <!-- Average Daily Usage -->
           <div>
-            <label class="form-label">{{ 'diapers.form.avgDailyUsage' | translate }} <span class="text-red-600">*</span></label>
+            <label [ngClass]="isDarkMode ? 'text-slate-200' : ''" class="form-label">{{ 'diapers.form.avgDailyUsage' | translate }} <span class="text-red-600">*</span></label>
             <input type="number" 
                    [value]="form().avgDailyUsage"
                    (input)="onFormChange('avgDailyUsage', $any($event.target).value)"
@@ -245,7 +251,7 @@
 
           <!-- Notes -->
           <div>
-            <label class="form-label">{{ 'diapers.form.notes' | translate }}</label>
+            <label [ngClass]="isDarkMode ? 'text-slate-200' : ''" class="form-label">{{ 'diapers.form.notes' | translate }}</label>
             <textarea [value]="form().notes"
                       (input)="onFormChange('notes', $any($event.target).value)"
                       [placeholder]="'diapers.form.notesPlaceholder' | translate"

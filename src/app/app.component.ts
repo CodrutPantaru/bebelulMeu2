@@ -18,6 +18,7 @@ import { DevelopmentService } from './services/development.service';
 import { AuthService } from './services/auth.service';
 import { PwaService } from './services/pwa.service';
 import { CapacitorService } from './core/capacitor.service';
+import { DarkModeService } from './services/dark-mode.service';
 import { ToastContainerComponent } from './components/toast-container/toast-container.component';
 import { ModalLayoutComponent } from './components/shared/modal-layout/modal-layout.component';
 import { FreeTrialWelcomeComponent } from './components/free-trial-welcome/free-trial-welcome.component';
@@ -48,6 +49,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 export class AppComponent implements OnInit, OnDestroy {
   protected readonly title = signal('Bebelul Meu');
   private i18n = inject(I18nService); // Initialize translations
+  private darkMode = inject(DarkModeService); // Initialize dark mode (will restore from localStorage)
   protected translate = inject(TranslateService);
   modal = inject(ModalService);
   storage = inject(StorageService);
@@ -165,7 +167,11 @@ export class AppComponent implements OnInit, OnDestroy {
     this.routerSub = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event) => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Scroll to top on main content element
+        const mainContent = document.querySelector('app-root > main > div');
+        if (mainContent) {
+          mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+        }
         
         // Update current route and determine header/footer visibility
         const nav = event as NavigationEnd;

@@ -38,4 +38,13 @@
   animation: shimmer 0.4s ease-in-out !important;
 }
 
+/* Dark mode styles */
+:host-context(.dark) {
+  --chart-text-color: rgb(226, 232, 240);
+  --chart-border-color: rgb(51, 65, 85);
+  --chart-bg-color: rgb(51, 65, 85);
+}
 
+:host-context(.dark) canvas {
+  filter: invert(0.93) hue-rotate(180deg);
+}

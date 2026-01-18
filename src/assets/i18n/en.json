@@ -723,6 +723,15 @@
       "perDay": "Per day",
       "monthlyCost": "💰 Monthly cost:"
     },
+    "temperatures": {
+      "title": "Temperatures",
+      "totalReadings": "Readings",
+      "average": "Average",
+      "range": "Range",
+      "fever": "Fever (≥37.5°C)",
+      "highFever": "High fever (≥38.5°C)",
+      "noData": "No temperature records"
+    },
     "vaccines": {
       "title": "💉 Vaccines",
       "administeredThisMonth": "Administered this month"
@@ -1012,7 +1021,8 @@
       "portionHint": "~{{ml}} ml ({{grams}}g powder)",
       "variant": "Var",
       "grams": "g",
-      "notesPlaceholder": "sleep, appetite, etc."
+      "notesPlaceholder": "sleep, appetite, etc.",
+      "futureWarning": "Warning! You have selected a future date. This may affect statistics and timers."
     },
     "types": {
       "breastmilk": "Breast",
@@ -1264,7 +1274,14 @@
     "defaultSideEffect": "Possible mild reactions",
     "scheduleReminder": "Schedule reminder",
     "daysUntil": "days",
-    "deleteOptional": "Delete optional vaccine"
+    "deleteOptional": "Delete optional vaccine",
+    "nationalSchemeNote": "Below are the vaccines recommended by the national vaccination schedule in {{country}}",
+    "noVaccines": "No vaccines scheduled yet"
+  },
+  "countries": {
+    "ro": "Romania",
+    "en": "United Kingdom",
+    "it": "Italy"
   },
   "toasts": {
     "success": {
@@ -1806,6 +1823,8 @@
     "breastmilk": "Breast",
     "pumped": "Breast milk (bottle)",
     "formula": "Formula",
+    "setAsDefault": "Set as default",
+    "defaultTypeSet": "{{type}} set as default type for quick feeding",
     "breastfeedingTimer": "⏱️ Breastfeeding timer",
     "leftBreast": "← Left breast",
     "rightBreast": "Right breast →",
@@ -1813,7 +1832,7 @@
     "configureBreastflow": "Configure flow",
     "currentBreast": "Breast used:",
     "switch": "🔄 Switch breast",
-    "stop": "⏹️ Stop",
+    "stop": "Stop",
     "orientativeVolume": "Estimated volume: ~{{volume}} ml",
     "pumpedMilkVolume": "Milk quantity (ml) *",
     "exPumpedVolume": "Ex: 120 ml",
@@ -2056,6 +2075,8 @@
   },
   "header": {
     "install": "Install",
+    "darkMode": "Dark Mode",
+    "lightMode": "Light Mode",
     "notificationTitle": "Enable alerts",
     "notificationDesc": "Receive reminders for feeding, sleep, or treatments.",
     "enableNotifications": "Enable now",
@@ -2115,6 +2136,13 @@
         "description": "Information about constipation and digestive issues"
       }
     }
+  },
+  "timers": {
+    "oneMinute": "1 minute",
+    "minutes": "{{count}} minutes",
+    "timerAlert": "Timer Alert",
+    "aboutToExpire": "{{title}} expires in {{time}}",
+    "timerExpired": "{{title}} has expired!"
   },
   "languages": {
     "ro": "Romanian",

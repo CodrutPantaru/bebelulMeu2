@@ -9,16 +9,16 @@
 
 <div class="page-content-wrapper">
 
-<div class="min-h-screen bg-gradient-to-br from-rose-50 via-white to-pink-50 pb-20">
+<div [ngClass]="isDarkMode ? 'min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900' : 'min-h-screen bg-gradient-to-br from-rose-50 via-white to-pink-50'" class="pb-20">
   <div class="max-w-5xl mx-auto px-6 pt-8 space-y-8">
 
     @if (!activeChild()) {
-      <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-center">
-        <p class="text-yellow-800">{{ 'common.noActiveChild' | translate }}</p>
+      <div [ngClass]="isDarkMode ? 'bg-yellow-900/30 border-yellow-700 text-yellow-300' : 'bg-yellow-50 border-yellow-200 text-yellow-800'" class="border rounded-lg p-4 text-center">
+        <p>{{ 'common.noActiveChild' | translate }}</p>
       </div>
     } @else {
       <!-- Temperature Input Card - Only showing thermometer visualization -->
-      <div id="temperature-input-card" class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+      <div id="temperature-input-card" [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-lg p-6 mb-6 border border-slate-700' : 'bg-white rounded-2xl shadow-lg p-6 mb-6'">
         
         <!-- Unit Selector -->
         <div class="flex justify-center gap-2 mb-6">
@@ -27,8 +27,10 @@
             (click)="changeUnit(unit)"
             [class.bg-rose-500]="selectedUnit() === unit"
             [class.text-white]="selectedUnit() === unit"
-            [class.bg-gray-100]="selectedUnit() !== unit"
-            [class.text-gray-700]="selectedUnit() !== unit"
+            [class.bg-gray-100]="selectedUnit() !== unit && !isDarkMode"
+            [class.text-gray-700]="selectedUnit() !== unit && !isDarkMode"
+            [class.bg-slate-700]="selectedUnit() !== unit && isDarkMode"
+            [class.text-slate-300]="selectedUnit() !== unit && isDarkMode"
             class="px-6 py-2 rounded-lg font-semibold transition-all hover:scale-105"
           >
             {{ unit === 'C' ? '°C' : unit === 'F' ? '°F' : 'K' }}
@@ -38,8 +40,15 @@
         <div class="grid md:grid-cols-2 gap-8">
           
           <!-- Vertical Temperature Bar -->
-          <div class="flex flex-col items-center">
-            <div class="text-2xl font-bold mb-4 text-gray-900">
+          <div class="flex flex-col items-center"
+          (mousedown)="onBarMouseDown($event)"
+                (mousemove)="onBarMouseMove($event)"
+                (mouseup)="onBarMouseUp()"
+                (mouseleave)="onBarMouseUp()"
+                (touchstart)="onBarTouchStart($event)"
+                (touchmove)="onBarTouchMove($event)"
+                (touchend)="onBarTouchEnd()">
+            <div [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-900'" class="text-2xl font-bold mb-4">
               {{ inputTemperature() | number:'1.1-1' }} {{ getUnitSymbol() }}
             </div>
 
@@ -47,14 +56,8 @@
               <!-- Temperature Bar Container -->
               <div 
                 (click)="onBarClick($event)"
-                (mousedown)="onBarMouseDown($event)"
-                (mousemove)="onBarMouseMove($event)"
-                (mouseup)="onBarMouseUp()"
-                (mouseleave)="onBarMouseUp()"
-                (touchstart)="onBarTouchStart($event)"
-                (touchmove)="onBarTouchMove($event)"
-                (touchend)="onBarTouchEnd()"
-                class="relative w-3 h-64 bg-gray-200 rounded-full cursor-pointer overflow-visible shadow-inner select-none"
+                
+                [ngClass]="isDarkMode ? 'bg-slate-700 shadow-lg shadow-slate-900/50' : 'bg-gray-200 shadow-inner'" class="relative w-3 h-64 rounded-full cursor-pointer overflow-visible select-none"
               >
                 <!-- Graduated marks and labels -->
                 <div class="absolute inset-0 pointer-events-none">
@@ -66,13 +69,13 @@
                       [style.bottom.%]="position"
                     >
                       <!-- Left mark -->
-                      <div class="w-2 h-0.5 bg-gray-400"></div>
+                      <div [ngClass]="isDarkMode ? 'bg-slate-500' : 'bg-gray-400'" class="w-2 h-0.5"></div>
                       <!-- Label -->
-                      <div class="absolute -left-8 text-xs font-medium text-gray-600">
+                      <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="absolute -left-8 text-xs font-medium">
                         {{ displayValue | number:'1.0-0' }}
                       </div>
                       <!-- Right mark -->
-                      <div class="w-2 h-0.5 bg-gray-400 absolute right-0"></div>
+                      <div [ngClass]="isDarkMode ? 'bg-slate-500' : 'bg-gray-400'" class="w-2 h-0.5 absolute right-0"></div>
                     </div>
                   }
                 </div>
@@ -152,23 +155,23 @@
           <div class="flex flex-col justify-center gap-4">
             <!-- Temperature Status -->
             @let celsiusValue = temperatureService.convertTemperature(inputTemperature(), selectedUnit(), 'C');
-            <div class="p-6 rounded-lg bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200">
+            <div [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-700/60 to-slate-800/60 border-slate-600' : 'bg-gradient-to-br from-gray-50 to-gray-100 border-gray-200'" class="p-6 rounded-lg border">
               <div class="text-center">
-                <div class="text-sm text-gray-600 mb-2 font-medium uppercase tracking-wide">
+                <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="text-sm mb-2 font-medium uppercase tracking-wide">
                   {{ 'temperature.status' | translate }}
                 </div>
                 <div class="text-2xl font-black" [ngClass]="getStatusColor(celsiusValue)">
                   {{ getTemperatureStatus(celsiusValue) }}
                 </div>
-                <div class="text-xs text-gray-500 mt-2 font-semibold">
+                <div [ngClass]="isDarkMode ? 'text-slate-500' : 'text-gray-500'" class="text-xs mt-2 font-semibold">
                   {{ inputTemperature() | number:'1.1-1' }} {{ getUnitSymbol() }}
                 </div>
               </div>
             </div>
 
             <!-- Info Box -->
-            <div class="p-4 rounded-lg bg-blue-50 border border-blue-200">
-              <p class="text-sm text-blue-800 font-medium">
+            <div [ngClass]="isDarkMode ? 'bg-blue-900/30 border-blue-700 text-blue-300' : 'bg-blue-50 border-blue-200 text-blue-800'" class="p-4 rounded-lg border">
+              <p class="text-sm font-medium">
                 {{ 'temperature.infoMessage' | translate }}
               </p>
             </div>
@@ -189,43 +192,43 @@
           
           <div content class="space-y-5">
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'temperature.directInput' | translate }} <span class="text-red-600">*</span></label>
+              <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-3">{{ 'temperature.directInput' | translate }} <span class="text-red-600">*</span></label>
               <input
                 type="text"
                 [(ngModel)]="inputTemperature"
                 placeholder="Ex: 37.5"
-                class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-rose-500 focus:outline-none font-bold text-lg bg-white"
+                [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-rose-500 text-slate-100 placeholder-slate-400' : 'bg-white border-slate-200 focus:border-rose-500 text-gray-900 placeholder-slate-400'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg"
               />
             </div>
 
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'common.date' | translate }} <span class="text-red-600">*</span></label>
+                <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-3">{{ 'common.date' | translate }} <span class="text-red-600">*</span></label>
                 <input
                   type="date"
                   [(ngModel)]="selectedDate"
                   placeholder="YYYY-MM-DD"
-                  class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-rose-500 focus:outline-none font-bold bg-white"
+                  [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-rose-500 text-slate-100' : 'bg-white border-slate-200 focus:border-rose-500 text-gray-900'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold"
                 />
               </div>
               <div>
-                <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'common.time' | translate }} <span class="text-red-600">*</span></label>
+                <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-3">{{ 'common.time' | translate }} <span class="text-red-600">*</span></label>
                 <input
                   type="time"
                   [(ngModel)]="selectedTime"
                   placeholder="HH:MM"
-                  class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-rose-500 focus:outline-none font-bold bg-white"
+                  [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-rose-500 text-slate-100' : 'bg-white border-slate-200 focus:border-rose-500 text-gray-900'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold"
                 />
               </div>
             </div>
 
             <div>
-              <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'temperature.notes' | translate }}</label>
+              <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-3">{{ 'temperature.notes' | translate }}</label>
               <textarea
                 [(ngModel)]="notes"
                 rows="3"
                 [placeholder]="'temperature.notesPlaceholder' | translate"
-                class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-rose-500 focus:outline-none font-semibold bg-white resize-none"
+                [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-rose-500 text-slate-100 placeholder-slate-400' : 'bg-white border-slate-200 focus:border-rose-500 text-gray-900 placeholder-slate-400'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-semibold resize-none"
               ></textarea>
             </div>
           </div>
@@ -234,9 +237,9 @@
 
       <!-- Temperature Chart -->
       @if (temperatures().length >= 2) {
-        <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+        <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-lg p-6 mb-6 border border-slate-700' : 'bg-white rounded-2xl shadow-lg p-6 mb-6'">
           <div class="mb-4">
-            <h2 class="text-lg font-black text-slate-800 px-2 mb-3">
+            <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'" class="text-lg font-black px-2 mb-3">
               📊 {{ 'temperature.chart.title' | translate }}
             </h2>
             <div class="flex gap-2 justify-center">
@@ -245,8 +248,10 @@
                   (click)="setChartRange(option)"
                   [class.bg-red-500]="chartRange() === option"
                   [class.text-white]="chartRange() === option"
-                  [class.bg-slate-100]="chartRange() !== option"
-                  [class.text-slate-600]="chartRange() !== option"
+                  [class.bg-slate-100]="chartRange() !== option && !isDarkMode"
+                  [class.text-slate-600]="chartRange() !== option && !isDarkMode"
+                  [class.bg-slate-700]="chartRange() !== option && isDarkMode"
+                  [class.text-slate-300]="chartRange() !== option && isDarkMode"
                   class="px-4 py-2 rounded-lg text-sm font-bold transition-colors min-w-[60px] active:scale-95">
                   {{ getChartRangeLabel(option) }}
                 </button>
@@ -265,7 +270,7 @@
       }
 
       <!-- Temperature History -->
-      <div class="bg-white rounded-2xl shadow-lg p-6">
+      <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-lg p-6 border border-slate-700' : 'bg-white rounded-2xl shadow-lg p-6'">
         <app-history-list
           [items]="temperatures()"
           [config]="historyConfig"
@@ -276,65 +281,65 @@
 
         <!-- Edit Modal -->
         @if (editingId()) {
-          <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md">
-              <div class="border-b border-gray-200 p-4 flex items-center gap-3">
+          <div [ngClass]="isDarkMode ? 'bg-slate-950/95' : 'bg-black/50'" class="fixed inset-0 flex items-center justify-center z-50 p-4">
+            <div [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-white'" class="rounded-2xl shadow-2xl w-full max-w-md border">
+              <div [ngClass]="isDarkMode ? 'border-slate-700 bg-slate-800/50' : 'border-gray-200 bg-white'" class="border-b p-4 flex items-center gap-3">
                 <span class="text-2xl">✏️</span>
-                <h3 class="text-lg font-bold text-gray-900">{{ 'temperature.editTitle' | translate }}</h3>
+                <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-900'" class="text-lg font-bold">{{ 'temperature.editTitle' | translate }}</h3>
               </div>
               
               <div class="p-6 space-y-4">
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-2">{{ 'temperature.directInput' | translate }}</label>
+                  <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="block text-sm font-medium mb-2">{{ 'temperature.directInput' | translate }}</label>
                   <input
                     type="text"
                     [(ngModel)]="editValue"
                     placeholder="Ex: 37.5"
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
+                    [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-rose-500 text-slate-100 placeholder-slate-400' : 'bg-white border-gray-300 focus:ring-rose-500 text-gray-900 placeholder-gray-400'" class="w-full px-4 py-2 border rounded-lg focus:ring-2"
                   />
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                   <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">{{ 'common.date' | translate }}</label>
+                    <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="block text-sm font-medium mb-2">{{ 'common.date' | translate }}</label>
                     <input
                       type="date"
                       [(ngModel)]="editDate"
                       placeholder="YYYY-MM-DD"
-                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
+                      [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-rose-500 text-slate-100' : 'bg-white border-gray-300 focus:ring-rose-500 text-gray-900'" class="w-full px-4 py-2 border rounded-lg focus:ring-2"
                     />
                   </div>
                   <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">{{ 'common.time' | translate }}</label>
+                    <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="block text-sm font-medium mb-2">{{ 'common.time' | translate }}</label>
                     <input
                       type="time"
                       [(ngModel)]="editTime"
                       placeholder="HH:MM"
-                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
+                      [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-rose-500 text-slate-100' : 'bg-white border-gray-300 focus:ring-rose-500 text-gray-900'" class="w-full px-4 py-2 border rounded-lg focus:ring-2"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-2">{{ 'temperature.notes' | translate }}</label>
+                  <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="block text-sm font-medium mb-2">{{ 'temperature.notes' | translate }}</label>
                   <textarea
                     [(ngModel)]="editNotes"
                     rows="3"
-                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white resize-none"
+                    [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-rose-500 text-slate-100 placeholder-slate-400' : 'bg-white border-gray-300 focus:ring-rose-500 text-gray-900 placeholder-gray-400'" class="w-full px-4 py-2 border rounded-lg focus:ring-2 resize-none"
                   ></textarea>
                 </div>
               </div>
 
-              <div class="border-t border-gray-200 p-4 flex gap-3 justify-end">
+              <div [ngClass]="isDarkMode ? 'border-slate-700 bg-slate-800/30' : 'border-gray-200 bg-white'" class="border-t p-4 flex gap-3 justify-end">
                 <button
                   (click)="cancelEdit()"
-                  class="px-6 py-2 bg-gray-200 text-gray-900 rounded-lg hover:bg-gray-300 transition-colors font-semibold"
+                  [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 text-slate-200' : 'bg-gray-200 text-gray-900 hover:bg-gray-300'" class="px-6 py-2 rounded-lg transition-colors font-semibold"
                 >
                   {{ 'common.cancel' | translate }}
                 </button>
                 <button
                   (click)="saveEdit(editingId()!)"
-                  class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-semibold"
+                  [ngClass]="isDarkMode ? 'bg-rose-600 hover:bg-rose-700 text-white' : 'bg-blue-500 text-white hover:bg-blue-600'" class="px-6 py-2 rounded-lg transition-colors font-semibold"
                 >
                   {{ 'common.save' | translate }}
                 </button>
@@ -348,18 +353,18 @@
       <ng-template #temperatureItemTemplate let-item="item">
         <div class="space-y-2">
           <div class="flex items-center gap-3">
-            <div class="text-2xl font-bold text-gray-900">
+            <div [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-900'" class="text-2xl font-bold">
               {{ getTemperatureInCurrentUnit(item.value) | number:'1.1-1' }} {{ getUnitSymbol() }}
             </div>
             <div class="text-sm font-semibold px-3 py-1 rounded-full" [ngClass]="getStatusColor(item.value)">
               {{ getTemperatureStatus(item.value) }}
             </div>
           </div>
-          <div class="text-sm text-gray-600">
+          <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="text-sm">
             📅 {{ formatDate(item.date) }}
           </div>
           @if (item.notes) {
-            <div class="text-sm text-gray-700 italic">
+            <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-700'" class="text-sm italic">
               "{{ item.notes }}"
             </div>
           }

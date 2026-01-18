@@ -1,5 +1,5 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -37,12 +37,17 @@ const AGE_RANGES: AgeRange[] = [
   styleUrl: './development.component.css'
 })
 export class DevelopmentComponent implements OnInit {
+  private document = inject(DOCUMENT);
   private storage = inject(StorageService);
   private developmentService = inject(DevelopmentService);
   private devTranslation = inject(DevelopmentTranslationService);
   private router = inject(Router);
   private translate = inject(TranslateService);
   modal = inject(ModalService);
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   activeChild = computed(() => this.storage.getActiveChild());
   childMilestones = computed(() => {

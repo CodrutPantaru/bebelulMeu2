@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -9,6 +9,7 @@ import { StorageService } from '../../services/storage.service';
 import { MedicineService } from '../../services/medicine.service';
 import { ModalService } from '../../services/modal.service';
 import { ToastService } from '../../services/toast.service';
+import { TimerNotificationService } from '../../services/timer-notification.service';
 import { Treatment, TreatmentDose, TreatmentStatus, TreatmentFrequency } from '../../models/treatment.model';
 import { MedicineUnit } from '../../models/medicine.model';
 import { Header } from '../header/header';
@@ -43,13 +44,19 @@ type DoseFormState = {
   styleUrls: ['./treatments.component.css']
 })
 export class TreatmentsComponent {
+  private document = inject(DOCUMENT);
   treatmentService = inject(TreatmentService);
   storage = inject(StorageService);
   medicineService = inject(MedicineService);
   modal = inject(ModalService);
   toast = inject(ToastService);
+  private timerNotification = inject(TimerNotificationService);
   private sanitizer = inject(DomSanitizer);
   private translate = inject(TranslateService);
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   Math = Math;
 
@@ -700,7 +707,39 @@ export class TreatmentsComponent {
     // Start real-time timer for dose countdown
     setInterval(() => {
       this.currentTime.set(new Date());
+      // Monitor treatment dose timers
+      this.monitorTreatmentTimers();
     }, 1000);
+  }
+
+  private monitorTreatmentTimers(): void {
+    const child = this.storage.getActiveChild();
+    if (!child) return;
+
+    const treatments = this.treatmentService.getTreatmentsByChild(child.id)();
+    const activeTreatments = treatments.filter(t => t.status === 'active');
+
+    activeTreatments.forEach(treatment => {
+      const nextDoseTime = this.getNextDoseTime(treatment);
+      if (nextDoseTime) {
+        const now = new Date();
+        const timeUntilDose = (nextDoseTime.getTime() - now.getTime()) / 1000; // in seconds
+
+        if (timeUntilDose > 0 && timeUntilDose <= 3600) { // Monitor doses within 1 hour
+          const timerId = `dose-${treatment.id}`;
+          const doseTitle = `${treatment.medicineName} - ${treatment.dosage}`;
+
+          // Register or update timer in notification service
+          this.timerNotification.registerTimer(
+            timerId,
+            doseTitle,
+            Math.ceil(timeUntilDose),
+            3600, // 1 hour
+            Math.max(300, Math.ceil(timeUntilDose * 0.1)) // 10% of remaining time, min 5 min
+          );
+        }
+      }
+    });
   }
 
   // Calculate next dose time for a treatment

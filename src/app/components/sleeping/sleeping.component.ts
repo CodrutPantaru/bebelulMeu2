@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal, computed, ViewChildren, QueryList, HostListener, AfterViewInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -27,6 +28,7 @@ Chart.register(CategoryScale, LinearScale, PointElement, BarElement, Title, Tool
 export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChildren(BaseChartDirective) charts?: QueryList<BaseChartDirective>;
   
+  private document = inject(DOCUMENT);
   private storage = inject(StorageService);
   private sleepService = inject(SleepService);
   private router = inject(Router);
@@ -40,6 +42,10 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!child) return [];
     return this.sleepService.getSleepByChild(child.id)();
   });
+
+  get isDarkTheme(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   editingId = signal<string | null>(null);
   fullScreenChartOpen = signal(false);
@@ -352,56 +358,65 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     ] as any;
   });
 
-  chartOptions: ChartOptions<'bar'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: true,
-        position: 'bottom',
-        labels: {
-          color: '#475569',
-          font: { 
-            weight: 'bold', 
-            size: window.innerWidth < 768 ? 11 : 12 
-          },
-          padding: window.innerWidth < 768 ? 8 : 15
+  get chartOptions(): ChartOptions<'bar'> {
+    const textColor = this.isDarkTheme ? '#e2e8f0' : '#475569';
+    const tickColor = this.isDarkTheme ? '#cbd5e1' : '#64748b';
+    const gridColor = this.isDarkTheme ? 'rgba(148, 163, 184, 0.2)' : 'rgba(100, 116, 139, 0.1)';
+
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'bottom',
+          labels: {
+            color: textColor,
+            font: { 
+              weight: 'bold', 
+              size: window.innerWidth < 768 ? 11 : 12 
+            },
+            padding: window.innerWidth < 768 ? 8 : 15
+          }
+        },
+        tooltip: {
+          bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
+          titleFont: { size: window.innerWidth < 768 ? 14 : 13, weight: 'bold' },
+          padding: window.innerWidth < 768 ? 12 : 10,
+          backgroundColor: this.isDarkTheme ? 'rgba(15, 23, 42, 0.9)' : undefined,
+          titleColor: textColor,
+          bodyColor: textColor
         }
       },
-      tooltip: {
-        bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
-        titleFont: { size: window.innerWidth < 768 ? 14 : 13, weight: 'bold' },
-        padding: window.innerWidth < 768 ? 12 : 10
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 18,
+          title: {
+            display: true,
+            text: 'Ore de somn',
+            color: textColor,
+            font: { size: 12, weight: 'bold' }
+          },
+          ticks: { 
+            color: tickColor, 
+            font: { size: window.innerWidth < 768 ? 12 : 11 },
+            padding: window.innerWidth < 768 ? 8 : 5
+          },
+          grid: { color: gridColor }
+        },
+        x: {
+          ticks: { 
+            color: tickColor, 
+            font: { size: window.innerWidth < 768 ? 11 : 11 },
+            maxRotation: window.innerWidth < 768 ? 45 : 0,
+            minRotation: window.innerWidth < 768 ? 45 : 0
+          },
+          grid: { color: gridColor }
+        }
       }
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        max: 18,
-        title: {
-          display: true,
-          text: 'Ore de somn',
-          color: '#475569',
-          font: { size: 12, weight: 'bold' }
-        },
-        ticks: { 
-          color: '#64748b', 
-          font: { size: window.innerWidth < 768 ? 12 : 11 },
-          padding: window.innerWidth < 768 ? 8 : 5
-        },
-        grid: { color: 'rgba(100, 116, 139, 0.1)' }
-      },
-      x: {
-        ticks: { 
-          color: '#64748b', 
-          font: { size: window.innerWidth < 768 ? 11 : 11 },
-          maxRotation: window.innerWidth < 768 ? 45 : 0,
-          minRotation: window.innerWidth < 768 ? 45 : 0
-        },
-        grid: { color: 'rgba(100, 116, 139, 0.1)' }
-      }
-    }
-  };
+    };
+  }
 
   todaySleep = computed(() => {
     const child = this.activeChild();

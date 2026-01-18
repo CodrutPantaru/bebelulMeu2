@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, computed, signal, ViewChild, AfterViewInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, Input, Output, EventEmitter, computed, signal, ViewChild, AfterViewInit, OnDestroy, HostListener, DOCUMENT, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
@@ -35,6 +35,11 @@ export interface ChartData {
 })
 export class ChartViewComponent implements AfterViewInit, OnDestroy {
   @ViewChild(BaseChartDirective) chart?: BaseChartDirective;
+  private document = inject(DOCUMENT);
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
   
   @Input() title: string = 'Grafic';
   @Input() subtitle: string = '';
@@ -64,6 +69,14 @@ export class ChartViewComponent implements AfterViewInit, OnDestroy {
   isAnimating = signal(false);
 
   getAccentClasses(active: boolean): string {
+    if (this.isDarkMode) {
+      const darkColors = {
+        blue: active ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-700 text-slate-300 hover:bg-slate-600',
+        emerald: active ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-700 text-slate-300 hover:bg-slate-600',
+        slate: active ? 'bg-slate-600 text-white shadow-lg' : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+      };
+      return darkColors[this.accentColor];
+    }
     const colors = {
       blue: active ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200',
       emerald: active ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200',
@@ -73,6 +86,14 @@ export class ChartViewComponent implements AfterViewInit, OnDestroy {
   }
 
   getBgColorClass(): string {
+    if (this.isDarkMode) {
+      const darkColors = {
+        blue: 'bg-blue-900/20',
+        emerald: 'bg-emerald-900/20',
+        slate: 'bg-slate-800/20'
+      };
+      return darkColors[this.accentColor];
+    }
     const colors = {
       blue: 'bg-blue-50',
       emerald: 'bg-emerald-50',
@@ -82,6 +103,14 @@ export class ChartViewComponent implements AfterViewInit, OnDestroy {
   }
 
   getNavBgClass(): string {
+    if (this.isDarkMode) {
+      const darkColors = {
+        blue: 'bg-slate-800/50',
+        emerald: 'bg-slate-800/50',
+        slate: 'bg-slate-800/50'
+      };
+      return darkColors[this.accentColor];
+    }
     const colors = {
       blue: 'bg-blue-50',
       emerald: 'bg-emerald-50',
@@ -92,6 +121,15 @@ export class ChartViewComponent implements AfterViewInit, OnDestroy {
 
   getNavButtonClass(disabled: boolean): string {
     const base = 'px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm ';
+    if (this.isDarkMode) {
+      const activeStates = {
+        blue: 'bg-slate-700 hover:bg-slate-600 text-slate-200',
+        emerald: 'bg-slate-700 hover:bg-slate-600 text-slate-200',
+        slate: 'bg-slate-700 hover:bg-slate-600 text-slate-200'
+      };
+      const disabledClass = 'bg-slate-700/50 text-slate-500 cursor-not-allowed';
+      return base + (disabled ? disabledClass : activeStates[this.accentColor]);
+    }
     const activeStates = {
       blue: 'bg-white hover:bg-blue-50 text-slate-700',
       emerald: 'bg-white hover:bg-emerald-50 text-slate-700',

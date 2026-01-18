@@ -1,5 +1,5 @@
 import { Component, inject, signal, computed, effect, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -24,6 +24,7 @@ export class TimelineComponent implements OnInit {
   public modal = inject(ModalService);
   private router = inject(Router);
   private translate = inject(TranslateService);
+  private document = inject(DOCUMENT);
 
   // Map of childId -> array of vaccine ids marked done (scoped per user via StorageService)
   doneMap = this.storage.vaccineDoneMap;
@@ -46,6 +47,16 @@ export class TimelineComponent implements OnInit {
 
   touchStartY = 0;
   popupOffset = signal(0);
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
+
+  activeVaccineCountryLabel(): string {
+    const country = this.activeChild?.country || 'ro';
+    const key = country === 'en' ? 'countries.en' : country === 'it' ? 'countries.it' : 'countries.ro';
+    return this.translate.instant(key);
+  }
 
   ngOnInit() {
     // If no active child, redirect to landing

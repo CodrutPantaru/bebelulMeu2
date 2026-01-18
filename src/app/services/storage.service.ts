@@ -651,4 +651,21 @@ export class StorageService {
       throw err;
     }
   }
+
+  // Quick Feeding Preferences
+  getDefaultFeedingType(): 'breastmilk' | 'pumped' | 'formula' {
+    try {
+      const stored = this.scopedStorage.getItem('quick_feeding_default_type');
+      if (stored && ['breastmilk', 'pumped', 'formula'].includes(stored)) {
+        return stored as 'breastmilk' | 'pumped' | 'formula';
+      }
+    } catch (err) {
+      // Ignore errors
+    }
+    return 'breastmilk'; // Default
+  }
+
+  setDefaultFeedingType(type: 'breastmilk' | 'pumped' | 'formula') {
+    this.scopedStorage.setItem('quick_feeding_default_type', type);
+  }
 }

@@ -1,9 +1,83 @@
+/* Background */
+.meds-bg-light {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+}
+
+.meds-bg-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* Dark mode overrides (use host-context to bypass view encapsulation) */
+:host-context(.dark) .card,
+:host-context(.dark) .card-med {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(.dark) .card-med:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  border-color: #475569;
+}
+
+:host-context(.dark) .info-tile {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(.dark) .info-label { color: #64748b; }
+:host-context(.dark) .info-value { color: #e2e8f0; }
+
+:host-context(.dark) .medicine-card {
+  background: #1e293b;
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+:host-context(.dark) .medicine-card .card-overlay {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.7));
+}
+
+:host-context(.dark) .medicine-card.card-critical {
+  border-color: rgba(248, 113, 113, 0.5);
+  box-shadow: 0 18px 42px rgba(248, 113, 113, 0.3);
+}
+
+:host-context(.dark) .medicine-card.card-critical .card-overlay {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.3), rgba(30, 41, 59, 0.95), rgba(127, 29, 29, 0.2));
+}
+
+:host-context(.dark) .medicine-card.card-low {
+  border-color: rgba(250, 204, 21, 0.45);
+  box-shadow: 0 18px 38px rgba(250, 204, 21, 0.25);
+}
+
+:host-context(.dark) .medicine-card.card-low .card-overlay {
+  background: linear-gradient(135deg, rgba(113, 63, 18, 0.3), rgba(30, 41, 59, 0.95), rgba(113, 63, 18, 0.2));
+}
+
+:host-context(.dark) .medicine-card.card-ok {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 18px 40px rgba(59, 130, 246, 0.25);
+}
+
+:host-context(.dark) .medicine-card.card-ok .card-overlay {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.7));
+}
+
 .card {
   background: white;
   border-radius: 18px;
   padding: 16px;
   border: 1px solid #e2e8f0;
   box-shadow: 0 8px 24px rgba(15,23,42,0.04);
+}
+
+html.dark .card {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
 }
 
 .card-med {
@@ -15,9 +89,20 @@
   transition: all 0.2s ease;
 }
 
+html.dark .card-med {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
 .card-med:hover {
   box-shadow: 0 8px 24px rgba(15,23,42,0.1);
   border-color: #cbd5e1;
+}
+
+html.dark .card-med:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  border-color: #475569;
 }
 
 .info-tile {
@@ -29,6 +114,12 @@
   backdrop-filter: blur(6px);
 }
 
+html.dark .info-tile {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
 .info-label {
   font-size: 11px;
   letter-spacing: 0.12em;
@@ -37,10 +128,18 @@
   color: #94a3b8;
 }
 
+html.dark .info-label {
+  color: #64748b;
+}
+
 .info-value {
   font-size: 1rem;
   font-weight: 700;
   color: #1f2937;
+}
+
+html.dark .info-value {
+  color: #e2e8f0;
 }
 
 .medicine-card {
@@ -52,9 +151,19 @@
   isolation: isolate;
 }
 
+html.dark .medicine-card {
+  background: #1e293b;
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
 .medicine-card .card-overlay {
   background: linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(255, 255, 255, 0.95), rgba(219, 234, 254, 0.7));
   pointer-events: none;
+}
+
+html.dark .medicine-card .card-overlay {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.7));
 }
 
 .medicine-card.card-critical {
@@ -62,8 +171,17 @@
   box-shadow: 0 18px 42px rgba(248, 113, 113, 0.22);
 }
 
+html.dark .medicine-card.card-critical {
+  border-color: rgba(248, 113, 113, 0.5);
+  box-shadow: 0 18px 42px rgba(248, 113, 113, 0.3);
+}
+
 .medicine-card.card-critical .card-overlay {
   background: linear-gradient(135deg, rgba(254, 242, 242, 0.95), rgba(255, 255, 255, 0.95), rgba(254, 215, 215, 0.9));
+}
+
+html.dark .medicine-card.card-critical .card-overlay {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.3), rgba(30, 41, 59, 0.95), rgba(127, 29, 29, 0.2));
 }
 
 .medicine-card.card-low {
@@ -71,8 +189,17 @@
   box-shadow: 0 18px 38px rgba(250, 204, 21, 0.18);
 }
 
+html.dark .medicine-card.card-low {
+  border-color: rgba(250, 204, 21, 0.45);
+  box-shadow: 0 18px 38px rgba(250, 204, 21, 0.25);
+}
+
 .medicine-card.card-low .card-overlay {
   background: linear-gradient(135deg, rgba(255, 251, 235, 0.95), rgba(255, 255, 255, 0.95), rgba(254, 243, 199, 0.9));
+}
+
+html.dark .medicine-card.card-low .card-overlay {
+  background: linear-gradient(135deg, rgba(113, 63, 18, 0.3), rgba(30, 41, 59, 0.95), rgba(113, 63, 18, 0.2));
 }
 
 .medicine-card.card-ok {
@@ -80,8 +207,17 @@
   box-shadow: 0 18px 40px rgba(59, 130, 246, 0.18);
 }
 
+html.dark .medicine-card.card-ok {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 18px 40px rgba(59, 130, 246, 0.25);
+}
+
 .medicine-card.card-ok .card-overlay {
   background: linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(255, 255, 255, 0.95), rgba(219, 234, 254, 0.7));
+}
+
+html.dark .medicine-card.card-ok .card-overlay {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.95), rgba(51, 65, 85, 0.7));
 }
 
 @media (max-width: 640px) {
@@ -97,6 +233,81 @@
   .info-value {
     font-size: 0.95rem;
   }
+}
+
+/* Form inputs dark mode support */
+.form-input-light {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+.form-input-light:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-input-dark {
+  background-color: #334155;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+.form-input-dark:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+}
+
+.form-select-light {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+.form-select-light:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-select-dark {
+  background-color: #334155;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+.form-select-dark:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+}
+
+.form-select-dark option {
+  background-color: #334155;
+  color: #f1f5f9;
+}
+
+/* Dark mode input styling via :host-context */
+:host-context(.dark) input[type="text"],
+:host-context(.dark) input[type="number"],
+:host-context(.dark) input[type="date"],
+:host-context(.dark) input[type="email"],
+:host-context(.dark) input[type="password"],
+:host-context(.dark) textarea,
+:host-context(.dark) select {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+:host-context(.dark) input::placeholder,
+:host-context(.dark) textarea::placeholder {
+  color: #cbd5e1 !important;
+}
+
+:host-context(.dark) input:focus,
+:host-context(.dark) textarea:focus,
+:host-context(.dark) select:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1) !important;
 }
 
 .input {

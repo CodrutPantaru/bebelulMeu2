@@ -1,5 +1,5 @@
-import { CommonModule } from "@angular/common";
-import { Component, inject, signal, computed, OnInit, OnDestroy, HostListener, effect } from "@angular/core";
+import { CommonModule, DOCUMENT } from "@angular/common";
+import { Component, inject, signal, computed, OnInit, OnDestroy, HostListener, effect, Renderer2 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterModule, ActivatedRoute, NavigationEnd } from "@angular/router";
 import { Location } from "@angular/common";
@@ -23,6 +23,7 @@ import { ToastService } from "../../services/toast.service";
 import { ModalService } from "../../services/modal.service";
 import { DemoDataService } from "../../services/demo-data.service";
 import { PushNotificationService } from "../../services/push-notification.service";
+import { TimerNotificationService } from "../../services/timer-notification.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
 import { ToolButtonComponent, ToolButtonConfig } from "../shared/tool-button/tool-button.component";
@@ -61,12 +62,19 @@ export class LandingComponent implements OnInit, OnDestroy {
   private toast = inject(ToastService);
   private demoData = inject(DemoDataService);
   private pushNotification = inject(PushNotificationService);
+  private timerNotification = inject(TimerNotificationService);
   private translate = inject(TranslateService);
   private i18n = inject(I18nService);
+  private renderer = inject(Renderer2);
+  private document = inject(DOCUMENT);
   auth = inject(AuthService);
   modal = inject(ModalService);
   private sanitizer = inject(DomSanitizer);
   Math = Math;
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   // Locale used for date pipes, tied to current i18n language
   dateLocale = computed(() => this.i18n.getLocale());
@@ -420,15 +428,15 @@ export class LandingComponent implements OnInit, OnDestroy {
     const past = new Date(timestamp);
     const diffMs = nowTime.getTime() - past.getTime();
     
+    // If the feeding is in the future or less than 1 minute ago, show "now"
+    if (diffMs < 60000) {
+      return 'now';
+    }
+    
     const totalSeconds = Math.floor(diffMs / 1000);
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
-
-    // Return "now" when hours and minutes are both 0 (less than 1 minute)
-    if (hours === 0 && minutes === 0) {
-      return 'now';
-    }
 
     const HH = hours.toString().padStart(2, '0');
     const MM = minutes.toString().padStart(2, '0');
@@ -577,7 +585,8 @@ export class LandingComponent implements OnInit, OnDestroy {
     event?.stopPropagation();
     this.childForQuickFeeding.set(childId);
     const defaultPortions = this.getDefaultPortions(childId);
-    this.quickFeedingForm.set({ type: 'breastmilk', portions: defaultPortions, pumpedVolume: 90, consumedMl: null });
+    const defaultType = this.storage.getDefaultFeedingType();
+    this.quickFeedingForm.set({ type: defaultType, portions: defaultPortions, pumpedVolume: 90, consumedMl: null });
     this.showQuickFeedingModal.set(true);
   }
 
@@ -611,11 +620,25 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Save timer to database for cron job notifications
     this.saveTimerToDatabase();
 
+    // Register timer with notification service (3 hours max, notify at 5 min before)
+    const maxBreastfeedingTime = 10800; // 3 hours in seconds
+    this.timerNotification.registerTimer(
+      'breastfeeding-timer',
+      this.translate.instant('landing.breastfeedingTimer'),
+      maxBreastfeedingTime,
+      maxBreastfeedingTime,
+      300 // Notify 5 minutes before limit
+    );
+
     this.breastfeedingTimer = setInterval(() => {
       const start = this.breastfeedingStartTime();
       if (start) {
         const elapsed = Math.floor((Date.now() - start) / 1000);
         this.breastfeedingElapsed.set(elapsed);
+
+        // Update timer notification with current elapsed time
+        const timeRemaining = maxBreastfeedingTime - elapsed;
+        this.timerNotification.updateTimer('breastfeeding-timer', Math.max(0, timeRemaining));
 
         // Show notification at configured interval (fallback if push fails)
         const notificationInterval = this.breastfeedingNotificationInterval() * 60; // Convert to seconds
@@ -655,6 +678,9 @@ export class LandingComponent implements OnInit, OnDestroy {
       clearInterval(this.breastfeedingTimer);
       this.breastfeedingTimer = null;
     }
+
+    // Unregister timer from notification service
+    this.timerNotification.unregisterTimer('breastfeeding-timer');
 
     // Delete timer from database
     this.deleteTimerFromDatabase();
@@ -994,10 +1020,25 @@ export class LandingComponent implements OnInit, OnDestroy {
     }
   }
 
+  setAsDefaultFeedingType() {
+    const currentType = this.quickFeedingForm().type;
+    this.storage.setDefaultFeedingType(currentType);
+    this.toast.show(this.translate.instant('landing.defaultTypeSet', { type: this.getFeedingTypeLabel(currentType) }), 'success');
+  }
+
+  private getFeedingTypeLabel(type: 'breastmilk' | 'pumped' | 'formula'): string {
+    const labels = {
+      'breastmilk': this.translate.instant('landing.breastmilk'),
+      'pumped': this.translate.instant('landing.pumped'),
+      'formula': this.translate.instant('landing.formula')
+    };
+    return labels[type];
+  }
+
   updatePumpedVolume(volume: number) {
     const v = Number(volume);
     if (isNaN(v)) return;
-    const clamped = Math.max(10, Math.min(300, v));
+    const clamped = Math.max(10, v);
     this.quickFeedingForm.update(form => ({ ...form, pumpedVolume: clamped }));
   }
 
@@ -1147,6 +1188,14 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    // Load dark mode preference
+    const savedDarkMode = localStorage.getItem('darkMode');
+    if (savedDarkMode === 'true') {
+      this.renderer.addClass(this.document.documentElement, 'dark');
+    } else {
+      this.renderer.removeClass(this.document.documentElement, 'dark');
+    }
+
     // Clear navigation history - replace all previous entries with landing
     this.clearNavigationHistory();
     
@@ -1215,6 +1264,9 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (savedVolumeMode && ['time', 'age', 'blend', 'custom'].includes(savedVolumeMode)) {
       this.breastfeedingVolumeMode.set(savedVolumeMode as 'time' | 'age' | 'blend' | 'custom');
     }
+
+    // Load useful numbers
+    this.usefulNumbers.set(this.storage.getUsefulNumbers());
   }
 
   ngOnDestroy() {
@@ -1895,7 +1947,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   getColorClasses(colorClass: string): string {
-    const colors: { [key: string]: string } = {
+    const lightColors: { [key: string]: string } = {
       'red': 'from-red-50 to-red-100/50 border-red-200 text-red-600 text-red-700',
       'purple': 'from-purple-50 to-purple-100/50 border-purple-200 text-purple-600 text-purple-700',
       'blue': 'from-blue-50 to-blue-100/50 border-blue-200 text-blue-600 text-blue-700',
@@ -1903,6 +1955,17 @@ export class LandingComponent implements OnInit, OnDestroy {
       'green': 'from-green-50 to-green-100/50 border-green-200 text-green-600 text-green-700',
       'pink': 'from-pink-50 to-pink-100/50 border-pink-200 text-pink-600 text-pink-700'
     };
+    
+    const darkColors: { [key: string]: string } = {
+      'red': 'from-red-900 to-red-800 border-red-700 text-red-600 text-red-700',
+      'purple': 'from-purple-900 to-purple-800 border-purple-700 text-purple-600 text-purple-700',
+      'blue': 'from-blue-900 to-blue-800 border-blue-700 text-blue-600 text-blue-700',
+      'amber': 'from-amber-900 to-amber-800 border-amber-700 text-amber-600 text-amber-700',
+      'green': 'from-green-900 to-green-800 border-green-700 text-green-600 text-green-700',
+      'pink': 'from-pink-900 to-pink-800 border-pink-700 text-pink-600 text-pink-700'
+    };
+    
+    const colors = this.isDarkMode ? darkColors : lightColors;
     return colors[colorClass] || colors['blue'];
   }
 

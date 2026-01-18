@@ -142,3 +142,80 @@ button:active { transform: scale(0.98); }
   border: 1px solid #e6eef6;
   color: #475569;
 }
+/* Dark mode styles */
+:host-context(.dark) .summary-card {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.2), rgba(5, 150, 105, 0.1));
+  border-color: rgba(71, 85, 105, 0.5);
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.3);
+}
+
+:host-context(.dark) .card {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(71, 85, 105, 0.4);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+:host-context(.dark) .eyebrow {
+  color: #94a3b8;
+}
+
+:host-context(.dark) .title-sm {
+  color: #f1f5f9;
+}
+
+:host-context(.dark) .pill-blue { 
+  background: rgba(6, 182, 212, 0.1); 
+  color: #22d3ee; 
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+:host-context(.dark) .pill-emerald { 
+  background: rgba(16, 185, 129, 0.1); 
+  color: #10b981; 
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+:host-context(.dark) .pill-slate { 
+  background: rgba(71, 85, 105, 0.1); 
+  color: #cbd5e1; 
+  border-color: rgba(71, 85, 105, 0.3);
+}
+
+:host-context(.dark) .pill-danger { 
+  background: rgba(239, 68, 68, 0.1); 
+  color: #ff6b6b; 
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+:host-context(.dark) .label {
+  color: #cbd5e1;
+}
+
+:host-context(.dark) .input {
+  border-color: #64748b;
+  background: rgba(51, 65, 85, 0.6);
+  color: #f1f5f9;
+}
+
+:host-context(.dark) .input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+:host-context(.dark) .type-button {
+  border-color: #64748b;
+  background: rgba(51, 65, 85, 0.6);
+  color: #e2e8f0;
+}
+
+:host-context(.dark) .type-button.active {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #38bdf8;
+  color: #38bdf8;
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.1);
+}
+
+:host-context(.dark) .modal .btn-secondary {
+  border-color: #64748b;
+  color: #cbd5e1;
+}

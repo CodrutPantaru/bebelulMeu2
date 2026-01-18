@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -30,11 +30,16 @@ export class FormulaComponent implements OnInit {
   private storageService = inject(StorageService);
   private translate = inject(TranslateService);
   modal = inject(ModalService);
+  private document = inject(DOCUMENT);
   protected readonly Infinity = Infinity;
   readonly Math = Math;
   private readonly defaultMealsPerDay = 6;
   private readonly statusCritical = 3;
   private readonly statusLow = 7;
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   ngOnInit() {
     const active = this.storageService.activeChildId();

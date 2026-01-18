@@ -8,38 +8,38 @@
 
   <div class="page-content-wrapper">
 
-<div class="min-h-screen bg-gradient-to-b from-blue-50 to-indigo-50/30 pb-32 font-sans">
+<div class="sleeping-page min-h-screen pb-32 font-sans" [ngClass]="isDarkTheme ? 'bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950' : 'bg-gradient-to-b from-blue-50 to-indigo-50/30'">
   <div class="max-w-5xl mx-auto px-6 pt-8 space-y-8">
 
     <!-- Today Summary -->
     @if (todaySleep(); as today) {
-      <section class="bg-white/90 backdrop-blur-xl rounded-3xl p-6 shadow-lg shadow-slate-200/50 border border-slate-100">
+      <section class="sleep-card today-card backdrop-blur-xl rounded-3xl p-6 shadow-lg border" [ngClass]="isDarkTheme ? 'bg-slate-900/80 border-slate-800 shadow-black/40' : 'bg-white/90 border-slate-100 shadow-slate-200/50'">
         <div class="flex justify-between items-start gap-4 flex-wrap">
           <div>
-            <p class="text-xs uppercase tracking-[0.15em] font-black text-slate-500">{{ 'sleeping.today' | translate }}</p>
-            <p class="text-4xl font-black text-slate-800 leading-tight">
+            <p class="text-xs uppercase tracking-[0.15em] font-black" [ngClass]="isDarkTheme ? 'text-slate-300' : 'text-slate-500'">{{ 'sleeping.today' | translate }}</p>
+            <p class="text-4xl font-black leading-tight" [ngClass]="isDarkTheme ? 'text-slate-100' : 'text-slate-800'">
               {{ formatDuration(today.totalHours) }}
-              <span class="text-sm text-slate-400 font-bold">/ {{ (recommendedSleep()?.min || 11) }}-{{ recommendedSleep()?.max || 14 }}h</span>
+              <span class="text-sm font-bold" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-400'">/ {{ (recommendedSleep()?.min || 11) }}-{{ recommendedSleep()?.max || 14 }}h</span>
             </p>
             @if (today.totalMinutes > 0) {
-              <p class="text-sm font-semibold text-emerald-600 mt-1">✓ {{ 'sleeping.totalSleep' | translate }}</p>
+              <p class="text-sm font-semibold mt-1" [ngClass]="isDarkTheme ? 'text-emerald-300' : 'text-emerald-600'">✓ {{ 'sleeping.totalSleep' | translate }}</p>
             } @else {
-              <p class="text-sm font-semibold text-slate-400 mt-1">{{ 'sleeping.noRecordsToday' | translate }}</p>
+              <p class="text-sm font-semibold mt-1" [ngClass]="isDarkTheme ? 'text-slate-500' : 'text-slate-400'">{{ 'sleeping.noRecordsToday' | translate }}</p>
             }
           </div>
-          <div class="rounded-2xl bg-gradient-to-br from-blue-100 to-indigo-100 px-4 py-3">
+          <div class="rounded-2xl px-4 py-3" [ngClass]="isDarkTheme ? 'bg-gradient-to-br from-slate-800 to-slate-700 border border-slate-700' : 'bg-gradient-to-br from-blue-100 to-indigo-100'">
             <p class="text-2xl">😴</p>
-            <p class="text-[11px] font-black text-blue-700 mt-1 uppercase tracking-wide">{{ today.entries.length }} {{ 'sleeping.entries' | translate }}</p>
+            <p class="text-[11px] font-black mt-1 uppercase tracking-wide" [ngClass]="isDarkTheme ? 'text-blue-300' : 'text-blue-700'">{{ today.entries.length }} {{ 'sleeping.entries' | translate }}</p>
           </div>
         </div>
 
         @if (recommendedSleep()) {
           <div class="mt-5 pt-5 border-t border-slate-100">
             <div class="flex justify-between mb-2">
-              <span class="text-xs font-bold text-slate-600">{{ 'sleeping.progress' | translate }}</span>
-              <span class="text-sm font-bold text-slate-800">{{ formatDuration(today.totalHours) }} / {{ recommendedSleep()?.min }}-{{ recommendedSleep()?.max }}h</span>
+              <span class="text-xs font-bold" [ngClass]="isDarkTheme ? 'text-slate-300' : 'text-slate-600'">{{ 'sleeping.progress' | translate }}</span>
+              <span class="text-sm font-bold" [ngClass]="isDarkTheme ? 'text-slate-100' : 'text-slate-800'">{{ formatDuration(today.totalHours) }} / {{ recommendedSleep()?.min }}-{{ recommendedSleep()?.max }}h</span>
             </div>
-            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+            <div class="w-full rounded-full h-3 overflow-hidden" [ngClass]="isDarkTheme ? 'bg-slate-800' : 'bg-slate-100'">
               <div class="bg-gradient-to-r from-blue-500 to-indigo-500 h-3 rounded-full transition-all"
                    [style.width.%]="getProgressWidth(today.totalHours, recommendedSleep()?.max)"></div>
             </div>
@@ -49,14 +49,14 @@
     }
 
     <!-- Weekly Chart -->
-    <section class="bg-white rounded-3xl p-6 shadow-lg shadow-slate-200/50 border border-slate-100">
+    <section class="sleep-card chart-card rounded-3xl p-6 shadow-lg border" [ngClass]="isDarkTheme ? 'bg-slate-900/80 border-slate-800 shadow-black/40' : 'bg-white border-slate-100 shadow-slate-200/50'">
       <div class="flex justify-between items-start mb-4">
         <div>
-          <h3 class="text-lg font-black text-slate-800 mb-1">{{ 'sleeping.graphDaily' | translate }} {{ chartPeriod() === 'weekly' ? ('sleeping.graphWeekly' | translate) : chartPeriod() === 'monthly' ? ('sleeping.graphMonthly' | translate) : chartPeriod() === 'yearly' ? ('sleeping.graphYearly' | translate) : '' }}</h3>
-          <p class="text-sm text-slate-500">{{ 'sleeping.totalSleep' | translate }} {{ chartPeriod() === 'daily' ? ('sleeping.perDay' | translate) : chartPeriod() === 'weekly' ? ('sleeping.perWeek' | translate) : chartPeriod() === 'monthly' ? ('sleeping.perMonth' | translate) : ('sleeping.perYear' | translate) }}</p>
+          <h3 class="text-lg font-black mb-1" [ngClass]="isDarkTheme ? 'text-slate-100' : 'text-slate-800'">{{ 'sleeping.graphDaily' | translate }} {{ chartPeriod() === 'weekly' ? ('sleeping.graphWeekly' | translate) : chartPeriod() === 'monthly' ? ('sleeping.graphMonthly' | translate) : chartPeriod() === 'yearly' ? ('sleeping.graphYearly' | translate) : '' }}</h3>
+          <p class="text-sm" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-500'">{{ 'sleeping.totalSleep' | translate }} {{ chartPeriod() === 'daily' ? ('sleeping.perDay' | translate) : chartPeriod() === 'weekly' ? ('sleeping.perWeek' | translate) : chartPeriod() === 'monthly' ? ('sleeping.perMonth' | translate) : ('sleeping.perYear' | translate) }}</p>
         </div>
         @if (auth.hasProAccess()) {
-          <button (click)="toggleFullScreenChart()" class="px-2 py-2 md:px-4 md:py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">
+          <button (click)="toggleFullScreenChart()" class="px-2 py-2 md:px-4 md:py-2 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap" [ngClass]="isDarkTheme ? 'bg-slate-800 text-blue-200 hover:bg-slate-700' : 'bg-blue-100 hover:bg-blue-200 text-blue-700'">
             <span class="hidden md:inline">🖥️ {{ 'sleeping.fullscreen' | translate }}</span>
             <span class="md:hidden">🖥️</span>
           </button>
@@ -65,26 +65,20 @@
 
       @if (auth.hasProAccess()) {
         <!-- Period Selector -->
-        <div class="flex gap-2 mb-4">        <button (click)="setChartPeriod('daily')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'daily' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-          📅 {{ 'sleeping.daily' | translate }}
-        </button>        <button (click)="setChartPeriod('weekly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'weekly' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-          📊 {{ 'sleeping.weekly' | translate }}
-        </button>
-        <button (click)="setChartPeriod('monthly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'monthly' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-          📅 {{ 'sleeping.monthly' | translate }}
-        </button>
-        <button (click)="setChartPeriod('yearly')" [class]="'px-3 py-2 rounded-lg font-bold text-xs transition-all ' + (chartPeriod() === 'yearly' ? 'bg-blue-600 text-white shadow-lg' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')">
-          📈 {{ 'sleeping.yearly' | translate }}
-        </button>
-      </div>
+        <div class="flex gap-2 mb-4">
+          <button (click)="setChartPeriod('daily')" class="chart-period-btn" [ngClass]="{ 'active': chartPeriod() === 'daily', 'dark': isDarkTheme }">📅 {{ 'sleeping.daily' | translate }}</button>
+          <button (click)="setChartPeriod('weekly')" class="chart-period-btn" [ngClass]="{ 'active': chartPeriod() === 'weekly', 'dark': isDarkTheme }">📊 {{ 'sleeping.weekly' | translate }}</button>
+          <button (click)="setChartPeriod('monthly')" class="chart-period-btn" [ngClass]="{ 'active': chartPeriod() === 'monthly', 'dark': isDarkTheme }">📅 {{ 'sleeping.monthly' | translate }}</button>
+          <button (click)="setChartPeriod('yearly')" class="chart-period-btn" [ngClass]="{ 'active': chartPeriod() === 'yearly', 'dark': isDarkTheme }">📈 {{ 'sleeping.yearly' | translate }}</button>
+        </div>
 
         <!-- Period Navigation -->
-        <div class="flex items-center justify-between gap-2 md:gap-3 mb-4 bg-slate-50 rounded-xl p-2 md:p-3">
-          <button (click)="navigatePeriod('prev')" [disabled]="chartOffset() >= maxOffset()" [class]="'px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm ' + (chartOffset() >= maxOffset() ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-white hover:bg-slate-100 text-slate-700')">
+        <div class="period-nav flex items-center justify-between gap-2 md:gap-3 mb-4 rounded-xl p-2 md:p-3" [ngClass]="isDarkTheme ? 'bg-slate-800/60 border border-slate-700' : 'bg-slate-50'">
+          <button (click)="navigatePeriod('prev')" [disabled]="chartOffset() >= maxOffset()" class="nav-btn" [ngClass]="isDarkTheme ? 'dark' : ''">
             ←
           </button>
-          <span class="text-xs md:text-sm font-bold text-slate-700 text-center flex-1">{{ getCurrentPeriodLabel() }}</span>
-          <button (click)="navigatePeriod('next')" class="px-2 md:px-4 py-1 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 shadow-sm bg-white hover:bg-slate-100 text-slate-700">
+          <span class="text-xs md:text-sm font-bold text-center flex-1" [ngClass]="isDarkTheme ? 'text-slate-200' : 'text-slate-700'">{{ getCurrentPeriodLabel() }}</span>
+          <button (click)="navigatePeriod('next')" class="nav-btn" [ngClass]="isDarkTheme ? 'dark' : ''">
             →
           </button>
         </div>
@@ -98,12 +92,12 @@
           </canvas>
         </div>
       } @else {
-        <div class="rounded-2xl bg-white/90 border border-slate-200 shadow-md p-5 md:p-6 flex flex-col gap-3">
+        <div class="pro-cta rounded-2xl bg-white/90 border border-slate-200 shadow-md p-5 md:p-6 flex flex-col gap-3" [ngClass]="isDarkTheme ? 'bg-slate-900/70 border-slate-800 text-slate-100' : ''">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl font-bold">PRO</div>
             <div>
-              <p class="text-base font-black text-slate-900">{{ 'sleeping.chartsProOnlyTitle' | translate }}</p>
-              <p class="text-sm text-slate-600">{{ 'sleeping.chartsProOnlyDescription' | translate }}</p>
+              <p class="text-base font-black" [ngClass]="isDarkTheme ? 'text-slate-100' : 'text-slate-900'">{{ 'sleeping.chartsProOnlyTitle' | translate }}</p>
+              <p class="text-sm" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-600'">{{ 'sleeping.chartsProOnlyDescription' | translate }}</p>
             </div>
           </div>
           <button (click)="goToUpgrade()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold shadow-lg hover:shadow-xl active:scale-95 transition">
@@ -131,18 +125,18 @@
       <div class="flex items-center gap-3 mb-2">
         <div class="text-2xl">🌙</div>
         <div>
-          <p class="font-black text-slate-800">{{ item.startTime }} - {{ item.endTime }}</p>
-          <p class="text-sm text-slate-500">{{ item.date | date:'dd MMMM yyyy' }} • {{ formatDuration(item.duration / 60) }}</p>
+          <p [ngClass]="isDarkTheme ? 'font-black text-slate-100' : 'font-black text-slate-800'">{{ item.startTime }} - {{ item.endTime }}</p>
+          <p class="text-sm" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-500'">{{ item.date | date:'dd MMMM yyyy' }} • {{ formatDuration(item.duration / 60) }}</p>
         </div>
       </div>
       <div class="flex items-center gap-2 mt-2">
         @if (item.quality) {
-          <span class="text-[11px] font-black px-3 py-1 rounded-lg bg-blue-50 text-blue-700">
+          <span class="text-[11px] font-black px-3 py-1 rounded-lg" [ngClass]="isDarkTheme ? 'bg-blue-900/50 text-blue-200 border border-blue-700' : 'bg-blue-50 text-blue-700'">
             {{ getQualityLabel(item.quality) }}
           </span>
         }
         @if (item.notes) {
-          <span class="text-[11px] font-semibold text-slate-600 italic">{{ item.notes }}</span>
+          <span class="text-[11px] font-semibold italic" [ngClass]="isDarkTheme ? 'text-slate-300' : 'text-slate-600'">{{ item.notes }}</span>
         }
       </div>
     </ng-template>
@@ -191,26 +185,26 @@
       <div content class="space-y-5">
         <div>
           <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.date' | translate }} <span class="text-red-600">*</span></label>
-          <input type="date"
+             <input type="date"
                  [value]="form().date"
                  (change)="updateFormDate($any($event.target).value)"
-                 class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
+               class="sleep-input w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
         </div>
 
         <div class="grid grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.startTime' | translate }} <span class="text-red-600">*</span></label>
-            <input type="time"
+                 <input type="time"
                    [value]="form().startTime"
                    (change)="updateFormStartTime($any($event.target).value)"
-                   class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
+                   class="sleep-input w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
           </div>
           <div>
             <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.endTime' | translate }} <span class="text-red-600">*</span></label>
             <input type="time"
                    [value]="form().endTime"
                    (change)="updateFormEndTime($any($event.target).value)"
-                   class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
+                   class="sleep-input w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
           </div>
         </div>
 
@@ -218,7 +212,7 @@
           <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.sleepQuality' | translate }}</label>
           <select [value]="form().quality"
                   (change)="updateFormQuality($any($event.target).value)"
-                  class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-slate-700">
+                  class="sleep-input w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold text-slate-700">
             <option value="excellent">⭐⭐⭐⭐⭐ {{ 'sleeping.qualityExcellent' | translate }}</option>
             <option value="good">⭐⭐⭐⭐ {{ 'sleeping.qualityGood' | translate }}</option>
             <option value="fair">⭐⭐⭐ {{ 'sleeping.qualityFair' | translate }}</option>
@@ -232,7 +226,7 @@
           <textarea [value]="form().notes"
                     (input)="updateFormNotes($any($event.target).value)"
                     [placeholder]="'sleeping.notesPlaceholder' | translate"
-                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold resize-none"
+                    class="sleep-input w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold resize-none"
                     rows="2"></textarea>
         </div>
       </div>

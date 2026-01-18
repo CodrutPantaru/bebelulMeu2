@@ -5,10 +5,47 @@
   --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.12);
 }
 
+/* Light mode footer */
+.footer-light {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.95) 100%);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark mode footer */
+.footer-dark {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.97) 0%, rgba(30, 41, 59, 0.95) 100%);
+  border-color: rgba(59, 130, 246, 0.2);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Back button light */
+.back-button-light {
+  background: linear-gradient(to right, #f1e2e4 0%, #e2e8f0 100%);
+  color: #334155;
+  box-shadow: 0 4px 12px rgba(148, 163, 184, 0.3);
+}
+
+.back-button-light:hover {
+  background: linear-gradient(to right, #e2d4d6 0%, #cbd5e1 100%);
+  box-shadow: 0 6px 16px rgba(148, 163, 184, 0.4);
+}
+
+/* Back button dark */
+.back-button-dark {
+  background: linear-gradient(to right, #334155 0%, #475569 100%);
+  color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.back-button-dark:hover {
+  background: linear-gradient(to right, #475569 0%, #64748b 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
 .footer-premium {
   animation: footerSlideUp 0.5s ease-out;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.95) 100%);
-  /* Safe area padding pentru iOS home indicator */
+  /* Safe area padding untuk iOS home indicator */
   padding-bottom: env(safe-area-inset-bottom);
 }
 
