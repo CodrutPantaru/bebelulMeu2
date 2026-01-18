@@ -2,6 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode, LOCAL
 import { provideRouter } from '@angular/router';
 import { registerLocaleData } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
+import { provideAnimations } from '@angular/platform-browser/animations';
 import localeRo from '@angular/common/locales/ro';
 import localeIt from '@angular/common/locales/it';
 import localeEn from '@angular/common/locales/en';
@@ -63,7 +64,8 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(),
-    provideRouter(routes), 
+    provideRouter(routes),
+    provideAnimations(),
     {
       provide: LOCALE_ID,
       useFactory: localeIdFactory,

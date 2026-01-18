@@ -108,9 +108,10 @@ export interface ToolButtonConfig {
   `],
   template: `
     <div class="relative ribbon-wrap" *ngIf="!config.id.includes('delete')">
-      <button (click)="config.action()"
+      <button (click)="!disabled && config.action()"
         [class]="'drawer-action bg-gradient-to-br transition-all ' + getColorClasses()"
-        [class.locked]="config.isPro && !hasProAccess">
+        [class.locked]="config.isPro && !hasProAccess || disabled"
+        [disabled]="disabled">
         <div [innerHTML]="getSafeIcon()"></div>
         <span class="text-[10px] font-black uppercase tracking-wide" [class]="getTextClass()">
           {{ config.title | translate}}
@@ -120,9 +121,10 @@ export interface ToolButtonConfig {
     </div>
     
     <div class="relative" *ngIf="config.id.includes('delete')">
-      <button (click)="config.action()"
+      <button (click)="!disabled && config.action()"
         [class]="'drawer-action bg-gradient-to-br transition-all ' + getColorClasses()"
-        [class.locked]="config.isPro && !hasProAccess">
+        [class.locked]="config.isPro && !hasProAccess || disabled"
+        [disabled]="disabled">
         <div [innerHTML]="getSafeIcon()"></div>
         <span class="text-[10px] font-black uppercase tracking-wide" [class]="getTextClass()">
           {{ config.title | translate }}
@@ -134,6 +136,7 @@ export interface ToolButtonConfig {
 export class ToolButtonComponent {
   @Input() config!: ToolButtonConfig;
   @Input() hasProAccess = false;
+  @Input() disabled = false;
 
   private document = inject(DOCUMENT);
 
