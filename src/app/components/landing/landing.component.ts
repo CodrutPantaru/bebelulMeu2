@@ -4,6 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { Router, RouterModule, ActivatedRoute, NavigationEnd } from "@angular/router";
 import { Location } from "@angular/common";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
+import { trigger, transition, style, animate } from "@angular/animations";
 import { StorageService } from "../../services/storage.service";
 import { SupabaseService } from "../../services/supabase.service";
 import { Child } from "../../models/child.model";
@@ -38,7 +39,15 @@ import { I18nService } from "../../services/i18n.service";
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, ToolButtonComponent, SelectOnFocusDirective, TranslatePipe],
   templateUrl: './landing.html',
-  styleUrls: ['./landing.css']
+  styleUrls: ['./landing.css'],
+  animations: [
+    trigger('buttonReorder', [
+      transition('* => *', [
+        style({ transform: 'scale(0.95)', opacity: 0.7 }),
+        animate('200ms ease-out', style({ transform: 'scale(1)', opacity: 1 }))
+      ])
+    ])
+  ]
 })
 export class LandingComponent implements OnInit, OnDestroy {
   private storage = inject(StorageService);
@@ -147,6 +156,45 @@ export class LandingComponent implements OnInit, OnDestroy {
   breastfeedingTimerId: string | null = null;
   breastfeedingVolumeMode = signal<'time' | 'age' | 'blend' | 'custom'>('blend');
   usefulNumbers = signal<UsefulNumber[]>([]);
+  
+  // Tool buttons reordering
+  toolButtonsOrder = signal<string[]>([]);
+  draggedButtonId = signal<string | null>(null);
+  isEditingToolButtons = signal(false);
+  disabledToolButtons = signal<string[]>([]);
+  
+  // Computed signal for disabled buttons with their full config
+  disabledToolButtonsWithConfig = computed(() => {
+    const disabled = this.disabledToolButtons();
+    const buttons = this.toolButtons();
+    return disabled
+      .map(id => buttons.find(b => b.id === id))
+      .filter((b): b is ToolButtonConfig => b !== undefined);
+  });
+
+  // Computed signal for ordered buttons based on toolButtonsOrder
+  orderedToolButtons = computed(() => {
+    const order = this.toolButtonsOrder();
+    const buttons = this.toolButtons();
+    
+    // If no custom order is set, return buttons as-is
+    if (order.length === 0) {
+      return buttons;
+    }
+    
+    // Return buttons in the order specified by toolButtonsOrder
+    return order
+      .map(id => buttons.find(b => b.id === id))
+      .filter((b): b is ToolButtonConfig => b !== undefined);
+  });
+
+  // Initialize toolButtonsOrder effect
+  private initToolButtonsOrderEffect = effect(() => {
+    const buttons = this.toolButtons();
+    if (buttons.length > 0 && this.toolButtonsOrder().length === 0) {
+      this.toolButtonsOrder.set(buttons.map(b => b.id));
+    }
+  });
   
   // Drawer drag state
   private dragStartY = 0;
@@ -390,7 +438,20 @@ export class LandingComponent implements OnInit, OnDestroy {
       const freeButtons = allButtons.filter(b => !b.isPro && b.id !== 'delete');
       const proButtons = allButtons.filter(b => b.isPro);
       const deleteButton = allButtons.filter(b => b.id === 'delete');
-      return [...freeButtons, ...proButtons, ...deleteButton];
+      const buttons = [...freeButtons, ...proButtons, ...deleteButton];
+      
+      // Apply stored order if exists
+      const order = this.toolButtonsOrder();
+      if (order.length > 0) {
+        return buttons.sort((a, b) => {
+          const aIndex = order.indexOf(a.id);
+          const bIndex = order.indexOf(b.id);
+          if (aIndex === -1) return 1;
+          if (bIndex === -1) return -1;
+          return aIndex - bIndex;
+        });
+      }
+      return buttons;
     }
   });
 
@@ -1196,6 +1257,32 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.renderer.removeClass(this.document.documentElement, 'dark');
     }
 
+    // Load tool buttons order
+    const savedOrder = localStorage.getItem('toolButtonsOrder');
+    if (savedOrder) {
+      try {
+        this.toolButtonsOrder.set(JSON.parse(savedOrder));
+      } catch (e) {
+        // Invalid JSON, ignore
+      }
+    } else {
+      // Initialize with current buttons if no saved order
+      const buttons = this.toolButtons();
+      if (buttons.length > 0) {
+        this.toolButtonsOrder.set(buttons.map(b => b.id));
+      }
+    }
+
+    // Load disabled tool buttons
+    const savedDisabled = localStorage.getItem('disabledToolButtons');
+    if (savedDisabled) {
+      try {
+        this.disabledToolButtons.set(JSON.parse(savedDisabled));
+      } catch (e) {
+        // Invalid JSON, ignore
+      }
+    }
+
     // Clear navigation history - replace all previous entries with landing
     this.clearNavigationHistory();
     
@@ -1689,6 +1776,262 @@ export class LandingComponent implements OnInit, OnDestroy {
     document.addEventListener('mouseup', onEnd);
     document.addEventListener('touchmove', onMove);
     document.addEventListener('touchend', onEnd);
+  }
+
+  // Tool buttons drag and drop
+  onToolButtonLongPress(event: MouseEvent, buttonId: string) {
+    // Prevent default to prevent text selection
+    event.preventDefault();
+    event.stopPropagation();
+    
+    // Enter edit mode immediately on button press
+    this.isEditingToolButtons.set(true);
+    this.draggedButtonId.set(buttonId);
+    
+    // Ensure toolButtonsOrder is initialized
+    if (this.toolButtonsOrder().length === 0) {
+      const buttons = this.toolButtons();
+      if (buttons.length > 0) {
+        this.toolButtonsOrder.set(buttons.map(b => b.id));
+      }
+    }
+  }
+
+  private touchStartY = 0;
+  private lastTouchY = 0;
+
+  onToolButtonTouchStart(event: TouchEvent, buttonId: string) {
+    // Prevent default to stop button click
+    event.preventDefault();
+    event.stopPropagation();
+    
+    // Enter edit mode and start dragging immediately
+    this.isEditingToolButtons.set(true);
+    this.draggedButtonId.set(buttonId);
+    this.touchStartY = event.touches[0].clientY;
+    this.lastTouchY = this.touchStartY;
+    
+    // Ensure toolButtonsOrder is initialized
+    if (this.toolButtonsOrder().length === 0) {
+      const buttons = this.toolButtons();
+      if (buttons.length > 0) {
+        this.toolButtonsOrder.set(buttons.map(b => b.id));
+      }
+    }
+  }
+
+  onToolButtonTouchMove(event: TouchEvent) {
+    if (!this.isEditingToolButtons() || !this.draggedButtonId()) return;
+    event.preventDefault();
+    
+    const currentY = event.touches[0].clientY;
+    this.lastTouchY = currentY;
+    
+    // Find which button is under the touch point
+    const elementAtPoint = document.elementFromPoint(event.touches[0].clientX, currentY);
+    const targetButton = elementAtPoint?.closest('[draggable="true"]') as HTMLElement | null;
+    
+    if (targetButton) {
+      const targetId = targetButton.getAttribute('data-button-id');
+      if (targetId && targetId !== this.draggedButtonId()) {
+        this.reorderButtons(this.draggedButtonId()!, targetId);
+      }
+    }
+  }
+
+  onToolButtonTouchEnd(event: TouchEvent) {
+    if (!this.isEditingToolButtons()) return;
+    event.preventDefault();
+    
+    this.draggedButtonId.set(null);
+    this.isEditingToolButtons.set(false);
+    
+    // Save the final order to localStorage on touch end
+    const order = this.toolButtonsOrder();
+    if (order.length > 0) {
+      localStorage.setItem('toolButtonsOrder', JSON.stringify(order));
+    }
+  }
+
+  private reorderButtons(draggedId: string, targetId: string) {
+    let currentOrder = this.toolButtonsOrder();
+    if (currentOrder.length === 0) {
+      currentOrder = this.toolButtons().map(b => b.id);
+      this.toolButtonsOrder.set(currentOrder);
+    }
+    
+    const draggedIndex = currentOrder.indexOf(draggedId);
+    const targetIndex = currentOrder.indexOf(targetId);
+    
+    if (draggedIndex > -1 && targetIndex > -1 && draggedIndex !== targetIndex) {
+      const newOrder = [...currentOrder];
+      const [removed] = newOrder.splice(draggedIndex, 1);
+      newOrder.splice(targetIndex, 0, removed);
+      this.toolButtonsOrder.set(newOrder);
+    }
+  }
+
+  onToolButtonDragStart(event: DragEvent, buttonId: string) {
+    if (!this.isEditingToolButtons()) {
+      event.preventDefault();
+      return;
+    }
+    this.draggedButtonId.set(buttonId);
+    if (event.dataTransfer) {
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', buttonId);
+      event.dataTransfer.dropEffect = 'move';
+    }
+  }
+
+  onToolButtonDragEnter(event: DragEvent, targetId: string) {
+    if (!this.isEditingToolButtons()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'move';
+      event.dataTransfer.effectAllowed = 'move';
+    }
+  }
+
+  onToolButtonDragLeave(event: DragEvent, targetId: string) {
+    if (!this.isEditingToolButtons()) return;
+    // Don't prevent default on dragleave
+  }
+
+  onToolButtonDragOver(event: DragEvent, targetId: string) {
+    if (!this.isEditingToolButtons()) return;
+    // CRITICAL: Must prevent default to allow dropping
+    event.preventDefault();
+    event.stopPropagation();
+    
+    const draggedId = this.draggedButtonId();
+    if (!draggedId || draggedId === targetId) return;
+    
+    // Ensure toolButtonsOrder is initialized
+    let currentOrder = this.toolButtonsOrder();
+    if (currentOrder.length === 0) {
+      currentOrder = this.toolButtons().map(b => b.id);
+      this.toolButtonsOrder.set(currentOrder);
+    }
+    
+    // Reorder in real-time as you drag
+    const draggedIndex = currentOrder.indexOf(draggedId);
+    const targetIndex = currentOrder.indexOf(targetId);
+    
+    if (draggedIndex > -1 && targetIndex > -1 && draggedIndex !== targetIndex) {
+      const newOrder = [...currentOrder];
+      const [removed] = newOrder.splice(draggedIndex, 1);
+      newOrder.splice(targetIndex, 0, removed);
+      this.toolButtonsOrder.set(newOrder);
+    }
+  }
+
+  onToolButtonDrop(event: DragEvent, targetId: string) {
+    if (!this.isEditingToolButtons()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    
+    // Save the final order to localStorage on drop
+    const order = this.toolButtonsOrder();
+    if (order.length > 0) {
+      localStorage.setItem('toolButtonsOrder', JSON.stringify(order));
+    }
+    
+    this.draggedButtonId.set(null);
+  }
+
+  onDropInTrash(event: DragEvent) {
+    if (!this.isEditingToolButtons()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'move';
+    }
+    
+    const draggedId = this.draggedButtonId();
+    if (!draggedId) return;
+    
+    const disabled = this.disabledToolButtons();
+    if (!disabled.includes(draggedId)) {
+      this.disabledToolButtons.set([...disabled, draggedId]);
+      // Save to localStorage
+      localStorage.setItem('disabledToolButtons', JSON.stringify([...disabled, draggedId]));
+    }
+    this.draggedButtonId.set(null);
+  }
+
+  onTrashDragEnter(event: DragEvent) {
+    if (!this.isEditingToolButtons()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'move';
+      event.dataTransfer.effectAllowed = 'move';
+    }
+  }
+
+  onTrashDragLeave(event: DragEvent) {
+    if (!this.isEditingToolButtons()) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  onTrashDragOver(event: DragEvent) {
+    if (!this.isEditingToolButtons()) return;
+    // CRITICAL: Must prevent default to allow dropping
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'move';
+      event.dataTransfer.effectAllowed = 'move';
+    }
+  }
+
+  restoreToolButton(buttonId: string) {
+    const disabled = this.disabledToolButtons();
+    const filtered = disabled.filter(id => id !== buttonId);
+    this.disabledToolButtons.set(filtered);
+    localStorage.setItem('disabledToolButtons', JSON.stringify(filtered));
+  }
+
+  onToolButtonDragEnd() {
+    this.draggedButtonId.set(null);
+    this.isEditingToolButtons.set(false);
+    
+    // Save the new order to localStorage
+    const order = this.toolButtonsOrder();
+    if (order.length > 0) {
+      localStorage.setItem('toolButtonsOrder', JSON.stringify(order));
+    }
+  }
+
+  cancelToolButtonEdit() {
+    this.isEditingToolButtons.set(false);
+    this.draggedButtonId.set(null);
+    // Reload order from localStorage
+    const savedOrder = localStorage.getItem('toolButtonsOrder');
+    if (savedOrder) {
+      try {
+        this.toolButtonsOrder.set(JSON.parse(savedOrder));
+      } catch (e) {
+        // Invalid JSON, ignore
+      }
+    }
+    // Reload disabled buttons from localStorage
+    const savedDisabled = localStorage.getItem('disabledToolButtons');
+    if (savedDisabled) {
+      try {
+        this.disabledToolButtons.set(JSON.parse(savedDisabled));
+      } catch (e) {
+        // Invalid JSON, ignore
+      }
+    }
+  }
+
+  finishToolButtonEdit() {
+    this.isEditingToolButtons.set(false);
+    this.draggedButtonId.set(null);
   }
 
   selectChildAndNavigate() {

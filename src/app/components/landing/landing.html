@@ -832,9 +832,39 @@
         <span class="section-dot"></span>
         <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl md:text-2xl font-black tracking-tight">{{ 'landing.childTools' | translate }}</h2>
       </div>
-      <div class="grid grid-cols-3 gap-2">
-        @for (button of toolButtons(); track button.id) {
-          <app-tool-button [config]="button" [hasProAccess]="auth.hasProAccess()"></app-tool-button>
+      
+      <div class="grid grid-cols-3 gap-2 mb-6">
+        @for (button of orderedToolButtons(); track button.id) {
+            <div 
+              [@buttonReorder]="button.id"
+              draggable="true"
+              [attr.data-button-id]="button.id"
+              (dragstart)="onToolButtonDragStart($event, button.id)"
+              (dragenter)="onToolButtonDragEnter($event, button.id)"
+              (dragover)="onToolButtonDragOver($event, button.id)"
+              (dragleave)="onToolButtonDragLeave($event, button.id)"
+              (drop)="onToolButtonDrop($event, button.id)"
+              (dragend)="onToolButtonDragEnd()"
+              (mousedown)="onToolButtonLongPress($event, button.id)"
+              (touchstart)="onToolButtonTouchStart($event, button.id)"
+              (touchmove)="onToolButtonTouchMove($event)"
+              (touchend)="onToolButtonTouchEnd($event)"
+              [ngClass]="{
+                'ring-2 ring-blue-500 ring-offset-2 scale-105': draggedButtonId() === button.id,
+                'cursor-move': isEditingToolButtons(),
+                'cursor-pointer': !isEditingToolButtons(),
+                'wobble-animation': isEditingToolButtons() && draggedButtonId() !== button.id
+              }"
+              [style.userSelect]="'none'"
+              class="transition-all duration-200 relative group block">
+              <div class="w-full" (click)="isEditingToolButtons() && $event.stopPropagation()">
+                <app-tool-button [config]="button" [hasProAccess]="auth.hasProAccess()"></app-tool-button>
+              </div>
+              <!-- Visual drag indicator when hovering in edit mode -->
+              @if (isEditingToolButtons()) {
+                <div class="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-20 bg-blue-500 transition-opacity pointer-events-none"></div>
+              }
+            </div>
         }
       </div>
     </section>
