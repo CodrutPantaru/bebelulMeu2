@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, computed, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -44,6 +44,7 @@ type DoseFormState = {
   styleUrls: ['./treatments.component.css']
 })
 export class TreatmentsComponent {
+  private document = inject(DOCUMENT);
   treatmentService = inject(TreatmentService);
   storage = inject(StorageService);
   medicineService = inject(MedicineService);
@@ -52,6 +53,10 @@ export class TreatmentsComponent {
   private timerNotification = inject(TimerNotificationService);
   private sanitizer = inject(DomSanitizer);
   private translate = inject(TranslateService);
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   Math = Math;
 

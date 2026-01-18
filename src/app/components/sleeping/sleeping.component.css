@@ -19,3 +19,100 @@ canvas {
   display: block;
   max-height: 100%;
 }
+
+.sleep-card {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.chart-period-btn {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  font-weight: 800;
+  font-size: 0.75rem;
+  transition: all 160ms ease;
+  background: #f1f5f9;
+  color: #1f2937;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.chart-period-btn:hover { background: #e2e8f0; }
+.chart-period-btn.active {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(37,99,235,0.3);
+  border-color: transparent;
+}
+
+.period-nav .nav-btn {
+  min-width: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.8rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  transition: all 150ms ease;
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+}
+
+.period-nav .nav-btn:hover { background: #f8fafc; }
+.period-nav .nav-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+
+.sleep-input {
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+:host-context(.dark) .sleeping-page {
+  color: #e2e8f0;
+}
+
+:host-context(.dark) .sleep-card {
+  color: #e2e8f0;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+}
+
+:host-context(.dark) .chart-period-btn {
+  background: rgba(15,23,42,0.85);
+  color: #e2e8f0;
+  border-color: #334155;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+}
+
+:host-context(.dark) .chart-period-btn:hover { background: rgba(51,65,85,0.85); }
+:host-context(.dark) .chart-period-btn.active {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(37,99,235,0.45);
+  border-color: transparent;
+}
+
+:host-context(.dark) .period-nav {
+  box-shadow: inset 0 0 0 1px rgba(51,65,85,0.6);
+}
+
+:host-context(.dark) .period-nav .nav-btn {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: #334155;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+}
+
+:host-context(.dark) .period-nav .nav-btn:hover { background: #1e293b; }
+
+:host-context(.dark) .sleep-input {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+:host-context(.dark) .sleep-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.35);
+}
+
+:host-context(.dark) .pro-cta .w-10 {
+  background: rgba(59,130,246,0.15);
+  color: #bfdbfe;
+}

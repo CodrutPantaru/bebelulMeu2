@@ -1025,9 +1025,9 @@
       "futureWarning": "Atenție! Ați selectat o dată în viitor. Acest lucru poate afecta statisticile și timerele."
     },
     "types": {
-      "breastmilk": "Matern",
-      "pumped": "Muls",
-      "formula": "Formulă"
+      "breastmilk": "Sân",
+      "pumped": "Lapte matern (biberon)",
+      "formula": "Lapte praf"
     },
     "chart": {
       "title": "Grafic",
@@ -1274,7 +1274,14 @@
     "defaultSideEffect": "Posibile reacții ușoare",
     "scheduleReminder": "Programează memento",
     "daysUntil": "zile",
-    "deleteOptional": "Șterge vaccin opțional"
+    "deleteOptional": "Șterge vaccin opțional",
+    "nationalSchemeNote": "Mai jos găsești vaccinurile recomandate în schema națională din {{country}}",
+    "noVaccines": "Nu sunt vaccinări programate încă"
+  },
+  "countries": {
+    "ro": "România",
+    "en": "Regatul Unit",
+    "it": "Italia"
   },
   "toasts": {
     "success": {
@@ -1825,7 +1832,7 @@
     "configureBreastflow": "Configurare debit",
     "currentBreast": "Sân folosit:",
     "switch": "🔄 Schimbă sânul",
-    "stop": "⏹️ Oprește",
+    "stop": "⏹Oprește",
     "orientativeVolume": "Volum estimat: ~{{volume}} ml",
     "pumpedMilkVolume": "Cantitate lapte (ml) *",
     "exPumpedVolume": "Ex: 120 ml",
@@ -1944,7 +1951,7 @@
       "xlarge": "Extra Mare (XL)"
     },
     "breastfeedingNote": "Alăptare - {{info}} (~{{volume}}ml estimat)",
-    "pumpedMilkNote": "Alăptare - lapte muls ({{volume}}ml)",
+    "pumpedMilkNote": "Alăptare - lapte matern (biberon) ({{volume}}ml)",
     "formulaNoteShort": "Alimentare rapidă - {{scoops}} măsuri ({{grams}}g praf)",
     "formulaNoteFull": "Alimentare rapidă - {{scoops}} măsuri ({{grams}}g praf), a băut {{consumed}}ml din {{prepared}}ml",
     "variant": "Variantă",
@@ -2068,6 +2075,8 @@
   },
   "header": {
     "install": "Instalează",
+    "darkMode": "Mod noapte",
+    "lightMode": "Mod lumină",
     "notificationTitle": "Activează alertele",
     "notificationDesc": "Primești memento-uri pentru masă, somn sau tratamente.",
     "enableNotifications": "Activează acum",

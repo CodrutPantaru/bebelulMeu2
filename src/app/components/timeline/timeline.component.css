@@ -1,0 +1,15 @@
+.timeline-shell {
+	transition: background 0.3s ease, color 0.3s ease;
+}
+
+.timeline-bg-dark {
+	background: linear-gradient(135deg, #0b1220 0%, #0f172a 100%);
+}
+
+:host-context(.dark) .timeline-line {
+	box-shadow: 0 0 24px rgba(59, 130, 246, 0.3);
+}
+
+:host-context(.dark) .timeline-modal {
+	backdrop-filter: blur(10px);
+}

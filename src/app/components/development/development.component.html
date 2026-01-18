@@ -8,10 +8,10 @@
 
   <div class="page-content-wrapper">
 
-<div class="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-cyan-50 pb-24 font-sans relative overflow-x-hidden">
+<div class="min-h-screen pb-24 font-sans relative overflow-x-hidden" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950' : 'bg-gradient-to-br from-purple-50 via-blue-50 to-cyan-50'">
   <!-- Decorative Background -->
-  <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-purple-200/20 to-blue-200/20 rounded-full blur-3xl"></div>
-  <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-cyan-200/20 to-purple-200/20 rounded-full blur-3xl"></div>
+  <div class="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-purple-900/10 to-blue-900/10' : 'bg-gradient-to-br from-purple-200/20 to-blue-200/20'"></div>
+  <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full blur-3xl" [ngClass]="isDarkMode ? 'bg-gradient-to-tr from-cyan-900/10 to-purple-900/10' : 'bg-gradient-to-tr from-cyan-200/20 to-purple-200/20'"></div>
 
   <main class="px-6 space-y-8 relative z-10 pt-6">
     
@@ -27,7 +27,7 @@
 
     <!-- Age Range Navigation -->
     <section class="space-y-4">
-      <h2 class="text-xl font-black text-slate-800 px-2">{{ 'development.selectAgeRange' | translate }}</h2>
+      <h2 class="text-xl font-black px-2" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ 'development.selectAgeRange' | translate }}</h2>
       <div class="grid grid-cols-2 gap-3">
         <button
           *ngFor="let range of ageRanges"
@@ -38,9 +38,8 @@
           [class.from-purple-500]="selectedAgeRange() === range"
           [class.to-blue-500]="selectedAgeRange() === range"
           [class.text-white]="selectedAgeRange() === range"
-          [class.bg-white]="selectedAgeRange() !== range"
-          [class.text-slate-800]="selectedAgeRange() !== range"
-          class="py-4 px-4 rounded-2xl font-bold transition-all duration-300 shadow-lg border-2 border-transparent hover:scale-105"
+          [ngClass]="selectedAgeRange() !== range ? (isDarkMode ? 'bg-slate-900/80 text-slate-200 border-slate-700' : 'bg-white text-slate-800') : ''"
+          class="py-4 px-4 rounded-2xl font-bold transition-all duration-300 shadow-lg border-2 hover:scale-105"
         >
           <div class="text-lg">{{ ('development.ageRanges.' + range.labelKey) | translate }}</div>
         </button>
@@ -49,20 +48,20 @@
 
     <!-- Milestones List -->
     <section class="space-y-4">
-      <h2 class="text-xl font-black text-slate-800 px-2">{{ 'development.milestonesTitle' | translate }}</h2>
+      <h2 class="text-xl font-black px-2" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ 'development.milestonesTitle' | translate }}</h2>
       
       <div *ngIf="rangedMilestones().length === 0" class="text-center py-12">
-        <p class="text-slate-500 text-lg">{{ 'development.noMilestones' | translate }}</p>
+        <p class="text-lg" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'">{{ 'development.noMilestones' | translate }}</p>
       </div>
 
       <div
         *ngFor="let item of rangedMilestones()"
-        class="bg-white/90 backdrop-blur-sm rounded-2xl border-2 border-slate-100 shadow-md hover:shadow-xl transition-all duration-300 hover:border-purple-300 overflow-hidden"
+        class="backdrop-blur-sm rounded-2xl border-2 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden" [ngClass]="isDarkMode ? 'bg-slate-900/80 border-slate-800 hover:border-purple-600' : 'bg-white/90 border-slate-100 hover:border-purple-300'"
       >
         <!-- Milestone Header -->
         <div
           (click)="toggleMilestoneExpanded(item.milestone.id)"
-          class="flex items-center gap-4 p-5 cursor-pointer hover:bg-slate-50 transition-colors"
+          class="flex items-center gap-4 p-5 cursor-pointer transition-colors" [ngClass]="isDarkMode ? 'hover:bg-slate-800/50' : 'hover:bg-slate-50'"
         >
           <input
             type="checkbox"
@@ -72,12 +71,12 @@
           />
 
           <div class="flex-1 min-w-0">
-            <h4 class="font-bold text-slate-800 text-lg">{{ getMilestoneTitle(item.milestone.id) }}</h4>
+            <h4 class="font-bold text-lg" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ getMilestoneTitle(item.milestone.id) }}</h4>
             <div class="flex items-center gap-3 mt-2">
-              <span class="text-xs bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-semibold">
+              <span class="text-xs px-3 py-1 rounded-full font-semibold" [ngClass]="isDarkMode ? 'bg-purple-900/50 text-purple-200 border border-purple-700' : 'bg-purple-100 text-purple-800'">
                 {{ item.milestone.ageMonths }} {{ 'development.months' | translate }}
               </span>
-              <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-semibold whitespace-nowrap">
+              <span class="text-xs px-3 py-1 rounded-full font-semibold whitespace-nowrap" [ngClass]="isDarkMode ? 'bg-slate-800 text-slate-300 border border-slate-700' : 'bg-slate-100 text-slate-700'">
                 {{ getCategoryEmoji(item.milestone.category) }} {{ getCategoryLabel(item.milestone.category) }}
               </span>
             </div>
@@ -90,21 +89,21 @@
         </div>
 
         <!-- Milestone Details (Expanded) -->
-        <div *ngIf="expandedMilestoneId() === item.milestone.id" class="border-t-2 border-slate-100 bg-gradient-to-br from-slate-50 via-purple-50/30 to-blue-50/30 p-5 space-y-4">
+        <div *ngIf="expandedMilestoneId() === item.milestone.id" class="border-t-2 p-5 space-y-4" [ngClass]="isDarkMode ? 'border-slate-800 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900' : 'border-slate-100 bg-gradient-to-br from-slate-50 via-purple-50/30 to-blue-50/30'">
           
           <!-- Description -->
           <div>
-            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-2">{{ 'development.description' | translate }}</h5>
-            <p class="text-sm text-slate-700 leading-relaxed bg-white/60 rounded-lg p-3 border-l-4 border-purple-400">
+            <h5 class="text-xs font-black uppercase tracking-[0.1em] mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'">{{ 'development.description' | translate }}</h5>
+            <p class="text-sm leading-relaxed rounded-lg p-3 border-l-4" [ngClass]="isDarkMode ? 'text-slate-300 bg-slate-950/40 border-purple-600' : 'text-slate-700 bg-white/60 border-purple-400'">
               {{ getMilestoneDescription(item.milestone.id) }}
             </p>
           </div>
 
           <!-- Tips -->
           <div *ngIf="getMilestoneTips(item.milestone.id).length > 0">
-            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-2">{{ 'development.tips' | translate }}</h5>
+            <h5 class="text-xs font-black uppercase tracking-[0.1em] mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'">{{ 'development.tips' | translate }}</h5>
             <ul class="space-y-2">
-              <li *ngFor="let tip of getMilestoneTips(item.milestone.id)" class="text-sm text-slate-700 leading-relaxed bg-white/60 rounded-lg p-3 border-l-4 border-blue-400">
+              <li *ngFor="let tip of getMilestoneTips(item.milestone.id)" class="text-sm leading-relaxed rounded-lg p-3 border-l-4" [ngClass]="isDarkMode ? 'text-slate-300 bg-slate-950/40 border-blue-600' : 'text-slate-700 bg-white/60 border-blue-400'">
                 {{ tip }}
               </li>
             </ul>
@@ -112,23 +111,23 @@
 
           <!-- Source -->
           <div *ngIf="getMilestoneSource(item.milestone.id)">
-            <div class="flex items-center gap-2 text-xs bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg p-3 border-l-4 border-amber-400">
+            <div class="flex items-center gap-2 text-xs rounded-lg p-3 border-l-4" [ngClass]="isDarkMode ? 'bg-amber-950/40 border-amber-600' : 'bg-gradient-to-r from-amber-50 to-orange-50 border-amber-400'">
               <span class="text-lg">📚</span>
               <div>
-                <p class="font-semibold text-slate-700">{{ 'development.source' | translate }}</p>
-                <p class="text-slate-600">{{ getMilestoneSource(item.milestone.id) }}</p>
+                <p class="font-semibold" [ngClass]="isDarkMode ? 'text-amber-300' : 'text-slate-700'">{{ 'development.source' | translate }}</p>
+                <p [ngClass]="isDarkMode ? 'text-amber-200' : 'text-slate-600'">{{ getMilestoneSource(item.milestone.id) }}</p>
               </div>
             </div>
           </div>
 
           <!-- Notes -->
           <div>
-            <h5 class="text-xs font-black uppercase tracking-[0.1em] text-slate-700 mb-3">{{ 'development.notesTitle' | translate }}</h5>
+            <h5 class="text-xs font-black uppercase tracking-[0.1em] mb-3" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'">{{ 'development.notesTitle' | translate }}</h5>
             <div *ngIf="editingNotesId() !== item.milestone.id">
-              <div *ngIf="!item.record?.notes" class="text-sm text-slate-500 italic bg-white/60 rounded-lg p-3 border-l-4 border-slate-300">
+              <div *ngIf="!item.record?.notes" class="text-sm italic rounded-lg p-3 border-l-4" [ngClass]="isDarkMode ? 'text-slate-500 bg-slate-950/40 border-slate-700' : 'text-slate-500 bg-white/60 border-slate-300'">
                 {{ 'development.noNotesAdded' | translate }}
               </div>
-              <div *ngIf="item.record?.notes" class="text-sm text-slate-800 bg-white rounded-lg p-3 border-l-4 border-green-400 mb-3">
+              <div *ngIf="item.record?.notes" class="text-sm rounded-lg p-3 border-l-4 mb-3" [ngClass]="isDarkMode ? 'text-slate-200 bg-slate-950/40 border-green-600' : 'text-slate-800 bg-white border-green-400'">
                 {{ item.record?.notes }}
               </div>
               <button
@@ -142,7 +141,7 @@
               <textarea
                 [value]="editingNotesValue()"
                 (input)="editingNotesValue.set($any($event.target).value)"
-                class="w-full p-3 border-2 border-purple-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
+                class="w-full p-3 border-2 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500" [ngClass]="isDarkMode ? 'bg-slate-950 border-purple-700 text-slate-200' : 'bg-white border-purple-300'"
                 rows="3"
                 [placeholder]="'development.addPersonalNotes' | translate"
               ></textarea>
@@ -155,7 +154,7 @@
                 </button>
                 <button
                   (click)="cancelEditNotes()"
-                  class="flex-1 text-sm font-bold px-4 py-2 rounded-lg bg-slate-300 text-slate-800 hover:bg-slate-400 transition-all duration-200"
+                  class="flex-1 text-sm font-bold px-4 py-2 rounded-lg transition-all duration-200" [ngClass]="isDarkMode ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-300 text-slate-800 hover:bg-slate-400'"
                 >
                   ✕ {{ 'common.cancel' | translate }}
                 </button>
@@ -168,10 +167,10 @@
 
     <!-- Recommended Products Section -->
     <section class="space-y-4">
-      <h2 class="text-xl font-black text-slate-800 px-2">{{ 'development.recommendedProductsTitle' | translate }}</h2>
+      <h2 class="text-xl font-black px-2" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ 'development.recommendedProductsTitle' | translate }}</h2>
       
-      <div *ngIf="recommendedProducts().length === 0" class="text-center py-8 bg-white/90 rounded-2xl border-2 border-slate-100">
-        <p class="text-slate-500">{{ 'development.noProducts' | translate:{range: ('development.ageRanges.' + selectedAgeRange().labelKey) | translate} }}</p>
+      <div *ngIf="recommendedProducts().length === 0" class="text-center py-8 rounded-2xl border-2" [ngClass]="isDarkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white/90 border-slate-100'">
+        <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'">{{ 'development.noProducts' | translate:{range: ('development.ageRanges.' + selectedAgeRange().labelKey) | translate} }}</p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -180,12 +179,12 @@
           [href]="getAffiliateLink(getProductSearchQuery(product.id))"
           target="_blank"
           rel="noopener noreferrer"
-          class="bg-white/90 backdrop-blur-sm rounded-2xl border-2 border-slate-100 p-4 hover:shadow-xl transition-all duration-300 hover:border-purple-300 hover:scale-105 block group"
+          class="backdrop-blur-sm rounded-2xl border-2 p-4 hover:shadow-xl transition-all duration-300 hover:scale-105 block group" [ngClass]="isDarkMode ? 'bg-slate-900/80 border-slate-800 hover:border-purple-600' : 'bg-white/90 border-slate-100 hover:border-purple-300'"
         >
           <div class="text-5xl mb-3 group-hover:scale-125 transition-transform duration-300">{{ getProductIcon(product.icon) }}</div>
-          <h4 class="font-bold text-sm text-slate-800 line-clamp-2 mb-1">{{ getProductTitle(product.id) }}</h4>
-          <p class="text-xs text-slate-600 mb-3">{{ product.minAgeMonths }}-{{ product.maxAgeMonths || '36' }} {{ 'development.months' | translate }}</p>
-          <div class="text-xs text-purple-600 font-bold group-hover:text-purple-700">
+          <h4 class="font-bold text-sm line-clamp-2 mb-1" [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'">{{ getProductTitle(product.id) }}</h4>
+          <p class="text-xs mb-3" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'">{{ product.minAgeMonths }}-{{ product.maxAgeMonths || '36' }} {{ 'development.months' | translate }}</p>
+          <div class="text-xs font-bold group-hover:text-purple-700" [ngClass]="isDarkMode ? 'text-purple-400' : 'text-purple-600'">
             {{ 'development.seeOffer' | translate }} →
           </div>
         </a>
@@ -210,64 +209,64 @@
     <div content class="space-y-6">
       
       <!-- Overall Progress -->
-      <section class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-6 border-2 border-purple-200">
+      <section class="rounded-2xl p-6 border-2" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-purple-950/50 to-blue-950/50 border-purple-800' : 'bg-gradient-to-br from-purple-50 to-blue-50 border-purple-200'">
         <div class="flex justify-between items-center mb-4">
           <div>
-            <p class="text-xs uppercase tracking-[0.15em] font-black text-purple-600 mb-2">{{ 'development.progressModal.overallTitle' | translate }}</p>
-            <p class="text-3xl font-black text-purple-900">
+            <p class="text-xs uppercase tracking-[0.15em] font-black mb-2" [ngClass]="isDarkMode ? 'text-purple-300' : 'text-purple-600'">{{ 'development.progressModal.overallTitle' | translate }}</p>
+            <p class="text-3xl font-black" [ngClass]="isDarkMode ? 'text-purple-200' : 'text-purple-900'">
               {{ progress().completed }} / {{ progress().total }}
             </p>
           </div>
           <div class="text-5xl">🧠</div>
         </div>
         
-        <div class="w-full h-4 bg-purple-200 rounded-full overflow-hidden mb-3">
+        <div class="w-full h-4 rounded-full overflow-hidden mb-3" [ngClass]="isDarkMode ? 'bg-purple-950' : 'bg-purple-200'">
           <div class="h-full bg-gradient-to-r from-purple-500 to-blue-600 transition-all duration-1000"
             [style.width.%]="progress().percentage"></div>
         </div>
-        <p class="text-center text-lg font-black text-purple-700">{{ progress().percentage }}% {{ 'development.progressModal.completed' | translate }}</p>
+        <p class="text-center text-lg font-black" [ngClass]="isDarkMode ? 'text-purple-300' : 'text-purple-700'">{{ progress().percentage }}% {{ 'development.progressModal.completed' | translate }}</p>
       </section>
 
       <!-- Age and Interval Info -->
       <div class="grid grid-cols-2 gap-3">
-        <div class="bg-gradient-to-br from-purple-100 to-purple-50 rounded-xl p-4 text-center border border-purple-200">
-          <p class="text-xs font-bold text-purple-600 uppercase mb-1">{{ 'development.progressModal.currentAge' | translate }}</p>
-          <p class="text-2xl font-black text-purple-900">{{ childAgeMonths() }} {{ 'development.months' | translate }}</p>
+        <div class="rounded-xl p-4 text-center border" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-purple-950/50 to-purple-900/50 border-purple-800' : 'bg-gradient-to-br from-purple-100 to-purple-50 border-purple-200'">
+          <p class="text-xs font-bold uppercase mb-1" [ngClass]="isDarkMode ? 'text-purple-300' : 'text-purple-600'">{{ 'development.progressModal.currentAge' | translate }}</p>
+          <p class="text-2xl font-black" [ngClass]="isDarkMode ? 'text-purple-200' : 'text-purple-900'">{{ childAgeMonths() }} {{ 'development.months' | translate }}</p>
         </div>
-        <div class="bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl p-4 text-center border border-blue-200">
-          <p class="text-xs font-bold text-blue-600 uppercase mb-1">{{ 'development.progressModal.selectedRange' | translate }}</p>
-          <p class="text-lg font-black text-blue-900">{{ ('development.ageRanges.' + selectedAgeRange().labelKey) | translate }}</p>
+        <div class="rounded-xl p-4 text-center border" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-blue-950/50 to-blue-900/50 border-blue-800' : 'bg-gradient-to-br from-blue-100 to-blue-50 border-blue-200'">
+          <p class="text-xs font-bold uppercase mb-1" [ngClass]="isDarkMode ? 'text-blue-300' : 'text-blue-600'">{{ 'development.progressModal.selectedRange' | translate }}</p>
+          <p class="text-lg font-black" [ngClass]="isDarkMode ? 'text-blue-200' : 'text-blue-900'">{{ ('development.ageRanges.' + selectedAgeRange().labelKey) | translate }}</p>
         </div>
       </div>
 
       <!-- Range Progress -->
-      <section class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 border-2 border-blue-200">
-        <p class="text-xs uppercase tracking-[0.15em] font-black text-blue-600 mb-3">{{ 'development.progressModal.rangeProgress' | translate }}</p>
-        <p class="text-xl font-black text-blue-900 mb-4">{{ ('development.ageRanges.' + selectedAgeRange().labelKey) | translate }}</p>
+      <section class="rounded-2xl p-6 border-2" [ngClass]="isDarkMode ? 'bg-gradient-to-br from-blue-950/50 to-cyan-950/50 border-blue-800' : 'bg-gradient-to-br from-blue-50 to-cyan-50 border-blue-200'">
+        <p class="text-xs uppercase tracking-[0.15em] font-black mb-3" [ngClass]="isDarkMode ? 'text-blue-300' : 'text-blue-600'">{{ 'development.progressModal.rangeProgress' | translate }}</p>
+        <p class="text-xl font-black mb-4" [ngClass]="isDarkMode ? 'text-blue-200' : 'text-blue-900'">{{ ('development.ageRanges.' + selectedAgeRange().labelKey) | translate }}</p>
         
         <div class="flex items-center gap-4 mb-4">
           <div class="flex-1">
-            <div class="w-full h-4 bg-blue-200 rounded-full overflow-hidden">
+            <div class="w-full h-4 rounded-full overflow-hidden" [ngClass]="isDarkMode ? 'bg-blue-950' : 'bg-blue-200'">
               <div class="h-full bg-gradient-to-r from-blue-500 to-cyan-600 transition-all duration-500"
                 [style.width.%]="rangeProgress().percentage"></div>
             </div>
           </div>
           <div class="text-right">
-            <p class="text-2xl font-black text-cyan-600">{{ rangeProgress().percentage }}%</p>
-            <p class="text-xs text-slate-600">{{ rangeProgress().completed }}/{{ rangeProgress().total }}</p>
+            <p class="text-2xl font-black" [ngClass]="isDarkMode ? 'text-cyan-300' : 'text-cyan-600'">{{ rangeProgress().percentage }}%</p>
+            <p class="text-xs" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'">{{ rangeProgress().completed }}/{{ rangeProgress().total }}</p>
           </div>
         </div>
       </section>
 
       <!-- Summary Stats -->
       <div class="grid grid-cols-2 gap-3">
-        <div class="bg-green-100 rounded-xl p-4 text-center border border-green-200">
-          <p class="text-xs font-bold text-green-600 uppercase">{{ 'development.progressModal.completedCount' | translate }}</p>
-          <p class="text-2xl font-black text-green-700">{{ progress().completed }}</p>
+        <div class="rounded-xl p-4 text-center border" [ngClass]="isDarkMode ? 'bg-green-950/50 border-green-800' : 'bg-green-100 border-green-200'">
+          <p class="text-xs font-bold uppercase" [ngClass]="isDarkMode ? 'text-green-300' : 'text-green-600'">{{ 'development.progressModal.completedCount' | translate }}</p>
+          <p class="text-2xl font-black" [ngClass]="isDarkMode ? 'text-green-400' : 'text-green-700'">{{ progress().completed }}</p>
         </div>
-        <div class="bg-amber-100 rounded-xl p-4 text-center border border-amber-200">
-          <p class="text-xs font-bold text-amber-600 uppercase">{{ 'development.progressModal.remaining' | translate }}</p>
-          <p class="text-2xl font-black text-amber-700">{{ progress().total - progress().completed }}</p>
+        <div class="rounded-xl p-4 text-center border" [ngClass]="isDarkMode ? 'bg-amber-950/50 border-amber-800' : 'bg-amber-100 border-amber-200'">
+          <p class="text-xs font-bold uppercase" [ngClass]="isDarkMode ? 'text-amber-300' : 'text-amber-600'">{{ 'development.progressModal.remaining' | translate }}</p>
+          <p class="text-2xl font-black" [ngClass]="isDarkMode ? 'text-amber-400' : 'text-amber-700'">{{ progress().total - progress().completed }}</p>
         </div>
       </div>
 

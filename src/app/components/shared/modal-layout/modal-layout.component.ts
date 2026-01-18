@@ -1,5 +1,5 @@
 import { Component, input, output, OnInit, OnDestroy, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { ModalService } from '../../../services/modal.service';
 
 @Component({
@@ -11,6 +11,7 @@ import { ModalService } from '../../../services/modal.service';
 })
 export class ModalLayoutComponent implements OnInit, OnDestroy {
   private modal = inject(ModalService);
+  private document = inject(DOCUMENT);
   
   title = input.required<string>();
   icon = input<string>('');
@@ -42,6 +43,10 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
     return themes[this.theme()] || themes['blue'];
   }
 
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
+
   getZIndex(): string {
     // Error modal should always be on top
     if (this.modal.modalState().errorModal && this.theme() === 'orange' && this.icon() === '⚠️') {
@@ -65,6 +70,16 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     document.body.style.overflow = 'hidden';
+    
+    // Watch for dark mode changes and trigger change detection
+    const observer = new MutationObserver(() => {
+      // Mutation detected on document element, change detection will be triggered
+    });
+    
+    observer.observe(this.document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
   }
 
   ngOnDestroy() {

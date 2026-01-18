@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit, computed, signal, inject } from '@angular/core';
+import { CommonModule, DOCUMENT } from '@angular/common';
+import { Component, OnInit, computed, signal, inject, Renderer2 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -45,6 +45,12 @@ export class MedsComponent implements OnInit {
   private treatmentService = inject(TreatmentService);
   private toast = inject(ToastService);
   private translate = inject(TranslateService);
+  private renderer = inject(Renderer2);
+  private document = inject(DOCUMENT);
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   ngOnInit() {
     const active = this.storage.activeChildId();
@@ -53,6 +59,34 @@ export class MedsComponent implements OnInit {
       if (children.length > 0) {
         this.storage.setActiveChild(children[0].id);
       }
+    }
+    // Load dark mode preference
+    const savedDarkMode = localStorage.getItem('darkMode');
+    if (savedDarkMode === 'true') {
+      this.renderer.addClass(this.document.documentElement, 'dark');
+    } else {
+      this.renderer.removeClass(this.document.documentElement, 'dark');
+    }
+  }
+
+  toggleDarkMode() {
+    if (this.isDarkMode) {
+      this.renderer.removeClass(this.document.documentElement, 'dark');
+      localStorage.removeItem('darkMode');
+    } else {
+      this.renderer.addClass(this.document.documentElement, 'dark');
+      localStorage.setItem('darkMode', 'true');
+    }
+  }
+
+  private applyDarkMode() {
+    const htmlElement = this.document.documentElement;
+    if (this.isDarkMode) {
+      this.renderer.addClass(htmlElement, 'dark');
+      this.renderer.setAttribute(htmlElement, 'data-theme', 'dark');
+    } else {
+      this.renderer.removeClass(htmlElement, 'dark');
+      this.renderer.setAttribute(htmlElement, 'data-theme', 'light');
     }
   }
 

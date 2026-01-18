@@ -2,6 +2,36 @@
   max-height: calc(90vh - 180px);
 }
 
+/* Light mode */
+.modal-light {
+  background-color: #ffffff;
+}
+
+.modal-header-light {
+  background: linear-gradient(to right, #f8fafc, #f1f5f9);
+  border-color: #e2e8f0;
+}
+
+.modal-footer-light {
+  background: linear-gradient(to bottom right, #f8fafc, #f1f5f9);
+  border-color: #e2e8f0;
+}
+
+/* Dark mode */
+.modal-dark {
+  background-color: #1e293b;
+}
+
+.modal-header-dark {
+  background: linear-gradient(to right, #334155, #475569);
+  border-color: #475569;
+}
+
+.modal-footer-dark {
+  background: linear-gradient(to bottom right, #334155, #475569);
+  border-color: #475569;
+}
+
 @keyframes zoom-in {
   from {
     opacity: 0;
@@ -15,4 +45,63 @@
 
 .animate-in {
   animation: zoom-in 0.2s ease-out;
+}
+/* Dark mode input styling */
+:host-context(.dark) input[type="text"],
+:host-context(.dark) input[type="number"],
+:host-context(.dark) input[type="date"],
+:host-context(.dark) input[type="email"],
+:host-context(.dark) input[type="password"],
+:host-context(.dark) textarea,
+:host-context(.dark) select {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+:host-context(.dark) input::placeholder,
+:host-context(.dark) textarea::placeholder {
+  color: #cbd5e1 !important;
+}
+
+:host-context(.dark) input:focus,
+:host-context(.dark) textarea:focus,
+:host-context(.dark) select:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1) !important;
+}
+
+:host-context(.dark) select option {
+  background-color: #334155;
+  color: #f1f5f9;
+}
+
+/* Alternative approach using ::ng-deep for modal content inputs in dark mode */
+::ng-deep .modal-dark input[type="text"],
+::ng-deep .modal-dark input[type="number"],
+::ng-deep .modal-dark input[type="date"],
+::ng-deep .modal-dark input[type="email"],
+::ng-deep .modal-dark input[type="password"],
+::ng-deep .modal-dark textarea,
+::ng-deep .modal-dark select {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+::ng-deep .modal-dark input::placeholder,
+::ng-deep .modal-dark textarea::placeholder {
+  color: #cbd5e1 !important;
+}
+
+::ng-deep .modal-dark input:focus,
+::ng-deep .modal-dark textarea:focus,
+::ng-deep .modal-dark select:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1) !important;
+}
+
+::ng-deep .modal-dark select option {
+  background-color: #334155;
+  color: #f1f5f9;
 }

@@ -1,4 +1,4 @@
-<div class="min-h-screen pb-20 pt-2 px-4 md:px-6 bg-gradient-to-br from-slate-50 via-blue-50/30 to-emerald-50/20">
+<div [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-950 via-blue-950/30 to-emerald-950/20' : 'bg-gradient-to-br from-slate-50 via-blue-50/30 to-emerald-50/20'" class="min-h-screen pb-20 pt-2 px-4 md:px-6">
   <app-header 
     [title]="'backup.title' | translate"
     [subtitle]="'backup.subtitle' | translate"
@@ -10,12 +10,12 @@
   <div class="page-content-wrapper">
 
   <!-- Loading Overlay -->
-  <div *ngIf="fullPageLoading()" class="fixed inset-0 bg-white/60 backdrop-blur-xl flex items-center justify-center z-40 animate-fade-in">
-    <div class="bg-white/95 backdrop-blur-2xl border border-slate-200/80 rounded-3xl p-6 md:p-8 shadow-2xl shadow-slate-900/10 flex items-center gap-4 animate-slide-up">
+  <div *ngIf="fullPageLoading()" [ngClass]="isDarkMode ? 'bg-black/60' : 'bg-white/60'" class="fixed inset-0 backdrop-blur-xl flex items-center justify-center z-40 animate-fade-in">
+    <div [ngClass]="isDarkMode ? 'bg-slate-900/95 border-slate-800/80 shadow-black/60' : 'bg-white/95 border-slate-200/80 shadow-slate-900/10'" class="backdrop-blur-2xl border rounded-3xl p-6 md:p-8 shadow-2xl flex items-center gap-4 animate-slide-up">
       <svg class="w-11 h-11 animate-spin" viewBox="0 0 48 48" role="status" aria-live="polite">
         <path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/>
       </svg>
-      <p class="text-base md:text-lg font-black text-slate-900 tracking-tight">{{ fullPageMessage() || ('backup.messages.processing' | translate) }}</p>
+      <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-base md:text-lg font-black tracking-tight">{{ fullPageMessage() || ('backup.messages.processing' | translate) }}</p>
     </div>
   </div>
 
@@ -24,22 +24,22 @@
   <!-- Action Panels -->
   <div class="max-w-6xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
     <!-- Upload Panel -->
-    <div class="bg-white/95 backdrop-blur-2xl border border-slate-200/60 rounded-3xl shadow-xl shadow-slate-900/5 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-900/10 group">
+    <div [ngClass]="isDarkMode ? 'bg-slate-900/95 border-slate-800/60 shadow-slate-900/20 hover:shadow-slate-900/40' : 'bg-white/95 border-slate-200/60 shadow-slate-900/5 hover:shadow-slate-900/10'" class="backdrop-blur-2xl border rounded-3xl shadow-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 group">
       <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 opacity-0 max-md:opacity-100 group-hover:opacity-100 transition-opacity duration-300"></div>
       
-      <div class="flex items-start gap-3.5 p-6 border-b border-slate-100/80">
+      <div [ngClass]="isDarkMode ? 'border-slate-800/80 bg-slate-900/50' : 'border-slate-100/80 bg-white/50'" class="flex items-start gap-3.5 p-6 border-b">
         <span class="text-[38px] leading-none drop-shadow-sm">⬆️</span>
         <div class="flex-1">
-          <h2 class="text-xl font-black text-slate-900 tracking-tight">{{ 'backup.uploadTitle' | translate }}</h2>
+          <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl font-black tracking-tight">{{ 'backup.uploadTitle' | translate }}</h2>
         </div>
       </div>
       
       <div class="p-6 space-y-3">
-        <p class="text-[15px] font-semibold text-slate-600 leading-relaxed tracking-tight">{{ 'backup.saveInfo' | translate }}</p>
-        <p class="text-sm text-slate-500 leading-relaxed">{{ 'backup.saveDetails' | translate }}</p>
+        <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'" class="text-[15px] font-semibold leading-relaxed tracking-tight">{{ 'backup.saveInfo' | translate }}</p>
+        <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-sm leading-relaxed">{{ 'backup.saveDetails' | translate }}</p>
       </div>
       
-      <div class="p-6 pt-5 border-t border-slate-100/80">
+      <div [ngClass]="isDarkMode ? 'border-slate-800/80 bg-slate-900/50' : 'border-slate-100/80 bg-white/50'" class="p-6 pt-5 border-t">
         <button 
           [disabled]="fullPageLoading()" 
           (click)="openUploadConfirm()"
@@ -51,22 +51,22 @@
     </div>
 
     <!-- Download Panel -->
-    <div class="bg-white/95 backdrop-blur-2xl border border-slate-200/60 rounded-3xl shadow-xl shadow-slate-900/5 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-900/10 group">
+    <div [ngClass]="isDarkMode ? 'bg-slate-900/95 border-slate-800/60 shadow-slate-900/20 hover:shadow-slate-900/40' : 'bg-white/95 border-slate-200/60 shadow-slate-900/5 hover:shadow-slate-900/10'" class="backdrop-blur-2xl border rounded-3xl shadow-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 group">
       <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 opacity-0 max-md:opacity-100 group-hover:opacity-100 transition-opacity duration-300"></div>
       
-      <div class="flex items-start gap-3.5 p-6 border-b border-slate-100/80">
+      <div [ngClass]="isDarkMode ? 'border-slate-800/80 bg-slate-900/50' : 'border-slate-100/80 bg-white/50'" class="flex items-start gap-3.5 p-6 border-b">
         <span class="text-[38px] leading-none drop-shadow-sm">⬇️</span>
         <div class="flex-1">
-          <h2 class="text-xl font-black text-slate-900 tracking-tight">{{ 'backup.downloadTitle' | translate }}</h2>
+          <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl font-black tracking-tight">{{ 'backup.downloadTitle' | translate }}</h2>
         </div>
       </div>
       
       <div class="p-6 space-y-3">
-        <p class="text-[15px] font-semibold text-slate-600 leading-relaxed tracking-tight">{{ 'backup.downloadLabel' | translate }}</p>
-        <p class="text-sm text-slate-500 leading-relaxed">{{ 'backup.mergeNote' | translate }}</p>
+        <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'" class="text-[15px] font-semibold leading-relaxed tracking-tight">{{ 'backup.downloadLabel' | translate }}</p>
+        <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-sm leading-relaxed">{{ 'backup.mergeNote' | translate }}</p>
       </div>
       
-      <div class="p-6 pt-5 border-t border-slate-100/80">
+      <div [ngClass]="isDarkMode ? 'border-slate-800/80 bg-slate-900/50' : 'border-slate-100/80 bg-white/50'" class="p-6 pt-5 border-t">
         <button 
           [disabled]="fullPageLoading()" 
           (click)="openDownloadConfirm()"
@@ -92,17 +92,19 @@
       <p class="text-sm font-semibold text-slate-600">{{ 'backup.modal.selectChildrenUpload' | translate }}</p>
       
       <!-- Section 1: Children found locally -->
-      <div class="bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 rounded-2xl p-4">
-        <h4 class="flex items-center gap-2.5 text-[15px] font-black text-slate-900 tracking-tight mb-3.5">
+      <div [ngClass]="isDarkMode ? 'from-slate-800 to-slate-800/50 border-slate-700/60' : 'from-slate-50 to-slate-100/50 border-slate-200/60'" class="bg-gradient-to-br border rounded-2xl p-4">
+        <h4 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="flex items-center gap-2.5 text-[15px] font-black tracking-tight mb-3.5">
           <span class="text-xl drop-shadow-sm">📱</span>
           {{ 'backup.modal.localChildren' | translate }}
         </h4>
         <div class="flex flex-col gap-2.5">
           <div *ngFor="let child of children()" 
                (click)="toggleLocal(child.id)"
-               class="flex items-center gap-3 p-3 md:p-3.5 bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 cursor-pointer transition-all duration-200 hover:border-slate-300 hover:bg-white hover:translate-x-1 hover:shadow-md"
+               [ngClass]="isDarkMode ? 'bg-slate-800/95 border-slate-700/60 hover:border-slate-600 hover:bg-slate-800 hover:shadow-slate-900/40' : 'bg-white/95 border-slate-200/60 hover:border-slate-300 hover:bg-white hover:shadow-slate-900/10'"
+               class="flex items-center gap-3 p-3 md:p-3.5 backdrop-blur-sm rounded-xl border cursor-pointer transition-all duration-200 hover:translate-x-1 hover:shadow-md"
                [class.border-blue-500]="isLocalSelected(child.id)"
-               [class.bg-blue-50]="isLocalSelected(child.id)"
+               [class.bg-blue-50]="!isDarkMode && isLocalSelected(child.id)"
+               [class.bg-blue-900/30]="isDarkMode && isLocalSelected(child.id)"
                [class.shadow-lg]="isLocalSelected(child.id)"
                [class.shadow-blue-500/15]="isLocalSelected(child.id)">
             <input type="checkbox" 
@@ -112,17 +114,17 @@
                    class="w-5 h-5 rounded cursor-pointer accent-blue-500 transition-transform hover:scale-110">
             <span class="text-3xl leading-none drop-shadow-sm">{{ child.sex === 'male' ? '👦' : '👧' }}</span>
             <div class="flex-1 min-w-0">
-              <p class="text-base font-black text-slate-900 tracking-tight truncate">{{ child.name }}</p>
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-base font-black tracking-tight truncate">{{ child.name }}</p>
             </div>
-            <p class="text-[13px] font-semibold text-slate-500 whitespace-nowrap">{{ child.birthDate | date:'dd MMM yyyy' }}</p>
+            <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-[13px] font-semibold whitespace-nowrap">{{ child.birthDate | date:'dd MMM yyyy' }}</p>
           </div>
-          <p *ngIf="children().length === 0" class="text-center text-sm font-semibold text-slate-400 py-6">{{ 'backup.noLocalChildren' | translate }}</p>
+          <p *ngIf="children().length === 0" [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-center text-sm font-semibold py-6">{{ 'backup.noLocalChildren' | translate }}</p>
         </div>
       </div>
 
       <!-- Section 2: Children found in Drive -->
-      <div *ngIf="driveChildren().length > 0" class="bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 rounded-2xl p-4">
-        <h4 class="flex items-center gap-2.5 text-[15px] font-black text-slate-900 tracking-tight mb-3.5">
+      <div *ngIf="driveChildren().length > 0" [ngClass]="isDarkMode ? 'from-slate-800 to-slate-800/50 border-slate-700/60' : 'from-slate-50 to-slate-100/50 border-slate-200/60'" class="bg-gradient-to-br border rounded-2xl p-4">
+        <h4 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="flex items-center gap-2.5 text-[15px] font-black tracking-tight mb-3.5">
           <span class="text-xl drop-shadow-sm">☁️</span>
           {{ 'backup.modal.driveChildren' | translate }}
         </h4>
@@ -131,9 +133,11 @@
                class="child-item" 
                [class.selected]="isDriveSelected(child.id)"
                (click)="toggleDrive(child.id)"
-               class="flex items-center gap-3 p-3 md:p-3.5 bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/60 cursor-pointer transition-all duration-200 hover:border-slate-300 hover:bg-white hover:translate-x-1 hover:shadow-md"
+               [ngClass]="isDarkMode ? 'bg-slate-800/95 border-slate-700/60 hover:border-slate-600 hover:bg-slate-800 hover:shadow-slate-900/40' : 'bg-white/95 border-slate-200/60 hover:border-slate-300 hover:bg-white hover:shadow-slate-900/10'"
+               class="flex items-center gap-3 p-3 md:p-3.5 backdrop-blur-sm rounded-xl border cursor-pointer transition-all duration-200 hover:translate-x-1 hover:shadow-md"
                [class.border-blue-500]="isDriveSelected(child.id)"
-               [class.bg-blue-50]="isDriveSelected(child.id)"
+               [class.bg-blue-50]="!isDarkMode && isDriveSelected(child.id)"
+               [class.bg-blue-900/30]="isDarkMode && isDriveSelected(child.id)"
                [class.shadow-lg]="isDriveSelected(child.id)"
                [class.shadow-blue-500/15]="isDriveSelected(child.id)">
             <input type="checkbox" 
@@ -143,17 +147,17 @@
                    class="w-5 h-5 rounded cursor-pointer accent-blue-500 transition-transform hover:scale-110">
             <span class="text-3xl leading-none drop-shadow-sm">{{ child.sex === 'male' ? '👦' : '👧' }}</span>
             <div class="flex-1 min-w-0">
-              <p class="text-base font-black text-slate-900 tracking-tight truncate">{{ child.name }}</p>
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-base font-black tracking-tight truncate">{{ child.name }}</p>
             </div>
-            <p class="text-[13px] font-semibold text-slate-500 whitespace-nowrap">{{ child.birthDate | date:'dd MMM yyyy' }}</p>
+            <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-[13px] font-semibold whitespace-nowrap">{{ child.birthDate | date:'dd MMM yyyy' }}</p>
           </div>
         </div>
       </div>
 
       <!-- Warning banner -->
-      <div class="flex items-start gap-3 p-4 bg-gradient-to-br from-amber-50 to-amber-100/80 border border-amber-300 rounded-2xl shadow-md shadow-amber-500/10">
+      <div [ngClass]="isDarkMode ? 'from-amber-900/40 to-amber-900/20 border-amber-700/40' : 'from-amber-50 to-amber-100/80 border-amber-300'" class="flex items-start gap-3 p-4 bg-gradient-to-br rounded-2xl shadow-md" [class.shadow-amber-500/10]="!isDarkMode" [class.shadow-amber-900/20]="isDarkMode">
         <span class="text-2xl leading-none drop-shadow-sm flex-shrink-0">⚠️</span>
-        <p class="text-sm text-amber-900 leading-relaxed flex-1 font-semibold tracking-tight">
+        <p [ngClass]="isDarkMode ? 'text-amber-200' : 'text-amber-900'" class="text-sm leading-relaxed flex-1 font-semibold tracking-tight">
           <strong class="font-black">{{ 'backup.modal.important' | translate }}</strong> {{ 'backup.modal.uploadWarning' | translate }}
           <br><br>
           <strong class="font-black">ℹ️ {{ 'backup.autoMerge' | translate }}</strong> {{ 'backup.autoMergeNote' | translate }}

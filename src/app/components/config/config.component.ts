@@ -1,5 +1,5 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -19,6 +19,7 @@ import { NumberInputDirective } from '../../directives/number-input.directive';
 export class ConfigComponent {
   private router = inject(Router);
   private storage = inject(StorageService);
+  private document = inject(DOCUMENT);
 
   // Notifications (centralized)
   breastfeedingNotificationInterval = signal(30);
@@ -37,6 +38,10 @@ export class ConfigComponent {
     }
     return false;
   });
+
+  get isDarkMode(): boolean {
+    return (this.document as Document).documentElement.classList.contains('dark');
+  }
 
   constructor() {
     // Clear active child when entering config

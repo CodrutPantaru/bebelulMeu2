@@ -25,3 +25,69 @@
 	-webkit-mask-image: radial-gradient(circle, #000 99%, transparent 100%);
 	mask-image: radial-gradient(circle, #000 99%, transparent 100%);
 }
+
+/* Login container with dark mode support */
+.login-container-light {
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+}
+
+.login-container-dark {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+}
+
+.login-header-light {
+  background-image: linear-gradient(135deg, #4DA7E8, #5BC492);
+}
+
+.login-header-dark {
+  background-image: linear-gradient(135deg, #3B82C0, #4AA380);
+}
+
+.login-content {
+  background-color: transparent;
+}
+
+/* Form inputs with dark mode support */
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: white;
+  color: #0f172a;
+  transition: all 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #3b82f6;
+  border-color: transparent;
+}
+
+:root.dark .input,
+html.dark .input {
+  border-color: #475569;
+  background-color: #334155;
+  color: #f1f5f9;
+}
+
+:root.dark .input:focus,
+html.dark .input:focus {
+  box-shadow: 0 0 0 2px #60a5fa;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 0.5rem;
+  transition: color 0.2s;
+}
+
+:root.dark .form-label,
+html.dark .form-label {
+  color: #cbd5e1;
+}

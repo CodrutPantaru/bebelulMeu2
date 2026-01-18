@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { signal, computed } from '@angular/core';
@@ -30,12 +30,17 @@ type FormState = {
   styleUrl: './diversificare.component.css'
 })
 export class DiversificareComponent implements OnInit {
+  private document = inject(DOCUMENT);
   private storageService = inject(StorageService);
   private diversificareService = inject(DiversificareService);
   private measurementService = inject(MeasurementService);
   private router = inject(Router);
   modal = inject(ModalService);
   private translate = inject(TranslateService);
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   activeChild = computed(() => this.storageService.getActiveChild());
   

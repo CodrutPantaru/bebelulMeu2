@@ -1274,7 +1274,14 @@
     "defaultSideEffect": "Possibili reazioni lievi",
     "scheduleReminder": "Pianifica promemoria",
     "daysUntil": "giorni",
-    "deleteOptional": "Elimina vaccino facoltativo"
+    "deleteOptional": "Elimina vaccino facoltativo",
+    "nationalSchemeNote": "Qui trovi i vaccini consigliati dal calendario nazionale di {{country}}",
+    "noVaccines": "Nessun vaccino programmato ancora"
+  },
+  "countries": {
+    "ro": "Romania",
+    "en": "Regno Unito",
+    "it": "Italia"
   },
   "toasts": {
     "success": {
@@ -1825,7 +1832,7 @@
     "configureBreastflow": "Configura flusso",
     "currentBreast": "Seno usato:",
     "switch": "🔄 Cambia seno",
-    "stop": "⏹️ Ferma",
+    "stop": "Ferma",
     "orientativeVolume": "Volume stimato: ~{{volume}} ml",
     "pumpedMilkVolume": "Quantità latte (ml) *",
     "exPumpedVolume": "Es: 120 ml",
@@ -2068,6 +2075,8 @@
   },
   "header": {
     "install": "Installa",
+    "darkMode": "Modalità scura",
+    "lightMode": "Modalità chiara",
     "notificationTitle": "Attiva avvisi",
     "notificationDesc": "Ricevi promemoria per pasti, sonno o trattamenti.",
     "enableNotifications": "Attiva ora",

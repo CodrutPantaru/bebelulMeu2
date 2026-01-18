@@ -58,33 +58,33 @@
   (save)="useActiveDiaper()">
   <div content class="space-y-4">
     <!-- Diaper type selection -->
-    <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
-      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'landing.diaperType' | translate }}</label>
-      <div class="grid grid-cols-3 gap-2">
+    <div [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600' : 'bg-white border-green-200'" class="border-2 rounded-xl p-4 space-y-2">
+      <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-green-700'" class="text-xs font-black uppercase tracking-widest block">{{ 'landing.diaperType' | translate }}</label>
+      <div class="grid grid-cols-3 gap-1 sm:gap-2">
         <button type="button" (click)="quickDiaperType.set('wet')"
           [class]="quickDiaperType() === 'wet' 
-            ? 'px-3 py-3 rounded-lg font-bold text-sm bg-blue-500 text-white border-2 border-blue-600 transition-all'
-            : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 transition-all'">
-          <div class="flex items-center gap-2 justify-center">
-            <span class="text-lg">💧</span>
+            ? 'px-1.5 sm:px-3 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-blue-500 text-white border-2 border-blue-600 transition-all'
+            : (isDarkMode ? 'px-1.5 sm:px-3 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-slate-700 text-slate-300 border-2 border-slate-600 hover:border-blue-400 transition-all' : 'px-1.5 sm:px-3 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-blue-300 transition-all')">
+          <div class="flex items-center gap-1 sm:gap-2 justify-center">
+            <span class="text-base sm:text-lg">💧</span>
             <span>{{ 'landing.wet' | translate }}</span>
           </div>
         </button>
         <button type="button" (click)="quickDiaperType.set('poop')"
           [class]="quickDiaperType() === 'poop' 
-            ? 'px-3 py-3 rounded-lg font-bold text-sm bg-amber-500 text-white border-2 border-amber-600 transition-all'
-            : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-300 transition-all'">
-          <div class="flex items-center gap-2 justify-center">
-            <span class="text-lg">💩</span>
+            ? 'px-1.5 sm:px-3 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-amber-500 text-white border-2 border-amber-600 transition-all'
+            : (isDarkMode ? 'px-1.5 sm:px-3 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-slate-700 text-slate-300 border-2 border-slate-600 hover:border-amber-400 transition-all' : 'px-1.5 sm:px-3 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-amber-300 transition-all')">
+          <div class="flex items-center gap-1 sm:gap-2 justify-center">
+            <span class="text-base sm:text-lg">💩</span>
             <span>{{ 'landing.poop' | translate }}</span>
           </div>
         </button>
         <button type="button" (click)="quickDiaperType.set('dry')"
           [class]="quickDiaperType() === 'dry' 
-            ? 'px-3 py-3 rounded-lg font-bold text-sm bg-gray-500 text-white border-2 border-gray-600 transition-all'
-            : 'px-3 py-3 rounded-lg font-bold text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-gray-300 transition-all'">
-          <div class="flex items-center gap-2 justify-center">
-            <span class="text-lg">✨</span>
+            ? 'px-1.5 sm:px-3 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-gray-500 text-white border-2 border-gray-600 transition-all'
+            : (isDarkMode ? 'px-1.5 sm:px-3 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-slate-700 text-slate-300 border-2 border-slate-600 hover:border-gray-400 transition-all' : 'px-1.5 sm:px-3 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-gray-300 transition-all')">
+          <div class="flex items-center gap-1 sm:gap-2 justify-center">
+            <span class="text-base sm:text-lg">✨</span>
             <span>{{ 'landing.dry' | translate }}</span>
           </div>
         </button>
@@ -92,16 +92,17 @@
     </div>
 
     <!-- Notes -->
-    <div class="bg-white border-2 border-green-200 rounded-xl p-4 space-y-2">
-      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'landing.notesLabel' | translate }}</label>
+    <div [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600' : 'bg-white border-green-200'" class="border-2 rounded-xl p-4 space-y-2">
+      <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-green-700'" class="text-xs font-black uppercase tracking-widest block">{{ 'landing.notesLabel' | translate }}</label>
       <input type="text" autofocus (focus)="$any($event.target).select()"
         [value]="quickDiaperNote()" (input)="onDiaperNoteInput($event)"
-        class="w-full px-3 py-2 rounded-lg border-2 border-slate-200 focus:border-green-400 focus:ring-2 focus:ring-green-200 outline-none text-sm"
+        [ngClass]="isDarkMode ? 'bg-slate-600 border-slate-500 text-slate-100 focus:border-green-500 focus:ring-green-500/30' : 'bg-white border-slate-200 text-slate-700 focus:border-green-400 focus:ring-green-200'"
+        class="w-full px-3 py-2 rounded-lg border-2 focus:ring-2 outline-none text-sm"
         [placeholder]="'landing.normalPlaceholder' | translate" />
     </div>
 
-    <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 space-y-3">
-      <label class="text-xs font-black uppercase tracking-widest text-green-700 block">{{ 'landing.diaperBatchLabel' | translate }}</label>
+    <div [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600' : 'bg-green-50 border-green-200'" class="border-2 rounded-xl p-4 space-y-3">
+      <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-green-700'" class="text-xs font-black uppercase tracking-widest block">{{ 'landing.diaperBatchLabel' | translate }}</label>
 
       @if (availableDiapersForQuick().length > 0) {
       <div class="space-y-2 relative max-h-80 overflow-y-auto pr-1">
@@ -152,15 +153,16 @@
         diaperService.getActiveDiaperByChild(childForQuickDiaper()!)()?.id === diaper.id)) {
         <!-- Unselected diaper -->
         <button type="button" (click)="assignDiaperAndContinue(diaper.id)"
-          class="w-full px-4 py-3 text-left rounded-xl bg-white border-2 border-slate-200 hover:border-green-400 hover:bg-green-50 transition-all duration-200 animate-[slideDown_0.5s_ease-out]"
+          [ngClass]="isDarkMode ? 'bg-slate-600 border-slate-500 hover:border-green-500 hover:bg-slate-700' : 'bg-white border-slate-200 hover:border-green-400 hover:bg-green-50'"
+          class="w-full px-4 py-3 text-left rounded-xl border-2 transition-all duration-200 animate-[slideDown_0.5s_ease-out]"
           style="animation: slideDown 0.5s ease-out;">
           <div class="flex items-start gap-3">
-            <span class="text-lg text-slate-400">○</span>
+            <span [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-lg">○</span>
             <div class="flex-1">
-              <div class="text-green-700 font-bold text-sm">
+              <div [ngClass]="isDarkMode ? 'text-green-400' : 'text-green-700'" class="font-bold text-sm">
                 {{ getDiaperLabel(diaper) }}
               </div>
-              <div class="text-green-600 text-xs mt-1">
+              <div [ngClass]="isDarkMode ? 'text-green-400/70' : 'text-green-600'" class="text-xs mt-1">
                 {{ 'landing.stockShort' | translate }} {{ diaper.stockCount }} {{ 'landing.diapersCount' | translate }}
               </div>
             </div>
@@ -186,31 +188,31 @@
   [isSaveDisabled]="!canSaveQuickFeeding() || isBreastfeedingActive()" [isCloseDisabled]="isBreastfeedingActive()"
   (close)="closeQuickFeedingModal()" (save)="saveQuickFeeding()">
   <div content class="space-y-4">
-    <p class="text-slate-600 text-sm">{{ 'landing.selectTypeAndQuantity' | translate }}</p>
+    <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-sm">{{ 'landing.selectTypeAndQuantity' | translate }}</p>
 
     <!-- Type Selection -->
     <div [class.opacity-50]="isBreastfeedingActive()" [class.pointer-events-none]="isBreastfeedingActive()">
-      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'landing.feedingType' | translate }}</label>
+      <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'landing.feedingType' | translate }}</label>
       <div class="grid grid-cols-3 gap-2">
         <button type="button" [disabled]="isBreastfeedingActive()" (click)="updateQuickFeedingType('breastmilk')"
           [class]="quickFeedingForm().type === 'breastmilk' 
-                  ? 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-1'
-                  : 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-1'">
-          <span class="text-xl">🤱</span>
+                  ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-0.5 sm:gap-1'
+                  : (isDarkMode ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-slate-700 text-slate-300 border-2 border-slate-600 hover:border-emerald-400 transition-all disabled:text-slate-400 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-600 disabled:bg-slate-700 flex flex-col items-center gap-0.5 sm:gap-1' : 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-0.5 sm:gap-1')">
+          <span class="text-lg sm:text-xl">🤱</span>
           <span>{{ 'landing.breastmilk' | translate }}</span>
         </button>
         <button type="button" [disabled]="isBreastfeedingActive()" (click)="updateQuickFeedingType('pumped')"
           [class]="quickFeedingForm().type === 'pumped' 
-                  ? 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-1'
-                  : 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-1'">
-          <span class="text-xl">🍼</span>
+                  ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-0.5 sm:gap-1'
+                  : (isDarkMode ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-slate-700 text-slate-300 border-2 border-slate-600 hover:border-emerald-400 transition-all disabled:text-slate-400 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-600 disabled:bg-slate-700 flex flex-col items-center gap-0.5 sm:gap-1' : 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-0.5 sm:gap-1')">
+          <span class="text-lg sm:text-xl">🍼</span>
           <span>{{ 'landing.pumped' | translate }}</span>
         </button>
         <button type="button" [disabled]="isBreastfeedingActive()" (click)="updateQuickFeedingType('formula')"
           [class]="quickFeedingForm().type === 'formula' 
-                  ? 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-1'
-                  : 'px-2 py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-1'">
-          <span class="text-xl">🍼</span>
+                  ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-emerald-500 text-white border-2 border-emerald-600 transition-all disabled:text-white disabled:opacity-70 disabled:cursor-not-allowed disabled:bg-emerald-400 disabled:border-emerald-500 flex flex-col items-center gap-0.5 sm:gap-1'
+                  : (isDarkMode ? 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-slate-700 text-slate-300 border-2 border-slate-600 hover:border-emerald-400 transition-all disabled:text-slate-400 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-600 disabled:bg-slate-700 flex flex-col items-center gap-0.5 sm:gap-1' : 'px-1.5 sm:px-2 py-2 sm:py-3 rounded-lg font-bold text-xs sm:text-sm bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-300 transition-all disabled:text-slate-600 disabled:opacity-70 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-100 flex flex-col items-center gap-0.5 sm:gap-1')">
+          <span class="text-lg sm:text-xl">🍼</span>
           <span>{{ 'landing.formula' | translate }}</span>
         </button>
       </div>
@@ -219,7 +221,8 @@
       <div class="mt-3 flex justify-end">
         <button type="button" 
           (click)="setAsDefaultFeedingType()" 
-          class="px-3 py-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-all flex items-center gap-1.5">
+          [ngClass]="isDarkMode ? 'text-emerald-400 hover:text-emerald-300 hover:bg-slate-600/50' : 'text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50'"
+          class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5">
           <span>⭐</span>
           <span>{{ 'landing.setAsDefault' | translate }}</span>
         </button>
@@ -228,34 +231,35 @@
 
     <!-- Breastfeeding Timer (only for direct breastmilk) -->
     @if (quickFeedingForm().type === 'breastmilk') {
-    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl p-4 mt-4">
+    <div [ngClass]="isDarkMode ? 'bg-gradient-to-br from-blue-900/30 to-indigo-900/30 border-blue-600/50' : 'bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200'" class="border-2 rounded-xl p-4 mt-4">
 
       @if (!isBreastfeedingActive()) {
       <!-- Inactive State - Compact -->
       <div class="space-y-3 text-center">
-        <p class="text-sm font-bold text-blue-700">{{ 'landing.breastfeedingTimer' | translate }}</p>
+        <p [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-700'" class="text-sm font-bold">{{ 'landing.breastfeedingTimer' | translate }}</p>
 
         <!-- Breast Side Selector -->
         <div class="flex gap-2 justify-center">
           <button (click)="breastSide.set('left')"
-            [class]="breastSide() === 'left' ? 'px-2 md:px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-xs md:text-sm' : 'px-2 md:px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-xs md:text-sm'">
+            [class]="breastSide() === 'left' ? 'px-2 md:px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-xs md:text-sm' : (isDarkMode ? 'px-2 md:px-4 py-2 bg-slate-700 text-slate-300 border-2 border-slate-600 rounded-lg font-bold text-xs md:text-sm' : 'px-2 md:px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-xs md:text-sm')">
             {{ 'landing.leftBreast' | translate }}
           </button>
           <button (click)="breastSide.set('right')"
-            [class]="breastSide() === 'right' ? 'px-2 md:px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-xs md:text-sm' : 'px-2 md:px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-xs md:text-sm'">
+            [class]="breastSide() === 'right' ? 'px-2 md:px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-xs md:text-sm' : (isDarkMode ? 'px-2 md:px-4 py-2 bg-slate-700 text-slate-300 border-2 border-slate-600 rounded-lg font-bold text-xs md:text-sm' : 'px-2 md:px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-xs md:text-sm')">
             {{ 'landing.rightBreast' | translate }}
           </button>
         </div>
 
         <button (click)="startBreastfeedingTimer()"
-          class="w-full px-4 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
+          [ngClass]="isDarkMode ? 'bg-blue-700 hover:bg-blue-600' : 'bg-blue-500 hover:bg-blue-600'"
+          class="w-full px-4 py-3 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
           {{ 'landing.startBreastfeeding' | translate }}
         </button>
 
         <!-- Link to Settings -->
-        <div class="flex items-center justify-center gap-2 text-xs text-slate-600">
+        <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="flex items-center justify-center gap-2 text-xs">
           <span>⚙️</span>
-          <a routerLink="/config" class="hover:text-slate-800 font-bold">{{ 'landing.configureBreastflow' | translate }}</a>
+          <a routerLink="/config" [ngClass]="isDarkMode ? 'hover:text-slate-300' : 'hover:text-slate-800'" class="font-bold">{{ 'landing.configureBreastflow' | translate }}</a>
         </div>
       </div>
       } @else {
@@ -263,21 +267,21 @@
       <div class="space-y-3">
         <!-- Timer Display -->
         <div class="text-center">
-          <div class="text-5xl font-black text-blue-600 tabular-nums">
+          <div [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-600'" class="text-5xl font-black tabular-nums">
             {{ getBreastfeedingDuration() }}
           </div>
-          <p class="text-xs text-slate-600 mt-1">{{ 'landing.currentBreast' | translate }} <span class="font-bold text-pink-600">{{ breastSide() ===
+          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-xs mt-1">{{ 'landing.currentBreast' | translate }} <span class="font-bold text-pink-600">{{ breastSide() ===
               'left' ? ('landing.leftBreast' | translate) : ('landing.rightBreast' | translate) }}</span></p>
         </div>
 
         <!-- Quick Duration Summary -->
-        <div class="bg-white rounded-lg p-3 text-xs space-y-1 text-center">
-          <div class="flex justify-between items-center text-sm font-bold">
+        <div [ngClass]="isDarkMode ? 'bg-slate-700' : 'bg-white'" class="rounded-lg p-3 text-xs space-y-1 text-center">
+          <div [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="flex justify-between items-center text-sm font-bold">
             <span>{{ 'landing.leftBreast' | translate }}</span>
             <span class="font-mono">{{ Math.floor(leftBreastDuration() / 60) }}:{{ (leftBreastDuration() %
               60).toString().padStart(2, '0') }}</span>
           </div>
-          <div class="flex justify-between items-center text-sm font-bold">
+          <div [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="flex justify-between items-center text-sm font-bold">
             <span>{{ 'landing.rightBreast' | translate }}</span>
             <span class="font-mono">{{ Math.floor(rightBreastDuration() / 60) }}:{{ (rightBreastDuration() %
               60).toString().padStart(2, '0') }}</span>
@@ -287,57 +291,62 @@
         <!-- Action Buttons -->
         <div class="grid grid-cols-2 gap-2">
           <button (click)="switchBreastSide(breastSide() === 'left' ? 'right' : 'left')"
-            class="px-3 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
+            [ngClass]="isDarkMode ? 'bg-purple-700 hover:bg-purple-600' : 'bg-purple-500 hover:bg-purple-600'"
+            class="px-3 py-2 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
             {{ 'landing.switch' | translate }}
           </button>
 
           <button (click)="stopBreastfeedingTimer()"
-            class="px-3 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
+            [ngClass]="isDarkMode ? 'bg-red-700 hover:bg-red-600' : 'bg-red-500 hover:bg-red-600'"
+            class="px-3 py-2 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
             ⏹️ {{ 'landing.stop' | translate }}
           </button>
         </div>
       </div>
       }
 
-      <p class="text-xs text-slate-500 italic text-center mt-2">{{ 'landing.orientativeVolume' | translate: { volume: calculateBreastmilkVolume() } }}</p>
+      <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs italic text-center mt-2">{{ 'landing.orientativeVolume' | translate: { volume: calculateBreastmilkVolume() } }}</p>
     </div>
     }
 
     <!-- Pumped milk volume input -->
     @if (quickFeedingForm().type === 'pumped') {
     <div>
-      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'landing.pumpedMilkVolume' | translate }}</label>
+      <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'landing.pumpedMilkVolume' | translate }}</label>
       <input type="number" [ngModel]="quickFeedingForm().pumpedVolume" (ngModelChange)="updatePumpedVolume($event)"
         min="10" max="300" step="10" [placeholder]="'landing.exPumpedVolume' | translate" appSelectOnFocus
-        class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
-      <p class="text-[11px] text-slate-500 font-semibold mt-1">{{ 'landing.anyValueAccepted' | translate }}</p>
+        [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:border-emerald-500 focus:ring-emerald-500/30' : 'bg-white border-slate-200 text-slate-900 focus:border-emerald-500 focus:ring-emerald-200'"
+        class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg" />
+      <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-[11px] font-semibold mt-1">{{ 'landing.anyValueAccepted' | translate }}</p>
     </div>
     }
 
     <!-- Portions Selection (for formula type) -->
     @if (quickFeedingForm().type === 'formula') {
     <div>
-      <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'landing.spoonsFeedingFormula' | translate }}</label>
+      <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'landing.spoonsFeedingFormula' | translate }}</label>
       <div class="flex items-center gap-3">
         <button (click)="updateQuickFeedingPortions(quickFeedingForm().portions - 1)"
-          class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">
+          [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'"
+          class="w-10 h-10 rounded-lg font-bold text-lg">
           −
         </button>
         <div class="flex-1 text-center">
-          <span class="text-3xl font-black text-emerald-600">{{ quickFeedingForm().portions }}</span>
-          <span class="text-lg font-bold text-slate-400 ml-1">🥄</span>
-          <p class="text-xs text-slate-500 mt-1">
+          <span [ngClass]="isDarkMode ? 'text-emerald-400' : 'text-emerald-600'" class="text-3xl font-black">{{ quickFeedingForm().portions }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-lg font-bold ml-1">🥄</span>
+          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs mt-1">
             ~{{ quickFeedingForm().portions * 30 }} ml ({{ quickFeedingForm().portions * 5 }}g praf)
           </p>
         </div>
         <button (click)="updateQuickFeedingPortions(quickFeedingForm().portions + 1)"
-          class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg">
+          [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'"
+          class="w-10 h-10 rounded-lg font-bold text-lg">
           +
         </button>
       </div>
 
       <div class="mt-4">
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">{{ 'landing.actualQuantity' | translate }}</label>
+        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">{{ 'landing.actualQuantity' | translate }}</label>
          <input type="number"
            min="0"
            step="5"
@@ -345,8 +354,9 @@
            (ngModelChange)="updateQuickFeedingConsumed($event)"
            [placeholder]="'landing.exQuantity' | translate"
            appSelectOnFocus
-           class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-bold text-lg" />
-        <p class="text-[11px] text-slate-500 font-semibold mt-1">{{ 'landing.ifPreparedMore' | translate }}</p>
+           [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:border-emerald-500 focus:ring-emerald-500/30' : 'bg-white border-slate-200 text-slate-900 focus:border-emerald-500 focus:ring-emerald-200'"
+           class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg" />
+        <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-[11px] font-semibold mt-1">{{ 'landing.ifPreparedMore' | translate }}</p>
       </div>
     </div>
     }
@@ -355,8 +365,8 @@
     @if (quickFeedingForm().type === 'formula') {
     <div class="space-y-3">
       <!-- Lot Selection -->
-      <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 space-y-3">
-        <label class="text-xs font-black uppercase tracking-widest text-blue-700 block">📦 {{ 'landing.formulaBatch' | translate }}</label>
+      <div [ngClass]="isDarkMode ? 'bg-blue-900/20 border-blue-600/50' : 'bg-blue-50 border-blue-200'" class="border-2 rounded-xl p-4 space-y-3">
+        <label [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-700'" class="text-xs font-black uppercase tracking-widest block">📦 {{ 'landing.formulaBatch' | translate }}</label>
 
         @if (availableFormulas().length > 0) {
         <div class="space-y-2 relative">
@@ -408,15 +418,16 @@
           formulaService.getActiveFormulaByChild(childForQuickFeeding()!)()?.id === formula.id)) {
           <!-- Unselected formula -->
           <button type="button" (click)="assignFormulaAndContinue(formula.id)"
-            class="w-full px-4 py-3 text-left rounded-xl bg-white border-2 border-slate-200 hover:border-blue-400 hover:bg-blue-50 transition-all duration-200 animate-[slideDown_0.5s_ease-out]"
+            [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 hover:border-blue-500 hover:bg-slate-700/80' : 'bg-white border-slate-200 hover:border-blue-400 hover:bg-blue-50'"
+            class="w-full px-4 py-3 text-left rounded-xl border-2 transition-all duration-200 animate-[slideDown_0.5s_ease-out]"
             style="animation: slideDown 0.5s ease-out;">
             <div class="flex items-start gap-3">
-              <span class="text-lg text-slate-400">○</span>
+              <span [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-lg">○</span>
               <div class="flex-1">
-                <div class="text-blue-700 font-bold text-sm">
+                <div [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-700'" class="font-bold text-sm">
                   {{ getFormulaLabel(formula) }}
                 </div>
-                <div class="text-blue-600 text-xs mt-1">
+                <div [ngClass]="isDarkMode ? 'text-blue-400/70' : 'text-blue-600'" class="text-xs mt-1">
                   {{ 'landing.stockShort' | translate }} {{ getFormulaPortions(formula) }} {{ 'landing.portions' | translate }}
                 </div>
               </div>
@@ -426,7 +437,7 @@
           }
         </div>
         } @else {
-        <p class="text-xs text-blue-600">{{ 'formula.noBatches' | translate }} {{ 'landing.canAddFeedingAnyway' | translate }}</p>
+        <p [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-600'" class="text-xs">{{ 'formula.noBatches' | translate }} {{ 'landing.canAddFeedingAnyway' | translate }}</p>
         }
       </div>
     </div>
@@ -434,7 +445,12 @@
   </div>
 </app-modal-layout>
 
-<div [ngClass]="selectedChild()?.sex === 'female' ? 'landing-bg-girl' : 'landing-bg'" class="min-h-screen font-sans pb-28 relative overflow-hidden">
+<div [ngClass]="{ 
+  'landing-bg-girl': selectedChild()?.sex === 'female',
+  'landing-bg': selectedChild()?.sex !== 'female',
+  'landing-bg-dark': isDarkMode && selectedChild()?.sex !== 'female',
+  'landing-bg-dark-girl': isDarkMode && selectedChild()?.sex === 'female'
+}" class="min-h-screen font-sans pb-28 relative overflow-hidden">
   <div [ngClass]="selectedChild()?.sex === 'female' ? 'glow-one-girl' : 'glow-one'" class="landing-ambient"></div>
   <div [ngClass]="selectedChild()?.sex === 'female' ? 'glow-two-girl' : 'glow-two'" class="landing-ambient"></div>
 
@@ -450,8 +466,8 @@
           <button (click)="selectChild(selectedChild()!.id)" class="w-full flex flex-col items-center gap-2 relative">
             <div [class]="'w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center text-2xl md:text-3xl font-black shadow-lg transition-all ' +
                             (selectedChild()!.sex === 'male'
-                              ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-300'
-                              : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white ring-4 ring-pink-300')">
+                              ? (isDarkMode ? 'bg-gradient-to-br from-blue-700 to-blue-600 text-white ring-4 ring-blue-700' : 'bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-300')
+                              : (isDarkMode ? 'bg-gradient-to-br from-pink-700 to-pink-600 text-white ring-4 ring-pink-700' : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white ring-4 ring-pink-300'))">
               {{ (selectedChild()!.name || '?')[0]?.toUpperCase() }}
             </div>
             <!-- Zzz animat când doarme -->
@@ -472,7 +488,7 @@
                  [class]="isChildSleeping(selectedChild()!.id) ? 'w-5 h-5 brightness-0 invert' : 'w-5 h-5'"
                  alt="Sleep status" />
           </button>
-          <span class="text-xs md:text-sm font-black text-slate-800 truncate max-w-28 md:max-w-32">{{ selectedChild()!.name }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="text-xs md:text-sm font-black truncate max-w-28 md:max-w-32">{{ selectedChild()!.name }}</span>
         </div>
         } @else {
         <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-slate-200"></div>
@@ -488,8 +504,12 @@
                 <button (click)="selectChild(child.id)" class="w-full flex flex-col items-center gap-1.5 relative">
                   <div [class]="'w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center text-base md:text-lg font-black shadow-md transition-all ' +
                                   (child.sex === 'male'
-                                    ? 'bg-gradient-to-br from-blue-200 to-blue-300 text-blue-900 hover:from-blue-300 hover:to-blue-400'
-                                    : 'bg-gradient-to-br from-pink-200 to-pink-300 text-pink-900 hover:from-pink-300 hover:to-pink-400')">
+                                    ? (isDarkMode
+                                        ? 'bg-gradient-to-br from-blue-800 to-blue-900 text-blue-100 ring-2 ring-blue-700 hover:from-blue-700 hover:to-blue-800'
+                                        : 'bg-gradient-to-br from-blue-200 to-blue-300 text-blue-900 hover:from-blue-300 hover:to-blue-400')
+                                    : (isDarkMode
+                                        ? 'bg-gradient-to-br from-pink-800 to-pink-900 text-pink-100 ring-2 ring-pink-700 hover:from-pink-700 hover:to-pink-800'
+                                        : 'bg-gradient-to-br from-pink-200 to-pink-300 text-pink-900 hover:from-pink-300 hover:to-pink-400'))">
                     {{ (child.name || '?')[0]?.toUpperCase() }}
                   </div>
                   <!-- Zzz animat când doarme -->
@@ -498,7 +518,7 @@
                       <span class="text-indigo-400 text-sm font-bold sleep-z">z</span>
                     </div>
                   }
-                  <span class="text-[10px] md:text-xs font-black text-slate-700 truncate max-w-16 md:max-w-20">{{ child.name }}</span>
+                  <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="text-[10px] md:text-xs font-black truncate max-w-16 md:max-w-20">{{ child.name }}</span>
                 </button>
                 <!-- Sleep indicator for unselected child -->
                 <button (click)="toggleChildSleeping(child.id, $event)"
@@ -531,38 +551,40 @@
 
     <!-- Child Info Card: Name, Diversification, Weight, Height -->
     <section *ngIf="selectedChild()" class="mb-6" [class.child-swap]="animateSelectedChild()">
-      <div [class]="'rounded-2xl p-3 sm:p-4 border-2 shadow-md transition-all ' + 
-                    (selectedChild()!.sex === 'male'
-                      ? 'bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200'
-                      : 'bg-gradient-to-br from-pink-50 to-pink-100 border-pink-200')">
+      <div class="rounded-2xl p-3 sm:p-4 border-2 shadow-md transition-all"
+        [ngClass]="isDarkMode
+            ? 'bg-gradient-to-br from-slate-950 via-slate-900 to-slate-900 border-slate-700 shadow-black/30 text-slate-100'
+            : (selectedChild()!.sex === 'male'
+              ? 'bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 text-slate-900'
+              : 'bg-gradient-to-br from-pink-50 to-pink-100 border-pink-200 text-slate-900')">
         <div class="flex items-start justify-between gap-2 sm:gap-3">
           <div class="flex-1 min-w-0 space-y-1.5 sm:space-y-2">
             <!-- Name and Age -->
             <div class="flex items-center gap-1.5 sm:gap-2">
-              <h3 class="text-sm sm:text-base md:text-lg font-black text-slate-900 truncate">{{ selectedChild()!.name }}</h3>
-              <div class="flex items-center gap-0.5 bg-gradient-to-br from-amber-100 to-orange-100 px-2 py-1 rounded-full shrink-0 border border-amber-200">
+              <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-sm sm:text-base md:text-lg font-black truncate">{{ selectedChild()!.name }}</h3>
+              <div [ngClass]="isDarkMode ? 'bg-amber-900/40 border-amber-700 text-amber-200' : 'bg-gradient-to-br from-amber-100 to-orange-100 border-amber-200 text-amber-900'" class="flex items-center gap-0.5 px-2 py-1 rounded-full shrink-0 border">
                 <span class="text-xs sm:text-sm">🎂</span>
-                <span class="text-xs sm:text-sm font-bold text-amber-900">{{ getChildAge(selectedChild()!) }}</span>
+                <span [ngClass]="isDarkMode ? 'text-amber-200' : 'text-amber-900'" class="text-xs sm:text-sm font-bold">{{ getChildAge(selectedChild()!) }}</span>
               </div>
             </div>
             
             <!-- Diversification Status -->
             @let diversificare = getDiversificareStatus(selectedChild()!.id);
             <div class="flex items-start gap-1 sm:gap-1.5">
-              <span class="text-[10px] sm:text-xs font-bold text-slate-600 shrink-0">🍎</span>
+              <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] sm:text-xs font-bold shrink-0">🍎</span>
               <div class="flex flex-col sm:flex-row sm:items-center sm:gap-1">
-                <span class="text-[10px] sm:text-xs font-bold text-slate-600">{{ 'landing.diversificationLabel' | translate }}:</span>
+                <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] sm:text-xs font-bold">{{ 'landing.diversificationLabel' | translate }}:</span>
                 @switch (diversificare.readiness) {
                   @case ('started') {
-                    <span class="text-[10px] sm:text-xs font-semibold text-green-700">✅ {{ 'landing.diversificationStarted' | translate }}</span>
+                    <span [ngClass]="isDarkMode ? 'text-emerald-300' : 'text-green-700'" class="text-[10px] sm:text-xs font-semibold">✅ {{ 'landing.diversificationStarted' | translate }}</span>
                   }
                   @case ('ready') {
-                    <span class="text-[10px] sm:text-xs font-semibold text-green-600">
+                    <span [ngClass]="isDarkMode ? 'text-emerald-300' : 'text-green-600'" class="text-[10px] sm:text-xs font-semibold">
                       {{ (selectedChild()!.sex === 'male' ? 'common.ready_male' : 'common.ready_female') | translate }}
                     </span>
                   }
                   @default {
-                    <span class="text-[10px] sm:text-xs font-semibold text-slate-500">
+                    <span [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-[10px] sm:text-xs font-semibold">
                       {{ (selectedChild()!.sex === 'male' ? 'common.tooYoung_male' : 'common.tooYoung_female') | translate }}
                     </span>
                   }
@@ -576,13 +598,13 @@
               @let latestHeight = getLatestMeasurement(selectedChild()!.id, 'height');
               
               <div class="flex items-center gap-1">
-                <img src="/assets/svgIcons/weight.svg" alt="Weight" class="w-3.5 h-3.5 text-slate-600" />
-                <span class="text-[10px] sm:text-xs font-semibold text-slate-700">{{ formatMeasurement(latestWeight, 'weight') }}</span>
+                <img src="/assets/svgIcons/weight.svg" alt="Weight" class="w-3.5 h-3.5 weight-icon" [ngClass]="isDarkMode ? 'weight-icon-dark' : ''" />
+                <span [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-700'" class="text-[10px] sm:text-xs font-semibold">{{ formatMeasurement(latestWeight, 'weight') }}</span>
               </div>
               
               <div class="flex items-center gap-1">
-                <span class="text-[10px] sm:text-xs font-bold text-slate-600">📏</span>
-                <span class="text-[10px] sm:text-xs font-semibold text-slate-700">{{ formatMeasurement(latestHeight, 'height') }}</span>
+                <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] sm:text-xs font-bold">📏</span>
+                <span [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-700'" class="text-[10px] sm:text-xs font-semibold">{{ formatMeasurement(latestHeight, 'height') }}</span>
               </div>
             </div>
           </div>
@@ -591,8 +613,8 @@
             (click)="startEditingChildName(selectedChild()!)"
             [class]="'w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-md hover:shadow-lg font-black text-base sm:text-lg shrink-0 ' +
                      (selectedChild()!.sex === 'male'
-                       ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700'
-                       : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white hover:from-pink-600 hover:to-pink-700')"
+                       ? (isDarkMode ? 'bg-gradient-to-br from-blue-700 to-blue-600 text-white hover:from-blue-600 hover:to-blue-500' : 'bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700')
+                       : (isDarkMode ? 'bg-gradient-to-br from-pink-700 to-pink-600 text-white hover:from-pink-600 hover:to-pink-500' : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white hover:from-pink-600 hover:to-pink-700'))"
             [title]="'landing.editProfile' | translate">
             ✏️
           </button>
@@ -769,16 +791,19 @@
     <!-- Resurse și Articole Card -->
     <section class="mb-4">
       <a routerLink="/resources" 
-         class="block rounded-lg p-2.5 bg-gradient-to-br from-indigo-50 to-purple-100 border border-indigo-200 hover:border-indigo-400 shadow-sm hover:shadow transition-all group">
+         class="block rounded-lg p-2.5 border shadow-sm hover:shadow transition-all group"
+         [ngClass]="isDarkMode
+          ? 'bg-gradient-to-br from-slate-800 to-slate-900 border-slate-700 hover:border-slate-500 shadow-black/40 hover:shadow-black/60 text-slate-100'
+          : 'bg-gradient-to-br from-indigo-50 to-purple-100 border-indigo-200 hover:border-indigo-400 text-slate-900'">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-lg shadow group-hover:scale-105 transition-transform flex-shrink-0">
             📚
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="text-xs font-bold text-indigo-900 leading-tight">{{ 'landing.articlesResources' | translate }}</h3>
-            <p class="text-[11px] text-indigo-600 line-clamp-1">{{ 'landing.medicalGuides' | translate }}</p>
+            <h3 class="text-xs font-bold leading-tight" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-indigo-900'">{{ 'landing.articlesResources' | translate }}</h3>
+            <p class="text-[11px] line-clamp-1" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-indigo-600'">{{ 'landing.medicalGuides' | translate }}</p>
           </div>
-          <div class="text-indigo-400 group-hover:text-indigo-600 transition-colors flex-shrink-0">
+          <div class="transition-colors flex-shrink-0" [ngClass]="isDarkMode ? 'text-slate-400 group-hover:text-white' : 'text-indigo-400 group-hover:text-indigo-600'">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
             </svg>
@@ -805,7 +830,7 @@
     <section *ngIf="selectedChild()" class="mb-12">
       <div class="flex items-center gap-3 mb-4">
         <span class="section-dot"></span>
-        <h2 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">{{ 'landing.childTools' | translate }}</h2>
+        <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl md:text-2xl font-black tracking-tight">{{ 'landing.childTools' | translate }}</h2>
       </div>
       <div class="grid grid-cols-3 gap-2">
         @for (button of toolButtons(); track button.id) {
@@ -827,24 +852,27 @@
 
   <!-- Footer with static actions -->
   <footer
-    class="fixed bottom-0 left-0 right-0 bg-white/97 backdrop-blur-2xl border-t border-white/40 shadow-2xl shadow-slate-900/10 z-40 footer-premium">
+    [ngClass]="isDarkMode ? 'bg-slate-900/95 border-slate-800 shadow-black/40 text-slate-100' : 'bg-white/97 border-white/40 shadow-slate-900/10 text-slate-900'"
+    class="fixed bottom-0 left-0 right-0 backdrop-blur-2xl border-t shadow-2xl z-40 footer-premium">
     <div class="max-w-6xl mx-auto px-4 py-3 overflow-x-auto">
       <div class="flex justify-around gap-2.5 min-w-max option-set">
         <div class="relative">
           <a href="#" (click)="navigateEnsuringActiveChild('/meds', $event)"
-            class="relative flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl hover:bg-purple-50/80 transition-all hover:shadow-lg hover:shadow-purple-400/30 hover:scale-105 active:scale-95">
-            <svg class="w-6 h-6 text-purple-700" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+            [ngClass]="isDarkMode ? 'hover:bg-slate-800 text-purple-200 hover:shadow-purple-900/30' : 'hover:bg-purple-50/80 text-purple-800 hover:shadow-purple-400/30'"
+            class="relative flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl transition-all hover:shadow-lg hover:scale-105 active:scale-95">
+            <svg [ngClass]="isDarkMode ? 'text-purple-300' : 'text-purple-700'" class="w-6 h-6" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
               <path d="M29.939 22.98c-0.48-1.792-2.325-2.859-4.117-2.377-5.946 1.598-4.053 1.116-10.117 2.711-1.795 0.472-2.857 2.325-2.377 4.117s2.325 2.857 4.117 2.377c6.057-1.623 4.162-1.148 10.117-2.711 1.795-0.471 2.857-2.325 2.377-4.117zM27.589 26.475l-4.036 1.078c-2.009 0.538-3.403-4.884-1.449-5.408l4.036-1.078c3.234-0.866 4.633 4.555 1.449 5.408zM13.156 9.817c-1.089-1.090-2.858-1.090-3.948 0v0c-3.682 3.682-2.517 2.553-6.15 6.15-1.095 1.084-1.089 2.858 0 3.948s2.859 1.090 3.948 0c3.613-3.618 2.452-2.485 6.15-6.15 1.094-1.085 1.089-2.858 0-3.948zM6.453 19.78c-1.972 1.972-5.238-1.356-3.297-3.297l2.885-2.885c-0.949 0.936 2.168 4.426 3.297 3.297l-2.885 2.885zM25.768 14.288c-1.562-5.714-1.047-3.906-2.608-9.733h0c-0.462-1.724-2.236-2.749-3.961-2.287s-2.757 2.239-2.287 3.961c1.588 5.82 1.079 4.011 2.608 9.733 0.461 1.725 2.236 2.749 3.961 2.287s2.758-2.239 2.287-3.961zM20.075 15.903l-1.211-4.52c0.474 1.768 5.572 0.090 5.166-1.384l1.211 4.52c0.815 3.041-4.338 4.473-5.166 1.384z"></path>
             </svg>
-            <span class="text-[9px] font-black text-purple-800 uppercase tracking-widest">{{ 'landing.medications' | translate }}</span>
+            <span [ngClass]="isDarkMode ? 'text-purple-100' : 'text-purple-800'" class="text-[9px] font-black uppercase tracking-widest">{{ 'landing.medications' | translate }}</span>
           </a>
           <span *ngIf="medsExpiringSoon()"
             class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-red-500 text-white text-[7px] font-black shadow">!</span>
         </div>
         <div class="relative">
           <a href="#" (click)="navigateEnsuringActiveChild('/diapers', $event)"
-            class="flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl hover:bg-green-50/80 transition-all hover:shadow-lg hover:shadow-green-400/30 hover:scale-105 active:scale-95">
-            <svg class="w-6 h-6 text-green-700" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+            [ngClass]="isDarkMode ? 'hover:bg-slate-800 text-emerald-200 hover:shadow-emerald-900/30' : 'hover:bg-green-50/80 text-green-700 hover:shadow-green-400/30'"
+            class="flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl transition-all hover:shadow-lg hover:scale-105 active:scale-95">
+            <svg [ngClass]="isDarkMode ? 'text-emerald-300' : 'text-green-700'" class="w-6 h-6" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
               <g transform="translate(1 1)">
                 <path d="M511,253.72c0-11.491-6.963-20.833-17.067-24.224v-9.909c0-23.893-18.773-42.667-42.667-42.667H58.733
                   c-23.893,0-42.667,18.773-42.667,42.667v9.909C5.963,232.887-1,242.229-1,253.72c0,11.535,7.018,20.906,17.185,24.263
@@ -889,15 +917,16 @@
                   S28.013,48.92,33.133,48.92z"/>
               </g>
             </svg>
-            <span class="text-[9px] font-black text-green-800 uppercase tracking-widest">{{ 'landing.diapers' | translate }}</span>
+            <span [ngClass]="isDarkMode ? 'text-emerald-100' : 'text-green-800'" class="text-[9px] font-black uppercase tracking-widest">{{ 'landing.diapers' | translate }}</span>
           </a>
           <span *ngIf="diapersLowSoon()"
             class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-amber-500 text-white text-[7px] font-black shadow">!</span>
         </div>
         <div class="relative">
           <a routerLink="/formula"
-            class="flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl hover:bg-orange-50/80 transition-all hover:shadow-lg hover:shadow-orange-400/30 hover:scale-105 active:scale-95">
-            <svg class="w-6 h-6 text-orange-700" viewBox="0 0 511 511" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+            [ngClass]="isDarkMode ? 'hover:bg-slate-800 text-amber-200 hover:shadow-amber-900/30' : 'hover:bg-orange-50/80 text-orange-800 hover:shadow-orange-400/30'"
+            class="flex flex-col items-center gap-0.5 px-3 py-2 rounded-2xl transition-all hover:shadow-lg hover:scale-105 active:scale-95">
+            <svg [ngClass]="isDarkMode ? 'text-amber-300' : 'text-orange-700'" class="w-6 h-6" viewBox="0 0 511 511" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
               <path d="M75.5,80c-20.479,0-38.826,11.623-51.663,32.728C10.86,134.064,4,164.07,4,199.5c0,25.652,13.894,49.464,36.26,62.144
                 C47.501,265.75,52,273.75,52,282.524v38.385c-13.759,3.374-24,15.806-24,30.591v112c0,26.191,21.309,47.5,47.5,47.5
                 s47.5-21.309,47.5-47.5v-112c0-14.785-10.241-27.216-24-30.591v-38.385c0-8.774,4.499-16.775,11.74-20.88
@@ -942,7 +971,7 @@
                 c21.336,0.039,40.419,14.353,46.425,34.839c1.05,3.582,4.578,5.845,8.269,5.313l0.232-0.034c0.348-0.051,0.824-0.12,0.987-0.12
                 c4.687,0,8.5,3.813,8.5,8.5S344.187,296,339.5,296z"/>
             </svg>
-            <span class="text-[9px] font-black text-orange-800 uppercase tracking-widest">{{ 'landing.formulaMilk' | translate }}</span>
+            <span [ngClass]="isDarkMode ? 'text-amber-100' : 'text-orange-800'" class="text-[9px] font-black uppercase tracking-widest">{{ 'landing.formulaMilk' | translate }}</span>
           </a>
           <span *ngIf="formulaLowSoon()"
             class="absolute top-0 right-1 inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-orange-500 text-white text-[7px] font-black shadow">!</span>
@@ -960,11 +989,12 @@
 
     <div content class="space-y-5">
       <div *ngIf="isDemo">
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">
+        <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">
           {{ 'landing.childNameLabel' | translate }} <span class="text-red-600">*</span>
         </label>
         <input [(ngModel)]="babyName" type="text" [placeholder]="'landing.exampleNameMaria' | translate"
-          class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 placeholder:text-slate-400 focus:ring-blue-400 focus:border-blue-400' : 'bg-slate-50 border-slate-200 text-slate-700 placeholder:text-slate-400 focus:ring-blue-500 focus:border-blue-500'"
+          class="w-full border-2 rounded-xl p-4 font-bold focus:ring-2 outline-none transition">
       </div>
 
       <!-- Demo Button (only show when no children exist) -->
@@ -980,53 +1010,55 @@
       </div>
 
       <div>
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">
+        <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">
           {{ 'landing.childNameLabel' | translate }} <span class="text-red-600">*</span>
         </label>
         <input [(ngModel)]="babyName" type="text" [placeholder]="'landing.exampleNameLuca' | translate"
-          class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:ring-blue-400 focus:border-blue-400' : 'bg-slate-50 border-slate-200 text-slate-700 focus:ring-blue-500 focus:border-blue-500'"
+          class="w-full border-2 rounded-xl p-4 font-bold focus:ring-2 outline-none transition">
       </div>
 
       <div>
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'landing.sexLabel' | translate }}</label>
+        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-3">{{ 'landing.sexLabel' | translate }}</label>
         <div class="grid grid-cols-2 gap-3">
           <button type="button" (click)="babySex = 'male'"
             [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babySex === 'male' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+                           (babySex === 'male' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
             👦 {{ 'landing.boy' | translate }}
           </button>
           <button type="button" (click)="babySex = 'female'"
             [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babySex === 'female' ? 'bg-pink-500 text-white border-pink-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+                           (babySex === 'female' ? 'bg-pink-500 text-white border-pink-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
             👧 {{ 'landing.girl' | translate }}
           </button>
         </div>
       </div>
 
       <div>
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">
+        <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">
           {{ 'landing.birthDateLabel' | translate }} <span class="text-red-600">*</span>
         </label>
         <input [(ngModel)]="birthDate" type="date" lang="ro"
-          class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl p-4 text-slate-700 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:ring-blue-400 focus:border-blue-400' : 'bg-slate-50 border-slate-200 text-slate-700 focus:ring-blue-500 focus:border-blue-500'"
+          class="w-full border-2 rounded-xl p-4 font-bold focus:ring-2 outline-none transition">
       </div>
 
       <div>
-        <label class="text-xs font-black uppercase tracking-widest text-slate-500 block mb-3">{{ 'landing.vaccineSchedule' | translate }}</label>
+        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-3">{{ 'landing.vaccineSchedule' | translate }}</label>
         <div class="grid grid-cols-3 gap-3">
           <button type="button" (click)="babyCountry = 'ro'"
             [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'ro' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+                           (babyCountry === 'ro' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
             🇷🇴 RO
           </button>
           <button type="button" (click)="babyCountry = 'en'"
             [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'en' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+                           (babyCountry === 'en' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
             🇬🇧 UK
           </button>
           <button type="button" (click)="babyCountry = 'it'"
             [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'it' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+                           (babyCountry === 'it' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
             🇮🇹 IT
           </button>
         </div>
@@ -1070,17 +1102,20 @@
 
   <!-- Phone Numbers Modal -->
   <div *ngIf="modal.modalState().phoneNumbers"
-    class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10000] p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200 my-auto"
+    [ngClass]="isDarkMode ? 'bg-black/60' : 'bg-black/50'"
+    class="fixed inset-0 backdrop-blur-sm flex items-center justify-center z-[10000] p-4 overflow-y-auto">
+    <div [ngClass]="isDarkMode ? 'bg-slate-900 shadow-black/60' : 'bg-white shadow-2xl'"
+      class="rounded-3xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200 my-auto"
       (click)="$event.stopPropagation()">
       <div class="flex items-start gap-3 justify-between">
         <div class="flex items-start gap-3 flex-1">
           <div
-            class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl flex-shrink-0">
+            [ngClass]="isDarkMode ? 'bg-blue-900/40 text-blue-400' : 'bg-blue-100 text-blue-600'"
+            class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
             📞</div>
           <div>
-            <p class="text-xs font-black uppercase tracking-[0.14em] text-blue-500">{{ 'landing.emergencyNumbers' | translate }}</p>
-            <h3 class="text-xl font-black text-slate-900">{{ 'landing.usefulNumbers' | translate }}</h3>
+            <p [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-500'" class="text-xs font-black uppercase tracking-[0.14em]">{{ 'landing.emergencyNumbers' | translate }}</p>
+            <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl font-black">{{ 'landing.usefulNumbers' | translate }}</h3>
           </div>
         </div>
         <button type="button" (click)="openEditNumbersModal()" class="text-2xl hover:scale-110 transition"
@@ -1092,24 +1127,26 @@
       <div class="space-y-2 max-h-96 overflow-y-auto">
         @for (num of usefulNumbers(); track num.id) {
         <a [href]="'tel:' + num.number.replace(/-/g, '')"
-          class="block p-4 rounded-2xl bg-gradient-to-br border border-opacity-60 hover:shadow-lg transition"
-          [ngClass]="'bg-gradient-to-br ' + getColorClasses(num.colorClass)">
+          [ngClass]="isDarkMode ? 'hover:shadow-lg' : 'hover:shadow-lg'"
+          class="block p-4 rounded-2xl bg-gradient-to-br border border-opacity-60 transition"
+          [class]="getColorClasses(num.colorClass) + (isDarkMode ? ' dark-number-card' : '')">
           <p class="text-xs font-bold uppercase tracking-wide mb-1"
-            [ngClass]="'text-' + (num.colorClass === 'red' ? 'red-600' : num.colorClass === 'purple' ? 'purple-600' : num.colorClass === 'blue' ? 'blue-600' : num.colorClass === 'amber' ? 'amber-600' : num.colorClass === 'green' ? 'green-600' : 'pink-600')">
+            [ngClass]="'text-' + (num.colorClass === 'red' ? (isDarkMode ? 'red-300' : 'red-600') : num.colorClass === 'purple' ? (isDarkMode ? 'purple-300' : 'purple-600') : num.colorClass === 'blue' ? (isDarkMode ? 'blue-300' : 'blue-600') : num.colorClass === 'amber' ? (isDarkMode ? 'amber-300' : 'amber-600') : num.colorClass === 'green' ? (isDarkMode ? 'green-300' : 'green-600') : (isDarkMode ? 'pink-300' : 'pink-600'))">
             {{ num.title }}
             @if (num.isCustom) {
-            <span class="text-[10px] font-black bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded ml-1">CUSTOM</span>
+            <span [ngClass]="isDarkMode ? 'bg-slate-900/60 text-slate-100' : 'bg-slate-200 text-slate-700'" class="text-[10px] font-black px-1.5 py-0.5 rounded ml-1">CUSTOM</span>
             }
           </p>
           <p class="text-lg font-black"
-            [ngClass]="'text-' + (num.colorClass === 'red' ? 'red-700' : num.colorClass === 'purple' ? 'purple-700' : num.colorClass === 'blue' ? 'blue-700' : num.colorClass === 'amber' ? 'amber-700' : num.colorClass === 'green' ? 'green-700' : 'pink-700')">
+            [ngClass]="'text-' + (num.colorClass === 'red' ? (isDarkMode ? 'red-100' : 'red-700') : num.colorClass === 'purple' ? (isDarkMode ? 'purple-100' : 'purple-700') : num.colorClass === 'blue' ? (isDarkMode ? 'blue-100' : 'blue-700') : num.colorClass === 'amber' ? (isDarkMode ? 'amber-100' : 'amber-700') : num.colorClass === 'green' ? (isDarkMode ? 'green-100' : 'green-700') : (isDarkMode ? 'pink-100' : 'pink-700'))">
             {{ num.number }}</p>
         </a>
         }
       </div>
 
       <button (click)="modal.closePhoneNumbers()"
-        class="w-full py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition">
+        [ngClass]="isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-slate-200' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'"
+        class="w-full py-3 rounded-xl font-black active:scale-95 transition">
         {{ 'common.close' | translate }}
       </button>
     </div>
@@ -1122,28 +1159,31 @@
 
     <div content class="space-y-5">
       <!-- Add/Edit Form -->
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 md:p-5 space-y-4">
+      <div [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600' : 'bg-slate-50 border-slate-200'" class="border rounded-2xl p-4 md:p-5 space-y-4">
         <div>
-          <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">
+          <label [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'" class="block text-xs md:text-sm font-black mb-2">
             {{ 'landing.title' | translate }} <span class="text-red-600">*</span>
           </label>
           <input type="text" [(ngModel)]="newNumberTitle" [placeholder]="'landing.exampleEmergency' | translate"
-            class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 placeholder:text-slate-400 focus:ring-blue-400 focus:border-blue-400' : 'bg-white border-slate-300 text-slate-900 focus:ring-blue-500 focus:border-blue-500'"
+            class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border focus:outline-none focus:ring-2">
         </div>
 
         <div>
-          <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">
+          <label [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'" class="block text-xs md:text-sm font-black mb-2">
             {{ 'landing.phoneNumber' | translate }} <span class="text-red-600">*</span>
           </label>
           <input type="text" [(ngModel)]="newNumberPhone" [placeholder]="'landing.examplePhone' | translate"
-            class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 placeholder:text-slate-400 focus:ring-blue-400 focus:border-blue-400' : 'bg-white border-slate-300 text-slate-900 focus:ring-blue-500 focus:border-blue-500'"
+            class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border focus:outline-none focus:ring-2">
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">{{ 'landing.category' | translate }}</label>
+            <label [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'" class="block text-xs md:text-sm font-black mb-2">{{ 'landing.category' | translate }}</label>
             <select [(ngModel)]="newNumberCategory"
-              class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:ring-blue-400 focus:border-blue-400' : 'bg-white border-slate-300 text-slate-900 focus:ring-blue-500 focus:border-blue-500'"
+              class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border focus:outline-none focus:ring-2">
               <option value="emergency">{{ 'landing.emergency' | translate }}</option>
               <option value="medical">{{ 'landing.medical' | translate }}</option>
               <option value="support">{{ 'landing.support' | translate }}</option>
@@ -1152,9 +1192,10 @@
           </div>
 
           <div>
-            <label class="block text-xs md:text-sm font-black text-slate-700 mb-2">{{ 'landing.color' | translate }}</label>
+            <label [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'" class="block text-xs md:text-sm font-black mb-2">{{ 'landing.color' | translate }}</label>
             <select [(ngModel)]="newNumberColor"
-              class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:ring-blue-400 focus:border-blue-400' : 'bg-white border-slate-300 text-slate-900 focus:ring-blue-500 focus:border-blue-500'"
+              class="w-full px-3 md:px-4 py-2.5 md:py-2 text-sm md:text-base rounded-lg border focus:outline-none focus:ring-2">
               <option value="red">{{ 'landing.red' | translate }}</option>
               <option value="purple">{{ 'landing.purple' | translate }}</option>
               <option value="blue">{{ 'landing.blue' | translate }}</option>
@@ -1176,7 +1217,8 @@
             {{ 'common.delete' | translate }}
           </button>
           <button (click)="resetNumberForm()"
-            class="px-4 py-3 md:py-2.5 text-sm md:text-base rounded-lg font-black text-slate-700 bg-slate-200 hover:bg-slate-300 transition">
+            [ngClass]="isDarkMode ? 'bg-slate-600 hover:bg-slate-500 text-slate-200' : 'bg-slate-200 hover:bg-slate-300 text-slate-700'"
+            class="px-4 py-3 md:py-2.5 text-sm md:text-base rounded-lg font-black transition">
             {{ 'common.cancel' | translate }}
           </button>
           }
@@ -1185,43 +1227,49 @@
 
       <!-- List of Numbers -->
       <div class="space-y-2 max-h-96 overflow-y-auto">
-        <h4 class="text-sm font-black text-slate-700 mt-4">{{ 'landing.yourNumbers' | translate }}</h4>
+        <h4 [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="text-sm font-black mt-4">{{ 'landing.yourNumbers' | translate }}</h4>
         @for (num of usefulNumbers(); track num.id; let i = $index) {
         <div
-          class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-3 hover:bg-slate-100 transition">
+          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 hover:bg-slate-600' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'"
+          class="p-3 rounded-lg border flex items-center gap-3 transition">
           <div class="flex flex-col gap-1">
             <button (click)="moveNumberUp(num.id)" [disabled]="i === 0"
-              class="px-2 py-1 rounded-lg font-black text-slate-600 hover:bg-blue-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
+              [ngClass]="isDarkMode ? 'text-slate-400 hover:bg-slate-600 disabled:opacity-30' : 'text-slate-600 hover:bg-blue-100 disabled:opacity-30'"
+              class="px-2 py-1 rounded-lg font-black disabled:cursor-not-allowed transition"
               [title]="'landing.moveUp' | translate">
               ⬆️
             </button>
             <button (click)="moveNumberDown(num.id)" [disabled]="i === usefulNumbers().length - 1"
-              class="px-2 py-1 rounded-lg font-black text-slate-600 hover:bg-blue-100 disabled:opacity-30 disabled:cursor-not-allowed transition"
+              [ngClass]="isDarkMode ? 'text-slate-400 hover:bg-slate-600 disabled:opacity-30' : 'text-slate-600 hover:bg-blue-100 disabled:opacity-30'"
+              class="px-2 py-1 rounded-lg font-black disabled:cursor-not-allowed transition"
               [title]="'landing.moveDown' | translate">
               ⬇️
             </button>
           </div>
           <div class="flex-1">
-            <p class="font-black text-slate-900">{{ num.title }}</p>
-            <p class="text-sm text-slate-600">{{ num.number }}</p>
+            <p [ngClass]="isDarkMode ? 'text-slate-50' : 'text-slate-900'" class="font-black">{{ num.title }}</p>
+            <p [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-600'" class="text-sm">{{ num.number }}</p>
           </div>
           <div class="flex gap-1">
             <button (click)="startEditingNumber(num)"
-              class="px-3 py-2 rounded-lg font-black text-blue-600 hover:bg-blue-100 transition">
+              [ngClass]="isDarkMode ? 'text-blue-400 hover:bg-slate-600' : 'text-blue-600 hover:bg-blue-100'"
+              class="px-3 py-2 rounded-lg font-black transition">
               ✏️
             </button>
             <button *ngIf="num.isCustom" (click)="deleteNumber(num.id)"
-              class="px-3 py-2 rounded-lg font-black text-red-600 hover:bg-red-100 transition">
+              [ngClass]="isDarkMode ? 'text-red-400 hover:bg-slate-600' : 'text-red-600 hover:bg-red-100'"
+              class="px-3 py-2 rounded-lg font-black transition">
               🗑️
             </button>
-            <span *ngIf="!num.isCustom" class="px-3 py-2 text-xs font-black text-slate-400">{{ 'landing.defaultLabel' | translate }}</span>
+            <span *ngIf="!num.isCustom" [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="px-3 py-2 text-xs font-black">{{ 'landing.defaultLabel' | translate }}</span>
           </div>
         </div>
         }
       </div>
 
       <button (click)="resetToDefaults()"
-        class="w-full py-2.5 rounded-lg font-black text-slate-600 bg-slate-100 hover:bg-slate-200 transition text-sm">
+        [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'"
+        class="w-full py-2.5 rounded-lg font-black transition text-sm">
         {{ 'landing.resetToDefaults' | translate }}
       </button>
     </div>
@@ -1234,47 +1282,50 @@
 
     <div content class="space-y-4">
       <div>
-        <label class="block text-sm font-black text-slate-700 mb-2">
+        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="block text-sm font-black mb-2">
           {{ 'landing.name' | translate }} <span class="text-red-600">{{ 'landing.required' | translate }}</span>
         </label>
         <input type="text" [(ngModel)]="editChildNameValue" [placeholder]="'landing.exampleNameAndrei' | translate"
-          class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold">
+          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:ring-blue-400 focus:border-blue-400' : 'bg-white border-slate-300 text-slate-900 focus:ring-blue-500 focus:border-blue-500'"
+          class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 font-semibold transition">
       </div>
 
       <div>
-        <label class="block text-sm font-black text-slate-700 mb-2">
+        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="block text-sm font-black mb-2">
           {{ 'landing.birthDate' | translate }} <span class="text-red-600">{{ 'landing.required' | translate }}</span>
         </label>
         <input type="date" [(ngModel)]="editChildBirthDate"
-          class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold">
+          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:ring-blue-400 focus:border-blue-400' : 'bg-white border-slate-300 text-slate-900 focus:ring-blue-500 focus:border-blue-500'"
+          class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 font-semibold transition">
       </div>
 
       <div>
-        <label class="block text-sm font-black text-slate-700 mb-3">{{ 'landing.vaccineSchedule' | translate }}</label>
+        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="block text-sm font-black mb-3">{{ 'landing.vaccineSchedule' | translate }}</label>
         <div class="grid grid-cols-3 gap-3">
           <button type="button" (click)="editChildCountry = 'ro'"
             [class]="'py-3 rounded-lg font-bold text-sm transition-all border-2 ' + 
-                           (editChildCountry === 'ro' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+                           (editChildCountry === 'ro' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
             🇷🇴 RO
           </button>
           <button type="button" (click)="editChildCountry = 'en'"
             [class]="'py-3 rounded-lg font-bold text-sm transition-all border-2 ' + 
-                           (editChildCountry === 'en' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+                           (editChildCountry === 'en' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
             🇬🇧 UK
           </button>
           <button type="button" (click)="editChildCountry = 'it'"
             [class]="'py-3 rounded-lg font-bold text-sm transition-all border-2 ' + 
-                           (editChildCountry === 'it' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300')">
+                           (editChildCountry === 'it' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
             🇮🇹 IT
           </button>
         </div>
       </div>
 
       <!-- Custom Footer with Delete Button -->
-      <div class="flex flex-col gap-3 pt-4 border-t border-slate-200">
+      <div [ngClass]="isDarkMode ? 'border-slate-700' : 'border-slate-200'" class="flex flex-col gap-3 pt-4 border-t transition-colors">
         <div class="flex gap-3">
           <button (click)="closeEditChildNameModal()"
-            class="flex-1 py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition">
+            [ngClass]="isDarkMode ? 'bg-slate-700 text-slate-300 hover:bg-slate-600' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+            class="flex-1 py-3 rounded-xl font-black active:scale-95 transition">
             {{ 'common.cancel' | translate }}
           </button>
           <button (click)="saveChildName()" [disabled]="!isEditChildFormValid()"
@@ -1284,8 +1335,7 @@
         </div>
         <button *ngIf="childEditingName()" (click)="openDeleteChild(childEditingName()!)"
           class="w-full py-3 rounded-xl font-black text-white bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-          <span>🗑️</span>
-          <span>{{ 'landing.deleteProfile' | translate }}</span>
+          <span>🗑️</span>          <span>{{ 'landing.deleteProfile' | translate }}</span>
         </button>
       </div>
     </div>

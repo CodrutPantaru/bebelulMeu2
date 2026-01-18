@@ -1,6 +1,6 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 import { SafeHtml } from '@angular/platform-browser';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -24,6 +24,8 @@ export class PageFooterComponent {
 
   @Output() add = new EventEmitter<void>();
 
+  private document = inject(DOCUMENT);
+
   constructor(private router: Router) {}
 
   onAdd(): void {
@@ -37,6 +39,10 @@ export class PageFooterComponent {
     } else {
       this.router.navigate([this.backRoute]);
     }
+  }
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
   }
 
   get addButtonClass(): string {

@@ -18,6 +18,7 @@ import { DevelopmentService } from './services/development.service';
 import { AuthService } from './services/auth.service';
 import { PwaService } from './services/pwa.service';
 import { CapacitorService } from './core/capacitor.service';
+import { DarkModeService } from './services/dark-mode.service';
 import { ToastContainerComponent } from './components/toast-container/toast-container.component';
 import { ModalLayoutComponent } from './components/shared/modal-layout/modal-layout.component';
 import { FreeTrialWelcomeComponent } from './components/free-trial-welcome/free-trial-welcome.component';
@@ -48,6 +49,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 export class AppComponent implements OnInit, OnDestroy {
   protected readonly title = signal('Bebelul Meu');
   private i18n = inject(I18nService); // Initialize translations
+  private darkMode = inject(DarkModeService); // Initialize dark mode (will restore from localStorage)
   protected translate = inject(TranslateService);
   modal = inject(ModalService);
   storage = inject(StorageService);

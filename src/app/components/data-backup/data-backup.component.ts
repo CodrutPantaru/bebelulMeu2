@@ -1,5 +1,5 @@
 import { Component, inject, signal, effect } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { GoogleDriveService } from '../../services/google-drive.service';
@@ -24,6 +24,7 @@ export class DataBackupComponent {
   private router = inject(Router);
   modal = inject(ModalService);
   private translate = inject(TranslateService);
+  private document = inject(DOCUMENT);
 
   uploadState = signal<'idle' | 'running' | 'success' | 'error'>('idle');
   downloadState = signal<'idle' | 'running' | 'success' | 'error'>('idle');
@@ -48,6 +49,10 @@ export class DataBackupComponent {
   fullPageMessage = signal('');
 
   children = this.storage.children;
+
+  get isDarkMode(): boolean {
+    return (this.document as Document).documentElement.classList.contains('dark');
+  }
   isLoggedIn = this.drive.isLoggedIn;
   reauthNeeded = this.drive.reauthNeeded;
   isUploading = this.drive.isUploadingToDrive;

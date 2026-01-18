@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, OnInit, computed, inject, signal, ViewChildren, QueryList, AfterViewInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -47,8 +47,13 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
   private router = inject(Router);
   private translate = inject(TranslateService);
   auth = inject(AuthService);
+  private document = inject(DOCUMENT);
   private langSub?: Subscription;
   protected readonly Math = Math;
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   formatDate(timestamp: string): string {
     return new Date(timestamp).toLocaleString(this.lang(), {
@@ -76,35 +81,58 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
     return this.buildChartData(changes, period, offset, lang);
   });
 
-  chartOptions: ChartOptions<'bar'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: true,
-        position: 'bottom'
+  get chartOptions(): ChartOptions<'bar'> {
+    const isDark = this.isDarkMode;
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'bottom',
+          labels: {
+            color: isDark ? '#e2e8f0' : '#334155'
+          }
+        },
+        tooltip: {
+          backgroundColor: isDark ? '#334155' : '#ffffff',
+          titleColor: isDark ? '#f1f5f9' : '#0f172a',
+          bodyColor: isDark ? '#e2e8f0' : '#334155',
+          borderColor: isDark ? '#475569' : '#e2e8f0',
+          borderWidth: 1,
+          callbacks: {
+            label: (context) => {
+              const label = context.dataset.label || '';
+              return this.translate.instant('diaperHistory.periods.tooltip', {
+                label,
+                value: context.parsed.y
+              });
+            }
+          }
+        }
       },
-      tooltip: {
-        callbacks: {
-          label: (context) => {
-            const label = context.dataset.label || '';
-            return this.translate.instant('diaperHistory.periods.tooltip', {
-              label,
-              value: context.parsed.y
-            });
+      scales: {
+        x: {
+          ticks: {
+            color: isDark ? '#cbd5e1' : '#475569'
+          },
+          grid: {
+            color: isDark ? '#334155' : '#e2e8f0'
+          }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: {
+            stepSize: 1,
+            color: isDark ? '#cbd5e1' : '#475569'
+          },
+          grid: {
+            color: isDark ? '#334155' : '#e2e8f0'
           }
         }
       }
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        ticks: {
-          stepSize: 1
-        }
-      }
-    }
-  };
+    };
+  }
 
   ngOnInit(): void {
     if (!this.activeChild()) {

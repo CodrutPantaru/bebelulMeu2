@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, ViewChildren, QueryList, HostListener, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, inject, ViewChildren, QueryList, HostListener, AfterViewInit, OnDestroy, DOCUMENT } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -43,8 +43,13 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   private translate = inject(TranslateService);
   private toastService = inject(ToastService);
   auth = inject(AuthService);
+  private document = inject(DOCUMENT);
 
   Math=Math;
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   activeChild = computed(() => this.storageService.getActiveChild());
   measurements = computed(() => this.measurementService.getAllMeasurements());

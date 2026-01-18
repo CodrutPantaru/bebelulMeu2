@@ -1274,7 +1274,14 @@
     "defaultSideEffect": "Possible mild reactions",
     "scheduleReminder": "Schedule reminder",
     "daysUntil": "days",
-    "deleteOptional": "Delete optional vaccine"
+    "deleteOptional": "Delete optional vaccine",
+    "nationalSchemeNote": "Below are the vaccines recommended by the national vaccination schedule in {{country}}",
+    "noVaccines": "No vaccines scheduled yet"
+  },
+  "countries": {
+    "ro": "Romania",
+    "en": "United Kingdom",
+    "it": "Italy"
   },
   "toasts": {
     "success": {
@@ -1825,7 +1832,7 @@
     "configureBreastflow": "Configure flow",
     "currentBreast": "Breast used:",
     "switch": "🔄 Switch breast",
-    "stop": "⏹️ Stop",
+    "stop": "Stop",
     "orientativeVolume": "Estimated volume: ~{{volume}} ml",
     "pumpedMilkVolume": "Milk quantity (ml) *",
     "exPumpedVolume": "Ex: 120 ml",
@@ -2068,6 +2075,8 @@
   },
   "header": {
     "install": "Install",
+    "darkMode": "Dark Mode",
+    "lightMode": "Light Mode",
     "notificationTitle": "Enable alerts",
     "notificationDesc": "Receive reminders for feeding, sleep, or treatments.",
     "enableNotifications": "Enable now",

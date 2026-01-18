@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, computed, inject, signal, ViewChildren, QueryList, HostListener, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, computed, inject, signal, ViewChildren, QueryList, HostListener, AfterViewInit, OnDestroy, DOCUMENT } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -38,7 +38,12 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
   private formulaService = inject(FormulaService);
   private router = inject(Router);
   modal = inject(ModalService);
+  private document = inject(DOCUMENT);
   protected readonly Math = Math;
+
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   activeChild = computed(() => this.storage.getActiveChild());
 
@@ -404,6 +409,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
   chartDatasets = computed(() => {
     const target = this.dailyTarget();
     const data = this.chartData();
+    const isDark = this.isDarkMode;
     
     // Calculate min and max reference lines based on age
     const child = this.activeChild();
@@ -413,24 +419,34 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     const minTarget = Math.round(target * 0.8);
     const maxTarget = Math.round(target * 1.2);
     
+    // Dark mode colors
+    const primaryColor = isDark ? 'rgb(56, 189, 248)' : 'rgb(59, 130, 246)';
+    const primaryBg = isDark ? 'rgba(56, 189, 248, 0.15)' : 'rgba(59, 130, 246, 0.15)';
+    const primaryPoint = isDark ? 'rgb(56, 189, 248)' : 'rgb(59, 130, 246)';
+    const targetColor = isDark ? 'rgba(16, 185, 129, 0.9)' : 'rgba(16, 185, 129, 0.8)';
+    const intervalColor = isDark ? 'rgba(34, 197, 94, 0.5)' : 'rgba(34, 197, 94, 0.3)';
+    const minimumColor = isDark ? 'rgba(239, 68, 68, 0.6)' : 'rgba(239, 68, 68, 0.4)';
+    const minimumBg = isDark ? 'rgba(34, 197, 94, 0.08)' : 'rgba(34, 197, 94, 0.05)';
+    const pointBorder = isDark ? '#0f172a' : '#fff';
+    
     return [
       {
         label: this.translate.instant('feeding.chart.datasets.consumption'),
         data: data,
-        borderColor: 'rgb(59, 130, 246)',
-        backgroundColor: 'rgba(59, 130, 246, 0.15)',
+        borderColor: primaryColor,
+        backgroundColor: primaryBg,
         borderWidth: 3,
         tension: 0.35,
         fill: true,
         pointRadius: 5,
-        pointBackgroundColor: 'rgb(59, 130, 246)',
-        pointBorderColor: '#fff',
+        pointBackgroundColor: primaryPoint,
+        pointBorderColor: pointBorder,
         pointBorderWidth: 2
       },
       {
         label: this.translate.instant('feeding.chart.datasets.recommendedTarget'),
         data: data.map(() => target),
-        borderColor: 'rgba(16, 185, 129, 0.8)',
+        borderColor: targetColor,
         borderDash: [6, 6],
         borderWidth: 2,
         fill: false,
@@ -440,7 +456,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
       {
         label: this.translate.instant('feeding.chart.datasets.interval'),
         data: data.map(() => maxTarget),
-        borderColor: 'rgba(34, 197, 94, 0.3)',
+        borderColor: intervalColor,
         borderDash: [3, 3],
         borderWidth: 1,
         fill: false,
@@ -450,66 +466,77 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
       {
         label: this.translate.instant('feeding.chart.datasets.minimum'),
         data: data.map(() => minTarget),
-        borderColor: 'rgba(239, 68, 68, 0.4)',
+        borderColor: minimumColor,
         borderDash: [3, 3],
         borderWidth: 1,
         fill: '-1',
-        backgroundColor: 'rgba(34, 197, 94, 0.05)',
+        backgroundColor: minimumBg,
         pointRadius: 0,
         tension: 0
       }
     ];
   });
 
-  chartOptions: ChartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        display: true,
-        position: 'bottom',
-        labels: { 
-          color: '#475569', 
-          font: { 
-            size: window.innerWidth < 768 ? 11 : 11, 
-            weight: 'bold' 
-          },
-          padding: window.innerWidth < 768 ? 8 : 10
+  get chartOptions(): ChartOptions {
+    const isDark = this.isDarkMode;
+    const textColor = isDark ? '#cbd5e1' : '#475569';
+    const tickColor = isDark ? '#94a3b8' : '#64748b';
+    const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(100, 116, 139, 0.12)';
+    
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'bottom',
+          labels: { 
+            color: textColor, 
+            font: { 
+              size: window.innerWidth < 768 ? 11 : 11, 
+              weight: 'bold' 
+            },
+            padding: window.innerWidth < 768 ? 8 : 10
+          }
+        },
+        tooltip: {
+          backgroundColor: isDark ? 'rgba(15, 23, 42, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+          titleColor: isDark ? '#f1f5f9' : '#1e293b',
+          bodyColor: isDark ? '#e2e8f0' : '#334155',
+          borderColor: isDark ? 'rgba(71, 85, 105, 0.5)' : '#e2e8f0',
+          bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
+          titleFont: { size: window.innerWidth < 768 ? 14 : 13, weight: 'bold' },
+          padding: window.innerWidth < 768 ? 12 : 10
         }
       },
-      tooltip: {
-        bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
-        titleFont: { size: window.innerWidth < 768 ? 14 : 13, weight: 'bold' },
-        padding: window.innerWidth < 768 ? 12 : 10
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: this.translate.instant('feeding.chart.yAxisLabel'),
+            color: textColor,
+            font: { size: 12, weight: 'bold' }
+          },
+          ticks: { 
+            color: tickColor, 
+            font: { size: window.innerWidth < 768 ? 12 : 11 },
+            padding: window.innerWidth < 768 ? 8 : 5
+          },
+          grid: { color: gridColor }
+        },
+        x: {
+          ticks: { 
+            color: tickColor, 
+            font: { size: window.innerWidth < 768 ? 11 : 11 },
+            maxRotation: window.innerWidth < 768 ? 45 : 0,
+            minRotation: window.innerWidth < 768 ? 45 : 0
+          },
+          grid: { color: gridColor }
+        }
       }
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        title: {
-          display: true,
-          text: this.translate.instant('feeding.chart.yAxisLabel'),
-          color: '#475569',
-          font: { size: 12, weight: 'bold' }
-        },
-        ticks: { 
-          color: '#64748b', 
-          font: { size: window.innerWidth < 768 ? 12 : 11 },
-          padding: window.innerWidth < 768 ? 8 : 5
-        },
-        grid: { color: 'rgba(100, 116, 139, 0.12)' }
-      },
-      x: {
-        ticks: { 
-          color: '#64748b', 
-          font: { size: window.innerWidth < 768 ? 11 : 11 },
-          maxRotation: window.innerWidth < 768 ? 45 : 0,
-          minRotation: window.innerWidth < 768 ? 45 : 0
-        },
-        grid: { color: 'rgba(100, 116, 139, 0.08)' }
-      }
-    }
-  };
+    };
+  }
 
   ngOnInit(): void {
     const child = this.activeChild();
