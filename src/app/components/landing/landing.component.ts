@@ -1779,45 +1779,157 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   // Tool buttons drag and drop
+  private longPressTimer: any;
+  private longPressDuration = 1000; // 1 second
+  
+  // Preview dragging state
+  dragPreviewButtonId = signal<string | null>(null);
+  dragPreviewX = signal(0);
+  dragPreviewY = signal(0);
+
+  dragPreviewButton = computed(() => {
+    const previewId = this.dragPreviewButtonId();
+    if (!previewId) return null;
+    const buttons = this.toolButtons();
+    if (!buttons || buttons.length === 0) return null;
+    return buttons.find(b => b.id === previewId) || null;
+  });
+
   onToolButtonLongPress(event: MouseEvent, buttonId: string) {
-    // Prevent default to prevent text selection
     event.preventDefault();
     event.stopPropagation();
     
-    // Enter edit mode immediately on button press
-    this.isEditingToolButtons.set(true);
-    this.draggedButtonId.set(buttonId);
+    // Show preview immediately
+    this.dragPreviewButtonId.set(buttonId);
     
-    // Ensure toolButtonsOrder is initialized
-    if (this.toolButtonsOrder().length === 0) {
-      const buttons = this.toolButtons();
-      if (buttons.length > 0) {
-        this.toolButtonsOrder.set(buttons.map(b => b.id));
+    // Update preview position while mouse moves
+    const onMouseMove = (e: MouseEvent) => {
+      this.dragPreviewX.set(e.clientX);
+      this.dragPreviewY.set(e.clientY);
+    };
+    
+    let isLongPressDone = false;
+    
+    const onMouseUp = () => {
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseup', onMouseUp);
+      
+      // Only clear preview if long press timer hasn't fired yet
+      if (!isLongPressDone) {
+        clearTimeout(this.longPressTimer);
+        this.dragPreviewButtonId.set(null);
+        // Execute button action if released early
+        const button = this.toolButtons().find(b => b.id === buttonId);
+        if (button) {
+          button.action();
+        }
+      } else {
+        // Exit edit mode if we were in it
+        if (this.isEditingToolButtons()) {
+          this.isEditingToolButtons.set(false);
+          this.draggedButtonId.set(null);
+          this.dragPreviewButtonId.set(null);
+          
+          // Save the final order to localStorage
+          const order = this.toolButtonsOrder();
+          if (order.length > 0) {
+            localStorage.setItem('toolButtonsOrder', JSON.stringify(order));
+          }
+        }
       }
-    }
+    };
+    
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+    
+    // Set up long press timer - only activate edit mode after 1 second
+    this.longPressTimer = setTimeout(() => {
+      isLongPressDone = true;
+      // Preview stays visible while in edit mode
+      this.isEditingToolButtons.set(true);
+      this.draggedButtonId.set(buttonId);
+      
+      // Ensure toolButtonsOrder is initialized
+      if (this.toolButtonsOrder().length === 0) {
+        const buttons = this.toolButtons();
+        if (buttons.length > 0) {
+          this.toolButtonsOrder.set(buttons.map(b => b.id));
+        }
+      }
+    }, this.longPressDuration);
   }
 
   private touchStartY = 0;
   private lastTouchY = 0;
+  private touchLongPressTimer: any;
+  private touchStartX = 0;
+  private lastTouchX = 0;
 
   onToolButtonTouchStart(event: TouchEvent, buttonId: string) {
-    // Prevent default to stop button click
     event.preventDefault();
     event.stopPropagation();
     
-    // Enter edit mode and start dragging immediately
-    this.isEditingToolButtons.set(true);
-    this.draggedButtonId.set(buttonId);
-    this.touchStartY = event.touches[0].clientY;
-    this.lastTouchY = this.touchStartY;
+    const startY = event.touches[0].clientY;
+    this.touchStartY = startY;
+    this.lastTouchY = startY;
     
-    // Ensure toolButtonsOrder is initialized
-    if (this.toolButtonsOrder().length === 0) {
-      const buttons = this.toolButtons();
-      if (buttons.length > 0) {
-        this.toolButtonsOrder.set(buttons.map(b => b.id));
+    let isLongPressDone = false;
+    
+    const onTouchEnd = () => {
+      document.removeEventListener('touchmove', onTouchMove);
+      document.removeEventListener('touchend', onTouchEnd);
+      
+      if (!isLongPressDone) {
+        // Released before 1 second - execute button action
+        clearTimeout(this.touchLongPressTimer);
+        this.dragPreviewButtonId.set(null);
+        const button = this.toolButtons().find(b => b.id === buttonId);
+        if (button) {
+          button.action();
+        }
+      } else {
+        // Released after long-press - exit edit mode
+        if (this.isEditingToolButtons()) {
+          this.isEditingToolButtons.set(false);
+          this.draggedButtonId.set(null);
+          this.dragPreviewButtonId.set(null);
+          
+          // Save the final order to localStorage
+          const order = this.toolButtonsOrder();
+          if (order.length > 0) {
+            localStorage.setItem('toolButtonsOrder', JSON.stringify(order));
+          }
+        }
       }
-    }
+    };
+    
+    // Update preview position while touch moves
+    const onTouchMove = (e: TouchEvent) => {
+      this.dragPreviewX.set(e.touches[0].clientX);
+      this.dragPreviewY.set(e.touches[0].clientY);
+    };
+    
+    // Show preview immediately (on first touch)
+    this.dragPreviewButtonId.set(buttonId);
+    
+    document.addEventListener('touchmove', onTouchMove);
+    document.addEventListener('touchend', onTouchEnd);
+    
+    // Set up long press timer for touch - only activate edit mode after 1 second
+    this.touchLongPressTimer = setTimeout(() => {
+      isLongPressDone = true;
+      // Preview stays visible while in edit mode
+      this.isEditingToolButtons.set(true);
+      this.draggedButtonId.set(buttonId);
+      
+      // Ensure toolButtonsOrder is initialized
+      if (this.toolButtonsOrder().length === 0) {
+        const buttons = this.toolButtons();
+        if (buttons.length > 0) {
+          this.toolButtonsOrder.set(buttons.map(b => b.id));
+        }
+      }
+    }, this.longPressDuration);
   }
 
   onToolButtonTouchMove(event: TouchEvent) {
@@ -1836,20 +1948,6 @@ export class LandingComponent implements OnInit, OnDestroy {
       if (targetId && targetId !== this.draggedButtonId()) {
         this.reorderButtons(this.draggedButtonId()!, targetId);
       }
-    }
-  }
-
-  onToolButtonTouchEnd(event: TouchEvent) {
-    if (!this.isEditingToolButtons()) return;
-    event.preventDefault();
-    
-    this.draggedButtonId.set(null);
-    this.isEditingToolButtons.set(false);
-    
-    // Save the final order to localStorage on touch end
-    const order = this.toolButtonsOrder();
-    if (order.length > 0) {
-      localStorage.setItem('toolButtonsOrder', JSON.stringify(order));
     }
   }
 

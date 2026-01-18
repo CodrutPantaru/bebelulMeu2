@@ -833,7 +833,7 @@
         <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl md:text-2xl font-black tracking-tight">{{ 'landing.childTools' | translate }}</h2>
       </div>
       
-      <div class="grid grid-cols-3 gap-2 mb-6">
+      <div class="grid grid-cols-3 gap-2 mb-6 relative">
         @for (button of orderedToolButtons(); track button.id) {
             <div 
               [@buttonReorder]="button.id"
@@ -848,12 +848,12 @@
               (mousedown)="onToolButtonLongPress($event, button.id)"
               (touchstart)="onToolButtonTouchStart($event, button.id)"
               (touchmove)="onToolButtonTouchMove($event)"
-              (touchend)="onToolButtonTouchEnd($event)"
               [ngClass]="{
                 'ring-2 ring-blue-500 ring-offset-2 scale-105': draggedButtonId() === button.id,
                 'cursor-move': isEditingToolButtons(),
                 'cursor-pointer': !isEditingToolButtons(),
-                'wobble-animation': isEditingToolButtons() && draggedButtonId() !== button.id
+                'wobble-animation': isEditingToolButtons() && draggedButtonId() !== button.id,
+                'ring-2 ring-dashed ring-slate-400': dragPreviewButtonId() === button.id
               }"
               [style.userSelect]="'none'"
               class="transition-all duration-200 relative group block">
@@ -865,6 +865,24 @@
                 <div class="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-20 bg-blue-500 transition-opacity pointer-events-none"></div>
               }
             </div>
+        }
+        
+        <!-- Drag Preview (small button following cursor) -->
+        @if (dragPreviewButton()) {
+          <div 
+            [style.position]="'fixed'"
+            [style.pointerEvents]="'none'"
+            [style.left.px]="dragPreviewX()"
+            [style.top.px]="dragPreviewY()"
+            [style.transform]="'translate(-50%, -50%) scale(0.7)'"
+            [style.opacity]="'0.9'"
+            [style.zIndex]="'9999'"
+            class="transition-all"
+            style="box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); border-radius: 12px;">
+            <div style="width: 80px; height: 100px; overflow: hidden; border-radius: 12px;">
+              <app-tool-button [config]="dragPreviewButton()!" [hasProAccess]="auth.hasProAccess()"></app-tool-button>
+            </div>
+          </div>
         }
       </div>
     </section>
