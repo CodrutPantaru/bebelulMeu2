@@ -1870,14 +1870,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   navigateToDiversificare() {
-    if (!this.auth.user()) {
-      this.router.navigate(['/login']);
-      return;
-    }
-    if (!this.auth.hasProAccess()) {
-      this.router.navigate(['/upgrade'], { queryParams: { from: '/diversificare' } });
-      return;
-    }
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
@@ -1885,14 +1877,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   navigateToTeething() {
-    if (!this.auth.user()) {
-      this.router.navigate(['/login']);
-      return;
-    }
-    if (!this.auth.hasProAccess()) {
-      this.router.navigate(['/upgrade'], { queryParams: { from: '/teething' } });
-      return;
-    }
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
@@ -1900,14 +1884,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   navigateToFeeding() {
-    if (!this.auth.user()) {
-      this.router.navigate(['/login']);
-      return;
-    }
-    if (!this.auth.hasProAccess()) {
-      this.router.navigate(['/upgrade'], { queryParams: { from: '/feeding' } });
-      return;
-    }
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
@@ -1955,14 +1931,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   navigateToDevelopment() {
-    if (!this.auth.user()) {
-      this.router.navigate(['/login']);
-      return;
-    }
-    if (!this.auth.hasProAccess()) {
-      this.router.navigate(['/upgrade'], { queryParams: { from: '/development' } });
-      return;
-    }
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
@@ -1970,14 +1938,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   navigateToExport() {
-    if (!this.auth.user()) {
-      this.router.navigate(['/login']);
-      return;
-    }
-    if (!this.auth.hasProAccess()) {
-      this.router.navigate(['/upgrade'], { queryParams: { from: '/export-pdf' } });
-      return;
-    }
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
@@ -1985,14 +1945,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   navigateToMonthlyReports() {
-    if (!this.auth.user()) {
-      this.router.navigate(['/login']);
-      return;
-    }
-    if (!this.auth.hasProAccess()) {
-      this.router.navigate(['/upgrade'], { queryParams: { from: '/monthly-reports' } });
-      return;
-    }
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
     this.storage.setActiveChild(childId);
