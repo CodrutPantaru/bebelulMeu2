@@ -168,10 +168,13 @@ export class AppComponent implements OnInit, OnDestroy {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event) => {
         // Scroll to top on main content element
-        const mainContent = document.querySelector('app-root > main > div');
-        if (mainContent) {
-          mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+        if (event.urlAfterRedirects !== '/') {
+          const mainContent = document.querySelector('app-root > main > div');
+          if (mainContent) {
+            mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         }
+
         
         // Update current route and determine header/footer visibility
         const nav = event as NavigationEnd;
