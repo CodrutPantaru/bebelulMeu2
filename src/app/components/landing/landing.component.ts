@@ -28,16 +28,18 @@ import { TimerNotificationService } from "../../services/timer-notification.serv
 import { buildAffiliateLink } from "../../config/affiliate.config";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
 import { ToolButtonComponent, ToolButtonConfig } from "../shared/tool-button/tool-button.component";
+import { AdPlaceholderComponent } from "../shared/ad-placeholder/ad-placeholder.component";
 import { filter, Subject, takeUntil } from "rxjs";
 import { SelectOnFocusDirective } from "../../directives/select-on-focus.directive";
 import { NumberInputDirective } from "../../directives/number-input.directive";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 import { I18nService } from "../../services/i18n.service";
+import { PlatformConfigService } from "../../services/platform-config.service";
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, ToolButtonComponent, SelectOnFocusDirective, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, ToolButtonComponent, AdPlaceholderComponent, SelectOnFocusDirective, TranslatePipe],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css'],
   animations: [
@@ -78,6 +80,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   private document = inject(DOCUMENT);
   auth = inject(AuthService);
   modal = inject(ModalService);
+  platformConfig = inject(PlatformConfigService);
   private sanitizer = inject(DomSanitizer);
   Math = Math;
 

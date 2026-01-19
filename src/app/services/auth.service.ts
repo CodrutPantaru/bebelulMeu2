@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { SupabaseService } from './supabase.service';
 import { StorageService } from './storage.service';
+import { PlatformConfigService } from './platform-config.service';
 import { Session } from '@supabase/supabase-js';
 
 @Injectable({ providedIn: 'root' })
@@ -11,6 +12,7 @@ export class AuthService implements OnDestroy {
   private router = inject(Router);
   private storage = inject(StorageService);
   private translate = inject(TranslateService);
+  private platformConfig = inject(PlatformConfigService);
   private visibilityChangeListener: (() => void) | null = null;
 
   session = signal<Session | null>(null);
@@ -81,6 +83,11 @@ export class AuthService implements OnDestroy {
   });
 
   hasProAccess = computed(() => {
+    // On ad-supported platform (miobebe.com), all features are free
+    if (!this.platformConfig.hasUpgradeFeatures) {
+      return true;
+    }
+    // On premium platform (bebelulmeu.ro), require PRO or active trial
     return this.isPro() || this.isTrialActive();
   });
 

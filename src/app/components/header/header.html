@@ -86,7 +86,7 @@
                 </div>
                 <div class="flex-1 min-w-0">
                   <div [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="text-sm font-bold truncate">{{ auth.user()?.email || ('common.visitor' | translate) }}</div>
-                  <div class="flex items-center gap-2 mt-0.5">
+                  <div *ngIf="platformConfig.hasUpgradeFeatures" class="flex items-center gap-2 mt-0.5">
                     <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wide" 
                           [class]="auth.isPro() ? 'bg-emerald-100 text-emerald-700' : auth.isTrialActive() ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-600'">
                       {{ auth.isPro() ? ('header.badgePro' | translate) : auth.isTrialActive() ? ('header.badgeTrial' | translate) : ('header.badgeFree' | translate) }}
@@ -101,8 +101,8 @@
 
             <!-- Menu Items -->
             <div class="py-1.5">
-              <!-- Upgrade CTA -->
-              <ng-container *ngIf="!auth.isPro() && auth.user()">
+              <!-- Upgrade CTA - only on premium platform -->
+              <ng-container *ngIf="platformConfig.hasUpgradeFeatures && !auth.isPro() && auth.user()">
                 <a routerLink="/upgrade" (click)="closeMenu()" 
                    class="mx-2 mb-1.5 flex items-center gap-2.5 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all hover:scale-[1.02] active:scale-95">
                   <span class="text-base">⭐</span>
@@ -110,8 +110,8 @@
                 </a>
               </ng-container>
 
-              <!-- Manage Subscription - disponibil doar pentru Pro cu subscripție (nu free, trial sau lifetime) -->
-              <ng-container *ngIf="auth.user() && auth.isPro() && auth.planStatus() !== 'lifetime'">
+              <!-- Manage Subscription - only on premium platform, only for Pro with active subscription -->
+              <ng-container *ngIf="platformConfig.hasUpgradeFeatures && auth.user() && auth.isPro() && auth.planStatus() !== 'lifetime'">
                 <button (click)="openPortal()" 
                         [ngClass]="isDarkMode ? 'hover:bg-slate-700/30 text-slate-300' : 'hover:bg-slate-50 text-slate-700'" class="w-full px-4 py-2 text-left transition-colors flex items-center gap-2.5 text-sm font-semibold">
                   <span class="text-base">💳</span>
@@ -121,14 +121,16 @@
 
               <div [ngClass]="isDarkMode ? 'bg-slate-700/50' : 'bg-slate-100'" class="h-px my-1.5"></div>
 
-              <!-- Account -->
-              <a routerLink="/settings" (click)="closeMenu()" 
-                 [ngClass]="isDarkMode ? 'hover:bg-slate-700/30 text-slate-300' : 'hover:bg-slate-50 text-slate-700'" class="block px-4 py-2 transition-colors">
-                <div class="flex items-center gap-2.5 text-sm font-semibold">
-                  <span class="text-base">👤</span>
-                  <span>{{ 'header.myAccount' | translate }}</span>
-                </div>
-              </a>
+              <!-- Account - only show on premium platform with authenticated user -->
+              <ng-container *ngIf="platformConfig.hasAuthFeatures && auth.user()">
+                <a routerLink="/settings" (click)="closeMenu()" 
+                   [ngClass]="isDarkMode ? 'hover:bg-slate-700/30 text-slate-300' : 'hover:bg-slate-50 text-slate-700'" class="block px-4 py-2 transition-colors">
+                  <div class="flex items-center gap-2.5 text-sm font-semibold">
+                    <span class="text-base">👤</span>
+                    <span>{{ 'header.myAccount' | translate }}</span>
+                  </div>
+                </a>
+              </ng-container>
 
               <!-- Config -->
               <a routerLink="/config" (click)="closeMenu()" 
@@ -216,6 +218,9 @@
               }
 
               <div [ngClass]="isDarkMode ? 'bg-slate-700/50' : 'bg-slate-100'" class="h-px my-1.5"></div>
+              
+              <!-- Login/Logout - only on premium platform -->
+              <ng-container *ngIf="platformConfig.hasAuthFeatures">
               <ng-container *ngIf="auth.user(); else loginBtn">
                 @if (!isLoggingOut()) {
                   <button (click)="logout()" 
@@ -237,6 +242,7 @@
                   <span>{{ 'auth.login' | translate }}</span>
                 </a>
               </ng-template>
+              </ng-container>
             </div>
           </div>
         }

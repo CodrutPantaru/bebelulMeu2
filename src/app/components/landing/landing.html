@@ -812,8 +812,8 @@
       </a>
     </section>
 
-    <!-- Premium Upsell - Subtle style -->
-    <section *ngIf="auth.user() && !auth.hasProAccess()" class="premium-card-subtle" style="margin-bottom: 16px;">
+    <!-- Premium Upsell - Subtle style - only on premium platform -->
+    <section *ngIf="platformConfig.hasUpgradeFeatures && auth.user() && !auth.hasProAccess()" class="premium-card-subtle" style="margin-bottom: 16px;">
       <div class="premium-main-subtle">
         <div class="premium-pill-subtle">{{ 'landing.premiumTrialPill' | translate }}</div>
         <h3 class="premium-title-subtle">{{ 'landing.unlockAdvancedFeatures' | translate }}</h3>
@@ -825,6 +825,15 @@
         </div>
       </div>
     </section>
+
+    <!-- Ad Placeholder - only on ad-supported platform -->
+    <app-ad-placeholder 
+      *ngIf="platformConfig.hasAds"
+      label="Sponsored"
+      width="320"
+      height="100"
+      [isDark]="isDarkMode">
+    </app-ad-placeholder>
 
     <!-- Drawer Actions (Below Quick Actions) -->
     <section *ngIf="selectedChild()" class="mb-12">
