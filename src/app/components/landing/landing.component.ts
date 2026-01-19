@@ -26,6 +26,7 @@ import { DemoDataService } from "../../services/demo-data.service";
 import { PushNotificationService } from "../../services/push-notification.service";
 import { TimerNotificationService } from "../../services/timer-notification.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
+import { AffiliateService } from "../../services/affiliate.service";
 import { ModalLayoutComponent } from "../shared/modal-layout/modal-layout.component";
 import { ToolButtonComponent, ToolButtonConfig } from "../shared/tool-button/tool-button.component";
 import { AdPlaceholderComponent } from "../shared/ad-placeholder/ad-placeholder.component";
@@ -74,6 +75,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   auth = inject(AuthService);
   modal = inject(ModalService);
   platformConfig = inject(PlatformConfigService);
+  affiliateService = inject(AffiliateService);
   private sanitizer = inject(DomSanitizer);
   Math = Math;
 
@@ -90,8 +92,8 @@ export class LandingComponent implements OnInit, OnDestroy {
   babyName = '';
   birthDate = new Date().toISOString().split('T')[0];
   babySex: 'male' | 'female' = 'male';
-  babyCountry: 'ro' | 'en' | 'it' = 'ro';
-  editChildCountry: 'ro' | 'en' | 'it' = 'ro';
+  babyCountry: 'ro' | 'en' | 'it' | 'fr' | 'es' | 'de' | 'nl' | 'pl' | 'pt' = 'ro';
+  editChildCountry: 'ro' | 'en' | 'it' | 'fr' | 'es' | 'de' | 'nl' | 'pl' | 'pt' = 'ro';
   showChildDrawer = signal(false);
   selectedChildId = signal<string | null>(null);
   
@@ -1507,11 +1509,10 @@ export class LandingComponent implements OnInit, OnDestroy {
       }
     }
     
-    const query = `scutece ${brandLabel} ${numericSize}`.trim();
-    const encodedQuery = encodeURIComponent(query);
-    const emagTarget = `https://www.emag.ro/search/${encodedQuery}`;
-    const redirectBase = 'https://l.profitshare.ro/l/15240075';
-    return `${redirectBase}?redirect=${encodeURIComponent(emagTarget)}`;
+    const baseTerm = this.platformConfig.hasAds ? 'diapers' : 'scutece';
+    const query = `${baseTerm} ${brandLabel} ${numericSize}`.trim();
+    const locale = this.affiliateService.getAffiliateLocale();
+    return buildAffiliateLink(query, this.platformConfig.hasAds, locale);
   }
 
   isChildSelected(childId: string): boolean {

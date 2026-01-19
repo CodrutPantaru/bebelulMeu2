@@ -20,6 +20,17 @@
     "error": "Eroare",
     "success": "Succes",
     "language": "Limba",
+    "languageNames": {
+      "ro": "Română",
+      "en": "Engleză",
+      "it": "Italiană",
+      "de": "Germană",
+      "fr": "Franceză",
+      "pt": "Portugheză",
+      "es": "Spaniolă",
+      "nl": "Neerlandeză",
+      "pl": "Poloneză"
+    },
     "selectedPlan": "Plan selectat",
     "termsAndConditions": "Termeni și Condiții",
     "privacyPolicy": "Politică de Confidențialitate",
@@ -216,6 +227,7 @@
     "form": {
       "size": "Mărime",
       "brand": "Brand",
+      "brandPlaceholder": "Ex: Huggies, Bella Baby",
       "stockCount": "Număr de scutece",
       "stockPlaceholder": "Ex: 120",
       "avgDailyUsage": "Media zilnică (scutece/zi)",
@@ -749,7 +761,7 @@
       "trend": "Trend",
       "avgPerNight": "Avg",
       "perNight": "noapte",
-      "naps": "Puiu",
+      "naps": "Reprize zi",
       "avgNapDuration": "Avg",
       "nightRange": "Range nopți",
       "shortest": "Cel mai scurt",
@@ -758,15 +770,15 @@
       "perDay": "zi",
       "totalVolume": "Total volum",
       "perSession": "sesiune",
-      "measurementsWho": "Măsurători & WHO Percentile",
+      "measurementsWho": "Măsurători & Percentile OMS",
       "measurement": "Măsurare",
       "value": "Valoare",
-      "whoPercentile": "WHO Percentil",
+      "whoPercentile": "Percentilă OMS",
       "weight": "Greutate",
       "height": "Înălțime",
       "headCircumference": "Circumferință cap",
       "total": "Total",
-      "wet": "Umedate",
+      "wet": "Umede",
       "dirty": "Murdare",
       "cost": "Cost"
     }
@@ -937,6 +949,29 @@
       "existing": "Afecțiuni existente:",
       "newCondition": "Afecțiune nouă"
     }
+  },
+  "adWelcome": {
+    "title": "Bun venit în Mio Bebe",
+    "thanks": "Am înțeles",
+    "welcome": "Ești în varianta gratuită cu reclame. Poți folosi funcțiile de bază fără cont.",
+    "feature1": {
+      "title": "Fără cont",
+      "description": "Începi imediat; datele rămân pe dispozitiv."
+    },
+    "feature2": {
+      "title": "Funcții esențiale",
+      "description": "Somn, scutece, mese, temperatură și altele."
+    },
+    "feature3": {
+      "title": "Upgrade când vrei",
+      "description": "Creezi cont mai târziu pentru sincronizare și PRO."
+    },
+    "footer": "Reclamele mențin Mio Bebe gratuit. Mulțumim pentru susținere!",
+    "marketplaceTitle": "🛍️ Alege piața ta",
+    "marketplaceDescription": "Colaborăm cu Amazon și eMAG pentru a te ajuta să găsești produse pentru bebelușul tău. Alegerea ta ne ajută să câștigăm un mic comision, fără costuri suplimentare pentru tine.",
+    "marketplaceChangeHint": "Poți schimba asta mai târziu în Setări.",
+    "languageTitle": "🌐 Alege limba ta",
+    "languageDescription": "Selectează limba preferată. Poți schimba asta oricând în Setări."
   },
   "sleeping": {
     "title": "Somn",
@@ -1281,7 +1316,13 @@
   "countries": {
     "ro": "România",
     "en": "Regatul Unit",
-    "it": "Italia"
+    "it": "Italia",
+    "de": "Germania",
+    "fr": "Franța",
+    "pt": "Portugalia",
+    "es": "Spania",
+    "nl": "Țările de Jos",
+    "pl": "Polonia"
   },
   "toasts": {
     "success": {
@@ -2152,6 +2193,12 @@
   "languages": {
     "ro": "Română",
     "en": "English",
-    "it": "Italiano"
+    "it": "Italiano",
+    "fr": "Français",
+    "es": "Español",
+    "de": "Deutsch",
+    "nl": "Nederlands",
+    "pl": "Polski",
+    "pt": "Português"
   }
 }

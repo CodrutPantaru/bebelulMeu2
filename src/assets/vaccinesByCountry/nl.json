@@ -1,0 +1,15 @@
+[
+  {"id":"v1","name":"DKTP-Hib-HepB (hexavalent)","ageInMonths":3,"diseases":"Diphtheria, Tetanus, Pertussis, Polio, Hib, HepB","administration":"IM","sideEffects":["fever","soreness","irritability"],"location":"GP","painLevel":5},
+  {"id":"v2","name":"DKTP-Hib-HepB (hexavalent)","ageInMonths":5,"diseases":"Diphtheria, Tetanus, Pertussis, Polio, Hib, HepB","administration":"IM","sideEffects":["fever","soreness","irritability"],"location":"GP","painLevel":5},
+  {"id":"v3","name":"DKTP-Hib-HepB (hexavalent)","ageInMonths":11,"diseases":"Diphtheria, Tetanus, Pertussis, Polio, Hib, HepB","administration":"IM","sideEffects":["fever","soreness","irritability"],"location":"GP","painLevel":5},
+
+  {"id":"v4","name":"Pneumococcal (PCV)","ageInMonths":3,"diseases":"Pneumococcal disease","administration":"IM","sideEffects":["fever","swelling","irritability"],"location":"GP","painLevel":5},
+  {"id":"v5","name":"Pneumococcal (PCV)","ageInMonths":5,"diseases":"Pneumococcal disease","administration":"IM","sideEffects":["fever","swelling","irritability"],"location":"GP","painLevel":5},
+  {"id":"v6","name":"Pneumococcal (PCV)","ageInMonths":11,"diseases":"Pneumococcal disease","administration":"IM","sideEffects":["fever","swelling","irritability"],"location":"GP","painLevel":5},
+
+  {"id":"v7","name":"Rotavirus (Rotarix)","ageInMonths":2,"diseases":"Rotavirus gastroenteritis","administration":"Oral","sideEffects":["mild GI upset","irritability"],"location":"GP","painLevel":1},
+  {"id":"v8","name":"Rotavirus (Rotarix)","ageInMonths":3,"diseases":"Rotavirus gastroenteritis","administration":"Oral","sideEffects":["mild GI upset","irritability"],"location":"GP","painLevel":1},
+
+  {"id":"v9","name":"MMR","ageInMonths":14,"diseases":"Measles, Mumps, Rubella","administration":"Subcut","sideEffects":["fever","rash","soreness"],"location":"GP","painLevel":4},
+  {"id":"v10","name":"MenACWY","ageInMonths":14,"diseases":"Meningococcal A, C, W, Y","administration":"IM","sideEffects":["fever","soreness"],"location":"GP","painLevel":5}
+]

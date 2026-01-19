@@ -1095,6 +1095,36 @@
                            (babyCountry === 'it' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
             🇮🇹 IT
           </button>
+          <button type="button" (click)="babyCountry = 'fr'"
+            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
+                           (babyCountry === 'fr' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇫🇷 FR
+          </button>
+          <button type="button" (click)="babyCountry = 'es'"
+            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
+                           (babyCountry === 'es' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇪🇸 ES
+          </button>
+          <button type="button" (click)="babyCountry = 'de'"
+            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
+                           (babyCountry === 'de' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇩🇪 DE
+          </button>
+          <button type="button" (click)="babyCountry = 'nl'"
+            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
+                           (babyCountry === 'nl' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇳🇱 NL
+          </button>
+          <button type="button" (click)="babyCountry = 'pl'"
+            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
+                           (babyCountry === 'pl' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇵🇱 PL
+          </button>
+          <button type="button" (click)="babyCountry = 'pt'"
+            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
+                           (babyCountry === 'pt' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇵🇹 PT
+          </button>
         </div>
       </div>
     </div>
@@ -1350,6 +1380,36 @@
             [class]="'py-3 rounded-lg font-bold text-sm transition-all border-2 ' + 
                            (editChildCountry === 'it' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
             🇮🇹 IT
+          </button>
+          <button type="button" (click)="editChildCountry = 'fr'"
+            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
+                           (editChildCountry === 'fr' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇫🇷 FR
+          </button>
+          <button type="button" (click)="editChildCountry = 'es'"
+            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
+                           (editChildCountry === 'es' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇪🇸 ES
+          </button>
+          <button type="button" (click)="editChildCountry = 'de'"
+            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
+                           (editChildCountry === 'de' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇩🇪 DE
+          </button>
+          <button type="button" (click)="editChildCountry = 'nl'"
+            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
+                           (editChildCountry === 'nl' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇳🇱 NL
+          </button>
+          <button type="button" (click)="editChildCountry = 'pl'"
+            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
+                           (editChildCountry === 'pl' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇵🇱 PL
+          </button>
+          <button type="button" (click)="editChildCountry = 'pt'"
+            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
+                           (editChildCountry === 'pt' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
+            🇵🇹 PT
           </button>
         </div>
       </div>

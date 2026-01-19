@@ -97,12 +97,13 @@ export class DiaperService {
   }
 
   // Add new diaper record
-  addDiaper(childId: string, size: DiaperSize, brand: DiaperBrand, stockCount: number, avgDailyUsage: number, notes?: string) {
+  addDiaper(childId: string, size: DiaperSize, brand: DiaperBrand, stockCount: number, avgDailyUsage: number, notes?: string, customBrand?: string) {
     const newDiaper: Diaper = {
       id: `diaper-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       childId,
       size,
       brand,
+      customBrand,
       stockCount,
       initialStock: stockCount,
       avgDailyUsage,

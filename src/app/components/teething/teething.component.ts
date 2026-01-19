@@ -5,6 +5,8 @@ import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
 import { TeethingService } from '../../services/teething.service';
+import { PlatformConfigService } from '../../services/platform-config.service';
+import { AffiliateService } from '../../services/affiliate.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { PRIMARY_TEETH, Tooth, ChildTooth } from '../../models/tooth.model';
@@ -22,7 +24,9 @@ export class TeethingComponent implements OnInit {
   private storage = inject(StorageService);
   private teethingService = inject(TeethingService);
   private router = inject(Router);
-    private translate = inject(TranslateService);
+  private translate = inject(TranslateService);
+  private platformConfig = inject(PlatformConfigService);
+  private affiliateService = inject(AffiliateService);
   private readonly calendarStateKey = 'teething_calendar_collapsed';
   private readonly lastToothKey = 'teething_last_tooth';
 
@@ -101,10 +105,11 @@ export class TeethingComponent implements OnInit {
       }
     ];
 
+    const locale = this.affiliateService.getAffiliateLocale();
     return queries.map(item => ({
       title: item.title,
       subtitle: item.desc,
-      link: buildAffiliateLink(item.q),
+      link: buildAffiliateLink(item.q, this.platformConfig.hasAds, locale),
       icon: item.icon
     }));
   });

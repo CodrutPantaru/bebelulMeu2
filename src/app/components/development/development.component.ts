@@ -7,6 +7,8 @@ import { StorageService } from '../../services/storage.service';
 import { DevelopmentService } from '../../services/development.service';
 import { DevelopmentTranslationService } from '../../services/development-translation.service';
 import { ModalService } from '../../services/modal.service';
+import { PlatformConfigService } from '../../services/platform-config.service';
+import { AffiliateService } from '../../services/affiliate.service';
 import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
@@ -43,6 +45,8 @@ export class DevelopmentComponent implements OnInit {
   private devTranslation = inject(DevelopmentTranslationService);
   private router = inject(Router);
   private translate = inject(TranslateService);
+  private platformConfig = inject(PlatformConfigService);
+  private affiliateService = inject(AffiliateService);
   modal = inject(ModalService);
 
   get isDarkMode(): boolean {
@@ -215,7 +219,8 @@ export class DevelopmentComponent implements OnInit {
   }
 
   getAffiliateLink(searchQuery: string): string {
-    return buildAffiliateLink(searchQuery);
+    const locale = this.affiliateService.getAffiliateLocale();
+    return buildAffiliateLink(searchQuery, this.platformConfig.hasAds, locale);
   }
 }
 

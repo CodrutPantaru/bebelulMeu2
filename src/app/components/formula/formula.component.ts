@@ -7,6 +7,8 @@ import { FormulaService } from '../../services/formula.service';
 import { FeedingService } from '../../services/feeding.service';
 import { ModalService } from '../../services/modal.service';
 import { StorageService } from '../../services/storage.service';
+import { PlatformConfigService } from '../../services/platform-config.service';
+import { AffiliateService } from '../../services/affiliate.service';
 import { Child } from '../../models/child.model';
 import { FormulaStock } from '../../models/formula.model';
 import { Header } from '../header/header';
@@ -29,6 +31,8 @@ export class FormulaComponent implements OnInit {
   private feedingService = inject(FeedingService);
   private storageService = inject(StorageService);
   private translate = inject(TranslateService);
+  private platformConfig = inject(PlatformConfigService);
+  private affiliateService = inject(AffiliateService);
   modal = inject(ModalService);
   private document = inject(DOCUMENT);
   protected readonly Infinity = Infinity;
@@ -224,8 +228,8 @@ export class FormulaComponent implements OnInit {
     };
 
     if (this.editingId()) {
-      const { brand, doseMl, stockCount, avgDailyUsage, notes, lastRestockDate, numberOfPackages } = payload;
-      this.formulaService.updateFormula(this.editingId()!, { brand, doseMl, stockCount, avgDailyUsage, notes, lastRestockDate, numberOfPackages });
+      const { brand, variant, doseMl, stockCount, avgDailyUsage, notes, lastRestockDate, numberOfPackages } = payload;
+      this.formulaService.updateFormula(this.editingId()!, { brand, variant, doseMl, stockCount, avgDailyUsage, notes, lastRestockDate, numberOfPackages });
     } else {
       this.formulaService.addFormula(payload);
     }
@@ -313,8 +317,10 @@ export class FormulaComponent implements OnInit {
 
   getAffiliateLink(item: FormulaStock) {
     const brand = item.brand || this.translate.instant('formula.searchBrandFallback');
-    const query = this.translate.instant('formula.searchQuery', { brand });
-    return buildAffiliateLink(query);
+    const variant = item.variant || '1';
+    const query = this.translate.instant('formula.searchQuery', { brand }) + ' stage ' + variant;
+    const locale = this.affiliateService.getAffiliateLocale();
+    return buildAffiliateLink(query, this.platformConfig.hasAds, locale);
   }
 
   addPackage(id: string) {

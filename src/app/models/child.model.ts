@@ -3,7 +3,7 @@ export interface Child {
   name: string;
   birthDate: string;
   sex: 'male' | 'female';
-  country?: 'ro' | 'en' | 'it';
+  country?: 'ro' | 'en' | 'it' | 'fr' | 'es' | 'de' | 'nl' | 'pl' | 'pt';
   createdAt: string;
   lastModified: string;
 }

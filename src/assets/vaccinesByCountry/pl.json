@@ -1,0 +1,21 @@
+[
+  {"id":"v1","name":"BCG","ageInMonths":0,"diseases":"Tuberculosis","administration":"Intradermal","sideEffects":["scar","local swelling"],"location":"Hospital/GP","painLevel":6},
+
+  {"id":"v2","name":"HepB (monovalent)","ageInMonths":0,"diseases":"Hepatitis B","administration":"IM","sideEffects":["soreness","low fever"],"location":"Hospital/GP","painLevel":5},
+  {"id":"v3","name":"HepB (monovalent)","ageInMonths":2,"diseases":"Hepatitis B","administration":"IM","sideEffects":["soreness","low fever"],"location":"GP","painLevel":5},
+  {"id":"v4","name":"HepB (monovalent)","ageInMonths":6,"diseases":"Hepatitis B","administration":"IM","sideEffects":["soreness","low fever"],"location":"GP","painLevel":5},
+
+  {"id":"v5","name":"DTaP/IPV/Hib","ageInMonths":2,"diseases":"Diphtheria, Tetanus, Pertussis, Polio, Hib","administration":"IM","sideEffects":["fever","soreness","irritability"],"location":"GP","painLevel":5},
+  {"id":"v6","name":"DTaP/IPV/Hib","ageInMonths":3,"diseases":"Diphtheria, Tetanus, Pertussis, Polio, Hib","administration":"IM","sideEffects":["fever","soreness","irritability"],"location":"GP","painLevel":5},
+  {"id":"v7","name":"DTaP/IPV/Hib","ageInMonths":5,"diseases":"Diphtheria, Tetanus, Pertussis, Polio, Hib","administration":"IM","sideEffects":["fever","soreness","irritability"],"location":"GP","painLevel":5},
+  {"id":"v8","name":"DTaP/Hib booster","ageInMonths":16,"diseases":"Diphtheria, Tetanus, Pertussis, Hib","administration":"IM","sideEffects":["fever","soreness","irritability"],"location":"GP","painLevel":5},
+
+  {"id":"v9","name":"Pneumococcal (PCV)","ageInMonths":2,"diseases":"Pneumococcal disease","administration":"IM","sideEffects":["fever","swelling","irritability"],"location":"GP","painLevel":5},
+  {"id":"v10","name":"Pneumococcal (PCV)","ageInMonths":4,"diseases":"Pneumococcal disease","administration":"IM","sideEffects":["fever","swelling","irritability"],"location":"GP","painLevel":5},
+  {"id":"v11","name":"Pneumococcal (PCV)","ageInMonths":12,"diseases":"Pneumococcal disease","administration":"IM","sideEffects":["fever","swelling","irritability"],"location":"GP","painLevel":5},
+
+  {"id":"v12","name":"Rotavirus (Rotarix)","ageInMonths":2,"diseases":"Rotavirus gastroenteritis","administration":"Oral","sideEffects":["mild GI upset","irritability"],"location":"GP","painLevel":1},
+  {"id":"v13","name":"Rotavirus (Rotarix)","ageInMonths":4,"diseases":"Rotavirus gastroenteritis","administration":"Oral","sideEffects":["mild GI upset","irritability"],"location":"GP","painLevel":1},
+
+  {"id":"v14","name":"MMR","ageInMonths":13,"diseases":"Measles, Mumps, Rubella","administration":"Subcut","sideEffects":["fever","rash","soreness"],"location":"GP","painLevel":4}
+]

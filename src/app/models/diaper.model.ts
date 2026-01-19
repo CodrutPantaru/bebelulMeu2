@@ -7,6 +7,7 @@ export interface Diaper {
   childId: string;
   size: DiaperSize;
   brand: DiaperBrand;
+  customBrand?: string; // for 'other' brand type
   stockCount: number; // numărul de scutece rămase
   initialStock?: number; // stocul inițial de la ultima restocare (pentru calcul consum real)
   avgDailyUsage: number; // media de scutece pe zi (ex: 8, 6, 4)

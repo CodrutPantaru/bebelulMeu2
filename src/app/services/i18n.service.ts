@@ -19,7 +19,7 @@ export class I18nService {
   })();
 
   currentLanguage = signal<string>(this.initialLanguage);
-  availableLanguages = ['ro', 'en', 'it'];
+  availableLanguages = ['ro', 'en', 'it', 'fr', 'es', 'de', 'nl', 'pl', 'pt'];
   private initialized = false;
   
   private readonly LANGUAGE_KEY = 'app-language';
@@ -94,12 +94,20 @@ export class I18nService {
     try {
       const manifestLink = document.getElementById('manifest-link') as HTMLLinkElement;
       if (manifestLink) {
-        manifestLink.href = `manifest-${language}.webmanifest`;
-        // Update page title
+        // Use specific manifest for known languages; fallback to generic
+        const knownManifests = new Set(['ro', 'en', 'it']);
+        manifestLink.href = knownManifests.has(language) ? `manifest-${language}.webmanifest` : 'manifest.webmanifest';
+        // Update page title (fallback to existing if not mapped)
         const titles: Record<string, string> = {
           ro: 'Mio Bebe - Monitorizare Dezvoltare Bebe',
           en: 'Mio Bebe - Baby Development Monitoring',
-          it: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino'
+          it: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino',
+          fr: 'Mio Bebe - Suivi du développement du bébé',
+          es: 'Mio Bebe - Seguimiento del desarrollo del bebé',
+          de: 'Mio Bebe - Überwachung der Kindesentwicklung',
+          nl: 'Mio Bebe - Ontwikkelingsmonitoring voor baby’s',
+          pl: 'Mio Bebe - Monitorowanie rozwoju dziecka',
+          pt: 'Mio Bebe - Monitorização do desenvolvimento do bebé'
         };
         if (titles[language]) {
           document.title = titles[language];
@@ -117,7 +125,17 @@ export class I18nService {
   }
 
   getLocale(): string {
-    const map: Record<string, string> = { ro: 'ro-RO', en: 'en-US', it: 'it-IT' };
+    const map: Record<string, string> = {
+      ro: 'ro-RO',
+      en: 'en-US',
+      it: 'it-IT',
+      fr: 'fr-FR',
+      es: 'es-ES',
+      de: 'de-DE',
+      nl: 'nl-NL',
+      pl: 'pl-PL',
+      pt: 'pt-PT'
+    };
     const lang = this.currentLanguage();
     return map[lang] || 'ro-RO';
   }

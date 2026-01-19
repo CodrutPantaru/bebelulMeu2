@@ -11,6 +11,7 @@ import { Header } from '../header/header';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { APP_VERSION } from '../../version';
 import { ModalService } from '../../services/modal.service';
+import { AffiliateService } from '../../services/affiliate.service';
 
 @Component({
   selector: 'app-settings',
@@ -28,6 +29,10 @@ export class SettingsComponent {
   modal = inject(ModalService);
   private translate = inject(TranslateService);
   private document = inject(DOCUMENT);
+  private affiliate = inject(AffiliateService);
+
+  affiliateOptions = this.affiliate.getAffiliateOptions();
+  selectedAffiliateLocale = signal(this.affiliate.getAffiliateLocale());
 
   user = this.auth.user;
   hasProAccess = this.auth.hasProAccess;
@@ -64,6 +69,11 @@ export class SettingsComponent {
 
   goToChangelog(): void {
     this.router.navigate(['/changelog']);
+  }
+
+  onAffiliateLocaleChange(locale: string) {
+    this.selectedAffiliateLocale.set(locale);
+    this.affiliate.setAffiliateLocale(locale);
   }
 
   openDeleteConfirm(): void {

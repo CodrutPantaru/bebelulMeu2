@@ -1,0 +1,14 @@
+[
+  {"id":"v1","name":"HepB (monovalent)","ageInMonths":0,"diseases":"Hepatitis B","administration":"IM","sideEffects":["soreness","low fever"],"location":"GP","painLevel":5},
+
+  {"id":"v2","name":"Hexavalent (DTaP/IPV/Hib/HepB)","ageInMonths":2,"diseases":"Diphtheria, Tetanus, Pertussis, Polio, Hib, HepB","administration":"IM","sideEffects":["fever","soreness","irritability"],"location":"GP","painLevel":5},
+  {"id":"v3","name":"Hexavalent (DTaP/IPV/Hib/HepB)","ageInMonths":4,"diseases":"Diphtheria, Tetanus, Pertussis, Polio, Hib, HepB","administration":"IM","sideEffects":["fever","soreness","irritability"],"location":"GP","painLevel":5},
+  {"id":"v4","name":"Hexavalent (DTaP/IPV/Hib/HepB)","ageInMonths":11,"diseases":"Diphtheria, Tetanus, Pertussis, Polio, Hib, HepB","administration":"IM","sideEffects":["fever","soreness","irritability"],"location":"GP","painLevel":5},
+
+  {"id":"v5","name":"Pneumococcal (PCV)","ageInMonths":2,"diseases":"Pneumococcal disease","administration":"IM","sideEffects":["fever","swelling","irritability"],"location":"GP","painLevel":5},
+  {"id":"v6","name":"Pneumococcal (PCV)","ageInMonths":4,"diseases":"Pneumococcal disease","administration":"IM","sideEffects":["fever","swelling","irritability"],"location":"GP","painLevel":5},
+  {"id":"v7","name":"Pneumococcal (PCV)","ageInMonths":11,"diseases":"Pneumococcal disease","administration":"IM","sideEffects":["fever","swelling","irritability"],"location":"GP","painLevel":5},
+
+  {"id":"v8","name":"MMR","ageInMonths":12,"diseases":"Measles, Mumps, Rubella","administration":"Subcut","sideEffects":["fever","rash","soreness"],"location":"GP","painLevel":4},
+  {"id":"v9","name":"Varicela","ageInMonths":15,"diseases":"Varicella (chickenpox)","administration":"Subcut","sideEffects":["fever","rash"],"location":"GP","painLevel":4}
+]

@@ -10,6 +10,8 @@ import { DiaperService } from '../../services/diaper.service';
 import { ToastService } from '../../services/toast.service';
 import { MeasurementService } from '../../services/measurement.service';
 import { ModalService } from '../../services/modal.service';
+import { PlatformConfigService } from '../../services/platform-config.service';
+import { AffiliateService } from '../../services/affiliate.service';
 import { Diaper, DiaperSize, DiaperBrand, DIAPER_SIZES, DIAPER_BRANDS, DiaperStatus } from '../../models/diaper.model';
 import { buildAffiliateLink } from '../../config/affiliate.config';
 import { Header } from '../header/header';
@@ -35,6 +37,8 @@ export class DiapersComponent implements OnInit {
   modal = inject(ModalService);
   private translate = inject(TranslateService);
   private document = inject(DOCUMENT);
+  private platformConfig = inject(PlatformConfigService);
+  private affiliateService = inject(AffiliateService);
   // expose service to template for direct actions like assignChildrenToDiaper
   diaperServiceRef = this.diaperService;
 
@@ -239,15 +243,18 @@ export class DiapersComponent implements OnInit {
   }
 
   getAffiliateLink(diaper: Diaper): string {
-    const brandLabel = this.getBrandLabel(diaper.brand);
+    const brandLabel = this.getBrandLabel(diaper.brand, diaper.customBrand);
     const numeric = this.getNumericSizeByBrand(this.getLatestWeightKg(), diaper.brand).number;
-    const query = `scutece ${brandLabel} ${numeric}`;
-    return buildAffiliateLink(query);
+    const baseTerm = this.platformConfig.hasAds ? 'diapers' : 'scutece';
+    const query = `${baseTerm} ${brandLabel} ${numeric}`;
+    const locale = this.affiliateService.getAffiliateLocale();
+    return buildAffiliateLink(query, this.platformConfig.hasAds, locale);
   }
 
   form = signal({
     size: 'medium' as DiaperSize,
     brand: 'pampers' as DiaperBrand,
+    otherBrand: '',
     stockCount: '',
     avgDailyUsage: '',
     price: '',
@@ -280,6 +287,7 @@ export class DiapersComponent implements OnInit {
       this.form.set({
         size: diaper.size as DiaperSize,
         brand: diaper.brand as DiaperBrand,
+        otherBrand: diaper.customBrand || '',
         stockCount: diaper.stockCount.toString(),
         avgDailyUsage: diaper.avgDailyUsage.toString(),
         price: diaper.price ? diaper.price.toString() : '',
@@ -298,6 +306,7 @@ export class DiapersComponent implements OnInit {
     this.form.set({
       size: rec.size,
       brand: 'pampers' as DiaperBrand,
+      otherBrand: '',
       stockCount: '',
       avgDailyUsage: rec.daily.toString(),
       price: '',
@@ -323,6 +332,7 @@ export class DiapersComponent implements OnInit {
       this.diaperService.updateDiaper(editId, {
         size: form.size,
         brand: form.brand,
+        customBrand: form.brand === 'other' ? form.otherBrand : undefined,
         stockCount,
         avgDailyUsage,
         price,
@@ -337,7 +347,8 @@ export class DiapersComponent implements OnInit {
         form.brand,
         stockCount,
         avgDailyUsage,
-        form.notes || undefined
+        form.notes || undefined,
+        form.brand === 'other' ? form.otherBrand : undefined
       );
       // Update with price if provided
       if (price !== undefined) {
@@ -416,7 +427,10 @@ export class DiapersComponent implements OnInit {
     return labelKey ? this.translate.instant(labelKey) : size;
   }
 
-  getBrandLabel(brand: string): string {
+  getBrandLabel(brand: string, customBrand?: string): string {
+    if (brand === 'other' && customBrand) {
+      return customBrand;
+    }
     const labelKey = DIAPER_BRANDS.find(b => b.value === brand)?.labelKey;
     return labelKey ? this.translate.instant(labelKey) : brand;
   }

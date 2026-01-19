@@ -303,7 +303,13 @@ export class Header {
     const map: Record<string, string> = {
       ro: '🇷🇴',
       en: '🇬🇧',
-      it: '🇮🇹'
+      it: '🇮🇹',
+      fr: '🇫🇷',
+      es: '🇪🇸',
+      de: '🇩🇪',
+      nl: '🇳🇱',
+      pl: '🇵🇱',
+      pt: '🇵🇹'
     };
     return map[lang] || '🌐';
   }
