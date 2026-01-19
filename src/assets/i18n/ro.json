@@ -247,6 +247,11 @@
       "critical": "⚠️ Urgent!",
       "low": "📉 Mic",
       "ok": "✓ OK"
+    },
+    "warning": {
+      "lowStock": "Stoc pe cale să se epuizeze!",
+      "message": "Mai ai doar {{days}} zile. Comandă din timp pentru a nu rămâne fără scutece.",
+      "orderNow": "Comandă din timp"
     }
   },
   "diaperHistory": {
@@ -2140,7 +2145,8 @@
     "monthlyReports": "Rapoarte lunare",
     "exportPdf": "Export PDF",
     "myAccount": "Profilul meu",
-    "settings": "Setări",
+    "accountSettings": "Setări cont",
+    "appConfig": "Configurare aplicație",
     "usefulNumbers": "Numere utile",
     "backupGoogleDrive": "Sincronizare Drive",
     "generateTestData": "Generează date demo",

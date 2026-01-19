@@ -1,0 +1,113 @@
+{
+  "categories": {
+    "motor-gross": {
+      "label": "Motoryka Duża",
+      "emoji": "🏃"
+    },
+    "motor-fine": {
+      "label": "Motoryka Mała",
+      "emoji": "✋"
+    },
+    "language": {
+      "label": "Język",
+      "emoji": "🗣️"
+    },
+    "social-cognitive": {
+      "label": "Społeczno-Poznawczy",
+      "emoji": "🧠"
+    }
+  },
+  "milestones": {},
+  "products": {
+    "activity_mat": {
+      "title": "Mata edukacyjna",
+      "subtitle": "Stymulacja wzrokowa i słuchowa",
+      "searchQuery": "mata edukacyjna dla niemowląt"
+    },
+    "texture_books": {
+      "title": "Książki dotykowe",
+      "subtitle": "Eksploracja dotykowa",
+      "searchQuery": "książki dotykowe dla niemowląt"
+    },
+    "rattle": {
+      "title": "Grzechotka kontrastowa",
+      "subtitle": "Wzrok i chwytanie",
+      "searchQuery": "grzechotka dla niemowląt"
+    },
+    "mobile": {
+      "title": "Karuzela muzyczna",
+      "subtitle": "Stymulacja słuchowa",
+      "searchQuery": "karuzela muzyczna dla niemowląt"
+    },
+    "grip_toys": {
+      "title": "Zabawki do chwytania",
+      "subtitle": "Motoryka mała",
+      "searchQuery": "zabawki do chwytania dla niemowląt"
+    },
+    "mirror": {
+      "title": "Bezpieczne lustro",
+      "subtitle": "Samopoznanie",
+      "searchQuery": "lustro dla niemowląt"
+    },
+    "soft_balls": {
+      "title": "Miękkie piłki",
+      "subtitle": "Motoryka duża",
+      "searchQuery": "miękkie piłki dla niemowląt"
+    },
+    "soft_blocks": {
+      "title": "Miękkie klocki",
+      "subtitle": "Budowanie i koordynacja",
+      "searchQuery": "miękkie klocki dla niemowląt"
+    },
+    "picture_books": {
+      "title": "Książki obrazkowe",
+      "subtitle": "Rozwój języka",
+      "searchQuery": "książki obrazkowe dla niemowląt"
+    },
+    "push_toy": {
+      "title": "Zabawka do pchania",
+      "subtitle": "Przyczyna i skutek",
+      "searchQuery": "zabawka do pchania dla niemowląt"
+    },
+    "pull_toys": {
+      "title": "Zabawki do ciągnięcia",
+      "subtitle": "Motoryka duża",
+      "searchQuery": "zabawki do ciągnięcia dla dzieci"
+    },
+    "board_books": {
+      "title": "Książki kartonowe",
+      "subtitle": "Trwałość i język",
+      "searchQuery": "książki kartonowe dla dzieci"
+    },
+    "puzzles": {
+      "title": "Duże puzzle",
+      "subtitle": "Rozwiązywanie problemów",
+      "searchQuery": "duże puzzle dla dzieci"
+    },
+    "songs": {
+      "title": "Piosenki i rymowanki",
+      "subtitle": "Język i rytm",
+      "searchQuery": "piosenki dla dzieci"
+    },
+    "tricycle": {
+      "title": "Mały rowerek trójkołowy",
+      "subtitle": "Motoryka i równowaga",
+      "searchQuery": "rowerek trójkołowy dla dzieci"
+    },
+    "story_books": {
+      "title": "Książki z opowiadaniami",
+      "subtitle": "Język i wyobraźnia",
+      "searchQuery": "książki z opowiadaniami dla dzieci"
+    },
+    "building_blocks": {
+      "title": "Klocki budowlane",
+      "subtitle": "Kreatywność i inżynieria",
+      "searchQuery": "klocki budowlane dla dzieci"
+    },
+    "musical_instruments": {
+      "title": "Instrumenty muzyczne",
+      "subtitle": "Kreatywność i rytm",
+      "searchQuery": "instrumenty muzyczne dla dzieci"
+    }
+  }
+}

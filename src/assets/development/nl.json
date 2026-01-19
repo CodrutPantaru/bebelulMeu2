@@ -1,0 +1,113 @@
+{
+  "categories": {
+    "motor-gross": {
+      "label": "Grove Motoriek",
+      "emoji": "🏃"
+    },
+    "motor-fine": {
+      "label": "Fijne Motoriek",
+      "emoji": "✋"
+    },
+    "language": {
+      "label": "Taal",
+      "emoji": "🗣️"
+    },
+    "social-cognitive": {
+      "label": "Sociaal-Cognitief",
+      "emoji": "🧠"
+    }
+  },
+  "milestones": {},
+  "products": {
+    "activity_mat": {
+      "title": "Activiteitenmat",
+      "subtitle": "Visuele en auditieve stimulatie",
+      "searchQuery": "baby activiteitenmat"
+    },
+    "texture_books": {
+      "title": "Voelboeken",
+      "subtitle": "Tactiele verkenning",
+      "searchQuery": "baby voelboeken"
+    },
+    "rattle": {
+      "title": "Contrast rammelaar",
+      "subtitle": "Zicht en grijpen",
+      "searchQuery": "baby rammelaar"
+    },
+    "mobile": {
+      "title": "Muziekmobiel",
+      "subtitle": "Auditieve stimulatie",
+      "searchQuery": "baby muziekmobiel"
+    },
+    "grip_toys": {
+      "title": "Grijpspeelgoed",
+      "subtitle": "Fijne motoriek",
+      "searchQuery": "baby grijpspeelgoed"
+    },
+    "mirror": {
+      "title": "Veilige spiegel",
+      "subtitle": "Zelfverkenning",
+      "searchQuery": "baby spiegel"
+    },
+    "soft_balls": {
+      "title": "Zachte ballen",
+      "subtitle": "Grove motoriek",
+      "searchQuery": "zachte baby ballen"
+    },
+    "soft_blocks": {
+      "title": "Zachte stapelblokken",
+      "subtitle": "Bouwen en coördinatie",
+      "searchQuery": "zachte baby blokken"
+    },
+    "picture_books": {
+      "title": "Prentenboeken",
+      "subtitle": "Taalontwikkeling",
+      "searchQuery": "baby prentenboeken"
+    },
+    "push_toy": {
+      "title": "Duwspeelgoed",
+      "subtitle": "Oorzaak en gevolg",
+      "searchQuery": "baby duwspeelgoed"
+    },
+    "pull_toys": {
+      "title": "Trekspeelgoed",
+      "subtitle": "Grove motoriek",
+      "searchQuery": "peuter trekspeelgoed"
+    },
+    "board_books": {
+      "title": "Kartonnen boeken",
+      "subtitle": "Duurzaamheid en taal",
+      "searchQuery": "peuter kartonnen boeken"
+    },
+    "puzzles": {
+      "title": "Grote puzzels",
+      "subtitle": "Probleemoplossing",
+      "searchQuery": "peuter grote puzzels"
+    },
+    "songs": {
+      "title": "Liedjes en rijmpjes",
+      "subtitle": "Taal en ritme",
+      "searchQuery": "kinderliedjes"
+    },
+    "tricycle": {
+      "title": "Kleine driewieler",
+      "subtitle": "Motoriek en balans",
+      "searchQuery": "peuter driewieler"
+    },
+    "story_books": {
+      "title": "Verhalenboeken",
+      "subtitle": "Taal en verbeelding",
+      "searchQuery": "kinderen verhalenboeken"
+    },
+    "building_blocks": {
+      "title": "Bouwblokken",
+      "subtitle": "Creativiteit en techniek",
+      "searchQuery": "kinderen bouwblokken"
+    },
+    "musical_instruments": {
+      "title": "Muziekinstrumenten",
+      "subtitle": "Creativiteit en ritme",
+      "searchQuery": "kinderen muziekinstrumenten"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "categories": {
+    "motor-gross": {
+      "label": "Motricité Globale",
+      "emoji": "🏃"
+    },
+    "motor-fine": {
+      "label": "Motricité Fine",
+      "emoji": "✋"
+    },
+    "language": {
+      "label": "Langage",
+      "emoji": "🗣️"
+    },
+    "social-cognitive": {
+      "label": "Social-Cognitif",
+      "emoji": "🧠"
+    }
+  },
+  "milestones": {},
+  "products": {
+    "activity_mat": {
+      "title": "Tapis d'activité",
+      "subtitle": "Stimulation visuelle et audio",
+      "searchQuery": "tapis d'éveil bébé"
+    },
+    "texture_books": {
+      "title": "Livres tactiles",
+      "subtitle": "Exploration tactile",
+      "searchQuery": "livres tactiles bébé"
+    },
+    "rattle": {
+      "title": "Hochet à contraste",
+      "subtitle": "Vision et préhension",
+      "searchQuery": "hochet bébé"
+    },
+    "mobile": {
+      "title": "Mobile musical",
+      "subtitle": "Stimulation audio",
+      "searchQuery": "mobile musical bébé"
+    },
+    "grip_toys": {
+      "title": "Jouets de préhension",
+      "subtitle": "Motricité fine",
+      "searchQuery": "jouets de préhension bébé"
+    },
+    "mirror": {
+      "title": "Miroir sécurisé",
+      "subtitle": "Auto-exploration",
+      "searchQuery": "miroir bébé"
+    },
+    "soft_balls": {
+      "title": "Balles douces",
+      "subtitle": "Motricité globale",
+      "searchQuery": "balles douces bébé"
+    },
+    "soft_blocks": {
+      "title": "Cubes empilables doux",
+      "subtitle": "Construction et coordination",
+      "searchQuery": "cubes doux bébé"
+    },
+    "picture_books": {
+      "title": "Livres d'images",
+      "subtitle": "Développement langage",
+      "searchQuery": "livres d'images bébé"
+    },
+    "push_toy": {
+      "title": "Jouet à pousser",
+      "subtitle": "Cause et effet",
+      "searchQuery": "jouet à pousser sons bébé"
+    },
+    "pull_toys": {
+      "title": "Jouets à tirer",
+      "subtitle": "Motricité globale",
+      "searchQuery": "jouets à tirer enfant"
+    },
+    "board_books": {
+      "title": "Livres cartonnés",
+      "subtitle": "Durabilité et langage",
+      "searchQuery": "livres cartonnés enfant"
+    },
+    "puzzles": {
+      "title": "Puzzles grandes pièces",
+      "subtitle": "Résolution de problèmes",
+      "searchQuery": "puzzles grands enfant"
+    },
+    "songs": {
+      "title": "Chansons et comptines",
+      "subtitle": "Langage et rythme",
+      "searchQuery": "comptines enfants"
+    },
+    "tricycle": {
+      "title": "Petit tricycle",
+      "subtitle": "Motricité et équilibre",
+      "searchQuery": "tricycle enfant"
+    },
+    "story_books": {
+      "title": "Livres d'histoires",
+      "subtitle": "Langage et imagination",
+      "searchQuery": "livres histoires enfants"
+    },
+    "building_blocks": {
+      "title": "Blocs de construction",
+      "subtitle": "Créativité et ingénierie",
+      "searchQuery": "blocs de construction enfants"
+    },
+    "musical_instruments": {
+      "title": "Instruments musicaux",
+      "subtitle": "Créativité et rythme",
+      "searchQuery": "instruments musicaux enfants"
+    }
+  }
+}

@@ -264,8 +264,7 @@ export class DiapersComponent implements OnInit {
   isFormValid = computed(() => {
     const f = this.form();
     const stock = parseFloat(f.stockCount);
-    const daily = parseFloat(f.avgDailyUsage);
-    return stock > 0 && !isNaN(stock) && daily > 0 && !isNaN(daily);
+    return stock > 0 && !isNaN(stock);
   });
 
   sortedDiapers = computed(() => {
@@ -289,7 +288,7 @@ export class DiapersComponent implements OnInit {
         brand: diaper.brand as DiaperBrand,
         otherBrand: diaper.customBrand || '',
         stockCount: diaper.stockCount.toString(),
-        avgDailyUsage: diaper.avgDailyUsage.toString(),
+        avgDailyUsage: diaper.avgDailyUsage.toString(), // Keep existing value when editing
         price: diaper.price ? diaper.price.toString() : '',
         notes: diaper.notes || ''
       });
@@ -308,7 +307,7 @@ export class DiapersComponent implements OnInit {
       brand: 'pampers' as DiaperBrand,
       otherBrand: '',
       stockCount: '',
-      avgDailyUsage: rec.daily.toString(),
+      avgDailyUsage: rec.daily.toString(), // Hidden from UI, auto-calculated based on age
       price: '',
       notes: ''
     });
@@ -321,7 +320,7 @@ export class DiapersComponent implements OnInit {
     const avgDailyUsage = parseFloat(form.avgDailyUsage);
     const price = form.price ? parseFloat(form.price) : undefined;
 
-    if (!form.stockCount || !form.avgDailyUsage || stockCount < 0 || avgDailyUsage <= 0) {
+    if (!form.stockCount || stockCount < 0) {
       this.modal.openError(this.translate.instant('modals.errors.title'), this.translate.instant('modals.errors.invalidValues'));
       return;
     }

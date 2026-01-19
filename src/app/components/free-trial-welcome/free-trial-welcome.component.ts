@@ -1,7 +1,7 @@
-import { Component, inject, OnInit, computed } from '@angular/core';
+import { Component, inject, OnInit, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ModalService } from '../../services/modal.service';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
@@ -12,7 +12,7 @@ import { I18nService } from '../../services/i18n.service';
 @Component({
   selector: 'app-free-trial-welcome',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, TranslateModule, ModalLayoutComponent],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule, TranslateModule, ModalLayoutComponent],
   template: `
     <app-modal-layout
       *ngIf="modal.modalState().freeTrialWelcome"
@@ -64,8 +64,7 @@ import { I18nService } from '../../services/i18n.service';
               {{ 'adWelcome.languageDescription' | translate }}
             </p>
           </div>
-          <select [(ngModel)]="currentLanguage"
-                  (ngModelChange)="onLanguageChange($event)"
+          <select [formControl]="languageControl"
                   class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400 hover:border-slate-300">
             <option *ngFor="let lang of availableLanguages" [value]="lang">
               {{ ('common.languageNames.' + lang) | translate }}
@@ -81,7 +80,7 @@ import { I18nService } from '../../services/i18n.service';
               {{ (welcomePrefix + '.marketplaceDescription') | translate }}
             </p>
           </div>
-          <select [(ngModel)]="selectedLocale"
+          <select [formControl]="localeControl"
                   class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400 hover:border-slate-300">
             <option *ngFor="let opt of affiliateOptions" [value]="opt.value">
               {{ opt.label }}
@@ -103,16 +102,62 @@ export class FreeTrialWelcomeComponent implements OnInit {
   modal = inject(ModalService);
   private platformConfig = inject(PlatformConfigService);
   private affiliateService = inject(AffiliateService);
-  private i18nService = inject(I18nService);
+  i18nService = inject(I18nService);
 
   isAdSupported = this.platformConfig.hasAds;
   welcomePrefix = this.isAdSupported ? 'adWelcome' : 'freeTrial';
   welcomeIcon = this.isAdSupported ? '🎁' : '💝';
   affiliateOptions = this.affiliateService.getAffiliateOptions();
-  selectedLocale = this.affiliateService.getAffiliateLocale();
   
-  currentLanguage = this.i18nService.currentLanguage;
   availableLanguages = this.i18nService.availableLanguages;
+
+  // Reactive form controls
+  languageControl = new FormControl(this.i18nService.getLanguage());
+  localeControl = new FormControl(this.affiliateService.getAffiliateLocale());
+
+  constructor() {
+    // Listen to language changes and auto-match marketplace ONLY in welcome modal
+    effect(() => {
+      const currentLang = this.i18nService.currentLanguage();
+      const isModalOpen = this.modal.modalState().freeTrialWelcome;
+      
+      if (this.languageControl.value !== currentLang) {
+        this.languageControl.setValue(currentLang, { emitEvent: false });
+      }
+      
+      // Auto-match marketplace to language ONLY when modal is open
+      if (this.isAdSupported && isModalOpen) {
+        const matchedLocale = this.getMatchingLocale(currentLang);
+        if (matchedLocale && this.localeControl.value !== matchedLocale) {
+          this.localeControl.setValue(matchedLocale, { emitEvent: false });
+        }
+      }
+    });
+
+    // Update language when control changes
+    this.languageControl.valueChanges.subscribe(lang => {
+      if (lang) {
+        this.i18nService.setLanguage(lang);
+      }
+    });
+  }
+
+  private getMatchingLocale(language: string): string | null {
+    // Map language codes to Amazon/eMAG locales
+    const languageToLocale: Record<string, string> = {
+      'ro': 'emag-ro',      // Romanian → eMAG Romania
+      'en': 'en-US',        // English → Amazon US
+      'it': 'it-IT',        // Italian → Amazon IT
+      'fr': 'fr-FR',        // French → Amazon FR
+      'es': 'es-ES',        // Spanish → Amazon ES
+      'de': 'de-DE',        // German → Amazon DE
+      'nl': 'en-GB',        // Dutch → Amazon UK (no NL Amazon)
+      'pl': 'de-DE',        // Polish → Amazon DE (no PL Amazon)
+      'pt': 'es-ES'         // Portuguese → Amazon ES (close proximity)
+    };
+    
+    return languageToLocale[language] || 'en-US';
+  }
 
   ngOnInit() {
     const storageKey = this.isAdSupported ? 'hasSeenAdWelcome' : 'hasSeenFreeTrialWelcome';
@@ -123,15 +168,11 @@ export class FreeTrialWelcomeComponent implements OnInit {
   }
 
   closeFreeTrialWelcome() {
-    if (this.isAdSupported && this.selectedLocale) {
-      this.affiliateService.setAffiliateLocale(this.selectedLocale);
+    if (this.isAdSupported && this.localeControl.value) {
+      this.affiliateService.setAffiliateLocale(this.localeControl.value);
     }
     const storageKey = this.isAdSupported ? 'hasSeenAdWelcome' : 'hasSeenFreeTrialWelcome';
     localStorage.setItem(storageKey, 'true');
     this.modal.closeFreeTrialWelcome();
-  }
-
-  onLanguageChange(language: string) {
-    this.i18nService.setLanguage(language);
   }
 }

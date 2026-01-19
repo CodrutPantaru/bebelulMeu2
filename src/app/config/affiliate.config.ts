@@ -52,37 +52,34 @@ function isPlatformRomania(): boolean {
   return hostname.includes('bebelulmeu.ro') || hostname === '127.0.0.1';
 }
 
-export function buildAffiliateLink(query: string, isPlatformAd: boolean = false, affiliateLocale?: string): string {
+export function buildAffiliateLink(
+  query: string,
+  isPlatformAd: boolean = false,
+  affiliateLocale?: string
+): string {
   const encodedQuery = encodeURIComponent(query.trim());
-  
-  // eMAG option for Romania
-  if (affiliateLocale === 'emag-ro') {
-    const emagTarget = `https://www.emag.ro/search/${encodedQuery}`;
-    const redirectBase = 'https://l.profitshare.ro/l/15240075';
-    return `${redirectBase}?redirect=${encodeURIComponent(emagTarget)}`;
-  }
-  
-  // Ad-supported platform: use Amazon affiliate links (international)
-  if (isPlatformAd) {
-    const locale = affiliateLocale || 'en-US';
-    const config = AMAZON_AFFILIATE_CONFIG[locale];
-    
-    if (config && config.tag && !config.tag.includes('your-')) {
-      // Valid affiliate tag configured
-      return `https://${config.domain}/s?k=${encodedQuery}&tag=${config.tag}`;
-    }
-    
-    // Fallback to Google if no affiliate tag configured
-    return `${GOOGLE_FALLBACK}${encodedQuery}`;
-  }
-  
-  // Premium platform (Romania): use Profitshare
-  if (isPlatformRomania() && PROFITSHARE_CONFIG.redirectBase) {
+
+  // 1) Romania -> eMAG via Profitshare (single source of truth)
+  const isRo = affiliateLocale === 'emag-ro' || isPlatformRomania();
+  if (isRo && PROFITSHARE_CONFIG.redirectBase) {
     const emagTarget = `https://www.emag.ro/search/${encodedQuery}`;
     const sep = PROFITSHARE_CONFIG.redirectBase.includes('?') ? '&' : '?';
     return `${PROFITSHARE_CONFIG.redirectBase}${sep}redirect=${encodeURIComponent(emagTarget)}`;
   }
-  
-  // Fallback to Google search
+
+  // 2) Non-RO -> Amazon (with or without tag)
+  const locale = affiliateLocale || 'en-US';
+  const config = AMAZON_AFFILIATE_CONFIG[locale] || AMAZON_AFFILIATE_CONFIG['en-US'];
+
+  if (config?.domain) {
+    const base = `https://${config.domain}/s?k=${encodedQuery}&ref=nb_sb_noss`;
+    if (config.tag && !config.tag.includes('your-')) {
+      return `${base}&tag=${config.tag}`;
+    }
+    // fallback to non-affiliate Amazon instead of Google
+    return base;
+  }
+
+  // 3) Last resort: Google
   return `${GOOGLE_FALLBACK}${encodedQuery}`;
 }

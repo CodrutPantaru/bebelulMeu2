@@ -114,7 +114,12 @@
                 </div>
                 <div class="info-tile">
                   <p class="info-label">{{ 'diapers.list.daysLeft' | translate }}</p>
-                  <p class="info-value">{{ days === Infinity ? '∞' : days }}</p>
+                  <div class="flex items-center gap-2">
+                    <p class="info-value">{{ days === Infinity ? '∞' : days }}</p>
+                    @if (days < 5 && days !== Infinity) {
+                      <span [ngClass]="isDarkMode ? 'text-orange-300' : 'text-orange-600'" class="text-lg">⏰</span>
+                    }
+                  </div>
                 </div>
                 <div class="info-tile">
                   <p class="info-label">{{ 'diapers.list.lastUpdate' | translate }}</p>
@@ -131,6 +136,25 @@
                   </div>
                 }
               </div>
+
+              <!-- Low Stock Warning -->
+              @if (days < 5 && days !== Infinity) {
+                <div [ngClass]="isDarkMode ? 'bg-orange-900/20 border-orange-600/50' : 'bg-orange-50 border-orange-200'" class="mt-6 rounded-2xl border-2 p-4">
+                  <div class="flex items-start gap-3">
+                    <span class="text-2xl mt-0.5">⏰</span>
+                    <div class="flex-1">
+                      <p [ngClass]="isDarkMode ? 'text-orange-200' : 'text-orange-900'" class="font-bold">{{ 'diapers.warning.lowStock' | translate }}</p>
+                      <p [ngClass]="isDarkMode ? 'text-orange-300/80' : 'text-orange-700/80'" class="text-sm mt-1">{{ 'diapers.warning.message' | translate: {days: days} }}</p>
+                      <a [href]="getAffiliateLink(diaper)" target="_blank" rel="noopener"
+                        [ngClass]="isDarkMode ? 'bg-orange-600 hover:bg-orange-700 text-white shadow-lg shadow-orange-900/30' : 'bg-orange-600 hover:bg-orange-700 text-white shadow-lg shadow-orange-200'"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all active:scale-[0.98] mt-3">
+                        <span class="text-lg">🛒</span>
+                        <span>{{ 'diapers.warning.orderNow' | translate }}</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              }
 
               <!-- Quick Actions -->
               <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -243,20 +267,6 @@
                    class="input font-bold text-lg"
                    appSelectOnFocus>
           </div>
-
-          <!-- Average Daily Usage -->
-          <div>
-            <label [ngClass]="isDarkMode ? 'text-slate-200' : ''" class="form-label">{{ 'diapers.form.avgDailyUsage' | translate }} <span class="text-red-600">*</span></label>
-            <input type="number" 
-                   [value]="form().avgDailyUsage"
-                   (input)="onFormChange('avgDailyUsage', $any($event.target).value)"
-                   min="0.1"
-                   step="0.5"
-                   [placeholder]="'diapers.form.avgDailyPlaceholder' | translate"
-                   class="input font-bold text-lg"
-                   appSelectOnFocus>
-          </div>
-
 
           <!-- Notes -->
           <div>

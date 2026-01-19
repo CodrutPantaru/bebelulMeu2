@@ -1,0 +1,113 @@
+{
+  "categories": {
+    "motor-gross": {
+      "label": "Motricidad Gruesa",
+      "emoji": "🏃"
+    },
+    "motor-fine": {
+      "label": "Motricidad Fina",
+      "emoji": "✋"
+    },
+    "language": {
+      "label": "Lenguaje",
+      "emoji": "🗣️"
+    },
+    "social-cognitive": {
+      "label": "Social-Cognitivo",
+      "emoji": "🧠"
+    }
+  },
+  "milestones": {},
+  "products": {
+    "activity_mat": {
+      "title": "Alfombra de actividades",
+      "subtitle": "Estimulación visual y audio",
+      "searchQuery": "alfombra de actividades bebé"
+    },
+    "texture_books": {
+      "title": "Libros táctiles",
+      "subtitle": "Exploración táctil",
+      "searchQuery": "libros táctiles bebé"
+    },
+    "rattle": {
+      "title": "Sonajero de contraste",
+      "subtitle": "Visión y agarre",
+      "searchQuery": "sonajero bebé"
+    },
+    "mobile": {
+      "title": "Móvil musical",
+      "subtitle": "Estimulación audio",
+      "searchQuery": "móvil musical bebé"
+    },
+    "grip_toys": {
+      "title": "Juguetes de agarre",
+      "subtitle": "Motricidad fina",
+      "searchQuery": "juguetes de agarre bebé"
+    },
+    "mirror": {
+      "title": "Espejo seguro",
+      "subtitle": "Auto-exploración",
+      "searchQuery": "espejo bebé"
+    },
+    "soft_balls": {
+      "title": "Pelotas suaves",
+      "subtitle": "Motricidad gruesa",
+      "searchQuery": "pelotas suaves bebé"
+    },
+    "soft_blocks": {
+      "title": "Bloques apilables suaves",
+      "subtitle": "Construcción y coordinación",
+      "searchQuery": "bloques suaves bebé"
+    },
+    "picture_books": {
+      "title": "Libros con imágenes",
+      "subtitle": "Desarrollo del lenguaje",
+      "searchQuery": "libros con imágenes bebé"
+    },
+    "push_toy": {
+      "title": "Juguete para empujar",
+      "subtitle": "Causa y efecto",
+      "searchQuery": "juguete para empujar bebé"
+    },
+    "pull_toys": {
+      "title": "Juguetes para arrastrar",
+      "subtitle": "Motricidad gruesa",
+      "searchQuery": "juguetes para arrastrar niño"
+    },
+    "board_books": {
+      "title": "Libros de cartón",
+      "subtitle": "Durabilidad y lenguaje",
+      "searchQuery": "libros de cartón niño"
+    },
+    "puzzles": {
+      "title": "Rompecabezas grandes",
+      "subtitle": "Resolución de problemas",
+      "searchQuery": "rompecabezas grandes niño"
+    },
+    "songs": {
+      "title": "Canciones y rimas",
+      "subtitle": "Lenguaje y ritmo",
+      "searchQuery": "canciones infantiles"
+    },
+    "tricycle": {
+      "title": "Triciclo pequeño",
+      "subtitle": "Motricidad y equilibrio",
+      "searchQuery": "triciclo niño"
+    },
+    "story_books": {
+      "title": "Libros de cuentos",
+      "subtitle": "Lenguaje e imaginación",
+      "searchQuery": "libros de cuentos niños"
+    },
+    "building_blocks": {
+      "title": "Bloques de construcción",
+      "subtitle": "Creatividad e ingeniería",
+      "searchQuery": "bloques de construcción niños"
+    },
+    "musical_instruments": {
+      "title": "Instrumentos musicales",
+      "subtitle": "Creatividad y ritmo",
+      "searchQuery": "instrumentos musicales niños"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "categories": {
+    "motor-gross": {
+      "label": "Grobmotorik",
+      "emoji": "🏃"
+    },
+    "motor-fine": {
+      "label": "Feinmotorik",
+      "emoji": "✋"
+    },
+    "language": {
+      "label": "Sprache",
+      "emoji": "🗣️"
+    },
+    "social-cognitive": {
+      "label": "Sozial-Kognitiv",
+      "emoji": "🧠"
+    }
+  },
+  "milestones": {},
+  "products": {
+    "activity_mat": {
+      "title": "Aktivitätsmatte",
+      "subtitle": "Visuelle und auditive Stimulation",
+      "searchQuery": "baby aktivitätsmatte"
+    },
+    "texture_books": {
+      "title": "Fühlbücher",
+      "subtitle": "Taktile Erkundung",
+      "searchQuery": "baby fühlbücher"
+    },
+    "rattle": {
+      "title": "Kontrast-Rassel",
+      "subtitle": "Sehen und Greifen",
+      "searchQuery": "baby rassel"
+    },
+    "mobile": {
+      "title": "Musikmobile",
+      "subtitle": "Auditive Stimulation",
+      "searchQuery": "baby musikmobile"
+    },
+    "grip_toys": {
+      "title": "Greifspielzeug",
+      "subtitle": "Feinmotorik",
+      "searchQuery": "baby greifspielzeug"
+    },
+    "mirror": {
+      "title": "Sicherer Spiegel",
+      "subtitle": "Selbsterkundung",
+      "searchQuery": "baby spiegel"
+    },
+    "soft_balls": {
+      "title": "Weiche Bälle",
+      "subtitle": "Grobmotorik",
+      "searchQuery": "weiche baby bälle"
+    },
+    "soft_blocks": {
+      "title": "Weiche Stapelblöcke",
+      "subtitle": "Bauen und Koordination",
+      "searchQuery": "weiche baby blöcke"
+    },
+    "picture_books": {
+      "title": "Bilderbücher",
+      "subtitle": "Sprachentwicklung",
+      "searchQuery": "baby bilderbücher"
+    },
+    "push_toy": {
+      "title": "Schiebespielzeug",
+      "subtitle": "Ursache und Wirkung",
+      "searchQuery": "baby schiebespielzeug"
+    },
+    "pull_toys": {
+      "title": "Ziehspielzeug",
+      "subtitle": "Grobmotorik",
+      "searchQuery": "kleinkind ziehspielzeug"
+    },
+    "board_books": {
+      "title": "Pappbilderbücher",
+      "subtitle": "Langlebigkeit und Sprache",
+      "searchQuery": "kleinkind pappbilderbücher"
+    },
+    "puzzles": {
+      "title": "Große Puzzles",
+      "subtitle": "Problemlösung",
+      "searchQuery": "kleinkind große puzzles"
+    },
+    "songs": {
+      "title": "Lieder und Reime",
+      "subtitle": "Sprache und Rhythmus",
+      "searchQuery": "kinderlieder"
+    },
+    "tricycle": {
+      "title": "Kleines Dreirad",
+      "subtitle": "Motorik und Balance",
+      "searchQuery": "kleinkind dreirad"
+    },
+    "story_books": {
+      "title": "Geschichtenbücher",
+      "subtitle": "Sprache und Fantasie",
+      "searchQuery": "kinder geschichtenbücher"
+    },
+    "building_blocks": {
+      "title": "Bauklötze",
+      "subtitle": "Kreativität und Technik",
+      "searchQuery": "kinder bauklötze"
+    },
+    "musical_instruments": {
+      "title": "Musikinstrumente",
+      "subtitle": "Kreativität und Rhythmus",
+      "searchQuery": "kinder musikinstrumente"
+    }
+  }
+}

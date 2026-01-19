@@ -15,7 +15,10 @@ export class I18nService {
     } catch {
       // ignore storage errors
     }
-    return 'it';
+    // Detect browser language on first visit
+    const browserLang = navigator.language.split('-')[0].toLowerCase();
+    const availableLanguages = ['ro', 'en', 'it', 'fr', 'es', 'de', 'nl', 'pl', 'pt'];
+    return availableLanguages.includes(browserLang) ? browserLang : navigator.language.split('-')[0].toLowerCase();
   })();
 
   currentLanguage = signal<string>(this.initialLanguage);
@@ -37,26 +40,23 @@ export class I18nService {
   }
 
   private initializeLanguage(): void {
-    // Get saved language or use browser language or default to Romanian
+    // Get saved language or use browser language
     const savedLanguage = this.getSavedLanguage();
-    let languageToUse = 'it'; // Default
+    let languageToUse = navigator.language.split('-')[0].toLowerCase();
 
     if (savedLanguage && this.availableLanguages.includes(savedLanguage)) {
       languageToUse = savedLanguage;
     } else {
-      // Try to match browser language
+      // Use browser language
       const browserLanguage = this.getBrowserLanguage();
-      if (this.availableLanguages.includes(browserLanguage)) {
-        languageToUse = browserLanguage;
-      }
+      languageToUse = browserLanguage;
     }
 
     this.setLanguage(languageToUse);
   }
 
   private getBrowserLanguage(): string {
-    const browserLang = navigator.language.split('-')[0].toLowerCase();
-    return this.availableLanguages.includes(browserLang) ? browserLang : 'ro';
+    return navigator.language.split('-')[0].toLowerCase();
   }
 
   private getSavedLanguage(): string | null {
@@ -64,7 +64,7 @@ export class I18nService {
       const raw = localStorage.getItem(this.LANGUAGE_KEY);
       return raw ? raw.split('-')[0].toLowerCase() : null;
     } catch {
-      return null;
+      return navigator.language.split('-')[0].toLowerCase();
     }
   }
 

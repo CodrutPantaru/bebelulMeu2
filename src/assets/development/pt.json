@@ -1,0 +1,113 @@
+{
+  "categories": {
+    "motor-gross": {
+      "label": "Motricidade Grossa",
+      "emoji": "🏃"
+    },
+    "motor-fine": {
+      "label": "Motricidade Fina",
+      "emoji": "✋"
+    },
+    "language": {
+      "label": "Linguagem",
+      "emoji": "🗣️"
+    },
+    "social-cognitive": {
+      "label": "Social-Cognitivo",
+      "emoji": "🧠"
+    }
+  },
+  "milestones": {},
+  "products": {
+    "activity_mat": {
+      "title": "Tapete de atividades",
+      "subtitle": "Estimulação visual e auditiva",
+      "searchQuery": "tapete de atividades bebê"
+    },
+    "texture_books": {
+      "title": "Livros táteis",
+      "subtitle": "Exploração tátil",
+      "searchQuery": "livros táteis bebê"
+    },
+    "rattle": {
+      "title": "Chocalho de contraste",
+      "subtitle": "Visão e preensão",
+      "searchQuery": "chocalho bebê"
+    },
+    "mobile": {
+      "title": "Móbile musical",
+      "subtitle": "Estimulação auditiva",
+      "searchQuery": "móbile musical bebê"
+    },
+    "grip_toys": {
+      "title": "Brinquedos de preensão",
+      "subtitle": "Motricidade fina",
+      "searchQuery": "brinquedos de preensão bebê"
+    },
+    "mirror": {
+      "title": "Espelho seguro",
+      "subtitle": "Auto-exploração",
+      "searchQuery": "espelho bebê"
+    },
+    "soft_balls": {
+      "title": "Bolas macias",
+      "subtitle": "Motricidade grossa",
+      "searchQuery": "bolas macias bebê"
+    },
+    "soft_blocks": {
+      "title": "Blocos empilháveis macios",
+      "subtitle": "Construção e coordenação",
+      "searchQuery": "blocos macios bebê"
+    },
+    "picture_books": {
+      "title": "Livros ilustrados",
+      "subtitle": "Desenvolvimento da linguagem",
+      "searchQuery": "livros ilustrados bebê"
+    },
+    "push_toy": {
+      "title": "Brinquedo de empurrar",
+      "subtitle": "Causa e efeito",
+      "searchQuery": "brinquedo de empurrar bebê"
+    },
+    "pull_toys": {
+      "title": "Brinquedos de puxar",
+      "subtitle": "Motricidade grossa",
+      "searchQuery": "brinquedos de puxar criança"
+    },
+    "board_books": {
+      "title": "Livros de cartão",
+      "subtitle": "Durabilidade e linguagem",
+      "searchQuery": "livros de cartão criança"
+    },
+    "puzzles": {
+      "title": "Quebra-cabeças grandes",
+      "subtitle": "Resolução de problemas",
+      "searchQuery": "quebra-cabeças grandes criança"
+    },
+    "songs": {
+      "title": "Canções e rimas",
+      "subtitle": "Linguagem e ritmo",
+      "searchQuery": "canções infantis"
+    },
+    "tricycle": {
+      "title": "Triciclo pequeno",
+      "subtitle": "Motricidade e equilíbrio",
+      "searchQuery": "triciclo criança"
+    },
+    "story_books": {
+      "title": "Livros de histórias",
+      "subtitle": "Linguagem e imaginação",
+      "searchQuery": "livros de histórias crianças"
+    },
+    "building_blocks": {
+      "title": "Blocos de construção",
+      "subtitle": "Criatividade e engenharia",
+      "searchQuery": "blocos de construção crianças"
+    },
+    "musical_instruments": {
+      "title": "Instrumentos musicais",
+      "subtitle": "Criatividade e ritmo",
+      "searchQuery": "instrumentos musicais crianças"
+    }
+  }
+}

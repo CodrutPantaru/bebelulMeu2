@@ -12,6 +12,7 @@ import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { APP_VERSION } from '../../version';
 import { ModalService } from '../../services/modal.service';
 import { AffiliateService } from '../../services/affiliate.service';
+import { PlatformConfigService } from '../../services/platform-config.service';
 
 @Component({
   selector: 'app-settings',
@@ -30,6 +31,9 @@ export class SettingsComponent {
   private translate = inject(TranslateService);
   private document = inject(DOCUMENT);
   private affiliate = inject(AffiliateService);
+  private platformConfig = inject(PlatformConfigService);
+
+  isAdSupported = this.platformConfig.hasAds;
 
   affiliateOptions = this.affiliate.getAffiliateOptions();
   selectedAffiliateLocale = signal(this.affiliate.getAffiliateLocale());

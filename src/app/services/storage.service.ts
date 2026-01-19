@@ -10,7 +10,7 @@ import { FormulaStock } from '../models/formula.model';
 import { SleepEntry } from '../models/sleep.model';
 import { ChildMilestone } from '../models/development.model';
 import { Treatment, TreatmentDose } from '../models/treatment.model';
-import { UsefulNumber, DEFAULT_USEFUL_NUMBERS_RO, DEFAULT_USEFUL_NUMBERS_EN, DEFAULT_USEFUL_NUMBERS_IT } from '../models/useful-number.model';
+import { UsefulNumber, DEFAULT_USEFUL_NUMBERS_RO, DEFAULT_USEFUL_NUMBERS_EN, DEFAULT_USEFUL_NUMBERS_IT, DEFAULT_USEFUL_NUMBERS_FR, DEFAULT_USEFUL_NUMBERS_ES, DEFAULT_USEFUL_NUMBERS_DE, DEFAULT_USEFUL_NUMBERS_NL, DEFAULT_USEFUL_NUMBERS_PL, DEFAULT_USEFUL_NUMBERS_PT } from '../models/useful-number.model';
 import { GoogleDriveService } from './google-drive.service';
 import { MeasurementService } from './measurement.service';
 import { MedicineService } from './medicine.service';
@@ -231,6 +231,18 @@ export class StorageService {
         return DEFAULT_USEFUL_NUMBERS_EN;
       case 'it':
         return DEFAULT_USEFUL_NUMBERS_IT;
+      case 'fr':
+        return DEFAULT_USEFUL_NUMBERS_FR;
+      case 'es':
+        return DEFAULT_USEFUL_NUMBERS_ES;
+      case 'de':
+        return DEFAULT_USEFUL_NUMBERS_DE;
+      case 'nl':
+        return DEFAULT_USEFUL_NUMBERS_NL;
+      case 'pl':
+        return DEFAULT_USEFUL_NUMBERS_PL;
+      case 'pt':
+        return DEFAULT_USEFUL_NUMBERS_PT;
       case 'ro':
       default:
         return DEFAULT_USEFUL_NUMBERS_RO;

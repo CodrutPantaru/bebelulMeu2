@@ -121,23 +121,23 @@
 
               <div [ngClass]="isDarkMode ? 'bg-slate-700/50' : 'bg-slate-100'" class="h-px my-1.5"></div>
 
-              <!-- Account - only show on premium platform with authenticated user -->
-              <ng-container *ngIf="platformConfig.hasAuthFeatures && auth.user()">
+              <!-- Account settings (always visible on ad-supported; visible for logged-in premium) -->
+              <ng-container *ngIf="platformConfig.hasAds || (platformConfig.hasAuthFeatures && auth.user())">
                 <a routerLink="/settings" (click)="closeMenu()" 
                    [ngClass]="isDarkMode ? 'hover:bg-slate-700/30 text-slate-300' : 'hover:bg-slate-50 text-slate-700'" class="block px-4 py-2 transition-colors">
                   <div class="flex items-center gap-2.5 text-sm font-semibold">
                     <span class="text-base">👤</span>
-                    <span>{{ 'header.myAccount' | translate }}</span>
+                    <span>{{ 'header.accountSettings' | translate }}</span>
                   </div>
                 </a>
               </ng-container>
 
-              <!-- Config -->
+              <!-- App configuration -->
               <a routerLink="/config" (click)="closeMenu()" 
                  [ngClass]="isDarkMode ? 'hover:bg-slate-700/30 text-slate-300' : 'hover:bg-slate-50 text-slate-700'" class="block px-4 py-2 transition-colors">
                 <div class="flex items-center gap-2.5 text-sm font-semibold">
                   <span class="text-base">⚙️</span>
-                  <span>{{ 'header.settings' | translate }}</span>
+                  <span>{{ 'header.appConfig' | translate }}</span>
                 </div>
               </a>
 
