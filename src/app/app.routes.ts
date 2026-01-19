@@ -27,12 +27,13 @@ import { DiaperHistoryComponent } from './components/diaper-history/diaper-histo
 import { TemperatureComponent } from './components/temperature/temperature.component';
 import { authGuard } from './guards/auth.guard';
 import { proGuard } from './guards/pro.guard';
+import { platformGuard } from './guards/platform.guard';
 
 export const routes: Routes = [
   { path: '', component: LandingComponent },
-  { path: 'login', component: LoginComponent },
-  { path: 'forgot-password', component: ForgotPasswordComponent },
-  { path: 'reset-password', component: ResetPasswordComponent },
+  { path: 'login', component: LoginComponent, canActivate: [platformGuard] },
+  { path: 'forgot-password', component: ForgotPasswordComponent, canActivate: [platformGuard] },
+  { path: 'reset-password', component: ResetPasswordComponent, canActivate: [platformGuard] },
   { path: 'upgrade', component: UpgradeComponent },
   { path: 'settings', component: SettingsComponent },
   { path: 'config', component: ConfigComponent },

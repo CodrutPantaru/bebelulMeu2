@@ -42,14 +42,7 @@ import { PlatformConfigService } from "../../services/platform-config.service";
   imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, ToolButtonComponent, AdPlaceholderComponent, SelectOnFocusDirective, TranslatePipe],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css'],
-  animations: [
-    trigger('buttonReorder', [
-      transition('* => *', [
-        style({ transform: 'scale(0.95)', opacity: 0.7 }),
-        animate('200ms ease-out', style({ transform: 'scale(1)', opacity: 1 }))
-      ])
-    ])
-  ]
+  animations: []
 })
 export class LandingComponent implements OnInit, OnDestroy {
   private storage = inject(StorageService);
@@ -163,8 +156,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   breastfeedingVolumeMode = signal<'time' | 'age' | 'blend' | 'custom'>('blend');
   usefulNumbers = signal<UsefulNumber[]>([]);
   
-  // Tool buttons reordering
-  toolButtonsOrder = signal<string[]>([]);
+  // Tool buttons management
   draggedButtonId = signal<string | null>(null);
   isEditingToolButtons = signal(false);
   disabledToolButtons = signal<string[]>([]);
@@ -178,29 +170,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       .filter((b): b is ToolButtonConfig => b !== undefined);
   });
 
-  // Computed signal for ordered buttons based on toolButtonsOrder
-  orderedToolButtons = computed(() => {
-    const order = this.toolButtonsOrder();
-    const buttons = this.toolButtons();
-    
-    // If no custom order is set, return buttons as-is
-    if (order.length === 0) {
-      return buttons;
-    }
-    
-    // Return buttons in the order specified by toolButtonsOrder
-    return order
-      .map(id => buttons.find(b => b.id === id))
-      .filter((b): b is ToolButtonConfig => b !== undefined);
-  });
 
-  // Initialize toolButtonsOrder effect
-  private initToolButtonsOrderEffect = effect(() => {
-    const buttons = this.toolButtons();
-    if (buttons.length > 0 && this.toolButtonsOrder().length === 0) {
-      this.toolButtonsOrder.set(buttons.map(b => b.id));
-    }
-  });
   
   // Drawer drag state
   private dragStartY = 0;
@@ -444,20 +414,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       const freeButtons = allButtons.filter(b => !b.isPro && b.id !== 'delete');
       const proButtons = allButtons.filter(b => b.isPro);
       const deleteButton = allButtons.filter(b => b.id === 'delete');
-      const buttons = [...freeButtons, ...proButtons, ...deleteButton];
-      
-      // Apply stored order if exists
-      const order = this.toolButtonsOrder();
-      if (order.length > 0) {
-        return buttons.sort((a, b) => {
-          const aIndex = order.indexOf(a.id);
-          const bIndex = order.indexOf(b.id);
-          if (aIndex === -1) return 1;
-          if (bIndex === -1) return -1;
-          return aIndex - bIndex;
-        });
-      }
-      return buttons;
+      return [...freeButtons, ...proButtons, ...deleteButton];
     }
   });
 
@@ -1263,22 +1220,6 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.renderer.removeClass(this.document.documentElement, 'dark');
     }
 
-    // Load tool buttons order
-    const savedOrder = localStorage.getItem('toolButtonsOrder');
-    if (savedOrder) {
-      try {
-        this.toolButtonsOrder.set(JSON.parse(savedOrder));
-      } catch (e) {
-        // Invalid JSON, ignore
-      }
-    } else {
-      // Initialize with current buttons if no saved order
-      const buttons = this.toolButtons();
-      if (buttons.length > 0) {
-        this.toolButtonsOrder.set(buttons.map(b => b.id));
-      }
-    }
-
     // Load disabled tool buttons
     const savedDisabled = localStorage.getItem('disabledToolButtons');
     if (savedDisabled) {
@@ -1785,195 +1726,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   // Tool buttons drag and drop
-  private longPressTimer: any;
-  private longPressDuration = 1000; // 1 second
-  
-  // Preview dragging state
-  dragPreviewButtonId = signal<string | null>(null);
-  dragPreviewX = signal(0);
-  dragPreviewY = signal(0);
-
-  dragPreviewButton = computed(() => {
-    const previewId = this.dragPreviewButtonId();
-    if (!previewId) return null;
-    const buttons = this.toolButtons();
-    if (!buttons || buttons.length === 0) return null;
-    return buttons.find(b => b.id === previewId) || null;
-  });
-
-  onToolButtonLongPress(event: MouseEvent, buttonId: string) {
-    event.preventDefault();
-    event.stopPropagation();
-    
-    // Show preview immediately
-    this.dragPreviewButtonId.set(buttonId);
-    
-    // Update preview position while mouse moves
-    const onMouseMove = (e: MouseEvent) => {
-      this.dragPreviewX.set(e.clientX);
-      this.dragPreviewY.set(e.clientY);
-    };
-    
-    let isLongPressDone = false;
-    
-    const onMouseUp = () => {
-      document.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mouseup', onMouseUp);
-      
-      // Only clear preview if long press timer hasn't fired yet
-      if (!isLongPressDone) {
-        clearTimeout(this.longPressTimer);
-        this.dragPreviewButtonId.set(null);
-        // Execute button action if released early
-        const button = this.toolButtons().find(b => b.id === buttonId);
-        if (button) {
-          button.action();
-        }
-      } else {
-        // Exit edit mode if we were in it
-        if (this.isEditingToolButtons()) {
-          this.isEditingToolButtons.set(false);
-          this.draggedButtonId.set(null);
-          this.dragPreviewButtonId.set(null);
-          
-          // Save the final order to localStorage
-          const order = this.toolButtonsOrder();
-          if (order.length > 0) {
-            localStorage.setItem('toolButtonsOrder', JSON.stringify(order));
-          }
-        }
-      }
-    };
-    
-    document.addEventListener('mousemove', onMouseMove);
-    document.addEventListener('mouseup', onMouseUp);
-    
-    // Set up long press timer - only activate edit mode after 1 second
-    this.longPressTimer = setTimeout(() => {
-      isLongPressDone = true;
-      // Preview stays visible while in edit mode
-      this.isEditingToolButtons.set(true);
-      this.draggedButtonId.set(buttonId);
-      
-      // Ensure toolButtonsOrder is initialized
-      if (this.toolButtonsOrder().length === 0) {
-        const buttons = this.toolButtons();
-        if (buttons.length > 0) {
-          this.toolButtonsOrder.set(buttons.map(b => b.id));
-        }
-      }
-    }, this.longPressDuration);
-  }
-
-  private touchStartY = 0;
-  private lastTouchY = 0;
-  private touchLongPressTimer: any;
-  private touchStartX = 0;
-  private lastTouchX = 0;
-
-  onToolButtonTouchStart(event: TouchEvent, buttonId: string) {
-    event.preventDefault();
-    event.stopPropagation();
-    
-    const startY = event.touches[0].clientY;
-    this.touchStartY = startY;
-    this.lastTouchY = startY;
-    
-    let isLongPressDone = false;
-    
-    const onTouchEnd = () => {
-      document.removeEventListener('touchmove', onTouchMove);
-      document.removeEventListener('touchend', onTouchEnd);
-      
-      if (!isLongPressDone) {
-        // Released before 1 second - execute button action
-        clearTimeout(this.touchLongPressTimer);
-        this.dragPreviewButtonId.set(null);
-        const button = this.toolButtons().find(b => b.id === buttonId);
-        if (button) {
-          button.action();
-        }
-      } else {
-        // Released after long-press - exit edit mode
-        if (this.isEditingToolButtons()) {
-          this.isEditingToolButtons.set(false);
-          this.draggedButtonId.set(null);
-          this.dragPreviewButtonId.set(null);
-          
-          // Save the final order to localStorage
-          const order = this.toolButtonsOrder();
-          if (order.length > 0) {
-            localStorage.setItem('toolButtonsOrder', JSON.stringify(order));
-          }
-        }
-      }
-    };
-    
-    // Update preview position while touch moves
-    const onTouchMove = (e: TouchEvent) => {
-      this.dragPreviewX.set(e.touches[0].clientX);
-      this.dragPreviewY.set(e.touches[0].clientY);
-    };
-    
-    // Show preview immediately (on first touch)
-    this.dragPreviewButtonId.set(buttonId);
-    
-    document.addEventListener('touchmove', onTouchMove);
-    document.addEventListener('touchend', onTouchEnd);
-    
-    // Set up long press timer for touch - only activate edit mode after 1 second
-    this.touchLongPressTimer = setTimeout(() => {
-      isLongPressDone = true;
-      // Preview stays visible while in edit mode
-      this.isEditingToolButtons.set(true);
-      this.draggedButtonId.set(buttonId);
-      
-      // Ensure toolButtonsOrder is initialized
-      if (this.toolButtonsOrder().length === 0) {
-        const buttons = this.toolButtons();
-        if (buttons.length > 0) {
-          this.toolButtonsOrder.set(buttons.map(b => b.id));
-        }
-      }
-    }, this.longPressDuration);
-  }
-
-  onToolButtonTouchMove(event: TouchEvent) {
-    if (!this.isEditingToolButtons() || !this.draggedButtonId()) return;
-    event.preventDefault();
-    
-    const currentY = event.touches[0].clientY;
-    this.lastTouchY = currentY;
-    
-    // Find which button is under the touch point
-    const elementAtPoint = document.elementFromPoint(event.touches[0].clientX, currentY);
-    const targetButton = elementAtPoint?.closest('[draggable="true"]') as HTMLElement | null;
-    
-    if (targetButton) {
-      const targetId = targetButton.getAttribute('data-button-id');
-      if (targetId && targetId !== this.draggedButtonId()) {
-        this.reorderButtons(this.draggedButtonId()!, targetId);
-      }
-    }
-  }
-
-  private reorderButtons(draggedId: string, targetId: string) {
-    let currentOrder = this.toolButtonsOrder();
-    if (currentOrder.length === 0) {
-      currentOrder = this.toolButtons().map(b => b.id);
-      this.toolButtonsOrder.set(currentOrder);
-    }
-    
-    const draggedIndex = currentOrder.indexOf(draggedId);
-    const targetIndex = currentOrder.indexOf(targetId);
-    
-    if (draggedIndex > -1 && targetIndex > -1 && draggedIndex !== targetIndex) {
-      const newOrder = [...currentOrder];
-      const [removed] = newOrder.splice(draggedIndex, 1);
-      newOrder.splice(targetIndex, 0, removed);
-      this.toolButtonsOrder.set(newOrder);
-    }
-  }
 
   onToolButtonDragStart(event: DragEvent, buttonId: string) {
     if (!this.isEditingToolButtons()) {
@@ -2008,39 +1760,12 @@ export class LandingComponent implements OnInit, OnDestroy {
     // CRITICAL: Must prevent default to allow dropping
     event.preventDefault();
     event.stopPropagation();
-    
-    const draggedId = this.draggedButtonId();
-    if (!draggedId || draggedId === targetId) return;
-    
-    // Ensure toolButtonsOrder is initialized
-    let currentOrder = this.toolButtonsOrder();
-    if (currentOrder.length === 0) {
-      currentOrder = this.toolButtons().map(b => b.id);
-      this.toolButtonsOrder.set(currentOrder);
-    }
-    
-    // Reorder in real-time as you drag
-    const draggedIndex = currentOrder.indexOf(draggedId);
-    const targetIndex = currentOrder.indexOf(targetId);
-    
-    if (draggedIndex > -1 && targetIndex > -1 && draggedIndex !== targetIndex) {
-      const newOrder = [...currentOrder];
-      const [removed] = newOrder.splice(draggedIndex, 1);
-      newOrder.splice(targetIndex, 0, removed);
-      this.toolButtonsOrder.set(newOrder);
-    }
   }
 
   onToolButtonDrop(event: DragEvent, targetId: string) {
     if (!this.isEditingToolButtons()) return;
     event.preventDefault();
     event.stopPropagation();
-    
-    // Save the final order to localStorage on drop
-    const order = this.toolButtonsOrder();
-    if (order.length > 0) {
-      localStorage.setItem('toolButtonsOrder', JSON.stringify(order));
-    }
     
     this.draggedButtonId.set(null);
   }
@@ -2102,26 +1827,11 @@ export class LandingComponent implements OnInit, OnDestroy {
   onToolButtonDragEnd() {
     this.draggedButtonId.set(null);
     this.isEditingToolButtons.set(false);
-    
-    // Save the new order to localStorage
-    const order = this.toolButtonsOrder();
-    if (order.length > 0) {
-      localStorage.setItem('toolButtonsOrder', JSON.stringify(order));
-    }
   }
 
   cancelToolButtonEdit() {
     this.isEditingToolButtons.set(false);
     this.draggedButtonId.set(null);
-    // Reload order from localStorage
-    const savedOrder = localStorage.getItem('toolButtonsOrder');
-    if (savedOrder) {
-      try {
-        this.toolButtonsOrder.set(JSON.parse(savedOrder));
-      } catch (e) {
-        // Invalid JSON, ignore
-      }
-    }
     // Reload disabled buttons from localStorage
     const savedDisabled = localStorage.getItem('disabledToolButtons');
     if (savedDisabled) {

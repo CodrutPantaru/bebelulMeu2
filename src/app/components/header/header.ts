@@ -225,23 +225,23 @@ export class Header {
   requestNotificationPermission() {
     if ('Notification' in window) {
       if (Notification.permission === 'granted') {
-        this.showFeedback('âœ… NotificÄƒri push deja activate!', 'success');
+        this.showFeedback('✅ Notificări push deja activate!', 'success');
       } else if (Notification.permission === 'default') {
         Notification.requestPermission().then(permission => {
           this.notificationPermission.set(permission);
           if (permission === 'granted') {
-            this.showFeedback('âœ… NotificÄƒri push activate!', 'success');
+            this.showFeedback('✅ Notificări push activate!', 'success');
             this.showNotificationBanner.set(false);
           } else if (permission === 'denied') {
-            this.showFeedback('âŒ Permisiunea pentru notificÄƒri a fost refuzatÄƒ', 'error');
+            this.showFeedback('❌ Permisiunea pentru notificări a fost refuzată', 'error');
           }
           this.closeMenu();
         });
       } else if (Notification.permission === 'denied') {
-        this.showFeedback('âŒ NotificÄƒrile sunt dezactivate Ã®n setÄƒri. ActiveazÄƒ-le Ã®n browser.', 'error');
+        this.showFeedback('❌ Notificările sunt dezactivate în setări. Activează-le în browser.', 'error');
       }
     } else {
-      this.showFeedback('âš ï¸ NotificÄƒrile nu sunt suportate pe dispozitivul tÄƒu', 'error');
+      this.showFeedback('⚠️ Notificările nu sunt suportate pe dispozitivul tău', 'error');
     }
   }
 
@@ -253,26 +253,26 @@ export class Header {
   // Test Data Methods
   generateTestData() {
     this.testData.generateTestData();
-    this.toast.show('âœ… Test data generated!', 'success');
+    this.toast.show('✅ Test data generated!', 'success');
     this.closeMenu();
   }
 
   enableTestDataMode() {
     this.testData.enableTestData();
-    this.toast.show('ðŸ§ª Test data mode enabled. Refresh page.', 'info');
+    this.toast.show('🧪 Test data mode enabled. Refresh page.', 'info');
     this.closeMenu();
   }
 
   disableTestDataMode() {
     this.testData.disableTestData();
-    this.toast.show('âŒ Test data mode disabled', 'info');
+    this.toast.show('❌ Test data mode disabled', 'info');
     this.closeMenu();
   }
 
   clearTestData() {
-    if (confirm('âŒ Delete test child and all data?')) {
+    if (confirm('❌ Delete test child and all data?')) {
       this.testData.clearTestData();
-      this.toast.show('ðŸ—‘ï¸ Test data deleted', 'success');
+      this.toast.show('🗑️ Test data deleted', 'success');
       this.closeMenu();
     }
   }
