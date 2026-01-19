@@ -1790,6 +1790,7 @@
   },
   "landing": {
     "appTitle": "Bebelul",
+    "welcomeMessage": "Benvenuto!",
     "dashboard": "Dashboard",
     "laterButton": "Più tardi",
     "buyNowButton": "Acquista ora",

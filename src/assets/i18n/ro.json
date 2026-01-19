@@ -1790,6 +1790,7 @@
   },
   "landing": {
     "appTitle": "Bebelul",
+    "welcomeMessage": "Bine ai venit!",
     "dashboard": "Tablou de bord",
     "laterButton": "Mai târziu",
     "buyNowButton": "Cumpără acum",
