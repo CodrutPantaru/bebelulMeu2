@@ -88,6 +88,9 @@ export class LandingComponent implements OnInit, OnDestroy {
   // Locale used for date pipes, tied to current i18n language
   dateLocale = computed(() => this.i18n.getLocale());
 
+  // Current language for conditional rendering
+  currentLanguage = computed(() => this.i18n.currentLanguage());
+
   babyName = '';
   birthDate = new Date().toISOString().split('T')[0];
   babySex: 'male' | 'female' = 'male';

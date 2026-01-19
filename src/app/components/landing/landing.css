@@ -1045,6 +1045,26 @@
 	filter: invert(1) brightness(1.5);
 	opacity: 0.9;
 }
+
+/* Empty Card Dark Mode */
+:host-context(.dark) .empty-card {
+	background: linear-gradient(145deg, #1e293b, #0f172a);
+	border-color: #475569;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(.dark) .empty-card h2 {
+	color: #f1f5f9;
+}
+
+:host-context(.dark) .empty-card p {
+	color: #cbd5e1;
+}
+
+:host-context(.dark) .empty-icon {
+	background: linear-gradient(135deg, #3730a3, #4c1d95);
+}
+
 /* Dark Mode for Landing */
 .landing-bg-dark {
 	background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);

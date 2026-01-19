@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.bebelulmeu.app',
-  appName: 'Bebelul Meu',
+  appName: 'Mio Bebe',
   webDir: 'dist/bebelulMeu2/browser',
   server: {
     androidScheme: 'https'

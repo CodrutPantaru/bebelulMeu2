@@ -380,7 +380,7 @@
   "freeTrial": {
     "title": "🎉 Benvenuto!",
     "thanks": "Grazie!",
-    "welcome": "Grazie per aver scelto <span class='font-bold text-blue-900'>Bebelul Meu</span>!",
+    "welcome": "Grazie per aver scelto <span class='font-bold text-blue-900'>Mio Bebe</span>!",
     "feature1": {
       "title": "10 giorni gratuiti",
       "description": "Senza bisogno di inserire la tua carta."
@@ -741,7 +741,7 @@
       "activeThisMonth": "Attivi questo mese"
     },
     "pdf": {
-      "generatedBy": "Rapporto generato da Bebelul Meu il {{date}}",
+      "generatedBy": "Rapporto generato da Mio Bebe il {{date}}",
       "monthlyReport": "Rapporto Mensile",
       "age": "Età",
       "months": "mesi",
@@ -1172,9 +1172,9 @@
     "lastUpdated": "Ultimo aggiornamento",
     "lastUpdatedDate": "3 gennaio 2026",
     "acceptTitle": "1. Accettazione dei Termini",
-    "acceptText": "Accedendo e utilizzando questa applicazione (\"Bebelul Meu\"), accetti tutti i termini e le condizioni esposti. Se non accetti una parte di questi termini, non puoi utilizzare il servizio.",
+    "acceptText": "Accedendo e utilizzando questa applicazione (\"Mio Bebe\"), accetti tutti i termini e le condizioni esposti. Se non accetti una parte di questi termini, non puoi utilizzare il servizio.",
     "servicesTitle": "2. Descrizione dei Servizi",
-    "servicesIntro": "Bebelul Meu offre funzionalità per monitorare lo sviluppo e la salute dei bambini, tra cui:",
+    "servicesIntro": "Mio Bebe offre funzionalità per monitorare lo sviluppo e la salute dei bambini, tra cui:",
     "servicesMeasurements": "Monitoraggio misure (altezza, peso, circonferenza testa)",
     "servicesVaccines": "Calendario e tracker vaccinazioni",
     "servicesFeeding": "Monitoraggio alimentazione e introduzione nuovi cibi",
@@ -1468,10 +1468,10 @@
     "seeAllArticles": "Vedi tutti gli articoli",
     "readMore": "Leggi tutto",
     "seo": {
-      "title": "Risorse e Articoli - Bebelul Meu",
+      "title": "Risorse e Articoli - Mio Bebe",
       "description": "Guide complete per genitori: vaccini, svezzamento, sonno, sviluppo. Articoli di pediatri ed esperti.",
       "keywords": "articoli neonato, guida genitori, vaccini bambini, svezzamento, sonno neonato, sviluppo bambino, alimentazione, misure",
-      "author": "Team Bebelul Meu"
+      "author": "Team Mio Bebe"
     },
     "premiumFeatures": {
       "measurements": "Misure Pro",
@@ -1488,7 +1488,7 @@
     "shareNote": "Puoi inviarlo su WhatsApp o Messenger.",
     "linkCopied": "Link copiato!",
     "share": {
-      "readOnApp": "Letto su Bebelul Meu",
+      "readOnApp": "Letto su Mio Bebe",
       "brandTagline": "Monitoraggio Sviluppo Bambino"
     },
     "badge": {
@@ -1509,7 +1509,7 @@
     "relatedArticles": "Articoli correlati",
     "backLabel": "Articoli",
     "cta": {
-      "title": "Prova l'app Bebelul Meu",
+      "title": "Prova l'app Mio Bebe",
       "desc": "Segui lo sviluppo del tuo bambino con misure, svezzamento e molto altro!",
       "openApp": "Apri l'app"
     }
@@ -1716,7 +1716,7 @@
     "lastUpdated": "Ultimo aggiornamento",
     "lastUpdatedDate": "5 gennaio 2026",
     "introduction": "Introduzione",
-    "introText": "Bebelul Meu non raccoglie né memorizza dati sui bambini sui nostri server. Elaboriamo solo l'email per l'accesso. I dati sui bambini restano sul tuo dispositivo o su Google Drive privato.",
+    "introText": "Mio Bebe non raccoglie né memorizza dati sui bambini sui nostri server. Elaboriamo solo l'email per l'accesso. I dati sui bambini restano sul tuo dispositivo o su Google Drive privato.",
     "dataCollection": "1. Quali dati raccogliamo",
     "email": "Indirizzo email:",
     "emailDesc": "usato solo per l'autenticazione e l'accesso Pro.",
@@ -1761,7 +1761,7 @@
     "close": "Chiudi"
   },
   "install": {
-    "title": "Installa Bebelul Meu",
+    "title": "Installa Mio Bebe",
     "description": "Aggiungi l'app alla schermata home per accesso rapido e notifiche affidabili.",
     "install": "Installa",
     "later": "Più tardi",
@@ -1789,7 +1789,8 @@
     "genericError": "Si è verificato un errore."
   },
   "landing": {
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
+    "welcomeMessage": "Benvenuto su Mio Bebe",
     "dashboard": "Dashboard",
     "laterButton": "Più tardi",
     "buyNowButton": "Acquista ora",

@@ -31,10 +31,10 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
   styleUrl: './header.css',
 })
 export class Header {
-  @Input() title: string = 'Bebelul Meu';
+  @Input() title: string = 'Mio Bebe';
   @Input() subtitle: string = 'Monitorizare dezvoltare bebe';
   @Input() icon: string = '👶';
-  @Input() logoSrc: string = 'assets/icons/appHeader.png';
+  @Input() logoSrc: string = 'assets/mioBebe/miobebe.png';
   @Input() showBack: boolean = false;
   @Input() backRoute: string = '/';
   @Input() bgGradient: string = 'from-blue-50 to-slate-50';

@@ -380,7 +380,7 @@
   "freeTrial": {
     "title": "🎉 Bun venit!",
     "thanks": "Mulțumim!",
-    "welcome": "Îți mulțumim că ai ales <span class='font-bold text-blue-900'>Bebelul Meu</span>!",
+    "welcome": "Îți mulțumim că ai ales <span class='font-bold text-blue-900'>Mio Bebe</span>!",
     "feature1": {
       "title": "10 zile gratuit",
       "description": "Fără a fi nevoie să adaugi cardul tău."
@@ -741,7 +741,7 @@
       "activeThisMonth": "Active în această lună"
     },
     "pdf": {
-      "generatedBy": "Raport generat de Bebelul Meu pe {{date}}",
+      "generatedBy": "Raport generat de Mio Bebe pe {{date}}",
       "monthlyReport": "Raport Lunar",
       "age": "Vârsta",
       "months": "luni",
@@ -1172,9 +1172,9 @@
     "lastUpdated": "Ultima actualizare",
     "lastUpdatedDate": "3 ianuarie 2026",
     "acceptTitle": "1. Acceptare Termeni",
-    "acceptText": "Prin accesarea și utilizarea acestei aplicații (\"Bebelul Meu\"), ești de acord cu toți termenii și condițiile expuși. Dacă nu ești de acord cu vreo parte a acestor termeni, nu poți utiliza serviciul.",
+    "acceptText": "Prin accesarea și utilizarea acestei aplicații (\"Mio Bebe\"), ești de acord cu toți termenii și condițiile expuși. Dacă nu ești de acord cu vreo parte a acestor termeni, nu poți utiliza serviciul.",
     "servicesTitle": "2. Descrierea Serviciilor",
-    "servicesIntro": "Bebelul Meu oferă funcționalități pentru urmărirea dezvoltării și sănătății copiilor, inclusiv:",
+    "servicesIntro": "Mio Bebe oferă funcționalități pentru urmărirea dezvoltării și sănătății copiilor, inclusiv:",
     "servicesMeasurements": "Urmărire măsurători (înălțime, greutate, circumferință cap)",
     "servicesVaccines": "Calendar și tracker de vaccinări",
     "servicesFeeding": "Urmărirea alimentației și introducerea de alimente noi",
@@ -1468,10 +1468,10 @@
     "seeAllArticles": "Vezi toate articolele",
     "readMore": "Citește mai mult",
     "seo": {
-      "title": "Resurse & Articole - Bebelul Meu",
+      "title": "Resurse & Articole - Mio Bebe",
       "description": "Ghiduri complete pentru părinți: vaccinări, diversificare, somn, dezvoltare bebeluș. Articole scrise de medici pediatri și specialiști în nutriție.",
       "keywords": "articole bebeluș, ghid părinți, vaccinări copii, diversificare, somn bebeluș, dezvoltare copil, hrănire bebeluș, măsurători copii",
-      "author": "Echipa Bebelul Meu"
+      "author": "Echipa Mio Bebe"
     },
     "premiumFeatures": {
       "measurements": "Măsurători PRO",
@@ -1488,7 +1488,7 @@
     "shareNote": "Îl poți trimite acum pe WhatsApp sau Messenger.",
     "linkCopied": "Link-ul a fost copiat!",
     "share": {
-      "readOnApp": "Citit pe Bebelul Meu",
+      "readOnApp": "Citit pe Mio Bebe",
       "brandTagline": "Monitorizare Dezvoltare Bebe"
     },
     "badge": {
@@ -1509,7 +1509,7 @@
     "relatedArticles": "Articole similare",
     "backLabel": "Articole",
     "cta": {
-      "title": "Încearcă aplicația Bebelul Meu",
+      "title": "Încearcă aplicația Mio Bebe",
       "desc": "Monitorizează dezvoltarea bebelușului tău cu funcții complete de măsurători, diversificare și multe altele!",
       "openApp": "Deschide aplicația"
     }
@@ -1716,7 +1716,7 @@
     "lastUpdated": "Ultima actualizare",
     "lastUpdatedDate": "5 ianuarie 2026",
     "introduction": "Introducere",
-    "introText": "Bebelul Meu nu colectează și nu stochează pe serverele noastre date despre copii. Procesăm doar adresa ta de email pentru autentificare. Datele despre copii rămân pe dispozitivul tău și, opțional, în folderul privat din contul tău Google Drive; nu păstrăm copii pe serverele noastre.",
+    "introText": "Mio Bebe nu colectează și nu stochează pe serverele noastre date despre copii. Procesăm doar adresa ta de email pentru autentificare. Datele despre copii rămân pe dispozitivul tău și, opțional, în folderul privat din contul tău Google Drive; nu păstrăm copii pe serverele noastre.",
     "dataCollection": "1. Ce date colectăm",
     "email": "Adresa de email:",
     "emailDesc": "utilizată doar pentru autentificare și acces PRO.",
@@ -1761,7 +1761,7 @@
     "close": "Închide"
   },
   "install": {
-    "title": "Instalează Bebelul Meu",
+    "title": "Instalează Mio Bebe",
     "description": "Adaugă aplicația pe ecranul principal pentru acces mai rapid și notificări mai fiabile.",
     "install": "Instalează",
     "later": "Mai târziu",
@@ -1789,7 +1789,8 @@
     "genericError": "A apărut o eroare."
   },
   "landing": {
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
+    "welcomeMessage": "Bine ai venit la Mio Bebe",
     "dashboard": "Tablou de bord",
     "laterButton": "Mai târziu",
     "buyNowButton": "Cumpără acum",

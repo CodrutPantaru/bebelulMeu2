@@ -788,8 +788,8 @@
 
 
 
-    <!-- Resurse și Articole Card -->
-    <section class="mb-4">
+    <!-- Resurse și Articole Card - Only visible for Romanian language -->
+    <section class="mb-4" *ngIf="currentLanguage() === 'ro'">
       <a routerLink="/resources" 
          class="block rounded-lg p-2.5 border shadow-sm hover:shadow transition-all group"
          [ngClass]="isDarkMode

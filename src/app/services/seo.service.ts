@@ -15,7 +15,7 @@ interface SeoMetaTags {
   providedIn: 'root'
 })
 export class SeoService {
-  private defaultTitle = 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
+  private defaultTitle = 'Mio Bebe - Monitorizare Dezvoltare Bebe';
   private defaultDescription = 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.';
   private defaultImage = '/assets/icons/appIcon-512.png';
   private baseUrl = 'https://bebelulmeu.ro';
@@ -34,8 +34,8 @@ export class SeoService {
     // Basic Meta Tags
     this.metaService.addTag({ name: 'charset', content: 'UTF-8' });
     this.metaService.addTag({ httpEquiv: 'X-UA-Compatible', content: 'IE=edge' });
-    this.metaService.addTag({ name: 'author', content: 'Bebelul Meu Team' });
-    this.metaService.addTag({ name: 'copyright', content: 'Copyright © 2024 Bebelul Meu. All rights reserved.' });
+    this.metaService.addTag({ name: 'author', content: 'Mio Bebe Team' });
+    this.metaService.addTag({ name: 'copyright', content: 'Copyright © 2024 Mio Bebe. All rights reserved.' });
     this.metaService.addTag({ name: 'language', content: 'Romanian' });
     
     // Robots & Crawling
@@ -43,7 +43,7 @@ export class SeoService {
     this.metaService.addTag({ name: 'googlebot', content: 'index, follow' });
     
     // Open Graph - Social Media
-    this.metaService.addTag({ property: 'og:site_name', content: 'Bebelul Meu' });
+    this.metaService.addTag({ property: 'og:site_name', content: 'Mio Bebe' });
     this.metaService.addTag({ property: 'og:type', content: 'website' });
     this.metaService.addTag({ property: 'og:locale', content: 'ro_RO' });
     
@@ -102,7 +102,7 @@ export class SeoService {
    */
   setHomePage(): void {
     this.updateMetaTags({
-      title: 'Bebelul Meu - Monitorizare Dezvoltare Bebe',
+      title: 'Mio Bebe - Monitorizare Dezvoltare Bebe',
       description: 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.',
       keywords: 'vaccin, copil, bebeluș, calendar vaccinare, măsurări, dezvoltare, PWA, România, aplicație mobil',
       type: 'website',
@@ -115,7 +115,7 @@ export class SeoService {
    */
   setVaccinationsPage(): void {
     this.updateMetaTags({
-      title: 'Programul de Vaccinare - Bebelul Meu',
+      title: 'Programul de Vaccinare - Mio Bebe',
       description: 'Gestionează ușor programul de vaccinare al copilului tău. Calendar complet, notificări, istoric și sincronizare cu Google Drive.',
       keywords: 'calendar vaccinare, vaccin copil, programul de imunizare, notificări vaccin',
       type: 'article',
@@ -128,7 +128,7 @@ export class SeoService {
    */
   setMeasurementsPage(): void {
     this.updateMetaTags({
-      title: 'Urmărire Măsurări Copil - Grafice WHO - Bebelul Meu',
+      title: 'Urmărire Măsurări Copil - Grafice WHO - Mio Bebe',
       description: 'Urmărește înălțimea, greutatea și perimetrul cranial cu grafice WHO. Compară măsurătorile cu standardele internaționale. Sincronizare automată.',
       keywords: 'măsurări copil, înălțime copil, greutate copil, grafice WHO, percentile',
       type: 'article',
@@ -141,7 +141,7 @@ export class SeoService {
    */
   setDiapersPage(): void {
     this.updateMetaTags({
-      title: 'Urmărire Scutece - Statistici & Grafice - Bebelul Meu',
+      title: 'Urmărire Scutece - Statistici & Grafice - Mio Bebe',
       description: 'Ține evidența zilei schimbărilor de scutece. Statistici complete și grafice pentru a înțelege rutina copilului.',
       keywords: 'scutece copil, tracker scutece, statistici scutece, urinarion copil',
       type: 'article',
@@ -154,7 +154,7 @@ export class SeoService {
    */
   setFeedingPage(): void {
     this.updateMetaTags({
-      title: 'Baby Feeding Tracker - Breastfeeding & Meals - Bebelul Meu',
+      title: 'Baby Feeding Tracker - Breastfeeding & Meals - Mio Bebe',
       description: 'Track your baby feeding schedule, breastfeeding sessions, and meal times. Keep detailed records with automatic sync.',
       keywords: 'breastfeeding tracker, baby feeding, meal tracking, feeding statistics',
       type: 'article',
@@ -167,7 +167,7 @@ export class SeoService {
    */
   setSleepPage(): void {
     this.updateMetaTags({
-      title: 'Urmărire Somn Copil - Grafice & Statistici - Bebelul Meu',
+      title: 'Urmărire Somn Copil - Grafice & Statistici - Mio Bebe',
       description: 'Ține evidența somnului copilului tău. Grafice de somn, pattern analiza și sfaturi pentru un somn sănătos.',
       keywords: 'somn copil, tracker somn, ore somn bebeluș, pattern somn',
       type: 'article',
@@ -180,7 +180,7 @@ export class SeoService {
    */
   setDevelopmentPage(): void {
     this.updateMetaTags({
-      title: 'Etape Dezvoltare Copil - Urmărire Progres - Bebelul Meu',
+      title: 'Etape Dezvoltare Copil - Urmărire Progres - Mio Bebe',
       description: 'Urmărește etapele importante de dezvoltare a copilului. Teething, rolling, crawling și alte milestone-uri.',
       keywords: 'dezvoltare copil, milestone copil, teething, etape dezvoltare',
       type: 'article',
@@ -193,7 +193,7 @@ export class SeoService {
    */
   setMedicineaPage(): void {
     this.updateMetaTags({
-      title: 'Urmărire Medicamente - Medicamente & Tratamente - Bebelul Meu',
+      title: 'Urmărire Medicamente - Medicamente & Tratamente - Mio Bebe',
       description: 'Gestionează medicamentele și tratamentele copilului. Ține evidența dozajului și frecvenței.',
       keywords: 'medicamente copil, tratament, dozaj, istoric medicamente',
       type: 'article',
@@ -206,7 +206,7 @@ export class SeoService {
    */
   setSettingsPage(): void {
     this.updateMetaTags({
-      title: 'Setări - Bebelul Meu',
+      title: 'Setări - Mio Bebe',
       description: 'Configurează setările aplicației. Sincronizare Google Drive, teme, limbi și alte opțiuni.',
       keywords: 'setări, sincronizare, Google Drive',
       type: 'article',
@@ -219,7 +219,7 @@ export class SeoService {
    */
   setPrivacyPage(): void {
     this.updateMetaTags({
-      title: 'Politica de Confidențialitate - Bebelul Meu',
+      title: 'Politica de Confidențialitate - Mio Bebe',
       description: 'Citește politica noastră de confidențialitate. Cum protejăm datele tale și ale copilului.',
       keywords: 'confidențialitate, date personale, GDPR',
       type: 'article',
@@ -232,8 +232,8 @@ export class SeoService {
    */
   setTermsPage(): void {
     this.updateMetaTags({
-      title: 'Termeni & Condiții - Bebelul Meu',
-      description: 'Citește termenii și condițiile de utilizare a aplicației Bebelul Meu.',
+      title: 'Termeni & Condiții - Mio Bebe',
+      description: 'Citește termenii și condițiile de utilizare a aplicației Mio Bebe.',
       keywords: 'termeni, condiții, utilizare',
       type: 'article',
       url: `${this.baseUrl}/terms`

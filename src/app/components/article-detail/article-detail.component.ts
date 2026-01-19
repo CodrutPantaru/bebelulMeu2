@@ -54,7 +54,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
 
       // SEO with article-specific meta tags
       this.seo.updateMetaTags({
-        title: `${article.title} - Bebelul Meu`,
+        title: `${article.title} - Mio Bebe`,
         description: article.excerpt,
         keywords: article.tags.join(', '),
         author: article.author,

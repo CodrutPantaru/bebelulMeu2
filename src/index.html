@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
   <meta charset="utf-8">
-  <title>Bebelul Meu - Monitorizare Dezvoltare Bebe</title>
+  <title id="page-title">Bebelul Meu - Monitorizare Dezvoltare Bebe</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#3b82f6">
@@ -11,24 +11,48 @@
   <meta name="keywords" content="baby tracker, vaccination schedule, feeding tracker, sleep tracker, baby development, PWA">
   
   <!-- PWA Meta Tags -->
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/pwaIcons/maskable_icon_x48.png">
-  <link rel="icon" type="image/png" sizes="72x72" href="assets/icons/pwaIcons/maskable_icon_x72.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/pwaIcons/maskable_icon_x192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/pwaIcons/maskable_icon_x512.png">
-  <link rel="shortcut icon" href="assets/icons/pwaIcons/maskable_icon_x48.png">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/mioBebe/icon-48x48.png">
+  <link rel="icon" type="image/png" sizes="72x72" href="assets/mioBebe/icon-72x72.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/mioBebe/icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/mioBebe/icon-512x512.png">
+  <link rel="shortcut icon" href="assets/mioBebe/icon-48x48.png">
+  <link id="manifest-link" rel="manifest" href="manifest-ro.webmanifest">
   <meta name="theme-color" content="#3b82f6">
+  <script>
+    // Detect language and load appropriate manifest
+    (function() {
+      const lang = localStorage.getItem('app-language') || navigator.language.split('-')[0] || 'ro';
+      const validLangs = ['ro', 'en', 'it'];
+      const selectedLang = validLangs.includes(lang) ? lang : 'ro';
+      const manifestLink = document.getElementById('manifest-link');
+      manifestLink.href = 'manifest-' + selectedLang + '.webmanifest';
+      
+      // Update page title based on language
+      const titles = {
+        ro: 'Mio Bebe - Monitorizare Dezvoltare Bebe',
+        en: 'Mio Bebe - Baby Development Monitoring',
+        it: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino'
+      };
+      document.getElementById('page-title').textContent = titles[selectedLang];
+      document.documentElement.lang = selectedLang;
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Bebelul Meu">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/pwaIcons/maskable_icon_x192.png">
-  <link rel="apple-touch-icon" sizes="167x167" href="/assets/icons/pwaIcons/maskable_icon_x192.png">
-  <link rel="apple-touch-icon" sizes="152x152" href="/assets/icons/pwaIcons/maskable_icon_x192.png">
-  <link rel="apple-touch-icon" sizes="120x120" href="/assets/icons/pwaIcons/maskable_icon_x192.png">
+  <meta name="apple-mobile-web-app-title" content="Mio Bebe">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/mioBebe/icon-180x180.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="/assets/mioBebe/icon-167x167.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/assets/mioBebe/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/assets/mioBebe/icon-120x120.png">
+  <link rel="apple-touch-startup-image" href="assets/mioBebe/splash/splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px)">
+<link rel="apple-touch-startup-image" href="assets/mioBebe/splash/splash-1668x2224.png" media="(device-width: 834px) and (device-height: 1112px)">
+<link rel="apple-touch-startup-image" href="assets/mioBebe/splash/splash-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px)">
+<link rel="apple-touch-startup-image" href="assets/mioBebe/splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px)">
+
   
   <!-- Microsoft Tiles -->
   <meta name="msapplication-TileColor" content="#3b82f6">
-  <meta name="msapplication-TileImage" content="assets/icons/pwaIcons/maskable_icon_x192.png">
+  <meta name="msapplication-TileImage" content="assets/mioBebe/icon-192x192.png">
 </head>
 <body>
   <app-root></app-root>

@@ -85,6 +85,31 @@ export class I18nService {
     } catch {
       // ignore storage errors (Safari private mode, etc.)
     }
+
+    // Update PWA manifest for the selected language
+    this.updateManifest(language);
+  }
+
+  private updateManifest(language: string): void {
+    try {
+      const manifestLink = document.getElementById('manifest-link') as HTMLLinkElement;
+      if (manifestLink) {
+        manifestLink.href = `manifest-${language}.webmanifest`;
+        // Update page title
+        const titles: Record<string, string> = {
+          ro: 'Mio Bebe - Monitorizare Dezvoltare Bebe',
+          en: 'Mio Bebe - Baby Development Monitoring',
+          it: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino'
+        };
+        if (titles[language]) {
+          document.title = titles[language];
+        }
+        document.documentElement.lang = language;
+      }
+    } catch (e) {
+      // Silently ignore any errors updating manifest
+      console.debug('Could not update PWA manifest:', e);
+    }
   }
 
   getLanguage(): string {
