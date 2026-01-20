@@ -239,23 +239,16 @@
       @if (temperatures().length >= 2) {
         <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-lg p-6 mb-6 border border-slate-700' : 'bg-white rounded-2xl shadow-lg p-6 mb-6'">
           <div class="mb-4">
-            <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'" class="text-lg font-black px-2 mb-3">
-              📊 {{ 'temperature.chart.title' | translate }}
-            </h2>
-            <div class="flex gap-2 justify-center">
-              @for (option of chartRangeOptions; track option) {
-                <button
-                  (click)="setChartRange(option)"
-                  [class.bg-red-500]="chartRange() === option"
-                  [class.text-white]="chartRange() === option"
-                  [class.bg-slate-100]="chartRange() !== option && !isDarkMode"
-                  [class.text-slate-600]="chartRange() !== option && !isDarkMode"
-                  [class.bg-slate-700]="chartRange() !== option && isDarkMode"
-                  [class.text-slate-300]="chartRange() !== option && isDarkMode"
-                  class="px-4 py-2 rounded-lg text-sm font-bold transition-colors min-w-[60px] active:scale-95">
-                  {{ getChartRangeLabel(option) }}
-                </button>
-              }
+            <div class="flex items-center justify-between gap-3 px-2 mb-3">
+              <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'" class="text-lg font-black">
+                📊 {{ 'temperature.chart.title' | translate }}
+              </h2>
+              <button (click)="resetChartZoom()"
+                class="px-3 py-2 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap"
+                [ngClass]="isDarkMode ? 'bg-slate-900 text-emerald-200 border border-slate-700 hover:bg-slate-800' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-700'">
+                <span class="hidden md:inline">🔄 Reset Zoom</span>
+                <span class="md:hidden">🔄</span>
+              </button>
             </div>
           </div>
           <div class="h-64">

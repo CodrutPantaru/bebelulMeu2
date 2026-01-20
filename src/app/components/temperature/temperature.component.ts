@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal, computed, OnInit, OnDestroy, DOCUMENT } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, OnDestroy, DOCUMENT, ViewChildren, QueryList } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
+import zoomPlugin from 'chartjs-plugin-zoom';
 import { Header } from '../header/header';
 import { HistoryListComponent, HistoryListConfig } from '../shared/history-list/history-list.component';
 import { PageFooterComponent } from '../page-footer/page-footer.component';
@@ -25,6 +26,7 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
   styleUrls: ['./temperature.component.css']
 })
 export class TemperatureComponent implements OnInit, OnDestroy {
+  @ViewChildren(BaseChartDirective) charts?: QueryList<BaseChartDirective>;
   auth = inject(AuthService);
   private storage = inject(StorageService);
   temperatureService = inject(TemperatureService);
@@ -83,23 +85,15 @@ export class TemperatureComponent implements OnInit, OnDestroy {
     emptySubtitle: 'temperature.addFirst'
   };
 
-  // Chart range selector
-  chartRange = signal<number>(7);
-  chartRangeOptions = [7, 14, 30, 0]; // 0 = all
-
-  // Chart data
+  // Chart data (full history)
   chartData = computed(() => {
     const temps = this.temperatures();
-    const range = this.chartRange();
-    const slice = range === 0 ? [...temps].reverse() : temps.slice(0, range).reverse();
-    return slice.map(t => t.value);
+    return [...temps].reverse().map(t => t.value);
   });
 
   chartLabels = computed(() => {
     const temps = this.temperatures();
-    const range = this.chartRange();
-    const slice = range === 0 ? [...temps].reverse() : temps.slice(0, range).reverse();
-    return slice.map(t => {
+    return [...temps].reverse().map(t => {
       const date = new Date(t.date);
       const dateStr = date.toLocaleDateString(this.translate.currentLang || 'ro', { 
         month: 'short', 
@@ -155,6 +149,20 @@ export class TemperatureComponent implements OnInit, OnDestroy {
             return `${context.dataset.label}: ${value}°C`;
           }
         }
+      },
+      zoom: {
+        zoom: {
+          wheel: { enabled: true },
+          pinch: { enabled: true },
+          mode: 'x'
+        },
+        pan: {
+          enabled: true,
+          mode: 'x'
+        },
+        limits: {
+          x: { min: 0 }
+        }
       }
     },
     scales: {
@@ -188,7 +196,8 @@ export class TemperatureComponent implements OnInit, OnDestroy {
       Title,
       Tooltip,
       Legend,
-      LineController
+      LineController,
+      zoomPlugin
     );
   }
 
@@ -467,12 +476,7 @@ export class TemperatureComponent implements OnInit, OnDestroy {
     this.notes.set('');
   }
 
-  setChartRange(range: number): void {
-    this.chartRange.set(range);
-  }
-
-  getChartRangeLabel(range: number): string {
-    if (range === 0) return this.translate.instant('temperature.chart.all');
-    return `${range}`;
+  resetChartZoom(): void {
+    this.charts?.forEach(chart => chart.chart?.resetZoom());
   }
 }
