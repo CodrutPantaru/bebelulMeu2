@@ -1117,7 +1117,8 @@
         "consumption": "Consum (ml)",
         "recommendedTarget": "Țintă recomandată",
         "interval": "Interval (±20%)",
-        "minimum": "Minimum"
+        "minimum": "Minimum",
+        "projection": "Proiecție"
       },
       "emptyMessage": "Adaugă primele mese pentru a vedea graficul",
       "fullscreenTitle": "Grafic Consum Alimentație"

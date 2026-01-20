@@ -1117,7 +1117,8 @@
         "consumption": "Zużycie (ml)",
         "recommendedTarget": "Zalecany cel",
         "interval": "Zakres (±20%)",
-        "minimum": "Minimum"
+        "minimum": "Minimum",
+        "projection": "Projekcja"
       },
       "emptyMessage": "Dodaj pierwsze posiłki, aby zobaczyć wykres",
       "fullscreenTitle": "Wykres spożycia pokarmu"

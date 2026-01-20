@@ -171,12 +171,6 @@
         <ng-template #emptyChart>
           <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-sm">{{ 'feeding.chart.emptyMessage' | translate }}</p>
         </ng-template>
-        <div [ngClass]="isDarkMode ? 'bg-slate-700/40 border-slate-600' : 'bg-slate-50 border-slate-100'" class="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-4 text-xs font-bold border rounded-lg p-3">
-          <div *ngFor="let day of allFeedingSummary()" [ngClass]="isDarkMode ? 'bg-slate-700/60 text-slate-200' : 'bg-white text-slate-800'" class="rounded-xl px-3 py-2 flex flex-col gap-1 border" [ngClass]="isDarkMode ? 'border-slate-600' : 'border-slate-200'">
-            <span [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'" class="text-[11px] uppercase tracking-[0.12em]">{{ day.date | date:'dd MMM':undefined:getLocale() }}</span>
-            <span>{{ day.total | number:'1.0-0' }} ml</span>
-          </div>
-        </div>
       </div>
     </section>
 

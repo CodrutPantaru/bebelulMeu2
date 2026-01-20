@@ -1092,7 +1092,8 @@
         "consumption": "Conso (ml)",
         "recommendedTarget": "Cible",
         "interval": "Écart (±20%)",
-        "minimum": "Minimum"
+        "minimum": "Minimum",
+        "projection": "Projection"
       },
       "emptyMessage": "Ajoutez des repas pour le graphique",
       "fullscreenTitle": "Graphique Consommation"

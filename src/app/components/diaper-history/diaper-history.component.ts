@@ -6,6 +6,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { AuthService } from '../../services/auth.service';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, LineController, BarController } from 'chart.js';
+import zoomPlugin from 'chartjs-plugin-zoom';
 import { StorageService } from '../../services/storage.service';
 import { DiaperService, DiaperChange } from '../../services/diaper.service';
 import { Header } from '../header/header';
@@ -13,7 +14,7 @@ import { PageFooterComponent } from '../page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { Subscription } from 'rxjs';
 
-Chart.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, LineController, BarController);
+Chart.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, LineController, BarController, zoomPlugin);
 
 @Component({
   selector: 'app-diaper-history',
@@ -24,10 +25,6 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement
 })
 export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChildren(BaseChartDirective) charts?: QueryList<BaseChartDirective>;
-  
-  fullScreenChartOpen = signal(false);
-  chartPeriod = signal<'daily' | 'weekly' | 'monthly'>('daily');
-  chartOffset = signal(0);
   lang = signal('ro');
   
   // Edit/delete state
@@ -74,11 +71,9 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
 
   chartData = computed(() => {
     const changes = this.diaperChanges();
-    const period = this.chartPeriod();
-    const offset = this.chartOffset();
     const lang = this.lang();
 
-    return this.buildChartData(changes, period, offset, lang);
+    return this.buildChartData(changes, lang);
   });
 
   get chartOptions(): ChartOptions<'bar'> {
@@ -108,6 +103,20 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
                 value: context.parsed.y
               });
             }
+          }
+        },
+        zoom: {
+          zoom: {
+            wheel: { enabled: true },
+            pinch: { enabled: true },
+            mode: 'x'
+          },
+          pan: {
+            enabled: true,
+            mode: 'x'
+          },
+          limits: {
+            x: { min: 0 }
           }
         }
       },
@@ -154,11 +163,15 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
     this.charts?.forEach(chart => chart.update());
   }
 
+  resetChartZoom(): void {
+    this.charts?.forEach(chart => chart.chart?.resetZoom());
+  }
+
   ngOnDestroy(): void {
     this.langSub?.unsubscribe();
   }
 
-  private buildChartData(changes: DiaperChange[], period: 'daily' | 'weekly' | 'monthly', offset: number, lang: string) {
+  private buildChartData(changes: DiaperChange[], lang: string) {
     const now = new Date();
     let startDate: Date;
     let endDate: Date;
@@ -167,38 +180,18 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
     const poopLabel = `💩 ${this.translate.instant('diaperHistory.changeTypes.poop')}`;
     const dryLabel = `✨ ${this.translate.instant('diaperHistory.changeTypes.dry')}`;
 
-    if (period === 'daily') {
-      endDate = new Date(now);
-      endDate.setDate(endDate.getDate() - offset);
-      startDate = new Date(endDate);
-      startDate.setDate(startDate.getDate() - 6);
-      
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(startDate);
-        d.setDate(d.getDate() + i);
-        labels.push(d.toLocaleDateString(lang, { weekday: 'short' }));
-      }
-    } else if (period === 'weekly') {
-      endDate = new Date(now);
-      endDate.setDate(endDate.getDate() - (offset * 7));
-      startDate = new Date(endDate);
-      startDate.setDate(startDate.getDate() - 27);
-      
-      for (let i = 0; i < 4; i++) {
-        const weekStart = new Date(startDate);
-        weekStart.setDate(weekStart.getDate() + (i * 7));
-        labels.push(this.translate.instant('diaperHistory.periods.weekLabel', { index: i + 1 }));
-      }
-    } else {
-      endDate = new Date(now.getFullYear(), now.getMonth() - offset, 1);
-      endDate.setMonth(endDate.getMonth() + 1);
-      endDate.setDate(0);
-      startDate = new Date(endDate.getFullYear(), endDate.getMonth(), 1);
-      
-      const daysInMonth = new Date(endDate.getFullYear(), endDate.getMonth() + 1, 0).getDate();
-      for (let i = 1; i <= daysInMonth; i++) {
-        labels.push(i.toString());
-      }
+    const sorted = [...changes].sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+
+    startDate = sorted.length > 0 ? new Date(sorted[0].timestamp) : new Date(now.getTime() - 6 * 24 * 60 * 60 * 1000);
+    startDate.setHours(0, 0, 0, 0);
+    endDate = new Date(now);
+    endDate.setHours(23, 59, 59, 999);
+
+    const days = Math.max(1, Math.floor((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1);
+    for (let i = 0; i < days; i++) {
+      const d = new Date(startDate);
+      d.setDate(d.getDate() + i);
+      labels.push(d.toLocaleDateString(lang, { month: 'short', day: 'numeric' }));
     }
 
     const wetData: number[] = new Array(labels.length).fill(0);
@@ -210,13 +203,7 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
       if (changeDate >= startDate && changeDate <= endDate) {
         let index = 0;
 
-        if (period === 'daily') {
-          index = Math.floor((changeDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
-        } else if (period === 'weekly') {
-          index = Math.floor((changeDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 7));
-        } else {
-          index = changeDate.getDate() - 1;
-        }
+        index = Math.floor((changeDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
 
         if (index >= 0 && index < labels.length) {
           if (change.type === 'wet') wetData[index]++;
@@ -254,76 +241,18 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
     };
   }
 
-  setPeriod(period: 'daily' | 'weekly' | 'monthly'): void {
-    this.chartPeriod.set(period);
-    this.chartOffset.set(0);
-    setTimeout(() => this.updateCharts(), 50);
-  }
-
-  previousPeriod(): void {
-    this.chartOffset.update(v => v + 1);
-    setTimeout(() => this.updateCharts(), 50);
-  }
-
-  nextPeriod(): void {
-    if (this.chartOffset() > 0) {
-      this.chartOffset.update(v => v - 1);
-      setTimeout(() => this.updateCharts(), 50);
-    }
-  }
-
-  canGoNext(): boolean {
-    return this.chartOffset() > 0;
-  }
-
-  getPeriodLabel(): string {
-    const period = this.chartPeriod();
-    const offset = this.chartOffset();
-    const now = new Date();
-
-    if (period === 'daily') {
-      const endDate = new Date(now);
-      endDate.setDate(endDate.getDate() - offset);
-      const startDate = new Date(endDate);
-      startDate.setDate(startDate.getDate() - 6);
-      return `${startDate.toLocaleDateString(this.lang(), { day: 'numeric', month: 'short' })} - ${endDate.toLocaleDateString(this.lang(), { day: 'numeric', month: 'short' })}`;
-    } else if (period === 'weekly') {
-      const endDate = new Date(now);
-      endDate.setDate(endDate.getDate() - (offset * 7));
-      const startDate = new Date(endDate);
-      startDate.setDate(startDate.getDate() - 27);
-      return `${startDate.toLocaleDateString(this.lang(), { day: 'numeric', month: 'short' })} - ${endDate.toLocaleDateString(this.lang(), { day: 'numeric', month: 'short' })}`;
-    } else {
-      const targetDate = new Date(now.getFullYear(), now.getMonth() - offset, 1);
-        return targetDate.toLocaleDateString(this.lang(), { month: 'long', year: 'numeric' });
-    }
-  }
-
   getStats() {
     const changes = this.diaperChanges();
-    const period = this.chartPeriod();
-    const offset = this.chartOffset();
+    const sorted = [...changes].sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
     
     const now = new Date();
     let startDate: Date;
     let endDate: Date;
 
-    if (period === 'daily') {
-      endDate = new Date(now);
-      endDate.setDate(endDate.getDate() - offset);
-      startDate = new Date(endDate);
-      startDate.setDate(startDate.getDate() - 6);
-    } else if (period === 'weekly') {
-      endDate = new Date(now);
-      endDate.setDate(endDate.getDate() - (offset * 7));
-      startDate = new Date(endDate);
-      startDate.setDate(startDate.getDate() - 27);
-    } else {
-      endDate = new Date(now.getFullYear(), now.getMonth() - offset, 1);
-      endDate.setMonth(endDate.getMonth() + 1);
-      endDate.setDate(0);
-      startDate = new Date(endDate.getFullYear(), endDate.getMonth(), 1);
-    }
+    startDate = sorted.length > 0 ? new Date(sorted[0].timestamp) : new Date(now);
+    startDate.setHours(0, 0, 0, 0);
+    endDate = new Date(now);
+    endDate.setHours(23, 59, 59, 999);
 
     const periodChanges = changes.filter(c => {
       const date = new Date(c.timestamp);
@@ -345,15 +274,6 @@ export class DiaperHistoryComponent implements OnInit, AfterViewInit, OnDestroy 
       dry,
       avgPerDay
     };
-  }
-
-  openFullScreenChart(): void {
-    this.fullScreenChartOpen.set(true);
-    setTimeout(() => this.updateCharts(), 100);
-  }
-
-  closeFullScreenChart(): void {
-    this.fullScreenChartOpen.set(false);
   }
 
   goBack(): void {

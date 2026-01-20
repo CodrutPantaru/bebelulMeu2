@@ -22,47 +22,7 @@
     }
 
     @if (activeChild()) {
-      <!-- Period Selector -->
-      <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-lg p-4 border border-slate-700' : 'bg-white rounded-2xl shadow-lg p-4'">
-        <div class="flex items-center justify-between gap-2">
-          <button (click)="previousPeriod()"
-            [ngClass]="isDarkMode ? 'px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold transition' : 'px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 font-bold transition'">
-            ← {{ 'common.previous' | translate }}
-          </button>
-          
-          <div class="flex-1 text-center">
-            <p [ngClass]="isDarkMode ? 'text-sm font-semibold text-green-400 uppercase' : 'text-sm font-semibold text-green-600 uppercase'">{{ getPeriodLabel() }}</p>
-          </div>
-
-          <button (click)="nextPeriod()" [disabled]="!canGoNext()"
-            [ngClass]="isDarkMode ? 'px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 disabled:opacity-50 font-bold transition' : 'px-4 py-2 rounded-lg bg-green-100 hover:bg-green-200 disabled:opacity-50 font-bold transition'">
-            {{ 'common.next' | translate }} →
-          </button>
-        </div>
-
-        <div class="flex gap-2 mt-4">
-          <button (click)="setPeriod('daily')"
-            [class]="chartPeriod() === 'daily' 
-              ? (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-600 text-white transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition')
-              : (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-700 text-slate-200 hover:bg-slate-600 transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition')">
-            {{ 'diaperHistory.periods.daily' | translate }}
-          </button>
-          <button (click)="setPeriod('weekly')"
-            [class]="chartPeriod() === 'weekly' 
-              ? (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-600 text-white transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition')
-              : (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-700 text-slate-200 hover:bg-slate-600 transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition')">
-            {{ 'diaperHistory.periods.weekly' | translate }}
-          </button>
-          <button (click)="setPeriod('monthly')"
-            [class]="chartPeriod() === 'monthly' 
-              ? (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-600 text-white transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-green-500 text-white transition')
-              : (isDarkMode ? 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-700 text-slate-200 hover:bg-slate-600 transition' : 'flex-1 px-3 py-2 rounded-lg font-bold text-sm bg-slate-100 text-slate-700 hover:bg-green-100 transition')">
-            {{ 'diaperHistory.periods.monthly' | translate }}
-          </button>
-        </div>
-      </div>
-
-      <!-- Stats Cards -->
+      <!-- Stats Cards (full history) -->
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-md p-4 border-l-4 border-green-500' : 'bg-white rounded-2xl shadow-md p-4 border-l-4 border-green-500'">
           <p [ngClass]="isDarkMode ? 'text-xs text-green-400 font-bold uppercase' : 'text-xs text-green-600 font-bold uppercase'">{{ 'diaperHistory.stats.total' | translate }}</p>
@@ -91,9 +51,11 @@
         <div [ngClass]="isDarkMode ? 'bg-slate-800 rounded-2xl shadow-lg p-6 border border-slate-700' : 'bg-green-50 rounded-2xl shadow-lg p-6'">
           <div class="flex items-center justify-between mb-4">
             <h3 [ngClass]="isDarkMode ? 'text-xl font-black text-slate-100' : 'text-xl font-black text-slate-800'">{{ 'diaperHistory.chart.title' | translate }}</h3>
-            <button (click)="openFullScreenChart()"
-              [ngClass]="isDarkMode ? 'px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition' : 'px-3 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 font-bold text-sm transition'">
-              {{ 'diaperHistory.chart.expand' | translate }}
+            <button (click)="resetChartZoom()"
+              class="px-3 py-2 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap"
+              [ngClass]="isDarkMode ? 'bg-slate-900 text-emerald-200 border border-slate-700 hover:bg-slate-800' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-700'">
+              <span class="hidden md:inline">🔄 Reset Zoom</span>
+              <span class="md:hidden">🔄</span>
             </button>
           </div>
           <div class="h-64">
@@ -323,23 +285,6 @@
     <div content>
       <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'">{{ 'diaperHistory.modals.deleteMessage' | translate }}</p>
       <p [ngClass]="isDarkMode ? 'text-sm text-slate-400 mt-2' : 'text-sm text-slate-500 mt-2'">{{ 'diaperHistory.modals.deleteHint' | translate }}</p>
-    </div>
-  </app-modal-layout>
-
-  <!-- Full Screen Chart Modal -->
-  <app-modal-layout *ngIf="fullScreenChartOpen()"
-    [title]="('diaperHistory.chart.fullTitle' | translate:{ period: getPeriodLabel() })"
-    [icon]="'📊'"
-    [theme]="'amber'"
-    [showSaveButton]="false"
-    [closeLabel]="'common.close' | translate"
-    (close)="closeFullScreenChart()">
-    <div content class="h-[60vh]">
-      <canvas baseChart
-        type="bar"
-        [data]="chartData()"
-        [options]="chartOptions">
-      </canvas>
     </div>
   </app-modal-layout>
 

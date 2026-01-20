@@ -1117,7 +1117,8 @@
         "consumption": "Verbrauch (ml)",
         "recommendedTarget": "Empfohlenes Ziel",
         "interval": "Bereich (±20%)",
-        "minimum": "Minimum"
+        "minimum": "Minimum",
+        "projection": "Projektion"
       },
       "emptyMessage": "Erste Mahlzeiten hinzufügen, um die Grafik zu sehen",
       "fullscreenTitle": "Grafik Ernährungsverbrauch"

@@ -1117,7 +1117,8 @@
         "consumption": "Verbruik (ml)",
         "recommendedTarget": "Aanbevolen doel",
         "interval": "Interval (±20%)",
-        "minimum": "Minimum"
+        "minimum": "Minimum",
+        "projection": "Projectie"
       },
       "emptyMessage": "Voeg de eerste maaltijden toe om de grafiek te zien",
       "fullscreenTitle": "Grafiek Voedingsverbruik"

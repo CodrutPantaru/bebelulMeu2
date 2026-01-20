@@ -1117,7 +1117,8 @@
         "consumption": "Consumption (ml)",
         "recommendedTarget": "Recommended target",
         "interval": "Interval (±20%)",
-        "minimum": "Minimum"
+        "minimum": "Minimum",
+        "projection": "Projection"
       },
       "emptyMessage": "Add first meals to see the chart",
       "fullscreenTitle": "Feeding Consumption Chart"

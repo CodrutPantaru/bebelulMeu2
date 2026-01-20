@@ -1117,7 +1117,8 @@
         "consumption": "Consumo (ml)",
         "recommendedTarget": "Meta recomendada",
         "interval": "Intervalo (±20%)",
-        "minimum": "Mínimo"
+        "minimum": "Mínimo",
+        "projection": "Projeção"
       },
       "emptyMessage": "Adicione as primeiras refeições para ver o gráfico",
       "fullscreenTitle": "Gráfico de Consumo Alimentar"

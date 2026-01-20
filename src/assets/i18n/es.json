@@ -1117,7 +1117,8 @@
         "consumption": "Consumo (ml)",
         "recommendedTarget": "Objetivo recomendado",
         "interval": "Rango (±20%)",
-        "minimum": "Mínimo"
+        "minimum": "Mínimo",
+        "projection": "Proyección"
       },
       "emptyMessage": "Añade las primeras tomas para ver el gráfico",
       "fullscreenTitle": "Gráfico de consumo de alimentación"
