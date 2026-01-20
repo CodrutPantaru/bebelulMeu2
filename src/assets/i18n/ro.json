@@ -84,7 +84,19 @@
     "tooYoung_female": "Prea mică",
     "years": "ani",
     "months": "luni",
-    "upgradeToPro": "Treci la PRO"
+    "upgradeToPro": "Treci la PRO",
+    "name": "Nume",
+    "gender": "Gen",
+    "male": "Băiat",
+    "female": "Fată",
+    "birthDate": "Data nașterii",
+    "startTime": "Ora de start",
+    "endTime": "Ora de finalizare",
+    "duration": "Durată",
+    "type": "Tip",
+    "value": "Valoare",
+    "volume": "Volum",
+    "dosage": "Doză"
   },
   "errors": {
     "waitForDriveData": "Așteaptă să se încarce datele din Drive."
@@ -678,12 +690,18 @@
   },
   "monthlyReports": {
     "title": "Rapoarte Lunare",
+    "summary": "Rezumat Lunar",
     "ageInMonths": "Vârsta în luni",
     "exportPDF": "📥 Export PDF",
     "shareReport": "📤 Trimite raport",
     "exportSuccess": "✅ Raport exportat cu succes!",
     "exportError": "❌ Eroare la export",
     "copiedToClipboard": "✅ Raport copiat în clipboard!",
+    "sleepHours": "Ore de somn",
+    "feedingSessions": "Sesiuni hrănire",
+    "totalFeeding": "Total hrănire",
+    "avgFeeding": "Medie hrănire",
+    "noData": "Nu sunt date disponibile pentru această lună",
     "months": {
       "january": "Ianuarie",
       "february": "Februarie",
@@ -2209,5 +2227,16 @@
     "nl": "Nederlands",
     "pl": "Polski",
     "pt": "Português"
+  },
+  "adblock": {
+    "detectedTitle": "AdBlock detectat",
+    "detectedMessage": "Aplicația nu poate funcționa cu AdBlock activat. Îți rugăm să dezactivezi blocatorul de reclame pentru a continua.",
+    "helpMessage": "Dacă nu știi cum să dezactivezi AdBlock, urmează pașii de mai jos.",
+    "instructions": "Cum să dezactivezi AdBlock",
+    "step1": "Click pe iconul AdBlock din colțul din dreapta sus al browserului",
+    "step2": "Click pe \"Disable on this site\" (Dezactivează pe acest site)",
+    "step3": "Reîncarcă pagina cu F5 sau Ctrl+R",
+    "step4": "Reîncearcă să accesezi aplicația",
+    "retryButton": "Reîncearcă"
   }
 }

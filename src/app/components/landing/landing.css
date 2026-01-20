@@ -1119,3 +1119,8 @@
 :host-context(.dark) .glow-two-girl {
 	background: radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
 }
+
+.ad-container{
+	height: 100px !important;
+	max-height: 100px !important;
+}

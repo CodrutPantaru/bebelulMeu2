@@ -84,7 +84,19 @@
     "tooYoung_female": "Zu jung",
     "years": "Jahre",
     "months": "Monate",
-    "upgradeToPro": "Upgrade auf PRO"
+    "upgradeToPro": "Upgrade auf PRO",
+    "name": "Name",
+    "gender": "Geschlecht",
+    "male": "Junge",
+    "female": "Mädchen",
+    "birthDate": "Geburtsdatum",
+    "startTime": "Startzeit",
+    "endTime": "Endzeit",
+    "duration": "Dauer",
+    "type": "Typ",
+    "value": "Wert",
+    "volume": "Volumen",
+    "dosage": "Dosierung"
   },
   "errors": {
     "waitForDriveData": "Warten Sie, bis die Drive-Daten geladen sind."
@@ -678,12 +690,18 @@
   },
   "monthlyReports": {
     "title": "Monatsberichte",
+    "summary": "Monatliche Zusammenfassung",
     "ageInMonths": "Alter in Monaten",
     "exportPDF": "📥 PDF Export",
     "shareReport": "📤 Bericht senden",
     "exportSuccess": "✅ Bericht erfolgreich exportiert!",
     "exportError": "❌ Fehler beim Export",
     "copiedToClipboard": "✅ Bericht in Zwischenablage kopiert!",
+    "sleepHours": "Schlafstunden",
+    "feedingSessions": "Fütterungssitzungen",
+    "totalFeeding": "Gesamtfütterung",
+    "avgFeeding": "Durchschnittliche Fütterung",
+    "noData": "Keine Daten für diesen Monat verfügbar",
     "months": {
       "january": "Januar",
       "february": "Februar",
@@ -2210,5 +2228,16 @@
     "nl": "Nederlands",
     "pl": "Polski",
     "pt": "Português"
+  },
+  "adblock": {
+    "detectedTitle": "AdBlock erkannt",
+    "detectedMessage": "Die App kann nicht mit aktiviertem AdBlock funktionieren. Bitte deaktiviere den Adblocker, um fortzufahren.",
+    "helpMessage": "Wenn du nicht weißt, wie du AdBlock deaktivierst, folge den nachstehenden Schritten.",
+    "instructions": "So deaktivierst du AdBlock",
+    "step1": "Klicke auf das AdBlock-Symbol in der oberen rechten Ecke deines Browsers",
+    "step2": "Klicke auf \"Auf dieser Website deaktivieren\"",
+    "step3": "Lade die Seite mit F5 oder Strg+R neu",
+    "step4": "Versuche erneut, auf die App zuzugreifen",
+    "retryButton": "Erneut versuchen"
   }
 }

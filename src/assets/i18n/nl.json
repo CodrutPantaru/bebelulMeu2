@@ -84,7 +84,19 @@
     "tooYoung_female": "Te jong",
     "years": "jaar",
     "months": "maanden",
-    "upgradeToPro": "Upgrade naar PRO"
+    "upgradeToPro": "Upgrade naar PRO",
+    "name": "Naam",
+    "gender": "Geslacht",
+    "male": "Jongen",
+    "female": "Meisje",
+    "birthDate": "Geboortedatum",
+    "startTime": "Starttijd",
+    "endTime": "Eindtijd",
+    "duration": "Duur",
+    "type": "Type",
+    "value": "Waarde",
+    "volume": "Volume",
+    "dosage": "Dosering"
   },
   "errors": {
     "waitForDriveData": "Wacht tot de gegevens van Drive zijn geladen."
@@ -678,12 +690,18 @@
   },
   "monthlyReports": {
     "title": "Maandoverzichten",
+    "summary": "Maandoverzicht",
     "ageInMonths": "Leeftijd in maanden",
     "exportPDF": "📥 PDF exporteren",
     "shareReport": "📤 Rapport delen",
     "exportSuccess": "✅ Rapport succesvol geëxporteerd!",
     "exportError": "❌ Fout bij exporteren",
     "copiedToClipboard": "✅ Rapport gekopieerd naar klembord!",
+    "sleepHours": "Uren slaap",
+    "feedingSessions": "Voedingssessies",
+    "totalFeeding": "Totale voeding",
+    "avgFeeding": "Gemiddelde voeding",
+    "noData": "Geen gegevens beschikbaar voor deze maand",
     "months": {
       "january": "Januari",
       "february": "Februari",
@@ -2160,5 +2178,16 @@
     "nl": "Nederlands",
     "pl": "Polski",
     "pt": "Português"
+  },
+  "adblock": {
+    "detectedTitle": "AdBlock gedetecteerd",
+    "detectedMessage": "De app kan niet werken met AdBlock ingeschakeld. Schakel de adblocker uit om door te gaan.",
+    "helpMessage": "Als je niet weet hoe je AdBlock uitschakelt, volg de onderstaande stappen.",
+    "instructions": "AdBlock uitschakelen",
+    "step1": "Klik op het AdBlock-pictogram in de rechterbovenhoek van je browser",
+    "step2": "Klik op \"Uitschakelen op deze site\"",
+    "step3": "Herlaad de pagina met F5 of Ctrl+R",
+    "step4": "Probeer opnieuw toegang te krijgen tot de app",
+    "retryButton": "Opnieuw proberen"
   }
 }

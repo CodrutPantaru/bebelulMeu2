@@ -1,0 +1,280 @@
+<app-header></app-header>
+
+<div class="min-h-screen bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
+  <div class="container mx-auto px-3 sm:px-4 py-6 sm:py-8">
+    <!-- Page Title -->
+    <div class="mb-6 sm:mb-8">
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">{{ 'monthlyReports.title' | translate }}</h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">{{ activeChild()?.name }}</p>
+    </div>
+
+    <!-- Child Summary Card -->
+    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8 border border-blue-100 dark:border-blue-800">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">{{ 'common.name' | translate }}</p>
+          <p class="text-base sm:text-lg font-semibold">{{ activeChild()?.name }}</p>
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">{{ 'monthlyReports.ageInMonths' | translate }}</p>
+          <p class="text-base sm:text-lg font-semibold">{{ childAge() }} {{ 'common.months' | translate }}</p>
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">{{ 'common.gender' | translate }}</p>
+          <p class="text-base sm:text-lg font-semibold">{{ activeChild()?.sex === 'male' ? ('common.male' | translate) : ('common.female' | translate) }}</p>
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">{{ 'common.birthDate' | translate }}</p>
+          <p class="text-base sm:text-lg font-semibold">{{ (activeChild()?.birthDate | date: 'dd.MM.yyyy') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Month Navigation -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 sm:mb-8">
+      <div class="flex flex-wrap gap-2 sm:gap-4 items-center">
+        <button (click)="previousMonth()" class="px-3 sm:px-4 py-2 text-sm sm:text-base bg-slate-200 dark:bg-slate-700 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+          ← {{ 'common.previous' | translate }}
+        </button>
+        <h2 class="text-xl sm:text-2xl font-bold text-center flex-1 sm:flex-none">{{ getMonthLabel() }}</h2>
+        <button (click)="nextMonth()" class="px-3 sm:px-4 py-2 text-sm sm:text-base bg-slate-200 dark:bg-slate-700 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+          {{ 'common.next' | translate }} →
+        </button>
+      </div>
+      <button 
+        (click)="exportToPDF()"
+        [disabled]="isExporting()"
+        class="w-full sm:w-auto px-4 sm:px-6 py-2 text-sm sm:text-base bg-blue-500 hover:bg-blue-600 disabled:bg-slate-400 text-white rounded-lg transition font-semibold flex items-center justify-center sm:justify-start gap-2">
+        <span *ngIf="!isExporting()">📥</span>
+        <span *ngIf="isExporting()" class="inline-block animate-spin">⌛</span>
+        {{ isExporting() ? ('common.loading' | translate) : ('monthlyReports.exportPDF' | translate) }}
+      </button>
+    </div>
+
+    <!-- Report Content (for PDF export) -->
+    <div class="report-content bg-white dark:bg-slate-700 rounded-lg p-4 sm:p-6 md:p-8 shadow-lg">
+      <!-- Statistics Grid -->
+      <h3 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">{{ 'monthlyReports.summary' | translate }}</h3>
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4 mb-6 sm:mb-8">
+        <div class="p-3 sm:p-3 rounded-lg flex flex-col items-center text-center gap-1 min-h-20 border border-slate-200 dark:border-slate-700 bg-transparent dark:bg-transparent">
+          <p class="text-xs sm:text-sm leading-snug text-slate-600 dark:text-slate-400 break-words whitespace-normal">{{ 'monthlyReports.measurements.title' | translate }}</p>
+          <p class="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">{{ monthlyStats().totalMeasurements }}</p>
+        </div>
+        <div class="p-3 sm:p-3 rounded-lg flex flex-col items-center text-center gap-1 min-h-20 border border-slate-200 dark:border-slate-700 bg-transparent dark:bg-transparent">
+          <p class="text-xs sm:text-sm leading-snug text-slate-600 dark:text-slate-400 break-words whitespace-normal">{{ 'monthlyReports.sleepHours' | translate }}</p>
+          <p class="text-2xl sm:text-3xl font-bold text-green-600 dark:text-green-400">{{ monthlyStats().totalSleepHours }}h</p>
+        </div>
+        <div class="p-3 sm:p-3 rounded-lg flex flex-col items-center text-center gap-1 min-h-20 border border-slate-200 dark:border-slate-700 bg-transparent dark:bg-transparent">
+          <p class="text-xs sm:text-sm leading-snug text-slate-600 dark:text-slate-400 break-words whitespace-normal">{{ 'monthlyReports.feedingSessions' | translate }}</p>
+          <p class="text-2xl sm:text-3xl font-bold text-orange-600 dark:text-orange-400">{{ monthlyStats().feedingCount }}</p>
+        </div>
+        <div class="p-3 sm:p-3 rounded-lg flex flex-col items-center text-center gap-1 min-h-20 border border-slate-200 dark:border-slate-700 bg-transparent dark:bg-transparent">
+          <p class="text-xs sm:text-sm leading-snug text-slate-600 dark:text-slate-400 break-words whitespace-normal">{{ 'monthlyReports.totalFeeding' | translate }}</p>
+          <p class="text-2xl sm:text-3xl font-bold text-purple-600 dark:text-purple-400">{{ monthlyStats().totalFeedingMl }}ml</p>
+        </div>
+        <div class="p-3 sm:p-3 rounded-lg flex flex-col items-center text-center gap-1 min-h-20 border border-slate-200 dark:border-slate-700 bg-transparent dark:bg-transparent">
+          <p class="text-xs sm:text-sm leading-snug text-slate-600 dark:text-slate-400 break-words whitespace-normal">{{ 'monthlyReports.avgFeeding' | translate }}</p>
+          <p class="text-2xl sm:text-3xl font-bold text-pink-600 dark:text-pink-400">{{ monthlyStats().avgFeedingMl }}ml</p>
+        </div>
+        <div class="p-3 sm:p-3 rounded-lg flex flex-col items-center text-center gap-1 min-h-20 border border-slate-200 dark:border-slate-700 bg-transparent dark:bg-transparent">
+          <p class="text-xs sm:text-sm leading-snug text-slate-600 dark:text-slate-400 break-words whitespace-normal">{{ 'monthlyReports.diapers.title' | translate }}</p>
+          <p class="text-2xl sm:text-3xl font-bold text-indigo-600 dark:text-indigo-400">{{ monthlyStats().totalDiapers }}</p>
+        </div>
+      </div>
+
+      <!-- Measurements Section with Charts -->
+      <div *ngIf="monthlyMeasurements().length > 0" class="mb-8">
+        <h4 class="text-lg sm:text-xl font-bold mb-6">📏 {{ 'measurements.title' | translate }}</h4>
+        
+        <!-- Weight Subsection -->
+        <div *ngIf="weightMeasurements().length > 0" class="mb-8 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg">
+          <h5 class="text-md sm:text-lg font-semibold mb-4 text-blue-600 dark:text-blue-400">⚖️ {{ 'measurements.weight' | translate }}</h5>
+          <div class="mb-4 chart-container" style="height: 280px;">
+            <canvas id="weightChart" class="w-full h-full"></canvas>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="measurement-table w-full border-collapse border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+              <thead class="bg-slate-100 dark:bg-slate-700">
+                <tr>
+                  <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.date' | translate }}</th>
+                  <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-right">{{ 'common.value' | translate }} (kg)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let m of weightMeasurements()" class="hover:bg-slate-50 dark:hover:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700">
+                  <td class="px-1 sm:px-1 py-0.5">{{ m.date | date: 'dd.MM.yyyy HH:mm' }}</td>
+                  <td class="px-1 sm:px-1 py-0.5 text-right font-semibold">{{ m.value }} kg</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Height Subsection -->
+        <div *ngIf="heightMeasurements().length > 0" class="mb-8 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg">
+          <h5 class="text-md sm:text-lg font-semibold mb-4 text-green-600 dark:text-green-400">📐 {{ 'measurements.height' | translate }}</h5>
+          <div class="mb-4 chart-container" style="height: 280px;">
+            <canvas id="heightChart" class="w-full h-full"></canvas>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="measurement-table w-full border-collapse border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+              <thead class="bg-slate-100 dark:bg-slate-700">
+                <tr>
+                  <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.date' | translate }}</th>
+                  <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-right">{{ 'common.value' | translate }} (cm)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let m of heightMeasurements()" class="hover:bg-slate-50 dark:hover:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700">
+                  <td class="px-1 sm:px-1 py-0.5">{{ m.date | date: 'dd.MM.yyyy HH:mm' }}</td>
+                  <td class="px-1 sm:px-1 py-0.5 text-right font-semibold">{{ m.value }} cm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Head Circumference Subsection -->
+        <div *ngIf="headCircumferenceMeasurements().length > 0" class="mb-8 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg">
+          <h5 class="text-md sm:text-lg font-semibold mb-4 text-purple-600 dark:text-purple-400">👶 {{ 'measurements.headCircumference' | translate }}</h5>
+          <div class="mb-4 chart-container" style="height: 280px;">
+            <canvas id="headChart" class="w-full h-full"></canvas>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="measurement-table w-full border-collapse border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+              <thead class="bg-slate-100 dark:bg-slate-700">
+                <tr>
+                  <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.date' | translate }}</th>
+                  <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-right">{{ 'common.value' | translate }} (cm)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let m of headCircumferenceMeasurements()" class="hover:bg-slate-50 dark:hover:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700">
+                  <td class="px-1 sm:px-1 py-0.5">{{ m.date | date: 'dd.MM.yyyy HH:mm' }}</td>
+                  <td class="px-1 sm:px-1 py-0.5 text-right font-semibold">{{ m.value }} cm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sleep Table -->
+      <div *ngIf="monthlySleep().length > 0" class="mb-8">
+        <h4 class="text-lg sm:text-xl font-bold mb-4">😴 {{ 'sleeping.title' | translate }}</h4>
+        <div class="overflow-x-auto -mx-4 sm:mx-0 sm:rounded-lg">
+          <table class="w-full border-collapse border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+            <thead class="bg-slate-100 dark:bg-slate-700">
+              <tr>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.date' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.startTime' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.endTime' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-right">{{ 'common.duration' | translate }} (min)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of monthlySleep()" class="hover:bg-slate-50 dark:hover:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700">
+                <td class="px-1 sm:px-1 py-0.5">{{ s.date | date: 'dd.MM.yyyy' }}</td>
+                <td class="px-1 sm:px-1 py-0.5">{{ s.startTime | date: 'HH:mm' }}</td>
+                <td class="px-1 sm:px-1 py-0.5">{{ s.endTime | date: 'HH:mm' }}</td>
+                <td class="px-1 sm:px-1 py-0.5 text-right font-semibold">{{ s.duration }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feeding Table -->
+      <div *ngIf="monthlyFeeding().length > 0" class="mb-8">
+        <h4 class="text-lg sm:text-xl font-bold mb-4">🍼 {{ 'feeding.title' | translate }}</h4>
+        <div class="overflow-x-auto -mx-4 sm:mx-0 sm:rounded-lg">
+          <table class="w-full border-collapse border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+            <thead class="bg-slate-100 dark:bg-slate-700">
+              <tr>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.date' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.time' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.type' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-right">{{ 'common.volume' | translate }} (ml)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let f of monthlyFeeding()" class="hover:bg-slate-50 dark:hover:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700">
+                <td class="px-1 sm:px-1 py-0.5">{{ f.timestamp | date: 'dd.MM.yyyy' }}</td>
+                <td class="px-1 sm:px-1 py-0.5">{{ f.timestamp | date: 'HH:mm' }}</td>
+                <td class="px-1 sm:px-1 py-0.5">{{ f.type }}</td>
+                <td class="px-1 sm:px-1 py-0.5 text-right font-semibold">{{ f.volumeMl }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Diapers Table -->
+      <div *ngIf="monthlyDiapers().length > 0" class="mb-8">
+        <h4 class="text-lg sm:text-xl font-bold mb-4">🧷 {{ 'diapers.title' | translate }}</h4>
+        <div class="overflow-x-auto -mx-4 sm:mx-0 sm:rounded-lg">
+          <table class="w-full border-collapse border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+            <thead class="bg-slate-100 dark:bg-slate-700">
+              <tr>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.date' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.time' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.type' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left hidden sm:table-cell">{{ 'common.notes' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let d of monthlyDiapers()" class="hover:bg-slate-50 dark:hover:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700">
+                <td class="px-1 sm:px-1 py-0.5">{{ d.timestamp | date: 'dd.MM.yyyy' }}</td>
+                <td class="px-1 sm:px-1 py-0.5">{{ d.timestamp | date: 'HH:mm' }}</td>
+                <td class="px-1 sm:px-1 py-0.5">
+                  <span *ngIf="d.type === 'wet'" class="text-blue-600 dark:text-blue-400">💧</span>
+                  <span *ngIf="d.type === 'poop'" class="text-yellow-600 dark:text-yellow-400">💩</span>
+                  <span *ngIf="d.type === 'dry'" class="text-green-600 dark:text-green-400">✓</span>
+                </td>
+                <td class="px-1 sm:px-1 py-0.5 text-left hidden sm:table-cell text-xs">{{ d.notes }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Treatments Table -->
+      <div *ngIf="monthlyTreatments().length > 0" class="mb-8">
+        <h4 class="text-lg sm:text-xl font-bold mb-4">💊 {{ 'treatments.title' | translate }}</h4>
+        <div class="overflow-x-auto -mx-4 sm:mx-0 sm:rounded-lg">
+          <table class="w-full border-collapse border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+            <thead class="bg-slate-100 dark:bg-slate-700">
+              <tr>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.name' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.date' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-left">{{ 'common.time' | translate }}</th>
+                <th class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-right">{{ 'common.dosage' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let t of monthlyTreatments()">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/50 bg-slate-100 dark:bg-slate-700/50">
+                  <td class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 font-semibold">{{ t.medicineName }}</td>
+                  <td class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5" colspan="3"></td>
+                </tr>
+                <tr *ngFor="let dose of (t.dosesForMonth || [])" class="hover:bg-slate-100 dark:hover:bg-slate-700/30 border-b border-slate-200 dark:border-slate-700">
+                  <td class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5"></td>
+                  <td class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5">{{ dose.takenAt | date: 'dd.MM.yyyy' }}</td>
+                  <td class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5">{{ dose.takenAt | date: 'HH:mm' }}</td>
+                  <td class="border border-slate-200 dark:border-slate-700 px-1 sm:px-1 py-0.5 text-right font-semibold">{{ dose.dosage }}</td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="monthlyMeasurements().length === 0 && monthlySleep().length === 0 && monthlyFeeding().length === 0 && monthlyDiapers().length === 0 && monthlyTreatments().length === 0" class="text-center py-12">
+        <p class="text-slate-500 dark:text-slate-400 text-lg">{{ 'monthlyReports.noData' | translate }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-page-footer></app-page-footer>

@@ -84,7 +84,19 @@
     "tooYoung_female": "Too young",
     "years": "years",
     "months": "months",
-    "upgradeToPro": "Upgrade to PRO"
+    "upgradeToPro": "Upgrade to PRO",
+    "name": "Name",
+    "gender": "Gender",
+    "male": "Boy",
+    "female": "Girl",
+    "birthDate": "Birth Date",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "duration": "Duration",
+    "type": "Type",
+    "value": "Value",
+    "volume": "Volume",
+    "dosage": "Dosage"
   },
   "errors": {
     "waitForDriveData": "Waiting for Drive data to load."
@@ -678,12 +690,18 @@
   },
   "monthlyReports": {
     "title": "Monthly Reports",
+    "summary": "Monthly Summary",
     "ageInMonths": "Age in months",
     "exportPDF": "📥 Export PDF",
     "shareReport": "📤 Send report",
     "exportSuccess": "✅ Report exported successfully!",
     "exportError": "❌ Export error",
     "copiedToClipboard": "✅ Report copied to clipboard!",
+    "sleepHours": "Sleep Hours",
+    "feedingSessions": "Feeding Sessions",
+    "totalFeeding": "Total Feeding",
+    "avgFeeding": "Avg Feeding",
+    "noData": "No data available for this month",
     "months": {
       "january": "January",
       "february": "February",
@@ -2210,5 +2228,16 @@
     "nl": "Nederlands",
     "pl": "Polski",
     "pt": "Português"
+  },
+  "adblock": {
+    "detectedTitle": "AdBlock Detected",
+    "detectedMessage": "The app cannot work with AdBlock enabled. Please disable the ad blocker to continue.",
+    "helpMessage": "If you don't know how to disable AdBlock, follow the steps below.",
+    "instructions": "How to disable AdBlock",
+    "step1": "Click the AdBlock icon in the top-right corner of your browser",
+    "step2": "Click \"Disable on this site\"",
+    "step3": "Reload the page with F5 or Ctrl+R",
+    "step4": "Try accessing the app again",
+    "retryButton": "Retry"
   }
 }

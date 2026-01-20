@@ -47,7 +47,8 @@ import { AdSenseService } from '../../../services/adsense.service';
       align-items: center;
       justify-content: center;
       position: relative;
-      min-height: 50px;
+      min-height: 100px;
+      max-height:100px;
     }
 
     /* Extra space on larger screens */

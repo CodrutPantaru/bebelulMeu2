@@ -84,7 +84,19 @@
     "tooYoung_female": "Troppo piccola",
     "years": "anni",
     "months": "mesi",
-    "upgradeToPro": "Passa a PRO"
+    "upgradeToPro": "Passa a PRO",
+    "name": "Nome",
+    "gender": "Genere",
+    "male": "Maschio",
+    "female": "Femmina",
+    "birthDate": "Data di nascita",
+    "startTime": "Ora di inizio",
+    "endTime": "Ora di fine",
+    "duration": "Durata",
+    "type": "Tipo",
+    "value": "Valore",
+    "volume": "Volume",
+    "dosage": "Dosaggio"
   },
   "errors": {
     "waitForDriveData": "Attendi il caricamento dei dati da Drive."
@@ -678,12 +690,18 @@
   },
   "monthlyReports": {
     "title": "Rapporti Mensili",
+    "summary": "Riepilogo mensile",
     "ageInMonths": "Età in mesi",
     "exportPDF": "📥 Esporta in PDF",
     "shareReport": "📤 Invia rapporto",
     "exportSuccess": "✅ Rapporto esportato con successo!",
     "exportError": "❌ Errore durante l'esportazione",
     "copiedToClipboard": "✅ Rapporto copiato negli appunti!",
+    "sleepHours": "Ore di sonno",
+    "feedingSessions": "Sessioni di alimentazione",
+    "totalFeeding": "Alimentazione totale",
+    "avgFeeding": "Alimentazione media",
+    "noData": "Nessun dato disponibile per questo mese",
     "months": {
       "january": "Gennaio",
       "february": "Febbraio",
@@ -2209,5 +2227,16 @@
     "nl": "Nederlands",
     "pl": "Polski",
     "pt": "Português"
+  },
+  "adblock": {
+    "detectedTitle": "AdBlock Rilevato",
+    "detectedMessage": "L'app non può funzionare con AdBlock abilitato. Disabilita il blocco degli annunci per continuare.",
+    "helpMessage": "Se non sai come disabilitare AdBlock, segui i passaggi seguenti.",
+    "instructions": "Come disabilitare AdBlock",
+    "step1": "Fai clic sull'icona AdBlock nell'angolo in alto a destra del tuo browser",
+    "step2": "Fai clic su \"Disabilita su questo sito\"",
+    "step3": "Ricarica la pagina con F5 o Ctrl+R",
+    "step4": "Prova ad accedere di nuovo all'app",
+    "retryButton": "Riprova"
   }
 }

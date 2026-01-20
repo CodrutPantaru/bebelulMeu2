@@ -84,7 +84,19 @@
     "tooYoung_female": "Demasiado pequeña",
     "years": "años",
     "months": "meses",
-    "upgradeToPro": "Pasar a PRO"
+    "upgradeToPro": "Pasar a PRO",
+    "name": "Nombre",
+    "gender": "Género",
+    "male": "Niño",
+    "female": "Niña",
+    "birthDate": "Fecha de nacimiento",
+    "startTime": "Hora de inicio",
+    "endTime": "Hora de fin",
+    "duration": "Duración",
+    "type": "Tipo",
+    "value": "Valor",
+    "volume": "Volumen",
+    "dosage": "Dosis"
   },
   "errors": {
     "waitForDriveData": "Espera a que se carguen los datos de Drive."
@@ -678,12 +690,18 @@
   },
   "monthlyReports": {
     "title": "Informes mensuales",
+    "summary": "Resumen mensual",
     "ageInMonths": "Edad en meses",
     "exportPDF": "📥 Exportar PDF",
     "shareReport": "📤 Enviar informe",
     "exportSuccess": "✅ ¡Informe exportado con éxito!",
     "exportError": "❌ Error al exportar",
     "copiedToClipboard": "✅ ¡Informe copiado al portapapeles!",
+    "sleepHours": "Horas de sueño",
+    "feedingSessions": "Sesiones de alimentación",
+    "totalFeeding": "Alimentación total",
+    "avgFeeding": "Alimentación promedio",
+    "noData": "No hay datos disponibles para este mes",
     "months": {
       "january": "Enero",
       "february": "Febrero",
@@ -2164,5 +2182,16 @@
     "nl": "Neerlandés",
     "pl": "Polaco",
     "pt": "Portugués"
+  },
+  "adblock": {
+    "detectedTitle": "AdBlock Detectado",
+    "detectedMessage": "La aplicación no puede funcionar con AdBlock habilitado. Por favor, desactiva el bloqueador de anuncios para continuar.",
+    "helpMessage": "Si no sabes cómo desactivar AdBlock, sigue los pasos a continuación.",
+    "instructions": "Cómo desactivar AdBlock",
+    "step1": "Haz clic en el icono de AdBlock en la esquina superior derecha de tu navegador",
+    "step2": "Haz clic en \"Desactivar en este sitio\"",
+    "step3": "Recarga la página con F5 o Ctrl+R",
+    "step4": "Intenta acceder a la aplicación de nuevo",
+    "retryButton": "Reintentar"
   }
 }

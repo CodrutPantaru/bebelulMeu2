@@ -158,6 +158,10 @@ export class LandingComponent implements OnInit, OnDestroy {
   breastfeedingVolumeMode = signal<'time' | 'age' | 'blend' | 'custom'>('blend');
   usefulNumbers = signal<UsefulNumber[]>([]);
   
+  // AdBlock detection
+  hasAdBlock = signal<boolean | null>(null);
+  showAdBlockModal = signal(false);
+  
   // Tool buttons management
   draggedButtonId = signal<string | null>(null);
   isEditingToolButtons = signal(false);
@@ -389,14 +393,14 @@ export class LandingComponent implements OnInit, OnDestroy {
         isPro: true,
         action: () => this.navigateToDevelopment()
       },
-      {
-        id: 'reports',
-        title: 'toolButton.reports',
-        icon: '<path d="M240,104h-8.34L208,32.37a8,8,0,0,0-15.24,1.26L169.76,104H152V48a8,8,0,0,0-16,0v56H112V32a8,8,0,0,0-16,0V104H78.24L63.24,33.63a8,8,0,0,0-15.24-1.26L24.34,104H16a8,8,0,0,0,0,16h6.86l-8.06,88.62A16,16,0,0,0,30.72,216h194.56a16,16,0,0,0,15.92-18.4l-8.06-88.62H240a8,8,0,0,0,0-16ZM82.35,136H173.65l4.8,56H77.55ZM73.52,104H182.48l11.52,32H62Z"/>',
-        color: 'slate',
-        isPro: true,
-        action: () => this.navigateToMonthlyReports()
-      },
+      // {
+      //   id: 'reports',
+      //   title: 'toolButton.reports',
+      //   icon: '<path d="M240,104h-8.34L208,32.37a8,8,0,0,0-15.24,1.26L169.76,104H152V48a8,8,0,0,0-16,0v56H112V32a8,8,0,0,0-16,0V104H78.24L63.24,33.63a8,8,0,0,0-15.24-1.26L24.34,104H16a8,8,0,0,0,0,16h6.86l-8.06,88.62A16,16,0,0,0,30.72,216h194.56a16,16,0,0,0,15.92-18.4l-8.06-88.62H240a8,8,0,0,0,0-16ZM82.35,136H173.65l4.8,56H77.55ZM73.52,104H182.48l11.52,32H62Z"/>',
+      //   color: 'slate',
+      //   isPro: true,
+      //   action: () => this.navigateToMonthlyReports()
+      // },
       {
         id: 'diapers',
         title: 'toolButton.diaperHistory',
@@ -1303,6 +1307,84 @@ export class LandingComponent implements OnInit, OnDestroy {
 
     // Load useful numbers
     this.usefulNumbers.set(this.storage.getUsefulNumbers());
+
+    // Detect AdBlock and block app if found (only if not already checked and confirmed)
+    const adblockChecked = localStorage.getItem('adblockChecked');
+    if (!adblockChecked) {
+      this.detectAdBlockAndBlock();
+    }
+  }
+
+  private detectAdBlockAndBlock(): void {
+    this.detectAdBlock();
+    
+    // Wait for detection to complete, then block if detected
+    const checkInterval = setInterval(() => {
+      if (this.hasAdBlock() !== null) {
+        clearInterval(checkInterval);
+        if (this.hasAdBlock() === true) {
+          this.showAdBlockModal.set(true);
+        } else {
+          // No AdBlock detected, mark as checked so we don't check again
+          localStorage.setItem('adblockChecked', 'true');
+        }
+      }
+    }, 100);
+
+    // Failsafe: after 3 seconds, stop checking
+    setTimeout(() => {
+      clearInterval(checkInterval);
+      // Mark as checked to avoid repeated checks
+      if (!localStorage.getItem('adblockChecked')) {
+        localStorage.setItem('adblockChecked', 'true');
+      }
+    }, 3000);
+  }
+
+  private detectAdBlock(): void {
+    // Method 1: Check bait element (most reliable)
+    const baitElement = document.createElement('div');
+    baitElement.id = 'adblock-test-' + Math.random().toString(36).substr(2, 9);
+    baitElement.style.display = 'none';
+    baitElement.className = 'adsbygoogle ad-placeholder advertisement';
+    baitElement.innerHTML = '&nbsp;';
+    document.body.appendChild(baitElement);
+
+    // Test if element was hidden or removed by AdBlock
+    setTimeout(() => {
+      if (!document.getElementById(baitElement.id) || window.getComputedStyle(baitElement).display === 'none') {
+        this.hasAdBlock.set(true);
+        console.warn('AdBlock detected - bait element was hidden/removed');
+      } else {
+        this.hasAdBlock.set(false);
+      }
+      try {
+        document.body.removeChild(baitElement);
+      } catch (e) {
+        // Element already removed by AdBlock
+      }
+    }, 100);
+
+    // Method 2: Fetch external resource (Google Ads)
+    fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', { mode: 'no-cors' })
+      .then(() => {
+        if (this.hasAdBlock() === null) {
+          this.hasAdBlock.set(false);
+        }
+      })
+      .catch(() => {
+        if (this.hasAdBlock() === null) {
+          this.hasAdBlock.set(true);
+          console.warn('AdBlock detected - ad network blocked');
+        }
+      });
+
+    // Method 3: Timeout fallback
+    setTimeout(() => {
+      if (this.hasAdBlock() === null) {
+        this.hasAdBlock.set(false);
+      }
+    }, 1500);
   }
 
   ngOnDestroy() {
@@ -1464,6 +1546,38 @@ export class LandingComponent implements OnInit, OnDestroy {
       }
     }
     this.closeQuickDiaperModal();
+  }
+
+  retryAdBlockDetection() {
+    this.hasAdBlock.set(null);
+    this.showAdBlockModal.set(false);
+    // Clear the localStorage check so we can re-detect
+    localStorage.removeItem('adblockChecked');
+    this.detectAdBlock();
+    
+    // Wait for new detection
+    const checkInterval = setInterval(() => {
+      if (this.hasAdBlock() !== null) {
+        clearInterval(checkInterval);
+        if (this.hasAdBlock() === true) {
+          // AdBlock still detected, show modal again
+          this.showAdBlockModal.set(true);
+        } else {
+          // AdBlock removed, mark as checked and close modal
+          localStorage.setItem('adblockChecked', 'true');
+          this.showAdBlockModal.set(false);
+        }
+      }
+    }, 100);
+
+    // Failsafe timeout
+    setTimeout(() => {
+      clearInterval(checkInterval);
+      if (this.hasAdBlock() === false) {
+        localStorage.setItem('adblockChecked', 'true');
+        this.showAdBlockModal.set(false);
+      }
+    }, 2000);
   }
 
   closeDiaperWarningModal() {

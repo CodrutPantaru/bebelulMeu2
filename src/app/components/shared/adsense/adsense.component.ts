@@ -38,11 +38,13 @@ import { AdSenseService } from '../../../services/adsense.service';
   styles: [`
     .ad-wrapper {
       margin: 16px 0;
-      min-height: 50px;
+      min-height: 100px;
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
+      max-height:100px;
+
     }
 
     .ad-loading {

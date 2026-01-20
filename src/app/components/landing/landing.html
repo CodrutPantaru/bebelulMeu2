@@ -2,6 +2,51 @@
   [breastfeedingDuration]="getBreastfeedingDuration()" [isBreastfeedingActive]="isBreastfeedingActive()">
 </app-header>
 
+<!-- AdBlock Modal - Completely blocks the app -->
+@if (showAdBlockModal() && false) {
+<div class="fixed inset-0 bg-black/80 flex items-center justify-center z-[9999]">
+  <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl max-w-md mx-4 p-8 text-center">
+    <!-- Icon -->
+    <div class="text-6xl mb-6">🚫</div>
+    
+    <!-- Title -->
+    <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-4">
+      {{ 'adblock.detectedTitle' | translate }}
+    </h2>
+    
+    <!-- Message -->
+    <p class="text-slate-700 dark:text-slate-300 text-sm mb-2">
+      {{ 'adblock.detectedMessage' | translate }}
+    </p>
+    
+    <p class="text-slate-600 dark:text-slate-400 text-xs mb-6">
+      {{ 'adblock.helpMessage' | translate }}
+    </p>
+    
+    <!-- Instructions -->
+    <div class="bg-blue-50 dark:bg-blue-900/30 border-2 border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-6 text-left">
+      <p class="text-xs font-bold text-blue-900 dark:text-blue-300 mb-2">{{ 'adblock.instructions' | translate }}:</p>
+      <ol class="text-xs text-blue-800 dark:text-blue-200 space-y-1 list-decimal list-inside">
+        <li>{{ 'adblock.step1' | translate }}</li>
+        <li>{{ 'adblock.step2' | translate }}</li>
+        <li>{{ 'adblock.step3' | translate }}</li>
+        <li>{{ 'adblock.step4' | translate }}</li>
+      </ol>
+    </div>
+    
+    <!-- Retry Button -->
+    <button 
+      (click)="retryAdBlockDetection()"
+      class="w-full px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-lg transition-all">
+      {{ 'adblock.retryButton' | translate }}
+    </button>
+  </div>
+</div>
+}
+
+<!-- Main content - Blurred/disabled when AdBlock is detected -->
+<div [class.opacity-30]="showAdBlockModal()" [class.pointer-events-none]="showAdBlockModal()">
+
 <!-- Diaper Warning Modal -->
 <app-modal-layout *ngIf="showDiaperWarningModal()" [title]="'diapers.runningOut' | translate" [icon]="'⚠️'" [theme]="'orange'"
   [closeLabel]="'landing.laterButton' | translate" [saveLabel]="'landing.buyNowButton' | translate" [isSaveDisabled]="false" (close)="closeDiaperWarningModal()"
@@ -827,7 +872,7 @@
     </section>
 
     <!-- Ad Placeholder - only on ad-supported platform -->
-    <section *ngIf="platformConfig.hasAds" class="mt-4 mb-6 md:mt-6 md:mb-14 block relative z-0 h-[100px]">
+    <section *ngIf="platformConfig.hasAds" class="mt-4 mb-6 md:mt-6 md:mb-14 block relative z-0 h-[100px]" class="ad-container">
       <app-ad-placeholder 
         label="Sponsored"
         adSlot="YOUR_AD_SLOT_ID_HERE"
@@ -1536,4 +1581,5 @@
       }
     </div>
   </app-modal-layout>
+</div>
 </div>

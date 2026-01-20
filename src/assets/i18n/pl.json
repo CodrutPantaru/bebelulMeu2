@@ -84,7 +84,19 @@
     "tooYoung_female": "Za mała",
     "years": "lat",
     "months": "miesięcy",
-    "upgradeToPro": "Przejdź na PRO"
+    "upgradeToPro": "Przejdź na PRO",
+    "name": "Nazwa",
+    "gender": "Płeć",
+    "male": "Chłopiec",
+    "female": "Dziewczyna",
+    "birthDate": "Data urodzenia",
+    "startTime": "Czas rozpoczęcia",
+    "endTime": "Czas zakończenia",
+    "duration": "Czas trwania",
+    "type": "Typ",
+    "value": "Wartość",
+    "volume": "Objętość",
+    "dosage": "Dawka"
   },
   "errors": {
     "waitForDriveData": "Poczekaj na załadowanie danych z Drive."
@@ -678,12 +690,18 @@
   },
   "monthlyReports": {
     "title": "Raporty miesięczne",
+    "summary": "Podsumowanie miesięczne",
     "ageInMonths": "Wiek w miesiącach",
     "exportPDF": "📥 Eksportuj PDF",
     "shareReport": "📤 Wyślij raport",
     "exportSuccess": "✅ Raport wyeksportowany!",
     "exportError": "❌ Błąd eksportu",
     "copiedToClipboard": "✅ Raport skopiowany do schowka!",
+    "sleepHours": "Godziny snu",
+    "feedingSessions": "Sesje karmienia",
+    "totalFeeding": "Całkowite karmienie",
+    "avgFeeding": "Średnie karmienie",
+    "noData": "Brak dostępnych danych na ten miesiąc",
     "months": {
       "january": "Styczeń",
       "february": "Luty",
@@ -2090,5 +2108,16 @@
     "nl": "Holenderski",
     "pl": "Polski",
     "pt": "Portugalski"
+  },
+  "adblock": {
+    "detectedTitle": "Wykryto AdBlock",
+    "detectedMessage": "Aplikacja nie może działać z włączonym AdBlock. Proszę wyłączyć blokadę reklam, aby kontynuować.",
+    "helpMessage": "Jeśli nie wiesz jak wyłączyć AdBlock, postępuj zgodnie z poniższymi krokami.",
+    "instructions": "Jak wyłączyć AdBlock",
+    "step1": "Kliknij ikonę AdBlock w prawym górnym rogu przeglądarki",
+    "step2": "Kliknij \"Wyłącz na tej stronie\"",
+    "step3": "Odśwież stronę za pomocą F5 lub Ctrl+R",
+    "step4": "Spróbuj ponownie uzyskać dostęp do aplikacji",
+    "retryButton": "Spróbuj ponownie"
   }
 }
