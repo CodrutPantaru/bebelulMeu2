@@ -827,7 +827,7 @@
     </section>
 
     <!-- Ad Placeholder - only on ad-supported platform -->
-    <section *ngIf="platformConfig.hasAds" style="margin-top: 24px; margin-bottom: 56px; display: block;">
+    <section *ngIf="platformConfig.hasAds" class="mt-4 mb-6 md:mt-6 md:mb-14 block relative z-0 h-[100px]">
       <app-ad-placeholder 
         label="Sponsored"
         adSlot="YOUR_AD_SLOT_ID_HERE"
@@ -841,7 +841,7 @@
     </section>
 
     <!-- Drawer Actions (Below Quick Actions) -->
-    <section *ngIf="selectedChild()" class="mb-12">
+    <section *ngIf="selectedChild()" class="mb-12 relative z-10">
       <div class="flex items-center gap-3 mb-4">
         <span class="section-dot"></span>
         <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl md:text-2xl font-black tracking-tight">{{ 'landing.childTools' | translate }}</h2>

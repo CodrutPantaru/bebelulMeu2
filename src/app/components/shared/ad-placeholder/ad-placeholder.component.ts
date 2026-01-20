@@ -41,13 +41,20 @@ import { AdSenseService } from '../../../services/adsense.service';
     }
 
     .ad-container {
-      margin: 24px 0 40px;
+      margin: 16px 0 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       min-height: 50px;
+    }
+
+    /* Extra space on larger screens */
+    @media (min-width: 768px) {
+      .ad-container {
+        margin: 24px 0 40px;
+      }
     }
 
     .ad-container.dark {
