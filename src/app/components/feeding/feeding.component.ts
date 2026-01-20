@@ -5,6 +5,7 @@ import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
 import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
+import zoomPlugin from 'chartjs-plugin-zoom';
 import { StorageService } from '../../services/storage.service';
 import { FeedingService } from '../../services/feeding.service';
 import { MeasurementService } from '../../services/measurement.service';
@@ -18,7 +19,7 @@ import { HistoryListComponent } from '../shared/history-list/history-list.compon
 import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 import { NumberInputDirective } from '../../directives/number-input.directive';
 
-Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController);
+Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController, zoomPlugin);
 
 @Component({
   selector: 'app-feeding',
@@ -30,7 +31,6 @@ Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Too
 export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChildren(BaseChartDirective) charts?: QueryList<BaseChartDirective>;
   
-  fullScreenChartOpen = signal(false);
   private storage = inject(StorageService);
   private feedingService = inject(FeedingService);
   translate = inject(TranslateService);
@@ -53,10 +53,16 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.feedingService.getFeedingsByChild(child.id)();
   });
 
-  chartPeriod = signal<'daily' | 'weekly' | 'monthly' | 'yearly'>('daily');
-  chartOffset = signal<number>(0); // 0 = current period, 1 = previous, etc.
-
-  form = signal({
+  form = signal<{
+    volumeMl: string;
+    type: FeedingType;
+    portions: number;
+    pumpedVolume: number;
+    consumedVolume: string;
+    time: string;
+    notes: string;
+    formulaLotId: string;
+  }>({
     volumeMl: '',
     type: 'breastmilk' as FeedingType,
     portions: 3,
@@ -145,40 +151,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
   dailyTarget = computed(() => recommendedDailyIntake(this.childAgeMonths, this.latestWeightKg));
   
   isWeightEstimated = computed(() => this.latestWeightKg === null);
-  
-  maxOffset = computed(() => {
-    const child = this.activeChild();
-    if (!child) return 0;
-    
-    const birthDate = new Date(child.birthDate);
-    const now = new Date();
-    const ageInDays = Math.floor((now.getTime() - birthDate.getTime()) / (1000 * 60 * 60 * 24));
-    
-    const period = this.chartPeriod();
-    if (period === 'daily') {
-      return Math.floor(ageInDays / 7); // Each offset = 7 days
-    } else if (period === 'weekly') {
-      return Math.floor(ageInDays / 28); // Each offset = 4 weeks (28 days)
-    } else if (period === 'monthly') {
-      const ageInMonths = Math.floor(ageInDays / 30);
-      return Math.floor(ageInMonths / 12); // Each offset = 12 months
-    } else {
-      // Yearly: each offset = 3 years
-      const ageInMonths = Math.floor(ageInDays / 30);
-      const ageInYears = Math.floor(ageInMonths / 12);
-      return Math.floor(ageInYears / 3);
-    }
-  });
 
-  minOffset = computed(() => {
-    const period = this.chartPeriod();
-    // Allow limited forward navigation based on period type
-    if (period === 'daily') return -1; // Up to one period ahead (7 days with projections)
-    if (period === 'weekly') return -1; // Up to one period ahead (4 weeks + 3 future)
-    if (period === 'monthly') return -1; // Up to one period ahead (12 months + 3 future)
-    return -1; // Up to one period ahead (3 years + 2 future)
-  });
-  
   get latestWeightKg(): number | null {
     const child = this.activeChild();
     if (!child) return null;
@@ -195,257 +168,100 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     const today = new Date().toISOString().split('T')[0];
     return this.feedingService.getDailyTotal(child.id, today);
   });
-
-  weeklyTotals = computed(() => {
-    const child = this.activeChild();
-    if (!child) return [];
-    const period = this.chartPeriod();
-    const offset = this.chartOffset();
-    
-    if (period === 'daily') {
-      return this.getDailyTotals(child.id, offset); // 7 days
-    } else if (period === 'weekly') {
-      return this.getWeeklyTotals(child.id, offset); // 4 weeks
-    } else if (period === 'monthly') {
-      return this.getMonthlyTotals(child.id, offset); // 12 months
-    } else {
-      return this.getYearlyTotals(child.id, offset); // 3 years
-    }
-  });
-
-  // Daily = 7 days (3 past + today + 3 future)
-  private getDailyTotals(childId: string, offset: number): { date: string; total: number }[] {
+  allFeedingSummary = computed(() => {
     const child = this.activeChild();
     if (!child) return [];
     
     const birthDate = new Date(child.birthDate);
     birthDate.setHours(0, 0, 0, 0);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const future = new Date(today);
+    future.setDate(future.getDate() + 30); // 30 days projection
     
-    const feedings = this.feedingService.getFeedingsByChild(childId)();
-    const totals: { date: string; total: number }[] = [];
+    const feedings = this.feedingService.getFeedingsByChild(child.id)();
+    const summary: { date: string; total: number }[] = [];
     
-    const now = new Date();
-    now.setDate(now.getDate() - (offset * 7) + 3); // Shift forward by 3 days
-    
-    for (let i = 6; i >= 0; i--) {
-      const currentDate = new Date(now);
-      currentDate.setDate(now.getDate() - i);
-      
-      // Skip dates before birth
-      if (currentDate < birthDate) {
-        continue;
-      }
-      
-      const dateStr = currentDate.toISOString().split('T')[0];
-      
+    // Generate all dates from birth to future (today + 30 days)
+    for (let d = new Date(birthDate); d <= future; d.setDate(d.getDate() + 1)) {
+      const dateStr = d.toISOString().split('T')[0];
       const dayFeedings = feedings.filter(f => {
         const feedDate = new Date(f.timestamp).toISOString().split('T')[0];
         return feedDate === dateStr;
       });
-      
       const total = dayFeedings.reduce((sum, f) => sum + f.volumeMl, 0);
-      totals.push({ date: dateStr, total });
+      
+      summary.push({
+        date: dateStr,
+        total
+      });
     }
     
-    return totals;
-  }
-
-  // Weekly = 4 weeks (1 past + 3 future)
-  private getWeeklyTotals(childId: string, offset: number): { date: string; total: number }[] {
-    const child = this.activeChild();
-    if (!child) return [];
-    
-    const birthDate = new Date(child.birthDate);
-    birthDate.setHours(0, 0, 0, 0);
-    
-    const feedings = this.feedingService.getFeedingsByChild(childId)();
-    const totals: { date: string; total: number }[] = [];
-    
-    const now = new Date();
-    now.setDate(now.getDate() - (offset * 28) + 21); // Go forward by 3 weeks
-    
-    for (let week = 3; week >= 0; week--) {
-      const weekStart = new Date(now);
-      weekStart.setDate(now.getDate() - (week * 7 + 6));
-      const weekEnd = new Date(now);
-      weekEnd.setDate(now.getDate() - (week * 7));
-      
-      // For weekly: include weeks that contain or are after birth date
-      // Skip only if week ends before birth AND birth date is NOT in this week
-      const weekContainsBirth = weekStart <= birthDate && weekEnd >= birthDate;
-      if (weekEnd < birthDate && !weekContainsBirth) {
-        continue;
-      }
-      
-      let weekTotal = 0;
-      for (let d = new Date(weekStart); d <= weekEnd; d.setDate(d.getDate() + 1)) {
-        // Skip dates before birth
-        if (d < birthDate) {
-          continue;
-        }
-        
-        const dateStr = d.toISOString().split('T')[0];
-        const dayFeedings = feedings.filter(f => {
-          const feedDate = new Date(f.timestamp).toISOString().split('T')[0];
-          return feedDate === dateStr;
-        });
-        weekTotal += dayFeedings.reduce((sum, f) => sum + f.volumeMl, 0);
-      }
-      
-      totals.push({ date: weekEnd.toISOString().split('T')[0], total: weekTotal });
-    }
-    
-    return totals;
-  }
-
-  // Monthly = up to 12 months from birth month, extending 3 months into future
-  private getMonthlyTotals(childId: string, offset: number = 0): { date: string; total: number }[] {
-    const child = this.activeChild();
-    if (!child) return [];
-    
-    const birthDate = new Date(child.birthDate);
-    birthDate.setHours(0, 0, 0, 0);
-    
-    const feedings = this.feedingService.getFeedingsByChild(childId)();
-    const monthlyMap = new Map<string, number>();
-
-    // Get up to 12 months from birth to 3 months in future, offset by offset * 12 months
-    const now = new Date();
-    now.setMonth(now.getMonth() - (offset * 12) + 3); // Shift forward by 3 months
-    
-    // Start from birth month
-    const startMonth = new Date(birthDate.getFullYear(), birthDate.getMonth(), 1);
-    const endMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    
-    // Fill months from start to end (up to 12 months)
-    let currentMonth = new Date(startMonth);
-    let monthCount = 0;
-    while (currentMonth <= endMonth && monthCount < 12) {
-      const key = `${currentMonth.getFullYear()}-${String(currentMonth.getMonth() + 1).padStart(2, '0')}`;
-      monthlyMap.set(key, 0);
-      currentMonth.setMonth(currentMonth.getMonth() + 1);
-      monthCount++;
-    }
-
-    // Aggregate feedings by month
-    feedings.forEach(f => {
-      const date = new Date(f.timestamp);
-      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-      if (monthlyMap.has(key)) {
-        monthlyMap.set(key, (monthlyMap.get(key) || 0) + f.volumeMl);
-      }
-    });
-
-    return Array.from(monthlyMap.entries()).map(([key, total]) => ({
-      date: `${key}-15`, // middle of month for display
-      total
-    }));
-  }
-
-  private getYearlyTotals(childId: string, offset: number = 0): { date: string; total: number }[] {
-    const child = this.activeChild();
-    if (!child) return [];
-    
-    const birthDate = new Date(child.birthDate);
-    const birthYear = birthDate.getFullYear();
-    
-    const feedings = this.feedingService.getFeedingsByChild(childId)();
-    const yearlyMap = new Map<string, number>();
-
-    // Get 3 years (36 months) starting from offset * 3 years ago, extending 2 years into future
-    const now = new Date();
-    now.setFullYear(now.getFullYear() - (offset * 3) + 2); // Shift forward by 2 years
-    
-    for (let yearOffset = 2; yearOffset >= 0; yearOffset--) {
-      const year = now.getFullYear() - yearOffset;
-      
-      // Skip years before birth
-      if (year < birthYear) {
-        continue;
-      }
-      
-      yearlyMap.set(String(year), 0);
-    }
-
-    // Aggregate feedings by year
-    feedings.forEach(f => {
-      const date = new Date(f.timestamp);
-      const year = String(date.getFullYear());
-      if (yearlyMap.has(year)) {
-        yearlyMap.set(year, (yearlyMap.get(year) || 0) + f.volumeMl);
-      }
-    });
-
-    return Array.from(yearlyMap.entries()).map(([year, total]) => ({
-      date: `${year}-06-15`, // middle of year for display
-      total
-    }));
-  }
+    return summary;
+  });
 
   chartLabels = computed(() => {
-    const period = this.chartPeriod();
-    const data = this.weeklyTotals();
-    
-    if (period === 'daily') {
-      return data.map((t: { date: string; total: number }) => new Date(t.date).toLocaleDateString(this.getLocale(), { weekday: 'short', day: '2-digit' }));
-    } else if (period === 'weekly') {
-      return data.map((t: { date: string; total: number }) => {
-        const endDate = new Date(t.date);
-        const startDate = new Date(endDate);
-        startDate.setDate(endDate.getDate() - 6);
-        const start = startDate.toLocaleDateString(this.getLocale(), { month: 'short', day: '2-digit' });
-        const end = endDate.toLocaleDateString(this.getLocale(), { month: 'short', day: '2-digit' });
-        return `${start} - ${end}`;
+    const data = this.allFeedingSummary();
+    return data.map(day => {
+      const date = new Date(day.date);
+      return date.toLocaleDateString(this.translate.currentLang || 'ro-RO', { 
+        month: 'short', 
+        day: '2-digit' 
       });
-    } else if (period === 'monthly') {
-      return data.map((t: { date: string; total: number }) => new Date(t.date).toLocaleDateString(this.getLocale(), { month: 'short' }));
-    } else {
-      // Yearly - show years
-      return data.map((t: { date: string; total: number }) => new Date(t.date).getFullYear().toString());
-    }
+    });
   });
-  chartData = computed(() => this.weeklyTotals().map((t: { date: string; total: number }) => t.total));
+
+  chartData = computed(() => this.allFeedingSummary().map((t: { date: string; total: number }) => t.total));
 
   chartDatasets = computed(() => {
+    const summary = this.allFeedingSummary();
     const target = this.dailyTarget();
-    const data = this.chartData();
     const isDark = this.isDarkMode;
     
     // Calculate min and max reference lines based on age
-    const child = this.activeChild();
-    const ageMonths = this.childAgeMonths ?? 0;
-    
-    // Min: 80% of target, Max: 120% of target
     const minTarget = Math.round(target * 0.8);
     const maxTarget = Math.round(target * 1.2);
+    
+    // Calculate average feeding (without future days for trend calculation)
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const historicalData = summary.filter(s => new Date(s.date) <= today);
+    const avgFeeding = historicalData.length > 0 
+      ? historicalData.reduce((sum, day) => sum + day.total, 0) / historicalData.length
+      : target;
+    
+    // Create projection for future days
+    const projectionStartIdx = historicalData.length;
+    const projectionData = summary.map((_, idx) => {
+      if (idx < projectionStartIdx) return null;
+      return avgFeeding;
+    });
     
     // Dark mode colors
     const primaryColor = isDark ? 'rgb(56, 189, 248)' : 'rgb(59, 130, 246)';
     const primaryBg = isDark ? 'rgba(56, 189, 248, 0.15)' : 'rgba(59, 130, 246, 0.15)';
     const primaryPoint = isDark ? 'rgb(56, 189, 248)' : 'rgb(59, 130, 246)';
     const targetColor = isDark ? 'rgba(16, 185, 129, 0.9)' : 'rgba(16, 185, 129, 0.8)';
-    const intervalColor = isDark ? 'rgba(34, 197, 94, 0.5)' : 'rgba(34, 197, 94, 0.3)';
-    const minimumColor = isDark ? 'rgba(239, 68, 68, 0.6)' : 'rgba(239, 68, 68, 0.4)';
-    const minimumBg = isDark ? 'rgba(34, 197, 94, 0.08)' : 'rgba(34, 197, 94, 0.05)';
+    const maxColor = isDark ? 'rgba(34, 197, 94, 0.8)' : 'rgba(34, 197, 94, 0.8)';
+    const minColor = isDark ? 'rgba(239, 68, 68, 0.8)' : 'rgba(239, 68, 68, 0.8)';
+    const projectionColor = isDark ? 'rgba(168, 85, 247, 0.8)' : 'rgba(168, 85, 247, 0.8)';
     const pointBorder = isDark ? '#0f172a' : '#fff';
     
     return [
       {
         label: this.translate.instant('feeding.chart.datasets.consumption'),
-        data: data,
+        data: summary.map(day => day.total),
         borderColor: primaryColor,
         backgroundColor: primaryBg,
         borderWidth: 3,
-        tension: 0.35,
         fill: true,
-        pointRadius: 5,
-        pointBackgroundColor: primaryPoint,
-        pointBorderColor: pointBorder,
-        pointBorderWidth: 2
+        tension: 0.4,
+        pointRadius: 0,
+        pointHoverRadius: 6,
       },
       {
         label: this.translate.instant('feeding.chart.datasets.recommendedTarget'),
-        data: data.map(() => target),
+        data: summary.map(() => target),
         borderColor: targetColor,
         borderDash: [6, 6],
         borderWidth: 2,
@@ -455,26 +271,36 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
       },
       {
         label: this.translate.instant('feeding.chart.datasets.interval'),
-        data: data.map(() => maxTarget),
-        borderColor: intervalColor,
+        data: summary.map(() => maxTarget),
+        borderColor: maxColor,
         borderDash: [3, 3],
-        borderWidth: 1,
+        borderWidth: 2,
         fill: false,
         pointRadius: 0,
-        tension: 0
+        type: 'line'
       },
       {
         label: this.translate.instant('feeding.chart.datasets.minimum'),
-        data: data.map(() => minTarget),
-        borderColor: minimumColor,
+        data: summary.map(() => minTarget),
+        borderColor: minColor,
         borderDash: [3, 3],
-        borderWidth: 1,
-        fill: '-1',
-        backgroundColor: minimumBg,
+        borderWidth: 2,
+        fill: false,
         pointRadius: 0,
-        tension: 0
+        type: 'line'
+      },
+      {
+        label: this.translate.instant('feeding.chart.datasets.projection'),
+        data: projectionData,
+        borderColor: projectionColor,
+        borderDash: [3, 3],
+        borderWidth: 2,
+        fill: false,
+        tension: 0.4,
+        pointRadius: 0,
+        type: 'line'
       }
-    ];
+    ] as any;
   });
 
   get chartOptions(): ChartOptions {
@@ -507,6 +333,20 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
           bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
           titleFont: { size: window.innerWidth < 768 ? 14 : 13, weight: 'bold' },
           padding: window.innerWidth < 768 ? 12 : 10
+        },
+        zoom: {
+          zoom: {
+            wheel: { enabled: true },
+            pinch: { enabled: true },
+            mode: 'x'
+          },
+          pan: {
+            enabled: true,
+            mode: 'x'
+          },
+          limits: {
+            x: { min: 0 }
+          }
         }
       },
       scales: {
@@ -803,16 +643,6 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.translate.instant('feeding.summary.remaining', { ml: Math.round(remaining) });
   }
 
-  getChartPeriodLabel(): string {
-    const period = this.chartPeriod();
-    return this.translate.instant(`feeding.chart.periodLabels.${period}`);
-  }
-
-  getChartConsumptionLabel(): string {
-    const period = this.chartPeriod();
-    return this.translate.instant(`feeding.chart.consumptionLabels.${period}`);
-  }
-
   getFeedingTypeLabel(type: FeedingType): string {
     return this.translate.instant(`feeding.types.${type}`);
   }
@@ -825,68 +655,14 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     return lang;
   }
 
-  toggleFullScreenChart(): void {
-    this.fullScreenChartOpen.set(!this.fullScreenChartOpen());
-  }
-
-  setChartPeriod(period: 'daily' | 'weekly' | 'monthly' | 'yearly'): void {
-    this.chartPeriod.set(period);
-    this.chartOffset.set(0);
-  }
-
-  navigatePeriod(direction: 'prev' | 'next'): void {
-    const current = this.chartOffset();
-    const maxOff = this.maxOffset();
-    
-    if (direction === 'prev' && current < maxOff) {
-      this.chartOffset.set(current + 1);
-    } else if (direction === 'next') {
-      this.chartOffset.set(current - 1);
+  resetChartZoom(): void {
+    if (this.charts) {
+      this.charts.forEach(chart => {
+        if (chart.chart) {
+          chart.chart.resetZoom();
+        }
+      });
     }
-  }
-
-  getCurrentPeriodLabel(): string {
-    const now = new Date();
-    const period = this.chartPeriod();
-    const offset = this.chartOffset();
-    
-    if (period === 'daily') {
-      // Show: 12 ian - 18 ian
-      const end = new Date(now);
-      end.setDate(end.getDate() - offset);
-      const start = new Date(end);
-      start.setDate(end.getDate() - 6);
-      const startLabel = start.toLocaleDateString(this.getLocale(), { day: '2-digit', month: 'short' });
-      const endLabel = end.toLocaleDateString(this.getLocale(), { day: '2-digit', month: 'short' });
-      return `${startLabel} - ${endLabel}`;
-    }
-    
-    if (period === 'weekly') {
-      // Show: 12 ian - 18 ian (week start - week end)
-      const end = new Date(now);
-      end.setDate(end.getDate() - offset * 7);
-      const start = new Date(end);
-      start.setDate(end.getDate() - 27);
-      const startLabel = start.toLocaleDateString(this.getLocale(), { day: '2-digit', month: 'short' });
-      const endLabel = end.toLocaleDateString(this.getLocale(), { day: '2-digit', month: 'short' });
-      return `${startLabel} - ${endLabel}`;
-    }
-    
-    if (period === 'monthly') {
-      // Show: ian 2025 - dec 2025
-      const current = new Date(now.getFullYear(), now.getMonth(), 1);
-      current.setMonth(current.getMonth() - offset);
-      const startDate = new Date(current.getFullYear(), current.getMonth() - 11, 1);
-      const endDate = new Date(current.getFullYear(), current.getMonth() + 1, 0);
-      const startLabel = startDate.toLocaleDateString(this.getLocale(), { month: 'short', year: 'numeric' });
-      const endLabel = endDate.toLocaleDateString(this.getLocale(), { month: 'short', year: 'numeric' });
-      return `${startLabel} - ${endLabel}`;
-    }
-    
-    // Yearly: Show 2024 - 2025
-    const currentYear = now.getFullYear() - offset;
-    const startYear = currentYear - 2;
-    return `${startYear} - ${currentYear}`;
   }
 
   private resizeTimeout?: number;

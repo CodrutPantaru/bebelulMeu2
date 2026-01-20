@@ -1048,7 +1048,9 @@
     "minRecommended": "Minimo raccomandato",
     "unknownQuality": "Sconosciuto",
     "year1": "Anno 1",
-    "yearN": "Anno {{n}}"
+    "yearN": "Anno {{n}}",
+    "zoomHint": "Usa scroll o pinch per zoom. Trascina per navigare.",
+    "projection": "Proiezione"
   },
   "feeding": {
     "title": "Pasti",

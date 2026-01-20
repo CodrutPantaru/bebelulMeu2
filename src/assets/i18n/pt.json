@@ -1048,7 +1048,9 @@
     "minRecommended": "Mínimo recomendado",
     "unknownQuality": "Desconhecido",
     "year1": "Ano 1",
-    "yearN": "Ano {{n}}"
+    "yearN": "Ano {{n}}",
+    "zoomHint": "Use scroll ou pinça para zoom. Arraste para navegar.",
+    "projection": "Projeção"
   },
   "feeding": {
     "title": "Alimentação",

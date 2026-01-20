@@ -1048,7 +1048,9 @@
     "minRecommended": "Minimum aanbevolen",
     "unknownQuality": "Onbekend",
     "year1": "Jaar 1",
-    "yearN": "Jaar {{n}}"
+    "yearN": "Jaar {{n}}",
+    "zoomHint": "Gebruik scrollen of knijpen om te zoomen. Slepen om te navigeren.",
+    "projection": "Projectie"
   },
   "feeding": {
     "title": "Voeding",

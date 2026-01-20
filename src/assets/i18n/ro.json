@@ -1048,7 +1048,9 @@
     "minRecommended": "Minimum recomandat",
     "unknownQuality": "Necunoscut",
     "year1": "Anul 1",
-    "yearN": "Anul {{n}}"
+    "yearN": "Anul {{n}}",
+    "zoomHint": "Folosește scroll sau pinch pentru zoom. Trage pentru a naviga.",
+    "projection": "Proiecție"
   },
   "feeding": {
     "title": "Hrană",

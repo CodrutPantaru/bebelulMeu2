@@ -48,49 +48,35 @@
       </section>
     }
 
-    <!-- Weekly Chart -->
+    <!-- Sleep Chart with Zoom -->
     <section class="sleep-card chart-card rounded-3xl p-6 shadow-lg border" [ngClass]="isDarkTheme ? 'bg-slate-900/80 border-slate-800 shadow-black/40' : 'bg-white border-slate-100 shadow-slate-200/50'">
       <div class="flex justify-between items-start mb-4">
         <div>
-          <h3 class="text-lg font-black mb-1" [ngClass]="isDarkTheme ? 'text-slate-100' : 'text-slate-800'">{{ 'sleeping.graphDaily' | translate }} {{ chartPeriod() === 'weekly' ? ('sleeping.graphWeekly' | translate) : chartPeriod() === 'monthly' ? ('sleeping.graphMonthly' | translate) : chartPeriod() === 'yearly' ? ('sleeping.graphYearly' | translate) : '' }}</h3>
-          <p class="text-sm" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-500'">{{ 'sleeping.totalSleep' | translate }} {{ chartPeriod() === 'daily' ? ('sleeping.perDay' | translate) : chartPeriod() === 'weekly' ? ('sleeping.perWeek' | translate) : chartPeriod() === 'monthly' ? ('sleeping.perMonth' | translate) : ('sleeping.perYear' | translate) }}</p>
+          <h3 class="text-lg font-black mb-1" [ngClass]="isDarkTheme ? 'text-slate-100' : 'text-slate-800'">{{ 'sleeping.graphDaily' | translate }}</h3>
+          <p class="text-sm" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-500'">{{ 'sleeping.totalSleep' | translate }}</p>
         </div>
         @if (auth.hasProAccess()) {
-          <button (click)="toggleFullScreenChart()" class="px-2 py-2 md:px-4 md:py-2 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap" [ngClass]="isDarkTheme ? 'bg-slate-800 text-blue-200 hover:bg-slate-700' : 'bg-blue-100 hover:bg-blue-200 text-blue-700'">
-            <span class="hidden md:inline">🖥️ {{ 'sleeping.fullscreen' | translate }}</span>
-            <span class="md:hidden">🖥️</span>
-          </button>
+          <div class="flex gap-2">
+            <button (click)="resetChartZoom()" class="px-2 py-2 md:px-4 md:py-2 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap" [ngClass]="isDarkTheme ? 'bg-slate-800 text-emerald-200 hover:bg-slate-700' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-700'">
+              <span class="hidden md:inline">🔄 Reset Zoom</span>
+              <span class="md:hidden">🔄</span>
+            </button>
+          </div>
         }
       </div>
 
       @if (auth.hasProAccess()) {
-        <!-- Period Selector -->
-        <div class="flex gap-2 mb-4">
-          <button (click)="setChartPeriod('daily')" class="chart-period-btn" [ngClass]="{ 'active': chartPeriod() === 'daily', 'dark': isDarkTheme }">📅 {{ 'sleeping.daily' | translate }}</button>
-          <button (click)="setChartPeriod('weekly')" class="chart-period-btn" [ngClass]="{ 'active': chartPeriod() === 'weekly', 'dark': isDarkTheme }">📊 {{ 'sleeping.weekly' | translate }}</button>
-          <button (click)="setChartPeriod('monthly')" class="chart-period-btn" [ngClass]="{ 'active': chartPeriod() === 'monthly', 'dark': isDarkTheme }">📅 {{ 'sleeping.monthly' | translate }}</button>
-          <button (click)="setChartPeriod('yearly')" class="chart-period-btn" [ngClass]="{ 'active': chartPeriod() === 'yearly', 'dark': isDarkTheme }">📈 {{ 'sleeping.yearly' | translate }}</button>
-        </div>
-
-        <!-- Period Navigation -->
-        <div class="period-nav flex items-center justify-between gap-2 md:gap-3 mb-4 rounded-xl p-2 md:p-3" [ngClass]="isDarkTheme ? 'bg-slate-800/60 border border-slate-700' : 'bg-slate-50'">
-          <button (click)="navigatePeriod('prev')" [disabled]="chartOffset() >= maxOffset()" class="nav-btn" [ngClass]="isDarkTheme ? 'dark' : ''">
-            ←
-          </button>
-          <span class="text-xs md:text-sm font-bold text-center flex-1" [ngClass]="isDarkTheme ? 'text-slate-200' : 'text-slate-700'">{{ getCurrentPeriodLabel() }}</span>
-          <button (click)="navigatePeriod('next')" class="nav-btn" [ngClass]="isDarkTheme ? 'dark' : ''">
-            →
-          </button>
-        </div>
-
-        <div class="relative h-[28rem] md:h-80 w-full max-w-full" *ngIf="weeklySummary().length > 0">
+        <div class="relative h-[28rem] md:h-80 w-full max-w-full" *ngIf="allSleepSummary().length > 0">
           <canvas baseChart
             class="max-w-full"
-            type="bar"
+            type="line"
             [data]="{ labels: chartLabels(), datasets: chartDatasets() }"
             [options]="chartOptions">
           </canvas>
         </div>
+        <p class="text-xs mt-3 text-center" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-500'">
+          💡 {{ 'sleeping.zoomHint' | translate }}
+        </p>
       } @else {
         <div class="pro-cta rounded-2xl bg-white/90 border border-slate-200 shadow-md p-5 md:p-6 flex flex-col gap-3" [ngClass]="isDarkTheme ? 'bg-slate-900/70 border-slate-800 text-slate-100' : ''">
           <div class="flex items-center gap-3">
@@ -166,7 +152,7 @@
     [backLabel]="'common.back' | translate"
     [addLabel]="'sleeping.addSleep' | translate"
     buttonColor="blue"
-    [hidden]="modal.modalState().addSleep || fullScreenChartOpen()"
+    [hidden]="modal.modalState().addSleep"
     (add)="openModal()">
   </app-page-footer>
 
@@ -231,51 +217,6 @@
         </div>
       </div>
     </app-modal-layout>
-  </div>
-
-  <!-- Full-screen Chart Modal -->
-  <div *ngIf="fullScreenChartOpen()" class="fixed inset-0 bg-black/95 backdrop-blur-sm z-[100] flex flex-col">
-    <!-- Header -->
-    <div class="bg-white/10 backdrop-blur-xl border-b border-white/20 px-6 py-4 flex justify-between items-center">
-      <div>
-        <h2 class="text-2xl font-black text-white">{{ 'sleeping.weeklySleepChart' | translate }}</h2>
-        <p class="text-sm text-gray-300 mt-1">{{ 'sleeping.weeklySleepChartSubtitle' | translate }}</p>
-      </div>
-      <button (click)="toggleFullScreenChart()" class="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-2xl transition-all">
-        ✕
-      </button>
-    </div>
-
-    <!-- Chart Area -->
-    <div class="flex-1 p-4 flex items-center justify-center overflow-hidden">
-      <div class="w-11/12 h-full max-w-full">
-        <canvas baseChart
-          class="max-w-full"
-          type="bar"
-          [data]="{ labels: chartLabels(), datasets: chartDatasets() }"
-          [options]="chartOptions">
-        </canvas>
-      </div>
-    </div>
-
-    <!-- Legend -->
-    <div class="bg-white/10 backdrop-blur-xl border-t border-white/20 px-6 py-4">
-      <div class="flex flex-wrap gap-4 justify-center text-sm text-gray-200">
-        <span class="inline-flex items-center gap-2">
-          <span class="w-8 h-3 bg-blue-500 rounded"></span>
-          {{ 'sleeping.hoursSlept' | translate }}
-        </span>
-        <span class="inline-flex items-center gap-2">
-          <span class="w-8 border-t-2 border-dashed border-green-400"></span>
-          {{ 'sleeping.recommendedTarget' | translate }}
-        </span>
-        @if (recommendedSleep()) {
-          <span class="px-3 py-1 bg-white/20 rounded-lg font-bold">
-            {{ recommendedSleep()?.min }}-{{ recommendedSleep()?.max }} {{ 'sleeping.hours' | translate }}
-          </span>
-        }
-      </div>
-    </div>
   </div>
 
 </div>

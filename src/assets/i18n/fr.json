@@ -1023,7 +1023,9 @@
     "minRecommended": "Min recommandé",
     "unknownQuality": "Inconnue",
     "year1": "An 1",
-    "yearN": "An {{n}}"
+    "yearN": "An {{n}}",
+    "zoomHint": "Utilisez le scroll ou pinch pour zoomer. Glissez pour naviguer.",
+    "projection": "Projection"
   },
   "feeding": {
     "title": "Repas",
