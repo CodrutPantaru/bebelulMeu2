@@ -163,7 +163,10 @@ export class FreeTrialWelcomeComponent implements OnInit {
     const storageKey = this.isAdSupported ? 'hasSeenAdWelcome' : 'hasSeenFreeTrialWelcome';
     const hasSeenWelcome = localStorage.getItem(storageKey);
     if (!hasSeenWelcome) {
-      this.modal.openFreeTrialWelcome();
+      // Delay modal opening to allow ads to load first (important for AdSense verification)
+      setTimeout(() => {
+        this.modal.openFreeTrialWelcome();
+      }, 10000); // 10 second delay to ensure ads are fully loaded and visible
     }
   }
 

@@ -35,8 +35,13 @@ import { AdSenseService } from '../../../services/adsense.service';
     </div>
   `,
   styles: [`
+    :host {
+      display: block;
+      width: 100%;
+    }
+
     .ad-container {
-      margin: 16px 0;
+      margin: 24px 0 40px;
       display: flex;
       flex-direction: column;
       align-items: center;

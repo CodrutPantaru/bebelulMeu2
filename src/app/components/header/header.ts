@@ -217,6 +217,9 @@ export class Header {
       const dismissed = localStorage.getItem('notificationBannerDismissed');
       if (Notification.permission === 'default' && !dismissed) {
         setTimeout(() => this.showNotificationBanner.set(true), 2000);
+      } else if (Notification.permission === 'granted') {
+        // Hide banner if permission is already granted
+        this.showNotificationBanner.set(false);
       }
     }
   }
@@ -226,12 +229,15 @@ export class Header {
     if ('Notification' in window) {
       if (Notification.permission === 'granted') {
         this.showFeedback('✅ Notificări push deja activate!', 'success');
+        this.showNotificationBanner.set(false);
       } else if (Notification.permission === 'default') {
         Notification.requestPermission().then(permission => {
           this.notificationPermission.set(permission);
           if (permission === 'granted') {
             this.showFeedback('✅ Notificări push activate!', 'success');
             this.showNotificationBanner.set(false);
+            // Also save to localStorage so banner doesn't reappear
+            localStorage.setItem('notificationBannerDismissed', 'true');
           } else if (permission === 'denied') {
             this.showFeedback('❌ Permisiunea pentru notificări a fost refuzată', 'error');
           }
