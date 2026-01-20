@@ -1378,7 +1378,10 @@
       "uploadFailed": "Daten konnten nicht hochgeladen werden.",
       "genericError": "Ein Fehler ist aufgetreten. Bitte Daten prüfen und erneut versuchen.",
       "connectionError": "Verbindungsfehler. Bitte Internet prüfen.",
-      "insufficientStock": "❌ Unzureichender Vorrat für \"{{name}}\"! Verfügbar: {{available}}, Benötigt: {{required}}"
+      "insufficientStock": "❌ Unzureichender Vorrat für \"{{name}}\"! Verfügbar: {{available}}, Benötigt: {{required}}",
+      "notificationsDenied": "❌ Benachrichtigungsberechtigung verweigert",
+      "notificationsDisabled": "❌ Benachrichtigungen sind in den Browser-Einstellungen deaktiviert",
+      "notificationsUnsupported": "⚠️ Benachrichtigungen werden auf deinem Gerät nicht unterstützt"
     }
   },
   "modals": {
@@ -1835,7 +1838,7 @@
     "genericError": "Ein Fehler ist aufgetreten."
   },
   "landing": {
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "welcomeMessage": "Willkommen!",
     "dashboard": "Dashboard",
     "laterButton": "Später",
@@ -2035,7 +2038,7 @@
     "premiumFeatures": "PDF-Berichte, Grafik-Trends und Cloud-Backup.",
     "discoverPlans": "Pläne ansehen",
     "formulaMilk": "Milchpulver",
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "dashboard": "Dashboard",
     "articlesResources": "Artikel und Ressourcen",
     "medicalGuides": "Medizinische Leitfäden",

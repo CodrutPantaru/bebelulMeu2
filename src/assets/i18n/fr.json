@@ -1353,7 +1353,10 @@
       "uploadFailed": "Échec chargement.",
       "genericError": "Erreur. Vérifiez vos données.",
       "connectionError": "Pas d'internet.",
-      "insufficientStock": "❌ Stock insuffisant pour \"{{name}}\" ! Dispo: {{available}}"
+      "insufficientStock": "❌ Stock insuffisant pour \"{{name}}\" ! Dispo: {{available}}",
+      "notificationsDenied": "❌ Autorisation de notifications refusée",
+      "notificationsDisabled": "❌ Notifications désactivées dans les paramètres du navigateur",
+      "notificationsUnsupported": "⚠️ Les notifications ne sont pas prises en charge sur votre appareil"
     }
   },
   "modals": {
@@ -1764,7 +1767,7 @@
     "genericError": "Une erreur est survenue."
   },
   "landing": {
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "welcomeMessage": "Bienvenue !",
     "dashboard": "Tableau",
     "laterButton": "Plus tard",
@@ -1964,7 +1967,7 @@
     "premiumFeatures": "PDF, Courbes, Cloud...",
     "discoverPlans": "Voir plans",
     "formulaMilk": "Lait",
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "dashboard": "Tableau",
     "articlesResources": "Articles",
     "medicalGuides": "Guides",

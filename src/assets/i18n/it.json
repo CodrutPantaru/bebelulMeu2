@@ -1378,7 +1378,10 @@
       "uploadFailed": "Impossibile caricare i dati.",
       "genericError": "Si è verificato un errore. Controlla i dati e riprova.",
       "connectionError": "Errore di connessione. Controlla la connessione internet.",
-      "insufficientStock": "❌ Scorte insufficienti per \"{{name}}\"! Disponibile: {{available}}, Necessario: {{required}}"
+      "insufficientStock": "❌ Scorte insufficienti per \"{{name}}\"! Disponibile: {{available}}, Necessario: {{required}}",
+      "notificationsDenied": "❌ Permesso notifiche negato",
+      "notificationsDisabled": "❌ Notifiche disattivate nelle impostazioni del browser",
+      "notificationsUnsupported": "⚠️ Le notifiche non sono supportate sul tuo dispositivo"
     }
   },
   "modals": {
@@ -1835,7 +1838,7 @@
     "genericError": "Si è verificato un errore."
   },
   "landing": {
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "welcomeMessage": "Benvenuto!",
     "dashboard": "Dashboard",
     "laterButton": "Più tardi",
@@ -2035,7 +2038,7 @@
     "premiumFeatures": "Rapporti PDF, grafici di sviluppo e backup cloud.",
     "discoverPlans": "Vedi i piani",
     "formulaMilk": "Latte artificiale",
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "dashboard": "Dashboard",
     "articlesResources": "Articoli e Risorse",
     "medicalGuides": "Guide mediche",

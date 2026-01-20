@@ -1378,7 +1378,10 @@
       "uploadFailed": "Não foi possível carregar os dados.",
       "genericError": "Ocorreu um erro. Verifique os dados e tente novamente.",
       "connectionError": "Erro de conexão. Verifique a ligação à internet.",
-      "insufficientStock": "❌ Estoque insuficiente para \"{{name}}\"! Disponível: {{available}}, Necessário: {{required}}"
+      "insufficientStock": "❌ Estoque insuficiente para \"{{name}}\"! Disponível: {{available}}, Necessário: {{required}}",
+      "notificationsDenied": "❌ Permissão de notificações negada",
+      "notificationsDisabled": "❌ Notificações desativadas nas configurações do navegador",
+      "notificationsUnsupported": "⚠️ Notificações não são suportadas no seu dispositivo"
     }
   },
   "modals": {
@@ -1785,7 +1788,7 @@
     "genericError": "Ocorreu um erro."
   },
   "landing": {
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "welcomeMessage": "Bem-vindo!",
     "dashboard": "Painel",
     "laterButton": "Mais tarde",
@@ -1985,7 +1988,7 @@
     "premiumFeatures": "Relatórios, gráficos e nuvem.",
     "discoverPlans": "Ver planos",
     "formulaMilk": "Leite",
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "dashboard": "Painel",
     "articlesResources": "Recursos",
     "medicalGuides": "Guias",

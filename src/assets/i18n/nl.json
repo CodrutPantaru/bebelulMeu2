@@ -1378,7 +1378,10 @@
       "uploadFailed": "Kon gegevens niet uploaden.",
       "genericError": "Er is een fout opgetreden. Controleer de gegevens en probeer het opnieuw.",
       "connectionError": "Verbindingsfout. Controleer je internetverbinding.",
-      "insufficientStock": "❌ Onvoldoende voorraad voor \"{{name}}\"! Beschikbaar: {{available}}, Nodig: {{required}}"
+      "insufficientStock": "❌ Onvoldoende voorraad voor \"{{name}}\"! Beschikbaar: {{available}}, Nodig: {{required}}",
+      "notificationsDenied": "❌ Meldingen toestemming geweigerd",
+      "notificationsDisabled": "❌ Meldingen zijn uitgeschakeld in browserinstellingen",
+      "notificationsUnsupported": "⚠️ Meldingen worden niet ondersteund op je apparaat"
     }
   },
   "modals": {

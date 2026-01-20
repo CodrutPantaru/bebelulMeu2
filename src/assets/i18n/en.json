@@ -1378,7 +1378,10 @@
       "uploadFailed": "Could not upload data.",
       "genericError": "An error occurred. Check data and try again.",
       "connectionError": "Connection error. Check your internet.",
-      "insufficientStock": "❌ Insufficient stock for \"{{name}}\"! Available: {{available}}, Needed: {{required}}"
+      "insufficientStock": "❌ Insufficient stock for \"{{name}}\"! Available: {{available}}, Needed: {{required}}",
+      "notificationsDenied": "❌ Notifications permission was denied",
+      "notificationsDisabled": "❌ Notifications are disabled in browser settings",
+      "notificationsUnsupported": "⚠️ Notifications are not supported on your device"
     }
   },
   "modals": {
@@ -1835,7 +1838,7 @@
     "genericError": "An error occurred."
   },
   "landing": {
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "welcomeMessage": "Welcome!",
     "dashboard": "Dashboard",
     "laterButton": "Later",
@@ -2035,7 +2038,7 @@
     "premiumFeatures": "PDF Reports, growth charts and cloud backup.",
     "discoverPlans": "See plans",
     "formulaMilk": "Formula milk",
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "dashboard": "Dashboard",
     "articlesResources": "Articles and Resources",
     "medicalGuides": "Medical guides",

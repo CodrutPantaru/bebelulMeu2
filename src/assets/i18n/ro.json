@@ -1378,7 +1378,10 @@
       "uploadFailed": "Nu am putut încărca datele.",
       "genericError": "A apărut o eroare. Verifică datele și încearcă din nou.",
       "connectionError": "Eroare de conexiune. Verifică conexiunea la internet.",
-      "insufficientStock": "❌ Stoc insuficient pentru \"{{name}}\"! Disponibil: {{available}}, Necesar: {{required}}"
+      "insufficientStock": "❌ Stoc insuficient pentru \"{{name}}\"! Disponibil: {{available}}, Necesar: {{required}}",
+      "notificationsDenied": "❌ Permisiunea pentru notificări a fost refuzată",
+      "notificationsDisabled": "❌ Notificările sunt dezactivate în setările browserului",
+      "notificationsUnsupported": "⚠️ Notificările nu sunt suportate pe dispozitivul tău"
     }
   },
   "modals": {
@@ -1835,7 +1838,7 @@
     "genericError": "A apărut o eroare."
   },
   "landing": {
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "welcomeMessage": "Bine ai venit!",
     "dashboard": "Tablou de bord",
     "laterButton": "Mai târziu",
@@ -2035,7 +2038,7 @@
     "premiumFeatures": "Rapoarte PDF, grafice de dezvoltare și backup cloud.",
     "discoverPlans": "Vezi planurile",
     "formulaMilk": "Lapte praf",
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "dashboard": "Tablou de bord",
     "articlesResources": "Articole și Resurse",
     "medicalGuides": "Ghiduri medicale",

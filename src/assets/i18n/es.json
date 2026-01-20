@@ -1378,7 +1378,10 @@
       "uploadFailed": "No pudimos subir los datos.",
       "genericError": "Error. Revisa los datos e intenta de nuevo.",
       "connectionError": "Error de conexión. Revisa tu internet.",
-      "insufficientStock": "❌ ¡Sin stock para \"{{name}}\"! Disponible: {{available}}"
+      "insufficientStock": "❌ ¡Sin stock para \"{{name}}\"! Disponible: {{available}}",
+      "notificationsDenied": "❌ Se rechazó el permiso de notificaciones",
+      "notificationsDisabled": "❌ Las notificaciones están desactivadas en la configuración del navegador",
+      "notificationsUnsupported": "⚠️ Las notificaciones no son compatibles en tu dispositivo"
     }
   },
   "modals": {
@@ -1789,7 +1792,7 @@
     "genericError": "Error."
   },
   "landing": {
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "welcomeMessage": "¡Bienvenido!",
     "dashboard": "Panel",
     "laterButton": "Luego",
@@ -1989,7 +1992,7 @@
     "premiumFeatures": "PDF, gráficos, nube...",
     "discoverPlans": "Ver planes",
     "formulaMilk": "Leche",
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "dashboard": "Panel",
     "articlesResources": "Recursos",
     "medicalGuides": "Guías",

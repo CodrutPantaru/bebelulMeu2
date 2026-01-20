@@ -32,8 +32,8 @@ import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.compon
   styleUrl: './header.css',
 })
 export class Header {
-  @Input() title: string = 'Mio Bebe';
-  @Input() subtitle: string = 'Monitorizare dezvoltare bebe';
+  @Input() title: string = '';
+  @Input() subtitle: string = '';
   @Input() icon: string = '👶';
   @Input() logoSrc: string = 'assets/mioBebe/miobebe.png';
   @Input() showBack: boolean = false;
@@ -68,6 +68,8 @@ export class Header {
   private translate = inject(TranslateService);
   menuOpen = signal(false);
   private ignoreNextClick = false;
+  private usesDefaultTitle: boolean = true;
+  private usesDefaultSubtitle: boolean = true;
 
   get isDarkMode(): boolean {
     return this.document.documentElement.classList.contains('dark');
@@ -106,9 +108,17 @@ export class Header {
     // Check notification permission at startup
     this.checkNotificationStatus();
 
-    // Keep dropdown model synced with global language signal
+    // Keep dropdown model synced with global language signal and update defaults
     effect(() => {
-      this.langModel = this.i18n.currentLanguage();
+      const currentLang = this.i18n.currentLanguage();
+      this.langModel = currentLang;
+      if (this.usesDefaultTitle) {
+        this.title = this.translate.instant('landing.appTitle');
+      }
+      if (this.usesDefaultSubtitle) {
+        // Using brand tagline as default subtitle
+        this.subtitle = this.translate.instant('article.share.brandTagline');
+      }
     });
   }
 
@@ -228,26 +238,30 @@ export class Header {
   requestNotificationPermission() {
     if ('Notification' in window) {
       if (Notification.permission === 'granted') {
-        this.showFeedback('✅ Notificări push deja activate!', 'success');
+        this.showFeedback(this.translate.instant('toasts.success.notificationsEnabled'), 'success');
         this.showNotificationBanner.set(false);
       } else if (Notification.permission === 'default') {
         Notification.requestPermission().then(permission => {
           this.notificationPermission.set(permission);
           if (permission === 'granted') {
-            this.showFeedback('✅ Notificări push activate!', 'success');
+            this.showFeedback(this.translate.instant('toasts.success.notificationsEnabled'), 'success');
             this.showNotificationBanner.set(false);
             // Also save to localStorage so banner doesn't reappear
             localStorage.setItem('notificationBannerDismissed', 'true');
           } else if (permission === 'denied') {
-            this.showFeedback('❌ Permisiunea pentru notificări a fost refuzată', 'error');
+            this.showFeedback(this.translate.instant('toasts.error.notificationsDenied'), 'error');
+            // Hide banner on explicit denial to avoid nagging
+            this.showNotificationBanner.set(false);
           }
           this.closeMenu();
         });
       } else if (Notification.permission === 'denied') {
-        this.showFeedback('❌ Notificările sunt dezactivate în setări. Activează-le în browser.', 'error');
+        this.showFeedback(this.translate.instant('toasts.error.notificationsDisabled'), 'error');
+        this.showNotificationBanner.set(false);
       }
     } else {
-      this.showFeedback('⚠️ Notificările nu sunt suportate pe dispozitivul tău', 'error');
+      this.showFeedback(this.translate.instant('toasts.error.notificationsUnsupported'), 'error');
+      this.showNotificationBanner.set(false);
     }
   }
 
@@ -297,6 +311,21 @@ export class Header {
       }
     } catch {
       // ignore storage errors
+    }
+
+    // Initialize internationalized defaults only if inputs were not provided by parent
+    if (!this.title || this.title.trim().length === 0) {
+      this.title = this.translate.instant('landing.appTitle');
+      this.usesDefaultTitle = true;
+    } else {
+      this.usesDefaultTitle = false;
+    }
+
+    if (!this.subtitle || this.subtitle.trim().length === 0) {
+      this.subtitle = this.translate.instant('article.share.brandTagline');
+      this.usesDefaultSubtitle = true;
+    } else {
+      this.usesDefaultSubtitle = false;
     }
   }
 

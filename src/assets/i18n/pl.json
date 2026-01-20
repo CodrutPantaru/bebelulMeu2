@@ -1378,7 +1378,10 @@
       "uploadFailed": "Nie udało się przesłać danych.",
       "genericError": "Wystąpił błąd. Sprawdź dane i spróbuj ponownie.",
       "connectionError": "Błąd połączenia. Sprawdź internet.",
-      "insufficientStock": "❌ Brak zapasu leku \"{{name}}\"! Dostępne: {{available}}, Potrzebne: {{required}}"
+      "insufficientStock": "❌ Brak zapasu leku \"{{name}}\"! Dostępne: {{available}}, Potrzebne: {{required}}",
+      "notificationsDenied": "❌ Uprawnienie do powiadomień zostało odrzucone",
+      "notificationsDisabled": "❌ Powiadomienia są wyłączone w ustawieniach przeglądarki",
+      "notificationsUnsupported": "⚠️ Powiadomienia nie są obsługiwane na Twoim urządzeniu"
     }
   },
   "modals": {
@@ -1785,7 +1788,7 @@
     "genericError": "Wystąpił błąd."
   },
   "landing": {
-    "appTitle": "Bebelul",
+    "appTitle": "Mio",
     "welcomeMessage": "Witaj!",
     "dashboard": "Pulpit",
     "laterButton": "Później",
