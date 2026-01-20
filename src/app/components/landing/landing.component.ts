@@ -1308,11 +1308,8 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Load useful numbers
     this.usefulNumbers.set(this.storage.getUsefulNumbers());
 
-    // Detect AdBlock and block app if found (only if not already checked and confirmed)
-    const adblockChecked = localStorage.getItem('adblockChecked');
-    if (!adblockChecked) {
-      this.detectAdBlockAndBlock();
-    }
+    // AdBlock modal temporarily disabled
+    localStorage.setItem('adblockChecked', 'true');
   }
 
   private detectAdBlockAndBlock(): void {
