@@ -2059,13 +2059,6 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.router.navigate(['/export-pdf'], { queryParams: { childId, drawer: 'open' } });
   }
 
-  navigateToMonthlyReports() {
-    const childId = this.selectedChildIdOrActive();
-    if (!childId) return;
-    this.storage.setActiveChild(childId);
-    this.router.navigate(['/monthly-reports'], { queryParams: { childId } });
-  }
-
   navigateToDiaperHistory() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;

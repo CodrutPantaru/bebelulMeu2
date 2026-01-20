@@ -25,7 +25,6 @@ import { ResourcesComponent } from './components/resources/resources.component';
 import { ArticleDetailComponent } from './components/article-detail/article-detail.component';
 import { DiaperHistoryComponent } from './components/diaper-history/diaper-history.component';
 import { TemperatureComponent } from './components/temperature/temperature.component';
-import { MonthlyReportsComponent } from './components/monthly-reports/monthly-reports.component';
 import { authGuard } from './guards/auth.guard';
 import { proGuard } from './guards/pro.guard';
 import { platformGuard } from './guards/platform.guard';
@@ -50,7 +49,6 @@ export const routes: Routes = [
   { path: 'temperature', component: TemperatureComponent }, // Free - temperature tracking
   { path: 'meds', component: MedsComponent }, // Free - medicine cabinet
   { path: 'diapers', component: DiapersComponent }, // Free - global diapers inventory
-  { path: 'monthly-reports', component: MonthlyReportsComponent, canActivate: [authGuard] }, // Monthly Reports with PDF export
   { path: 'diversificare', component: DiversificareComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'feeding', component: FeedingComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'formula', component: FormulaComponent }, // Free - global formula inventory
