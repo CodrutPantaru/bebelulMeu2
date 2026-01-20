@@ -109,17 +109,6 @@ export class Header {
     this.checkNotificationStatus();
 
     // Keep dropdown model synced with global language signal and update defaults
-    effect(() => {
-      const currentLang = this.i18n.currentLanguage();
-      this.langModel = currentLang;
-      if (this.usesDefaultTitle) {
-        this.title = this.translate.instant('landing.appTitle');
-      }
-      if (this.usesDefaultSubtitle) {
-        // Using brand tagline as default subtitle
-        this.subtitle = this.translate.instant('article.share.brandTagline');
-      }
-    });
   }
 
   async logout() {
@@ -315,21 +304,6 @@ export class Header {
 
     // Initialize internationalized defaults only if inputs were not provided by parent
     // Use setTimeout to ensure translations are loaded
-    setTimeout(() => {
-      if (!this.title || this.title.trim().length === 0) {
-        this.title = this.translate.instant('landing.appTitle');
-        this.usesDefaultTitle = true;
-      } else {
-        this.usesDefaultTitle = false;
-      }
-
-      if (!this.subtitle || this.subtitle.trim().length === 0) {
-        this.subtitle = this.translate.instant('article.share.brandTagline');
-        this.usesDefaultSubtitle = true;
-      } else {
-        this.usesDefaultSubtitle = false;
-      }
-    }, 100);
   }
 
   onLanguageChange(language: string) {

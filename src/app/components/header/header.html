@@ -19,14 +19,14 @@
           </ng-container>
         </a>
         <div class="brand-info">
-          <div [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="app-title text-base font-extrabold">{{ 'landing.appTitle' | translate }}</div>
+          <div [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="app-title text-base font-extrabold">{{ title | translate }}</div>
         </div>
       } @else {
         <ng-container *ngIf="logoSrc; else iconAvatar">
           <ng-container *ngTemplateOutlet="logoAvatar"></ng-container>
         </ng-container>
         <div class="brand-info">
-          <div [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="app-title text-base font-extrabold">{{ 'landing.appTitle' | translate }} <span class="text-blue-500">Bebe</span></div>
+          <div [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="app-title text-base font-extrabold">{{ title | translate }} <span class="text-blue-500">Bebe</span></div>
         </div>
       }
     </div>
