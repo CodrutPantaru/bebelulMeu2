@@ -302,6 +302,9 @@ export class Header {
       // ignore storage errors
     }
 
+    // Sync langModel with current language
+    this.langModel = this.i18n.getLanguage();
+
     // Initialize internationalized defaults only if inputs were not provided by parent
     // Use setTimeout to ensure translations are loaded
   }
