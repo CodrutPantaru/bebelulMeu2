@@ -45,7 +45,7 @@ export const routes: Routes = [
   { path: 'resources', component: ResourcesComponent }, // Resources & Articles (SEO)
   { path: 'resources/:slug', component: ArticleDetailComponent }, // Article detail
   { path: 'diaper-history', component: DiaperHistoryComponent }, // Free - Diaper change history with charts
-  { path: 'reports', component: ReportsComponent }, // Free - Generate PDF reports
+  { path: 'reports', component: ReportsComponent, canActivate: [authGuard, proGuard] }, // Free - Generate PDF reports
   { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline
   { path: 'measurements', component: MeasurementsComponent }, // Free/guest; charts remain PRO
   { path: 'temperature', component: TemperatureComponent }, // Free - temperature tracking
