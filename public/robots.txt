@@ -4,6 +4,10 @@
 # Allow all bots
 User-agent: *
 Allow: /
+
+Sitemap: https://bebelulmeu.ro/sitemap.xml
+
+Allow: /
 Disallow: /admin
 Disallow: /api
 Disallow: /*.json$

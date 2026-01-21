@@ -1,0 +1,8 @@
+# Robots.txt for Mio Bebe (Ads version)
+# This file tells search engines how to crawl the website
+
+# Allow all bots
+User-agent: *
+Allow: /
+
+Sitemap: https://miobebe.com/sitemap.xml
