@@ -10,6 +10,7 @@ import {
   ReportSummary,
   FeedingDailyData,
   SleepDailyData,
+  DiaperDailyData,
   MeasurementSummaryEntry,
 } from '../models/report-types';
 import { Measurement } from '../models/measurement.model';
@@ -294,6 +295,41 @@ export function computeSleepSeriesByDay(
     result.push({
       date: dayKey,
       totalHours,
+    });
+
+    currentDate.setDate(currentDate.getDate() + 1);
+  }
+
+  return result;
+}
+
+/**
+ * Compute daily diaper data for charts
+ */
+export function computeDiaperSeriesByDay(
+  entries: DiaperEntry[],
+  dateFrom: Date,
+  dateTo: Date
+): DiaperDailyData[] {
+  const filtered = filterByDateRange(entries, (e) => e.datetime, dateFrom, dateTo);
+  const grouped = groupByDay(filtered, (e) => e.datetime);
+
+  const result: DiaperDailyData[] = [];
+  const currentDate = new Date(dateFrom);
+
+  while (currentDate <= dateTo) {
+    const dayKey = formatDate(currentDate);
+    const dayEntries = grouped.get(dayKey) || [];
+
+    const pee = dayEntries.filter((e) => e.kind === 'pee').length;
+    const poo = dayEntries.filter((e) => e.kind === 'poo').length;
+    const mixed = dayEntries.filter((e) => e.kind === 'mixed').length;
+
+    result.push({
+      date: dayKey,
+      pee,
+      poo,
+      mixed,
     });
 
     currentDate.setDate(currentDate.getDate() + 1);

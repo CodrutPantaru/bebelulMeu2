@@ -51,7 +51,7 @@ export class StorageService {
   // Folosim semnale pentru a monitoriza copiii și copilul activ
   children = signal<Child[]>(this.loadChildren());
   activeChildId = signal<string | null>(this.loadActiveChildId());
-  vaccineDoneMap = signal<Record<string, string[]>>(this.loadVaccineDoneMap());
+  vaccineDoneMap = signal<Record<string, Array<{vaccineId: string, dateAdministered: string | null}>>>(this.loadVaccineDoneMap());
 
   constructor() {
     // Reload user-scoped data whenever auth scope changes
@@ -71,23 +71,70 @@ export class StorageService {
     this.vaccineDoneMap.set(this.loadVaccineDoneMap());
   }
 
-  private getVaccineDoneMap(): Record<string, string[]> {
+  private getVaccineDoneMap(): Record<string, Array<{vaccineId: string, dateAdministered: string | null}>> {
     return this.vaccineDoneMap();
   }
   
-  private loadVaccineDoneMap(): Record<string, string[]> {
+  private loadVaccineDoneMap(): Record<string, Array<{vaccineId: string, dateAdministered: string | null}>> {
     try {
-      return JSON.parse(this.scopedStorage.getItem('vaccines_done_by_child') || '{}');
+      const data = JSON.parse(this.scopedStorage.getItem('vaccines_done_by_child') || '{}');
+      
+      // Migrate from old format (array of strings) to new format (array of objects)
+      const migratedData: Record<string, Array<{vaccineId: string, dateAdministered: string | null}>> = {};
+      
+      for (const [childId, value] of Object.entries(data)) {
+        if (Array.isArray(value)) {
+          // Check if it's old format (array of strings) or new format (array of objects)
+          if (value.length > 0 && typeof value[0] === 'string') {
+            // Old format: convert strings to objects
+            migratedData[childId] = value.map((vaccineId: string) => ({
+              vaccineId,
+              dateAdministered: null // Will be replaced with dueDate when building vaccine entries
+            }));
+          } else if (value.length > 0 && typeof value[0] === 'object') {
+            // New format: keep as is
+            migratedData[childId] = value;
+          } else {
+            // Empty array
+            migratedData[childId] = [];
+          }
+        }
+      }
+      
+      // If data was migrated, save it back
+      if (JSON.stringify(data) !== JSON.stringify(migratedData)) {
+        this.scopedStorage.setItem('vaccines_done_by_child', JSON.stringify(migratedData));
+      }
+      
+      return migratedData;
     } catch {
       return {};
     }
   }
   
-  saveVaccineDoneMap(map: Record<string, string[]>) {
+  saveVaccineDoneMap(map: Record<string, Array<{vaccineId: string, dateAdministered: string | null}>>) {
     this.scopedStorage.setItem('vaccines_done_by_child', JSON.stringify(map));
     this.vaccineDoneMap.set(map);
   }
 
+  /**
+   * Save vaccine entries for reports
+   */
+  saveVaccineEntries(entries: any[]): void {
+    this.scopedStorage.setItem('vaccine_entries', JSON.stringify(entries));
+  }
+
+  /**
+   * Get vaccine entries from storage
+   */
+  getVaccineEntries(): any[] {
+    try {
+      const data = this.scopedStorage.getItem('vaccine_entries');
+      return data ? JSON.parse(data) : [];
+    } catch {
+      return [];
+    }
+  }
 
   private loadChildren(): Child[] {
     const raw = this.scopedStorage.getItem('baby_app_data') || '{"children":[],"activeChildId":null}';

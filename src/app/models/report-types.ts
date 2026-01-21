@@ -38,7 +38,7 @@ export interface TreatmentEntry {
   notes?: string;
 }
 
-export type VaccineStatus = 'done' | 'planned';
+export type VaccineStatus = 'done' | 'planned' | 'scheduled';
 
 export interface VaccineEntry {
   id: string;
@@ -124,4 +124,10 @@ export interface FeedingDailyData extends DailyData {
 
 export interface SleepDailyData extends DailyData {
   totalHours: number;
+}
+
+export interface DiaperDailyData extends DailyData {
+  pee: number;
+  poo: number;
+  mixed: number;
 }

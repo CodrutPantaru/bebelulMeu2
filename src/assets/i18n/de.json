@@ -2326,6 +2326,15 @@
     "treatmentsTable": "Behandlungstabelle",
     "vaccinationsTable": "Impftabelle",
     "dailyFeedingChart": "Tägliche Fütterung",
-    "dailySleepChart": "Täglicher Schlaf"
+    "dailySleepChart": "Täglicher Schlaf",
+    "diaperChangesChart": "Windelwechsel pro Tag",
+    "count": "Anzahl",
+    "date": "Datum",
+    "administered": "Verabreicht",
+    "notAdministered": "-",
+    "sleepHours": "Schlafstunden",
+    "feedingSessions": "Fütterungssitzungen",
+    "totalFeeding": "Gesamte Fütterung",
+    "avgFeeding": "Durchschnittliche Fütterung"
   }
 }

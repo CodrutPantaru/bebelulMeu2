@@ -2280,6 +2280,15 @@
     "treatmentsTable": "Tabla de tratamientos",
     "vaccinationsTable": "Tabla de vacunaciones",
     "dailyFeedingChart": "Alimentación diaria",
-    "dailySleepChart": "Sueño diario"
+    "dailySleepChart": "Sueño diario",
+    "diaperChangesChart": "Cambios de pañales por día",
+    "count": "Cantidad",
+    "date": "Fecha",
+    "administered": "Administrado",
+    "notAdministered": "-",
+    "sleepHours": "Horas de sueño",
+    "feedingSessions": "Sesiones de alimentación",
+    "totalFeeding": "Alimentación total",
+    "avgFeeding": "Alimentación promedio"
   }
 }

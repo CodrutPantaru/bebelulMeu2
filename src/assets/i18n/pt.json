@@ -2275,6 +2275,15 @@
     "treatmentsTable": "Tabela de tratamentos",
     "vaccinationsTable": "Tabela de vacinações",
     "dailyFeedingChart": "Alimentação diária",
-    "dailySleepChart": "Sono diário"
+    "dailySleepChart": "Sono diário",
+    "diaperChangesChart": "Trocas de fraldas por dia",
+    "count": "Contagem",
+    "date": "Data",
+    "administered": "Administrado",
+    "notAdministered": "-",
+    "sleepHours": "Horas de sono",
+    "feedingSessions": "Sessões de alimentação",
+    "totalFeeding": "Alimentação total",
+    "avgFeeding": "Alimentação média"
   }
 }

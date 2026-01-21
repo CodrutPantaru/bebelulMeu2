@@ -2257,6 +2257,15 @@
     "treatmentsTable": "Tableau traitements",
     "vaccinationsTable": "Tableau vaccinations",
     "dailyFeedingChart": "Alimentation quotidienne",
-    "dailySleepChart": "Sommeil quotidien"
+    "dailySleepChart": "Sommeil quotidien",
+    "diaperChangesChart": "Changements de couches par jour",
+    "count": "Nombre",
+    "date": "Date",
+    "administered": "Administré",
+    "notAdministered": "-",
+    "sleepHours": "Heures de sommeil",
+    "feedingSessions": "Sessions d'alimentation",
+    "totalFeeding": "Alimentation totale",
+    "avgFeeding": "Alimentation moyenne"
   }
 }

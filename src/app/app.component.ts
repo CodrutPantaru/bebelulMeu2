@@ -85,7 +85,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   driveChildren = signal<Child[]>([]);
   driveMeasurements = signal<Measurement[]>([]);
-  driveVaccineDoneMap = signal<Record<string, string[]>>({});
+  driveVaccineDoneMap = signal<Record<string, Array<{vaccineId: string, dateAdministered: string | null}>>>({});
   driveActiveChildId = signal<string | null>(null);
   driveMedicines = signal<Medicine[]>([]);
   driveDiapers = signal<Diaper[]>([]);
@@ -467,7 +467,7 @@ export class AppComponent implements OnInit, OnDestroy {
     return { mergedChildren, winnerByChild };
   }
 
-  private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, string[]>, medicines: Medicine[], diapers: Diaper[], diaperChanges: any[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], formulas: FormulaStock[], feedings: FeedingEntry[], sleeps: SleepEntry[], temperatures: any[], developments: ChildMilestone[], treatments: Treatment[], treatmentDoses: TreatmentDose[], activeChildId: string | null) {
+  private persistSyncResult(children: Child[], measurements: Measurement[], vaccines: Record<string, Array<{vaccineId: string, dateAdministered: string | null}>>, medicines: Medicine[], diapers: Diaper[], diaperChanges: any[], foods: FoodItem[], childDiversificare: ChildDiversificare[], childTeeth: ChildTooth[], formulas: FormulaStock[], feedings: FeedingEntry[], sleeps: SleepEntry[], temperatures: any[], developments: ChildMilestone[], treatments: Treatment[], treatmentDoses: TreatmentDose[], activeChildId: string | null) {
     this.storage.saveChildren(children);
     this.measurementService.setMeasurementsFromDrive(measurements);
     this.storage.saveVaccineDoneMap(vaccines);
@@ -561,9 +561,33 @@ export class AppComponent implements OnInit, OnDestroy {
     return Array.from(byId.values());
   }
 
-  private getLocalVaccines(): Record<string, string[]> {
+  private getLocalVaccines(): Record<string, Array<{vaccineId: string, dateAdministered: string | null}>> {
     try {
-      return JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
+      const data = JSON.parse(localStorage.getItem('vaccines_done_by_child') || '{}');
+      
+      // Migrate from old format (array of strings) to new format (array of objects)
+      const migratedData: Record<string, Array<{vaccineId: string, dateAdministered: string | null}>> = {};
+      
+      for (const [childId, value] of Object.entries(data)) {
+        if (Array.isArray(value)) {
+          // Check if it's old format (array of strings) or new format (array of objects)
+          if (value.length > 0 && typeof value[0] === 'string') {
+            // Old format: convert strings to objects
+            migratedData[childId] = value.map((vaccineId: string) => ({
+              vaccineId,
+              dateAdministered: null
+            }));
+          } else if (value.length > 0 && typeof value[0] === 'object') {
+            // New format: keep as is
+            migratedData[childId] = value;
+          } else {
+            // Empty array
+            migratedData[childId] = [];
+          }
+        }
+      }
+      
+      return migratedData;
     } catch {
       return {};
     }
@@ -616,14 +640,35 @@ export class AppComponent implements OnInit, OnDestroy {
     return Array.from(byId.values());
   }
 
-  private mergeVaccinesByRecency(localVaccines: Record<string, string[]>, driveVaccines: Record<string, string[]>): Record<string, string[]> {
-    // Vaccines are just arrays of vaccine IDs per child, so we keep the union
-    const result: Record<string, string[]> = { ...localVaccines };
+  private mergeVaccinesByRecency(localVaccines: Record<string, Array<{vaccineId: string, dateAdministered: string | null}>>, driveVaccines: Record<string, Array<{vaccineId: string, dateAdministered: string | null}>>): Record<string, Array<{vaccineId: string, dateAdministered: string | null}>> {
+    // Vaccines: merge by vaccineId, preferring the one with a non-null dateAdministered
+    const result: Record<string, Array<{vaccineId: string, dateAdministered: string | null}>> = { ...localVaccines };
+    
     Object.keys(driveVaccines).forEach(childId => {
-      const localVaccineIds = new Set(result[childId] || []);
-      const driveVaccineIds = new Set(driveVaccines[childId] || []);
-      result[childId] = Array.from(new Set([...localVaccineIds, ...driveVaccineIds]));
+      const localEntries = result[childId] || [];
+      const driveEntries = driveVaccines[childId] || [];
+      
+      const byVaccineId = new Map<string, {vaccineId: string, dateAdministered: string | null}>();
+      
+      // Add local entries
+      localEntries.forEach(entry => {
+        byVaccineId.set(entry.vaccineId, entry);
+      });
+      
+      // Add/merge drive entries
+      driveEntries.forEach(entry => {
+        const existing = byVaccineId.get(entry.vaccineId);
+        if (!existing) {
+          byVaccineId.set(entry.vaccineId, entry);
+        } else if (entry.dateAdministered && !existing.dateAdministered) {
+          // Prefer entry with dateAdministered
+          byVaccineId.set(entry.vaccineId, entry);
+        }
+      });
+      
+      result[childId] = Array.from(byVaccineId.values());
     });
+    
     return result;
   }
 

@@ -13,6 +13,7 @@ import {
   ReportSummary,
   FeedingDailyData,
   SleepDailyData,
+  DiaperDailyData,
   FeedingType,
 } from '../models/report-types';
 import { Measurement } from '../models/measurement.model';
@@ -24,6 +25,7 @@ import {
   formatDuration,
   computeFeedingSeriesByDay,
   computeSleepSeriesByDay,
+  computeDiaperSeriesByDay,
 } from '../utils/report-utils';
 
 // Configure pdfMake fonts
@@ -122,15 +124,15 @@ export class ReportPdfService {
     }
 
     if (options.includeSections.feeding) {
-      content.push(...this.buildFeedingSection(feedingEntries, options));
+      content.push(...await this.buildFeedingSection(feedingEntries, options));
     }
 
     if (options.includeSections.diapers) {
-      content.push(...this.buildDiapersSection(diaperEntries));
+      content.push(...await this.buildDiapersSection(diaperEntries, options));
     }
 
     if (options.includeSections.sleep) {
-      content.push(...this.buildSleepSection(sleepEntries, options));
+      content.push(...await this.buildSleepSection(sleepEntries, options));
     }
 
     if (options.includeSections.treatments) {
@@ -556,13 +558,14 @@ export class ReportPdfService {
   /**
    * Build the feeding section
    */
-  private buildFeedingSection(entries: FeedingEntry[], options: ReportOptions): any[] {
+  private async buildFeedingSection(entries: FeedingEntry[], options: ReportOptions): Promise<any[]> {
     const content: any[] = [{ text: this.t('feedingHistory'), style: 'sectionTitle' }];
 
     // Add chart if requested
     if (options.feedingFilters.includeChart && entries.length > 0) {
       const chartData = computeFeedingSeriesByDay(entries, options.dateFrom, options.dateTo);
-      content.push(this.buildFeedingChart(chartData));
+      const chart = await this.buildFeedingChartJS(chartData);
+      content.push(chart);
     }
 
     // Filter by selected types
@@ -618,7 +621,263 @@ export class ReportPdfService {
   }
 
   /**
-   * Build a simple feeding chart using pdfmake canvas
+   * Build feeding chart using Chart.js (stacked bar chart)
+   */
+  private async buildFeedingChartJS(data: FeedingDailyData[]): Promise<any> {
+    const labels = data.map((d) => formatDate(new Date(d.date)));
+
+    const chartConfig: ChartConfiguration = {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: this.t('natural'),
+            data: data.map((d) => d.natural),
+            backgroundColor: '#10b981',
+            borderColor: '#059669',
+            borderWidth: 1,
+          },
+          {
+            label: this.t('bottleBreastmilk'),
+            data: data.map((d) => d.bottle_breastmilk),
+            backgroundColor: '#3b82f6',
+            borderColor: '#2563eb',
+            borderWidth: 1,
+          },
+          {
+            label: this.t('formula'),
+            data: data.map((d) => d.formula),
+            backgroundColor: '#f59e0b',
+            borderColor: '#d97706',
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        responsive: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'bottom',
+          },
+          title: {
+            display: true,
+            text: this.t('dailyFeedingChart'),
+          },
+        },
+        scales: {
+          x: {
+            stacked: true,
+            title: {
+              display: true,
+              text: this.t('date'),
+            },
+          },
+          y: {
+            stacked: true,
+            title: {
+              display: true,
+              text: this.t('entries'),
+            },
+            beginAtZero: true,
+          },
+        },
+      },
+    };
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 500;
+    canvas.height = 300;
+    const chart = new Chart(canvas, chartConfig);
+
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    const imageData = canvas.toDataURL('image/png');
+    chart.destroy();
+
+    return {
+      image: imageData,
+      width: 500,
+      margin: [0, 10, 0, 10] as [number, number, number, number],
+    };
+  }
+
+  /**
+   * Build sleep chart using Chart.js (bar chart)
+   */
+  private async buildSleepChartJS(data: SleepDailyData[]): Promise<any> {
+    const labels = data.map((d) => formatDate(new Date(d.date)));
+
+    const chartConfig: ChartConfiguration = {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: this.t('sleepHours'),
+            data: data.map((d) => d.totalHours),
+            backgroundColor: '#8b5cf6',
+            borderColor: '#7c3aed',
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        responsive: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'bottom',
+          },
+          title: {
+            display: true,
+            text: this.t('dailySleepChart'),
+          },
+        },
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: this.t('date'),
+            },
+          },
+          y: {
+            title: {
+              display: true,
+              text: this.t('hours'),
+            },
+            beginAtZero: true,
+          },
+        },
+      },
+    };
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 500;
+    canvas.height = 300;
+    const chart = new Chart(canvas, chartConfig);
+
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    const imageData = canvas.toDataURL('image/png');
+    chart.destroy();
+
+    return {
+      image: imageData,
+      width: 500,
+      margin: [0, 10, 0, 10] as [number, number, number, number],
+    };
+  }
+
+  /**
+   * Build a diaper changes chart using Chart.js with stacked bars
+   */
+  private async buildDiaperChartJS(data: DiaperDailyData[]): Promise<any> {
+    const labels = data.map(d => {
+      const date = new Date(d.date);
+      return date.toLocaleDateString(this.translate.currentLang === 'ro' ? 'ro-RO' : 'it-IT', {
+        month: 'short',
+        day: 'numeric'
+      });
+    });
+
+    const peeData = data.map(d => d.pee);
+    const pooData = data.map(d => d.poo);
+    const mixedData = data.map(d => d.mixed);
+
+    const chartConfig: ChartConfiguration = {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: this.t('pee'),
+            data: peeData,
+            backgroundColor: '#fbbf24',
+            borderColor: '#f59e0b',
+            borderWidth: 1,
+            stack: 'stack0'
+          },
+          {
+            label: this.t('poo'),
+            data: pooData,
+            backgroundColor: '#92400e',
+            borderColor: '#78350f',
+            borderWidth: 1,
+            stack: 'stack0'
+          },
+          {
+            label: this.t('mixed'),
+            data: mixedData,
+            backgroundColor: '#f97316',
+            borderColor: '#ea580c',
+            borderWidth: 1,
+            stack: 'stack0'
+          }
+        ]
+      },
+      options: {
+        responsive: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              font: { size: 10 }
+            }
+          },
+          title: {
+            display: true,
+            text: this.t('diaperChangesChart'),
+            font: { size: 14, weight: 'bold' }
+          }
+        },
+        scales: {
+          x: {
+            stacked: true,
+            ticks: { font: { size: 9 } },
+            title: {
+              display: true,
+              text: this.t('date'),
+              font: { size: 10 }
+            }
+          },
+          y: {
+            stacked: true,
+            beginAtZero: true,
+            ticks: {
+              font: { size: 9 },
+              stepSize: 1
+            },
+            title: {
+              display: true,
+              text: this.t('count'),
+              font: { size: 10 }
+            }
+          }
+        }
+      }
+    };
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 500;
+    canvas.height = 300;
+    const chart = new Chart(canvas, chartConfig);
+
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    const imageData = canvas.toDataURL('image/png');
+    chart.destroy();
+
+    return {
+      image: imageData,
+      width: 500,
+      margin: [0, 10, 0, 10] as [number, number, number, number],
+    };
+  }
+
+  /**
+   * Old canvas-based feeding chart (deprecated - replaced by buildFeedingChartJS)
    */
   private buildFeedingChart(data: FeedingDailyData[]): any {
     const chartWidth = 500;
@@ -738,8 +997,15 @@ export class ReportPdfService {
   /**
    * Build the diapers section
    */
-  private buildDiapersSection(entries: DiaperEntry[]): any[] {
+  private async buildDiapersSection(entries: DiaperEntry[], options: ReportOptions): Promise<any[]> {
     const content: any[] = [{ text: this.t('diaperChanges'), style: 'sectionTitle' }];
+
+    // Add chart if entries exist
+    if (entries.length > 0) {
+      const chartData = computeDiaperSeriesByDay(entries, options.dateFrom, options.dateTo);
+      const chart = await this.buildDiaperChartJS(chartData);
+      content.push(chart);
+    }
 
     if (entries.length === 0) {
       content.push({ text: this.t('noDiaperEntries'), italics: true, margin: [0, 5, 0, 10] as [number, number, number, number] });
@@ -785,13 +1051,14 @@ export class ReportPdfService {
   /**
    * Build the sleep section
    */
-  private buildSleepSection(entries: SleepEntry[], options: ReportOptions): any[] {
+  private async buildSleepSection(entries: SleepEntry[], options: ReportOptions): Promise<any[]> {
     const content: any[] = [{ text: this.t('sleepHistory'), style: 'sectionTitle' }];
 
     // Add chart if requested
     if (options.sleepFilters.includeChart && entries.length > 0) {
       const chartData = computeSleepSeriesByDay(entries, options.dateFrom, options.dateTo);
-      content.push(this.buildSleepChart(chartData));
+      const chart = await this.buildSleepChartJS(chartData);
+      content.push(chart);
     }
 
     if (entries.length === 0) {
@@ -839,7 +1106,7 @@ export class ReportPdfService {
   }
 
   /**
-   * Build a simple sleep chart using pdfmake canvas
+   * Old canvas-based sleep chart (deprecated - replaced by buildSleepChartJS)
    */
   private buildSleepChart(data: SleepDailyData[]): any {
     const chartWidth = 500;
@@ -1001,10 +1268,9 @@ export class ReportPdfService {
 
     const tableBody: any[][] = [
       [
-        { text: this.t('dateTime'), style: 'tableHeader' },
+        { text: this.t('date'), style: 'tableHeader' },
         { text: this.t('name'), style: 'tableHeader' },
         { text: this.t('status'), style: 'tableHeader' },
-        { text: this.t('notes'), style: 'tableHeader' },
       ],
     ];
 
@@ -1013,18 +1279,30 @@ export class ReportPdfService {
     );
 
     sorted.forEach((entry) => {
+      const isAdministered = entry.status === 'done';
+      let dateCell = '-';
+      
+      if (isAdministered) {
+        const date = new Date(entry.date);
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        dateCell = `${day}/${month}/${year}`;
+      }
+      
+      const statusCell = isAdministered ? this.t('administered') : this.t('notAdministered');
+      
       tableBody.push([
-        formatDate(new Date(entry.date)),
+        dateCell,
         entry.name,
-        this.formatVaccineStatus(entry.status),
-        entry.notes || '',
+        statusCell,
       ]);
     });
 
     const table: any = {
       table: {
         headerRows: 1,
-        widths: ['20%', '30%', '15%', '35%'],
+        widths: ['25%', '60%', '15%'],
         body: tableBody,
       },
       layout: {

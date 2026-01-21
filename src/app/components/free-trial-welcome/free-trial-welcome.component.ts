@@ -1,7 +1,8 @@
-import { Component, inject, OnInit, computed, effect } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, computed, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
+import { Subject, takeUntil } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ModalService } from '../../services/modal.service';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { PlatformConfigService } from '../../services/platform-config.service';
@@ -97,11 +98,12 @@ import { I18nService } from '../../services/i18n.service';
     </app-modal-layout>
   `
 })
-export class FreeTrialWelcomeComponent implements OnInit {
+export class FreeTrialWelcomeComponent implements OnInit, OnDestroy {
   modal = inject(ModalService);
   private platformConfig = inject(PlatformConfigService);
   private affiliateService = inject(AffiliateService);
   i18nService = inject(I18nService);
+  private destroy$ = new Subject<void>();
 
   isAdSupported = this.platformConfig.hasAds;
   welcomePrefix = this.isAdSupported ? 'adWelcome' : 'freeTrial';
@@ -134,7 +136,7 @@ export class FreeTrialWelcomeComponent implements OnInit {
     });
 
     // Update language when control changes
-    this.languageControl.valueChanges.subscribe(lang => {
+    this.languageControl.valueChanges.pipe(takeUntil(this.destroy$)).subscribe(lang => {
       if (lang) {
         this.i18nService.setLanguage(lang);
       }
@@ -176,5 +178,10 @@ export class FreeTrialWelcomeComponent implements OnInit {
     const storageKey = this.isAdSupported ? 'hasSeenAdWelcome' : 'hasSeenFreeTrialWelcome';
     localStorage.setItem(storageKey, 'true');
     this.modal.closeFreeTrialWelcome();
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

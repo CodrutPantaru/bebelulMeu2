@@ -1,6 +1,7 @@
-import { Component, inject, computed, signal } from '@angular/core';
+import { Component, OnDestroy, inject, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
+import { Subject, takeUntil } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ArticleService } from '../../services/article.service';
 import { SeoService } from '../../services/seo.service';
@@ -15,12 +16,13 @@ import { PageFooterComponent } from '../../components/page-footer/page-footer.co
   templateUrl: './resources.component.html',
   styleUrl: './resources.component.css'
 })
-export class ResourcesComponent {
+export class ResourcesComponent implements OnDestroy {
   articleService = inject(ArticleService); // Made public for template access
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private seo = inject(SeoService);
   private translate = inject(TranslateService);
+  private destroy$ = new Subject<void>();
 
   searchQuery = signal('');
   selectedCategory = signal<string | null>(null);
@@ -54,7 +56,7 @@ export class ResourcesComponent {
     });
 
     // Restore selected category from query params
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
       const category = params['category'] || null;
       this.selectedCategory.set(category);
     });
@@ -90,5 +92,10 @@ export class ResourcesComponent {
       'treatments': this.translate.instant('resources.premiumFeatures.treatments')
     };
     return features[premiumFeature] || this.translate.instant('resources.premiumFeatures.default');
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

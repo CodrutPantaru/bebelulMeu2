@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
@@ -13,7 +13,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
   templateUrl: './reset-password.html',
   styleUrls: ['./reset-password.css']
 })
-export class ResetPasswordComponent implements OnInit {
+export class ResetPasswordComponent implements OnInit, OnDestroy {
   private auth = inject(AuthService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -161,5 +161,14 @@ export class ResetPasswordComponent implements OnInit {
 
   goBack() {
     this.router.navigate(['/login']);
+  }
+
+  ngOnDestroy() {
+    if (this.toastTimeout) {
+      clearTimeout(this.toastTimeout);
+    }
+    if (this.toastHideTimeout) {
+      clearTimeout(this.toastHideTimeout);
+    }
   }
 }

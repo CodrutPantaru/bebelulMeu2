@@ -2276,6 +2276,15 @@
     "treatmentsTable": "Behandelingstabel",
     "vaccinationsTable": "Vaccinatiestabel",
     "dailyFeedingChart": "Dagelijkse voeding",
-    "dailySleepChart": "Dagelijks slaap"
+    "dailySleepChart": "Dagelijks slaap",
+    "diaperChangesChart": "Luierwissels per dag",
+    "count": "Aantal",
+    "date": "Datum",
+    "administered": "Toegediend",
+    "notAdministered": "-",
+    "sleepHours": "Uren slaap",
+    "feedingSessions": "Voedingssessies",
+    "totalFeeding": "Totale voeding",
+    "avgFeeding": "Gemiddelde voeding"
   }
 }

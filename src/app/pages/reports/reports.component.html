@@ -1,41 +1,43 @@
 <app-header title="{{ 'reports.title' | translate }}" />
 
-<div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 pb-20 pt-20">
+<div [ngClass]="isDarkMode ? 'page-container-dark' : 'page-container-light'" class="min-h-screen pb-20 pt-20">
   <div class="container mx-auto max-w-6xl px-4 py-8">
     <!-- Page Title -->
     <div class="mb-8">
-      <h1 class="text-3xl font-bold text-gray-800 mb-2">{{ 'reports.pageTitle' | translate }}</h1>
-      <p class="text-gray-600">{{ 'reports.pageSubtitle' | translate }}</p>
+      <h1 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-3xl font-bold mb-2">{{ 'reports.pageTitle' | translate }}</h1>
+      <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'">{{ 'reports.pageSubtitle' | translate }}</p>
     </div>
 
     <!-- Date Range Section -->
-    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-4">{{ 'reports.dateRange' | translate }}</h2>
+    <div [ngClass]="isDarkMode ? 'card-dark' : 'card-light'" class="rounded-lg shadow-md p-6 mb-6">
+      <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-xl font-semibold mb-4">{{ 'reports.dateRange' | translate }}</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">{{ 'reports.from' | translate }}</label>
+          <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="block text-sm font-medium mb-2">{{ 'reports.from' | translate }}</label>
           <input
             type="date"
             [value]="dateFrom()"
             (input)="dateFrom.set($any($event.target).value)"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            [ngClass]="isDarkMode ? 'input-dark' : 'input-light'"
+            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent"
           />
         </div>
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">{{ 'reports.to' | translate }}</label>
+          <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="block text-sm font-medium mb-2">{{ 'reports.to' | translate }}</label>
           <input
             type="date"
             [value]="dateTo()"
             (input)="dateTo.set($any($event.target).value)"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            [ngClass]="isDarkMode ? 'input-dark' : 'input-light'"
+            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:border-transparent"
           />
         </div>
       </div>
     </div>
 
     <!-- Sections to Include -->
-    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-4">{{ 'reports.sectionsToInclude' | translate }}</h2>
+    <div [ngClass]="isDarkMode ? 'card-dark' : 'card-light'" class="rounded-lg shadow-md p-6 mb-6">
+      <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-xl font-semibold mb-4">{{ 'reports.sectionsToInclude' | translate }}</h2>
       <div class="space-y-3">
         <label class="flex items-center cursor-pointer">
           <input
@@ -44,7 +46,7 @@
             (change)="includeFeeding.set($any($event.target).checked)"
             class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
           />
-          <span class="ml-3 text-gray-700">{{ 'reports.feedingHistory' | translate }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.feedingHistory' | translate }}</span>
         </label>
 
         <label class="flex items-center cursor-pointer">
@@ -54,7 +56,7 @@
             (change)="includeDiapers.set($any($event.target).checked)"
             class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
           />
-          <span class="ml-3 text-gray-700">{{ 'reports.diaperChanges' | translate }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.diaperChanges' | translate }}</span>
         </label>
 
         <label class="flex items-center cursor-pointer">
@@ -64,7 +66,7 @@
             (change)="includeSleep.set($any($event.target).checked)"
             class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
           />
-          <span class="ml-3 text-gray-700">{{ 'reports.sleepHistory' | translate }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.sleepHistory' | translate }}</span>
         </label>
 
         <label class="flex items-center cursor-pointer">
@@ -74,7 +76,7 @@
             (change)="includeTreatments.set($any($event.target).checked)"
             class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
           />
-          <span class="ml-3 text-gray-700">{{ 'reports.treatments' | translate }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.treatments' | translate }}</span>
         </label>
 
         <label class="flex items-center cursor-pointer">
@@ -84,7 +86,7 @@
             (change)="includeVaccinations.set($any($event.target).checked)"
             class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
           />
-          <span class="ml-3 text-gray-700">{{ 'reports.vaccinations' | translate }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.vaccinations' | translate }}</span>
         </label>
 
         <label class="flex items-center cursor-pointer">
@@ -94,18 +96,18 @@
             (change)="includeMeasurements.set($any($event.target).checked)"
             class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
           />
-          <span class="ml-3 text-gray-700">{{ 'measurements.title' | translate }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'measurements.title' | translate }}</span>
         </label>
       </div>
     </div>
 
     <!-- Feeding Filters -->
     @if (includeFeeding()) {
-      <div class="bg-blue-50 rounded-lg shadow-md p-6 mb-6 border border-blue-200">
-        <h3 class="text-lg font-semibold text-gray-800 mb-4">{{ 'reports.feedingOptions' | translate }}</h3>
+      <div [ngClass]="isDarkMode ? 'filter-card-dark' : 'filter-card-light'" class="rounded-lg shadow-md p-6 mb-6 border">
+        <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-lg font-semibold mb-4">{{ 'reports.feedingOptions' | translate }}</h3>
         
         <div class="mb-4">
-          <p class="text-sm font-medium text-gray-700 mb-2">{{ 'reports.includeTypes' | translate }}</p>
+          <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="text-sm font-medium mb-2">{{ 'reports.includeTypes' | translate }}</p>
           <div class="space-y-2">
             <label class="flex items-center cursor-pointer">
               <input
@@ -114,7 +116,7 @@
                 (change)="feedingTypeNatural.set($any($event.target).checked)"
                 class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
               />
-              <span class="ml-2 text-gray-700">{{ 'reports.natural' | translate }}</span>
+              <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.natural' | translate }}</span>
             </label>
 
             <label class="flex items-center cursor-pointer">
@@ -124,7 +126,7 @@
                 (change)="feedingTypeBottle.set($any($event.target).checked)"
                 class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
               />
-              <span class="ml-2 text-gray-700">{{ 'reports.bottleBreastmilk' | translate }}</span>
+              <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.bottleBreastmilk' | translate }}</span>
             </label>
 
             <label class="flex items-center cursor-pointer">
@@ -134,7 +136,7 @@
                 (change)="feedingTypeFormula.set($any($event.target).checked)"
                 class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
               />
-              <span class="ml-2 text-gray-700">{{ 'reports.formula' | translate }}</span>
+              <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.formula' | translate }}</span>
             </label>
           </div>
         </div>
@@ -146,15 +148,15 @@
             (change)="feedingIncludeChart.set($any($event.target).checked)"
             class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
           />
-          <span class="ml-2 text-gray-700">{{ 'Include Chart' | translate }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'Include Chart' | translate }}</span>
         </label>
       </div>
     }
 
     <!-- Sleep Filters -->
     @if (includeSleep()) {
-      <div class="bg-purple-50 rounded-lg shadow-md p-6 mb-6 border border-purple-200">
-        <h3 class="text-lg font-semibold text-gray-800 mb-4">{{ 'reports.sleepOptions' | translate }}</h3>
+      <div [ngClass]="isDarkMode ? 'filter-card-purple-dark' : 'filter-card-purple-light'" class="rounded-lg shadow-md p-6 mb-6 border">
+        <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-lg font-semibold mb-4">{{ 'reports.sleepOptions' | translate }}</h3>
         
         <label class="flex items-center cursor-pointer">
           <input
@@ -163,21 +165,21 @@
             (change)="sleepIncludeChart.set($any($event.target).checked)"
             class="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
           />
-          <span class="ml-2 text-gray-700">{{ 'reports.includeChart' | translate }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.includeChart' | translate }}</span>
         </label>
       </div>
     }
 
     <!-- Summary Preview -->
     @if (hasSelectedSections()) {
-      <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg shadow-md p-6 mb-6 border border-blue-200">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">{{ 'reports.previewSummary' | translate }}</h2>
+      <div [ngClass]="isDarkMode ? 'summary-card-dark' : 'summary-card-light'" class="rounded-lg shadow-md p-6 mb-6 border">
+        <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-xl font-semibold mb-4">{{ 'reports.previewSummary' | translate }}</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           @if (includeFeeding()) {
-            <div class="bg-white rounded-lg p-4 shadow-sm">
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
               <h4 class="text-sm font-semibold text-blue-600 mb-2">{{ 'reports.feedingSection' | translate }}</h4>
-              <p class="text-2xl font-bold text-gray-800">{{ summary().feeding.total }}</p>
-              <div class="mt-2 text-xs text-gray-600 space-y-1">
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().feeding.total }}</p>
+              <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
                 <p>{{ 'reports.natural' | translate }}: {{ summary().feeding.byType.natural }}</p>
                 <p>{{ 'reports.bottle' | translate }}: {{ summary().feeding.byType.bottle_breastmilk }}</p>
                 <p>{{ 'reports.formula' | translate }}: {{ summary().feeding.byType.formula }}</p>
@@ -186,10 +188,10 @@
           }
 
           @if (includeDiapers()) {
-            <div class="bg-white rounded-lg p-4 shadow-sm">
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
               <h4 class="text-sm font-semibold text-yellow-600 mb-2">{{ 'reports.diapersSection' | translate }}</h4>
-              <p class="text-2xl font-bold text-gray-800">{{ summary().diapers.total }}</p>
-              <div class="mt-2 text-xs text-gray-600 space-y-1">
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().diapers.total }}</p>
+              <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
                 <p>{{ 'reports.pee' | translate }}: {{ summary().diapers.byKind.pee }}</p>
                 <p>{{ 'reports.poo' | translate }}: {{ summary().diapers.byKind.poo }}</p>
                 <p>{{ 'reports.mixed' | translate }}: {{ summary().diapers.byKind.mixed }}</p>
@@ -198,10 +200,10 @@
           }
 
           @if (includeSleep()) {
-            <div class="bg-white rounded-lg p-4 shadow-sm">
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
               <h4 class="text-sm font-semibold text-purple-600 mb-2">{{ 'reports.sleepSection' | translate }}</h4>
-              <p class="text-2xl font-bold text-gray-800">{{ summary().sleep.entriesCount }}</p>
-              <div class="mt-2 text-xs text-gray-600 space-y-1">
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().sleep.entriesCount }}</p>
+              <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
                 <p>{{ 'reports.total' | translate }}: {{ summary().sleep.totalDurationHours.toFixed(1) }}h</p>
                 <p>{{ 'reports.avgPerDay' | translate }}: {{ summary().sleep.averageDurationPerDayHours.toFixed(1) }}h</p>
               </div>
@@ -209,17 +211,17 @@
           }
 
           @if (includeTreatments()) {
-            <div class="bg-white rounded-lg p-4 shadow-sm">
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
               <h4 class="text-sm font-semibold text-red-600 mb-2">{{ 'reports.treatments' | translate }}</h4>
-              <p class="text-2xl font-bold text-gray-800">{{ summary().treatments.total }}</p>
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().treatments.total }}</p>
             </div>
           }
 
           @if (includeVaccinations()) {
-            <div class="bg-white rounded-lg p-4 shadow-sm">
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
               <h4 class="text-sm font-semibold text-green-600 mb-2">{{ 'reports.vaccinations' | translate }}</h4>
-              <p class="text-2xl font-bold text-gray-800">{{ summary().vaccinations.done + summary().vaccinations.planned }}</p>
-              <div class="mt-2 text-xs text-gray-600 space-y-1">
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().vaccinations.done + summary().vaccinations.planned }}</p>
+              <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
                 <p>{{ 'reports.done' | translate }}: {{ summary().vaccinations.done }}</p>
                 <p>{{ 'reports.planned' | translate }}: {{ summary().vaccinations.planned }}</p>
               </div>
@@ -227,10 +229,10 @@
           }
 
           @if (includeMeasurements()) {
-            <div class="bg-white rounded-lg p-4 shadow-sm">
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
               <h4 class="text-sm font-semibold text-indigo-600 mb-2">{{ 'measurements.title' | translate }}</h4>
-              <p class="text-2xl font-bold text-gray-800">{{ summary().measurements.total }}</p>
-              <div class="mt-2 text-xs text-gray-600 space-y-1">
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().measurements.total }}</p>
+              <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
                 @for (item of summary().measurements.latestByType; track item.type) {
                   <p>{{ ('measurements.categories.' + item.type) | translate }}: {{ item.value }} {{ item.unit }} ({{ item.date | date:'shortDate' }})</p>
                 }
@@ -241,36 +243,10 @@
       </div>
     }
 
-    <!-- Generate Button -->
-    <div class="flex justify-center">
-      <button
-        (click)="generatePdf()"
-        [disabled]="!canGeneratePdf() || isGenerating()"
-        class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:hover:shadow-lg"
-      >
-        @if (isGenerating()) {
-          <span class="flex items-center">
-            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-            </svg>
-            {{ 'reports.generating' | translate }}
-          </span>
-        } @else {
-          <span class="flex items-center">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-            </svg>
-            {{ 'reports.generateButton' | translate }}
-          </span>
-        }
-      </button>
-    </div>
-
     <!-- Validation Messages -->
     @if (!canGeneratePdf() && !isGenerating()) {
-      <div class="mt-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-        <p class="text-yellow-800 text-sm text-center">
+      <div [ngClass]="isDarkMode ? 'validation-card-dark' : 'validation-card-light'" class="border rounded-lg p-4">
+        <p [ngClass]="isDarkMode ? 'text-yellow-300' : 'text-yellow-800'" class="text-sm text-center">
           @if (!dateFrom() || !dateTo()) {
             {{ 'reports.validationSelectDates' | translate }}
           } @else if (isDateRangeInvalid()) {
@@ -286,4 +262,12 @@
   </div>
 </div>
 
-<app-page-footer />
+<app-page-footer 
+  [showAdd]="true"
+  [showIcon]="true"
+  [addLabel]="'reports.generateButton'"
+  [addDisabled]="!canGeneratePdf() || isGenerating()"
+  [isLoading]="isGenerating()"
+  [buttonColor]="'purple'"
+  (add)="generatePdf()"
+/>

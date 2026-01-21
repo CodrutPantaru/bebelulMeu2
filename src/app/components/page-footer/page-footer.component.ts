@@ -17,6 +17,7 @@ export class PageFooterComponent {
   @Input() addLabel: string = 'common.add';
   @Input() addIcon: string = '+';
   @Input() addIconSvg: SafeHtml | null = null;
+  @Input() showIcon: boolean = false;
   @Input() showAdd: boolean = true;
   @Input() addDisabled: boolean = false;
   @Input() isLoading: boolean = false;

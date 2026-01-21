@@ -1,12 +1,109 @@
 // Reports component styles
-// Most styling is handled by Tailwind classes in the template
 
 :host {
   display: block;
   width: 100%;
 }
 
-// Custom checkbox styles (optional enhancement)
+// Dark mode styles
+
+// Page container
+.page-container-light {
+  background-image: linear-gradient(to bottom right, #eff6ff, #ffffff, #faf5ff);
+}
+
+.page-container-dark {
+  background-image: linear-gradient(to bottom right, #0f172a, #1e293b, #1e1b4b);
+}
+
+// Card styles
+.card-light {
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.card-dark {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+// Input styles
+.input-light {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #d1d5db;
+}
+
+.input-light:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.input-dark {
+  background-color: #334155;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+.input-dark:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.1);
+}
+
+// Filter cards (Feeding)
+.filter-card-light {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.filter-card-dark {
+  background-color: #1e3a5f;
+  border-color: #3b82f6;
+}
+
+// Filter cards (Sleep - Purple)
+.filter-card-purple-light {
+  background-color: #faf5ff;
+  border-color: #e9d5ff;
+}
+
+.filter-card-purple-dark {
+  background-color: #2e1065;
+  border-color: #a855f7;
+}
+
+// Summary card
+.summary-card-light {
+  background-image: linear-gradient(to right, #eff6ff, #faf5ff);
+  border-color: #bfdbfe;
+}
+
+.summary-card-dark {
+  background-image: linear-gradient(to right, #1e3a5f, #2e1065);
+  border-color: #3b82f6;
+}
+
+// Stat cards
+.stat-card-light {
+  background-color: #ffffff;
+}
+
+.stat-card-dark {
+  background-color: #334155;
+}
+
+// Validation messages
+.validation-card-light {
+  background-color: #fef3c7;
+  border-color: #fde68a;
+}
+
+.validation-card-dark {
+  background-color: #422006;
+  border-color: #92400e;
+}
+
+// Custom checkbox styles
 input[type="checkbox"] {
   cursor: pointer;
   
@@ -16,13 +113,17 @@ input[type="checkbox"] {
   }
 }
 
-// Custom date input styles (optional enhancement)
+// Custom date input styles
 input[type="date"] {
   cursor: pointer;
   
   &::-webkit-calendar-picker-indicator {
     cursor: pointer;
   }
+}
+
+html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
 }
 
 // Animation for the generate button
@@ -36,5 +137,5 @@ button {
 * {
   transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  transition-duration: 300ms;
 }

@@ -2327,6 +2327,15 @@
     "treatmentsTable": "Treatments",
     "vaccinationsTable": "Vaccinations",
     "dailyFeedingChart": "Daily Feeding by Type",
-    "dailySleepChart": "Daily Sleep Duration (hours)"
+    "dailySleepChart": "Daily Sleep Duration (hours)",
+    "diaperChangesChart": "Diaper Changes per Day",
+    "count": "Count",
+    "date": "Date",
+    "administered": "Administered",
+    "notAdministered": "-",
+    "sleepHours": "Sleep Hours",
+    "feedingSessions": "Feeding Sessions",
+    "totalFeeding": "Total Feeding",
+    "avgFeeding": "Average Feeding"
   }
 }

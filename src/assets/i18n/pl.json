@@ -2205,6 +2205,15 @@
     "treatmentsTable": "Tabela zabiegów",
     "vaccinationsTable": "Tabela szczepień",
     "dailyFeedingChart": "Codzienne karmienie",
-    "dailySleepChart": "Codzienny sen"
+    "dailySleepChart": "Codzienny sen",
+    "diaperChangesChart": "Zmiany pieluch na dzień",
+    "count": "Ilość",
+    "date": "Data",
+    "administered": "Podane",
+    "notAdministered": "-",
+    "sleepHours": "Godziny snu",
+    "feedingSessions": "Sesje karmienia",
+    "totalFeeding": "Całkowite karmienie",
+    "avgFeeding": "Średnie karmienie"
   }
 }

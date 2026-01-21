@@ -1,5 +1,5 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, inject, signal, computed, Renderer2 } from '@angular/core';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
@@ -7,6 +7,8 @@ import { Header } from '../../components/header/header';
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
 import { ReportDataService } from '../../services/report-data.service';
 import { ReportPdfService } from '../../services/report-pdf.service';
+import { VaccineService } from '../../services/vaccine.service';
+import { StorageService } from '../../services/storage.service';
 import {
   FeedingEntry,
   DiaperEntry,
@@ -37,6 +39,11 @@ import { computeSummary, filterByDateRange } from '../../utils/report-utils';
 export class ReportsComponent implements OnInit {
   private reportDataService = inject(ReportDataService);
   private reportPdfService = inject(ReportPdfService);
+  private vaccineService = inject(VaccineService);
+  private storage = inject(StorageService);
+  private renderer = inject(Renderer2);
+  private document = inject(DOCUMENT);
+  isDarkMode = false;
 
   // Date range
   dateFrom = signal<string>(this.getDefaultFromDate());
@@ -108,11 +115,35 @@ export class ReportsComponent implements OnInit {
   });
 
   filteredVaccineEntries = computed(() => {
-    return filterByDateRange(
-      this.allVaccineEntries(),
-      (e) => e.date,
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+    // Get all vaccines from service
+    const timeline = this.vaccineService.personalizedTimeline();
+    const optionalVaccines = this.vaccineService.getOptionalVaccinesSignal();
+    const allVaccines = [...timeline, ...optionalVaccines];
+    
+    // Get done vaccines from storage
+    const doneEntries = this.allVaccineEntries();
+    const doneIds = new Set(doneEntries.map(v => v.id));
+    const doneMap = new Map(doneEntries.map(v => [v.id, v]));
+    
+    // Build complete list with status
+    const completeList: VaccineEntry[] = allVaccines.map(v => {
+      const done = doneMap.get(v.id);
+      if (done) {
+        return done; // Already done, return from storage
+      } else {
+        // Not done, create entry with scheduled status
+        return {
+          id: v.id,
+          date: (v.dueDate instanceof Date ? v.dueDate : new Date(v.dueDate)).toISOString().split('T')[0],
+          name: v.name,
+          status: 'scheduled' as const,
+          notes: v.diseases || ''
+        };
+      }
+    });
+    
+    return completeList.sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
     );
   });
 
@@ -141,6 +172,22 @@ export class ReportsComponent implements OnInit {
 
   // UI state
   isGenerating = signal(false);
+
+  constructor() {
+    // Read initial dark mode state from HTML element
+    const htmlElement = this.document.documentElement;
+    this.isDarkMode = htmlElement.classList.contains('dark');
+    
+    // Watch for dark mode changes from header
+    const observer = new MutationObserver(() => {
+      this.isDarkMode = htmlElement.classList.contains('dark');
+    });
+    
+    observer.observe(htmlElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+  }
 
   ngOnInit() {
     this.loadData();

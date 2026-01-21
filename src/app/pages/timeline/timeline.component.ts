@@ -30,6 +30,8 @@ export class TimelineComponent implements OnInit {
   doneMap = this.storage.vaccineDoneMap;
   currentFilter = signal<'timeline.allVaccines' | 'timeline.upcoming' | 'timeline.completed' | string>('timeline.allVaccines');
   selectedVaccine = signal<any | null>(null);
+  selectedVaccineForDate = signal<any | null>(null);
+  vaccineDate = signal<string>(this.getTodayDate());
   newVaccineName = signal('');
   newVaccineDate = signal('');
   newVaccineDiseases = signal('');
@@ -44,6 +46,8 @@ export class TimelineComponent implements OnInit {
   
   showDeleteConfirm = signal(false);
   pendingDeleteId = signal<string | null>(null);
+
+  showVaccineDateModal = signal(false);
 
   touchStartY = 0;
   popupOffset = signal(0);
@@ -71,6 +75,37 @@ export class TimelineComponent implements OnInit {
       this.storage.saveVaccineDoneMap(this.doneMap());
     });
 
+    // Save vaccine entries to storage for reports
+    effect(() => {
+      const timeline = this.vaccineService.personalizedTimeline();
+      const optionalVaccines = this.vaccineService.getOptionalVaccinesSignal();
+      const allVaccines = [...timeline, ...optionalVaccines];
+      const activeChildId = this.storage.activeChildId();
+      
+      if (!activeChildId || allVaccines.length === 0) return;
+      
+      const doneEntries = this.doneMap()[activeChildId] || [];
+      const doneIds = new Set(doneEntries.map(e => e.vaccineId));
+      
+      // Build VaccineEntry array with done vaccines only
+      const doneVaccines = allVaccines
+        .filter(v => doneIds.has(v.id))
+        .map(v => {
+          const doneEntry = doneEntries.find(e => e.vaccineId === v.id);
+          return {
+            id: v.id,
+            date: doneEntry?.dateAdministered || (v.dueDate instanceof Date ? v.dueDate : new Date(v.dueDate)).toISOString().split('T')[0],
+            name: v.name,
+            status: 'done' as const,
+            notes: v.diseases || ''
+          };
+        });
+      
+      // Save to storage
+      const storageKey = 'vaccine_entries';
+      this.storage.saveVaccineEntries(doneVaccines);
+    });
+
     effect(() => {
       if (this.selectedVaccine()) {
         document.body.style.overflow = 'hidden';
@@ -88,7 +123,8 @@ export class TimelineComponent implements OnInit {
     const optionalVaccines = this.vaccineService.getOptionalVaccinesSignal();
     const allVaccines = [...timeline, ...optionalVaccines];
     
-    const doneList = this.doneMap()[activeChildId] || [];
+    const doneEntries = this.doneMap()[activeChildId] || [];
+    const doneIds = new Set(doneEntries.map(e => e.vaccineId));
     const filter = this.currentFilter();
     const now = new Date();
 
@@ -96,8 +132,8 @@ export class TimelineComponent implements OnInit {
       const daysUntil = Math.floor((v.dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
       return {
         ...v,
-        isDone: doneList.includes(v.id),
-        isUpcoming: !doneList.includes(v.id) && daysUntil >= 0 && daysUntil <= 30,
+        isDone: doneIds.has(v.id),
+        isUpcoming: !doneIds.has(v.id) && daysUntil >= 0 && daysUntil <= 30,
         daysUntil: daysUntil
       };
     });
@@ -119,7 +155,7 @@ export class TimelineComponent implements OnInit {
   }
 
 
-  // Computed list of done ids for the active child
+  // Computed list of done vaccine entries for the active child
   doneList = computed(() => {
     const activeChildId = this.storage.activeChildId();
     return activeChildId ? (this.doneMap()[activeChildId] || []) : [];
@@ -132,22 +168,112 @@ export class TimelineComponent implements OnInit {
     return (this.doneList().length / total) * 100;
   });
 
-  toggleDone(id: string, event: Event) {
+  private getTodayDate(): string {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  openVaccineDateModal(item: any, event: Event) {
     event.stopPropagation();
+    this.selectedVaccineForDate.set(item);
+    this.vaccineDate.set(this.getTodayDate());
+    this.showVaccineDateModal.set(true);
+  }
+
+  closeVaccineDateModal() {
+    this.showVaccineDateModal.set(false);
+    this.selectedVaccineForDate.set(null);
+  }
+
+  saveVaccineDate() {
+    const item = this.selectedVaccineForDate();
+    if (!item) return;
+
+    const activeChildId = this.storage.activeChildId();
+    if (!activeChildId) return;
+
+    const selectedDate = this.vaccineDate();
+    console.log('Saving vaccine with date:', item.id, selectedDate);
+
+    // Mark as done in doneMap with date
+    this.doneMap.update(map => {
+      const list = map[activeChildId] ? [...map[activeChildId]] : [];
+      const idx = list.findIndex(e => e.vaccineId === item.id);
+      if (idx === -1) {
+        if ('vibrate' in navigator) navigator.vibrate(40);
+        list.push({ vaccineId: item.id, dateAdministered: selectedDate });
+      } else {
+        // Update date if already exists
+        list[idx] = { vaccineId: item.id, dateAdministered: selectedDate };
+      }
+      return { ...map, [activeChildId]: list };
+    });
+
+    this.closeVaccineDateModal();
+  }
+
+  markVaccineAsNotDone() {
+    const item = this.selectedVaccineForDate();
+    if (!item) return;
+
     const activeChildId = this.storage.activeChildId();
     if (!activeChildId) return;
 
     this.doneMap.update(map => {
       const list = map[activeChildId] ? [...map[activeChildId]] : [];
-      const idx = list.indexOf(id);
+      const idx = list.findIndex(e => e.vaccineId === item.id);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+      }
+      return { ...map, [activeChildId]: list };
+    });
+
+    this.closeVaccineDateModal();
+  }
+
+  toggleDone(id: string, event: Event) {
+    event.stopPropagation();
+    const activeChildId = this.storage.activeChildId();
+    if (!activeChildId) return;
+
+    const today = new Date().toISOString().split('T')[0]; // Today's date
+    
+    this.doneMap.update(map => {
+      const list = map[activeChildId] ? [...map[activeChildId]] : [];
+      const idx = list.findIndex(e => e.vaccineId === id);
       if (idx !== -1) {
         list.splice(idx, 1);
       } else {
         if ('vibrate' in navigator) navigator.vibrate(40);
-        list.push(id);
+        list.push({ vaccineId: id, dateAdministered: today });
       }
       return { ...map, [activeChildId]: list };
     });
+
+    // Save vaccine entries to storage immediately
+    const timeline = this.vaccineService.personalizedTimeline();
+    const optionalVaccines = this.vaccineService.getOptionalVaccinesSignal();
+    const allVaccines = [...timeline, ...optionalVaccines];
+    const updatedDoneEntries = this.doneMap()[activeChildId] || [];
+    const doneIds = new Set(updatedDoneEntries.map(e => e.vaccineId));
+    
+    const doneVaccines = allVaccines
+      .filter(v => doneIds.has(v.id))
+      .map(v => {
+        const entry = updatedDoneEntries.find(e => e.vaccineId === v.id);
+        return {
+          id: v.id,
+          date: entry?.dateAdministered || today,
+          name: v.name,
+          status: 'done' as const,
+          notes: v.diseases || ''
+        };
+      });
+    
+    this.storage.saveVaccineEntries(doneVaccines);
   }
 
   scheduleReminder(item: any, event: Event) {

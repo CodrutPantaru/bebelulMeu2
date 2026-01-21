@@ -1350,7 +1350,14 @@
     "daysUntil": "zile",
     "deleteOptional": "Șterge vaccin opțional",
     "nationalSchemeNote": "Mai jos găsești vaccinurile recomandate în schema națională din {{country}}",
-    "noVaccines": "Nu sunt vaccinări programate încă"
+    "noVaccines": "Nu sunt vaccinări programate încă",
+    "markAsDone": "Marchează ca efectuat",
+    "marked": "Efectuat",
+    "modify": "Modifica",
+    "vaccineDateTitle": "Data administrării",
+    "vaccineDateLabel": "Data când a fost efectuat vaccinul",
+    "markAsNotDone": "Marchează ca neefectuat",
+    "save": "Salvează"
   },
   "countries": {
     "ro": "România",
@@ -2326,6 +2333,15 @@
     "treatmentsTable": "Tratamente",
     "vaccinationsTable": "Vaccinări",
     "dailyFeedingChart": "Alimentare zilnică după tip",
-    "dailySleepChart": "Durată somn zilnic (ore)"
+    "dailySleepChart": "Durată somn zilnic (ore)",
+    "diaperChangesChart": "Schimbări de scutece pe zi",
+    "count": "Număr",
+    "date": "Data",
+    "administered": "Efectuat",
+    "notAdministered": "-",
+    "sleepHours": "Ore de somn",
+    "feedingSessions": "Sesiuni hrănire",
+    "totalFeeding": "Total hrănire",
+    "avgFeeding": "Medie hrănire"
   }
 }

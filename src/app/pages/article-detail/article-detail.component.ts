@@ -1,6 +1,7 @@
-import { Component, OnInit, inject, signal, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, signal, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { Subject, takeUntil } from 'rxjs';
 import { ArticleService } from '../../services/article.service';
 import { SeoService } from '../../services/seo.service';
 import { Article, ContentBlock } from '../../models/article.model';
@@ -22,13 +23,14 @@ interface TableOfContentsItem {
   templateUrl: './article-detail.component.html',
   styleUrl: './article-detail.component.css'
 })
-export class ArticleDetailComponent implements OnInit, AfterViewInit {
+export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private articleService = inject(ArticleService);
   private seo = inject(SeoService);
   private elementRef = inject(ElementRef);
   private t = inject(TranslateService);
+  private destroy$ = new Subject<void>();
 
   article = signal<Article | null>(null);
   relatedArticles = signal<Article[]>([]);
@@ -36,7 +38,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
   showTOC = signal(false);
 
   ngOnInit() {
-    this.route.params.subscribe(async params => {
+    this.route.params.pipe(takeUntil(this.destroy$)).subscribe(async params => {
       const slug = params['slug'];
       const article = await this.articleService.getArticleBySlugWhenReady(slug);
 
@@ -275,6 +277,11 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit {
       meta.setAttribute('content', tagData.content);
       metaService.appendChild(meta);
     });
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }
 

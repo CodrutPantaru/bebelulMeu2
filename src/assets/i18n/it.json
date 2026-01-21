@@ -1350,7 +1350,14 @@
     "daysUntil": "giorni",
     "deleteOptional": "Elimina vaccino facoltativo",
     "nationalSchemeNote": "Di seguito trovi i vaccini raccomandati nel piano nazionale di {{country}}",
-    "noVaccines": "Nessuna vaccinazione ancora programmata"
+    "noVaccines": "Nessuna vaccinazione ancora programmata",
+    "markAsDone": "Segna come effettuato",
+    "marked": "Effettuato",
+    "modify": "Modifica",
+    "vaccineDateTitle": "Data di somministrazione",
+    "vaccineDateLabel": "Data in cui è stato somministrato il vaccino",
+    "markAsNotDone": "Segna come non effettuato",
+    "save": "Salva"
   },
   "countries": {
     "ro": "Romania",
@@ -2326,6 +2333,15 @@
     "treatmentsTable": "Trattamenti",
     "vaccinationsTable": "Vaccinazioni",
     "dailyFeedingChart": "Alimentazione giornaliera per tipo",
-    "dailySleepChart": "Durata sonno giornaliero (ore)"
+    "dailySleepChart": "Durata sonno giornaliero (ore)",
+    "diaperChangesChart": "Cambi pannolini al giorno",
+    "count": "Numero",
+    "date": "Data",
+    "administered": "Somministrato",
+    "notAdministered": "-",
+    "sleepHours": "Ore di sonno",
+    "feedingSessions": "Sessioni alimentazione",
+    "totalFeeding": "Alimentazione totale",
+    "avgFeeding": "Alimentazione media"
   }
 }
