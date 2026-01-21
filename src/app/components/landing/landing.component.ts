@@ -1220,9 +1220,8 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    // Update page title dynamically based on platform
+    // Update page title dynamically based on platform and language
     this.seoService.updateMetaTags({
-      title: `${this.platformConfig.brandName} - Monitorizare Dezvoltare Bebe`,
       description: this.platformConfig.isAdSupportedPlatform 
         ? 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
         : 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'

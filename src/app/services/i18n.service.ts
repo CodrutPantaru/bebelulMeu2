@@ -1,11 +1,13 @@
 import { Injectable, signal, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { PlatformConfigService } from './platform-config.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class I18nService {
   private translate = inject(TranslateService);
+  private platformConfig = inject(PlatformConfigService);
   private initialLanguage = (() => {
     try {
       const raw = localStorage.getItem('app-language');
@@ -97,20 +99,25 @@ export class I18nService {
         // Use specific manifest for known languages; fallback to generic
         const knownManifests = new Set(['ro', 'en', 'it']);
         manifestLink.href = knownManifests.has(language) ? `manifest-${language}.webmanifest` : 'manifest.webmanifest';
-        // Update page title (fallback to existing if not mapped)
-        const titles: Record<string, string> = {
-          ro: 'Mio Bebe - Monitorizare Dezvoltare Bebe',
-          en: 'Mio Bebe - Baby Development Monitoring',
-          it: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino',
-          fr: 'Mio Bebe - Suivi du développement du bébé',
-          es: 'Mio Bebe - Seguimiento del desarrollo del bebé',
-          de: 'Mio Bebe - Überwachung der Kindesentwicklung',
-          nl: 'Mio Bebe - Ontwikkelingsmonitoring voor baby’s',
-          pl: 'Mio Bebe - Monitorowanie rozwoju dziecka',
-          pt: 'Mio Bebe - Monitorização do desenvolvimento do bebé'
+        
+        // Update page title with localized + platform-aware titles
+        const isAdSupported = this.platformConfig.isAdSupportedPlatform;
+        const titles: Record<string, Record<string, string>> = {
+          ro: { ads: 'Mio Bebe - Monitorizare Dezvoltare Bebe', premium: 'Bebelul Meu - Monitorizare Dezvoltare Bebe' },
+          en: { ads: 'Mio Bebe - Baby Development Monitoring', premium: 'Bebelul Meu - Baby Development Monitoring' },
+          it: { ads: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino', premium: 'Bebelul Meu - Monitoraggio dello Sviluppo del Bambino' },
+          fr: { ads: 'Mio Bebe - Suivi du développement du bébé', premium: 'Bebelul Meu - Suivi du développement du bébé' },
+          es: { ads: 'Mio Bebe - Seguimiento del desarrollo del bebé', premium: 'Bebelul Meu - Seguimiento del desarrollo del bebé' },
+          de: { ads: 'Mio Bebe - Überwachung der Kindesentwicklung', premium: 'Bebelul Meu - Überwachung der Kindesentwicklung' },
+          nl: { ads: 'Mio Bebe - Ontwikkelingsmonitoring voor baby\'s', premium: 'Bebelul Meu - Ontwikkelingsmonitoring voor baby\'s' },
+          pl: { ads: 'Mio Bebe - Monitorowanie rozwoju dziecka', premium: 'Bebelul Meu - Monitorowanie rozwoju dziecka' },
+          pt: { ads: 'Mio Bebe - Monitorização do desenvolvimento do bebé', premium: 'Bebelul Meu - Monitorização do desenvolvimento do bebé' }
         };
-        if (titles[language]) {
-          document.title = titles[language];
+        
+        const platform = isAdSupported ? 'ads' : 'premium';
+        const localizedTitle = titles[language]?.[platform] || titles['ro'][platform];
+        if (localizedTitle) {
+          document.title = localizedTitle;
         }
         document.documentElement.lang = language;
       }

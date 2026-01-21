@@ -27,9 +27,10 @@
   <script>
     // Detect language and platform (ad-supported flag) and load appropriate manifest
     (function() {
-      const lang = localStorage.getItem('app-language') || navigator.language.split('-')[0] || 'ro';
-      const validLangs = ['ro', 'en', 'it'];
-      const selectedLang = validLangs.includes(lang) ? lang : 'ro';
+      const rawLang = localStorage.getItem('app-language') || navigator.language || 'ro';
+      const normalizedLang = rawLang.split('-')[0].toLowerCase();
+      const validLangs = ['ro', 'en', 'it', 'es', 'pt', 'pl', 'de', 'fr', 'nl'];
+      const selectedLang = validLangs.includes(normalizedLang) ? normalizedLang : 'ro';
       const manifestLink = document.getElementById('manifest-link');
       manifestLink.href = 'manifest-' + selectedLang + '.webmanifest';
       
@@ -123,10 +124,40 @@
         it: {
           ads: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino',
           premium: 'Bebelul Meu - Monitoraggio dello Sviluppo del Bambino'
+        },
+        es: {
+          ads: 'Mio Bebe - Seguimiento del Desarrollo del Bebé',
+          premium: 'Bebelul Meu - Seguimiento del Desarrollo del Bebé'
+        },
+        pt: {
+          ads: 'Mio Bebe - Acompanhamento do Desenvolvimento do Bebê',
+          premium: 'Bebelul Meu - Acompanhamento do Desenvolvimento do Bebê'
+        },
+        pl: {
+          ads: 'Mio Bebe - Monitorowanie Rozwoju Dziecka',
+          premium: 'Bebelul Meu - Monitorowanie Rozwoju Dziecka'
+        },
+        de: {
+          ads: 'Mio Bebe - Überwachung der Kindesentwicklung',
+          premium: 'Bebelul Meu - Überwachung der Kindesentwicklung'
+        },
+        fr: {
+          ads: 'Mio Bebe - Suivi du Développement du Bébé',
+          premium: 'Bebelul Meu - Suivi du Développement du Bébé'
+        },
+        nl: {
+          ads: 'Mio Bebe - Monitoring van de Babyontwikkeling',
+          premium: 'Bebelul Meu - Monitoring van de Babyontwikkeling'
         }
       };
       const platform = isAdSupported ? 'ads' : 'premium';
-      document.getElementById('page-title').textContent = titles[selectedLang]?.[platform] || titles['ro'][platform];
+      const titleElement = document.getElementById('page-title');
+      const selectedTitle = titles[selectedLang]?.[platform] || titles['ro'][platform];
+      if (titleElement) {
+        titleElement.textContent = selectedTitle;
+        document.title = selectedTitle;
+      }
+      console.log('[Index Boot] Language detected:', selectedLang, 'Platform:', platform, 'Title:', selectedTitle);
       document.documentElement.lang = selectedLang;
     })();
   </script>

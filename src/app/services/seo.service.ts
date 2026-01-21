@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { PlatformConfigService } from './platform-config.service';
+import { I18nService } from './i18n.service';
 
 interface SeoMetaTags {
   title?: string;
@@ -17,11 +18,52 @@ interface SeoMetaTags {
 })
 export class SeoService {
   private platformConfig = inject(PlatformConfigService);
+  private i18n = inject(I18nService);
   
   private defaultTitle: string = 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
   private defaultDescription: string = 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.';
   private defaultImage = '/assets/icons/appIcon-512.png';
   private baseUrl = 'https://bebelulmeu.ro';
+
+  // Localized titles
+  private titles: Record<string, Record<string, string>> = {
+    ro: {
+      ads: 'Mio Bebe - Monitorizare Dezvoltare Bebe',
+      premium: 'Bebelul Meu - Monitorizare Dezvoltare Bebe'
+    },
+    en: {
+      ads: 'Mio Bebe - Baby Development Monitoring',
+      premium: 'Bebelul Meu - Baby Development Monitoring'
+    },
+    it: {
+      ads: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino',
+      premium: 'Bebelul Meu - Monitoraggio dello Sviluppo del Bambino'
+    },
+    es: {
+      ads: 'Mio Bebe - Seguimiento del Desarrollo del Bebé',
+      premium: 'Bebelul Meu - Seguimiento del Desarrollo del Bebé'
+    },
+    pt: {
+      ads: 'Mio Bebe - Acompanhamento do Desenvolvimento do Bebê',
+      premium: 'Bebelul Meu - Acompanhamento do Desenvolvimento do Bebê'
+    },
+    pl: {
+      ads: 'Mio Bebe - Monitorowanie Rozwoju Dziecka',
+      premium: 'Bebelul Meu - Monitorowanie Rozwoju Dziecka'
+    },
+    de: {
+      ads: 'Mio Bebe - Überwachung der Kindesentwicklung',
+      premium: 'Bebelul Meu - Überwachung der Kindesentwicklung'
+    },
+    fr: {
+      ads: 'Mio Bebe - Suivi du Développement du Bébé',
+      premium: 'Bebelul Meu - Suivi du Développement du Bébé'
+    },
+    nl: {
+      ads: 'Mio Bebe - Monitoring van de Babyontwikkeling',
+      premium: 'Bebelul Meu - Monitoring van de Babyontwikkeling'
+    }
+  };
 
   constructor(
     private metaService: Meta,
@@ -43,6 +85,15 @@ export class SeoService {
       this.defaultTitle = 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
       this.defaultDescription = 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.';
     }
+  }
+
+  /**
+   * Get localized title based on current language and platform
+   */
+  private getLocalizedTitle(): string {
+    const lang = this.i18n.currentLanguage() || 'ro';
+    const platform = this.platformConfig.isAdSupportedPlatform ? 'ads' : 'premium';
+    return this.titles[lang]?.[platform] || this.defaultTitle;
   }
 
   /**
@@ -77,7 +128,12 @@ export class SeoService {
    * Update page meta tags for SEO
    */
   updateMetaTags(seo: SeoMetaTags): void {
-    const title = seo.title || this.defaultTitle;
+    // Use localized title if no explicit title provided
+    let title = seo.title;
+    if (!title) {
+      title = this.getLocalizedTitle();
+    }
+    
     const description = seo.description || this.defaultDescription;
     const image = seo.image || this.defaultImage;
     const url = seo.url || this.baseUrl;
@@ -115,12 +171,8 @@ export class SeoService {
     }
   }
 
-  /**
-   * Set page for home/landing
-   */
   setHomePage(): void {
     this.updateMetaTags({
-      title: 'Mio Bebe - Monitorizare Dezvoltare Bebe',
       description: 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.',
       keywords: 'vaccin, copil, bebeluș, calendar vaccinare, măsurări, dezvoltare, PWA, România, aplicație mobil',
       type: 'website',
