@@ -1,0 +1,40 @@
+// Reports component styles
+// Most styling is handled by Tailwind classes in the template
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+// Custom checkbox styles (optional enhancement)
+input[type="checkbox"] {
+  cursor: pointer;
+  
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+  }
+}
+
+// Custom date input styles (optional enhancement)
+input[type="date"] {
+  cursor: pointer;
+  
+  &::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+}
+
+// Animation for the generate button
+button {
+  &:not(:disabled):active {
+    transform: scale(0.98);
+  }
+}
+
+// Smooth transitions
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}

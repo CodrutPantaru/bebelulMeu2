@@ -397,14 +397,14 @@ export class LandingComponent implements OnInit, OnDestroy {
         isPro: true,
         action: () => this.navigateToDevelopment()
       },
-      // {
-      //   id: 'reports',
-      //   title: 'toolButton.reports',
-      //   icon: '<path d="M240,104h-8.34L208,32.37a8,8,0,0,0-15.24,1.26L169.76,104H152V48a8,8,0,0,0-16,0v56H112V32a8,8,0,0,0-16,0V104H78.24L63.24,33.63a8,8,0,0,0-15.24-1.26L24.34,104H16a8,8,0,0,0,0,16h6.86l-8.06,88.62A16,16,0,0,0,30.72,216h194.56a16,16,0,0,0,15.92-18.4l-8.06-88.62H240a8,8,0,0,0,0-16ZM82.35,136H173.65l4.8,56H77.55ZM73.52,104H182.48l11.52,32H62Z"/>',
-      //   color: 'slate',
-      //   isPro: true,
-      //   action: () => this.navigateToMonthlyReports()
-      // },
+      {
+        id: 'reports',
+        title: 'toolButton.reports',
+        icon: '<path d="M240,104h-8.34L208,32.37a8,8,0,0,0-15.24,1.26L169.76,104H152V48a8,8,0,0,0-16,0v56H112V32a8,8,0,0,0-16,0V104H78.24L63.24,33.63a8,8,0,0,0-15.24-1.26L24.34,104H16a8,8,0,0,0,0,16h6.86l-8.06,88.62A16,16,0,0,0,30.72,216h194.56a16,16,0,0,0,15.92-18.4l-8.06-88.62H240a8,8,0,0,0,0-16ZM82.35,136H173.65l4.8,56H77.55ZM73.52,104H182.48l11.52,32H62Z"/>',
+        color: 'slate',
+        isPro: false,
+        action: () => this.navigateToReports()
+      },
       {
         id: 'diapers',
         title: 'toolButton.diaperHistory',
@@ -2084,6 +2084,13 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!childId) return;
     this.storage.setActiveChild(childId);
     this.router.navigate(['/development']);
+  }
+
+  navigateToReports() {
+    const childId = this.selectedChildIdOrActive();
+    if (!childId) return;
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/reports']);
   }
 
   navigateToExport() {

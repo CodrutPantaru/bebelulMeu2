@@ -25,6 +25,7 @@ import { ResourcesComponent } from './pages/resources/resources.component';
 import { ArticleDetailComponent } from './pages/article-detail/article-detail.component';
 import { DiaperHistoryComponent } from './pages/diaper-history/diaper-history.component';
 import { TemperatureComponent } from './pages/temperature/temperature.component';
+import { ReportsComponent } from './pages/reports/reports.component';
 import { authGuard } from './guards/auth.guard';
 import { proGuard } from './guards/pro.guard';
 import { platformGuard } from './guards/platform.guard';
@@ -44,6 +45,7 @@ export const routes: Routes = [
   { path: 'resources', component: ResourcesComponent }, // Resources & Articles (SEO)
   { path: 'resources/:slug', component: ArticleDetailComponent }, // Article detail
   { path: 'diaper-history', component: DiaperHistoryComponent }, // Free - Diaper change history with charts
+  { path: 'reports', component: ReportsComponent }, // Free - Generate PDF reports
   { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline
   { path: 'measurements', component: MeasurementsComponent }, // Free/guest; charts remain PRO
   { path: 'temperature', component: TemperatureComponent }, // Free - temperature tracking
