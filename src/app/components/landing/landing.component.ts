@@ -36,6 +36,7 @@ import { NumberInputDirective } from "../../directives/number-input.directive";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 import { I18nService } from "../../services/i18n.service";
 import { PlatformConfigService } from "../../services/platform-config.service";
+import { SeoService } from "../../services/seo.service";
 
 @Component({
   selector: 'app-landing',
@@ -77,6 +78,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   platformConfig = inject(PlatformConfigService);
   affiliateService = inject(AffiliateService);
   private sanitizer = inject(DomSanitizer);
+  private seoService = inject(SeoService);
   Math = Math;
 
   get isDarkMode(): boolean {
@@ -1218,6 +1220,14 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    // Update page title dynamically based on platform
+    this.seoService.updateMetaTags({
+      title: `${this.platformConfig.brandName} - Monitorizare Dezvoltare Bebe`,
+      description: this.platformConfig.isAdSupportedPlatform 
+        ? 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
+        : 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
+    });
+
     // Load dark mode preference
     const savedDarkMode = localStorage.getItem('darkMode');
     if (savedDarkMode === 'true') {

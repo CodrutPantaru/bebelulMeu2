@@ -21,5 +21,6 @@ export const environment = {
   features: {
     enableAnalytics: EnvConfig.enableAnalytics,
     enableErrorTracking: EnvConfig.enableErrorTracking,
+    adSupported: EnvConfig.adSupported,
   },
 };

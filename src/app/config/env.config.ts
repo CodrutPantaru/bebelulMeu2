@@ -2,14 +2,20 @@
  * Environment configuration service
  * Centralizes access to environment variables with fallbacks
  */
+declare const process: { env?: Record<string, string | undefined> } | undefined;
+
 export class EnvConfig {
   /**
    * Get environment variable with fallback
    * In production, these should come from build-time replacements or runtime config
    */
   static get(key: string, fallback: string = ''): string {
-    // For Angular, we'll use environment files as the source
-    // In a real deployment, you'd inject these at build time
+    // Prefer build-time vars (e.g., Cloudflare Pages)
+    if (typeof process !== 'undefined' && process?.env?.[key]) {
+      return process.env[key] as string;
+    }
+
+    // Runtime override via injected window.__env__
     if (typeof window !== 'undefined' && (window as any).__env__) {
       return (window as any).__env__[key] || fallback;
     }
@@ -85,6 +91,22 @@ export class EnvConfig {
 
   static get enableErrorTracking(): boolean {
     return this.getBoolean('ENABLE_ERROR_TRACKING', false);
+  }
+
+  // Ads configuration
+  static get adSupported(): boolean {
+    return this.getBoolean('AD_SUPPORTED', false);
+  }
+
+  /**
+   * Sync environment to window.__env__ for early scripts (index.html)
+   * Should be called during app initialization
+   */
+  static syncToWindow(): void {
+    if (typeof window !== 'undefined') {
+      (window as any).__env__ = (window as any).__env__ || {};
+      (window as any).__env__.AD_SUPPORTED = this.adSupported;
+    }
   }
 }
 

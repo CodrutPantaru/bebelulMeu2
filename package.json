@@ -4,6 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:premium": "ng serve --port 4200 --configuration development",
+    "start:ads": "ng serve --port 4300 --configuration ads",
     "build": "ng build --configuration production && node scripts/prerender-articles.js",
     "build:dev": "ng build --configuration development",
     "build:analyze": "ng build --configuration production --stats-json && webpack-bundle-analyzer dist/bebelul-meu/browser/stats.json",
@@ -77,6 +79,7 @@
     "cypress": "^15.8.1",
     "jsdom": "^27.1.0",
     "postcss": "^8.5.6",
+    "cross-env": "^7.0.3",
     "supabase": "^2.70.5",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.2",

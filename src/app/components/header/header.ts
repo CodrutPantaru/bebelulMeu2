@@ -35,7 +35,7 @@ export class Header {
   @Input() title: string = '';
   @Input() subtitle: string = '';
   @Input() icon: string = '👶';
-  @Input() logoSrc: string = 'assets/mioBebe/miobebe.png';
+  @Input() logoSrc: string = '';
   @Input() showBack: boolean = false;
   @Input() backRoute: string = '/';
   @Input() bgGradient: string = 'from-blue-50 to-slate-50';
@@ -100,6 +100,11 @@ export class Header {
   }
 
   constructor() {
+    // Set logo based on platform
+    this.logoSrc = this.platformConfig.isAdSupportedPlatform 
+      ? 'assets/mioBebe/miobebe.png'
+      : 'assets/icons/logo.jpg';
+
     // Effect removed - sync modal in AppComponent handles Drive connection flow
     
     // Detect iOS and PWA mode

@@ -39,6 +39,8 @@ import { filter, Subscription } from 'rxjs';
 import { TreatmentService } from './services/treatment.service';
 import { I18nService } from './services/i18n.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ManifestService } from './services/manifest.service';
+import { EnvConfig } from './config/env.config';
 
 @Component({
   selector: 'app-root',
@@ -51,6 +53,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private i18n = inject(I18nService); // Initialize translations
   private darkMode = inject(DarkModeService); // Initialize dark mode (will restore from localStorage)
   protected translate = inject(TranslateService);
+  private manifest = inject(ManifestService);
   modal = inject(ModalService);
   storage = inject(StorageService);
   googleDrive = inject(GoogleDriveService);
@@ -144,6 +147,9 @@ export class AppComponent implements OnInit, OnDestroy {
   };
 
   ngOnInit() {
+    // Sync environment to window for early scripts (index.html)
+    EnvConfig.syncToWindow();
+
     // Initialize Capacitor for mobile platforms
     this.capacitor.initializeApp();
 
@@ -167,6 +173,9 @@ export class AppComponent implements OnInit, OnDestroy {
     this.routerSub = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event) => {
+        // Update manifest when navigation happens (in case language changed)
+        this.manifest.updateManifestLink(this.translate.currentLang);
+        
         // Scroll to top on main content element
         if (event.urlAfterRedirects !== '/') {
           const mainContent = document.querySelector('app-root > main > div');
@@ -190,6 +199,14 @@ export class AppComponent implements OnInit, OnDestroy {
     this.currentRoute.set(initialRoute);
     const hideRoutes = ['/login', '/', '/vaccinations', '/measurements', '/diapers', '/feeding', '/sleep', '/development', '/medicine', '/tracker'];
     this.showHeaderFooter.set(!hideRoutes.includes(initialRoute));
+
+    // Update manifest on language changes
+    this.translate.onLangChange.subscribe(() => {
+      this.manifest.updateManifestLink(this.translate.currentLang);
+    });
+
+    // Initial manifest setup
+    this.manifest.updateManifestLink(this.translate.currentLang);
   }
 
 

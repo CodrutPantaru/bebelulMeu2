@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 /**
  * Platform Configuration Service
@@ -11,43 +12,41 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class PlatformConfigService {
-  private readonly hostname: string;
+  private readonly adSupported: boolean;
   
   constructor() {
-    // Get current hostname (works in both browser and SSR)
-    this.hostname = typeof window !== 'undefined' 
-      ? window.location.hostname 
-      : '';
+    // Ads support is controlled via environment flag
+    this.adSupported = environment.features?.adSupported ?? false;
   }
 
   /**
    * Check if running on bebelulmeu.ro (premium platform)
    */
   get isPremiumPlatform(): boolean {
-    return this.hostname.includes('bebelulmeu.ro') || 
-           this.hostname === '127.0.0.1';
+    console.log('isPremiumPlatform check:', !this.isAdSupportedPlatform);
+    return !this.isAdSupportedPlatform
   }
 
   /**
    * Check if running on miobebe.com (ad-supported platform)
    */
   get isAdSupportedPlatform(): boolean {
-    return this.hostname.includes('miobebe.com') ||            this.hostname === 'localhost' // development
-;
+    console.log('isAdSupportedPlatform check:', this.adSupported);
+    return this.adSupported;
   }
 
   /**
    * Should show authentication features (login/register/logout)
    */
   get hasAuthFeatures(): boolean {
-    return this.isPremiumPlatform;
+    return !this.isAdSupportedPlatform;
   }
 
   /**
    * Should show upgrade/subscription features
    */
   get hasUpgradeFeatures(): boolean {
-    return this.isPremiumPlatform;
+    return !this.isAdSupportedPlatform;
   }
 
   /**
@@ -58,18 +57,11 @@ export class PlatformConfigService {
   }
 
   /**
-   * Platform display name
+   * Brand name shown in UI
+   * - Ad-supported builds: "Mio Bebe"
+   * - Premium (no ads) builds: "Bebelul Meu"
    */
-  get platformName(): string {
-    if (this.isPremiumPlatform) return 'Bebelul Meu';
-    if (this.isAdSupportedPlatform) return 'Mio Bebe';
-    return 'Mio Bebe';
-  }
-
-  /**
-   * Get current hostname (for debugging)
-   */
-  get currentHostname(): string {
-    return this.hostname;
+  get brandName(): string {
+    return this.isAdSupportedPlatform ? 'Mio Bebe' : 'Bebelul Meu';
   }
 }

@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { PlatformConfigService } from './platform-config.service';
 
 interface SeoMetaTags {
   title?: string;
@@ -15,8 +16,10 @@ interface SeoMetaTags {
   providedIn: 'root'
 })
 export class SeoService {
-  private defaultTitle = 'Mio Bebe - Monitorizare Dezvoltare Bebe';
-  private defaultDescription = 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.';
+  private platformConfig = inject(PlatformConfigService);
+  
+  private defaultTitle: string = 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
+  private defaultDescription: string = 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.';
   private defaultImage = '/assets/icons/appIcon-512.png';
   private baseUrl = 'https://bebelulmeu.ro';
 
@@ -24,7 +27,22 @@ export class SeoService {
     private metaService: Meta,
     private titleService: Title
   ) {
+    // Initialize defaults based on platform
+    this.initDefaultTitles();
     this.initDefaultMetaTags();
+  }
+
+  /**
+   * Initialize default titles based on platform
+   */
+  private initDefaultTitles(): void {
+    if (this.platformConfig.isAdSupportedPlatform) {
+      this.defaultTitle = 'Mio Bebe - Monitorizare Dezvoltare Bebe';
+      this.defaultDescription = 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.';
+    } else {
+      this.defaultTitle = 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
+      this.defaultDescription = 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.';
+    }
   }
 
   /**
@@ -43,13 +61,13 @@ export class SeoService {
     this.metaService.addTag({ name: 'googlebot', content: 'index, follow' });
     
     // Open Graph - Social Media
-    this.metaService.addTag({ property: 'og:site_name', content: 'Mio Bebe' });
+    this.metaService.addTag({ property: 'og:site_name', content: this.platformConfig.brandName });
     this.metaService.addTag({ property: 'og:type', content: 'website' });
     this.metaService.addTag({ property: 'og:locale', content: 'ro_RO' });
     
     // Twitter Cards
     this.metaService.addTag({ name: 'twitter:card', content: 'summary_large_image' });
-    this.metaService.addTag({ name: 'twitter:site', content: '@BebelulMeu' });
+    this.metaService.addTag({ name: 'twitter:site', content: this.platformConfig.isAdSupportedPlatform ? '@MioBebe' : '@BebelulMeu' });
     
     // Additional SEO
     this.metaService.addTag({ name: 'format-detection', content: 'telephone=no' });
