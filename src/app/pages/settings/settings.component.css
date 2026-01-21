@@ -170,3 +170,71 @@ span[class*="text-"] {
 * {
   scroll-behavior: smooth;
 }
+/* Dark mode select styling */
+select {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  select {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border-color: #475569;
+  }
+
+  select:focus {
+    border-color: #10b981;
+    outline-color: #10b981;
+  }
+
+  select option {
+    background-color: #1e293b;
+    color: #e2e8f0;
+  }
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23404040' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+@media (prefers-color-scheme: dark) {
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a1a1a1' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  }
+}
+
+/* Light mode select */
+select.light-select {
+  background-color: #ffffff;
+  color: #1f2937;
+  border-color: #e5e7eb;
+}
+
+select.light-select:focus {
+  border-color: #10b981;
+}
+
+select.light-select option {
+  background-color: #ffffff;
+  color: #1f2937;
+}
+
+/* Dark mode select */
+select.dark-select {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+select.dark-select:focus {
+  border-color: #10b981;
+}
+
+select.dark-select option {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}

@@ -23,7 +23,6 @@ export class PlatformConfigService {
    * Check if running on bebelulmeu.ro (premium platform)
    */
   get isPremiumPlatform(): boolean {
-    console.log('isPremiumPlatform check:', !this.isAdSupportedPlatform);
     return !this.isAdSupportedPlatform
   }
 
@@ -31,7 +30,6 @@ export class PlatformConfigService {
    * Check if running on miobebe.com (ad-supported platform)
    */
   get isAdSupportedPlatform(): boolean {
-    console.log('isAdSupportedPlatform check:', this.adSupported);
     return this.adSupported;
   }
 
