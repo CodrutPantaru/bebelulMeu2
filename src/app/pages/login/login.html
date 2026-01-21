@@ -51,7 +51,7 @@
       (close)="modal.confirmNo()"
       (save)="modal.confirmYes()">
       <div content class="space-y-3">
-        <p class="text-slate-700 dark:text-slate-300 font-semibold">{{ modal.confirmMessage() }}</p>
+        <p [ngClass]="isDarkMode ? 'modal-text-dark' : 'modal-text-light'" class="font-bold text-base">{{ modal.confirmMessage() }}</p>
       </div>
     </app-modal-layout>
 

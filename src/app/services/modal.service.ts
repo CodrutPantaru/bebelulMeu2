@@ -27,6 +27,7 @@ export interface ModalState {
   errorModal: boolean;
   confirmModal: boolean;
   freeTrialWelcome: boolean;
+  proGuestModal: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -58,7 +59,8 @@ export class ModalService implements OnDestroy {
     showProgressModal: false,
     errorModal: false,
     confirmModal: false,
-    freeTrialWelcome: false
+    freeTrialWelcome: false,
+    proGuestModal: false
   });
 
   errorTitle = signal(this.translate.instant('common.error'));
@@ -69,6 +71,11 @@ export class ModalService implements OnDestroy {
   confirmYesLabel = signal('Da');
   confirmNoLabel = signal('Nu');
   private confirmResolver: ((value: boolean) => void) | null = null;
+
+  // Pro guest modal
+  proGuestTrialDaysLeft = signal<number | null>(null);
+  proGuestHasUsedTrial = signal(false);
+  proGuestFeatureName = signal('');
 
   constructor() {
     // Listen to navigation events to close modals when user navigates
@@ -126,7 +133,8 @@ export class ModalService implements OnDestroy {
       showProgressModal: false,
       errorModal: false,
       confirmModal: false,
-      freeTrialWelcome: false
+      freeTrialWelcome: false,
+      proGuestModal: false
     });
 
     // Open the requested modal based on URL param
@@ -168,7 +176,8 @@ export class ModalService implements OnDestroy {
       showProgressModal: false,
       errorModal: false,
       confirmModal: false,
-      freeTrialWelcome: false
+      freeTrialWelcome: false,
+      proGuestModal: false
     });
   }
 
@@ -355,4 +364,19 @@ export class ModalService implements OnDestroy {
   // Free trial welcome modal
   openFreeTrialWelcome() { this.openModal('freeTrialWelcome'); }
   closeFreeTrialWelcome() { this.closeModal('freeTrialWelcome'); }
+
+  // Pro guest modal
+  openProGuestModal(featureName: string = '', trialDaysLeft: number | null = null, hasUsedTrial: boolean = false) {
+    this.proGuestFeatureName.set(featureName);
+    this.proGuestTrialDaysLeft.set(trialDaysLeft);
+    this.proGuestHasUsedTrial.set(hasUsedTrial);
+    this.openModal('proGuestModal');
+  }
+
+  closeProGuestModal() {
+    this.closeModal('proGuestModal');
+    this.proGuestFeatureName.set('');
+    this.proGuestTrialDaysLeft.set(null);
+    this.proGuestHasUsedTrial.set(false);
+  }
 }

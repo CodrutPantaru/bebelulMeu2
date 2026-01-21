@@ -424,6 +424,30 @@
     },
     "footer": "După expirarea perioadei de probă, vei putea continua cu un plan gratuit limitat sau te poți abona pentru acces nerestricționat."
   },
+  "proGuestModal": {
+    "title": "⭐ Funcție Premium",
+    "withTrialTitle": "⭐ Funcție Premium",
+    "withoutTrialTitle": "⭐ Funcție Premium",
+    "description": "Această funcție este disponibilă doar pentru utilizatorii PRO.",
+    "withTrialDescription": "Această funcție este disponibilă doar pentru utilizatorii PRO. Dar nu-ți face griji, ai încă acces la o perioadă de probă de 10 zile!",
+    "withoutTrialDescription": "Această funcție este disponibilă doar pentru utilizatorii PRO.",
+    "haveTrialLeft": "Ai încă {{days}} zile de acces complet cu perioada de probă gratuită!",
+    "alreadyUsedTrial": "Ai deja folosit perioada de probă.",
+    "whatYouGet": "Ce vei obține cu PRO:",
+    "feature1": "✨ Acces complet la toate funcțiile",
+    "feature2": "📊 Rapoarte și grafice avansate",
+    "feature3": "📈 Intrări și istoric nelimitat",
+    "feature4": "📱 Suport prioritar",
+    "actions": {
+      "upgradeToPro": "Cumpără PRO",
+      "startFreeTrial": "Pornește perioada de probă (10 zile)",
+      "upgradeAsGuest": "Continuă fără cont",
+      "login": "Ai deja cont? Conectează-te",
+      "close": "Anulează"
+    },
+    "note": "Ai nevoie de cont pentru a activa perioada de probă.",
+    "guestNote": "Poți cumpăra PRO chiar ca vizitator!"
+  },
   "diversificare": {
     "title": "Diversificare",
     "subtitle": "Introducere alimente noi",

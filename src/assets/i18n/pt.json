@@ -424,6 +424,30 @@
     },
     "footer": "Após o período de teste, poderá continuar com um plano gratuito limitado ou subscrever para acesso ilimitado."
   },
+  "proGuestModal": {
+    "title": "⭐ Funcionalidade Premium",
+    "withTrialTitle": "⭐ Funcionalidade Premium",
+    "withoutTrialTitle": "⭐ Funcionalidade Premium",
+    "description": "Esta funcionalidade está disponível apenas para utilizadores PRO.",
+    "withTrialDescription": "Esta funcionalidade está disponível apenas para utilizadores PRO. Mas não se preocupe, ainda tem acesso a um teste gratuito de 10 dias!",
+    "withoutTrialDescription": "Esta funcionalidade está disponível apenas para utilizadores PRO.",
+    "haveTrialLeft": "Tem mais {{days}} dias de acesso total com o seu teste gratuito!",
+    "alreadyUsedTrial": "Já utilizou o seu teste gratuito.",
+    "whatYouGet": "O que recebe com o PRO:",
+    "feature1": "✨ Acesso completo a todas as funcionalidades",
+    "feature2": "📊 Relatórios e gráficos avançados",
+    "feature3": "📈 Registos e histórico ilimitados",
+    "feature4": "📱 Suporte prioritário",
+    "actions": {
+      "upgradeToPro": "Comprar PRO",
+      "startFreeTrial": "Iniciar teste gratuito (10 dias)",
+      "upgradeAsGuest": "Continuar sem conta",
+      "login": "Já tem conta? Iniciar sessão",
+      "close": "Fechar"
+    },
+    "note": "Precisa de uma conta para ativar o teste gratuito.",
+    "guestNote": "Pode comprar PRO mesmo como convidado!"
+  },
   "diversificare": {
     "title": "Introdução Alimentar",
     "subtitle": "Introdução de novos alimentos",

@@ -424,6 +424,30 @@
     },
     "footer": "Nach Ablauf des Testzeitraums können Sie mit einem eingeschränkten kostenlosen Plan fortfahren oder für uneingeschränkten Zugriff abonnieren."
   },
+  "proGuestModal": {
+    "title": "⭐ Premium-Funktion",
+    "withTrialTitle": "⭐ Premium-Funktion",
+    "withoutTrialTitle": "⭐ Premium-Funktion",
+    "description": "Diese Funktion ist nur für PRO-Nutzer verfügbar.",
+    "withTrialDescription": "Diese Funktion ist nur für PRO-Nutzer verfügbar. Keine Sorge, Sie haben noch Zugriff auf eine kostenlose 10-tägige Testphase!",
+    "withoutTrialDescription": "Diese Funktion ist nur für PRO-Nutzer verfügbar.",
+    "haveTrialLeft": "Sie haben noch {{days}} Tage vollen Zugriff mit der kostenlosen Testphase!",
+    "alreadyUsedTrial": "Sie haben die Testphase bereits genutzt.",
+    "whatYouGet": "Das erhalten Sie mit PRO:",
+    "feature1": "✨ Voller Zugriff auf alle Funktionen",
+    "feature2": "📊 Erweiterte Berichte und Diagramme",
+    "feature3": "📈 Unbegrenzte Einträge und Verlauf",
+    "feature4": "📱 Priorisierter Support",
+    "actions": {
+      "upgradeToPro": "PRO kaufen",
+      "startFreeTrial": "Kostenlose Testphase starten (10 Tage)",
+      "upgradeAsGuest": "Ohne Konto fortfahren",
+      "login": "Schon ein Konto? Anmelden",
+      "close": "Schließen"
+    },
+    "note": "Für die Aktivierung der Testphase wird ein Konto benötigt.",
+    "guestNote": "Sie können PRO auch als Gast kaufen!"
+  },
   "diversificare": {
     "title": "Beikost",
     "subtitle": "Einführung neuer Lebensmittel",

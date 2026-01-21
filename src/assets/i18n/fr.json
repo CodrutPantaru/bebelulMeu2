@@ -403,6 +403,30 @@
     },
     "footer": "À la fin de l'essai, continuez en mode gratuit limité ou abonnez-vous."
   },
+  "proGuestModal": {
+    "title": "⭐ Fonction Premium",
+    "withTrialTitle": "⭐ Fonction Premium",
+    "withoutTrialTitle": "⭐ Fonction Premium",
+    "description": "Cette fonctionnalité est réservée aux utilisateurs PRO.",
+    "withTrialDescription": "Cette fonctionnalité est réservée aux utilisateurs PRO. Bonne nouvelle : vous avez encore accès à 10 jours d'essai gratuit !",
+    "withoutTrialDescription": "Cette fonctionnalité est réservée aux utilisateurs PRO.",
+    "haveTrialLeft": "Il vous reste {{days}} jours d'accès complet avec l'essai gratuit !",
+    "alreadyUsedTrial": "Vous avez déjà utilisé l'essai gratuit.",
+    "whatYouGet": "Ce que vous obtenez avec PRO :",
+    "feature1": "✨ Accès complet à toutes les fonctionnalités",
+    "feature2": "📊 Rapports et graphiques avancés",
+    "feature3": "📈 Entrées et historique illimités",
+    "feature4": "📱 Support prioritaire",
+    "actions": {
+      "upgradeToPro": "Acheter PRO",
+      "startFreeTrial": "Démarrer l'essai gratuit (10 jours)",
+      "upgradeAsGuest": "Continuer sans compte",
+      "login": "Vous avez déjà un compte ? Connexion",
+      "close": "Fermer"
+    },
+    "note": "Un compte est nécessaire pour activer l'essai gratuit.",
+    "guestNote": "Vous pouvez acheter PRO même en invité !"
+  },
   "diversificare": {
     "title": "Diversification",
     "subtitle": "Nouveaux aliments",

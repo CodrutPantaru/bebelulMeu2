@@ -1997,6 +1997,34 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.draggedButtonId.set(null);
   }
 
+  /**
+   * Helper method to check if guest user is trying to access a pro feature
+   * If yes, shows the pro guest modal; otherwise navigates normally
+   */
+  private checkProAccessAndNavigate(isPro: boolean, featureName: string, navigateFn: () => void): void {
+    // If it's not a pro feature, just navigate
+    if (!isPro) {
+      navigateFn();
+      return;
+    }
+
+    // If user is not a guest, just navigate
+    if (this.auth.user()) {
+      navigateFn();
+      return;
+    }
+
+    // Guest user trying to access pro feature - show modal
+    const trialDaysLeft = this.auth.trialDaysLeft();
+    const hasUsedTrial = this.auth.hasUsedTrial();
+    
+    this.modal.openProGuestModal(
+      featureName,
+      trialDaysLeft,
+      hasUsedTrial
+    );
+  }
+
   selectChildAndNavigate() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
@@ -2021,22 +2049,31 @@ export class LandingComponent implements OnInit, OnDestroy {
   navigateToDiversificare() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
-    this.storage.setActiveChild(childId);
-    this.router.navigate(['/diversificare']);
+
+    this.checkProAccessAndNavigate(true, 'Diversificare', () => {
+      this.storage.setActiveChild(childId);
+      this.router.navigate(['/diversificare']);
+    });
   }
 
   navigateToTeething() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
-    this.storage.setActiveChild(childId);
-    this.router.navigate(['/teething']);
+
+    this.checkProAccessAndNavigate(true, 'Dentiție', () => {
+      this.storage.setActiveChild(childId);
+      this.router.navigate(['/teething']);
+    });
   }
 
   navigateToFeeding() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
-    this.storage.setActiveChild(childId);
-    this.router.navigate(['/feeding']);
+
+    this.checkProAccessAndNavigate(true, 'Hrănire', () => {
+      this.storage.setActiveChild(childId);
+      this.router.navigate(['/feeding']);
+    });
   }
 
   navigateToSleeping() {
@@ -2049,8 +2086,11 @@ export class LandingComponent implements OnInit, OnDestroy {
   navigateToTreatments() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
-    this.storage.setActiveChild(childId);
-    this.router.navigate(['/treatments']);
+
+    this.checkProAccessAndNavigate(true, 'Tratamente', () => {
+      this.storage.setActiveChild(childId);
+      this.router.navigate(['/treatments']);
+    });
   }
 
   isTrackingSleep(childId: string): boolean {
@@ -2082,22 +2122,31 @@ export class LandingComponent implements OnInit, OnDestroy {
   navigateToDevelopment() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
-    this.storage.setActiveChild(childId);
-    this.router.navigate(['/development']);
+
+    this.checkProAccessAndNavigate(true, 'Dezvoltare', () => {
+      this.storage.setActiveChild(childId);
+      this.router.navigate(['/development']);
+    });
   }
 
   navigateToReports() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
-    this.storage.setActiveChild(childId);
-    this.router.navigate(['/reports']);
+
+    this.checkProAccessAndNavigate(true, 'Rapoarte', () => {
+      this.storage.setActiveChild(childId);
+      this.router.navigate(['/reports']);
+    });
   }
 
   navigateToExport() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
-    this.storage.setActiveChild(childId);
-    this.router.navigate(['/export-pdf'], { queryParams: { childId, drawer: 'open' } });
+
+    this.checkProAccessAndNavigate(true, 'Export PDF', () => {
+      this.storage.setActiveChild(childId);
+      this.router.navigate(['/export-pdf'], { queryParams: { childId, drawer: 'open' } });
+    });
   }
 
   navigateToDiaperHistory() {

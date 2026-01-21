@@ -424,6 +424,30 @@
     },
     "footer": "Na de proefperiode kun je doorgaan met een beperkt gratis plan of je abonneren voor onbeperkte toegang."
   },
+  "proGuestModal": {
+    "title": "⭐ Premiumfunctie",
+    "withTrialTitle": "⭐ Premiumfunctie",
+    "withoutTrialTitle": "⭐ Premiumfunctie",
+    "description": "Deze functie is alleen beschikbaar voor PRO-gebruikers.",
+    "withTrialDescription": "Deze functie is alleen beschikbaar voor PRO-gebruikers. Geen zorgen, je hebt nog toegang tot een gratis proef van 10 dagen!",
+    "withoutTrialDescription": "Deze functie is alleen beschikbaar voor PRO-gebruikers.",
+    "haveTrialLeft": "Je hebt nog {{days}} dagen volledige toegang met de gratis proef!",
+    "alreadyUsedTrial": "Je hebt de proef al gebruikt.",
+    "whatYouGet": "Dit krijg je met PRO:",
+    "feature1": "✨ Volledige toegang tot alle functies",
+    "feature2": "📊 Uitgebreide rapporten en grafieken",
+    "feature3": "📈 Onbeperkte invoer en geschiedenis",
+    "feature4": "📱 Priority support",
+    "actions": {
+      "upgradeToPro": "PRO kopen",
+      "startFreeTrial": "Gratis proef starten (10 dagen)",
+      "upgradeAsGuest": "Doorgaan zonder account",
+      "login": "Al een account? Inloggen",
+      "close": "Sluiten"
+    },
+    "note": "Je hebt een account nodig om de proef te activeren.",
+    "guestNote": "Je kunt PRO ook als gast kopen!"
+  },
   "diversificare": {
     "title": "Hapjes & Bijvoeding",
     "subtitle": "Nieuwe voedingsmiddelen introduceren",

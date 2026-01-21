@@ -424,6 +424,30 @@
     },
     "footer": "After the trial period expires, you can continue with a limited free plan or subscribe for unrestricted access."
   },
+  "proGuestModal": {
+    "title": "⭐ Premium Feature",
+    "withTrialTitle": "⭐ Premium Feature",
+    "withoutTrialTitle": "⭐ Premium Feature",
+    "description": "This feature is only available for PRO users.",
+    "withTrialDescription": "This feature is only available for PRO users. But don't worry, you still have access to a free 10-day trial!",
+    "withoutTrialDescription": "This feature is only available for PRO users.",
+    "haveTrialLeft": "You have {{days}} more days of full access with your free trial!",
+    "alreadyUsedTrial": "You've already used your free trial.",
+    "whatYouGet": "What you'll get with PRO:",
+    "feature1": "✨ Full access to all features",
+    "feature2": "📊 Advanced reports and charts",
+    "feature3": "📈 Unlimited entries and history",
+    "feature4": "📱 Priority support",
+    "actions": {
+      "upgradeToPro": "Buy PRO",
+      "startFreeTrial": "Start free trial (10 days)",
+      "upgradeAsGuest": "Continue without account",
+      "login": "Already have account? Login",
+      "close": "Close"
+    },
+    "note": "You need an account to activate the free trial.",
+    "guestNote": "You can buy PRO even as a guest!"
+  },
   "diversificare": {
     "title": "Solid Food",
     "subtitle": "Introducing new foods",

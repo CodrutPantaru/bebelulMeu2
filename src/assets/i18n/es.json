@@ -424,6 +424,30 @@
     },
     "footer": "Tras el periodo de prueba, podrás continuar con un plan gratuito limitado o suscribirte para acceso total."
   },
+  "proGuestModal": {
+    "title": "⭐ Función Premium",
+    "withTrialTitle": "⭐ Función Premium",
+    "withoutTrialTitle": "⭐ Función Premium",
+    "description": "Esta función está disponible solo para usuarios PRO.",
+    "withTrialDescription": "Esta función está disponible solo para usuarios PRO. ¡Aún tienes acceso a una prueba gratuita de 10 días!",
+    "withoutTrialDescription": "Esta función está disponible solo para usuarios PRO.",
+    "haveTrialLeft": "¡Te quedan {{days}} días de acceso completo con la prueba gratuita!",
+    "alreadyUsedTrial": "Ya has usado la prueba gratuita.",
+    "whatYouGet": "Lo que obtienes con PRO:",
+    "feature1": "✨ Acceso completo a todas las funciones",
+    "feature2": "📊 Informes y gráficas avanzadas",
+    "feature3": "📈 Entradas e historial ilimitados",
+    "feature4": "📱 Soporte prioritario",
+    "actions": {
+      "upgradeToPro": "Comprar PRO",
+      "startFreeTrial": "Empezar prueba gratis (10 días)",
+      "upgradeAsGuest": "Continuar sin cuenta",
+      "login": "¿Ya tienes cuenta? Inicia sesión",
+      "close": "Cerrar"
+    },
+    "note": "Necesitas una cuenta para activar la prueba gratuita.",
+    "guestNote": "¡Puedes comprar PRO incluso como invitado!"
+  },
   "diversificare": {
     "title": "Alimentación",
     "subtitle": "Introducción de alimentos",

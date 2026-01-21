@@ -424,6 +424,30 @@
     },
     "footer": "Po wygaśnięciu okresu próbnego będziesz mógł kontynuować w wersji darmowej lub wykupić subskrypcję PRO."
   },
+  "proGuestModal": {
+    "title": "⭐ Funkcja Premium",
+    "withTrialTitle": "⭐ Funkcja Premium",
+    "withoutTrialTitle": "⭐ Funkcja Premium",
+    "description": "Ta funkcja jest dostępna tylko dla użytkowników PRO.",
+    "withTrialDescription": "Ta funkcja jest dostępna tylko dla użytkowników PRO. Masz jeszcze dostęp do 10-dniowego darmowego okresu próbnego!",
+    "withoutTrialDescription": "Ta funkcja jest dostępna tylko dla użytkowników PRO.",
+    "haveTrialLeft": "Masz jeszcze {{days}} dni pełnego dostępu w ramach okresu próbnego!",
+    "alreadyUsedTrial": "Wykorzystałeś już okres próbny.",
+    "whatYouGet": "Co zyskasz z PRO:",
+    "feature1": "✨ Pełen dostęp do wszystkich funkcji",
+    "feature2": "📊 Zaawansowane raporty i wykresy",
+    "feature3": "📈 Nieograniczone wpisy i historia",
+    "feature4": "📱 Priorytetowe wsparcie",
+    "actions": {
+      "upgradeToPro": "Kup PRO",
+      "startFreeTrial": "Rozpocznij darmowy okres próbny (10 dni)",
+      "upgradeAsGuest": "Kontynuuj bez konta",
+      "login": "Masz już konto? Zaloguj się",
+      "close": "Zamknij"
+    },
+    "note": "Do aktywacji okresu próbnego wymagane jest konto.",
+    "guestNote": "Możesz kupić PRO nawet jako gość!"
+  },
   "diversificare": {
     "title": "Rozszerzanie diety",
     "subtitle": "Wprowadzanie nowych produktów",

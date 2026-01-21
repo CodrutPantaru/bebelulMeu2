@@ -424,6 +424,30 @@
     },
     "footer": "Dopo la scadenza del periodo di prova, potrai continuare con un piano gratuito limitato o abbonarti per l'accesso illimitato."
   },
+  "proGuestModal": {
+    "title": "⭐ Funzione Premium",
+    "withTrialTitle": "⭐ Funzione Premium",
+    "withoutTrialTitle": "⭐ Funzione Premium",
+    "description": "Questa funzione è disponibile solo per utenti PRO.",
+    "withTrialDescription": "Questa funzione è disponibile solo per utenti PRO. Hai ancora accesso a una prova gratuita di 10 giorni!",
+    "withoutTrialDescription": "Questa funzione è disponibile solo per utenti PRO.",
+    "haveTrialLeft": "Hai ancora {{days}} giorni di accesso completo con la prova gratuita!",
+    "alreadyUsedTrial": "Hai già utilizzato la prova gratuita.",
+    "whatYouGet": "Cosa ottieni con PRO:",
+    "feature1": "✨ Accesso completo a tutte le funzionalità",
+    "feature2": "📊 Report e grafici avanzati",
+    "feature3": "📈 Voci e cronologia illimitate",
+    "feature4": "📱 Supporto prioritario",
+    "actions": {
+      "upgradeToPro": "Acquista PRO",
+      "startFreeTrial": "Avvia prova gratuita (10 giorni)",
+      "upgradeAsGuest": "Continua senza account",
+      "login": "Hai già un account? Accedi",
+      "close": "Chiudi"
+    },
+    "note": "È necessario un account per attivare la prova gratuita.",
+    "guestNote": "Puoi acquistare PRO anche come ospite!"
+  },
   "diversificare": {
     "title": "Svezzamento",
     "subtitle": "Introduzione nuovi alimenti",
