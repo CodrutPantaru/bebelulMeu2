@@ -22,8 +22,7 @@ import { ToastService } from '../../services/toast.service';
 import { ModalService } from '../../services/modal.service';
 import { TestDataService } from '../../services/test-data.service';
 import { PlatformConfigService } from '../../services/platform-config.service';
-import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
-
+import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';
 @Component({
   selector: 'app-header',
   standalone: true,

@@ -4,8 +4,7 @@ import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ModalService } from '../../services/modal.service';
-import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
-import { PlatformConfigService } from '../../services/platform-config.service';
+import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { PlatformConfigService } from '../../services/platform-config.service';
 import { AffiliateService } from '../../services/affiliate.service';
 import { I18nService } from '../../services/i18n.service';
 
