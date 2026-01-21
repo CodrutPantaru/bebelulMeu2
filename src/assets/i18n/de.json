@@ -334,7 +334,7 @@
     "orderInTime": "Rechtzeitig bestellen, um Engpässe zu vermeiden.",
     "emptyHint": "Tippen Sie unten rechts, um die ersten Packungen hinzuzufügen",
     "defaultName": "Milchpulver",
-    "searchQuery": "Milchpulver {{brand}}",
+    "searchQuery": "Milchpulver {{brand}} Stufe {{variant}}",
     "searchBrandFallback": "Baby",
     "units": {
       "boxes": "Packungen"
@@ -623,6 +623,7 @@
     "notesPlaceholder": "z.B. Messung in der Klinik",
     "history": "Verlauf",
     "months": "Monate",
+    "units": "Einheiten",
     "noMeasurementsFor": "Keine Messwerte für",
     "legend": {
       "p97": "P97 (WHO) – Obergrenze",

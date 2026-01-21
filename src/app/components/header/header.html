@@ -241,7 +241,8 @@
               </ng-container>
               <ng-template #loginBtn>
                 <a routerLink="/login" (click)="closeMenu()" 
-                   class="block px-3 py-2 rounded-xl bg-gradient-to-r from-blue-500/40 to-green-500/40 text-blue-900 text-sm font-bold shadow-sm hover:from-blue-500/60 hover:to-green-500/60 active:scale-[0.99] transition flex items-center gap-2">
+                   [ngClass]="isDarkMode ? 'from-blue-700/60 to-green-700/60 text-white hover:from-blue-600/70 hover:to-green-600/70' : 'from-blue-500/40 to-green-500/40 text-blue-900 hover:from-blue-500/60 hover:to-green-500/60'"
+                   class="block px-3 py-2 rounded-xl bg-gradient-to-r text-sm font-bold shadow-sm active:scale-[0.99] transition flex items-center gap-2">
                   <span class="text-base">🔐</span>
                   <span>{{ 'auth.login' | translate }}</span>
                 </a>

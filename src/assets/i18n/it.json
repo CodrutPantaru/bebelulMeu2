@@ -334,7 +334,7 @@
     "orderInTime": "Ordina per tempo per non rimanere senza scorte.",
     "emptyHint": "Premi il pulsante in basso a destra per aggiungere le prime confezioni",
     "defaultName": "Latte artificiale",
-    "searchQuery": "latte artificiale {{brand}}",
+    "searchQuery": "latte artificiale {{brand}} stadio {{variant}}",
     "searchBrandFallback": "bambino",
     "units": {
       "boxes": "confezioni"
@@ -623,6 +623,7 @@
     "notesPlaceholder": "Es: misurazione in clinica",
     "history": "Cronologia",
     "months": "mesi",
+    "units": "Unità",
     "noMeasurementsFor": "Nessuna misurazione per",
     "legend": {
       "p97": "P97 (OMS) – limite superiore",

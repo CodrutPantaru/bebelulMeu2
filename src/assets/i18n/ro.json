@@ -334,7 +334,7 @@
     "orderInTime": "Comandă din timp pentru a nu rămâne fără stoc.",
     "emptyHint": "Apasă pe butonul din dreapta jos pentru a adăuga primele cutii de lapte praf",
     "defaultName": "Lapte praf",
-    "searchQuery": "lapte praf {{brand}}",
+    "searchQuery": "lapte praf {{brand}} etapa {{variant}}",
     "searchBrandFallback": "bebeluș",
     "units": {
       "boxes": "cutii"
@@ -623,6 +623,7 @@
     "notesPlaceholder": "Ex: măsurare la clinică",
     "history": "Istoric",
     "months": "luni",
+    "units": "Unități",
     "noMeasurementsFor": "Nicio măsurare pentru",
     "legend": {
       "p97": "P97 (OMS) – limita superioară",

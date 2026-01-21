@@ -317,6 +317,8 @@
     "orderInTime": "Commandez à l'avance pour éviter la rupture.",
     "emptyHint": "Appuyez en bas à droite pour ajouter vos boîtes",
     "defaultName": "Lait",
+    "searchQuery": "lait en poudre {{brand}} étape {{variant}}",
+    "searchBrandFallback": "bébé",
     "units": {
       "boxes": "boîtes"
     },
@@ -598,6 +600,7 @@
     "notes": "Notes (optionnel)",
     "history": "Historique",
     "months": "mois",
+    "units": "Unités",
     "noMeasurementsFor": "Aucune mesure pour",
     "legend": {
       "p97": "P97 (OMS) – limite haute",

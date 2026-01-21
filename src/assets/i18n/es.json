@@ -334,7 +334,7 @@
     "orderInTime": "Pide con tiempo para no quedarte sin stock.",
     "emptyHint": "Pulsa el botón abajo a la derecha para añadir los primeros botes",
     "defaultName": "Leche",
-    "searchQuery": "leche fórmula {{brand}}",
+    "searchQuery": "leche fórmula {{brand}} etapa {{variant}}",
     "searchBrandFallback": "bebé",
     "units": {
       "boxes": "botes"
@@ -623,6 +623,7 @@
     "notesPlaceholder": "Ej: medición en clínica",
     "history": "Historial",
     "months": "meses",
+    "units": "Unidades",
     "noMeasurementsFor": "Sin mediciones para",
     "legend": {
       "p97": "P97 (OMS) – límite superior",

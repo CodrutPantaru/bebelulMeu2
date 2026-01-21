@@ -334,7 +334,7 @@
     "orderInTime": "Order in time to avoid running out of stock.",
     "emptyHint": "Press the bottom right button to add your first formula boxes",
     "defaultName": "Formula",
-    "searchQuery": "formula milk {{brand}}",
+    "searchQuery": "formula milk {{brand}} stage {{variant}}",
     "searchBrandFallback": "baby",
     "units": {
       "boxes": "boxes"
@@ -623,6 +623,7 @@
     "notesPlaceholder": "Ex: measured at clinic",
     "history": "History",
     "months": "months",
+    "units": "Units",
     "noMeasurementsFor": "No measurements for",
     "legend": {
       "p97": "P97 (WHO) – upper limit",

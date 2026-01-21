@@ -316,7 +316,7 @@ export class FormulaComponent implements OnInit {
   getAffiliateLink(item: FormulaStock) {
     const brand = item.brand || this.translate.instant('formula.searchBrandFallback');
     const variant = item.variant || '1';
-    const query = this.translate.instant('formula.searchQuery', { brand }) + ' stage ' + variant;
+    const query = this.translate.instant('formula.searchQuery', { brand, variant });
     const locale = this.affiliateService.getAffiliateLocale();
     return buildAffiliateLink(query, this.platformConfig.hasAds, locale);
   }

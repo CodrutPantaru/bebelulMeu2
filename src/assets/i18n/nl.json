@@ -334,7 +334,7 @@
     "orderInTime": "Bestel op tijd om niet zonder voorraad te komen.",
     "emptyHint": "Klik op de knop rechtsonder om de eerste bussen flesvoeding toe te voegen",
     "defaultName": "Flesvoeding",
-    "searchQuery": "flesvoeding {{brand}}",
+    "searchQuery": "flesvoeding {{brand}} fase {{variant}}",
     "searchBrandFallback": "baby",
     "units": {
       "boxes": "bussen"
@@ -623,6 +623,7 @@
     "notesPlaceholder": "Bijv: meting bij consultatiebureau",
     "history": "Historie",
     "months": "maanden",
+    "units": "Eenheden",
     "noMeasurementsFor": "Geen metingen voor",
     "legend": {
       "p97": "P97 (WHO) – bovengrens",

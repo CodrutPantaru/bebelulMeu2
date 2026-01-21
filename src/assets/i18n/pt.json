@@ -334,7 +334,7 @@
     "orderInTime": "Encomende com antecedência para não ficar sem estoque.",
     "emptyHint": "Pressione o botão no canto inferior direito para adicionar as primeiras latas de leite",
     "defaultName": "Leite em pó",
-    "searchQuery": "leite em pó {{brand}}",
+    "searchQuery": "leite em pó {{brand}} etapa {{variant}}",
     "searchBrandFallback": "bebé",
     "units": {
       "boxes": "latas"
@@ -623,6 +623,7 @@
     "notesPlaceholder": "Ex: medição na clínica",
     "history": "Histórico",
     "months": "meses",
+    "units": "Unidades",
     "noMeasurementsFor": "Nenhuma medição para",
     "legend": {
       "p97": "P97 (OMS) – limite superior",

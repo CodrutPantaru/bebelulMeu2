@@ -334,7 +334,7 @@
     "orderInTime": "Zamów wcześniej, aby nie zabrakło zapasów.",
     "emptyHint": "Naciśnij przycisk w prawym dolnym rogu, aby dodać pierwsze puszki mleka",
     "defaultName": "Mleko modyfikowane",
-    "searchQuery": "mleko modyfikowane {{brand}}",
+    "searchQuery": "mleko modyfikowane {{brand}} etap {{variant}}",
     "searchBrandFallback": "dziecko",
     "units": {
       "boxes": "puszki"

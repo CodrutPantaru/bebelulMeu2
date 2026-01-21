@@ -33,6 +33,7 @@ import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 import { I18nService } from "../../services/i18n.service";
 import { PlatformConfigService } from "../../services/platform-config.service";
 import { SeoService } from "../../services/seo.service";
+import { UsefulNumbersService } from "../../services/useful-numbers.service";
 import { Header } from "../../components/header/header";
 import { AdPlaceholderComponent } from "../../components/shared/ad-placeholder/ad-placeholder.component";
 import { ModalLayoutComponent } from "../../components/shared/modal-layout/modal-layout.component";
@@ -77,6 +78,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   modal = inject(ModalService);
   platformConfig = inject(PlatformConfigService);
   affiliateService = inject(AffiliateService);
+  usefulNumbersService = inject(UsefulNumbersService);
   private sanitizer = inject(DomSanitizer);
   private seoService = inject(SeoService);
   Math = Math;
@@ -1314,11 +1316,37 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.breastfeedingVolumeMode.set(savedVolumeMode as 'time' | 'age' | 'blend' | 'custom');
     }
 
-    // Load useful numbers
-    this.usefulNumbers.set(this.storage.getUsefulNumbers());
+    // Load useful numbers with defaults from service
+    this.loadUsefulNumbers();
+
+    // Listen for language changes to update useful numbers
+    this.translate.onLangChange
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.loadUsefulNumbers();
+      });
 
     // AdBlock modal temporarily disabled
     localStorage.setItem('adblockChecked', 'true');
+  }
+
+  /**
+   * Load useful numbers: combine defaults from service with custom ones from storage
+   */
+  private loadUsefulNumbers(): void {
+    // Get default numbers for current language
+    const defaultNumbers = this.usefulNumbersService.getDefaultNumbers();
+    
+    // Get custom numbers from storage
+    const customNumbers = this.storage.getUsefulNumbers().filter(n => n.isCustom);
+    
+    // Merge: custom numbers first (to preserve user edits), then defaults for missing
+    const merged: UsefulNumber[] = [
+      ...customNumbers,
+      ...defaultNumbers.filter(d => !customNumbers.some(c => c.id === d.id))
+    ];
+    
+    this.usefulNumbers.set(merged);
   }
 
   private detectAdBlockAndBlock(): void {
