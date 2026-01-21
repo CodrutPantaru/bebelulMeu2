@@ -73,6 +73,85 @@
     }
     </div>
 
+    <!-- Measurement Units Preferences -->
+    <div [ngClass]="isDarkMode ? 'bg-slate-900/95 border-slate-800/50 shadow-slate-900/50 hover:shadow-slate-900/70' : 'bg-white/95 border-slate-100/50 shadow-slate-900/10 hover:shadow-slate-900/20'" class="backdrop-blur-xl rounded-3xl shadow-2xl border p-8 transition-all">
+      <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-2xl font-black mb-6 flex items-center gap-3">
+        <span class="text-3xl">📏</span>
+        <span>{{ 'settings.measurementUnits' | translate }}</span>
+      </h2>
+
+      <div class="space-y-6">
+        <!-- Weight Unit -->
+        <div>
+          <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="block text-xs font-black uppercase tracking-widest mb-3">⚖️ {{ 'measurements.categories.weight' | translate }}</label>
+          <div class="flex gap-3">
+            <button (click)="setWeightUnit('g')"
+                    [ngClass]="weightUnit() === 'g' 
+                      ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/40' : 'bg-blue-600 text-white shadow-lg shadow-blue-500/30')
+                      : (isDarkMode ? 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200')"
+                    class="flex-1 py-3 px-4 rounded-xl font-bold transition-all active:scale-95">
+              g <span class="text-xs ml-1">({{ 'settings.grams' | translate }})</span>
+            </button>
+            <button (click)="setWeightUnit('lb')"
+                    [ngClass]="weightUnit() === 'lb' 
+                      ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/40' : 'bg-blue-600 text-white shadow-lg shadow-blue-500/30')
+                      : (isDarkMode ? 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200')"
+                    class="flex-1 py-3 px-4 rounded-xl font-bold transition-all active:scale-95">
+              lb <span class="text-xs ml-1">({{ 'settings.pounds' | translate }})</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Height Unit -->
+        <div>
+          <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="block text-xs font-black uppercase tracking-widest mb-3">📏 {{ 'measurements.categories.height' | translate }}</label>
+          <div class="flex gap-3">
+            <button (click)="setHeightUnit('cm')"
+                    [ngClass]="heightUnit() === 'cm' 
+                      ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/40' : 'bg-blue-600 text-white shadow-lg shadow-blue-500/30')
+                      : (isDarkMode ? 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200')"
+                    class="flex-1 py-3 px-4 rounded-xl font-bold transition-all active:scale-95">
+              cm <span class="text-xs ml-1">({{ 'settings.centimeters' | translate }})</span>
+            </button>
+            <button (click)="setHeightUnit('in')"
+                    [ngClass]="heightUnit() === 'in' 
+                      ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/40' : 'bg-blue-600 text-white shadow-lg shadow-blue-500/30')
+                      : (isDarkMode ? 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200')"
+                    class="flex-1 py-3 px-4 rounded-xl font-bold transition-all active:scale-95">
+              in <span class="text-xs ml-1">({{ 'settings.inches' | translate }})</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Head Circumference Unit -->
+        <div>
+          <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="block text-xs font-black uppercase tracking-widest mb-3">🧠 {{ 'measurements.categories.headCircumference' | translate }}</label>
+          <div class="flex gap-3">
+            <button (click)="setHeadCircumferenceUnit('cm')"
+                    [ngClass]="headCircumferenceUnit() === 'cm' 
+                      ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/40' : 'bg-blue-600 text-white shadow-lg shadow-blue-500/30')
+                      : (isDarkMode ? 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200')"
+                    class="flex-1 py-3 px-4 rounded-xl font-bold transition-all active:scale-95">
+              cm <span class="text-xs ml-1">({{ 'settings.centimeters' | translate }})</span>
+            </button>
+            <button (click)="setHeadCircumferenceUnit('in')"
+                    [ngClass]="headCircumferenceUnit() === 'in' 
+                      ? (isDarkMode ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/40' : 'bg-blue-600 text-white shadow-lg shadow-blue-500/30')
+                      : (isDarkMode ? 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200')"
+                    class="flex-1 py-3 px-4 rounded-xl font-bold transition-all active:scale-95">
+              in <span class="text-xs ml-1">({{ 'settings.inches' | translate }})</span>
+            </button>
+          </div>
+        </div>
+
+        <button (click)="resetUnitsToDefaults()"
+                [ngClass]="isDarkMode ? 'bg-slate-800/60 text-slate-400 border border-slate-700 hover:bg-slate-800 hover:text-slate-300' : 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200'"
+                class="w-full py-2 rounded-xl text-xs font-bold uppercase tracking-wide transition-all border">
+          {{ 'settings.resetToDefaults' | translate }}
+        </button>
+      </div>
+    </div>
+
     <!-- About Section -->
     <div [ngClass]="isDarkMode ? 'bg-slate-900/95 border-slate-800/50 shadow-slate-900/50 hover:shadow-slate-900/70' : 'bg-white/95 border-slate-100/50 shadow-slate-900/10 hover:shadow-slate-900/20'" class="backdrop-blur-xl rounded-3xl shadow-2xl border p-8 transition-all">
       <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-2xl font-black mb-6 flex items-center gap-3">

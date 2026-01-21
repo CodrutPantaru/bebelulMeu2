@@ -798,6 +798,12 @@
     "login": "Connexion",
     "language": "Langue",
     "languageLabel": "Langue de l'app",
+    "measurementUnits": "Unités de Mesure",
+    "grams": "grammes",
+    "pounds": "livres",
+    "centimeters": "centimètres",
+    "inches": "pouces",
+    "resetToDefaults": "Réinitialiser les Valeurs par Défaut",
     "about": "À propos",
     "version": "Version",
     "platform": "Plateforme",
@@ -1099,7 +1105,8 @@
         "projection": "Projection"
       },
       "emptyMessage": "Ajoutez des repas pour le graphique",
-      "fullscreenTitle": "Graphique Consommation"
+      "fullscreenTitle": "Graphique Consommation",
+      "perDay": "par jour"
     },
     "history": {
       "title": "Historique complet",

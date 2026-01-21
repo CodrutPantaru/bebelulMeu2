@@ -5,6 +5,7 @@ import { Router, RouterModule } from '@angular/router';
 import { signal, computed } from '@angular/core';
 import { StorageService } from '../../services/storage.service';
 import { MeasurementService } from '../../services/measurement.service';
+import { MeasurementUnitsService } from '../../services/measurement-units.service';
 import { ToastService } from '../../services/toast.service';
 import { ModalService } from '../../services/modal.service';
 import { WHODataService, WHODataType } from '../../services/who-data.service';
@@ -36,6 +37,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   
   private storageService = inject(StorageService);
   private measurementService = inject(MeasurementService);
+  private unitsService = inject(MeasurementUnitsService);
   modal = inject(ModalService);
   private whoService = inject(WHOPercentileService);
   private whoDataService = inject(WHODataService);
@@ -94,12 +96,8 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
 
   measurementCategories = MEASUREMENT_CATEGORIES;
 
-  unitPreferences = signal<{ weight: 'g' | 'lb'; height: 'cm' | 'in'; headCircumference: 'cm' | 'in' }>(
-    { weight: 'g', height: 'cm', headCircumference: 'cm' }
-  );
-
   private getUnitForType(type: 'height' | 'weight' | 'headCircumference') {
-    return this.unitPreferences()[type];
+    return this.unitsService.getUnit(type);
   }
 
   setUnitPreference(type: 'height' | 'weight' | 'headCircumference', unit: 'g' | 'lb' | 'cm' | 'in'): void {
@@ -115,7 +113,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
       newFormValue = this.formatNumber(displayVal, unit as any);
     }
 
-    this.unitPreferences.update(p => ({ ...p, [type]: unit } as any));
+    this.unitsService.setUnit(type, unit);
     if (this.formData().type === type) {
       this.formData.update(f => ({ ...f, value: newFormValue }));
     }
@@ -592,6 +590,12 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.measurementService
       .getMeasurementsByChild(child.id)()
       .filter(m => m.type === this.formData().type);
+  }
+
+  getLastMeasurement(): Measurement | undefined {
+    const measurements = this.getChildMeasurements();
+    if (measurements.length === 0) return undefined;
+    return measurements[measurements.length - 1];
   }
 
   getAgeInMonthsForMeasurement(measurement: Measurement): number {

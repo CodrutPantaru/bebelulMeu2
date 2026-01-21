@@ -149,7 +149,7 @@
         <div class="flex items-center justify-between mb-4">
           <div>
             <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="eyebrow">{{ 'feeding.chart.title' | translate }}</p>
-            <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'" class="title-sm">{{ dailyTarget() | number:'1.0-0' }} ml / zi</p>
+            <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'" class="title-sm">{{ dailyTarget() | number:'1.0-0' }} ml {{ 'feeding.chart.perDay' | translate }}</p>
           </div>
           <div class="flex items-center gap-2">
             <button (click)="resetChartZoom()" [ngClass]="isDarkMode ? 'bg-emerald-900/40 hover:bg-emerald-900/60 text-emerald-400' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-700'" class="px-2 py-2 md:px-3 md:py-2 rounded-lg font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap">

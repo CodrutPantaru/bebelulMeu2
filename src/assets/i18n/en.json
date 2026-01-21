@@ -821,6 +821,12 @@
     "login": "Login",
     "language": "Language",
     "languageLabel": "App Language",
+    "measurementUnits": "Measurement Units",
+    "grams": "grams",
+    "pounds": "pounds",
+    "centimeters": "centimeters",
+    "inches": "inches",
+    "resetToDefaults": "Reset to Defaults",
     "about": "About",
     "version": "Version",
     "platform": "Platform",
@@ -1122,7 +1128,8 @@
         "projection": "Projection"
       },
       "emptyMessage": "Add first meals to see the chart",
-      "fullscreenTitle": "Feeding Consumption Chart"
+      "fullscreenTitle": "Feeding Consumption Chart",
+      "perDay": "per day"
     },
     "history": {
       "title": "Full history",

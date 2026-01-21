@@ -821,6 +821,12 @@
     "login": "Autentificare",
     "language": "Limbă",
     "languageLabel": "Limba Aplicației",
+    "measurementUnits": "Unități de Măsură",
+    "grams": "grame",
+    "pounds": "lire",
+    "centimeters": "centimetri",
+    "inches": "inci",
+    "resetToDefaults": "Resetează la implicit",
     "about": "Despre",
     "version": "Versiune",
     "platform": "Platformă",
@@ -1122,7 +1128,8 @@
         "projection": "Proiecție"
       },
       "emptyMessage": "Adaugă primele mese pentru a vedea graficul",
-      "fullscreenTitle": "Grafic Consum Alimentație"
+      "fullscreenTitle": "Grafic Consum Alimentație",
+      "perDay": "pe zi"
     },
     "history": {
       "title": "Istoric complet",

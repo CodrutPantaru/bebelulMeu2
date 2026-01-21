@@ -821,6 +821,12 @@
     "login": "Anmelden",
     "language": "Sprache",
     "languageLabel": "App-Sprache",
+    "measurementUnits": "Messer Einheiten",
+    "grams": "Gramm",
+    "pounds": "Pfunde",
+    "centimeters": "Zentimeter",
+    "inches": "Zoll",
+    "resetToDefaults": "Auf Standard Zurücksetzen",
     "about": "Über",
     "version": "Version",
     "platform": "Plattform",
@@ -1122,7 +1128,8 @@
         "projection": "Projektion"
       },
       "emptyMessage": "Erste Mahlzeiten hinzufügen, um die Grafik zu sehen",
-      "fullscreenTitle": "Grafik Ernährungsverbrauch"
+      "fullscreenTitle": "Grafik Ernährungsverbrauch",
+      "perDay": "pro Tag"
     },
     "history": {
       "title": "Vollständiger Verlauf",

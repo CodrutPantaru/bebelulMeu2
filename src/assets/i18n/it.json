@@ -821,6 +821,12 @@
     "login": "Accedi",
     "language": "Lingua",
     "languageLabel": "Lingua Applicazione",
+    "measurementUnits": "Unità di Misura",
+    "grams": "grammi",
+    "pounds": "libbre",
+    "centimeters": "centimetri",
+    "inches": "pollici",
+    "resetToDefaults": "Ripristina Valori Predefiniti",
     "about": "Informazioni",
     "version": "Versione",
     "platform": "Piattaforma",
@@ -1122,7 +1128,8 @@
         "projection": "Proiezione"
       },
       "emptyMessage": "Aggiungi i primi pasti per vedere il grafico",
-      "fullscreenTitle": "Grafico Consumo Alimentazione"
+      "fullscreenTitle": "Grafico Consumo Alimentazione",
+      "perDay": "al giorno"
     },
     "history": {
       "title": "Cronologia completa",

@@ -821,6 +821,12 @@
     "login": "Inloggen",
     "language": "Taal",
     "languageLabel": "App-taal",
+    "measurementUnits": "Maateenheden",
+    "grams": "gram",
+    "pounds": "pond",
+    "centimeters": "centimeter",
+    "inches": "inch",
+    "resetToDefaults": "Standaardinstellingen Herstellen",
     "about": "Over",
     "version": "Versie",
     "platform": "Platform",
@@ -1122,7 +1128,8 @@
         "projection": "Projectie"
       },
       "emptyMessage": "Voeg de eerste maaltijden toe om de grafiek te zien",
-      "fullscreenTitle": "Grafiek Voedingsverbruik"
+      "fullscreenTitle": "Grafiek Voedingsverbruik",
+      "perDay": "per dag"
     },
     "history": {
       "title": "Volledige historie",

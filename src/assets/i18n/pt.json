@@ -821,6 +821,12 @@
     "login": "Entrar",
     "language": "Idioma",
     "languageLabel": "Idioma da Aplicação",
+    "measurementUnits": "Unidades de Medida",
+    "grams": "gramas",
+    "pounds": "libras",
+    "centimeters": "centímetros",
+    "inches": "polegadas",
+    "resetToDefaults": "Restaurar Padrões",
     "about": "Sobre",
     "version": "Versão",
     "platform": "Plataforma",
@@ -1122,7 +1128,8 @@
         "projection": "Projeção"
       },
       "emptyMessage": "Adicione as primeiras refeições para ver o gráfico",
-      "fullscreenTitle": "Gráfico de Consumo Alimentar"
+      "fullscreenTitle": "Gráfico de Consumo Alimentar",
+      "perDay": "por dia"
     },
     "history": {
       "title": "Histórico completo",

@@ -1,5 +1,23 @@
 /* Measurements Component Styles */
 
+/* Hide scrollbar for horizontal scroll */
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
 /* Modal tweaks */
 .modal-overlay {
     padding: 1.5rem;

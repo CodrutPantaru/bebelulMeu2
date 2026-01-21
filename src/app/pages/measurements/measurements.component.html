@@ -21,76 +21,83 @@
   icon="📊">
 </app-header>
 
-  <div class="page-content-wrapper">
+<div class="page-content-wrapper">
 
-<div [ngClass]="isDarkMode ? 'min-h-screen bg-gradient-to-b from-slate-900 to-slate-800' : 'min-h-screen bg-gradient-to-b from-slate-50 to-blue-50/30'" class="pb-32 font-sans relative overflow-x-hidden">
+<div [ngClass]="isDarkMode ? 'min-h-screen bg-gradient-to-b from-slate-900 to-slate-800' : 'min-h-screen bg-gradient-to-b from-slate-50 to-blue-50/30'" class="pb-32 font-sans relative">
   
-  <nav [ngClass]="isDarkMode ? 'bg-gradient-to-b from-slate-800/95 to-slate-900/70' : 'bg-gradient-to-b from-slate-50/95 to-blue-50/70'" class="px-6 flex gap-3 mb-8 sticky top-2 z-30 overflow-x-auto pb-2 backdrop-blur-sm py-3 shadow-sm" [ngClass]="isDarkMode ? 'border-b border-slate-700' : 'border-b border-white/60'">
-    @for (category of measurementCategories; track category.type) {
-      <button (click)="updateFormType(category.type)"
-              [class]="'flex-shrink-0 py-4 px-6 rounded-3xl text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300 ' + 
-                       (formData().type === category.type 
-                         ? (isDarkMode ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-2xl shadow-blue-400/30 scale-105' : 'bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-2xl shadow-slate-400/30 scale-105')
-                         : (isDarkMode ? 'bg-slate-700/70 backdrop-blur-md text-slate-300 shadow-lg shadow-slate-900/50 border border-slate-600/50 hover:scale-102' : 'bg-white/90 backdrop-blur-md text-slate-400 shadow-lg shadow-slate-200/50 border border-slate-200/50 hover:scale-102'))">
-        @if (category.type === 'weight') {
-          <svg class="inline-block w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 22H14C19 22 21 20 21 15V9C21 4 19 2 14 2H10C5 2 3 4 3 9V15C3 20 5 22 10 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M17.25 8.29004C14.26 5.63004 9.74 5.63004 6.75 8.29004L8.93 11.79C10.68 10.23 13.32 10.23 15.07 11.79L17.25 8.29004Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        } @else {
-          <span class="inline-block mr-1">{{ category.icon }}</span>
-        }
-        {{ category.labelKey | translate }}
-      </button>
-    }
+  <!-- Category Tabs - Mobile Optimized -->
+  <nav class="px-3 md:px-6 mb-6 sticky top-0 z-30 backdrop-blur-xl py-4" 
+       [ngClass]="isDarkMode ? 'bg-slate-900/95 border-b border-slate-700/50' : 'bg-white/95 border-b border-slate-200/50'">
+    <div class="flex gap-2 overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-2">
+      @for (category of measurementCategories; track category.type) {
+        <button (click)="updateFormType(category.type)"
+                class="flex-shrink-0 snap-start flex flex-col items-center gap-2 py-3 px-5 rounded-2xl text-xs font-bold transition-all duration-300 min-w-[90px]"
+                [class]="formData().type === category.type 
+                  ? (isDarkMode ? 'bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-lg shadow-blue-500/30 scale-105' : 'bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-lg shadow-blue-500/20 scale-105')
+                  : (isDarkMode ? 'bg-slate-800/60 text-slate-400 border border-slate-700/50 hover:bg-slate-800' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50')">
+          @if (category.type === 'weight') {
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 22H14C19 22 21 20 21 15V9C21 4 19 2 14 2H10C5 2 3 4 3 9V15C3 20 5 22 10 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17.25 8.29004C14.26 5.63004 9.74 5.63004 6.75 8.29004L8.93 11.79C10.68 10.23 13.32 10.23 15.07 11.79L17.25 8.29004Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          } @else {
+            <span class="text-2xl">{{ category.icon }}</span>
+          }
+          <span class="whitespace-nowrap">{{ category.labelKey | translate }}</span>
+        </button>
+      }
+    </div>
   </nav>
 
-  <main class="px-6">
+  <main class="px-3 md:px-6 space-y-6">
+    <!-- Quick Stats Card - Mobile First -->
+    @if (getChildMeasurements().length > 0) {
+      <div class="grid grid-cols-2 gap-3">
+        @if (getLastMeasurement()) {
+          <div [ngClass]="isDarkMode ? 'bg-slate-800/80 border-slate-700/50' : 'bg-white/90 border-slate-100'" 
+               class="rounded-2xl p-4 border backdrop-blur-sm">
+            <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-bold mb-1">Ultima măsurare</p>
+            <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-2xl font-black">
+              {{ formatMeasurementValue(getLastMeasurement()!) }} <span class="text-sm">{{ getCategoryUnit(formData().type) }}</span>
+            </p>
+            <p [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-[10px] mt-1">
+              {{ getLastMeasurement()!.date | date:'dd MMM yyyy' }}
+            </p>
+          </div>
+        }
+        <div [ngClass]="isDarkMode ? 'bg-slate-800/80 border-slate-700/50' : 'bg-white/90 border-slate-100'" 
+             class="rounded-2xl p-4 border backdrop-blur-sm">
+          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-bold mb-1">Total</p>
+          <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-2xl font-black">
+            {{ getChildMeasurements().length }}
+          </p>
+          <p [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-[10px] mt-1">măsurători</p>
+        </div>
+      </div>
+    }
+
     <!-- Chart via shared component (PRO only) -->
-    <div class="mb-8">
+    <div>
       @if (auth.hasProAccess()) {
-        <div [ngClass]="isDarkMode ? 'rounded-2xl bg-slate-800 border border-slate-700 shadow-lg' : 'rounded-2xl bg-white border border-slate-100 shadow-lg'" class="p-5 md:p-6">
-          <div class="flex justify-between items-start gap-3 mb-4">
-            <div>
-              <h3 class="text-lg font-black mb-1" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ 'measurements.chartTitle' | translate }}</h3>
-              <p class="text-sm" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'">{{ ('measurements.chartSubtitle' | translate) + ' ' + getCategoryLabel(formData().type) + ' ' + ('measurements.withWhoLines' | translate) }}</p>
+        <div [ngClass]="isDarkMode ? 'rounded-2xl bg-slate-800/80 border border-slate-700/50 shadow-xl' : 'rounded-2xl bg-white/90 border border-slate-100 shadow-xl backdrop-blur-sm'" 
+             class="p-4 md:p-6">
+          <div class="flex flex-col sm:flex-row justify-between sm:items-start gap-3 mb-4">
+            <div class="flex-1">
+              <h3 class="text-base md:text-lg font-black mb-1" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">
+                📈 {{ 'measurements.chartTitle' | translate }}
+              </h3>
+              <p class="text-xs md:text-sm" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'">
+                {{ ('measurements.chartSubtitle' | translate) + ' ' + getCategoryLabel(formData().type) }}
+              </p>
             </div>
-            <button (click)="resetChartZoom()" class="px-3 py-2 md:px-4 md:py-2 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap" [ngClass]="isDarkMode ? 'bg-slate-900 text-emerald-200 border border-slate-700 hover:bg-slate-800' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-700'">
-              <span class="hidden md:inline">🔄 Reset Zoom</span>
-              <span class="md:hidden">🔄</span>
+            <button (click)="resetChartZoom()" 
+                    class="px-3 py-2 rounded-xl font-bold text-xs transition-all active:scale-95 whitespace-nowrap self-start" 
+                    [ngClass]="isDarkMode ? 'bg-slate-900/80 text-emerald-400 border border-slate-700 hover:bg-slate-800' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'">
+              🔄 <span class="hidden sm:inline">Reset</span>
             </button>
           </div>
 
-          <div class="flex flex-wrap gap-2 mb-4" [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-700'">
-            @if (formData().type === 'weight') {
-              <div class="flex items-center gap-2 text-xs font-bold">
-                <span>{{ 'measurements.units' | translate }}:</span>
-                <button (click)="setUnitPreference('weight','g')"
-                        [ngClass]="getCategoryUnit('weight') === 'g' ? 'px-3 py-1 rounded-full bg-blue-600 text-white' : 'px-3 py-1 rounded-full border border-slate-300'">
-                  g
-                </button>
-                <button (click)="setUnitPreference('weight','lb')"
-                        [ngClass]="getCategoryUnit('weight') === 'lb' ? 'px-3 py-1 rounded-full bg-blue-600 text-white' : 'px-3 py-1 rounded-full border border-slate-300'">
-                  lb
-                </button>
-              </div>
-            }
-            @if (formData().type === 'height' || formData().type === 'headCircumference') {
-              <div class="flex items-center gap-2 text-xs font-bold">
-                <span>{{ 'measurements.units' | translate }}:</span>
-                <button (click)="setUnitPreference(formData().type,'cm')"
-                        [ngClass]="getCategoryUnit(formData().type) === 'cm' ? 'px-3 py-1 rounded-full bg-blue-600 text-white' : 'px-3 py-1 rounded-full border border-slate-300'">
-                  cm
-                </button>
-                <button (click)="setUnitPreference(formData().type,'in')"
-                        [ngClass]="getCategoryUnit(formData().type) === 'in' ? 'px-3 py-1 rounded-full bg-blue-600 text-white' : 'px-3 py-1 rounded-full border border-slate-300'">
-                  in
-                </button>
-              </div>
-            }
-          </div>
-
-          <div class="relative h-[28rem] md:h-80 w-full max-w-full" *ngIf="chartLabels().length > 0">
+          <div class="relative h-64 md:h-80 w-full" *ngIf="chartLabels().length > 0">
             <canvas baseChart
                     class="max-w-full"
                     type="line"
@@ -98,53 +105,57 @@
                     [options]="chartOptions()">
             </canvas>
           </div>
-          <p class="text-xs mt-3 text-center" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'">
+          
+          <p class="text-[10px] md:text-xs mt-3 text-center" [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'">
             💡 {{ 'sleeping.zoomHint' | translate }}
           </p>
 
-          <div class="mt-4 flex flex-wrap gap-2 md:gap-3 text-[10px] md:text-xs" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'">
-            <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl" [ngClass]="isDarkMode ? 'bg-red-900/40' : 'bg-red-50'">
-              <span class="w-4 md:w-6 border-t-2 border-dashed" [ngClass]="isDarkMode ? 'border-red-500' : 'border-red-400'"></span>
-              <span class="whitespace-nowrap">{{ 'measurements.whoOrg.p97' | translate }}</span>
+          <!-- Legend - Mobile Optimized -->
+          <div class="mt-4 flex flex-wrap gap-2 text-[10px]" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'">
+            <span class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg" 
+                  [ngClass]="isDarkMode ? 'bg-red-900/30' : 'bg-red-50'">
+              <span class="w-4 border-t-2 border-dashed" [ngClass]="isDarkMode ? 'border-red-400' : 'border-red-500'"></span>
+              <span class="whitespace-nowrap font-semibold">P97</span>
             </span>
-            <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl" [ngClass]="isDarkMode ? 'bg-slate-700/50' : 'bg-slate-50'">
-              <span class="w-4 md:w-6 border-t-2 border-dashed" [ngClass]="isDarkMode ? 'border-slate-400' : 'border-slate-400'"></span>
-              <span class="whitespace-nowrap">{{ 'measurements.whoOrg.p50' | translate }}</span>
+            <span class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg" 
+                  [ngClass]="isDarkMode ? 'bg-slate-700/50' : 'bg-slate-100'">
+              <span class="w-4 border-t-2 border-dashed border-slate-400"></span>
+              <span class="whitespace-nowrap font-semibold">P50</span>
             </span>
-            <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl" [ngClass]="isDarkMode ? 'bg-blue-900/40' : 'bg-blue-50'">
-              <span class="w-4 md:w-6 border-t-2 border-dashed" [ngClass]="isDarkMode ? 'border-blue-400' : 'border-blue-400'"></span>
-              <span class="whitespace-nowrap">{{ 'measurements.whoOrg.p3' | translate }}</span>
+            <span class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg" 
+                  [ngClass]="isDarkMode ? 'bg-blue-900/30' : 'bg-blue-50'">
+              <span class="w-4 border-t-2 border-dashed border-blue-400"></span>
+              <span class="whitespace-nowrap font-semibold">P3</span>
             </span>
-            @if (hasProjection()) {
-              <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl" [ngClass]="isDarkMode ? 'bg-purple-900/40' : 'bg-purple-50'">
-                <span class="w-4 md:w-6 border-t-2 border-dashed border-purple-400"></span>
-                <span class="whitespace-nowrap">{{ 'projection' | translate }}</span>
-              </span>
-            }
             @if (hasMeasurementsForSelected()) {
-              <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl" [ngClass]="isDarkMode ? 'bg-blue-900/40' : 'bg-blue-50'">
-                <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-blue-500"></span>
-                <span class="whitespace-nowrap">{{ 'measurements.childData' | translate }}</span>
-              </span>
-            } @else {
-              <span class="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg md:rounded-xl" [ngClass]="isDarkMode ? 'bg-slate-700/50 text-slate-500' : 'bg-slate-50 text-slate-500'">
-                <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-slate-300"></span>
-                <span class="whitespace-nowrap text-[9px] md:text-xs">{{ 'measurements.noMeasurements' | translate }}</span>
+              <span class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg" 
+                    [ngClass]="isDarkMode ? 'bg-blue-900/30' : 'bg-blue-50'">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                <span class="whitespace-nowrap font-semibold">Date</span>
               </span>
             }
           </div>
         </div>
       } @else {
-        <div [ngClass]="isDarkMode ? 'rounded-2xl bg-slate-800 border border-slate-700 shadow-md' : 'rounded-2xl bg-white/90 border border-slate-200 shadow-md'" class="p-5 md:p-6 flex flex-col gap-3">
-          <div class="flex items-center gap-3">
-            <div [ngClass]="isDarkMode ? 'w-10 h-10 rounded-xl bg-blue-900/40 text-blue-400 flex items-center justify-center text-xl font-bold' : 'w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl font-bold'">PRO</div>
-            <div>
-              <p [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-900'" class="text-base font-black">{{ 'measurements.chartsProOnlyTitle' | translate }}</p>
-              <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-sm">{{ 'measurements.chartsProOnlyDescription' | translate }}</p>
+        <div [ngClass]="isDarkMode ? 'rounded-2xl bg-slate-800/80 border border-slate-700/50' : 'rounded-2xl bg-white/90 border border-slate-100'" 
+             class="p-5 backdrop-blur-sm">
+          <div class="flex items-start gap-3 mb-4">
+            <div [ngClass]="isDarkMode ? 'w-12 h-12 rounded-xl bg-blue-900/40 text-blue-400' : 'w-12 h-12 rounded-xl bg-blue-50 text-blue-700'" 
+                 class="flex items-center justify-center text-xl font-bold flex-shrink-0">
+              PRO
+            </div>
+            <div class="flex-1">
+              <p [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-900'" class="text-base font-black mb-1">
+                {{ 'measurements.chartsProOnlyTitle' | translate }}
+              </p>
+              <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-sm leading-relaxed">
+                {{ 'measurements.chartsProOnlyDescription' | translate }}
+              </p>
             </div>
           </div>
-          <button (click)="goToUpgrade()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold shadow-lg hover:shadow-xl active:scale-95 transition">
-            {{ 'common.upgradeToPro' | translate }}
+          <button (click)="goToUpgrade()" 
+                  class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold shadow-lg hover:shadow-xl active:scale-95 transition">
+            ✨ {{ 'common.upgradeToPro' | translate }}
           </button>
         </div>
       }
@@ -231,69 +242,105 @@
       </app-modal-layout>
     </div>
 
-    <!-- Measurements List -->
-    <div class="space-y-3">
-      <h3 [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="text-lg font-black px-2">{{ 'measurements.history' | translate }}</h3>
+    <!-- Measurements List - Mobile Optimized -->
+    <div>
+      <div class="flex items-center justify-between mb-4 px-1">
+        <h3 [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="text-base md:text-lg font-black">
+          📋 {{ 'measurements.history' | translate }}
+        </h3>
+        @if (getChildMeasurements().length > 0) {
+          <span [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-xs font-semibold">
+            {{ getChildMeasurements().length }} total
+          </span>
+        }
+      </div>
       
       @if (getChildMeasurements().length > 0) {
-        @for (measurement of getChildMeasurements().reverse(); track measurement.id) {
-          <div [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-200 hover:border-slate-600' : 'bg-white border-slate-100 text-slate-800 hover:border-slate-200'" class="rounded-2xl p-5 shadow-lg border flex justify-between items-center hover:shadow-xl transition-all group">
-            <div class="flex-1">
-              <div class="flex items-center gap-3 mb-2">
-                @if (measurement.type === 'weight') {
-                  <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10 22H14C19 22 21 20 21 15V9C21 4 19 2 14 2H10C5 2 3 4 3 9V15C3 20 5 22 10 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M17.25 8.29004C14.26 5.63004 9.74 5.63004 6.75 8.29004L8.93 11.79C10.68 10.23 13.32 10.23 15.07 11.79L17.25 8.29004Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                } @else {
-                  <span class="text-3xl">
-                    {{ getCategoryIcon(measurement.type) }}
-                  </span>
-                }
-                <div class="flex-1">
-                  <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'" class="font-black text-lg">
-                    {{ formatMeasurementValue(measurement) }} {{ getCategoryUnit(measurement.type) }}
-                  </p>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-sm">
-                      {{ measurement.date | date:'dd MMMM yyyy' }} • {{ getAgeInMonthsForMeasurement(measurement) }} {{ 'measurements.months' | translate }}
+        <div class="space-y-2">
+          @for (measurement of getChildMeasurements().reverse(); track measurement.id) {
+            <div [ngClass]="isDarkMode ? 'bg-slate-800/80 border-slate-700/50 hover:bg-slate-800' : 'bg-white/90 border-slate-100 hover:bg-slate-50'" 
+                 class="rounded-2xl p-4 border backdrop-blur-sm transition-all group">
+              <div class="flex items-start gap-3">
+                <!-- Icon -->
+                <div class="flex-shrink-0 mt-1">
+                  @if (measurement.type === 'weight') {
+                    <svg class="w-7 h-7" [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-600'" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10 22H14C19 22 21 20 21 15V9C21 4 19 2 14 2H10C5 2 3 4 3 9V15C3 20 5 22 10 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M17.25 8.29004C14.26 5.63004 9.74 5.63004 6.75 8.29004L8.93 11.79C10.68 10.23 13.32 10.23 15.07 11.79L17.25 8.29004Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  } @else {
+                    <span class="text-2xl">{{ getCategoryIcon(measurement.type) }}</span>
+                  }
+                </div>
+                
+                <!-- Content -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-baseline gap-2 mb-1">
+                    <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="font-black text-xl">
+                      {{ formatMeasurementValue(measurement) }}
                     </p>
+                    <span [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-sm font-semibold">
+                      {{ getCategoryUnit(measurement.type) }}
+                    </span>
                     @if (measurement.percentile !== undefined) {
-                      <span [class]="'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ' +
-                        (measurement.interpretation === 'severely-low' ? 'bg-red-100 text-red-700' :
-                         measurement.interpretation === 'low' ? 'bg-orange-100 text-orange-700' :
-                         measurement.interpretation === 'normal' ? 'bg-green-100 text-green-700' :
-                         measurement.interpretation === 'high' ? 'bg-orange-100 text-orange-700' :
-                         measurement.interpretation === 'severely-high' ? 'bg-red-100 text-red-700' : 
-                         'bg-blue-100 text-blue-700')">
+                      <span class="ml-auto flex-shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold"
+                            [class]="measurement.interpretation === 'severely-low' ? 'bg-red-100 text-red-700' :
+                                     measurement.interpretation === 'low' ? 'bg-orange-100 text-orange-700' :
+                                     measurement.interpretation === 'normal' ? 'bg-green-100 text-green-700' :
+                                     measurement.interpretation === 'high' ? 'bg-orange-100 text-orange-700' :
+                                     measurement.interpretation === 'severely-high' ? 'bg-red-100 text-red-700' : 
+                                     'bg-blue-100 text-blue-700'">
                         📊 P{{ Math.floor(measurement.percentile) }}
                       </span>
                     }
                   </div>
+                  
+                  <div class="flex items-center flex-wrap gap-2 mb-2">
+                    <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-medium">
+                      📅 {{ measurement.date | date:'dd MMM yyyy' }}
+                    </p>
+                    <span [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-xs">•</span>
+                    <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-medium">
+                      {{ getAgeInMonthsForMeasurement(measurement) }} {{ 'measurements.months' | translate }}
+                    </p>
+                  </div>
+                  
+                  @if (measurement.notes) {
+                    <p [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-600'" class="text-xs italic line-clamp-2">
+                      💬 {{ measurement.notes }}
+                    </p>
+                  }
+                </div>
+                
+                <!-- Actions - Always visible on mobile -->
+                <div class="flex flex-col gap-2 flex-shrink-0">
+                  <button (click)="editMeasurement(measurement, $event)"
+                          [ngClass]="isDarkMode ? 'bg-blue-900/40 text-blue-400 hover:bg-blue-900/60' : 'bg-blue-50 text-blue-600 hover:bg-blue-100'" 
+                          class="p-2.5 rounded-xl transition-all active:scale-90">
+                    ✏️
+                  </button>
+                  <button (click)="confirmDelete(measurement.id, $event)"
+                          [ngClass]="isDarkMode ? 'bg-red-900/40 text-red-400 hover:bg-red-900/60' : 'bg-red-50 text-red-600 hover:bg-red-100'" 
+                          class="p-2.5 rounded-xl transition-all active:scale-90">
+                    🗑️
+                  </button>
                 </div>
               </div>
-              @if (measurement.notes) {
-                <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-xs italic pl-12">{{ measurement.notes }}</p>
-              }
             </div>
-            <div class="flex gap-2">
-              <button (click)="editMeasurement(measurement, $event)"
-                      [ngClass]="isDarkMode ? 'bg-blue-900/40 text-blue-400 hover:bg-blue-900/60' : 'bg-blue-50 text-blue-600 hover:bg-blue-100'" class="p-3 rounded-xl opacity-0 max-md:opacity-100 group-hover:opacity-100 transition-all active:scale-90">
-                ✏️
-              </button>
-              <button (click)="confirmDelete(measurement.id, $event)"
-                      [ngClass]="isDarkMode ? 'bg-red-900/40 text-red-400 hover:bg-red-900/60' : 'bg-red-50 text-red-600 hover:bg-red-100'" class="p-3 rounded-xl opacity-0 max-md:opacity-100 group-hover:opacity-100 transition-all active:scale-90">
-                🗑️
-              </button>
-            </div>
-          </div>
-        }
+          }
+        </div>
       } @else {
-        <div class="flex flex-col items-center justify-center py-16 text-center">
-          <div class="w-20 h-20 bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+        <div class="flex flex-col items-center justify-center py-16 px-4 text-center">
+          <div class="w-20 h-20 rounded-2xl flex items-center justify-center mb-4 shadow-lg"
+               [ngClass]="isDarkMode ? 'bg-slate-800/60' : 'bg-gradient-to-br from-blue-50 to-purple-50'">
             <span class="text-4xl">📋</span>
           </div>
-          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="font-bold">{{ 'measurements.noMeasurementsFor' | translate }} {{ getCategoryLabel(formData().type) }}</p>
+          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="font-bold mb-2">
+            {{ 'measurements.noMeasurementsFor' | translate }} {{ getCategoryLabel(formData().type) }}
+          </p>
+          <p [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-sm">
+            Apasă + pentru a adăuga prima măsurare
+          </p>
         </div>
       }
     </div>

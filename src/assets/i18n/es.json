@@ -821,6 +821,12 @@
     "login": "Identificarse",
     "language": "Idioma",
     "languageLabel": "Idioma de la aplicación",
+    "measurementUnits": "Unidades de Medida",
+    "grams": "gramos",
+    "pounds": "libras",
+    "centimeters": "centímetros",
+    "inches": "pulgadas",
+    "resetToDefaults": "Restablecer Valores Predeterminados",
     "about": "Acerca de",
     "version": "Versión",
     "platform": "Plataforma",
@@ -1122,7 +1128,8 @@
         "projection": "Proyección"
       },
       "emptyMessage": "Añade las primeras tomas para ver el gráfico",
-      "fullscreenTitle": "Gráfico de consumo de alimentación"
+      "fullscreenTitle": "Gráfico de consumo de alimentación",
+      "perDay": "por día"
     },
     "history": {
       "title": "Historial completo",

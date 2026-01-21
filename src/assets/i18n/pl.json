@@ -820,6 +820,12 @@
     "login": "Logowanie",
     "language": "Język",
     "languageLabel": "Język aplikacji",
+    "measurementUnits": "Jednostki Miary",
+    "grams": "gramy",
+    "pounds": "funty",
+    "centimeters": "centymetry",
+    "inches": "cale",
+    "resetToDefaults": "Przywróć Ustawienia Domyślne",
     "about": "O aplikacji",
     "version": "Wersja",
     "platform": "Platforma",
@@ -1121,7 +1127,8 @@
         "projection": "Projekcja"
       },
       "emptyMessage": "Dodaj pierwsze posiłki, aby zobaczyć wykres",
-      "fullscreenTitle": "Wykres spożycia pokarmu"
+      "fullscreenTitle": "Wykres spożycia pokarmu",
+      "perDay": "dziennie"
     },
     "history": {
       "title": "Pełna historia",
