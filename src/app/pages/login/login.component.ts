@@ -326,8 +326,7 @@ export class LoginComponent {
 
   continueAsGuest() {
     // Navigate to home as guest (no authentication required)
-    const redirectTo = this.route.snapshot.queryParamMap.get('redirectTo') || '/';
-    this.router.navigateByUrl(redirectTo, { replaceUrl: true });
+    this.router.navigateByUrl('/', { replaceUrl: true });
   }
 
   openTerms() {
