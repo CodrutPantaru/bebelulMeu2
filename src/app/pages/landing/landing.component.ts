@@ -2001,6 +2001,10 @@ export class LandingComponent implements OnInit, OnDestroy {
    */
   private checkProAccessAndNavigate(isPro: boolean, featureName: string, navigateFn: () => void): void {
     // If it's not a pro feature, just navigate
+    if(this.platformConfig.isAdSupportedPlatform){
+      navigateFn();
+      return;
+    }
     if (!isPro) {
       navigateFn();
       return;
