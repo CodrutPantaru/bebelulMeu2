@@ -2360,5 +2360,13 @@
     "feedingSessions": "Fütterungssitzungen",
     "totalFeeding": "Gesamte Fütterung",
     "avgFeeding": "Durchschnittliche Fütterung"
+  },
+  "welcomeHero": {
+    "defaultTitle": "Hallo! Willkommen bei MioBebe.",
+    "detectedTitle": "Hallo! Wir haben erkannt, dass du in {{country}} bist.",
+    "subtitle": "Wir haben das Erlebnis fur dein Land personalisiert. Du kannst die Sprache jederzeit andern.",
+    "primaryCta": "Bestatigen und starten",
+    "secondaryCta": "Sprache andern",
+    "disclaimer": "Wir verwenden funktionale Cookies zur Personalisierung. Links konnen Amazon-Affiliate enthalten."
   }
 }

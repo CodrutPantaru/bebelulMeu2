@@ -2310,5 +2310,13 @@
     "feedingSessions": "Voedingssessies",
     "totalFeeding": "Totale voeding",
     "avgFeeding": "Gemiddelde voeding"
+  },
+  "welcomeHero": {
+    "defaultTitle": "Hoi! Welkom bij MioBebe.",
+    "detectedTitle": "Hoi! We hebben gedetecteerd dat je in {{country}} bent.",
+    "subtitle": "We hebben de ervaring voor jouw land gepersonaliseerd. Je kunt de taal altijd wijzigen.",
+    "primaryCta": "Bevestigen en starten",
+    "secondaryCta": "Taal wijzigen",
+    "disclaimer": "We gebruiken functionele cookies voor personalisatie. Links kunnen Amazon-affiliate bevatten."
   }
 }

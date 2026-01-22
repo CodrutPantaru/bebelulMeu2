@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { PlatformConfigService } from './platform-config.service';
 import { I18nService } from './i18n.service';
+import { CloudflareCountryService } from './cloudflare-country.service';
 
 interface SeoMetaTags {
   title?: string;
@@ -19,6 +20,7 @@ interface SeoMetaTags {
 export class SeoService {
   private platformConfig = inject(PlatformConfigService);
   private i18n = inject(I18nService);
+  private cloudflareCountry = inject(CloudflareCountryService);
   
   private defaultTitle: string = 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
   private defaultDescription: string = 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.';
@@ -390,5 +392,87 @@ export class SeoService {
    */
   resetMetaTags(): void {
     this.setHomePage();
+  }
+
+  /**
+   * Get country information from Cloudflare (only for ad-supported platforms)
+   * Used for SEO geo-targeting optimization
+   */
+  public getCountryForSeo(): { country: string | null; supported: boolean } {
+    if (!this.platformConfig.isAdSupportedPlatform) {
+      return { country: null, supported: false };
+    }
+    
+    return this.cloudflareCountry.getGeoInfo();
+  }
+
+  /**
+   * Check if current visitor country supports ads
+   */
+  public isCountrySupportedForAds(): boolean {
+    if (!this.platformConfig.isAdSupportedPlatform) {
+      return false;
+    }
+    
+    const { supported } = this.cloudflareCountry.getGeoInfo();
+    return supported;
+  }
+
+  /**
+   * Get hreflang tags for SEO based on country
+   * Helps search engines understand language/regional variants
+   */
+  public setHrefLangTags(url: string, countries?: string[]): void {
+    if (!this.platformConfig.isAdSupportedPlatform) {
+      return;
+    }
+
+    const currentCountry = this.cloudflareCountry.getGeoInfo().country;
+    
+    // Add x-default hreflang
+    if (!document.querySelector('link[rel="alternate"][hreflang="x-default"]')) {
+      const link = document.createElement('link');
+      link.rel = 'alternate';
+      link.setAttribute('hreflang', 'x-default');
+      link.href = url;
+      document.head.appendChild(link);
+    }
+
+    // If we have country information, add geo-specific hreflang
+    if (currentCountry) {
+      const hrefLangId = `hreflang-${currentCountry}`;
+      let link = document.querySelector(`link[id="${hrefLangId}"]`) as HTMLLinkElement;
+      
+      if (!link) {
+        link = document.createElement('link');
+        link.id = hrefLangId;
+        link.rel = 'alternate';
+        link.setAttribute('hreflang', currentCountry.toLowerCase());
+        link.href = url;
+        document.head.appendChild(link);
+      }
+    }
+  }
+
+  /**
+   * Log SEO analytics for geo-targeting
+   * Can be extended to send data to analytics services
+   */
+  public logGeoTargetingAnalytics(pageUrl: string, pageTitle: string): void {
+    if (!this.platformConfig.isAdSupportedPlatform) {
+      return;
+    }
+
+    const geoInfo = this.cloudflareCountry.getGeoInfo();
+    const analytics = {
+      page: pageUrl,
+      title: pageTitle,
+      country: geoInfo.country,
+      timestamp: new Date().toISOString(),
+      adSupported: geoInfo.supported
+    };
+
+    console.log('[SEO] Geo-targeting analytics:', analytics);
+    // TODO: Send to analytics service (e.g., Google Analytics)
   }
 }

@@ -1,6 +1,7 @@
 import { Injectable, signal, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PlatformConfigService } from './platform-config.service';
+import { CloudflareCountryService } from './cloudflare-country.service';
 
 @Injectable({
   providedIn: 'root'
@@ -8,6 +9,8 @@ import { PlatformConfigService } from './platform-config.service';
 export class I18nService {
   private translate = inject(TranslateService);
   private platformConfig = inject(PlatformConfigService);
+  private cloudflareCountry = inject(CloudflareCountryService);
+  
   private initialLanguage = (() => {
     try {
       const raw = localStorage.getItem('app-language');
@@ -42,16 +45,27 @@ export class I18nService {
   }
 
   private initializeLanguage(): void {
-    // Get saved language or use browser language
+    // Get saved language or use default based on Cloudflare country
     const savedLanguage = this.getSavedLanguage();
     let languageToUse = navigator.language.split('-')[0].toLowerCase();
 
     if (savedLanguage && this.availableLanguages.includes(savedLanguage)) {
+      // User has already selected a language - respect that choice
       languageToUse = savedLanguage;
     } else {
-      // Use browser language
-      const browserLanguage = this.getBrowserLanguage();
-      languageToUse = browserLanguage;
+      // First time user - get language from Cloudflare country if available
+      const country = this.cloudflareCountry.getGeoInfo().country;
+      if (country) {
+        const countryDefaultLanguage = this.cloudflareCountry.getDefaultLanguageForCountry(country);
+        if (this.availableLanguages.includes(countryDefaultLanguage)) {
+          languageToUse = countryDefaultLanguage;
+          console.log(`[I18n] Setting default language from country ${country}: ${languageToUse}`);
+        }
+      } else {
+        // Use browser language
+        const browserLanguage = this.getBrowserLanguage();
+        languageToUse = browserLanguage;
+      }
     }
 
     this.setLanguage(languageToUse);

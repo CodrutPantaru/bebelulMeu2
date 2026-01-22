@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { environment } from '../../environments/environment';
+import { CloudflareCountryService } from './cloudflare-country.service';
 
 /**
  * Platform Configuration Service
@@ -7,16 +8,33 @@ import { environment } from '../../environments/environment';
  * 
  * - bebelulmeu.ro: Full features with auth/subscriptions (premium model)
  * - miobebe.com: Ad-supported, no auth required (free model)
+ * 
+ * For adSupported platforms, integrates Cloudflare country detection for SEO
  */
 @Injectable({
   providedIn: 'root'
 })
 export class PlatformConfigService {
   private readonly adSupported: boolean;
+  private cloudflareCountry = inject(CloudflareCountryService);
   
   constructor() {
     // Ads support is controlled via environment flag
     this.adSupported = environment.features?.adSupported ?? false;
+    
+    // Initialize Cloudflare country detection only for ad-supported platforms
+    if (this.adSupported) {
+      this.initializeCountryDetection();
+    }
+  }
+  
+  /**
+   * Initialize country detection for SEO optimization
+   * Only runs on ad-supported platforms
+   */
+  private initializeCountryDetection(): void {
+    const geoInfo = this.cloudflareCountry.getGeoInfo();
+    console.log('[PlatformConfig] Geo-targeting info:', geoInfo);
   }
 
   /**

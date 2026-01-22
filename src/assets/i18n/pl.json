@@ -2239,5 +2239,13 @@
     "feedingSessions": "Sesje karmienia",
     "totalFeeding": "Całkowite karmienie",
     "avgFeeding": "Średnie karmienie"
+  },
+  "welcomeHero": {
+    "defaultTitle": "Cześć! Witamy w MioBebe.",
+    "detectedTitle": "Cześć! Wykryliśmy, że jesteś w {{country}}.",
+    "subtitle": "Spersonalizowaliśmy doświadczenie dla Twojego kraju. Możesz zmienić język w każdej chwili.",
+    "primaryCta": "Potwierdź i start",
+    "secondaryCta": "Zmień język",
+    "disclaimer": "Używamy plików cookie funkcjonalnych do personalizacji. Linki mogą zawierać afiliację Amazon."
   }
 }

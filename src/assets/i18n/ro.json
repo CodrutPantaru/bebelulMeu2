@@ -2367,5 +2367,13 @@
     "feedingSessions": "Sesiuni hrănire",
     "totalFeeding": "Total hrănire",
     "avgFeeding": "Medie hrănire"
+  },
+  "welcomeHero": {
+    "defaultTitle": "Buna! Bine ai venit pe MioBebe.",
+    "detectedTitle": "Buna! Am detectat ca esti in {{country}}.",
+    "subtitle": "Am personalizat experienta pentru tara ta. Daca vrei, poti schimba limba oricand.",
+    "primaryCta": "Confirma si Start",
+    "secondaryCta": "Schimba limba",
+    "disclaimer": "Folosim cookie-uri functionale pentru personalizare. Link-urile pot include afiliere Amazon."
   }
 }

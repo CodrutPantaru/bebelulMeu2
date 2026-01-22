@@ -2291,5 +2291,13 @@
     "feedingSessions": "Sessions d'alimentation",
     "totalFeeding": "Alimentation totale",
     "avgFeeding": "Alimentation moyenne"
+  },
+  "welcomeHero": {
+    "defaultTitle": "Salut ! Bienvenue sur MioBebe.",
+    "detectedTitle": "Salut ! Nous avons detecte que tu es en {{country}}.",
+    "subtitle": "Nous avons personnalise l'experience pour ton pays. Tu peux changer de langue a tout moment.",
+    "primaryCta": "Confirmer et demarrer",
+    "secondaryCta": "Changer la langue",
+    "disclaimer": "Nous utilisons des cookies fonctionnels pour la personnalisation. Les liens peuvent inclure de l'affiliation Amazon."
   }
 }

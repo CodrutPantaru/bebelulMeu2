@@ -2313,6 +2313,14 @@
     "sleepHours": "Horas de sueño",
     "feedingSessions": "Sesiones de alimentación",
     "totalFeeding": "Alimentación total",
-    "avgFeeding": "Alimentación promedio"
+    "avgFeeding": "Alimentacion promedio"
+  },
+  "welcomeHero": {
+    "defaultTitle": "Hola! Bienvenido a MioBebe.",
+    "detectedTitle": "Hola! Detectamos que estas en {{country}}.",
+    "subtitle": "Personalizamos la experiencia para tu pais. Puedes cambiar el idioma en cualquier momento.",
+    "primaryCta": "Confirmar y empezar",
+    "secondaryCta": "Cambiar idioma",
+    "disclaimer": "Usamos cookies funcionales para personalizacion. Los enlaces pueden incluir afiliacion de Amazon."
   }
 }
