@@ -115,7 +115,7 @@ export class ManifestService {
       }
     };
 
-    return descriptions[lang]?.[String(isAdSupported)] || descriptions['en'][String(isAdSupported)];
+    return descriptions[lang]?.[String(isAdSupported)] || descriptions['ro'][String(isAdSupported)];
   }
 
   /**
@@ -168,7 +168,7 @@ export class ManifestService {
       }
     };
 
-    return descriptions[lang]?.[String(isAdSupported)] || descriptions['en'][String(isAdSupported)];
+    return descriptions[lang]?.[String(isAdSupported)] || descriptions['ro'][String(isAdSupported)];
   }
 
   /**
