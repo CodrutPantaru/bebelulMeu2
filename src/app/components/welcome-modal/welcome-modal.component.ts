@@ -58,6 +58,12 @@ export class WelcomeModalComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // Don't show modal for search engine crawlers/bots
+    if (this.isBotUserAgent()) {
+      console.log('[WelcomeModal] Bot detected - suppressing modal');
+      return;
+    }
+
     this.detectCountryFromCookie();
 
     const currentUrl = this.normalizeUrl(this.router.url);
@@ -112,6 +118,15 @@ export class WelcomeModalComponent implements OnInit, OnDestroy {
   private isDisabledRoute(url: string): boolean {
     const path = this.normalizeUrl(url);
     return this.disabledRoutes.has(path);
+  }
+
+  private isBotUserAgent(): boolean {
+    const win = this.document.defaultView;
+    if (!win || !win.navigator) return false;
+    
+    const userAgent = win.navigator.userAgent || '';
+    const botPattern = /bot|google|adsbot|mediapartners|bing|slurp|duckduckgo/i;
+    return botPattern.test(userAgent);
   }
 
   private readStoredConsent(): boolean {

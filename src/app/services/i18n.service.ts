@@ -12,6 +12,13 @@ export class I18nService {
   private cloudflareCountry = inject(CloudflareCountryService);
   
   private initialLanguage = (() => {
+    // Force Romanian for search engine bots (especially for AdSense verification)
+    const isBot = /bot|google|adsbot|mediapartners|bing|slurp|duckduckgo/i.test(navigator.userAgent);
+    if (isBot) {
+      console.log('[I18n] Bot detected - forcing Romanian language');
+      return 'ro';
+    }
+
     try {
       const raw = localStorage.getItem('app-language');
       if (raw) {
@@ -45,6 +52,14 @@ export class I18nService {
   }
 
   private initializeLanguage(): void {
+    // Force Romanian for search engine bots
+    const isBot = /bot|google|adsbot|mediapartners|bing|slurp|duckduckgo/i.test(navigator.userAgent);
+    if (isBot) {
+      console.log('[I18n] Bot detected in initializeLanguage - setting Romanian');
+      this.setLanguage('ro');
+      return;
+    }
+
     // Get saved language or use default based on Cloudflare country
     const savedLanguage = this.getSavedLanguage();
     let languageToUse = navigator.language.split('-')[0].toLowerCase();
