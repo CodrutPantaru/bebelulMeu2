@@ -101,7 +101,7 @@ export class Header {
   constructor() {
     // Set logo based on platform
     this.logoSrc = this.platformConfig.isAdSupportedPlatform 
-      ? 'assets/mioBebe/miobebe.png'
+      ? 'assets/mioBebe/icon-192x192.png'
       : 'assets/icons/logo.jpg';
 
     // Effect removed - sync modal in AppComponent handles Drive connection flow
