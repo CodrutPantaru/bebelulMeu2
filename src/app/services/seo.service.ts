@@ -22,10 +22,10 @@ export class SeoService {
   private i18n = inject(I18nService);
   private cloudflareCountry = inject(CloudflareCountryService);
   
-  private defaultTitle: string = 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
+  private defaultTitle: string;
   private defaultDescription: string = 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.';
   private defaultImage = '/assets/icons/appIcon-512.png';
-  private baseUrl = 'https://bebelulmeu.ro';
+  private baseUrl;
 
   // Localized titles
   private titles: Record<string, Record<string, string>> = {
@@ -74,6 +74,8 @@ export class SeoService {
     // Initialize defaults based on platform
     this.initDefaultTitles();
     this.initDefaultMetaTags();
+    this.baseUrl = inject(PlatformConfigService).isAdSupportedPlatform ? 'https://miobebe.com' : 'https://bebelulmeu.ro';
+    this.defaultTitle = inject(PlatformConfigService).isAdSupportedPlatform ? 'Mio Bebe - Monitorizare Dezvoltare Bebe' : 'Bebelul Meu - Monitorizare Dezvoltare Bebe';
   }
 
   /**
