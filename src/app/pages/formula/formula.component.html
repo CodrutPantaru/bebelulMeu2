@@ -140,6 +140,8 @@
           <p [ngClass]="isDarkMode ? 'text-slate-100' : ''" class="font-bold">{{ 'formula.noFormula' | translate }}</p>
           <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-sm mt-1">{{ 'formula.emptyHint' | translate }}</p>
         </div>
+        
+        <app-seo-content contentType="formula" [show]="formulas().length === 0"></app-seo-content>
       }
     </div>
   </div>

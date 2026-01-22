@@ -128,6 +128,8 @@
       <p class="font-bold">{{ 'meds.noMedicines' | translate }}</p>
       <p class="text-sm mt-1">{{ 'meds.addFirstMedicine' | translate }}</p>
     </div>
+    
+    <app-seo-content contentType="medications" [show]="sortedMeds().length === 0"></app-seo-content>
   </div>
 
   <!-- Page Footer -->

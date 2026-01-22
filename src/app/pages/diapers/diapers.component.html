@@ -194,6 +194,8 @@
           <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'" class="font-bold">{{ 'diapers.noDiapers' | translate }}</p>
           <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-sm mt-1">{{ 'diapers.emptyHint' | translate }}</p>
         </div>
+        
+        <app-seo-content contentType="diapers" [show]="sortedDiapers().length === 0"></app-seo-content>
       }
     </div>
   </div>

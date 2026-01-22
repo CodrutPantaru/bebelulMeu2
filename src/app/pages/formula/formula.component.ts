@@ -16,11 +16,12 @@ import { PageFooterComponent } from '../../components/page-footer/page-footer.co
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { buildAffiliateLink } from '../../config/affiliate.config';
 import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 import { AffiliateService } from '../../services/affiliate.service';
+import { SeoContentComponent } from '../../components/shared/seo-content/seo-content.component';
 
 @Component({
   selector: 'app-formula',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective, SeoContentComponent],
   templateUrl: './formula.component.html',
   styleUrl: './formula.component.css'
 })

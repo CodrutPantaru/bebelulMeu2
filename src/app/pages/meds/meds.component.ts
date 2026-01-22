@@ -15,6 +15,7 @@ import { Header } from '../../components/header/header';
 
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
+import { SeoContentComponent } from '../../components/shared/seo-content/seo-content.component';
 
 type FormState = {
   name: string;
@@ -31,7 +32,7 @@ type FormState = {
 @Component({
   selector: 'app-meds',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective, TranslateModule],
+  imports: [CommonModule, FormsModule, RouterModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective, TranslateModule, SeoContentComponent],
   templateUrl: './meds.component.html',
   styleUrls: ['./meds.component.css']
 })
