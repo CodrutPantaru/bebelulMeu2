@@ -8,186 +8,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#3b82f6">
   <meta name="background-color" content="#ffffff">
-  <meta name="description" content="Track your baby's vaccination schedule, feeding, sleep, growth and more. Automatic sync with Google Drive.">
-  <meta name="keywords" content="baby tracker, vaccination schedule, feeding tracker, sleep tracker, baby development, PWA">
+  <meta name="description" content="Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători și grafice de creștere. Sincronizare securizată cu Google Drive.">
+  <meta name="keywords" content="baby tracker, monitorizare bebelusi, grafice crestere, calendar vaccinare, alaptare, somn bebelusi, PWA">
   <meta http-equiv="content-language" content="ro">
-  <!-- PWA Meta Tags - dynamically updated by script below -->
+  
   <link id="manifest-link" rel="manifest" href="manifest-ro.webmanifest">
   <meta name="theme-color" content="#3b82f6">
   
-  <!-- Initialize environment variables early -->
   <script>
     window.__env__ = window.__env__ || {};
-    // AD_SUPPORTED explicitly true for ads build
     window.__env__.AD_SUPPORTED = true;
-    
-    // Cloudflare Country Detection for SEO
-    // The cf-ipcountry cookie is automatically set by Cloudflare
-    // CloudflareCountryService will read it for geo-targeting and SEO optimization
   </script>
   
   <script>
-    // Detect language and platform (ad-supported flag) and load appropriate manifest
     (function() {
-      const rawLang = localStorage.getItem('app-language') || navigator.language || 'ro';
+      // Detecție Boți pentru a forța limba română în timpul verificării AdSense
+      const isBot = /bot|google|adsbot|mediapartners|bing|slurp|duckduckgo/i.test(navigator.userAgent);
+      
+      const rawLang = isBot ? 'ro' : (localStorage.getItem('app-language') || navigator.language || 'ro');
       const normalizedLang = rawLang.split('-')[0].toLowerCase();
       const validLangs = ['ro', 'en', 'it', 'es', 'pt', 'pl', 'de', 'fr', 'nl'];
       const selectedLang = validLangs.includes(normalizedLang) ? normalizedLang : 'ro';
-      const manifestLink = document.getElementById('manifest-link');
-      manifestLink.href = 'manifest-' + selectedLang + '.webmanifest';
       
-      // Determine if this is an ad-supported build via environment flag
-      const isAdSupported = window.__env__.AD_SUPPORTED === 'true' || window.__env__.AD_SUPPORTED === true || false;
-      const cacheBuster = new Date().getTime(); // Force cache busting
+      const manifestLink = document.getElementById('manifest-link');
+      if (manifestLink) manifestLink.href = 'manifest-' + selectedLang + '.webmanifest';
+      
+      const isAdSupported = window.__env__.AD_SUPPORTED === true;
+      const cacheBuster = new Date().getTime();
 
-      // Create favicon links dynamically
+      // Favicons dinamice
       const head = document.head;
-      const iconSizes = [
-        { size: '48x48', prefix: '48' },
-        { size: '72x72', prefix: '72' },
-        { size: '192x192', prefix: '192' },
-        { size: '512x512', prefix: '512' }
-      ];
-      iconSizes.forEach(({ size, prefix }) => {
+      const iconSizes = [48, 72, 192, 512];
+      iconSizes.forEach(size => {
         const link = document.createElement('link');
         link.rel = 'icon';
         link.type = 'image/png';
-        link.sizes = size;
+        link.sizes = `${size}x${size}`;
         link.href = isAdSupported
-          ? `/assets/mioBebe/icon-${size}.png?v=${cacheBuster}`
-          : `/assets/icons/pwaIcons/maskable_icon_x${prefix}.png?v=${cacheBuster}`;
+          ? `/assets/mioBebe/icon-${size}x${size}.png?v=${cacheBuster}`
+          : `/assets/icons/pwaIcons/maskable_icon_x${size}.png?v=${cacheBuster}`;
         head.appendChild(link);
       });
 
-      // Add shortcut icon
-      const shortcutLink = document.createElement('link');
-      shortcutLink.rel = 'shortcut icon';
-      shortcutLink.href = isAdSupported 
-        ? '/assets/mioBebe/icon-48x48.png?v=' + cacheBuster
-        : '/assets/icons/pwaIcons/maskable_icon_x48.png?v=' + cacheBuster;
-      head.appendChild(shortcutLink);
-      
-      // Update Apple Touch Icons
-      const appleTouchIcons = [
-        { id: 'apple-180', size: 180 },
-        { id: 'apple-167', size: 167 },
-        { id: 'apple-152', size: 152 },
-        { id: 'apple-120', size: 120 }
-      ];
-      appleTouchIcons.forEach(({ id, size }) => {
-        const elem = document.getElementById(id);
-        if (elem) {
-          if (isAdSupported) {
-            elem.href = `/assets/mioBebe/icon-${size}x${size}.png?v=${cacheBuster}`;
-          } else {
-            elem.href = `/assets/icons/pwaIcons/maskable_icon_x${size}.png?v=${cacheBuster}`;
-          }
-        }
-      });
-      
-      // Update Apple Splash Screens
-      const appleSplashes = [
-        { id: 'apple-splash-2048', size: '2048x2732' },
-        { id: 'apple-splash-1668', size: '1668x2224' },
-        { id: 'apple-splash-1536', size: '1536x2048' },
-        { id: 'apple-splash-1125', size: '1125x2436' }
-      ];
-      appleSplashes.forEach(({ id, size }) => {
-        const elem = document.getElementById(id);
-        if (elem) {
-          if (isAdSupported) {
-            elem.href = `/assets/mioBebe/splash/splash-${size}.png?v=${cacheBuster}`;
-          } else {
-            elem.removeAttribute('href');
-          }
-        }
-      });
-      
-      // Update Microsoft Tile Image
-      const msTileImage = document.getElementById('ms-tile-image');
-      if (msTileImage) {
-        if (isAdSupported) {
-          msTileImage.content = `/assets/mioBebe/icon-192x192.png?v=${cacheBuster}`;
-        } else {
-          msTileImage.content = `/assets/icons/pwaIcons/maskable_icon_x192.png?v=${cacheBuster}`;
-        }
-      }
-      
-      // Update page title based on language and platform
+      // Titluri multilingve (Googlebot va vedea mereu varianta 'ro' acum)
       const titles = {
-        ro: {
-          ads: 'Mio Bebe - Monitorizare Dezvoltare Bebe',
-          premium: 'Bebelul Meu - Monitorizare Dezvoltare Bebe'
-        },
-        en: {
-          ads: 'Mio Bebe - Baby Development Monitoring',
-          premium: 'Bebelul Meu - Baby Development Monitoring'
-        },
-        it: {
-          ads: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino',
-          premium: 'Bebelul Meu - Monitoraggio dello Sviluppo del Bambino'
-        },
-        es: {
-          ads: 'Mio Bebe - Seguimiento del Desarrollo del Bebé',
-          premium: 'Bebelul Meu - Seguimiento del Desarrollo del Bebé'
-        },
-        pt: {
-          ads: 'Mio Bebe - Acompanhamento do Desenvolvimento do Bebê',
-          premium: 'Bebelul Meu - Acompanhamento do Desenvolvimento do Bebê'
-        },
-        pl: {
-          ads: 'Mio Bebe - Monitorowanie Rozwoju Dziecka',
-          premium: 'Bebelul Meu - Monitorowanie Rozwoju Dziecka'
-        },
-        de: {
-          ads: 'Mio Bebe - Überwachung der Kindesentwicklung',
-          premium: 'Bebelul Meu - Überwachung der Kindesentwicklung'
-        },
-        fr: {
-          ads: 'Mio Bebe - Suivi du Développement du Bébé',
-          premium: 'Bebelul Meu - Suivi du Développement du Bébé'
-        },
-        nl: {
-          ads: 'Mio Bebe - Monitoring van de Babyontwikkeling',
-          premium: 'Bebelul Meu - Monitoring van de Babyontwikkeling'
-        }
+        ro: 'Mio Bebe - Monitorizare Dezvoltare Bebe',
+        en: 'Mio Bebe - Baby Development Monitoring',
+        it: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino',
+        es: 'Mio Bebe - Seguimiento del Desarrollo del Bebé',
+        fr: 'Mio Bebe - Suivi du Développement du Bébé'
       };
-      const platform = isAdSupported ? 'ads' : 'premium';
+
       const titleElement = document.getElementById('page-title');
-      const selectedTitle = titles[selectedLang]?.[platform] || titles['ro'][platform];
+      const selectedTitle = titles[selectedLang] || titles['ro'];
       if (titleElement) {
         titleElement.textContent = selectedTitle;
         document.title = selectedTitle;
       }
-      console.log('[Index Boot] Language detected:', selectedLang, 'Platform:', platform, 'Title:', selectedTitle);
+      
       document.documentElement.lang = selectedLang;
+      console.log('[AdSense Prep] Bot detected:', isBot, '| Language set to:', selectedLang);
     })();
   </script>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Mio Bebe">
-  <link id="apple-180" rel="apple-touch-icon" sizes="180x180" href="">
-  <link id="apple-167" rel="apple-touch-icon" sizes="167x167" href="">
-  <link id="apple-152" rel="apple-touch-icon" sizes="152x152" href="">
-  <link id="apple-120" rel="apple-touch-icon" sizes="120x120" href="">
-  <link id="apple-splash-2048" rel="apple-touch-startup-image" href="" media="(device-width: 1024px) and (device-height: 1366px)">
-  <link id="apple-splash-1668" rel="apple-touch-startup-image" href="" media="(device-width: 834px) and (device-height: 1112px)">
-  <link id="apple-splash-1536" rel="apple-touch-startup-image" href="" media="(device-width: 768px) and (device-height: 1024px)">
-  <link id="apple-splash-1125" rel="apple-touch-startup-image" href="" media="(device-width: 375px) and (device-height: 812px)">
 
-  
-  <!-- Microsoft Tiles -->
+  <link id="apple-180" rel="apple-touch-icon" sizes="180x180" href="">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="msapplication-TileColor" content="#3b82f6">
   <meta id="ms-tile-image" name="msapplication-TileImage" content="">
   
-  <!-- Google AdSense - Required for site verification -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750823075008793"
      crossorigin="anonymous"></script>
 </head>
 <body>
-  <app-root></app-root>
-  <noscript>Please enable JavaScript to use this application.</noscript>
-  <!-- Google Identity Services: provides google.accounts used by GoogleDriveService -->
+  <app-root>
+    <div style="padding: 20px; text-align: center; font-family: sans-serif;">
+      <h1>Mio Bebe - Aplicație Monitorizare Bebeluș</h1>
+      <p>Monitorizează alăptarea, somnul, scutecele și creșterea copilului tău. Date sigure, accesibile offline.</p>
+    </div>
+  </app-root>
+  
+  <noscript>Te rugăm să activezi JavaScript pentru a utiliza aplicația Mio Bebe.</noscript>
+  
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>
