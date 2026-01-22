@@ -2,13 +2,33 @@
 
 @import 'tailwindcss';
 
+/* Rezervă spațiu pentru logo ca să nu mai sară pagina */
+.logo-img {
+  width: 48px;
+  height: 48px;
+  aspect-ratio: 1 / 1;
+  display: block;
+}
+
+/* Asigură-te că body-ul are o structură stabilă */
+body {
+  min-height: 100vh;
+  text-rendering: optimizeSpeed;
+}
+
+html, body {
+  touch-action: manipulation;
+}
+input, select, textarea {
+  font-size: 16px !important;
+}
 html { 
   height: 100%;
   margin: 0;
   padding: 0;
   /* Suport pentru safe area Android și iOS */
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  /* Oprește comportamentul de bounce pe iOS */
+  /* Oprește comportamentul de bounce pe iOS */ 
   overscroll-behavior: none;
   -webkit-overflow-scrolling: touch;
   position: fixed;
