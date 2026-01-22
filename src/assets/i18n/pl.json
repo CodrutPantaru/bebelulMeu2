@@ -1801,16 +1801,31 @@
     "rightInfo": "Prawo do informacji: Dostęp do danych w każdej chwili",
     "rightCorrection": "Prawo do poprawiania: Możesz edytować lub aktualizować dane",
     "rightDeletion": "Prawo do usunięcia: Możesz skasować dane w dowolnym momencie",
+    "rightPortability": "Prawo do przenoszenia danych:",
+    "rightPortabilityDesc": "Możesz pobrać swoje dane",
     "security": "5. Środki bezpieczeństwa",
     "httpsSecure": "HTTPS dla całej komunikacji",
     "oauth": "OAuth 2.0 dla logowania Google",
+    "tokens": "Tokeny Google są używane tylko na urządzeniu do synchronizacji; nie przechowujemy ich na naszych serwerach.",
+    "noTracking2": "Brak śledzenia/analityki dla danych osobowych dziecka.",
     "childrenData": "6. Ochrona danych dzieci",
     "childrenDataDesc": "Aplikacja jest przeznaczona dla dorosłych opiekunów. Dane wprowadzone przez Ciebie nie są udostępniane podmiotom zewnętrznym.",
     "contact": "7. Kontakt i reklamacje",
     "contactDescription": "Jeśli masz pytania dotyczące tej polityki:",
     "termsTitle": "Terminy i Warunki",
     "termsAcceptance": "Korzystając z tej aplikacji, zgadzasz się na zbieranie i używanie informacji zgodnie z tą polityką.",
-    "disclaimer": "Aplikacja dostarczana jest \"taka, jaka jest\". Nie odpowiadamy za decyzje medyczne podjęte na jej podstawie."
+    "disclaimer": "Aplikacja dostarczana jest \"taka, jaka jest\". Nie odpowiadamy za decyzje medyczne podjęte na jej podstawie.",
+    "cookiesTitle": "Pliki cookie",
+    "cookiesFunctionalTitle": "Funkcjonalne pliki cookie (język i preferencje)",
+    "cookiesFunctionalDesc": "Używamy pliku cookie \"user_country\" ustawianego przez Cloudflare Workers do wykrywania Twojego kraju i wyświetlania właściwego języka oraz lokalnego sklepu Amazon. Ten plik cookie nie identyfikuje Cię osobiście i służy wyłącznie do lokalizacji i preferencji. W localStorage zapisujemy także Twoją zgodę na pliki cookie oraz ustawienia lokalizacji.",
+    "cookiesAmazonTitle": "Śledzące pliki cookie Amazon (program afiliacyjny)",
+    "cookiesAmazonDesc": "Nasze linki afiliacyjne do Amazon mogą ustawiać tymczasowe pliki cookie (zwykle do 24 godzin) w celu atrybucji kwalifikujących się zakupów. Nie otrzymujemy Twoich danych osobowych od Amazon; jedynie zagregowane raporty o konwersjach/przychodach.",
+    "localizationTitle": "Lokalizacja poprzez Cloudflare (na podstawie adresu IP)",
+    "localizationDesc": "Kraj jest wykrywany na brzegu sieci przez Cloudflare (na podstawie adresu IP) i ustawiamy plik cookie \"user_country\". Nie przechowujemy Twojej tożsamości ani nie łączymy adresu IP z Twoim kontem; nie wykorzystujemy tego do profilowania ani reklam behawioralnych."
+  },
+  "terms": {
+    "amazonDisclosureTitle": "Oświadczenie o udziale w programie partnerskim Amazon",
+    "amazonDisclosureText": "Jako uczestnik programu Amazon Associates ten serwis zarabia na kwalifikujących się zakupach. Linki afiliacyjne mogą ustawiać tymczasowe pliki cookie (zwykle do 24 h) na potrzeby atrybucji. Nie otrzymujemy Twoich danych osobowych od Amazon."
   },
   "modal": {
     "close": "Zamknij"
@@ -2247,5 +2262,19 @@
     "primaryCta": "Potwierdź i start",
     "secondaryCta": "Zmień język",
     "disclaimer": "Używamy plików cookie funkcjonalnych do personalizacji. Linki mogą zawierać afiliację Amazon."
+  },
+  "welcomeModal": {
+    "accent": "Ustawienia lokalne i cookies",
+    "title": "Witamy!",
+    "lead": "Skonfigurowaliśmy aplikację dla {{country}}, aby pokazywać produkty i ceny z lokalnego sklepu Amazon.",
+    "detectedCountryLabel": "Wykryty kraj",
+    "disclosure": "Jako partner Amazon zarabiamy na kwalifikujących się zakupach. Używamy plików cookie do przypisywania konwersji i utrzymania bezpłatnej aplikacji.",
+    "bulletPersonalize": "Personalizujemy doświadczenie na podstawie wykrytej lokalizacji.",
+    "bulletConsent": "Zapisujemy zgodę na pliki cookie i ustawienia lokalizacji.",
+    "legalLinksLabel": "Polityki prawne",
+    "privacy": "Polityka prywatności",
+    "terms": "Regulamin",
+    "cta": "Potwierdź i kontynuuj",
+    "footnote": "Możesz przeglądać polityki w każdej chwili z menu aplikacji."
   }
 }

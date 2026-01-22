@@ -1320,7 +1320,9 @@
     "governingLawText2": "Any dispute will be resolved amicably or through competent courts in Romania.",
     "contactTitle": "Contact",
     "contactQuestion": "If you have questions about these terms:",
-    "contactEmail": "Email: bebelulmeu.ro@gmail.com"
+    "contactEmail": "Email: bebelulmeu.ro@gmail.com",
+    "amazonDisclosureTitle": "Amazon Affiliate Disclosure",
+    "amazonDisclosureText": "As an Amazon Associate, this site earns from qualifying purchases. Affiliate links may set temporary cookies (typically up to 24h) for attribution. We do not receive your personal data from Amazon."
   },
   "timeline": {
     "title": "Vaccination calendar",
@@ -1862,7 +1864,14 @@
     "contactDescription": "If you have questions about this policy:",
     "termsTitle": "Terms and Conditions",
     "termsAcceptance": "By using this app, you agree to this policy. We reserve the right to update it anytime.",
-    "disclaimer": "App provided \"as is\". Not responsible for medical decisions. Always consult a doctor."
+    "disclaimer": "App provided \"as is\". Not responsible for medical decisions. Always consult a doctor.",
+    "cookiesTitle": "Cookies",
+    "cookiesFunctionalTitle": "Functional cookies (language & preferences)",
+    "cookiesFunctionalDesc": "We use a \"user_country\" cookie set by Cloudflare Workers to detect your country and show the right language and local Amazon store. This cookie does not identify you personally and is used only for localization and preferences. We also store your consent for cookies and localization in localStorage.",
+    "cookiesAmazonTitle": "Amazon tracking cookies (affiliate)",
+    "cookiesAmazonDesc": "Our Amazon affiliate links may set cookies for up to 24 hours to attribute qualifying purchases. We do not receive your personal data from Amazon; only aggregated conversion/revenue reports.",
+    "localizationTitle": "Localization via Cloudflare (IP-based)",
+    "localizationDesc": "Country is detected at the edge by Cloudflare (based on IP) and we set the \"user_country\" cookie. We do not store your identity or associate the IP with your account, and we do not use this for profiling or behavioral advertising."
   },
   "modal": {
     "close": "Close"
@@ -2369,5 +2378,19 @@
     "primaryCta": "Confirm and Start",
     "secondaryCta": "Change language",
     "disclaimer": "We use functional cookies for personalization. Links may include Amazon affiliate."
+  },
+  "welcomeModal": {
+    "accent": "Locale & cookies",
+    "title": "Welcome!",
+    "lead": "We configured the app for {{country}} to show products and prices from your local Amazon store.",
+    "detectedCountryLabel": "Detected country",
+    "disclosure": "As an Amazon Associate, this site earns from qualifying purchases. We use cookies to attribute conversions and keep the app free.",
+    "bulletPersonalize": "We personalize your experience based on the detected location.",
+    "bulletConsent": "We store your cookie consent and localization preferences.",
+    "legalLinksLabel": "Legal policies",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "cta": "Confirm and Continue",
+    "footnote": "You can review these policies anytime from the app menu."
   }
 }

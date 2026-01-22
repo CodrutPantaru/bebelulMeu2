@@ -23,6 +23,7 @@ import { ToastContainerComponent } from './components/toast-container/toast-cont
 import { ModalLayoutComponent } from './components/shared/modal-layout/modal-layout.component';
 import { FreeTrialWelcomeComponent } from './components/free-trial-welcome/free-trial-welcome.component';
 import { ProGuestModalComponent } from './components/pro-guest-modal/pro-guest-modal.component';
+import { WelcomeModalComponent } from './components/welcome-modal/welcome-modal.component';
 import { Header } from './components/header/header';
 import { PageFooterComponent } from './components/page-footer/page-footer.component';
 import { Child } from './models/child.model';
@@ -45,7 +46,7 @@ import { EnvConfig } from './config/env.config';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent, ProGuestModalComponent, TranslateModule],
+  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent, ProGuestModalComponent, WelcomeModalComponent, TranslateModule],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })

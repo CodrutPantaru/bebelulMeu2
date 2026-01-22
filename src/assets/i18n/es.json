@@ -1319,7 +1319,9 @@
     "governingLawText2": "Cualquier disputa se resolverá de forma amistosa o en tribunales de Rumanía.",
     "contactTitle": "Contacto",
     "contactQuestion": "Si tienes preguntas sobre estos términos:",
-    "contactEmail": "Email: bebelulmeu.ro@gmail.com"
+    "contactEmail": "Email: bebelulmeu.ro@gmail.com",
+    "amazonDisclosureTitle": "Aviso de Afiliado de Amazon",
+    "amazonDisclosureText": "Como Afiliados de Amazon, este sitio gana con compras que califican. Los enlaces de afiliado pueden establecer cookies temporales (normalmente hasta 24 h) para la atribución. No recibimos tus datos personales de Amazon."
   },
   "timeline": {
     "title": "Calendario de vacunas",
@@ -1806,16 +1808,27 @@
     "rightCorrectionDesc": "Cambia datos",
     "rightDeletion": "Borrar:",
     "rightDeletionDesc": "Borra cuando quieras",
+    "rightPortability": "Portabilidad:",
+    "rightPortabilityDesc": "Puedes descargar tus datos",
     "security": "5. Seguridad",
     "httpsSecure": "HTTPS siempre",
     "oauth": "OAuth 2.0 para Google",
+    "tokens": "Los tokens de Google se usan solo en el dispositivo para sincronización; no los guardamos en nuestros servidores.",
+    "noTracking2": "Sin tracking/analytics sobre datos personales del niño.",
     "childrenData": "6. Datos infantiles",
     "childrenDataDesc": "Para adultos que cuidan bebés. Sin datos directos de niños.",
     "contact": "7. Contacto",
     "contactDescription": "Preguntas:",
     "termsTitle": "Términos",
     "termsAcceptance": "Al usar la app, aceptas esto.",
-    "disclaimer": "App \"tal cual\". Consulta a un médico."
+    "disclaimer": "App \"tal cual\". Consulta a un médico.",
+    "cookiesTitle": "Cookies",
+    "cookiesFunctionalTitle": "Cookies funcionales (idioma y preferencias)",
+    "cookiesFunctionalDesc": "Usamos una cookie \"user_country\" establecida por Cloudflare Workers para detectar tu país y mostrar el idioma correcto y la tienda local de Amazon. Esta cookie no te identifica personalmente y se usa solo para localización y preferencias. También guardamos en localStorage tu consentimiento para cookies y los ajustes de localización.",
+    "cookiesAmazonTitle": "Cookies de seguimiento de Amazon (afiliados)",
+    "cookiesAmazonDesc": "Nuestros enlaces de afiliado de Amazon pueden establecer cookies de hasta 24 horas para atribuir compras elegibles. No recibimos datos personales de Amazon; solo informes agregados de conversiones/ingresos.",
+    "localizationTitle": "Localización vía Cloudflare (basada en IP)",
+    "localizationDesc": "El país se detecta en el edge por Cloudflare (basado en IP) y establecemos la cookie \"user_country\". No almacenamos tu identidad ni asociamos la IP con tu cuenta; no usamos esto para perfiles ni publicidad comportamental."
   },
   "modal": {
     "close": "Cerrar"
@@ -2322,5 +2335,19 @@
     "primaryCta": "Confirmar y empezar",
     "secondaryCta": "Cambiar idioma",
     "disclaimer": "Usamos cookies funcionales para personalizacion. Los enlaces pueden incluir afiliacion de Amazon."
+  },
+  "welcomeModal": {
+    "accent": "Ajustes locales y cookies",
+    "title": "¡Bienvenido!",
+    "lead": "Configuramos la app para {{country}} para mostrar precios de la tienda local de Amazon.",
+    "detectedCountryLabel": "País detectado",
+    "disclosure": "Como Afiliados de Amazon, este sitio gana con compras elegibles. Usamos cookies para atribuir conversiones y mantener la app gratis.",
+    "bulletPersonalize": "Personalizamos la experiencia según la ubicación detectada.",
+    "bulletConsent": "Guardamos tu consentimiento de cookies y ajustes de localización.",
+    "legalLinksLabel": "Políticas legales",
+    "privacy": "Política de privacidad",
+    "terms": "Términos de servicio",
+    "cta": "Confirmar y continuar",
+    "footnote": "Puedes revisar las políticas en cualquier momento desde el menú."
   }
 }

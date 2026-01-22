@@ -1319,7 +1319,9 @@
     "governingLawText2": "Eventuele geschillen worden in der minne geschikt of via de bevoegde rechtbanken in Roemenië.",
     "contactTitle": "Contact",
     "contactQuestion": "Vragen over deze voorwaarden:",
-    "contactEmail": "E-mail: bebelulmeu.ro@gmail.com"
+    "contactEmail": "E-mail: bebelulmeu.ro@gmail.com",
+    "amazonDisclosureTitle": "Amazon‑affiliateverklaring",
+    "amazonDisclosureText": "Als Amazon‑partner verdient deze site aan in aanmerking komende aankopen. Affiliatelinks kunnen tijdelijke cookies plaatsen (meestal tot 24 u) voor attributie. We ontvangen geen persoonlijke gegevens van Amazon."
   },
   "timeline": {
     "title": "Vaccinatiekalender",
@@ -1803,16 +1805,27 @@
     "rightInfo": "Recht op informatie: Toegang tot je gegevens op elk moment",
     "rightCorrection": "Recht op rectificatie: Gegevens wijzigen of bijwerken",
     "rightDeletion": "Recht op verwijdering: Gegevens op elk moment wissen",
+    "rightPortability": "Recht op overdraagbaarheid:",
+    "rightPortabilityDesc": "Je kunt je gegevens downloaden",
     "security": "5. Beveiliging",
+    "httpsSecure": "HTTPS voor alle communicatie",
     "oauth": "OAuth 2.0 voor Google inloggen",
     "tokens": "Google tokens blijven op het apparaat; we bewaren ze niet op onze servers.",
+    "noTracking2": "Geen tracking/analytics op persoonlijke kindgegevens.",
     "childrenData": "6. Gegevens van kinderen",
     "childrenDataDesc": "De app is bedoeld voor volwassenen. We verzamelen nooit direct gegevens van kinderen.",
     "contact": "7. Contact",
     "contactDescription": "Bij vragen over dit beleid:",
     "termsTitle": "Voorwaarden",
     "termsAcceptance": "Door de app te gebruiken ga je akkoord met dit beleid.",
-    "disclaimer": "App wordt geleverd 'as is'. Raadpleeg altijd een arts voor medisch advies."
+    "disclaimer": "App wordt geleverd 'as is'. Raadpleeg altijd een arts voor medisch advies.",
+    "cookiesTitle": "Cookies",
+    "cookiesFunctionalTitle": "Functionele cookies (taal en voorkeuren)",
+    "cookiesFunctionalDesc": "We gebruiken een cookie \"user_country\" ingesteld door Cloudflare Workers om je land te detecteren en de juiste taal en lokale Amazon‑winkel te tonen. Deze cookie identificeert je niet persoonlijk en wordt alleen gebruikt voor lokalisatie en voorkeuren. We slaan ook je toestemming voor cookies en lokalisatie op in localStorage.",
+    "cookiesAmazonTitle": "Amazon trackingcookies (affiliate)",
+    "cookiesAmazonDesc": "Onze Amazon‑affiliatelinks kunnen cookies tot 24 uur zetten om in aanmerking komende aankopen toe te wijzen. We ontvangen geen persoonlijke gegevens van Amazon; alleen geaggregeerde rapporten over conversies/omzet.",
+    "localizationTitle": "Lokalisatie via Cloudflare (IP‑gebaseerd)",
+    "localizationDesc": "Het land wordt aan de edge door Cloudflare gedetecteerd (op basis van IP) en we zetten de cookie \"user_country\". We slaan je identiteit niet op en koppelen het IP niet aan je account; geen profilering of gedragsreclame."
   },
   "modal": {
     "close": "Sluiten"
@@ -2318,5 +2331,19 @@
     "primaryCta": "Bevestigen en starten",
     "secondaryCta": "Taal wijzigen",
     "disclaimer": "We gebruiken functionele cookies voor personalisatie. Links kunnen Amazon-affiliate bevatten."
+  },
+  "welcomeModal": {
+    "accent": "Locale & cookies",
+    "title": "Welkom!",
+    "lead": "We hebben de app ingesteld voor {{country}} om producten en prijzen uit de lokale Amazon-winkel te tonen.",
+    "detectedCountryLabel": "Gedetecteerd land",
+    "disclosure": "Als Amazon-partner verdienen we aan in aanmerking komende aankopen. We gebruiken cookies om conversies toe te wijzen en de app gratis te houden.",
+    "bulletPersonalize": "We personaliseren de ervaring op basis van de gedetecteerde locatie.",
+    "bulletConsent": "We slaan je cookie-toestemming en lokaliseringsvoorkeuren op.",
+    "legalLinksLabel": "Juridische beleidsdocumenten",
+    "privacy": "Privacybeleid",
+    "terms": "Servicevoorwaarden",
+    "cta": "Bevestigen en doorgaan",
+    "footnote": "Je kunt de beleidsdocumenten altijd bekijken via het menu."
   }
 }

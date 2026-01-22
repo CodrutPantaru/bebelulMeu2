@@ -1,0 +1,39 @@
+@if (isOpen()) {
+  <div class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
+    <div class="welcome-card">
+      <div class="accent-pill">{{ 'welcomeModal.accent' | translate }}</div>
+
+      <h2 id="welcome-modal-title" class="headline">
+        {{ 'welcomeModal.title' | translate:{ country: detectedCountryName() } }}
+      </h2>
+      <p class="lead">
+        {{ 'welcomeModal.lead' | translate:{ country: detectedCountryName() } }}
+      </p>
+
+      <div class="country-chip" [attr.aria-label]="'welcomeModal.detectedCountryLabel' | translate">
+        <span class="chip-icon">📍</span>
+        <span class="chip-code">{{ detectedCountryCode() }}</span>
+        <span class="chip-name">{{ detectedCountryName() }}</span>
+      </div>
+
+      <div class="panel">
+        <p class="disclosure">
+          {{ 'welcomeModal.disclosure' | translate }}
+        </p>
+      </div>
+
+      <ul class="bullet-list">
+        <li>{{ 'welcomeModal.bulletPersonalize' | translate }}</li>
+        <li>{{ 'welcomeModal.bulletConsent' | translate }}</li>
+      </ul>
+
+      <div class="links" [attr.aria-label]="'welcomeModal.legalLinksLabel' | translate">
+        <a routerLink="/privacy" target="_blank">{{ 'welcomeModal.privacy' | translate }}</a>
+        <a routerLink="/terms" target="_blank">{{ 'welcomeModal.terms' | translate }}</a>
+      </div>
+
+      <button type="button" class="cta" (click)="acceptAll()">{{ 'welcomeModal.cta' | translate }}</button>
+      <p class="footnote">{{ 'welcomeModal.footnote' | translate }}</p>
+    </div>
+  </div>
+}

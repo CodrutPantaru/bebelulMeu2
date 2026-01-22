@@ -17,7 +17,7 @@
 }
 
 <div class="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50/30 pb-20 font-sans">
-  <div class="max-w-3xl mx-auto px-6 py-2 space-y-6">
+  <article class="max-w-3xl mx-auto px-6 py-2 space-y-6">
 
     <!-- Last Updated -->
     <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
@@ -26,15 +26,21 @@
     </div>
 
     <!-- 1. Acceptare Termeni -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.acceptTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed">
         {{ 'terms.acceptText' | translate }}
       </p>
-    </div>
+    </section>
+
+    <!-- Amazon Affiliate Disclosure -->
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.amazonDisclosureTitle' | translate }}</h2>
+      <p class="text-slate-700 leading-relaxed">{{ 'terms.amazonDisclosureText' | translate }}</p>
+    </section>
 
     <!-- 2. Servicii Oferite -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.servicesTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed mb-4">
         {{ 'terms.servicesIntro' | translate }}
@@ -61,10 +67,10 @@
           <span>{{ 'terms.servicesDriveSync' | translate }}</span>
         </li>
       </ul>
-    </div>
+    </section>
 
     <!-- 3. Cont Utilizator -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.accountTitle' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
@@ -84,10 +90,10 @@
           <span>{{ 'terms.accountAge' | translate }}</span>
         </li>
       </ul>
-    </div>
+    </section>
 
     <!-- 4. Utilizare Acceptabilă -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.acceptableUseTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed mb-4">{{ 'terms.acceptableUseIntro' | translate }}</p>
       <ul class="space-y-2 text-slate-700">
@@ -112,10 +118,10 @@
           <span>{{ 'terms.acceptableUseHarassment' | translate }}</span>
         </li>
       </ul>
-    </div>
+    </section>
 
     <!-- 5. Proprietatea Intelectuală -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.ipTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed mb-4">
         {{ 'terms.ipContent' | translate }}
@@ -123,10 +129,10 @@
       <p class="text-slate-700 leading-relaxed">
         {{ 'terms.ipDataOwnership' | translate }}
       </p>
-    </div>
+    </section>
 
     <!-- 6. Limitări de Responsabilitate -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.liabilityTitle' | translate }}</h2>
       <div class="space-y-4 text-slate-700">
         <p>
@@ -145,10 +151,10 @@
           <li>• {{ 'terms.notResponsibleMedical' | translate }}</li>
         </ul>
       </div>
-    </div>
+    </section>
 
     <!-- 7. Plăți și Abonamente -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.paymentsTitle' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
@@ -168,10 +174,10 @@
           <span>{{ 'terms.paymentsEmail' | translate }}</span>
         </li>
       </ul>
-    </div>
+    </section>
 
     <!-- 8. Drepturi de Rescindare -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.terminationTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed mb-4">
         {{ 'terms.terminationIntro' | translate }}
@@ -182,18 +188,18 @@
         <li>• {{ 'terms.terminationAbuse' | translate }}</li>
         <li>• {{ 'terms.terminationNonPayment' | translate }}</li>
       </ul>
-    </div>
+    </section>
 
     <!-- 9. Modificări Termeni -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.changesTitle' | translate }}</h2>
       <p class="text-slate-700 leading-relaxed">
         {{ 'terms.changesText' | translate }}
       </p>
-    </div>
+    </section>
 
     <!-- 10. Legea Aplicabilă -->
-    <div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-6">
+    <section class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-6">
       <h2 class="text-2xl font-black text-amber-900 mb-4">{{ 'terms.governingLawTitle' | translate }}</h2>
       <p class="text-amber-900 leading-relaxed mb-4">
         {{ 'terms.governingLawText1' | translate }}
@@ -201,10 +207,10 @@
       <p class="text-amber-900 leading-relaxed">
         {{ 'terms.governingLawText2' | translate }}
       </p>
-    </div>
+    </section>
 
     <!-- Contact -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'terms.contactTitle' | translate }}</h2>
       <p class="text-slate-700 mb-4">
         {{ 'terms.contactQuestion' | translate }}
@@ -212,7 +218,7 @@
       <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
         <p class="text-sm text-slate-600">📧 {{ 'terms.contactEmail' | translate }}</p>
       </div>
-    </div>
+    </section>
 
-  </div>
+  </article>
 </div>

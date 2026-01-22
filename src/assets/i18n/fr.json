@@ -1296,7 +1296,9 @@
     "governingLawText2": "Différends : amiable ou tribunaux roumains.",
     "contactTitle": "Contact",
     "contactQuestion": "Des questions ?",
-    "contactEmail": "E-mail : bebelulmeu.ro@gmail.com"
+    "contactEmail": "E-mail : bebelulmeu.ro@gmail.com",
+    "amazonDisclosureTitle": "Mention d’affiliation Amazon",
+    "amazonDisclosureText": "En tant qu’affilié Amazon, ce site perçoit des revenus sur les achats éligibles. Les liens d’affiliation peuvent placer des cookies temporaires (généralement jusqu’à 24 h) pour l’attribution. Nous ne recevons pas vos données personnelles d’Amazon."
   },
   "timeline": {
     "title": "Vaccins",
@@ -1782,9 +1784,12 @@
     "rightCorrectionDesc": "Modifier ou MAJ",
     "rightDeletion": "Suppression :",
     "rightDeletionDesc": "Effacer quand vous voulez",
+    "rightPortability": "Portabilité :",
+    "rightPortabilityDesc": "Vous pouvez exporter/télécharger vos données",
     "security": "5. Sécurité",
     "httpsSecure": "HTTPS constant",
     "oauth": "OAuth 2.0 pour Google",
+    "tokens": "Les tokens Google sont utilisés uniquement sur l'appareil pour la synchronisation ; nous ne les stockons pas sur nos serveurs.",
     "noTracking2": "Pas de tracking sur les données enfant.",
     "childrenData": "6. Données enfants",
     "childrenDataDesc": "Pour parents/adultes. Aucune donnée collectée directement auprès de l'enfant.",
@@ -1792,7 +1797,14 @@
     "contactDescription": "Questions ?",
     "termsTitle": "Termes",
     "termsAcceptance": "Usage = acceptation.",
-    "disclaimer": "Fourni \"tel quel\". Consultez un médecin pour tout diagnostic."
+    "disclaimer": "Fourni \"tel quel\". Consultez un médecin pour tout diagnostic.",
+    "cookiesTitle": "Cookies",
+    "cookiesFunctionalTitle": "Cookies fonctionnels (langue et préférences)",
+    "cookiesFunctionalDesc": "Nous utilisons un cookie \"user_country\" défini par Cloudflare Workers pour détecter votre pays et afficher la bonne langue et la boutique Amazon locale. Ce cookie ne vous identifie pas personnellement et sert uniquement à la localisation et aux préférences. Nous enregistrons aussi dans le localStorage votre consentement aux cookies et aux réglages de localisation.",
+    "cookiesAmazonTitle": "Cookies de suivi Amazon (affiliation)",
+    "cookiesAmazonDesc": "Nos liens d’affiliation Amazon peuvent définir des cookies jusqu’à 24 h afin d’attribuer les achats éligibles. Nous ne recevons pas vos données personnelles d’Amazon ; uniquement des rapports agrégés sur conversions/recettes.",
+    "localizationTitle": "Localisation via Cloudflare (basée sur l’IP)",
+    "localizationDesc": "Le pays est détecté à l’edge par Cloudflare (sur la base de l’IP) et nous définissons le cookie \"user_country\". Nous ne stockons pas votre identité ni n’associons l’IP à votre compte ; aucune utilisation pour profilage ou publicité comportementale."
   },
   "modal": {
     "close": "Fermer"
@@ -2299,5 +2311,19 @@
     "primaryCta": "Confirmer et demarrer",
     "secondaryCta": "Changer la langue",
     "disclaimer": "Nous utilisons des cookies fonctionnels pour la personnalisation. Les liens peuvent inclure de l'affiliation Amazon."
+  },
+  "welcomeModal": {
+    "accent": "Réglages locaux & cookies",
+    "title": "Bienvenue !",
+    "lead": "Nous avons configuré l’app pour {{country}} afin d’afficher les prix de la boutique Amazon locale.",
+    "detectedCountryLabel": "Pays détecté",
+    "disclosure": "En tant qu’affilié Amazon, ce site gagne sur les achats éligibles. Nous utilisons des cookies pour attribuer les conversions et garder l’app gratuite.",
+    "bulletPersonalize": "Nous personnalisons l’expérience selon la localisation détectée.",
+    "bulletConsent": "Nous enregistrons votre consentement cookies et vos préférences de localisation.",
+    "legalLinksLabel": "Politiques légales",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d’utilisation",
+    "cta": "Confirmer et continuer",
+    "footnote": "Vous pouvez consulter les politiques à tout moment depuis le menu."
   }
 }

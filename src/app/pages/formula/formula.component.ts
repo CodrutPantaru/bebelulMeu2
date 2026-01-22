@@ -8,7 +8,6 @@ import { FeedingService } from '../../services/feeding.service';
 import { ModalService } from '../../services/modal.service';
 import { StorageService } from '../../services/storage.service';
 import { PlatformConfigService } from '../../services/platform-config.service';
-import { AffiliateService } from '../../services/affiliate.service';
 import { Child } from '../../models/child.model';
 import { FormulaStock } from '../../models/formula.model';
 import { Header } from '../../components/header/header';
@@ -16,6 +15,7 @@ import { Header } from '../../components/header/header';
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { buildAffiliateLink } from '../../config/affiliate.config';
 import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
+import { AffiliateService } from '../../services/affiliate.service';
 
 @Component({
   selector: 'app-formula',

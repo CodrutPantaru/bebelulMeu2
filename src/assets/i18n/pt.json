@@ -1319,7 +1319,10 @@
     "governingLawText2": "Qualquer disputa será resolvida por meios amigáveis ou pelos tribunais competentes da Roménia.",
     "contactTitle": "Contacto",
     "contactQuestion": "Se tiver dúvidas sobre estes termos:",
-    "contactEmail": "Email: bebelulmeu.ro@gmail.com"
+    "contactEmail": "Email: bebelulmeu.ro@gmail.com",
+     "amazonDisclosureTitle": "Aviso de Afiliado da Amazon",
+    "amazonDisclosureText": "Como participante do Amazon Associates, este site ganha com compras qualificadas. Os links de afiliado podem definir cookies temporários (geralmente até 24 h) para atribuição. Não recebemos seus dados pessoais da Amazon."
+ 
   },
   "timeline": {
     "title": "Calendário de vacinação",
@@ -1801,17 +1804,32 @@
     "userRights": "4. Os seus direitos",
     "rightInfo": "Direito à informação: Aceder aos seus dados a qualquer momento",
     "rightCorrection": "Direito de retificação: Alterar ou atualizar dados",
-    "rightDeletion": "Direito à exclusão: Apagar dados quando desejar",
-    "security": "5. Medidas de segurança",
-    "httpsSecure": "HTTPS para todas as comunicações",
-    "oauth": "OAuth 2.0 para autenticação Google",
-    "childrenData": "6. Proteção de dados de crianças",
-    "childrenDataDesc": "A aplicação destina-se a adultos. Não recolhemos dados diretamente de crianças. Os seus dados ficam no dispositivo ou no seu Drive privado.",
-    "contact": "7. Contacto",
-    "contactDescription": "Se tiver dúvidas sobre esta política:",
-    "termsTitle": "Termos e Condições",
-    "termsAcceptance": "Ao usar esta aplicação, concorda com esta política. Reservamos o direito de atualizar a qualquer momento.",
-    "disclaimer": "Aplicação fornecida \"tal como está\". Não somos responsáveis por decisões médicas. Consulte sempre um médico."
+    "rightInfoDesc": "Acesse seus dados a qualquer momento",
+    "rightCorrectionDesc": "Edite ou atualize dados",
+    "rightDeletion": "Direito de exclusão:",
+    "rightDeletionDesc": "Apague dados quando quiser",
+    "rightPortability": "Direito à portabilidade:",
+    "rightPortabilityDesc": "Você pode baixar seus dados",
+    "security": "5. Segurança",
+    "httpsSecure": "HTTPS em todas as comunicações",
+    "oauth": "OAuth 2.0 para login Google",
+    "tokens": "Os tokens do Google são usados apenas no dispositivo para sincronização; não os armazenamos em nossos servidores.",
+    "noTracking2": "Sem rastreamento/analytics sobre dados pessoais da criança.",
+    "childrenData": "6. Dados de crianças",
+    "childrenDataDesc": "Aplicativo para adultos. Não coletamos dados diretamente de crianças; os dados inseridos ficam no dispositivo ou no seu Drive privado.",
+    "contact": "7. Contato",
+    "contactDescription": "Dúvidas sobre esta política:",
+    "termsTitle": "Termos",
+    "termsAcceptance": "Ao usar o app, você concorda com esta política.",
+    "disclaimer": "Aplicativo fornecido \"como está\". Consulte um médico para decisões de saúde.",
+    "cookiesTitle": "Cookies",
+    "cookiesFunctionalTitle": "Cookies funcionais (idioma e preferências)",
+    "cookiesFunctionalDesc": "Usamos o cookie \"user_country\" definido pelo Cloudflare Workers para detectar seu país e mostrar o idioma correto e a loja local da Amazon. Esse cookie não o identifica pessoalmente e é usado apenas para localização e preferências. Também salvamos no localStorage seu consentimento de cookies e as configurações de localização.",
+    "cookiesAmazonTitle": "Cookies de rastreamento da Amazon (afiliados)",
+    "cookiesAmazonDesc": "Nossos links de afiliado da Amazon podem definir cookies temporários (normalmente até 24 horas) para atribuir compras qualificadas. Não recebemos seus dados pessoais da Amazon; apenas relatórios agregados de conversões/receitas.",
+    "localizationTitle": "Localização via Cloudflare (com base em IP)",
+    "localizationDesc": "O país é detectado na borda pela Cloudflare (com base no IP) e definimos o cookie \"user_country\". Não armazenamos sua identidade nem associamos o IP à sua conta; não usamos isso para perfis nem publicidade comportamental."
+  
   },
   "modal": {
     "close": "Fechar"
@@ -2317,5 +2335,19 @@
     "primaryCta": "Confirmar e começar",
     "secondaryCta": "Mudar idioma",
     "disclaimer": "Usamos cookies funcionais para personalização. Links podem incluir afiliação da Amazon."
+  },
+  "welcomeModal": {
+    "accent": "Configurações locais e cookies",
+    "title": "Bem-vindo!",
+    "lead": "Configuramos o app para {{country}} para mostrar produtos e preços da loja Amazon local.",
+    "detectedCountryLabel": "País detectado",
+    "disclosure": "Como afiliados da Amazon, este site ganha com compras qualificadas. Usamos cookies para atribuir conversões e manter o app gratuito.",
+    "bulletPersonalize": "Personalizamos a experiência com base na localização detectada.",
+    "bulletConsent": "Salvamos seu consentimento de cookies e preferências de localização.",
+    "legalLinksLabel": "Políticas legais",
+    "privacy": "Política de privacidade",
+    "terms": "Termos de serviço",
+    "cta": "Confirmar e continuar",
+    "footnote": "Você pode revisar as políticas a qualquer momento no menu do app."
   }
 }

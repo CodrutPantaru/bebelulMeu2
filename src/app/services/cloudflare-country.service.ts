@@ -137,7 +137,7 @@ export class CloudflareCountryService {
       // Italian
       'IT': 'it',
       // Spanish
-      'ES': 'es', 'MX': 'es', 'AR': 'es', 'BR': 'es',
+      'ES': 'es', 'MX': 'es', 'AR': 'es', 'BR': 'pt',
       // German
       'DE': 'de', 'AT': 'de', 'CH': 'de',
       // Dutch
@@ -147,14 +147,14 @@ export class CloudflareCountryService {
       // Portuguese
       'PT': 'pt',
       // Other European (default to their language if available)
-      'BG': 'ro', // Bulgarian - fallback to RO
-      'HR': 'ro', // Croatian - fallback to RO
-      'HU': 'ro', // Hungarian - fallback to RO
-      'LT': 'ro', // Lithuanian - fallback to RO
-      'LV': 'ro', // Latvian - fallback to RO
-      'EE': 'ro', // Estonian - fallback to RO
-      'CZ': 'ro', // Czech - fallback to RO
-      'SK': 'ro', // Slovak - fallback to RO
+      'BG': 'en', // Bulgarian - fallback to RO
+      'HR': 'en', // Croatian - fallback to RO
+      'HU': 'en', // Hungarian - fallback to RO
+      'LT': 'en', // Lithuanian - fallback to RO
+      'LV': 'en', // Latvian - fallback to RO
+      'EE': 'en', // Estonian - fallback to RO
+      'CZ': 'en', // Czech - fallback to RO
+      'SK': 'en', // Slovak - fallback to RO
       'DK': 'en', // Denmark - use English
       'SE': 'en', // Sweden - use English
       'NO': 'en', // Norway - use English
@@ -166,7 +166,7 @@ export class CloudflareCountryService {
       'KR': 'en'  // South Korea - use English
     };
 
-    return countryToLanguage[countryCode.toUpperCase()] || 'ro';
+    return countryToLanguage[countryCode.toUpperCase()] || 'en';
   }
   
   /**

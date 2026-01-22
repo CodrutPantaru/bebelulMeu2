@@ -1320,7 +1320,9 @@
     "governingLawText2": "Orice dispută va fi rezolvată prin mijloace amiabile sau prin instanțele competente din România.",
     "contactTitle": "Contact",
     "contactQuestion": "Dacă ai întrebări despre acești termeni:",
-    "contactEmail": "Email: bebelulmeu.ro@gmail.com"
+    "contactEmail": "Email: bebelulmeu.ro@gmail.com",
+    "amazonDisclosureTitle": "Clauză Afiliere Amazon",
+    "amazonDisclosureText": "În calitate de Afiliat Amazon, acest site câștigă din achiziții eligibile. Link-urile de afiliat pot seta cookie-uri temporare (de regulă până la 24h) pentru atribuirea vânzărilor. Nu primim date personale despre tine din partea Amazon."
   },
   "timeline": {
     "title": "Calendar vaccinări",
@@ -1869,7 +1871,14 @@
     "contactDescription": "Dacă ai întrebări despre această politică sau preocupări legate de confidențialitate:",
     "termsTitle": "Termeni și Condiții",
     "termsAcceptance": "Prin utilizarea acestei aplicații, ești de acord cu colectarea și utilizarea informațiilor conform acestei politici. Ne rezervăm dreptul de a actualiza această politică oricând. Vei fi notificat despre orice schimbări semnificative.",
-    "disclaimer": "Aplicația este furnizată \"ca atare\", fără garanții. Nu suntem responsabili pentru deciziile medicale bazate pe datele din aplicație. Consultă întotdeauna un medic pentru diagnostic și tratament."
+    "disclaimer": "Aplicația este furnizată \"ca atare\", fără garanții. Nu suntem responsabili pentru deciziile medicale bazate pe datele din aplicație. Consultă întotdeauna un medic pentru diagnostic și tratament.",
+    "cookiesTitle": "Cookie-uri",
+    "cookiesFunctionalTitle": "Cookie-uri funcționale (limbă și preferințe)",
+    "cookiesFunctionalDesc": "Folosim un cookie denumit \"user_country\" setat de Cloudflare Workers pentru a detecta țara ta și a afișa conținutul în limba corespunzătoare și produsele din magazinul Amazon local. Acest cookie nu te identifică personal și este utilizat exclusiv pentru localizare și preferințe. De asemenea, salvăm în localStorage consimțământul tău pentru cookie-uri și setările de localizare.",
+    "cookiesAmazonTitle": "Cookie-uri de tracking Amazon (afiliere)",
+    "cookiesAmazonDesc": "Link-urile noastre de afiliat Amazon pot seta cookie-uri cu o durată de până la 24 de ore pentru a atribui achizițiile eligibile. Nu primim date personale de la Amazon; primim doar rapoarte agregate despre conversii și venituri.",
+    "localizationTitle": "Localizare prin Cloudflare (bazată pe IP)",
+    "localizationDesc": "Țara este detectată la nivel de edge prin Cloudflare (pe baza IP-ului) și setăm cookie-ul \"user_country\". Nu stocăm identitatea ta și nu asociem IP-ul cu contul tău. Nu folosim aceste informații pentru profilare sau publicitate comportamentală."
   },
   "modal": {
     "close": "Închide"
@@ -2375,5 +2384,19 @@
     "primaryCta": "Confirma si Start",
     "secondaryCta": "Schimba limba",
     "disclaimer": "Folosim cookie-uri functionale pentru personalizare. Link-urile pot include afiliere Amazon."
+  },
+  "welcomeModal": {
+    "accent": "Setări locale & cookie-uri",
+    "title": "Bine ai venit!",
+    "lead": "Am configurat aplicația pentru {{country}} ca să vezi produse și prețuri din magazinul Amazon local.",
+    "detectedCountryLabel": "Țara detectată",
+    "disclosure": "În calitate de Afiliat Amazon, acest site câștigă din achiziții eligibile. Folosim cookie-uri pentru atribuirea conversiilor și pentru a menține aplicația gratuită.",
+    "bulletPersonalize": "Personalizăm experiența pe baza locației detectate.",
+    "bulletConsent": "Salvăm consimțământul pentru politica de cookie-uri și setările de localizare.",
+    "legalLinksLabel": "Politici legale",
+    "privacy": "Politica de confidențialitate",
+    "terms": "Termeni și condiții",
+    "cta": "Confirmă și continuă",
+    "footnote": "Poți revizui politicile oricând din meniul aplicației."
   }
 }

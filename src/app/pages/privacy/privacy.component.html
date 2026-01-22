@@ -17,7 +17,7 @@
 }
 
 <div class="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50/30 pb-20 font-sans">
-  <div class="max-w-3xl mx-auto px-6 py-2 space-y-6">
+  <article class="max-w-3xl mx-auto px-6 py-2 space-y-6">
 
     <!-- Last Updated -->
     <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
@@ -26,15 +26,15 @@
     </div>
 
     <!-- Introduction -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
-      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.introduction' | translate }}</h2>
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h1 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.introduction' | translate }}</h1>
       <p class="text-slate-700 leading-relaxed">
         {{ 'privacy.introText' | translate }}
       </p>
-    </div>
+    </section>
 
     <!-- Data Collection -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.dataCollection' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
@@ -46,10 +46,25 @@
           <span><strong>{{ 'privacy.notCollected' | translate }}</strong> {{ 'privacy.notCollectedDesc' | translate }}</span>
         </li>
       </ul>
-    </div>
+    </section>
+
+    <!-- Cookies -->
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.cookiesTitle' | translate }}</h2>
+      <div class="space-y-4 text-slate-700">
+        <div>
+          <p class="font-black text-slate-900 mb-2">🍪 {{ 'privacy.cookiesFunctionalTitle' | translate }}</p>
+          <p>{{ 'privacy.cookiesFunctionalDesc' | translate }}</p>
+        </div>
+        <div>
+          <p class="font-black text-slate-900 mb-2">🛍️ {{ 'privacy.cookiesAmazonTitle' | translate }}</p>
+          <p>{{ 'privacy.cookiesAmazonDesc' | translate }}</p>
+        </div>
+      </div>
+    </section>
 
     <!-- Data Storage -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.dataStorage' | translate }}</h2>
       <div class="space-y-4 text-slate-700">
         <div>
@@ -69,10 +84,16 @@
           <p>{{ 'privacy.weStoreDesc' | translate }}</p>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Localization via Cloudflare -->
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+      <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.localizationTitle' | translate }}</h2>
+      <p class="text-slate-700 leading-relaxed">{{ 'privacy.localizationDesc' | translate }}</p>
+    </section>
 
     <!-- Data Access -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.dataAccess' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
@@ -88,10 +109,10 @@
           <span>{{ 'privacy.noTracking' | translate }}</span>
         </li>
       </ul>
-    </div>
+    </section>
 
     <!-- User Rights -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.userRights' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
@@ -111,10 +132,10 @@
           <span><strong>{{ 'privacy.rightPortability' | translate }}</strong> {{ 'privacy.rightPortabilityDesc' | translate }}</span>
         </li>
       </ul>
-    </div>
+    </section>
 
     <!-- Security -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.security' | translate }}</h2>
       <ul class="space-y-3 text-slate-700">
         <li class="flex gap-3">
@@ -134,18 +155,18 @@
           <span>{{ 'privacy.noTracking2' | translate }}</span>
         </li>
       </ul>
-    </div>
+    </section>
 
     <!-- Children Data -->
-    <div class="bg-blue-50 rounded-2xl border-2 border-blue-300 p-6">
+    <section class="bg-blue-50 rounded-2xl border-2 border-blue-300 p-6">
       <h2 class="text-2xl font-black text-blue-900 mb-4">{{ 'privacy.childrenData' | translate }}</h2>
       <p class="text-blue-900 leading-relaxed">
         {{ 'privacy.childrenDataDesc' | translate }}
       </p>
-    </div>
+    </section>
 
     <!-- Contact -->
-    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
+    <section class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
       <h2 class="text-2xl font-black text-slate-800 mb-4">{{ 'privacy.contact' | translate }}</h2>
       <p class="text-slate-700 mb-4">
         {{ 'privacy.contactDescription' | translate }}
@@ -153,10 +174,10 @@
       <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
         <p class="text-sm text-slate-600">📧 Email: bebelulmeu.ro@gmail.com</p>
       </div>
-    </div>
+    </section>
 
     <!-- Legal -->
-    <div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-6">
+    <section class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-6">
       <h2 class="text-2xl font-black text-amber-900 mb-4">⚖️ {{ 'privacy.termsTitle' | translate }}</h2>
       <p class="text-amber-900 leading-relaxed mb-4">
         {{ 'privacy.termsAcceptance' | translate }}
@@ -164,7 +185,7 @@
       <p class="text-amber-900 leading-relaxed">
         {{ 'privacy.disclaimer' | translate }}
       </p>
-    </div>
+    </section>
 
-  </div>
+  </article>
 </div>

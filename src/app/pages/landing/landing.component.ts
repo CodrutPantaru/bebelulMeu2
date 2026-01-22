@@ -25,19 +25,18 @@ import { DemoDataService } from "../../services/demo-data.service";
 import { PushNotificationService } from "../../services/push-notification.service";
 import { TimerNotificationService } from "../../services/timer-notification.service";
 import { buildAffiliateLink } from "../../config/affiliate.config";
-import { AffiliateService } from "../../services/affiliate.service";
 import { filter, Subject, takeUntil } from "rxjs";
 import { SelectOnFocusDirective } from "../../directives/select-on-focus.directive";
-import { NumberInputDirective } from "../../directives/number-input.directive";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 import { I18nService } from "../../services/i18n.service";
 import { PlatformConfigService } from "../../services/platform-config.service";
 import { SeoService } from "../../services/seo.service";
-import { UsefulNumbersService } from "../../services/useful-numbers.service";
 import { Header } from "../../components/header/header";
-import { AdPlaceholderComponent } from "../../components/shared/ad-placeholder/ad-placeholder.component";
 import { ModalLayoutComponent } from "../../components/shared/modal-layout/modal-layout.component";
 import { ToolButtonComponent, ToolButtonConfig } from "../../components/shared/tool-button/tool-button.component";
+import { AdPlaceholderComponent } from "../../components/shared/ad-placeholder/ad-placeholder.component";
+import { AffiliateService } from "../../services/affiliate.service";
+import { UsefulNumbersService } from "../../services/useful-numbers.service";
 
 @Component({
   selector: 'app-landing',

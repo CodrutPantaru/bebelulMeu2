@@ -1319,7 +1319,9 @@
     "governingLawText2": "Streitigkeiten werden gütlich oder durch die zuständigen Gerichte in Rumänien beigelegt.",
     "contactTitle": "Kontakt",
     "contactQuestion": "Fragen zu diesen Bedingungen:",
-    "contactEmail": "E-Mail: bebelulmeu.ro@gmail.com"
+    "contactEmail": "E-Mail: bebelulmeu.ro@gmail.com",
+    "amazonDisclosureTitle": "Amazon‑Affiliate‑Hinweis",
+    "amazonDisclosureText": "Als Amazon‑Partner verdienen wir an qualifizierten Verkäufen. Affiliate‑Links können temporäre Cookies (typischerweise bis zu 24 h) zur Attribution setzen. Wir erhalten keine personenbezogenen Daten von Amazon."
   },
   "timeline": {
     "title": "Impfkalender",
@@ -1861,7 +1863,14 @@
     "contactDescription": "Bei Fragen zu dieser Richtlinie oder zum Datenschutz:",
     "termsTitle": "Allgemeine Geschäftsbedingungen",
     "termsAcceptance": "Durch Nutzung der App stimmen Sie dieser Richtlinie zu. Wir behalten uns Änderungen vor.",
-    "disclaimer": "Die App wird \"wie besehen\" bereitgestellt. Wir haften nicht für medizinische Entscheidungen. Konsultieren Sie immer einen Arzt."
+    "disclaimer": "Die App wird \"wie besehen\" bereitgestellt. Wir haften nicht für medizinische Entscheidungen. Konsultieren Sie immer einen Arzt.",
+    "cookiesTitle": "Cookies",
+    "cookiesFunctionalTitle": "Funktionale Cookies (Sprache & Präferenzen)",
+    "cookiesFunctionalDesc": "Wir verwenden ein von Cloudflare Workers gesetztes Cookie „user_country“, um Ihr Land zu erkennen und die richtige Sprache sowie den lokalen Amazon‑Shop anzuzeigen. Dieses Cookie identifiziert Sie nicht persönlich und dient ausschließlich der Lokalisierung und den Präferenzen. Außerdem speichern wir Ihre Einwilligung zu Cookies und Lokalisierung im localStorage.",
+    "cookiesAmazonTitle": "Amazon-Tracking-Cookies (Affiliate)",
+    "cookiesAmazonDesc": "Unsere Amazon‑Affiliate‑Links können Cookies bis zu 24 Stunden setzen, um qualifizierende Käufe zuzuordnen. Wir erhalten keine personenbezogenen Daten von Amazon; nur aggregierte Berichte zu Conversions/Umsätzen.",
+    "localizationTitle": "Lokalisierung über Cloudflare (IP-basiert)",
+    "localizationDesc": "Das Land wird am Edge durch Cloudflare anhand der IP erkannt und wir setzen das Cookie „user_country“. Wir speichern keine Identität und ordnen die IP nicht Ihrem Konto zu; keine Nutzung für Profiling oder verhaltensbasierte Werbung."
   },
   "modal": {
     "close": "Schließen"
@@ -2368,5 +2377,19 @@
     "primaryCta": "Bestatigen und starten",
     "secondaryCta": "Sprache andern",
     "disclaimer": "Wir verwenden funktionale Cookies zur Personalisierung. Links konnen Amazon-Affiliate enthalten."
+  },
+  "welcomeModal": {
+    "accent": "Locale & Cookies",
+    "title": "Willkommen!",
+    "lead": "Wir haben die App für {{country}} eingerichtet, um Produkte und Preise aus dem lokalen Amazon-Shop zu zeigen.",
+    "detectedCountryLabel": "Erkanntes Land",
+    "disclosure": "Als Amazon-Partner verdienen wir an qualifizierten Käufen. Wir nutzen Cookies, um Conversions zuzuordnen und die App kostenlos zu halten.",
+    "bulletPersonalize": "Wir personalisieren das Erlebnis basierend auf dem erkannten Standort.",
+    "bulletConsent": "Wir speichern dein Cookie-Einverständnis und die Lokalisierungseinstellungen.",
+    "legalLinksLabel": "Rechtliche Richtlinien",
+    "privacy": "Datenschutzrichtlinie",
+    "terms": "Nutzungsbedingungen",
+    "cta": "Bestätigen und fortfahren",
+    "footnote": "Du kannst die Richtlinien jederzeit im Menü einsehen."
   }
 }
