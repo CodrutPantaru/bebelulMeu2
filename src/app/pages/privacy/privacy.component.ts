@@ -15,7 +15,7 @@ export class PrivacyComponent {
   @Input() inModal: boolean = false;
 
   goBack(): void {
-    this.router.navigate(['/settings'], { replaceUrl: true });
+    this.router.navigate(['/'], { replaceUrl: true });
   }
 
   closeWindow(): void {

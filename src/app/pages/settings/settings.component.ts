@@ -7,13 +7,11 @@ import { AuthService } from '../../services/auth.service';
 import { StripeService } from '../../services/stripe.service';
 import { StorageService } from '../../services/storage.service';
 import { AppInfoService } from '../../services/app-info.service';
-import { MeasurementUnitsService } from '../../services/measurement-units.service';
 import { Header } from '../../components/header/header';
 
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
 import { APP_VERSION } from '../../version';
 import { ModalService } from '../../services/modal.service';
-import { AffiliateService } from '../../services/affiliate.service';
 import { PlatformConfigService } from '../../services/platform-config.service';
 
 @Component({
@@ -32,20 +30,10 @@ export class SettingsComponent {
   modal = inject(ModalService);
   private translate = inject(TranslateService);
   private document = inject(DOCUMENT);
-  private affiliate = inject(AffiliateService);
   private platformConfig = inject(PlatformConfigService);
-  private unitsService = inject(MeasurementUnitsService);
 
   isAdSupported = this.platformConfig.hasAds;
 
-  affiliateOptions = this.affiliate.getAffiliateOptions();
-  selectedAffiliateLocale = signal(this.affiliate.getAffiliateLocale());
-
-  // Unit Preferences
-  unitPreferences = signal(this.unitsService.getPreferences());
-  weightUnit = signal<'g' | 'lb'>(this.unitsService.getUnit('weight') as 'g' | 'lb');
-  heightUnit = signal<'cm' | 'in'>(this.unitsService.getUnit('height') as 'cm' | 'in');
-  headCircumferenceUnit = signal<'cm' | 'in'>(this.unitsService.getUnit('headCircumference') as 'cm' | 'in');
 
   user = this.auth.user;
   hasProAccess = this.auth.hasProAccess;
@@ -84,10 +72,6 @@ export class SettingsComponent {
     this.router.navigate(['/changelog']);
   }
 
-  onAffiliateLocaleChange(locale: string) {
-    this.selectedAffiliateLocale.set(locale);
-    this.affiliate.setAffiliateLocale(locale);
-  }
 
   openDeleteConfirm(): void {
     this.showDeleteConfirm.set(true);
@@ -131,25 +115,4 @@ export class SettingsComponent {
     }
   }
 
-  setWeightUnit(unit: 'g' | 'lb'): void {
-    this.unitsService.setUnit('weight', unit);
-    this.weightUnit.set(unit);
-  }
-
-  setHeightUnit(unit: 'cm' | 'in'): void {
-    this.unitsService.setUnit('height', unit);
-    this.heightUnit.set(unit);
-  }
-
-  setHeadCircumferenceUnit(unit: 'cm' | 'in'): void {
-    this.unitsService.setUnit('headCircumference', unit);
-    this.headCircumferenceUnit.set(unit);
-  }
-
-  resetUnitsToDefaults(): void {
-    this.unitsService.resetToDefaults();
-    this.weightUnit.set('g');
-    this.heightUnit.set('cm');
-    this.headCircumferenceUnit.set('cm');
-  }
 }

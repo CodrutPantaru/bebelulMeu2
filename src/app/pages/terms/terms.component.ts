@@ -15,7 +15,7 @@ export class TermsComponent {
   @Input() inModal: boolean = false;
 
   goBack(): void {
-    this.router.navigate(['/login'], { replaceUrl: true });
+    this.router.navigate(['/'], { replaceUrl: true });
   }
 
   closeWindow(): void {
@@ -36,6 +36,6 @@ export class TermsComponent {
         return;
       }
     } catch {}
-    this.router.navigate(['/login'], { replaceUrl: true });
+    this.router.navigate(['/'], { replaceUrl: true });
   }
 }

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { StorageService } from '../../services/storage.service';
+import { MeasurementUnitsService } from '../../services/measurement-units.service';
 import { Header } from '../../components/header/header';
 
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
@@ -21,11 +22,17 @@ export class ConfigComponent {
   private router = inject(Router);
   private storage = inject(StorageService);
   private document = inject(DOCUMENT);
+  private unitsService = inject(MeasurementUnitsService);
 
   // Notifications (centralized)
   breastfeedingNotificationInterval = signal(30);
   medicationNotificationMinutesBefore = signal(5);
   medicationNotificationsEnabled = signal(true);
+
+  // Measurement units
+  weightUnit = signal<'g' | 'lb'>(this.unitsService.getUnit('weight') as 'g' | 'lb');
+  heightUnit = signal<'cm' | 'in'>(this.unitsService.getUnit('height') as 'cm' | 'in');
+  headCircumferenceUnit = signal<'cm' | 'in'>(this.unitsService.getUnit('headCircumference') as 'cm' | 'in');
 
   // Breastfeeding flow preferences
   leftBreastFlowRate = signal(22); // ml/min for first 10 minutes
@@ -85,6 +92,11 @@ export class ConfigComponent {
       const v = parseInt(savedCustomVol, 10);
       if (!isNaN(v) && v > 0) this.customBreastfeedingVolume.set(v);
     }
+
+    // Load unit preferences
+    this.weightUnit.set(this.unitsService.getUnit('weight') as 'g' | 'lb');
+    this.heightUnit.set(this.unitsService.getUnit('height') as 'cm' | 'in');
+    this.headCircumferenceUnit.set(this.unitsService.getUnit('headCircumference') as 'cm' | 'in');
   }
 
   updateBreastfeedingNotificationInterval(minutes: number) {
@@ -128,6 +140,28 @@ export class ConfigComponent {
     const v = Math.max(10, Math.min(300, Math.round(vol || this.customBreastfeedingVolume())));
     this.customBreastfeedingVolume.set(v);
     localStorage.setItem('customBreastfeedingVolume', String(v));
+  }
+
+  setWeightUnit(unit: 'g' | 'lb'): void {
+    this.unitsService.setUnit('weight', unit);
+    this.weightUnit.set(unit);
+  }
+
+  setHeightUnit(unit: 'cm' | 'in'): void {
+    this.unitsService.setUnit('height', unit);
+    this.heightUnit.set(unit);
+  }
+
+  setHeadCircumferenceUnit(unit: 'cm' | 'in'): void {
+    this.unitsService.setUnit('headCircumference', unit);
+    this.headCircumferenceUnit.set(unit);
+  }
+
+  resetUnitsToDefaults(): void {
+    this.unitsService.resetToDefaults();
+    this.weightUnit.set('g');
+    this.heightUnit.set('cm');
+    this.headCircumferenceUnit.set('cm');
   }
 
   goBack(): void {

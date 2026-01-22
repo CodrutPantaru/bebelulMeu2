@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { Subscription, filter } from 'rxjs';
+import { PlatformConfigService } from '../../services/platform-config.service';
 
 type CountryCode =
   | 'RO'
@@ -28,6 +29,7 @@ export class WelcomeModalComponent implements OnInit, OnDestroy {
   private document = inject(DOCUMENT);
   private readonly localStorageKey = 'welcome_modal_consent_v1';
   private router = inject(Router);
+  private platformConfig = inject(PlatformConfigService);
   private routerSub: Subscription | null = null;
   private readonly disabledRoutes = new Set<string>(['/privacy', '/terms']);
 
@@ -51,6 +53,11 @@ export class WelcomeModalComponent implements OnInit, OnDestroy {
   detectedCountryCode = computed(() => this.detectedCountry().toUpperCase());
 
   ngOnInit(): void {
+    // Don't show welcome modal on premium platform (has free-trial-welcome instead)
+    if (this.platformConfig.isPremiumPlatform) {
+      return;
+    }
+
     this.detectCountryFromCookie();
 
     const currentUrl = this.normalizeUrl(this.router.url);
