@@ -34,14 +34,13 @@ import { SeoService } from "../../services/seo.service";
 import { Header } from "../../components/header/header";
 import { ModalLayoutComponent } from "../../components/shared/modal-layout/modal-layout.component";
 import { ToolButtonComponent, ToolButtonConfig } from "../../components/shared/tool-button/tool-button.component";
-import { AdPlaceholderComponent } from "../../components/shared/ad-placeholder/ad-placeholder.component";
 import { AffiliateService } from "../../services/affiliate.service";
 import { UsefulNumbersService } from "../../services/useful-numbers.service";
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, ToolButtonComponent, AdPlaceholderComponent, SelectOnFocusDirective, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, ToolButtonComponent, SelectOnFocusDirective, TranslatePipe],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css'],
   animations: []

@@ -166,7 +166,7 @@ export class CloudflareCountryService {
       'KR': 'en'  // South Korea - use English
     };
 
-    return countryToLanguage[countryCode.toUpperCase()] || 'en';
+    return countryToLanguage[countryCode.toUpperCase()] || 'ro';
   }
   
   /**

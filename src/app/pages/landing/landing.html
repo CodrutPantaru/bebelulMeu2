@@ -872,7 +872,7 @@
     </section>
 
     <!-- Ad Placeholder - only on ad-supported platform -->
-    <section *ngIf="platformConfig.hasAds" class="mt-4 mb-6 md:mt-6 md:mb-14 block relative z-0 h-[100px]" class="ad-container">
+    <!-- <section *ngIf="platformConfig.hasAds" class="mt-4 mb-6 md:mt-6 md:mb-14 block relative z-0 h-[100px]" class="ad-container">
       <app-ad-placeholder 
         label="Sponsored"
         adSlot="YOUR_AD_SLOT_ID_HERE"
@@ -883,7 +883,7 @@
         height="100"
         [isDark]="isDarkMode">
       </app-ad-placeholder>
-    </section>
+    </section> -->
 
     <!-- Drawer Actions (Below Quick Actions) -->
     <section *ngIf="selectedChild()" class="mb-12 relative z-10">
@@ -931,6 +931,93 @@
         <p class="text-slate-700 dark:text-slate-400 font-medium mb-6">{{ 'landing.addFirstChild' | translate }}</p>
         <button (click)="modal.openAddChild()" class="cta-primary">{{ 'landing.startNow' | translate }}</button>
       </div>
+      <ng-container *ngIf="platformConfig.isAdSupportedPlatform">
+      <section class="max-w-4xl mx-auto mt-12 px-6 py-10 bg-white/50 rounded-3xl border border-slate-200 shadow-sm">
+        <h2 class="text-3xl font-black text-slate-900 mb-6 text-center">
+          Monitorizează Dezvoltarea Bebeluşului tău cu Mio Bebe
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8 text-slate-700 leading-relaxed font-medium">
+          <div>
+            <h3 class="text-blue-600 font-bold mb-2">Monitorizare Completă Puericultură</h3>
+            <p>
+              Mio Bebe este o aplicație avansată de tip Baby Tracker concepută pentru a ajuta părinții să urmărească fiecare etapă importantă din viața nou-născutului. De la monitorizarea meselor (alăptare sau biberon) până la gestionarea inventarului de scutece și lapte praf, aplicația oferă o evidență clară și organizată.
+            </p>
+          </div>
+          
+          <div>
+            <h3 class="text-blue-600 font-bold mb-2">Grafice de Creștere și Sănătate</h3>
+            <p>
+              Introdu măsurătorile de greutate, înălțime și circumferința capului pentru a genera grafice de creștere profesionale. Aplicația include și un cabinet medical digital pentru a urmări administrarea tratamentelor și calendarul de vaccinare, asigurându-te că nu pierzi nicio programare importantă.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-blue-600 font-bold mb-2">Somn și Notificări Inteligente</h3>
+            <p>
+              Urmărește ciclurile de somn ale bebelușului pentru a stabili o rutină sănătoasă. Sistemul nostru de notificări automate te avertizează când este timpul pentru următoarea masă sau pentru administrarea vitaminelor zilnice (Vitamina D), oferindu-ți liniștea de care ai nevoie.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-blue-600 font-bold mb-2">Siguranța Datelor și Accesibilitate</h3>
+            <p>
+              Mio Bebe funcționează offline și îți permite să sincronizezi datele securizat prin Google Drive. Fiind un PWA (Progressive Web App), se instalează instant pe telefon fără a ocupa spațiu inutil, oferind o experiență rapidă și fluidă pentru ambii părinți.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-slate-200 text-center">
+          <p class="text-sm text-slate-500 mb-4">Ești în căutare de sfaturi utile?</p>
+          <a routerLink="/resources" class="inline-flex items-center gap-2 text-blue-600 font-bold hover:underline">
+            📖 Explorează Ghidurile Noastre de Puericultură și Diversificare
+          </a>
+        </div>
+      </section>
+
+      <section class="max-w-4xl mx-auto mt-12 px-6 py-10">
+        <h2 class="text-2xl font-black text-slate-900 mb-8 text-center">Întrebări Frecvente (FAQ)</h2>
+        
+        <div class="space-y-4">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:border-blue-300 transition-colors">
+            <h3 class="text-slate-900 font-bold mb-2">Este aplicația Mio Bebe gratuită?</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Da, funcțiile de bază pentru monitorizarea bebelușului, cum ar fi evidența scutecelor, a meselor și a somnului, sunt complet gratuite. Aplicația este susținută de reclame pentru a asigura mentenanța și dezvoltarea de noi funcționalități.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:border-blue-300 transition-colors">
+            <h3 class="text-slate-900 font-bold mb-2">Unde sunt salvate datele despre copilul meu?</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Siguranța datelor este prioritatea noastră. Mio Bebe stochează datele local pe dispozitivul tău (offline) și oferă opțiunea de a face backup securizat în propriul tău cont Google Drive, astfel încât doar tu să ai acces la ele.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:border-blue-300 transition-colors">
+            <h3 class="text-slate-900 font-bold mb-2">Cum instalez aplicația pe telefon?</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Fiind o aplicație progresivă (PWA), nu este necesar să o descarci din App Store sau Google Play. Pur și simplu accesează site-ul din browserul telefonului și apasă pe "Adaugă pe ecranul principal" (Add to Home Screen) pentru a o folosi ca pe o aplicație nativă.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:border-blue-300 transition-colors">
+            <h3 class="text-slate-900 font-bold mb-2">Aplicația oferă sfaturi medicale?</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Mio Bebe este un instrument de monitorizare și organizare. Informațiile afișate sunt cu scop informativ și nu înlocuiesc sfatul medicului pediatru. Recomandăm consultarea specialistului pentru orice decizie privind sănătatea copilului.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="mt-20 py-10 border-t border-slate-200 text-center text-slate-500 text-xs">
+        <div class="flex justify-center gap-6 mb-4">
+          <a routerLink="/privacy" class="hover:text-blue-600">Politică de Confidențialitate</a>
+          <a routerLink="/terms" class="hover:text-blue-600">Termeni și Condiții</a>
+        </div>
+        <p>© 2026 Mio Bebe. Toate drepturile rezervate. În calitate de afiliat Amazon, câștigăm din achiziții eligibile.</p>
+      </footer>
+        </ng-container>
+
     </div>
   </div>
 
