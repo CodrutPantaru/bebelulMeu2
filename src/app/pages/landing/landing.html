@@ -785,7 +785,7 @@
           </div>
           <div class="text-center">
             @if (isTrackingSleep(selectedChild()!.id)) {
-              <p class="text-xs font-bold text-orange-900 font-mono">⏱️ {{ getSleepDuration(selectedChild()!.id) }}</p>
+              <p class="text-xs font-bold text-orange-900 font-mono">⏱️ {{ currentTime() && getSleepDuration(selectedChild()!.id) }}</p>
             } @else if (lastSleep()) {
               @if (getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime, currentTime()) === 'now') {
                 <p class="text-xs font-bold text-yellow-900"></p>

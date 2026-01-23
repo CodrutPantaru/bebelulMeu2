@@ -10,7 +10,10 @@
         {{ title() }}
       </h2>
       <button (click)="onClose()"
-              [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 text-slate-300' : 'bg-white hover:bg-slate-200 text-slate-700'"
+              [disabled]="isCloseDisabled()"
+              [ngClass]="isDarkMode
+                ? 'bg-slate-700 hover:bg-slate-600 text-slate-300 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed'
+                : 'bg-white hover:bg-slate-200 text-slate-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed'"
               class="w-7 h-7 rounded-full flex items-center justify-center transition-all hover:rotate-90 duration-300 shadow-sm hover:shadow text-xs">
         ✕
       </button>

@@ -1957,7 +1957,7 @@
     "configureBreastflow": "Configurare debit",
     "currentBreast": "Sân folosit:",
     "switch": "🔄 Schimbă sânul",
-    "stop": "⏹Oprește",
+    "stop": "Oprește",
     "orientativeVolume": "Volum estimat: ~{{volume}} ml",
     "pumpedMilkVolume": "Cantitate lapte (ml) *",
     "exPumpedVolume": "Ex: 120 ml",

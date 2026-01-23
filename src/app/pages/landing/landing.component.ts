@@ -1484,8 +1484,11 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!tracking || !tracking.startTime) return '0m';
     
     try {
-      const startTime = new Date(tracking.startTime);
-      const now = new Date(); // Use new Date() directly instead of this.currentTime()
+      // Accept both ISO timestamps and legacy HH:MM values stored before the fix
+      const startTime = tracking.startTime.includes('T')
+        ? new Date(tracking.startTime)
+        : new Date(`${new Date().toISOString().split('T')[0]}T${tracking.startTime}:00`);
+      const now = this.currentTime(); // Use currentTime() signal to trigger updates
       
       if (isNaN(startTime.getTime()) || isNaN(now.getTime())) {
         return '0m';
@@ -1493,6 +1496,10 @@ export class LandingComponent implements OnInit, OnDestroy {
       
       const durationMs = now.getTime() - startTime.getTime();
       const totalMinutes = Math.floor(durationMs / 1000 / 60);
+
+      if (totalMinutes < 0) {
+        return '0m';
+      }
       
       if (totalMinutes < 60) {
         return `${totalMinutes}m`;

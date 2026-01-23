@@ -42,7 +42,25 @@ export class SleepService {
   private loadActiveTracking(): { childId: string; startTime: string }[] {
     try {
       const stored = this.scopedStorage.getItem('active_sleep_tracking');
-      return stored ? JSON.parse(stored) : [];
+      const parsed = stored ? JSON.parse(stored) : [];
+      // Normalize legacy entries that stored only HH:MM into ISO timestamps for today
+      if (!Array.isArray(parsed)) return [];
+
+      let needsSave = false;
+      const normalized = parsed.map(t => {
+        if (t?.startTime && typeof t.startTime === 'string' && !t.startTime.includes('T')) {
+          const today = new Date().toISOString().split('T')[0];
+          needsSave = true;
+          return { ...t, startTime: `${today}T${t.startTime}:00` };
+        }
+        return t;
+      });
+
+      if (needsSave) {
+        this.scopedStorage.setItem('active_sleep_tracking', JSON.stringify(normalized));
+      }
+
+      return normalized;
     } catch {
       return [];
     }
@@ -50,8 +68,18 @@ export class SleepService {
 
   private saveActiveTracking(): void {
     const tracking = this.activeSleepTracking();
-    if (tracking.length > 0) {
-      this.scopedStorage.setItem('active_sleep_tracking', JSON.stringify(tracking));
+
+    // Ensure we always persist ISO timestamps (guard against legacy HH:MM writes)
+    const normalized = tracking.map(t => {
+      if (t?.startTime && typeof t.startTime === 'string' && !t.startTime.includes('T')) {
+        const today = new Date().toISOString().split('T')[0];
+        return { ...t, startTime: `${today}T${t.startTime}:00` };
+      }
+      return t;
+    });
+
+    if (normalized.length > 0) {
+      this.scopedStorage.setItem('active_sleep_tracking', JSON.stringify(normalized));
     } else {
       this.scopedStorage.removeItem('active_sleep_tracking');
     }
@@ -70,7 +98,7 @@ export class SleepService {
 
   startSleepTracking(childId: string): void {
     const now = new Date();
-    const startTime = now.toTimeString().slice(0, 5); // HH:MM
+    const startTime = now.toISOString(); // Full timestamp for duration calculation
     
     const current = this.activeSleepTracking();
     // Don't add if already tracking this child
@@ -94,28 +122,20 @@ export class SleepService {
     }
 
     const now = new Date();
-    const endTime = now.toTimeString().slice(0, 5); // HH:MM
+    const startTimestamp = new Date(childTracking.startTime);
+    const endTime = now.toTimeString().slice(0, 5); // HH:MM for display
+    const startTimeFormatted = startTimestamp.toTimeString().slice(0, 5); // HH:MM for display
     const date = now.toISOString().split('T')[0];
 
-    // Calculate duration
-    const [startHour, startMin] = childTracking.startTime.split(':').map(Number);
-    const [endHour, endMin] = endTime.split(':').map(Number);
-    
-    let startTotalMin = startHour * 60 + startMin;
-    let endTotalMin = endHour * 60 + endMin;
-
-    // Handle overnight sleep
-    if (endTotalMin < startTotalMin) {
-      endTotalMin += 24 * 60;
-    }
-
-    const duration = endTotalMin - startTotalMin;
+    // Calculate duration from timestamps
+    const durationMs = now.getTime() - startTimestamp.getTime();
+    const duration = Math.floor(durationMs / 1000 / 60); // minutes
 
     const newEntry: SleepEntry = {
       id: Date.now().toString(),
       childId,
       date,
-      startTime: childTracking.startTime,
+      startTime: startTimeFormatted,
       endTime,
       duration,
       quality: 'good',
