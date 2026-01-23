@@ -68,12 +68,16 @@
 </head>
 
 <body>
-  <app-root>
-    <div style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;">
-      <h1>Mio Bebe - Aplicație Monitorizare Bebeluș</h1>
-      <p>Monitorizează alăptarea, somnul și creșterea copilului tău.</p>
-    </div>
-  </app-root>
+<app-root>
+  <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; font-family: sans-serif;">
+    <h1 style="color: #3b82f6; font-size: 24px; margin-bottom: 10px;">Mio Bebe</h1>
+    <p style="color: #64748b; font-size: 16px;">Monitorizare Dezvoltare Bebe</p>
+    <div style="margin-top: 20px; width: 40px; height: 40px; border: 3px solid #f3f3f3; border-top: 3px solid #3b82f6; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+    <style>
+      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+  </div>
+</app-root>
   
   <noscript>Te rugăm să activezi JavaScript pentru a utiliza aplicația Mio Bebe.</noscript>
   
