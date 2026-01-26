@@ -278,79 +278,16 @@
     @if (quickFeedingForm().type === 'breastmilk') {
     <div [ngClass]="isDarkMode ? 'bg-gradient-to-br from-blue-900/30 to-indigo-900/30 border-blue-600/50' : 'bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200'" class="border-2 rounded-xl p-4 mt-4">
 
-      @if (!isBreastfeedingActive()) {
-      <!-- Inactive State - Compact -->
-      <div class="space-y-3 text-center">
-        <p [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-700'" class="text-sm font-bold">{{ 'landing.breastfeedingTimer' | translate }}</p>
-
-        <!-- Breast Side Selector -->
-        <div class="flex gap-2 justify-center">
-          <button (click)="breastSide.set('left')"
-            [class]="breastSide() === 'left' ? 'px-2 md:px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-xs md:text-sm' : (isDarkMode ? 'px-2 md:px-4 py-2 bg-slate-700 text-slate-300 border-2 border-slate-600 rounded-lg font-bold text-xs md:text-sm' : 'px-2 md:px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-xs md:text-sm')">
-            {{ 'landing.leftBreast' | translate }}
-          </button>
-          <button (click)="breastSide.set('right')"
-            [class]="breastSide() === 'right' ? 'px-2 md:px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-xs md:text-sm' : (isDarkMode ? 'px-2 md:px-4 py-2 bg-slate-700 text-slate-300 border-2 border-slate-600 rounded-lg font-bold text-xs md:text-sm' : 'px-2 md:px-4 py-2 bg-white text-gray-700 border-2 border-gray-200 rounded-lg font-bold text-xs md:text-sm')">
-            {{ 'landing.rightBreast' | translate }}
-          </button>
-        </div>
-
-        <button (click)="startBreastfeedingTimer()"
-          [ngClass]="isDarkMode ? 'bg-blue-700 hover:bg-blue-600' : 'bg-blue-500 hover:bg-blue-600'"
-          class="w-full px-4 py-3 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
-          {{ 'landing.startBreastfeeding' | translate }}
-        </button>
-
-        <!-- Link to Settings -->
-        <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="flex items-center justify-center gap-2 text-xs">
-          <span>⚙️</span>
-          <a routerLink="/config" [ngClass]="isDarkMode ? 'hover:text-slate-300' : 'hover:text-slate-800'" class="font-bold">{{ 'landing.configureBreastflow' | translate }}</a>
-        </div>
-      </div>
-      } @else {
-      <!-- Active State - Compact Timer -->
-      <div class="space-y-3">
-        <!-- Timer Display -->
-        <div class="text-center">
-          <div [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-600'" class="text-5xl font-black tabular-nums">
-            {{ getBreastfeedingDuration() }}
-          </div>
-          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-xs mt-1">{{ 'landing.currentBreast' | translate }} <span class="font-bold text-pink-600">{{ breastSide() ===
-              'left' ? ('landing.leftBreast' | translate) : ('landing.rightBreast' | translate) }}</span></p>
-        </div>
-
-        <!-- Quick Duration Summary -->
-        <div [ngClass]="isDarkMode ? 'bg-slate-700' : 'bg-white'" class="rounded-lg p-3 text-xs space-y-1 text-center">
-          <div [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="flex justify-between items-center text-sm font-bold">
-            <span>{{ 'landing.leftBreast' | translate }}</span>
-            <span class="font-mono">{{ Math.floor(leftBreastDuration() / 60) }}:{{ (leftBreastDuration() %
-              60).toString().padStart(2, '0') }}</span>
-          </div>
-          <div [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="flex justify-between items-center text-sm font-bold">
-            <span>{{ 'landing.rightBreast' | translate }}</span>
-            <span class="font-mono">{{ Math.floor(rightBreastDuration() / 60) }}:{{ (rightBreastDuration() %
-              60).toString().padStart(2, '0') }}</span>
-          </div>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="grid grid-cols-2 gap-2">
-          <button (click)="switchBreastSide(breastSide() === 'left' ? 'right' : 'left')"
-            [ngClass]="isDarkMode ? 'bg-purple-700 hover:bg-purple-600' : 'bg-purple-500 hover:bg-purple-600'"
-            class="px-3 py-2 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
-            {{ 'landing.switch' | translate }}
-          </button>
-
-          <button (click)="stopBreastfeedingTimer()"
-            [ngClass]="isDarkMode ? 'bg-red-700 hover:bg-red-600' : 'bg-red-500 hover:bg-red-600'"
-            class="px-3 py-2 text-white rounded-lg font-bold text-sm transition-all active:scale-95">
-            ⏹️ {{ 'landing.stop' | translate }}
-          </button>
-        </div>
-      </div>
-      }
-
-      <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs italic text-center mt-2">{{ 'landing.orientativeVolume' | translate: { volume: calculateBreastmilkVolume() } }}</p>
+      <app-breastfeeding-timer
+        [isActive]="isBreastfeedingActive()"
+        [currentDuration]="getBreastfeedingDuration()"
+        [leftBreastDuration]="leftBreastDuration()"
+        [rightBreastDuration]="rightBreastDuration()"
+        [breastmilkVolume]="calculateBreastmilkVolume()"
+        (start)="onTimerStart()"
+        (stop)="onTimerStop()"
+        (switchSide)="onSwitchSide()">
+      </app-breastfeeding-timer>
     </div>
     }
 
@@ -505,38 +442,18 @@
     <section class="mb-6">
       @if (children.length > 0) {
       <div class="flex items-center justify-between gap-4">
-        <!-- Selected child on the left: larger circle -->
+        <!-- Selected child on the left -->
         @if (selectedChild()) {
-        <div class="flex-shrink-0 flex flex-col items-center gap-2 relative" [class.child-avatar-swap]="animateSelectedChild()">
-          <button (click)="selectChild(selectedChild()!.id)" class="w-full flex flex-col items-center gap-2 relative">
-            <div [class]="'w-20 h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center text-2xl md:text-3xl font-black shadow-lg transition-all ' +
-                            (selectedChild()!.sex === 'male'
-                              ? (isDarkMode ? 'bg-gradient-to-br from-blue-700 to-blue-600 text-white ring-4 ring-blue-700' : 'bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-300')
-                              : (isDarkMode ? 'bg-gradient-to-br from-pink-700 to-pink-600 text-white ring-4 ring-pink-700' : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white ring-4 ring-pink-300'))">
-              {{ (selectedChild()!.name || '?')[0]?.toUpperCase() }}
-            </div>
-            <!-- Zzz animat când doarme -->
-            @if (isChildSleeping(selectedChild()!.id)) {
-              <div class="absolute -top-2 -right-1 pointer-events-none">
-                <span class="text-indigo-400 text-lg font-bold sleep-z">z</span>
-              </div>
-            }
-          </button>
-          <!-- Sleep indicator for selected child -->
-          <button (click)="toggleChildSleeping(selectedChild()!.id, $event)"
-            [class]="'absolute -bottom-1 -right-1 w-8 h-8 rounded-full flex items-center justify-center transition-all ' +
-                      (isChildSleeping(selectedChild()!.id)
-                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 ring-2 ring-indigo-300 shadow-lg'
-                        : 'bg-gradient-to-br from-amber-400 to-orange-400 ring-2 ring-amber-200 shadow-md hover:ring-amber-300')"
-            [title]="'landing.childIsSleeping' | translate">
-            <img [src]="isChildSleeping(selectedChild()!.id) ? '/assets/svgIcons/sleeping-baby-header.svg' : '/assets/svgIcons/awake-baby-header.svg'" 
-                 [class]="isChildSleeping(selectedChild()!.id) ? 'w-5 h-5 brightness-0 invert' : 'w-5 h-5'"
-                 alt="Sleep status" />
-          </button>
-          <span [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="text-xs md:text-sm font-black truncate max-w-28 md:max-w-32">{{ selectedChild()!.name }}</span>
-        </div>
+          <app-child-avatar
+            [child]="selectedChild()!"
+            [isSelected]="true"
+            [isSleeping]="isChildSleeping(selectedChild()!.id)"
+            [animate]="animateSelectedChild()"
+            (onSelect)="selectChild(selectedChild()!.id)"
+            (onToggleSleep)="toggleChildSleeping(selectedChild()!.id, $event)">
+          </app-child-avatar>
         } @else {
-        <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-slate-200"></div>
+          <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-slate-200"></div>
         }
 
         <!-- Unselected children on the right: horizontally scrollable; add button fixed -->
@@ -544,40 +461,16 @@
           <div class="overflow-x-auto pb-2 pr-2">
             <div class="flex items-center gap-3">
               @for (child of children; track child.id) {
-              @if (selectedChild()?.id !== child.id) {
-              <div class="flex-shrink-0 flex flex-col items-center gap-1.5 relative" [class.child-avatar-swap]="animateSelectedChild()">
-                <button (click)="selectChild(child.id)" class="w-full flex flex-col items-center gap-1.5 relative">
-                  <div [class]="'w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center text-base md:text-lg font-black shadow-md transition-all ' +
-                                  (child.sex === 'male'
-                                    ? (isDarkMode
-                                        ? 'bg-gradient-to-br from-blue-800 to-blue-900 text-blue-100 ring-2 ring-blue-700 hover:from-blue-700 hover:to-blue-800'
-                                        : 'bg-gradient-to-br from-blue-200 to-blue-300 text-blue-900 hover:from-blue-300 hover:to-blue-400')
-                                    : (isDarkMode
-                                        ? 'bg-gradient-to-br from-pink-800 to-pink-900 text-pink-100 ring-2 ring-pink-700 hover:from-pink-700 hover:to-pink-800'
-                                        : 'bg-gradient-to-br from-pink-200 to-pink-300 text-pink-900 hover:from-pink-300 hover:to-pink-400'))">
-                    {{ (child.name || '?')[0]?.toUpperCase() }}
-                  </div>
-                  <!-- Zzz animat când doarme -->
-                  @if (isChildSleeping(child.id)) {
-                    <div class="absolute -top-1.5 -right-0.5 pointer-events-none">
-                      <span class="text-indigo-400 text-sm font-bold sleep-z">z</span>
-                    </div>
-                  }
-                  <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="text-[10px] md:text-xs font-black truncate max-w-16 md:max-w-20">{{ child.name }}</span>
-                </button>
-                <!-- Sleep indicator for unselected child -->
-                <button (click)="toggleChildSleeping(child.id, $event)"
-                  [class]="'absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full flex items-center justify-center transition-all ' +
-                            (isChildSleeping(child.id)
-                              ? 'bg-gradient-to-br from-indigo-600 to-purple-600 ring-1.5 ring-indigo-300 shadow-md'
-                              : 'bg-gradient-to-br from-amber-400 to-orange-400 ring-1.5 ring-amber-200 shadow-sm hover:ring-amber-300')"
-                  [title]="'landing.childIsSleeping' | translate">
-                  <img [src]="isChildSleeping(child.id) ? '/assets/svgIcons/sleeping-baby-header.svg' : '/assets/svgIcons/awake-baby-header.svg'" 
-                       [class]="isChildSleeping(child.id) ? 'w-4 h-4 brightness-0 invert' : 'w-4 h-4'"
-                       alt="Sleep status" />
-                </button>
-              </div>
-              }
+                @if (selectedChild()?.id !== child.id) {
+                  <app-child-avatar
+                    [child]="child"
+                    [isSelected]="false"
+                    [isSleeping]="isChildSleeping(child.id)"
+                    [animate]="animateSelectedChild()"
+                    (onSelect)="selectChild(child.id)"
+                    (onToggleSleep)="toggleChildSleeping(child.id, $event)">
+                  </app-child-avatar>
+                }
               }
             </div>
           </div>
@@ -596,238 +489,51 @@
 
     <!-- Child Info Card: Name, Diversification, Weight, Height -->
     <section *ngIf="selectedChild()" class="mb-6" [class.child-swap]="animateSelectedChild()">
-      <div class="rounded-2xl p-3 sm:p-4 border-2 shadow-md transition-all"
-        [ngClass]="isDarkMode
-            ? 'bg-gradient-to-br from-slate-950 via-slate-900 to-slate-900 border-slate-700 shadow-black/30 text-slate-100'
-            : (selectedChild()!.sex === 'male'
-              ? 'bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 text-slate-900'
-              : 'bg-gradient-to-br from-pink-50 to-pink-100 border-pink-200 text-slate-900')">
-        <div class="flex items-start justify-between gap-2 sm:gap-3">
-          <div class="flex-1 min-w-0 space-y-1.5 sm:space-y-2">
-            <!-- Name and Age -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-              <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-sm sm:text-base md:text-lg font-black truncate">{{ selectedChild()!.name }}</h3>
-              <div [ngClass]="isDarkMode ? 'bg-amber-900/40 border-amber-700 text-amber-200' : 'bg-gradient-to-br from-amber-100 to-orange-100 border-amber-200 text-amber-900'" class="flex items-center gap-0.5 px-2 py-1 rounded-full shrink-0 border">
-                <span class="text-xs sm:text-sm">🎂</span>
-                <span [ngClass]="isDarkMode ? 'text-amber-200' : 'text-amber-900'" class="text-xs sm:text-sm font-bold">{{ getChildAge(selectedChild()!) }}</span>
-              </div>
-            </div>
-            
-            <!-- Diversification Status -->
-            @let diversificare = getDiversificareStatus(selectedChild()!.id);
-            <div class="flex items-start gap-1 sm:gap-1.5">
-              <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] sm:text-xs font-bold shrink-0">🍎</span>
-              <div class="flex flex-col sm:flex-row sm:items-center sm:gap-1">
-                <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] sm:text-xs font-bold">{{ 'landing.diversificationLabel' | translate }}:</span>
-                @switch (diversificare.readiness) {
-                  @case ('started') {
-                    <span [ngClass]="isDarkMode ? 'text-emerald-300' : 'text-green-700'" class="text-[10px] sm:text-xs font-semibold">✅ {{ 'landing.diversificationStarted' | translate }}</span>
-                  }
-                  @case ('ready') {
-                    <span [ngClass]="isDarkMode ? 'text-emerald-300' : 'text-green-600'" class="text-[10px] sm:text-xs font-semibold">
-                      {{ (selectedChild()!.sex === 'male' ? 'common.ready_male' : 'common.ready_female') | translate }}
-                    </span>
-                  }
-                  @default {
-                    <span [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-[10px] sm:text-xs font-semibold">
-                      {{ (selectedChild()!.sex === 'male' ? 'common.tooYoung_male' : 'common.tooYoung_female') | translate }}
-                    </span>
-                  }
-                }
-              </div>
-            </div>
-            
-            <!-- Weight & Height -->
-            <div class="grid grid-cols-2 gap-2">
-              @let latestWeight = getLatestMeasurement(selectedChild()!.id, 'weight');
-              @let latestHeight = getLatestMeasurement(selectedChild()!.id, 'height');
-              
-              <div class="flex items-center gap-1">
-                <img src="/assets/svgIcons/weight.svg" alt="Weight" class="w-3.5 h-3.5 weight-icon" [ngClass]="isDarkMode ? 'weight-icon-dark' : ''" />
-                <span [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-700'" class="text-[10px] sm:text-xs font-semibold">{{ formatMeasurement(latestWeight, 'weight') }}</span>
-              </div>
-              
-              <div class="flex items-center gap-1">
-                <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] sm:text-xs font-bold">📏</span>
-                <span [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-700'" class="text-[10px] sm:text-xs font-semibold">{{ formatMeasurement(latestHeight, 'height') }}</span>
-              </div>
-            </div>
-          </div>
-          
-          <button type="button"
-            (click)="startEditingChildName(selectedChild()!)"
-            [class]="'w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-md hover:shadow-lg font-black text-base sm:text-lg shrink-0 ' +
-                     (selectedChild()!.sex === 'male'
-                       ? (isDarkMode ? 'bg-gradient-to-br from-blue-700 to-blue-600 text-white hover:from-blue-600 hover:to-blue-500' : 'bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700')
-                       : (isDarkMode ? 'bg-gradient-to-br from-pink-700 to-pink-600 text-white hover:from-pink-600 hover:to-pink-500' : 'bg-gradient-to-br from-pink-500 to-pink-600 text-white hover:from-pink-600 hover:to-pink-700'))"
-            [title]="'landing.editProfile' | translate">
-            ✏️
-          </button>
-        </div>
-      </div>
+      <app-child-info-card
+        [child]="selectedChild()!"
+        [age]="getChildAge(selectedChild()!)"
+        [diversificationStatus]="getDiversificareStatus(selectedChild()!.id)"
+        [weight]="formatMeasurement(getLatestMeasurement(selectedChild()!.id, 'weight'), 'weight')"
+        [height]="formatMeasurement(getLatestMeasurement(selectedChild()!.id, 'height'), 'height')"
+        [animate]="animateSelectedChild()"
+        (onEdit)="startEditingChildName(selectedChild()!)">
+      </app-child-info-card>
     </section>
 
     <!-- Last Activities Section -->
     <section *ngIf="selectedChild()" class="mb-6" [class.child-swap]="animateSelectedChild()">
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-2.5">
-        <!-- Last Feeding - Interactive -->
-        <button (click)="openQuickFeedingModal(selectedChild()!.id, $event)"
-          class="w-full bg-gradient-to-br from-blue-50 to-indigo-100/50 hover:from-blue-100 hover:to-indigo-100 rounded-xl p-2 border-2 border-blue-200/50 hover:border-blue-300 shadow-sm hover:shadow-md flex flex-col h-16 sm:h-18 transition-all active:scale-95 justify-center items-center relative">
-          @if (isFeedingOverdue(selectedChild()!.id)) {
-            <div class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold animate-pulse">!</div>
-          }
-          <div class="flex flex-col items-center gap-1 text-center">
-            <svg class="w-4 h-4 text-indigo-700 shrink-0" viewBox="0 0 64 64" fill="currentColor">
-              <path d="M50.74,9l-2.41,2.41c-2.8-1.59-5.95-1.71-8.13-.22l-.07-.07a3,3,0,0,0-4.24,0,3,3,0,0,0-.76,1.32,3,3,0,0,0-2.78.8L9,36.6a3,3,0,0,0,0,4.24L23.16,55h0a3,3,0,0,0,4.24,0L50.74,31.65A3,3,0,0,0,51.21,28a2.86,2.86,0,0,0,.94-.64,3,3,0,0,0,.54-3.47c1.6-2.18,1.5-5.4-.12-8.26L55,13.26A3,3,0,0,0,50.74,9Zm-1.42,5.66c2.39,2.39,3.18,5.6,2,7.67l-9.7-9.7C43.72,11.5,46.93,12.29,49.32,14.68Zm-12-2.13a1,1,0,0,1,1.42,0l12,12a1,1,0,0,1,0,1.41,1,1,0,0,1-1.42,0l-12-12a1,1,0,0,1,0-1.42ZM26,53.57a1,1,0,0,1-1.41,0h0L10.43,39.42a1,1,0,0,1,0-1.41l17-17L43,36.6,41.55,38l-5.66-5.66a1,1,0,0,0-1.41,1.42l5.65,5.65L37.3,42.25l-3.53-3.53a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41l3.54,3.54L33.06,46.5,27.4,40.84A1,1,0,0,0,26,42.25l5.66,5.66-2.83,2.83L25.28,47.2a1,1,0,0,0-1.41,0,1,1,0,0,0,0,1.42l3.53,3.53ZM49.32,30.23l-5,4.95L28.82,19.63l5-4.95a1,1,0,0,1,1.41,0l.71.7,12,12,1.41,1.42A1,1,0,0,1,49.32,30.23Zm4.25-18.38L51.45,14,50,12.55l2.12-2.12a1,1,0,0,1,1.42,1.42Z"/>
-            </svg>
-            <span class="text-[9px] font-black text-indigo-800 uppercase tracking-wider leading-tight">{{ 'landing.feedAction' | translate }}</span>
-          </div>
-          <div class="text-center">
-            @if (lastFeeding()) {
-              @if (getRelativeTime(lastFeeding()!.timestamp, currentTime()) === 'now') {
-                <p class="text-xs font-bold text-indigo-900">{{ 'common.justNow' | translate }}</p>
-              } @else {
-                <p class="text-xs font-bold text-indigo-900 font-mono">{{ getRelativeTime(lastFeeding()!.timestamp, currentTime()) }}</p>
-              }
-            } @else {
-              <p class="text-[10px] font-bold text-indigo-600/60">📍</p>
-            }
-          </div>
-        </button>
+        <!-- Last Feeding -->
+        @if (feedingButtonConfig(); as config) {
+          <app-activity-button
+            [config]="config"
+            (onClick)="openQuickFeedingModal(selectedChild()!.id)">
+          </app-activity-button>
+        }
 
-        <!-- Last Diaper Change - Interactive -->
-        <button (click)="openQuickDiaperModal(selectedChild()!.id, $event)"
-          class="w-full bg-gradient-to-br from-green-50 to-emerald-100/50 hover:from-green-100 hover:to-emerald-100 rounded-xl p-2 border-2 border-emerald-200/50 hover:border-emerald-300 shadow-sm hover:shadow-md flex flex-col h-16 sm:h-18 transition-all active:scale-95 justify-center items-center relative">
-          @if (isDiaperOverdue(selectedChild()!.id)) {
-            <div class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold animate-pulse">!</div>
-          }
-          <div class="flex flex-col items-center gap-1 text-center">
-            <svg class="w-4 h-4 text-emerald-700 shrink-0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-              <g transform="translate(1 1)">
-                <path d="M511,253.72c0-11.491-6.963-20.833-17.067-24.224v-9.909c0-23.893-18.773-42.667-42.667-42.667H58.733
-                  c-23.893,0-42.667,18.773-42.667,42.667v9.909C5.963,232.887-1,242.229-1,253.72c0,11.535,7.018,20.906,17.185,24.263
-                  c0.423,14.104,2.078,27.912,4.871,41.317c0.026,0.326,0.065,0.653,0.13,0.98c19.627,92.16,92.16,164.693,184.32,184.32
-                  c0.156,0,0.277,0,0.387,0c15.862,3.348,32.287,5.12,49.107,5.12c16.82,0,33.245-1.772,49.107-5.12c0.109,0,0.231,0,0.386,0
-                  c92.16-19.627,164.693-92.16,184.32-184.32c0.064-0.321,0.103-0.647,0.129-0.975c2.794-13.406,4.449-27.216,4.872-41.322
-                  C503.982,274.626,511,265.255,511,253.72z M485.4,262.253h-51.2c-2.56,0-5.12-1.707-6.827-3.413
-                  c-1.398-1.398-1.647-3.371-1.693-5.446c0.025-0.842,0.135-1.639,0.339-2.376c1.342-3.051,5.183-5.832,9.034-5.832H485.4
-                  c5.12,0,8.533,3.413,8.533,8.533S490.52,262.253,485.4,262.253z M24.6,245.187h50.347c3.85,0,7.692,2.781,9.034,5.832
-                  c0.205,0.737,0.315,1.534,0.339,2.376c-0.046,2.075-0.295,4.048-1.693,5.446c-1.483,2.225-3.612,3.159-5.824,3.365
-                  c-0.017,0.002-0.032,0.005-0.049,0.006c-0.317,0.028-0.635,0.042-0.954,0.042H24.6c-5.12,0-8.533-3.413-8.533-8.533
-                  S19.48,245.187,24.6,245.187z M201.24,485.827c-79.36-19.627-141.653-81.92-161.28-161.28c9.387-1.707,17.92-2.56,27.307-2.56
-                  c75.093,0,136.533,61.44,136.533,136.533C203.8,467.053,202.947,476.44,201.24,485.827z M217.758,489.524
-                  c2.063-10.583,3.109-21.052,3.109-31.004c0-84.48-69.12-153.6-153.6-153.6c-10.014,0-20.552,1.06-31.202,3.149
-                  c-1.582-9.396-2.581-18.99-2.932-28.749H75.8c9.988,0,18.358-5.26,22.603-13.271c2.782-4.75,3.656-10.67,2.997-16.596
-                  c-0.357-1.664-0.894-3.271-1.564-4.817C96.296,234.83,87.081,228.12,75.8,228.12h-0.853H33.133v-8.533
-                  c0-14.507,11.093-25.6,25.6-25.6H75.8v17.067c0,5.12,3.413,8.533,8.533,8.533c5.12,0,8.533-3.413,8.533-8.533v-17.067h25.6
-                  v17.067c0,5.12,3.413,8.533,8.533,8.533s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533
-                  s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533c5.12,0,8.533-3.413,8.533-8.533v-17.067h25.6
-                  v17.067c0,5.12,3.413,8.533,8.533,8.533s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533
-                  s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533c5.12,0,8.533-3.413,8.533-8.533v-17.067h25.6
-                  v17.067c0,5.12,3.413,8.533,8.533,8.533s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533
-                  s8.533-3.413,8.533-8.533v-17.067h25.6v17.067c0,5.12,3.413,8.533,8.533,8.533c5.12,0,8.533-3.413,8.533-8.533v-17.067h17.067
-                  c14.507,0,25.6,11.093,25.6,25.6v8.533h-41.813H434.2c-9.151,0-16.94,4.417-21.447,11.318c-2.157,2.972-3.633,6.374-4.153,10.015
-                  c-0.404,3.228-0.226,6.645,0.605,9.984c2.488,11.603,12.465,19.882,24.995,19.882h42.667c-0.351,9.759-1.35,19.353-2.932,28.749
-                  c-10.65-2.089-21.188-3.149-31.202-3.149c-84.48,0-153.6,69.12-153.6,153.6c0,9.952,1.045,20.421,3.109,31.004
-                  c-12.117,2.051-24.558,3.129-37.242,3.129C242.315,492.653,229.875,491.575,217.758,489.524z M306.2,458.52
-                  c0-75.093,61.44-136.533,136.533-136.533c9.387,0,17.92,0.853,27.307,2.56c-19.627,79.36-81.92,141.653-161.28,161.28
-                  C307.053,476.44,306.2,467.907,306.2,458.52z"/>
-              </g>
-            </svg>
-            <span class="text-[9px] font-black text-emerald-800 uppercase tracking-wider leading-tight">{{ 'landing.useDiaper' | translate }}</span>
-          </div>
-          <div class="text-center">
-            @if (lastDiaperChange()) {
-              @if (getRelativeTime(lastDiaperChange()!.timestamp) === 'now') {
-                <p class="text-xs font-bold text-emerald-900">{{ 'common.justNow' | translate }}</p>
-              } @else {
-                <p class="text-xs font-bold text-emerald-900 font-mono">{{ getRelativeTime(lastDiaperChange()!.timestamp) }}</p>
-              }
-            } @else {
-              <p class="text-[10px] font-bold text-emerald-600/60">📍</p>
-            }
-          </div>
-        </button>
+        <!-- Last Diaper Change -->
+        @if (diaperButtonConfig(); as config) {
+          <app-activity-button
+            [config]="config"
+            (onClick)="openQuickDiaperModal(selectedChild()!.id)">
+          </app-activity-button>
+        }
 
-        <!-- Last Sleep - Interactive with Timer -->
-        <button (click)="toggleSleepTracking(selectedChild()!.id, $event)"
-          class="w-full rounded-xl p-2 border-2 shadow-sm hover:shadow-md flex flex-col h-16 sm:h-18 transition-all active:scale-95 justify-center items-center relative" [ngClass]="isTrackingSleep(selectedChild()!.id) ? 'bg-gradient-to-br from-amber-200 to-orange-200 border-amber-400 hover:from-amber-300 hover:to-orange-300 hover:border-orange-400' : 'bg-gradient-to-br from-yellow-50 to-amber-100/50 border-yellow-200/50 hover:from-yellow-100 hover:to-amber-100 hover:border-yellow-300'">
-          @if (isSleepOverdue(selectedChild()!.id)) {
-            <div class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold animate-pulse">!</div>
-          }
-          <div class="flex flex-col items-center gap-1 text-center">
-            <svg class="w-4 h-4 shrink-0" [ngClass]="isTrackingSleep(selectedChild()!.id) ? 'text-orange-700 animate-pulse' : 'text-yellow-700'" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-              <g id="sleep">
-                <circle cx="59" cy="48" r="1"/>
-                <circle cx="9" cy="7" r="1"/>
-                <path d="M6.7,15.4561a1,1,0,0,0-1.4141,0l-.7668.7669-.7669-.7669a1,1,0,1,0-1.414,1.414l.7669.7671-.7669.7671a1,1,0,1,0,1.414,1.4141l.7669-.767.7668.767A1,1,0,1,0,6.7,18.4043l-.767-.7671L6.7,16.87A1,1,0,0,0,6.7,15.4561Z"/>
-                <path d="M17,10a3,3,0,1,0-3-3A3.0033,3.0033,0,0,0,17,10Zm0-4a1,1,0,1,1-1,1A1.0013,1.0013,0,0,1,17,6Z"/>
-                <path d="M32,11A24,24,0,1,0,56,35,24.0275,24.0275,0,0,0,32,11Zm0,46A22,22,0,1,1,54,35,22.0248,22.0248,0,0,1,32,57Z"/>
-                <path d="M28.0449,28.43a1,1,0,0,0,.9029.57H33a1,1,0,0,0,0-2H31.0454l2.7315-3.3706A1,1,0,0,0,33,22H29a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,28.0449,28.43Z"/>
-                <path d="M41,21H39.0454l2.7315-3.3706A1,1,0,0,0,41,16H37a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,36.9478,23H41a1,1,0,0,0,0-2Z"/>
-                <path d="M46.0449,13.43a1,1,0,0,0,.9029.57H51a1,1,0,0,0,0-2H49.0454l2.7315-3.3706A1,1,0,0,0,51,7H47a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,46.0449,13.43Z"/>
-                <path d="M27.9556,36.6094a1,1,0,0,0-1.9112-.5889,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,0,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12Z"/>
-                <path d="M41.2944,35.3594a.9974.9974,0,0,0-1.25.6611,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,1,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12A1,1,0,0,0,41.2944,35.3594Z"/>
-                <path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/>
-              </g>
-            </svg>
-            @if (isTrackingSleep(selectedChild()!.id)) {
-              <span class="text-[9px] font-black text-orange-900 uppercase tracking-wider leading-tight">{{ 'common.sleeping' | translate }}</span>
-            } @else if (lastSleep()) {
-              @if (getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime) === 'now') {
-                <span class="text-[9px] font-black text-yellow-800 uppercase tracking-wider leading-tight">{{ 'common.justWokeUp' | translate }}</span>
-              } @else {
-                <span class="text-[9px] font-black text-yellow-800 uppercase tracking-wider leading-tight">{{ 'common.wokeUpAgo' | translate }}</span>
-              }
-            } @else {
-              <span class="text-[9px] font-black text-yellow-800 uppercase tracking-wider leading-tight">{{ 'common.lastSleep' | translate }}</span>
-            }
-          </div>
-          <div class="text-center">
-            @if (isTrackingSleep(selectedChild()!.id)) {
-              <p class="text-xs font-bold text-orange-900 font-mono">⏱️ {{ currentTime() && getSleepDuration(selectedChild()!.id) }}</p>
-            } @else if (lastSleep()) {
-              @if (getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime, currentTime()) === 'now') {
-                <p class="text-xs font-bold text-yellow-900"></p>
-              } @else {
-                <p class="text-xs font-bold text-yellow-900 font-mono">{{ getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime, currentTime()) }}</p>
-              }
-            } @else {
-              <p class="text-[10px] font-bold text-yellow-600/60">📍</p>
-            }
-          </div>
-        </button>
+        <!-- Last Sleep -->
+        @if (sleepButtonConfig(); as config) {
+          <app-activity-button
+            [config]="config"
+            (onClick)="toggleSleepTracking(selectedChild()!.id)">
+          </app-activity-button>
+        }
 
         <!-- Medicine Dose -->
-        <button (click)="openDoseModal(selectedChild()!.id, $event)" [disabled]="!auth.hasProAccess()"
-          class="w-full rounded-xl p-2 border-2 shadow-sm hover:shadow-md flex flex-col h-16 sm:h-18 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed justify-center items-center"
-          [ngClass]="auth.hasProAccess() && getNextMedicationDose(selectedChild()!.id) && formatTimeUntilDose(getNextMedicationDose(selectedChild()!.id)!.nextDoseTime) === 'Acum!' 
-                    ? 'bg-gradient-to-br from-red-100 to-rose-100 border-red-400 hover:from-red-200 hover:to-rose-200 hover:border-rose-400'
-                    : auth.hasProAccess() && getNextMedicationDose(selectedChild()!.id)
-                    ? 'bg-gradient-to-br from-purple-100 to-pink-100 border-purple-300 hover:from-purple-200 hover:to-pink-200 hover:border-purple-400'
-                    : 'bg-gradient-to-br from-slate-100 to-slate-200 border-slate-300 hover:from-slate-200 hover:to-slate-300 hover:border-slate-400'">
-          <div class="flex flex-col items-center gap-1 text-center">
-            <svg class="w-4 h-4 shrink-0" [ngClass]="auth.hasProAccess() && getNextMedicationDose(selectedChild()!.id) ? 'text-purple-700' : 'text-slate-500'" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
-              <path d="M29.939 22.98c-0.48-1.792-2.325-2.859-4.117-2.377-5.946 1.598-4.053 1.116-10.117 2.711-1.795 0.472-2.857 2.325-2.377 4.117s2.325 2.857 4.117 2.377c6.057-1.623 4.162-1.148 10.117-2.711 1.795-0.471 2.857-2.325 2.377-4.117zM27.589 26.475l-4.036 1.078c-2.009 0.538-3.403-4.884-1.449-5.408l4.036-1.078c3.234-0.866 4.633 4.555 1.449 5.408zM13.156 9.817c-1.089-1.090-2.858-1.090-3.948 0v0c-3.682 3.682-2.517 2.553-6.15 6.15-1.095 1.084-1.089 2.858 0 3.948s2.859 1.090 3.948 0c3.613-3.618 2.452-2.485 6.15-6.15 1.094-1.085 1.089-2.858 0-3.948zM6.453 19.78c-1.972 1.972-5.238-1.356-3.297-3.297l2.885-2.885c-0.949 0.936 2.168 4.426 3.297 3.297l-2.885 2.885zM25.768 14.288c-1.562-5.714-1.047-3.906-2.608-9.733h0c-0.462-1.724-2.236-2.749-3.961-2.287s-2.757 2.239-2.287 3.961c1.588 5.82 1.079 4.011 2.608 9.733 0.461 1.725 2.236 2.749 3.961 2.287s2.758-2.239 2.287-3.961zM20.075 15.903l-1.211-4.52c0.474 1.768 5.572 0.090 5.166-1.384l1.211 4.52c0.815 3.041-4.338 4.473-5.166 1.384z"/>
-            </svg>
-            @if (auth.hasProAccess() && getNextMedicationDose(selectedChild()!.id)) {
-              <span class="text-[9px] font-black text-purple-900 uppercase tracking-wider leading-tight">{{ 'landing.medicineAction' | translate }}</span>
-            } @else if (!auth.hasProAccess()) {
-              <span class="text-[9px] font-black text-slate-600 uppercase tracking-wider leading-tight">PRO</span>
-            } @else {
-              <span class="text-[9px] font-black text-slate-600 uppercase tracking-wider leading-tight">{{ 'landing.noActiveTreatment' | translate }}</span>
-            }
-          </div>
-          <div class="text-center">
-            @if (auth.hasProAccess() && getNextMedicationDose(selectedChild()!.id)) {
-              <p class="text-xs font-bold text-purple-900 font-mono">{{ formatTimeUntilDose(getNextMedicationDose(selectedChild()!.id)!.nextDoseTime) }}</p>
-            } @else if (!auth.hasProAccess()) {
-              <p class="text-[10px] font-bold text-slate-500">🔒</p>
-            } @else {
-              <p class="text-[10px] font-bold text-slate-400/60"></p>
-            }
-          </div>
-        </button>
+        @if (medicineButtonConfig(); as config) {
+          <app-activity-button
+            [config]="config"
+            (onClick)="openDoseModal(selectedChild()!.id)">
+          </app-activity-button>
+        }
       </div>
     </section>
 
@@ -887,40 +593,7 @@
 
     <!-- Drawer Actions (Below Quick Actions) -->
     <section *ngIf="selectedChild()" class="mb-12 relative z-10">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="section-dot"></span>
-        <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl md:text-2xl font-black tracking-tight">{{ 'landing.childTools' | translate }}</h2>
-      </div>
-      
-      <div class="grid grid-cols-3 gap-2 mb-6 relative">
-        @for (button of toolButtons(); track button.id) {
-            <div
-              draggable="true"
-              [attr.data-button-id]="button.id"
-              (dragstart)="onToolButtonDragStart($event, button.id)"
-              (dragenter)="onToolButtonDragEnter($event, button.id)"
-              (dragover)="onToolButtonDragOver($event, button.id)"
-              (dragleave)="onToolButtonDragLeave($event, button.id)"
-              (drop)="onToolButtonDrop($event, button.id)"
-              (dragend)="onToolButtonDragEnd()"
-              [ngClass]="{
-                'ring-2 ring-blue-500 ring-offset-2 scale-105': draggedButtonId() === button.id,
-                'cursor-move': isEditingToolButtons(),
-                'cursor-pointer': !isEditingToolButtons(),
-                'wobble-animation': isEditingToolButtons() && draggedButtonId() !== button.id
-              }"
-              [style.userSelect]="'none'"
-              class="transition-all duration-200 relative group block">
-              <div class="w-full" (click)="isEditingToolButtons() && $event.stopPropagation()">
-                <app-tool-button [config]="button" [hasProAccess]="auth.hasProAccess()"></app-tool-button>
-              </div>
-              <!-- Visual drag indicator when hovering in edit mode -->
-              @if (isEditingToolButtons()) {
-                <div class="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-20 bg-blue-500 transition-opacity pointer-events-none"></div>
-              }
-            </div>
-        }
-      </div>
+      <app-tool-buttons-section></app-tool-buttons-section>
     </section>
 
     <!-- No Children State -->
@@ -1153,205 +826,34 @@
 
 
   <!-- Add Child Modal -->
-  <app-modal-layout *ngIf="modal.modalState().addChild"
-    [title]="hasChildren ? ('landing.addAnotherChild' | translate) : ('landing.addChild' | translate)" icon="👶" theme="blue" [showFooter]="true"
-    [showSaveButton]="true" [saveLabel]="'common.save' | translate" [closeLabel]="'common.cancel' | translate" [isSaveDisabled]="!isAddChildFormValid()"
-    [maxWidth]="'max-w-md'" (close)="handleCloseAddChild()" (save)="startJourney()">
-
-    <div content class="space-y-5">
-      <div *ngIf="isDemo">
-        <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">
-          {{ 'landing.childNameLabel' | translate }} <span class="text-red-600">*</span>
-        </label>
-        <input [(ngModel)]="babyName" type="text" [placeholder]="'landing.exampleNameMaria' | translate"
-          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 placeholder:text-slate-400 focus:ring-blue-400 focus:border-blue-400' : 'bg-slate-50 border-slate-200 text-slate-700 placeholder:text-slate-400 focus:ring-blue-500 focus:border-blue-500'"
-          class="w-full border-2 rounded-xl p-4 font-bold focus:ring-2 outline-none transition">
-      </div>
-
-      <!-- Demo Button (only show when no children exist) -->
-      <div *ngIf="isDemo" class="relative">
-        <div class="absolute inset-0 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-xl blur-sm opacity-30">
-        </div>
-        <button type="button" (click)="initializeDemo()"
-          class="relative w-full py-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl font-black shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3">
-          <span class="text-xl">🎨</span>
-          <span>{{ 'landing.loadDemoData' | translate }}</span>
-        </button>
-        <p class="text-xs text-center text-slate-500 mt-2 font-semibold">{{ 'landing.seeAppWithData' | translate }}</p>
-      </div>
-
-      <div>
-        <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">
-          {{ 'landing.childNameLabel' | translate }} <span class="text-red-600">*</span>
-        </label>
-        <input [(ngModel)]="babyName" type="text" [placeholder]="'landing.exampleNameLuca' | translate"
-          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:ring-blue-400 focus:border-blue-400' : 'bg-slate-50 border-slate-200 text-slate-700 focus:ring-blue-500 focus:border-blue-500'"
-          class="w-full border-2 rounded-xl p-4 font-bold focus:ring-2 outline-none transition">
-      </div>
-
-      <div>
-        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-3">{{ 'landing.sexLabel' | translate }}</label>
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button" (click)="babySex = 'male'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babySex === 'male' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            👦 {{ 'landing.boy' | translate }}
-          </button>
-          <button type="button" (click)="babySex = 'female'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babySex === 'female' ? 'bg-pink-500 text-white border-pink-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            👧 {{ 'landing.girl' | translate }}
-          </button>
-        </div>
-      </div>
-
-      <div>
-        <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2">
-          {{ 'landing.birthDateLabel' | translate }} <span class="text-red-600">*</span>
-        </label>
-        <input [(ngModel)]="birthDate" type="date" lang="ro"
-          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:ring-blue-400 focus:border-blue-400' : 'bg-slate-50 border-slate-200 text-slate-700 focus:ring-blue-500 focus:border-blue-500'"
-          class="w-full border-2 rounded-xl p-4 font-bold focus:ring-2 outline-none transition">
-      </div>
-
-      <div>
-        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-3">{{ 'landing.vaccineSchedule' | translate }}</label>
-        <div class="grid grid-cols-3 gap-3">
-          <button type="button" (click)="babyCountry = 'ro'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'ro' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇷🇴 RO
-          </button>
-          <button type="button" (click)="babyCountry = 'en'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'en' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇬🇧 UK
-          </button>
-          <button type="button" (click)="babyCountry = 'it'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'it' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇮🇹 IT
-          </button>
-          <button type="button" (click)="babyCountry = 'fr'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'fr' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇫🇷 FR
-          </button>
-          <button type="button" (click)="babyCountry = 'es'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'es' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇪🇸 ES
-          </button>
-          <button type="button" (click)="babyCountry = 'de'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'de' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇩🇪 DE
-          </button>
-          <button type="button" (click)="babyCountry = 'nl'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'nl' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇳🇱 NL
-          </button>
-          <button type="button" (click)="babyCountry = 'pl'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'pl' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇵🇱 PL
-          </button>
-          <button type="button" (click)="babyCountry = 'pt'"
-            [class]="'py-4 rounded-xl font-bold text-sm transition-all border-2 ' + 
-                           (babyCountry === 'pt' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇵🇹 PT
-          </button>
-        </div>
-      </div>
-    </div>
-
-  </app-modal-layout>
+  <app-add-child-modal 
+    *ngIf="modal.modalState().addChild"
+    [title]="hasChildren ? ('landing.addAnotherChild' | translate) : ('landing.addChild' | translate)"
+    [isDemo]="isDemo"
+    [babyNameValue]="babyName"
+    [babySexValue]="babySex"
+    [birthDateValue]="birthDate"
+    [babyCountryValue]="babyCountry"
+    (close)="handleCloseAddChild()"
+    (save)="handleAddChildSave($event)"
+    (initializeDemo)="initializeDemo()">
+  </app-add-child-modal>
 
   <!-- Delete Child Modal -->
-  <div *ngIf="modal.modalState().deleteChild"
-    class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10000] p-4">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200"
-      (click)="$event.stopPropagation()">
-      <div class="flex items-start gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-2xl">🗑️</div>
-        <div>
-          <p class="text-xs font-black uppercase tracking-[0.14em] text-red-500">{{ 'landing.confirmDelete' | translate }}</p>
-          <h3 class="text-xl font-black text-slate-900">{{ 'landing.deleteChildConfirm' | translate }}</h3>
-          <p class="text-sm text-slate-600 mt-1">{{ 'landing.deleteChildMessage' | translate }}</p>
-        </div>
-      </div>
-
-      <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 text-sm text-slate-700"
-        *ngIf="childPendingDelete() as child">
-        <div class="font-black text-slate-900 truncate">{{ child.name }}</div>
-        <div class="text-xs text-slate-500">{{ 'landing.born' | translate }} {{ child.birthDate | date:'dd MMMM yyyy' }}</div>
-      </div>
-
-      <div class="flex gap-3 pt-2">
-        <button (click)="cancelDelete()"
-          class="flex-1 py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition">
-          {{ 'common.cancel' | translate }}
-        </button>
-        <button (click)="confirmDeleteChild()"
-          class="flex-1 py-3 rounded-xl font-black text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow-lg active:scale-95 transition">
-          {{ 'common.delete' | translate }}
-        </button>
-      </div>
-    </div>
-  </div>
+  <app-delete-child-modal 
+    *ngIf="modal.modalState().deleteChild"
+    [childToDelete]="childPendingDelete()"
+    (cancel)="cancelDelete()"
+    (confirm)="confirmDeleteChild()">
+  </app-delete-child-modal>
 
   <!-- Phone Numbers Modal -->
-  <div *ngIf="modal.modalState().phoneNumbers"
-    [ngClass]="isDarkMode ? 'bg-black/60' : 'bg-black/50'"
-    class="fixed inset-0 backdrop-blur-sm flex items-center justify-center z-[10000] p-4 overflow-y-auto">
-    <div [ngClass]="isDarkMode ? 'bg-slate-900 shadow-black/60' : 'bg-white shadow-2xl'"
-      class="rounded-3xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200 my-auto"
-      (click)="$event.stopPropagation()">
-      <div class="flex items-start gap-3 justify-between">
-        <div class="flex items-start gap-3 flex-1">
-          <div
-            [ngClass]="isDarkMode ? 'bg-blue-900/40 text-blue-400' : 'bg-blue-100 text-blue-600'"
-            class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
-            📞</div>
-          <div>
-            <p [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-500'" class="text-xs font-black uppercase tracking-[0.14em]">{{ 'landing.emergencyNumbers' | translate }}</p>
-            <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl font-black">{{ 'landing.usefulNumbers' | translate }}</h3>
-          </div>
-        </div>
-        <button type="button" (click)="openEditNumbersModal()" class="text-2xl hover:scale-110 transition"
-          [title]="'common.edit' | translate">
-          ✏️
-        </button>
-      </div>
-
-      <div class="space-y-2 max-h-96 overflow-y-auto">
-        @for (num of usefulNumbers(); track num.id) {
-        <a [href]="'tel:' + num.number.replace(/-/g, '')"
-          [ngClass]="isDarkMode ? 'hover:shadow-lg' : 'hover:shadow-lg'"
-          class="block p-4 rounded-2xl bg-gradient-to-br border border-opacity-60 transition"
-          [class]="getColorClasses(num.colorClass) + (isDarkMode ? ' dark-number-card' : '')">
-          <p class="text-xs font-bold uppercase tracking-wide mb-1"
-            [ngClass]="'text-' + (num.colorClass === 'red' ? (isDarkMode ? 'red-300' : 'red-600') : num.colorClass === 'purple' ? (isDarkMode ? 'purple-300' : 'purple-600') : num.colorClass === 'blue' ? (isDarkMode ? 'blue-300' : 'blue-600') : num.colorClass === 'amber' ? (isDarkMode ? 'amber-300' : 'amber-600') : num.colorClass === 'green' ? (isDarkMode ? 'green-300' : 'green-600') : (isDarkMode ? 'pink-300' : 'pink-600'))">
-            {{ num.title }}
-            @if (num.isCustom) {
-            <span [ngClass]="isDarkMode ? 'bg-slate-900/60 text-slate-100' : 'bg-slate-200 text-slate-700'" class="text-[10px] font-black px-1.5 py-0.5 rounded ml-1">CUSTOM</span>
-            }
-          </p>
-          <p class="text-lg font-black"
-            [ngClass]="'text-' + (num.colorClass === 'red' ? (isDarkMode ? 'red-100' : 'red-700') : num.colorClass === 'purple' ? (isDarkMode ? 'purple-100' : 'purple-700') : num.colorClass === 'blue' ? (isDarkMode ? 'blue-100' : 'blue-700') : num.colorClass === 'amber' ? (isDarkMode ? 'amber-100' : 'amber-700') : num.colorClass === 'green' ? (isDarkMode ? 'green-100' : 'green-700') : (isDarkMode ? 'pink-100' : 'pink-700'))">
-            {{ num.number }}</p>
-        </a>
-        }
-      </div>
-
-      <button (click)="modal.closePhoneNumbers()"
-        [ngClass]="isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-slate-200' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'"
-        class="w-full py-3 rounded-xl font-black active:scale-95 transition">
-        {{ 'common.close' | translate }}
-      </button>
-    </div>
-  </div>
+  <app-useful-numbers-display 
+    *ngIf="modal.modalState().phoneNumbers"
+    [numbers]="usefulNumbers()"
+    (close)="modal.closePhoneNumbers()"
+    (edit)="openEditNumbersModal()">
+  </app-useful-numbers-display>
 
   <!-- Edit Useful Numbers Modal -->
   <app-modal-layout *ngIf="modal.modalState().editPhoneNumbers" [title]="'landing.manageUsefulNumbers' | translate" icon="📞" theme="blue"
@@ -1478,100 +980,15 @@
   </app-modal-layout>
 
   <!-- Edit Child Name Modal -->
-  <app-modal-layout *ngIf="modal.modalState().editChild" [title]="'landing.modifyInfo' | translate" icon="✏️" theme="blue"
-    [showFooter]="false" [maxWidth]="'max-w-md'" (close)="closeEditChildNameModal()">
-
-    <div content class="space-y-4">
-      <div>
-        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="block text-sm font-black mb-2">
-          {{ 'landing.name' | translate }} <span class="text-red-600">{{ 'landing.required' | translate }}</span>
-        </label>
-        <input type="text" [(ngModel)]="editChildNameValue" [placeholder]="'landing.exampleNameAndrei' | translate"
-          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:ring-blue-400 focus:border-blue-400' : 'bg-white border-slate-300 text-slate-900 focus:ring-blue-500 focus:border-blue-500'"
-          class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 font-semibold transition">
-      </div>
-
-      <div>
-        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="block text-sm font-black mb-2">
-          {{ 'landing.birthDate' | translate }} <span class="text-red-600">{{ 'landing.required' | translate }}</span>
-        </label>
-        <input type="date" [(ngModel)]="editChildBirthDate"
-          [ngClass]="isDarkMode ? 'bg-slate-700 border-slate-600 text-slate-100 focus:ring-blue-400 focus:border-blue-400' : 'bg-white border-slate-300 text-slate-900 focus:ring-blue-500 focus:border-blue-500'"
-          class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 font-semibold transition">
-      </div>
-
-      <div>
-        <label [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="block text-sm font-black mb-3">{{ 'landing.vaccineSchedule' | translate }}</label>
-        <div class="grid grid-cols-3 gap-3">
-          <button type="button" (click)="editChildCountry = 'ro'"
-            [class]="'py-3 rounded-lg font-bold text-sm transition-all border-2 ' + 
-                           (editChildCountry === 'ro' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇷🇴 RO
-          </button>
-          <button type="button" (click)="editChildCountry = 'en'"
-            [class]="'py-3 rounded-lg font-bold text-sm transition-all border-2 ' + 
-                           (editChildCountry === 'en' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇬🇧 UK
-          </button>
-          <button type="button" (click)="editChildCountry = 'it'"
-            [class]="'py-3 rounded-lg font-bold text-sm transition-all border-2 ' + 
-                           (editChildCountry === 'it' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇮🇹 IT
-          </button>
-          <button type="button" (click)="editChildCountry = 'fr'"
-            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
-                           (editChildCountry === 'fr' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇫🇷 FR
-          </button>
-          <button type="button" (click)="editChildCountry = 'es'"
-            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
-                           (editChildCountry === 'es' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇪🇸 ES
-          </button>
-          <button type="button" (click)="editChildCountry = 'de'"
-            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
-                           (editChildCountry === 'de' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇩🇪 DE
-          </button>
-          <button type="button" (click)="editChildCountry = 'nl'"
-            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
-                           (editChildCountry === 'nl' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇳🇱 NL
-          </button>
-          <button type="button" (click)="editChildCountry = 'pl'"
-            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
-                           (editChildCountry === 'pl' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇵🇱 PL
-          </button>
-          <button type="button" (click)="editChildCountry = 'pt'"
-            [class]="'py-2 rounded-xl font-bold text-xs transition-all border-2 ' + 
-                           (editChildCountry === 'pt' ? 'bg-blue-500 text-white border-blue-500 shadow-lg' : (isDarkMode ? 'bg-slate-700 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'))">
-            🇵🇹 PT
-          </button>
-        </div>
-      </div>
-
-      <!-- Custom Footer with Delete Button -->
-      <div [ngClass]="isDarkMode ? 'border-slate-700' : 'border-slate-200'" class="flex flex-col gap-3 pt-4 border-t transition-colors">
-        <div class="flex gap-3">
-          <button (click)="closeEditChildNameModal()"
-            [ngClass]="isDarkMode ? 'bg-slate-700 text-slate-300 hover:bg-slate-600' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
-            class="flex-1 py-3 rounded-xl font-black active:scale-95 transition">
-            {{ 'common.cancel' | translate }}
-          </button>
-          <button (click)="saveChildName()" [disabled]="!isEditChildFormValid()"
-            class="flex-1 py-3 rounded-xl font-black text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg active:scale-95 transition">
-            {{ 'common.save' | translate }}
-          </button>
-        </div>
-        <button *ngIf="childEditingName()" (click)="openDeleteChild(childEditingName()!)"
-          class="w-full py-3 rounded-xl font-black text-white bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-          <span>🗑️</span>          <span>{{ 'landing.deleteProfile' | translate }}</span>
-        </button>
-      </div>
-    </div>
-
-  </app-modal-layout>
+  <app-edit-child-name-modal 
+    *ngIf="modal.modalState().editChild"
+    [childNameValue]="editChildNameValue"
+    [childBirthDateValue]="editChildBirthDate"
+    [childCountryValue]="editChildCountry"
+    (close)="closeEditChildNameModal()"
+    (save)="handleEditChildSave($event)"
+    (openDeleteChild)="openDeleteChild(childEditingName()!)">
+  </app-edit-child-name-modal>
 
   <!-- Medication Dose Modal -->
   <app-modal-layout *ngIf="selectedDoseInfo()" [title]="'landing.administerDose' | translate" [icon]="'💊'" [theme]="'purple'"

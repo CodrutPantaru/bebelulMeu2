@@ -33,14 +33,28 @@ import { PlatformConfigService } from "../../services/platform-config.service";
 import { SeoService } from "../../services/seo.service";
 import { Header } from "../../components/header/header";
 import { ModalLayoutComponent } from "../../components/shared/modal-layout/modal-layout.component";
-import { ToolButtonComponent, ToolButtonConfig } from "../../components/shared/tool-button/tool-button.component";
+import { ToolButtonsSectionComponent } from "../../components/shared/tool-buttons-section/tool-buttons-section.component";
 import { AffiliateService } from "../../services/affiliate.service";
 import { UsefulNumbersService } from "../../services/useful-numbers.service";
+
+// New refactored components
+import { ChildAvatarComponent } from "../../components/shared/child-avatar/child-avatar.component";
+import { ChildInfoCardComponent } from "../../components/shared/child-info-card/child-info-card.component";
+import { ActivityButtonComponent } from "../../components/shared/activity-button/activity-button.component";
+import { AddChildModalComponent } from "../../components/shared/add-child-modal/add-child-modal.component";
+import { DeleteChildModalComponent } from "../../components/shared/delete-child-modal/delete-child-modal.component";
+import { EditChildNameModalComponent } from "../../components/shared/edit-child-name-modal/edit-child-name-modal.component";
+import { UsefulNumbersDisplayComponent } from "../../components/shared/useful-numbers-display/useful-numbers-display.component";
+import { BreastfeedingTimerComponent } from "../../components/shared/breastfeeding-timer/breastfeeding-timer.component";
+
+// New refactored services
+import { BreastfeedingTimerService } from "../../services/breastfeeding-timer.service";
+import { ChildStateService } from "../../services/child-state.service";
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, ToolButtonComponent, SelectOnFocusDirective, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, SelectOnFocusDirective, TranslatePipe, ChildAvatarComponent, ChildInfoCardComponent, ActivityButtonComponent, ToolButtonsSectionComponent, AddChildModalComponent, DeleteChildModalComponent, EditChildNameModalComponent, UsefulNumbersDisplayComponent, BreastfeedingTimerComponent],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css'],
   animations: []
@@ -50,7 +64,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   private supabase = inject(SupabaseService).getClient();
   private diversificareService = inject(DiversificareService);
   router = inject(Router);
-  private route = inject(ActivatedRoute);
   private location = inject(Location);
   private medicineService = inject(MedicineService);
   private measurementService = inject(MeasurementService);
@@ -79,6 +92,11 @@ export class LandingComponent implements OnInit, OnDestroy {
   usefulNumbersService = inject(UsefulNumbersService);
   private sanitizer = inject(DomSanitizer);
   private seoService = inject(SeoService);
+  
+  // New refactored services
+  breastfeedingTimerService = inject(BreastfeedingTimerService);
+  childState = inject(ChildStateService);
+  
   Math = Math;
 
   get isDarkMode(): boolean {
@@ -98,7 +116,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   editChildCountry: 'ro' | 'en' | 'it' | 'fr' | 'es' | 'de' | 'nl' | 'pl' | 'pt' = 'ro';
   showChildDrawer = signal(false);
   selectedChildId = signal<string | null>(null);
-  
+
   // Manage body overflow based on drawer state
   private overflowEffect = effect(() => {
     if (this.showChildDrawer()) {
@@ -113,11 +131,11 @@ export class LandingComponent implements OnInit, OnDestroy {
     const children = this.storage.children();
     const activeChild = this.storage.activeChildId();
     const currentSelection = this.selectedChildId();
-    
+
     // Only auto-select if nothing is selected yet and we have children
     if (!currentSelection && children.length > 0) {
       const activeChildExists = activeChild && children.some(c => c.id === activeChild);
-      
+
       if (activeChildExists) {
         this.selectedChildId.set(activeChild);
       } else {
@@ -151,11 +169,11 @@ export class LandingComponent implements OnInit, OnDestroy {
   breastfeedingCompleted = signal(false);
   breastfeedingFinalDuration = signal(0);
   breastfeedingFinalVolume = signal(0);
-  breastfeedingTimer: any = null;
   breastSide = signal<'left' | 'right' | 'both'>('left');
   leftBreastDuration = signal(0);
   rightBreastDuration = signal(0);
   breastfeedingNotificationInterval = signal(30);
+  private breastfeedingTimerHandle: ReturnType<typeof setInterval> | null = null;
   breastfeedingTimerId: string | null = null;
   breastfeedingVolumeMode = signal<'time' | 'age' | 'blend' | 'custom'>('blend');
   usefulNumbers = signal<UsefulNumber[]>([]);
@@ -163,22 +181,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   // AdBlock detection
   hasAdBlock = signal<boolean | null>(null);
   showAdBlockModal = signal(false);
-  
-  // Tool buttons management
-  draggedButtonId = signal<string | null>(null);
-  isEditingToolButtons = signal(false);
-  disabledToolButtons = signal<string[]>([]);
-  
-  // Computed signal for disabled buttons with their full config
-  disabledToolButtonsWithConfig = computed(() => {
-    const disabled = this.disabledToolButtons();
-    const buttons = this.toolButtons();
-    return disabled
-      .map(id => buttons.find(b => b.id === id))
-      .filter((b): b is ToolButtonConfig => b !== undefined);
-  });
-
-
   
   // Drawer drag state
   private dragStartY = 0;
@@ -296,12 +298,103 @@ export class LandingComponent implements OnInit, OnDestroy {
         ? Math.floor((f.numberOfPackages * f.packageGrams) / f.doseMl)
         : 0;
       const remainingPortions = Math.max(0, totalPortions - (f.consumedPortions || 0));
-      const hasStock = remainingPortions > 0;
-      const isAssignedToThisChild = f.usedBy && f.usedBy.includes(childId);
-      
-      // Show formulas with stock OR already assigned to this child
-      return hasStock || isAssignedToThisChild;
+      return remainingPortions > 0;
     });
+  });
+
+  // Activity button configurations
+  feedingButtonConfig = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    
+    const feeding = this.lastFeeding();
+    const time = feeding ? this.getRelativeTime(feeding.timestamp, this.currentTime()) : undefined;
+    
+    return {
+      type: 'feeding' as const,
+      icon: '<svg viewBox="0 0 64 64" fill="currentColor"><path d="M50.74,9l-2.41,2.41c-2.8-1.59-5.95-1.71-8.13-.22l-.07-.07a3,3,0,0,0-4.24,0,3,3,0,0,0-.76,1.32,3,3,0,0,0-2.78.8L9,36.6a3,3,0,0,0,0,4.24L23.16,55h0a3,3,0,0,0,4.24,0L50.74,31.65A3,3,0,0,0,51.21,28a2.86,2.86,0,0,0,.94-.64,3,3,0,0,0,.54-3.47c1.6-2.18,1.5-5.4-.12-8.26L55,13.26A3,3,0,0,0,50.74,9Zm-1.42,5.66c2.39,2.39,3.18,5.6,2,7.67l-9.7-9.7C43.72,11.5,46.93,12.29,49.32,14.68Zm-12-2.13a1,1,0,0,1,1.42,0l12,12a1,1,0,0,1,0,1.41,1,1,0,0,1-1.42,0l-12-12a1,1,0,0,1,0-1.42ZM26,53.57a1,1,0,0,1-1.41,0h0L10.43,39.42a1,1,0,0,1,0-1.41l17-17L43,36.6,41.55,38l-5.66-5.66a1,1,0,0,0-1.41,1.42l5.65,5.65L37.3,42.25l-3.53-3.53a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41l3.54,3.54L33.06,46.5,27.4,40.84A1,1,0,0,0,26,42.25l5.66,5.66-2.83,2.83L25.28,47.2a1,1,0,0,0-1.41,0,1,1,0,0,0,0,1.42l3.53,3.53ZM49.32,30.23l-5,4.95L28.82,19.63l5-4.95a1,1,0,0,1,1.41,0l.71.7,12,12,1.41,1.42A1,1,0,0,1,49.32,30.23Zm4.25-18.38L51.45,14,50,12.55l2.12-2.12a1,1,0,0,1,1.42,1.42Z"/></svg>',
+      label: 'landing.feedAction',
+      lastTime: time,
+      isOverdue: this.isFeedingOverdue(child.id)
+    };
+  });
+
+  diaperButtonConfig = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    
+    const diaper = this.lastDiaperChange();
+    const time = diaper ? this.getRelativeTime(diaper.timestamp) : undefined;
+    
+    return {
+      type: 'diaper' as const,
+      icon: '<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><g transform="translate(1 1)"><path d="M511,253.72c0-11.491-6.963-20.833-17.067-24.224v-9.909c0-23.893-18.773-42.667-42.667-42.667H58.733c-23.893,0-42.667,18.773-42.667,42.667v9.909C5.963,232.887-1,242.229-1,253.72c0,11.535,7.018,20.906,17.185,24.263c0.423,14.104,2.078,27.912,4.871,41.317c0.026,0.326,0.065,0.653,0.13,0.98c19.627,92.16,92.16,164.693,184.32,184.32c0.156,0,0.277,0,0.387,0c15.862,3.348,32.287,5.12,49.107,5.12c16.82,0,33.245-1.772,49.107-5.12c0.109,0,0.231,0,0.386,0c92.16-19.627,164.693-92.16,184.32-184.32c0.064-0.321,0.103-0.647,0.129-0.975c2.794-13.406,4.449-27.216,4.872-41.322C503.982,274.626,511,265.255,511,253.72z"/></g></svg>',
+      label: 'landing.useDiaper',
+      lastTime: time,
+      isOverdue: this.isDiaperOverdue(child.id)
+    };
+  });
+
+  sleepButtonConfig = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    
+    const isTracking = this.isTrackingSleep(child.id);
+    const sleep = this.lastSleep();
+    
+    let label = 'common.lastSleep';
+    let timeValue: string | undefined;
+    
+    if (isTracking) {
+      label = 'common.sleeping';
+      timeValue = this.currentTime() ? '⏱️ ' + this.getSleepDuration(child.id) : undefined;
+    } else if (sleep) {
+      const wakeTime = sleep.date + 'T' + sleep.endTime;
+      const relTime = this.getRelativeTime(wakeTime, this.currentTime());
+      if (relTime === 'now') {
+        label = 'common.justWokeUp';
+      } else {
+        label = 'common.wokeUpAgo';
+        timeValue = relTime;
+      }
+    }
+    
+    return {
+      type: 'sleep' as const,
+      icon: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><g id="sleep"><circle cx="59" cy="48" r="1"/><circle cx="9" cy="7" r="1"/><path d="M6.7,15.4561a1,1,0,0,0-1.4141,0l-.7668.7669-.7669-.7669a1,1,0,1,0-1.414,1.414l.7669.7671-.7669.7671a1,1,0,1,0,1.414,1.4141l.7669-.767.7668.767A1,1,0,1,0,6.7,18.4043l-.767-.7671L6.7,16.87A1,1,0,0,0,6.7,15.4561Z"/><path d="M17,10a3,3,0,1,0-3-3A3.0033,3.0033,0,0,0,17,10Zm0-4a1,1,0,1,1-1,1A1.0013,1.0013,0,0,1,17,6Z"/><path d="M32,11A24,24,0,1,0,56,35,24.0275,24.0275,0,0,0,32,11Zm0,46A22,22,0,1,1,54,35,22.0248,22.0248,0,0,1,32,57Z"/><path d="M28.0449,28.43a1,1,0,0,0,.9029.57H33a1,1,0,0,0,0-2H31.0454l2.7315-3.3706A1,1,0,0,0,33,22H29a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,28.0449,28.43Z"/><path d="M41,21H39.0454l2.7315-3.3706A1,1,0,0,0,41,16H37a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,36.9478,23H41a1,1,0,0,0,0-2Z"/><path d="M46.0449,13.43a1,1,0,0,0,.9029.57H51a1,1,0,0,0,0-2H49.0454l2.7315-3.3706A1,1,0,0,0,51,7H47a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,46.0449,13.43Z"/><path d="M27.9556,36.6094a1,1,0,0,0-1.9112-.5889,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,0,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12Z"/><path d="M41.2944,35.3594a.9974.9974,0,0,0-1.25.6611,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,1,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12A1,1,0,0,0,41.2944,35.3594Z"/><path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/></g></svg>',
+      label,
+      customValue: timeValue,
+      isActive: isTracking,
+      isOverdue: this.isSleepOverdue(child.id)
+    };
+  });
+
+  medicineButtonConfig = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    
+    const hasProAccess = this.auth.hasProAccess();
+    const nextDose = hasProAccess ? this.getNextMedicationDose(child.id) : null;
+    
+    let label = hasProAccess ? 'landing.noActiveTreatment' : 'PRO';
+    let timeValue: string | undefined;
+    let isOverdue = false;
+    
+    if (hasProAccess && nextDose) {
+      label = 'landing.medicineAction';
+      timeValue = this.formatTimeUntilDose(nextDose.nextDoseTime);
+      isOverdue = timeValue === 'Acum!';
+    }
+    
+    return {
+      type: 'medicine' as const,
+      icon: '<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M29.939 22.98c-0.48-1.792-2.325-2.859-4.117-2.377-5.946 1.598-4.053 1.116-10.117 2.711-1.795 0.472-2.857 2.325-2.377 4.117s2.325 2.857 4.117 2.377c6.057-1.623 4.162-1.148 10.117-2.711 1.795-0.471 2.857-2.325 2.377-4.117zM27.589 26.475l-4.036 1.078c-2.009 0.538-3.403-4.884-1.449-5.408l4.036-1.078c3.234-0.866 4.633 4.555 1.449 5.408zM13.156 9.817c-1.089-1.090-2.858-1.090-3.948 0v0c-3.682 3.682-2.517 2.553-6.15 6.15-1.095 1.084-1.089 2.858 0 3.948s2.859 1.090 3.948 0c3.613-3.618 2.452-2.485 6.15-6.15 1.094-1.085 1.089-2.858 0-3.948zM6.453 19.78c-1.972 1.972-5.238-1.356-3.297-3.297l2.885-2.885c-0.949 0.936 2.168 4.426 3.297 3.297l-2.885 2.885zM25.768 14.288c-1.562-5.714-1.047-3.906-2.608-9.733h0c-0.462-1.724-2.236-2.749-3.961-2.287s-2.757 2.239-2.287 3.961c1.588 5.82 1.079 4.011 2.608 9.733 0.461 1.725 2.236 2.749 3.961 2.287s2.758-2.239 2.287-3.961zM20.075 15.903l-1.211-4.52c0.474 1.768 5.572 0.090 5.166-1.384l1.211 4.52c0.815 3.041-4.338 4.473-5.166 1.384z"/></svg>',
+      label,
+      customValue: timeValue,
+      isDisabled: !hasProAccess || !nextDose,
+      isPro: !hasProAccess,
+      isOverdue
+    };
   });
 
   availableDiapersForQuick = computed(() => {
@@ -320,115 +413,6 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   isDemo = false;
 
-  // Tool buttons configuration
-  toolButtons = computed(() => {
-    const allButtons: ToolButtonConfig[] = [
-      {
-        id: 'vaccines',
-        title: 'toolButton.vaccines',
-        icon: '<path d="M317.418,48.457c-8.281-8.281-21.703-8.281-29.984,0s-8.281,21.703,0,29.984l9.141,9.125L137.559,246.582 c-18.766,18.734-28.156,43.391-28.156,67.922c0,14.141,3.141,28.344,9.375,41.391l-27.719,27.719 c-2.594,2.578-4.625,5.531-6.047,8.734c-1.391,3.172-2.219,6.609-2.219,10.172c0,2.5,0.406,5.094,1.359,7.578 c0.813,2.172,2.094,4.266,3.719,6.125l-87.875,87.844H31.73l72-71.984c1.844,1.609,3.938,2.891,6.109,3.703 c2.5,0.953,5.094,1.359,7.563,1.359c3.594,0,7-0.828,10.203-2.219c3.188-1.422,6.125-3.453,8.734-6.047l27.719-27.703 c13.031,6.234,27.234,9.391,41.375,9.391c24.547,0,49.203-9.422,67.922-28.156l159.016-159.031l9.125,9.125 c8.281,8.281,21.703,8.281,29.984,0s8.281-21.719,0-29.969L317.418,48.457z M120.449,413.02c-0.656,0.656-1.375,1.125-1.953,1.375 c-0.219,0.109-0.422,0.141-0.594,0.203l-12.547-12.578c0.047-0.141,0.094-0.359,0.188-0.578c0.25-0.578,0.703-1.297,1.375-1.938 l24.172-24.188c2,2.453,4.125,4.813,6.391,7.063v0.031c0.125,0.094,0.25,0.203,0.359,0.344l0.063,0.031 c2.156,2.141,4.391,4.172,6.719,6.063L120.449,413.02z M257.496,366.52c-14.422,14.391-33.172,21.547-52.063,21.578 c-18.859-0.031-37.609-7.156-52.016-21.531c-7.203-7.188-12.594-15.484-16.188-24.344c-3.594-8.844-5.391-18.25-5.391-27.719 c0.031-18.875,7.188-37.641,21.578-52.063l159.016-159l104.063,104.063L257.496,366.52z"/>',
-        color: 'blue',
-        isPro: false,
-        action: () => this.selectChildAndNavigate()
-      },
-      {
-        id: 'measurements',
-        title: 'toolButton.measurements',
-        icon: '<path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H40a8,8,0,0,0-8,8v64H24a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/>',
-        color: 'purple',
-        isPro: false,
-        action: () => this.navigateToMeasurements()
-      },
-      {
-        id: 'temperature',
-        title: 'toolButton.temperature',
-        icon: '<path d="M14,4777 C12.346,4777 11,4775.654 11,4774 C11,4772.698 11.839,4771.599 13,4771.184 L13,4769.101 L13,4769 L15,4769 L15,4769.101 L15,4771.184 C16.161,4771.599 17,4772.698 17,4774 C17,4775.654 15.654,4777 14,4777 L14,4777 Z M13,4767 L15,4767 L15,4765 L13,4765 L13,4767 Z M13,4763 L15,4763 L15,4761 L13,4761 L13,4763 Z M17,4770.023 L17,4759 L11,4759 L11,4770.023 C9.792,4770.935 9,4772.37 9,4774 C9,4776.761 11.239,4779 14,4779 C16.761,4779 19,4776.761 19,4774 C19,4772.37 18.208,4770.935 17,4770.023 L17,4770.023 Z"/>',
-        color: 'red',
-        isPro: false,
-        action: () => this.navigateToTemperature()
-      },
-      {
-        id: 'feeding',
-        title: 'toolButton.feeding',
-        icon: '<path d="M50.74,9l-2.41,2.41c-2.8-1.59-5.95-1.71-8.13-.22l-.07-.07a3,3,0,0,0-4.24,0,3,3,0,0,0-.76,1.32,3,3,0,0,0-2.78.8L9,36.6a3,3,0,0,0,0,4.24L23.16,55h0a3,3,0,0,0,4.24,0L50.74,31.65A3,3,0,0,0,51.21,28a2.86,2.86,0,0,0,.94-.64,3,3,0,0,0,.54-3.47c1.6-2.18,1.5-5.4-.12-8.26L55,13.26A3,3,0,0,0,50.74,9Zm-1.42,5.66c2.39,2.39,3.18,5.6,2,7.67l-9.7-9.7C43.72,11.5,46.93,12.29,49.32,14.68Zm-12-2.13a1,1,0,0,1,1.42,0l12,12a1,1,0,0,1,0,1.41,1,1,0,0,1-1.42,0l-12-12a1,1,0,0,1,0-1.42ZM26,53.57a1,1,0,0,1-1.41,0h0L10.43,39.42a1,1,0,0,1,0-1.41l17-17L43,36.6,41.55,38l-5.66-5.66a1,1,0,0,0-1.41,1.42l5.65,5.65L37.3,42.25l-3.53-3.53a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41l3.54,3.54L33.06,46.5L27.4,40.84A1,1,0,0,0,26,42.25l5.66,5.66-2.83,2.83L25.28,47.2a1,1,0,0,0-1.41,0,1,1,0,0,0,0,1.42l3.53,3.53ZM49.32,30.23l-5,4.95L28.82,19.63l5-4.95a1,1,0,0,1,1.41,0l.71.7,12,12,1.41,1.42A1,1,0,0,1,49.32,30.23Zm4.25-18.38L51.45,14,50,12.55l2.12-2.12a1,1,0,0,1,1.42,1.42Z"/>',
-        color: 'emerald',
-        isPro: true,
-        action: () => this.navigateToFeeding()
-      },
-      {
-        id: 'diversificare',
-        title: 'toolButton.diversification',
-        icon: '<path d="M283.356,252.949l-27.357-20.07l-27.352-20.071c-10.318-7.574-29.321-15.282-49.585-7.073 c-17.292,7.113-31.157,15.415-42.412,24.332l55.71,40.889c4.949,3.627,6.018,10.58,2.384,15.529 c-3.633,4.95-10.586,6.018-15.536,2.385l-59.136-43.394c-25.274,27.732-31.725,58.021-39.586,76.282 c-3.233,7.514-7.013,18.461-10.92,30.87l33.956,24.92c4.95,3.633,6.018,10.593,2.385,15.542 c-3.627,4.942-10.586,6.011-15.536,2.384l-27.605-20.258c-8.395,29.014-16.317,60.004-19.703,74.605 c-7.861,33.823,3.82,46.647,14.006,54.121c10.193,7.48,25.915,14.774,55.83-2.866c22.408-13.218,87.896-54.254,110.946-74.104 c1.95-1.683,4.114-3.407,6.418-5.19l-56.605-41.538c-4.943-3.633-6.011-10.593-2.384-15.542c3.633-4.943,10.586-6.011,15.536-2.385 l61.707,45.291c23.698-19.443,51.288-49.371,56.445-109.476C306.719,276.339,293.668,260.523,283.356,252.949z"/><path d="M451.207,132.699c-39.447-0.08-115.955,55.824-140.975,72.755c-21.954,20.024-27.665,6.859-16.238-4.822 c15.796-16.143,29.716-36.902,93.153-70.357c31.826-16.778,42.318-24.426,32.293-35.012c-10.032-10.586-37.596,2.732-30.396-6.172 c7.194-8.916,18.014-41.624,7.728-49.178c-10.28-7.547-38.238,12.583-44.576,22.127c-6.345,9.544-1.91-20.751-15.014-27.143 c-13.098-6.399-17.252,5.917-23.724,41.303c-12.884,70.544-28.512,90.054-39.172,109.971c-7.714,14.4-21.987,12.89-9.471-14.053 c8.657-28.941,39.033-118.687,27.124-156.304c-11.902-37.61-46.994,0.808-38.719,22.916c-25.193-23.95-33.656,16.297-12.296,59.07 c5.183,10.386,15.341,53.646-9.725,101.274l31.705,23.262l31.706,23.27c37.91-38.198,82.232-41.484,93.687-39.654 c47.201,7.541,83.067-12.583,52.664-29.441C464.532,177.769,490.653,132.779,451.207,132.699z"/>',
-        color: 'amber',
-        isPro: true,
-        action: () => this.navigateToDiversificare()
-      },
-      {
-        id: 'teething',
-        title: 'toolButton.teething',
-        icon: '<path d="M9.19807 4.45825C8.55418 4.22291 7.94427 4 7 4C5 4 4 6 4 8.5C4 10.0985 4.40885 11.0838 4.83441 12.1093C5.0744 12.6877 5.31971 13.2788 5.5 14C5.649 14.596 5.7092 15.4584 5.77321 16.3755C5.92401 18.536 6.096 21 7.5 21C8.39898 21 8.79286 19.5857 9.22652 18.0286C9.75765 16.1214 10.3485 14 12 14C13.6515 14 14.2423 16.1214 14.7735 18.0286C15.2071 19.5857 15.601 21 16.5 21C17.904 21 18.076 18.536 18.2268 16.3755C18.2908 15.4584 18.351 14.596 18.5 14C18.6803 13.2788 18.9256 12.6877 19.1656 12.1093C19.5912 11.0838 20 10.0985 20 8.5C20 6 19 4 17 4C16.0557 4 15.4458 4.22291 14.8019 4.45825C14.082 4.72136 13.3197 5 12 5C10.6803 5 9.91796 4.72136 9.19807 4.45825Z"/>',
-        color: 'teal',
-        isPro: true,
-        action: () => this.navigateToTeething()
-      },
-      {
-        id: 'sleep',
-        title: 'toolButton.sleep',
-        icon: '<g id="sleep"><circle cx="59" cy="48" r="1"/><circle cx="9" cy="7" r="1"/><path d="M6.7,15.4561a1,1,0,0,0-1.4141,0l-.7668.7669-.7669-.7669a1,1,0,1,0-1.414,1.414l.7669.7671-.7669.7671a1,1,0,1,0,1.414,1.4141l.7669-.767.7668.767A1,1,0,1,0,6.7,18.4043l-.767-.7671L6.7,16.87A1,1,0,0,0,6.7,15.4561Z"/><path d="M17,10a3,3,0,1,0-3-3A3.0033,3.0033,0,0,0,17,10Zm0-4a1,1,0,1,1-1,1A1.0013,1.0013,0,0,1,17,6Z"/><path d="M32,11A24,24,0,1,0,56,35,24.0275,24.0275,0,0,0,32,11Zm0,46A22,22,0,1,1,54,35,22.0248,22.0248,0,0,1,32,57Z"/><path d="M28.0449,28.43a1,1,0,0,0,.9029.57H33a1,1,0,0,0,0-2H31.0454l2.7315-3.3706A1,1,0,0,0,33,22H29a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,28.0449,28.43Z"/><path d="M41,21H39.0454l2.7315-3.3706A1,1,0,0,0,41,16H37a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,36.9478,23H41a1,1,0,0,0,0-2Z"/><path d="M46.0449,13.43a1,1,0,0,0,.9029.57H51a1,1,0,0,0,0-2H49.0454l2.7315-3.3706A1,1,0,0,0,51,7H47a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,46.0449,13.43Z"/><path d="M27.9556,36.6094a1,1,0,0,0-1.9112-.5889,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,0,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12Z"/><path d="M41.2944,35.3594a.9974.9974,0,0,0-1.25.6611,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,1,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12A1,1,0,0,0,41.2944,35.3594Z"/><path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/></g>',
-        color: 'yellow',
-        isPro: false,
-        action: () => this.navigateToSleeping()
-      },
-      {
-        id: 'treatments',
-        title: 'toolButton.treatments',
-        icon: '<path d="M48.648,15.387H35.026V1.925C35.026,0.862,34.159,0,33.083,0H17.512c-1.074,0-1.941,0.862-1.941,1.925v13.461H1.948 C0.873,15.387,0,16.245,0,17.307v15.385c0,1.062,0.873,1.916,1.947,1.916h13.623v13.463c0,1.06,0.867,1.923,1.941,1.923h15.571 c1.075,0,1.941-0.863,1.941-1.923V34.608h13.622c1.075,0,1.948-0.854,1.948-1.916V17.307C50.596,16.245,49.723,15.387,48.648,15.387 z"/>',
-        color: 'rose',
-        isPro: true,
-        action: () => this.navigateToTreatments()
-      },
-      {
-        id: 'development',
-        title: 'toolButton.development',
-        icon: '<path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,200a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-8.56A32,32,0,0,1,168,200a32,32,0,0,1,0-64,8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Z"/>',
-        color: 'pink',
-        isPro: true,
-        action: () => this.navigateToDevelopment()
-      },
-      {
-        id: 'reports',
-        title: 'toolButton.reports',
-        icon: '<path d="M240,104h-8.34L208,32.37a8,8,0,0,0-15.24,1.26L169.76,104H152V48a8,8,0,0,0-16,0v56H112V32a8,8,0,0,0-16,0V104H78.24L63.24,33.63a8,8,0,0,0-15.24-1.26L24.34,104H16a8,8,0,0,0,0,16h6.86l-8.06,88.62A16,16,0,0,0,30.72,216h194.56a16,16,0,0,0,15.92-18.4l-8.06-88.62H240a8,8,0,0,0,0-16ZM82.35,136H173.65l4.8,56H77.55ZM73.52,104H182.48l11.52,32H62Z"/>',
-        color: 'slate',
-        isPro: true,
-        action: () => this.navigateToReports()
-      },
-      {
-        id: 'diapers',
-        title: 'toolButton.diaperHistory',
-        icon: '<path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/><path d="M220,180c0,8-6,12-12,12H180c-6,0-12-4-12-12v-4c0-4,2-8,6-10l12-6c2-1,4-1,6,0l12,6c4,2,6,6,6,10v4Z" opacity="0.9"/><ellipse cx="196" cy="170" rx="18" ry="8" opacity="0.7"/>',
-        color: 'emerald',
-        isPro: false,
-        action: () => this.navigateToDiaperHistory()
-      }
-    ];
-
-    // Sort buttons based on user access
-    if (this.auth.hasProAccess()) {
-      // PRO users: vaccinari, masuurari, alimentatie, diversificare, dentitie, somn, tratamente, dezvoltare, rapoarte, istoric scutece, sterge
-      return allButtons;
-    } else {
-      // Free/Guest users: Vaccinari, somn, istoric scutece, then PRO buttons, then delete
-      const freeButtons = allButtons.filter(b => !b.isPro && b.id !== 'delete');
-      const proButtons = allButtons.filter(b => b.isPro);
-      const deleteButton = allButtons.filter(b => b.id === 'delete');
-      return [...freeButtons, ...proButtons, ...deleteButton];
-    }
-  });
-
-  goToDataBackup(): void {
-    this.router.navigate(['/data-backup']);
-  }
 
   isAddChildFormValid(): boolean {
     return this.babyName.trim().length > 0 && this.birthDate.trim().length > 0;
@@ -497,8 +481,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.showDiaperAssignModal.set(true);
   }
 
-  openQuickDiaperModal(childId: string, event?: Event) {
-    event?.stopPropagation();
+  openQuickDiaperModal(childId: string) {
     this.childForQuickDiaper.set(childId);
     this.consumeDiaperFromStock.set(true);
     this.quickDiaperType.set('wet');
@@ -613,8 +596,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     return 4;                         // 12+ months: ~120-150ml → 4 scoops (mostly solids)
   }
 
-  openQuickFeedingModal(childId: string, event?: Event) {
-    event?.stopPropagation();
+  openQuickFeedingModal(childId: string) {
     this.childForQuickFeeding.set(childId);
     const defaultPortions = this.getDefaultPortions(childId);
     const defaultType = this.storage.getDefaultFeedingType();
@@ -662,7 +644,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       300 // Notify 5 minutes before limit
     );
 
-    this.breastfeedingTimer = setInterval(() => {
+    this.breastfeedingTimerHandle = setInterval(() => {
       const start = this.breastfeedingStartTime();
       if (start) {
         const elapsed = Math.floor((Date.now() - start) / 1000);
@@ -706,9 +688,9 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   stopBreastfeedingTimer() {
-    if (this.breastfeedingTimer) {
-      clearInterval(this.breastfeedingTimer);
-      this.breastfeedingTimer = null;
+    if (this.breastfeedingTimerHandle) {
+      clearInterval(this.breastfeedingTimerHandle);
+      this.breastfeedingTimerHandle = null;
     }
 
     // Unregister timer from notification service
@@ -755,9 +737,9 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   resetBreastfeedingTimer() {
     // Stop timer if running
-    if (this.breastfeedingTimer) {
-      clearInterval(this.breastfeedingTimer);
-      this.breastfeedingTimer = null;
+    if (this.breastfeedingTimerHandle) {
+      clearInterval(this.breastfeedingTimerHandle);
+      this.breastfeedingTimerHandle = null;
     }
     
     // Delete timer from database without saving
@@ -1235,16 +1217,6 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.renderer.removeClass(this.document.documentElement, 'dark');
     }
 
-    // Load disabled tool buttons
-    const savedDisabled = localStorage.getItem('disabledToolButtons');
-    if (savedDisabled) {
-      try {
-        this.disabledToolButtons.set(JSON.parse(savedDisabled));
-      } catch (e) {
-        // Invalid JSON, ignore
-      }
-    }
-
     // Clear navigation history - replace all previous entries with landing
     this.clearNavigationHistory();
     
@@ -1682,7 +1654,7 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   getDiversificareStatus(childId: string) {
     const child = this.storage.getChild(childId);
-    if (!child) return { readiness: 'too-early' as const, ageMonths: 0 };
+    if (!child) return { readiness: 'too-young' as const, ageMonths: 0 };
 
     const birth = new Date(child.birthDate);
     const now = new Date();
@@ -1698,7 +1670,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       return { readiness: 'ready' as const, ageMonths };
     }
 
-    return { readiness: 'too-early' as const, ageMonths };
+    return { readiness: 'too-young' as const, ageMonths };
   }
 
   getRecommendedStartDate(childId: string): string {
@@ -1744,6 +1716,41 @@ export class LandingComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Helper method for ChildCardComponent - returns stats array
+   */
+  getChildStats(child: Child): Array<{ label: string; value: string }> {
+    const latestWeight = this.getLatestMeasurement(child.id, 'weight');
+    const latestHeight = this.getLatestMeasurement(child.id, 'height');
+    
+    const lastFeed = this.feedingService.allFeedings()
+      .filter(f => f.childId === child.id)
+      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())[0];
+    
+    const lastDiaper = this.diaperService.allDiaperChanges()
+      .filter(d => d.childId === child.id)
+      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())[0];
+    
+    return [
+      { 
+        label: this.translate.instant('common.weight'), 
+        value: this.formatMeasurement(latestWeight, 'weight') 
+      },
+      { 
+        label: this.translate.instant('common.height'), 
+        value: this.formatMeasurement(latestHeight, 'height') 
+      },
+      { 
+        label: this.translate.instant('landing.lastFeeding'), 
+        value: lastFeed ? this.getRelativeTime(lastFeed.timestamp) : '-' 
+      },
+      { 
+        label: this.translate.instant('landing.lastDiaper'), 
+        value: lastDiaper ? this.getRelativeTime(lastDiaper.timestamp) : '-' 
+      }
+    ];
+  }
+
   startJourney() {
     if (this.babyName && this.birthDate && this.babySex) {
       const child = {
@@ -1769,6 +1776,19 @@ export class LandingComponent implements OnInit, OnDestroy {
         window.scrollTo(0, 0);
       }
     }
+  }
+
+  handleAddChildSave(data: {
+    babyName: string;
+    babySex: 'male' | 'female';
+    birthDate: string;
+    babyCountry: string;
+  }) {
+    this.babyName = data.babyName;
+    this.babySex = data.babySex;
+    this.birthDate = data.birthDate;
+    this.babyCountry = data.babyCountry as 'ro' | 'en' | 'it' | 'fr' | 'es' | 'de' | 'nl' | 'pl' | 'pt';
+    this.startJourney();
   }
 
   openDeleteChild(child: Child, event?: Event) {
@@ -1877,129 +1897,6 @@ export class LandingComponent implements OnInit, OnDestroy {
     document.addEventListener('mouseup', onEnd);
     document.addEventListener('touchmove', onMove);
     document.addEventListener('touchend', onEnd);
-  }
-
-  // Tool buttons drag and drop
-
-  onToolButtonDragStart(event: DragEvent, buttonId: string) {
-    if (!this.isEditingToolButtons()) {
-      event.preventDefault();
-      return;
-    }
-    this.draggedButtonId.set(buttonId);
-    if (event.dataTransfer) {
-      event.dataTransfer.effectAllowed = 'move';
-      event.dataTransfer.setData('text/plain', buttonId);
-      event.dataTransfer.dropEffect = 'move';
-    }
-  }
-
-  onToolButtonDragEnter(event: DragEvent, targetId: string) {
-    if (!this.isEditingToolButtons()) return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (event.dataTransfer) {
-      event.dataTransfer.dropEffect = 'move';
-      event.dataTransfer.effectAllowed = 'move';
-    }
-  }
-
-  onToolButtonDragLeave(event: DragEvent, targetId: string) {
-    if (!this.isEditingToolButtons()) return;
-    // Don't prevent default on dragleave
-  }
-
-  onToolButtonDragOver(event: DragEvent, targetId: string) {
-    if (!this.isEditingToolButtons()) return;
-    // CRITICAL: Must prevent default to allow dropping
-    event.preventDefault();
-    event.stopPropagation();
-  }
-
-  onToolButtonDrop(event: DragEvent, targetId: string) {
-    if (!this.isEditingToolButtons()) return;
-    event.preventDefault();
-    event.stopPropagation();
-    
-    this.draggedButtonId.set(null);
-  }
-
-  onDropInTrash(event: DragEvent) {
-    if (!this.isEditingToolButtons()) return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (event.dataTransfer) {
-      event.dataTransfer.dropEffect = 'move';
-    }
-    
-    const draggedId = this.draggedButtonId();
-    if (!draggedId) return;
-    
-    const disabled = this.disabledToolButtons();
-    if (!disabled.includes(draggedId)) {
-      this.disabledToolButtons.set([...disabled, draggedId]);
-      // Save to localStorage
-      localStorage.setItem('disabledToolButtons', JSON.stringify([...disabled, draggedId]));
-    }
-    this.draggedButtonId.set(null);
-  }
-
-  onTrashDragEnter(event: DragEvent) {
-    if (!this.isEditingToolButtons()) return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (event.dataTransfer) {
-      event.dataTransfer.dropEffect = 'move';
-      event.dataTransfer.effectAllowed = 'move';
-    }
-  }
-
-  onTrashDragLeave(event: DragEvent) {
-    if (!this.isEditingToolButtons()) return;
-    event.preventDefault();
-    event.stopPropagation();
-  }
-
-  onTrashDragOver(event: DragEvent) {
-    if (!this.isEditingToolButtons()) return;
-    // CRITICAL: Must prevent default to allow dropping
-    event.preventDefault();
-    event.stopPropagation();
-    if (event.dataTransfer) {
-      event.dataTransfer.dropEffect = 'move';
-      event.dataTransfer.effectAllowed = 'move';
-    }
-  }
-
-  restoreToolButton(buttonId: string) {
-    const disabled = this.disabledToolButtons();
-    const filtered = disabled.filter(id => id !== buttonId);
-    this.disabledToolButtons.set(filtered);
-    localStorage.setItem('disabledToolButtons', JSON.stringify(filtered));
-  }
-
-  onToolButtonDragEnd() {
-    this.draggedButtonId.set(null);
-    this.isEditingToolButtons.set(false);
-  }
-
-  cancelToolButtonEdit() {
-    this.isEditingToolButtons.set(false);
-    this.draggedButtonId.set(null);
-    // Reload disabled buttons from localStorage
-    const savedDisabled = localStorage.getItem('disabledToolButtons');
-    if (savedDisabled) {
-      try {
-        this.disabledToolButtons.set(JSON.parse(savedDisabled));
-      } catch (e) {
-        // Invalid JSON, ignore
-      }
-    }
-  }
-
-  finishToolButtonEdit() {
-    this.isEditingToolButtons.set(false);
-    this.draggedButtonId.set(null);
   }
 
   /**
@@ -2111,9 +2008,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     return this.sleepService.getActiveTracking(childId);
   }
 
-  toggleSleepTracking(childId: string, event: Event): void {
-    event.stopPropagation();
-
+  toggleSleepTracking(childId: string): void {
     if (this.sleepService.isTrackingSleep(childId)) {
       // Stop tracking
       const entry = this.sleepService.stopSleepTracking(childId);
@@ -2318,6 +2213,17 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.editChildBirthDate = child.birthDate;
     this.editChildCountry = child.country || 'ro';
     this.modal.openEditChild();
+  }
+
+  handleEditChildSave(data: {
+    name: string;
+    birthDate: string;
+    country: string;
+  }) {
+    this.editChildNameValue = data.name;
+    this.editChildBirthDate = data.birthDate;
+    this.editChildCountry = data.country as 'ro' | 'en' | 'it' | 'fr' | 'es' | 'de' | 'nl' | 'pl' | 'pt';
+    this.saveChildName();
   }
 
   saveChildName() {
@@ -2570,8 +2476,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     }
   }
 
-  openDoseModal(childId: string, event: Event) {
-    event.stopPropagation();
+  openDoseModal(childId: string) {
     const child = this.children.find((c: Child) => c.id === childId);
     const doseInfo = this.getNextMedicationDose(childId);
     
@@ -2773,5 +2678,19 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!lastSleep) return false;
     const diffHours = (this.currentTime().getTime() - new Date(lastSleep.date + 'T' + lastSleep.endTime).getTime()) / (1000 * 60 * 60);
     return diffHours > 4; // 4 hours since last wakeup
+  }
+
+  // Breastfeeding Timer Event Handlers
+  onTimerStart() {
+    this.startBreastfeedingTimer();
+  }
+
+  onTimerStop() {
+    this.stopBreastfeedingTimer();
+  }
+
+  onSwitchSide() {
+    const nextSide = this.breastSide() === 'left' ? 'right' : 'left';
+    this.switchBreastSide(nextSide);
   }
 }
