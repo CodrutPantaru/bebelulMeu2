@@ -46,6 +46,7 @@ import { DeleteChildModalComponent } from "../../components/shared/delete-child-
 import { EditChildNameModalComponent } from "../../components/shared/edit-child-name-modal/edit-child-name-modal.component";
 import { UsefulNumbersDisplayComponent } from "../../components/shared/useful-numbers-display/useful-numbers-display.component";
 import { BreastfeedingTimerComponent } from "../../components/shared/breastfeeding-timer/breastfeeding-timer.component";
+import { QuickFeedingModalComponent } from "../../components/shared/quick-feeding-modal/quick-feeding-modal.component";
 
 // New refactored services
 import { BreastfeedingTimerService } from "../../services/breastfeeding-timer.service";
@@ -54,7 +55,7 @@ import { ChildStateService } from "../../services/child-state.service";
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, SelectOnFocusDirective, TranslatePipe, ChildAvatarComponent, ChildInfoCardComponent, ActivityButtonComponent, ToolButtonsSectionComponent, AddChildModalComponent, DeleteChildModalComponent, EditChildNameModalComponent, UsefulNumbersDisplayComponent, BreastfeedingTimerComponent],
+  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, SelectOnFocusDirective, TranslatePipe, ChildAvatarComponent, ChildInfoCardComponent, ActivityButtonComponent, ToolButtonsSectionComponent, AddChildModalComponent, DeleteChildModalComponent, EditChildNameModalComponent, UsefulNumbersDisplayComponent, BreastfeedingTimerComponent, QuickFeedingModalComponent],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css'],
   animations: []
@@ -1015,69 +1016,6 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (totalMinutes === 0) return expectedVolume;
     const maxReasonable = Math.round(expectedVolume * 1.5);
     return Math.min(timeBasedVolume, maxReasonable);
-  }
-
-  updateQuickFeedingType(type: 'breastmilk' | 'pumped' | 'formula') {
-    this.quickFeedingForm.update(form => {
-      const next = { ...form, type };
-      if (type === 'formula') {
-        const prepared = (next.portions || 0) * 30;
-        if (next.consumedMl === null || next.consumedMl === undefined) {
-          next.consumedMl = prepared || null;
-        }
-      }
-      return next;
-    });
-    // Reset breastfeeding timer when switching away from breastmilk
-    if (type !== 'breastmilk') {
-      this.resetBreastfeedingTimer();
-    }
-  }
-
-  setAsDefaultFeedingType() {
-    const currentType = this.quickFeedingForm().type;
-    this.storage.setDefaultFeedingType(currentType);
-    this.toast.show(this.translate.instant('landing.defaultTypeSet', { type: this.getFeedingTypeLabel(currentType) }), 'success');
-  }
-
-  private getFeedingTypeLabel(type: 'breastmilk' | 'pumped' | 'formula'): string {
-    const labels = {
-      'breastmilk': this.translate.instant('landing.breastmilk'),
-      'pumped': this.translate.instant('landing.pumped'),
-      'formula': this.translate.instant('landing.formula')
-    };
-    return labels[type];
-  }
-
-  updatePumpedVolume(volume: number) {
-    const v = Number(volume);
-    if (isNaN(v)) return;
-    const clamped = Math.max(10, v);
-    this.quickFeedingForm.update(form => ({ ...form, pumpedVolume: clamped }));
-  }
-
-  updateQuickFeedingPortions(portions: number) {
-    this.quickFeedingForm.update(form => {
-      const prevPrepared = (form.portions || 0) * 30;
-      const newPortions = Math.max(1, Math.min(10, portions));
-      const newPrepared = newPortions * 30;
-      const wasDefault = form.consumedMl === null || form.consumedMl === undefined || Math.abs((form.consumedMl || 0) - prevPrepared) < 0.5;
-      return {
-        ...form,
-        portions: newPortions,
-        consumedMl: wasDefault ? newPrepared : form.consumedMl
-      };
-    });
-  }
-
-  updateQuickFeedingConsumed(volume: number) {
-    const v = Number(volume);
-    if (isNaN(v)) return;
-    this.quickFeedingForm.update(form => {
-      const prepared = (form.portions || 0) * 30;
-      const clamped = Math.max(0, Math.min(v, prepared || v));
-      return { ...form, consumedMl: clamped };
-    });
   }
 
   saveQuickFeeding() {
@@ -2692,5 +2630,27 @@ export class LandingComponent implements OnInit, OnDestroy {
   onSwitchSide() {
     const nextSide = this.breastSide() === 'left' ? 'right' : 'left';
     this.switchBreastSide(nextSide);
+  }
+
+  // Quick Feeding Modal Save Handler
+  onQuickFeedingSave(event: { form: { type: 'breastmilk' | 'pumped' | 'formula'; portions: number; pumpedVolume: number; consumedMl: number | null }; consumeFromStock: boolean }) {
+    // Sync form state from component
+    this.quickFeedingForm.set(event.form);
+    this.consumeFormulaFromStock.set(event.consumeFromStock);
+    
+    // Call existing save logic
+    this.saveQuickFeeding();
+  }
+
+  // Set default feeding type from modal
+  setAsDefaultFeedingType(type?: 'breastmilk' | 'pumped' | 'formula') {
+    const currentType = type || this.quickFeedingForm().type;
+    const labels: { [key: string]: string } = {
+      'breastmilk': this.translate.instant('landing.breastmilk'),
+      'pumped': this.translate.instant('landing.pumped'),
+      'formula': this.translate.instant('landing.formula')
+    };
+    this.storage.setDefaultFeedingType(currentType);
+    this.toast.show(this.translate.instant('landing.defaultTypeSet', { type: labels[currentType] }), 'success');
   }
 }
