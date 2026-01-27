@@ -34,7 +34,6 @@ export class PlatformConfigService {
    */
   private initializeCountryDetection(): void {
     const geoInfo = this.cloudflareCountry.getGeoInfo();
-    console.log('[PlatformConfig] Geo-targeting info:', geoInfo);
   }
 
   /**

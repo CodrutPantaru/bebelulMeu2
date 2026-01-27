@@ -9,8 +9,6 @@ bootstrapApplication(AppComponent, appConfig)
     const adSenseService = appRef.injector.get(AdSenseService);
     // Replace with your actual AdSense Publisher ID from google.com/adsense
     adSenseService.setAdClient('ca-pub-2750823075008793');
-    
-    console.log('AdSense configured. Publisher ID:', adSenseService.getAdClient());
   })
   .catch(err => {
     console.error('Bootstrap error', err);

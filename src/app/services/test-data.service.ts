@@ -22,18 +22,14 @@ export class TestDataService {
 
   enableTestData() {
     localStorage.setItem('enableTestData', 'true');
-    console.log('✅ Test data mode ENABLED. Refresh page to generate test data.');
   }
 
   disableTestData() {
     localStorage.removeItem('enableTestData');
-    console.log('❌ Test data mode DISABLED');
   }
 
   generateTestData() {
     if (!this.isTestDataEnabled()) return;
-
-    console.log('🧪 Generating test data...');
 
     // Create test child if doesn't exist
     let testChild = this.storage.children().find((c: Child) => c.name === 'Test Baby');
@@ -47,7 +43,6 @@ export class TestDataService {
         lastModified: new Date().toISOString()
       };
       this.storage.addChild(testChild);
-      console.log('✅ Created test child');
     }
 
     const childId = testChild.id;
@@ -91,8 +86,6 @@ export class TestDataService {
         });
       }
     }
-    console.log('✅ Created sleep data');
-
     // Generate Feeding data
     for (let i = 29; i >= 0; i--) {
       const date = new Date(now);
@@ -114,8 +107,6 @@ export class TestDataService {
         });
       }
     }
-    console.log('✅ Created feeding data');
-
     // Generate Measurement data
     const startWeight = 3.5;
     const startHeight = 50;
@@ -155,8 +146,6 @@ export class TestDataService {
         ageInMonths: Math.floor((date.getTime() - new Date(testChild.birthDate).getTime()) / (1000 * 60 * 60 * 24 * 30.5))
       });
     }
-    console.log('✅ Created measurement data');
-
     // Generate Diaper data
     for (let i = 29; i >= 0; i--) {
       const date = new Date(now);
@@ -178,19 +167,13 @@ export class TestDataService {
         );
       }
     }
-    console.log('✅ Created diaper data');
-
-    // Set active child
     this.storage.setActiveChild(childId);
-
-    console.log('🎉 Test data generation complete!');
   }
 
   clearTestData() {
     const testChild = this.storage.children().find((c: Child) => c.name === 'Test Baby');
     if (testChild) {
       this.storage.deleteChild(testChild.id);
-      console.log('🗑️ Test child deleted');
     }
   }
 }

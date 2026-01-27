@@ -474,7 +474,6 @@ export class SeoService {
       adSupported: geoInfo.supported
     };
 
-    console.log('[SEO] Geo-targeting analytics:', analytics);
     // TODO: Send to analytics service (e.g., Google Analytics)
   }
 }

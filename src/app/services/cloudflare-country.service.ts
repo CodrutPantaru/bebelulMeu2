@@ -40,7 +40,6 @@ export class CloudflareCountryService {
       const country = this.getCountryFromCookie();
       if (country) {
         this.countryCodeSignal.set(country);
-        console.log(`[Cloudflare] Country detected from cookie: ${country}`);
         return;
       }
       
@@ -48,11 +47,8 @@ export class CloudflareCountryService {
       const countryFromMeta = this.getCountryFromMeta();
       if (countryFromMeta) {
         this.countryCodeSignal.set(countryFromMeta);
-        console.log(`[Cloudflare] Country detected from meta: ${countryFromMeta}`);
         return;
       }
-      
-      console.log('[Cloudflare] No country data detected');
     } catch (error) {
       console.error('[Cloudflare] Error detecting country:', error);
     }

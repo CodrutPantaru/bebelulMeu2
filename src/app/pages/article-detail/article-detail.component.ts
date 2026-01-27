@@ -38,9 +38,9 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   showTOC = signal(false);
 
   ngOnInit() {
-    this.route.params.pipe(takeUntil(this.destroy$)).subscribe(async params => {
+    this.route.params.pipe(takeUntil(this.destroy$)).subscribe(params => {
       const slug = params['slug'];
-      const article = await this.articleService.getArticleBySlugWhenReady(slug);
+      const article = this.articleService.getArticleBySlug(slug);
 
       if (!article) {
         this.router.navigate(['/resources']);

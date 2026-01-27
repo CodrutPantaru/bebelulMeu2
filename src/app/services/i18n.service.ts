@@ -15,7 +15,6 @@ export class I18nService {
     // Force Romanian for search engine bots (especially for AdSense verification)
     const isBot = /bot|google|adsbot|mediapartners|bing|slurp|duckduckgo/i.test(navigator.userAgent);
     if (isBot) {
-      console.log('[I18n] Bot detected - forcing Romanian language');
       return 'ro';
     }
 
@@ -55,7 +54,6 @@ export class I18nService {
     // Force Romanian for search engine bots
     const isBot = /bot|google|adsbot|mediapartners|bing|slurp|duckduckgo/i.test(navigator.userAgent);
     if (isBot) {
-      console.log('[I18n] Bot detected in initializeLanguage - setting Romanian');
       this.setLanguage('ro');
       return;
     }
@@ -74,7 +72,6 @@ export class I18nService {
         const countryDefaultLanguage = this.cloudflareCountry.getDefaultLanguageForCountry(country);
         if (this.availableLanguages.includes(countryDefaultLanguage)) {
           languageToUse = countryDefaultLanguage;
-          console.log(`[I18n] Setting default language from country ${country}: ${languageToUse}`);
         }
       } else {
         // Use browser language
@@ -103,7 +100,6 @@ export class I18nService {
     language = language.split('-')[0].toLowerCase();
 
     if (!this.availableLanguages.includes(language)) {
-      console.warn(`Language ${language} not available. Using 'ro'.`);
       language = 'ro';
     }
 

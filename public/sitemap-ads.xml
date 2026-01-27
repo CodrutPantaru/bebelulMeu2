@@ -1,89 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   
   <url>
     <loc>https://miobebe.com/</loc>
-    <lastmod>2026-01-22</lastmod>
+    <lastmod>2026-01-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <mobile:mobile/>
     <image:image>
       <image:loc>https://miobebe.com/assets/mioBebe/miobebe.png</image:loc>
-      <image:title>Mio Bebe - Monitorizare Dezvoltare Bebe</image:title>
+      <image:title>Mio Bebe - Aplicație Baby Tracker și Monitorizare Dezvoltare Bebe</image:title>
     </image:image>
   </url>
 
   <url>
     <loc>https://miobebe.com/resources</loc>
-    <lastmod>2026-01-22</lastmod>
+    <lastmod>2026-01-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <mobile:mobile/>
+    <priority>0.90</priority>
   </url>
 
   <url>
     <loc>https://miobebe.com/meds</loc>
-    <lastmod>2026-01-22</lastmod>
+    <lastmod>2026-01-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <mobile:mobile/>
+    <priority>0.85</priority>
     <image:image>
       <image:loc>https://miobebe.com/assets/mioBebe/icon-512x512.png</image:loc>
-      <image:title>Monitorizare Medicamente Bebeluşi</image:title>
+      <image:title>Monitorizare Medicamente și Tratamente Bebeluşi</image:title>
     </image:image>
   </url>
 
   <url>
     <loc>https://miobebe.com/formula</loc>
-    <lastmod>2026-01-22</lastmod>
+    <lastmod>2026-01-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <mobile:mobile/>
+    <priority>0.85</priority>
     <image:image>
       <image:loc>https://miobebe.com/assets/mioBebe/icon-512x512.png</image:loc>
-      <image:title>Evidenţă Consum Lapte Praf</image:title>
+      <image:title>Ghid și Evidenţă Consum Lapte Praf</image:title>
     </image:image>
   </url>
 
   <url>
     <loc>https://miobebe.com/diapers</loc>
-    <lastmod>2026-01-22</lastmod>
+    <lastmod>2026-01-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <mobile:mobile/>
+    <priority>0.85</priority>
     <image:image>
       <image:loc>https://miobebe.com/assets/mioBebe/icon-512x512.png</image:loc>
-      <image:title>Jurnal Schimbare Scutece</image:title>
+      <image:title>Jurnal Schimbare Scutece și Gestionare Mărimi</image:title>
     </image:image>
   </url>
 
   <url>
     <loc>https://miobebe.com/resources/crestere-dezvoltare-repere-bebelusi</loc>
-    <lastmod>2026-01-22</lastmod>
+    <lastmod>2026-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
 
   <url>
     <loc>https://miobebe.com/resources/vaccinuri-obligatorii-calendar-romania</loc>
-    <lastmod>2026-01-22</lastmod>
+    <lastmod>2026-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
 
   <url>
     <loc>https://miobebe.com/privacy</loc>
-    <lastmod>2026-01-22</lastmod>
+    <lastmod>2026-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.1</priority>
   </url>
   <url>
     <loc>https://miobebe.com/terms</loc>
-    <lastmod>2026-01-22</lastmod>
+    <lastmod>2026-01-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.1</priority>
   </url>
 
 </urlset>

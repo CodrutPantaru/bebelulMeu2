@@ -1,46 +1,18 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { TranslateService } from '@ngx-translate/core';
-import { firstValueFrom } from 'rxjs';
 import { Article, ArticleCategory } from '../models/article.model';
+import { ALL_ARTICLES } from '../data/articles';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ArticleService {
-  private articles = signal<Article[]>([]);
-  private isLoaded = signal(false);
-  private loadPromise: Promise<void>;
+  private articles = signal<Article[]>(ALL_ARTICLES);
   private translate = inject(TranslateService);
-  constructor(private readonly http: HttpClient){
-    // Keep a promise reference so consumers can await data readiness
-    this.loadPromise = this.loadArticles();
-  }
 
-  // Load all articles from JSON files
-  private async loadArticles() {
-    if (this.isLoaded()) return;
-
-    try {
-      const articles: Article[] = [];
-      
-      // Load articles 1-9 from individual JSON files
-      for (let i = 1; i <= 10; i++) {
-        try {
-          const article = await firstValueFrom(
-            this.http.get<Article>(`/assets/data/article-${i}.json`)
-          );
-          articles.push(article);
-        } catch (error) {
-          console.error(`Failed to load article-${i}.json:`, error);
-        }
-      }
-
-      this.articles.set(articles);
-      this.isLoaded.set(true);
-    } catch (error) {
-      console.error('Failed to load articles:', error);
-    }
+  constructor() {
+    // Articles are now loaded from hardcoded data
+    console.log(`✅ Loaded ${ALL_ARTICLES.length} articles from hardcoded data`);
   }
 
   // Computed values
@@ -82,20 +54,14 @@ export class ArticleService {
     });
   });
 
-  // Get article by slug (sync, assumes data already loaded)
+  // Get article by slug
   getArticleBySlug(slug: string): Article | undefined {
     const article = this.articles().find(a => a.slug === slug);
     if (article) {
-      // Content is already in block format from JSON
+      // Content is already in block format
       return article;
     }
     return undefined;
-  }
-
-  // Get article by slug, waiting for the initial load to finish
-  async getArticleBySlugWhenReady(slug: string): Promise<Article | undefined> {
-    await this.loadPromise;
-    return this.getArticleBySlug(slug);
   }
 
   // Get articles by category
