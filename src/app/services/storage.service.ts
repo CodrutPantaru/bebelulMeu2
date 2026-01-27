@@ -23,6 +23,7 @@ import { SleepService } from './sleep.service';
 import { TemperatureService } from './temperature.service';
 import { DevelopmentService } from './development.service';
 import { TreatmentService } from './treatment.service';
+import { TummyTimeService } from './tummy-time.service';
 import { UserScopedStorageService } from './user-scoped-storage.service';
 import { I18nService } from './i18n.service';
 
@@ -45,6 +46,7 @@ export class StorageService {
   private temperatureService = inject(TemperatureService);
   private developmentService = inject(DevelopmentService);
   private treatmentService = inject(TreatmentService);
+  private tummyTimeService = inject(TummyTimeService);
   private scopedStorage = inject(UserScopedStorageService);
   private i18nService = inject(I18nService);
 
@@ -190,6 +192,7 @@ export class StorageService {
     this.diversificareService.deleteByChild(childId);
     this.teethingService.deleteByChild(childId);
     this.feedingService.deleteByChild(childId);
+    this.tummyTimeService.deleteByChild(childId);
     this.removeVaccinesForChild(childId);
     // Formula/medicines are global, no per-child data to purge
     
@@ -352,6 +355,7 @@ export class StorageService {
       formulas: this.formulaService.exportData(),
       sleeps: this.sleepService.exportData(),
       temperatures: this.temperatureService.getAllTemperatures()(),
+      tummyTimes: this.tummyTimeService.exportData(),
       developments: this.developmentService.exportData(),
       vaccineDoneMap: this.vaccineDoneMap(),
       exportedAt: new Date().toISOString()
@@ -386,6 +390,7 @@ export class StorageService {
         temperatures: this.temperatureService.getAllTemperatures()().length,
         diaperChanges: this.diaperService.getAllDiaperChanges()().length,
         developments: this.developmentService.exportData().length,
+        tummyTimes: this.tummyTimeService.exportData().length,
         vaccines: Object.keys(this.getVaccineDoneMap()).length
       };
 
@@ -460,6 +465,10 @@ export class StorageService {
         this.sleepService.setFromDrive(data.sleeps);
       }
 
+      if (data.tummyTimes && Array.isArray(data.tummyTimes)) {
+        this.tummyTimeService.setFromDrive(data.tummyTimes);
+      }
+
       // Load temperatures
       if (data.temperatures && Array.isArray(data.temperatures)) {
         this.temperatureService.setTemperaturesFromDrive(data.temperatures);
@@ -491,6 +500,7 @@ export class StorageService {
         temperatures: (data.temperatures || []).length,
         diaperChanges: (data.diaperChanges || []).length,
         developments: (data.developments || []).length,
+        tummyTimes: (data.tummyTimes || []).length,
         vaccines: data.vaccineDoneMap ? Object.keys(data.vaccineDoneMap).length : 0
       };
 
@@ -521,7 +531,6 @@ export class StorageService {
         // Merge with existing children (keep those not in Drive)
         const existingChildren = this.children();
         const mergedChildren = [...existingChildren];
-        
         for (const driveChild of filteredChildren) {
           const existingIndex = mergedChildren.findIndex(c => c.id === driveChild.id);
           if (existingIndex >= 0) {
@@ -684,6 +693,17 @@ export class StorageService {
           this.developmentService.importData(filtered);
         } catch (err) {
           console.error('Error loading developments from Drive:', err);
+          throw err;
+        }
+      }
+
+      // Load and filter tummy time
+      if (data.tummyTimes && Array.isArray(data.tummyTimes)) {
+        try {
+          const filtered = data.tummyTimes.filter((t: any) => selectedChildIds.includes(t.childId));
+          this.tummyTimeService.setFromDrive(filtered);
+        } catch (err) {
+          console.error('Error loading tummy time from Drive:', err);
           throw err;
         }
       }

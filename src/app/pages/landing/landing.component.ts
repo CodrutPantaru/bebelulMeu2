@@ -9,6 +9,7 @@ import { StorageService } from "../../services/storage.service";
 import { SupabaseService } from "../../services/supabase.service";
 import { Child } from "../../models/child.model";
 import { UsefulNumber } from "../../models/useful-number.model";
+import { ActiveTummyTimeSession } from "../../models/tummy-time.model";
 import { DiversificareService } from "../../services/diversificare.service";
 import { MedicineService } from "../../services/medicine.service";
 import { MeasurementService } from "../../services/measurement.service";
@@ -21,6 +22,7 @@ import { TreatmentService } from "../../services/treatment.service";
 import { AuthService } from "../../services/auth.service";
 import { ToastService } from "../../services/toast.service";
 import { ModalService } from "../../services/modal.service";
+import { TummyTimeService } from "../../services/tummy-time.service";
 import { DemoDataService } from "../../services/demo-data.service";
 import { PushNotificationService } from "../../services/push-notification.service";
 import { TimerNotificationService } from "../../services/timer-notification.service";
@@ -58,6 +60,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   formulaService = inject(FormulaService);
   private feedingService = inject(FeedingService);
   private sleepService = inject(SleepService);
+  private tummyTimeService = inject(TummyTimeService);
   private developmentService = inject(DevelopmentService);
   private medicationNotificationCheckInterval: any;
   private visibilityChangeListener: (() => void) | null = null;
@@ -90,6 +93,8 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   // Current language for conditional rendering
   currentLanguage = computed(() => this.i18n.currentLanguage());
+
+  currentTime = signal(new Date());
 
   babyName = '';
   birthDate = new Date().toISOString().split('T')[0];
@@ -224,6 +229,21 @@ export class LandingComponent implements OnInit, OnDestroy {
       .filter(s => s.childId === child.id)
       .sort((a, b) => (new Date(b.endTime).getTime() || new Date(b.startTime).getTime()) - (new Date(a.endTime).getTime() || new Date(a.startTime).getTime()));
     return sleeps.length > 0 ? sleeps[0] : null;
+  });
+
+  tummyTimeGoalMinutes = 30;
+
+  tummyTimeToday = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return 0;
+    const todayIso = this.currentTime().toISOString().split('T')[0];
+    return this.tummyTimeService.getTodayTotalMinutes(child.id, todayIso);
+  });
+
+  activeTummySession = computed(() => {
+    const child = this.selectedChild();
+    if (!child) return null;
+    return this.tummyTimeService.getActiveSession(child.id);
   });
 
   // UI animation state
@@ -378,6 +398,14 @@ export class LandingComponent implements OnInit, OnDestroy {
         color: 'yellow',
         isPro: false,
         action: () => this.navigateToSleeping()
+      },
+      {
+        id: 'tummyTime',
+        title: 'toolButton.tummyTime',
+        icon: '<path d="M9.5 3c-1.657 0-3 1.343-3 3 0 .341.057.668.16.974L4 10.5 5.5 12l2-2h1.2l-2.05 6.15L5 16.5 4 19l3.5 1 1.15-3.45 2.6-7.8H13v1.75c0 .966.784 1.75 1.75 1.75S16.5 11.466 16.5 10.5V9h2V7h-2V5.5C16.5 4.12 15.38 3 14 3h-4.5Zm5 2.5V7H12V5.5c0-.276.224-.5.5-.5h1.5c.276 0 .5.224.5.5Z"/>',
+        color: 'teal',
+        isPro: false,
+        action: () => this.navigateToTummyTime()
       },
       {
         id: 'treatments',
@@ -1252,6 +1280,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.feedingService.refresh();
     this.sleepService.refresh();
     this.diaperService.refreshAllDiaperChanges();
+    this.tummyTimeService.refresh();
     
     // Ensure child selection with a small delay for Android compatibility
     this.ensureChildSelection();
@@ -1271,6 +1300,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.feedingService.refresh();
       this.sleepService.refresh();
       this.diaperService.refreshAllDiaperChanges();
+      this.tummyTimeService.refresh();
     });
     
 
@@ -2092,6 +2122,13 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.router.navigate(['/sleeping']);
   }
 
+  navigateToTummyTime() {
+    const childId = this.selectedChildIdOrActive();
+    if (!childId) return;
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/tummy-time']);
+  }
+
   navigateToTreatments() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;
@@ -2125,6 +2162,43 @@ export class LandingComponent implements OnInit, OnDestroy {
     } else {
       // Start tracking
       this.sleepService.startSleepTracking(childId);
+    }
+  }
+
+  isTrackingTummyTime(childId: string): boolean {
+    return !!this.tummyTimeService.getActiveSession(childId);
+  }
+
+  getActiveTummySession(childId: string): ActiveTummyTimeSession | null {
+    return this.tummyTimeService.getActiveSession(childId);
+  }
+
+  getTummyTimeElapsed(childId: string): string {
+    const session = this.tummyTimeService.getActiveSession(childId);
+    if (!session) return '';
+
+    const minutes = Math.max(0, Math.round((this.currentTime().getTime() - new Date(session.startTime).getTime()) / 60000));
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+    return hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
+  }
+
+  getTummyTimeTodayMinutes(childId: string): number {
+    const todayIso = this.currentTime().toISOString().split('T')[0];
+    return this.tummyTimeService.getTodayTotalMinutes(childId, todayIso);
+  }
+
+  toggleTummyTime(childId: string, event: Event): void {
+    event.stopPropagation();
+
+    if (this.tummyTimeService.getActiveSession(childId)) {
+      const entry = this.tummyTimeService.stopSession(childId);
+      if (entry) {
+        this.toast.success(this.translate.instant('toasts.success.tummyTimeRecorded', { minutes: entry.duration }));
+        this.tummyTimeService.refresh();
+      }
+    } else {
+      this.tummyTimeService.startSession(childId);
     }
   }
 
@@ -2448,9 +2522,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     localStorage.setItem('breastfeedingNotificationInterval', minutes.toString());
     this.toast.success(this.translate.instant('toasts.success.notificationInterval', { minutes: minutes }), 3000);
   }
-
   // Medication dose tracking
-  currentTime = signal(new Date());
   selectedDoseInfo = signal<{
     childId: string;
     childName: string;
@@ -2759,6 +2831,13 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!lastFeed) return false;
     const diffHours = (this.currentTime().getTime() - new Date(lastFeed.timestamp).getTime()) / (1000 * 60 * 60);
     return diffHours > 4; // 4 hours recommended
+  }
+
+  isTummyTimeOverdue(childId: string): boolean {
+    const active = this.tummyTimeService.getActiveSession(childId);
+    if (active) return false;
+    const total = this.getTummyTimeTodayMinutes(childId);
+    return total < this.tummyTimeGoalMinutes;
   }
 
   isDiaperOverdue(childId: string): boolean {

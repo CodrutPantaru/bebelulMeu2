@@ -11,6 +11,7 @@ import { FormulaComponent } from './pages/formula/formula.component';
 import { DevelopmentComponent } from './pages/development/development.component';
 import { SleepingComponent } from './pages/sleeping/sleeping.component';
 import { TreatmentsComponent } from './pages/treatments/treatments.component';
+import { TummyTimeComponent } from './pages/tummy-time/tummy-time.component';
 import { LoginComponent } from './pages/login/login.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
@@ -57,6 +58,7 @@ export const routes: Routes = [
   { path: 'teething', component: TeethingComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'development', component: DevelopmentComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: 'sleeping', component: SleepingComponent }, // Free - sleep tracking
+  { path: 'tummy-time', component: TummyTimeComponent }, // Free - tummy time tracking
   { path: 'treatments', component: TreatmentsComponent, canActivate: [authGuard, proGuard] }, // Pro
   { path: '**', redirectTo: '' }
 ];

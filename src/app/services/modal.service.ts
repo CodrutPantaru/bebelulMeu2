@@ -19,6 +19,8 @@ export interface ModalState {
   addFormula: boolean;
   addVaccine: boolean;
   addSleep: boolean;
+  tummyTimeForm: boolean;
+  deleteTummyTime: boolean;
   editChild: boolean;
   deleteChild: boolean;
   phoneNumbers: boolean;
@@ -52,6 +54,8 @@ export class ModalService implements OnDestroy {
     addFormula: false,
     addVaccine: false,
     addSleep: false,
+    tummyTimeForm: false,
+    deleteTummyTime: false,
     editChild: false,
     deleteChild: false,
     phoneNumbers: false,
@@ -126,6 +130,8 @@ export class ModalService implements OnDestroy {
       addFormula: false,
       addVaccine: false,
       addSleep: false,
+      tummyTimeForm: false,
+      deleteTummyTime: false,
       editChild: false,
       deleteChild: false,
       phoneNumbers: false,
@@ -169,6 +175,8 @@ export class ModalService implements OnDestroy {
       addFormula: false,
       addVaccine: false,
       addSleep: false,
+      tummyTimeForm: false,
+      deleteTummyTime: false,
       editChild: false,
       deleteChild: false,
       phoneNumbers: false,
@@ -290,6 +298,14 @@ export class ModalService implements OnDestroy {
   toggleAddSleep() { this.toggleModal('addSleep'); }
   openAddSleep() { this.openModal('addSleep'); }
   closeAddSleep() { this.closeModal('addSleep'); }
+
+  toggleTummyTimeForm() { this.toggleModal('tummyTimeForm'); }
+  openTummyTimeForm() { this.openModal('tummyTimeForm'); }
+  closeTummyTimeForm() { this.closeModal('tummyTimeForm'); }
+
+  toggleDeleteTummyTime() { this.toggleModal('deleteTummyTime'); }
+  openDeleteTummyTime() { this.openModal('deleteTummyTime'); }
+  closeDeleteTummyTime() { this.closeModal('deleteTummyTime'); }
 
   openError(title: string, message: string) {
     this.errorTitle.set(title || this.translate.instant('common.error'));
