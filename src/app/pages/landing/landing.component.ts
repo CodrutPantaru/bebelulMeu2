@@ -36,11 +36,27 @@ import { ModalLayoutComponent } from "../../components/shared/modal-layout/modal
 import { ToolButtonComponent, ToolButtonConfig } from "../../components/shared/tool-button/tool-button.component";
 import { AffiliateService } from "../../services/affiliate.service";
 import { UsefulNumbersService } from "../../services/useful-numbers.service";
+import { QuickDiaperModalComponent } from "./modals/quick-diaper-modal.component";
+import { QuickFeedingModalComponent } from "./modals/quick-feeding-modal.component";
+import { DiaperAssignmentModalComponent } from "./modals/diaper-assignment-modal.component";
+import { DiaperWarningModalComponent } from "./modals/diaper-warning-modal.component";
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, Header, ModalLayoutComponent, ToolButtonComponent, SelectOnFocusDirective, TranslatePipe],
+  imports: [
+    CommonModule, 
+    FormsModule, 
+    RouterModule, 
+    Header, 
+    ModalLayoutComponent, 
+    ToolButtonComponent, 
+    TranslatePipe,
+    QuickDiaperModalComponent,
+    QuickFeedingModalComponent,
+    DiaperAssignmentModalComponent,
+    DiaperWarningModalComponent
+  ],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css'],
   animations: []
@@ -138,13 +154,20 @@ export class LandingComponent implements OnInit, OnDestroy {
   childForDiaperAssign = signal<string | null>(null);
   showQuickDiaperModal = signal(false);
   childForQuickDiaper = signal<string | null>(null);
-  quickDiaperType = signal<'wet' | 'poop' | 'dry'>('wet');
-  quickDiaperNote = signal('normal');
   showQuickFeedingModal = signal(false);
   childForQuickFeeding = signal<string | null>(null);
+  
+  // Quick actions state (used in saveQuick* methods)
+  quickDiaperType = signal<'wet' | 'poop' | 'dry'>('wet');
+  quickDiaperNote = signal('normal');
+  consumeDiaperFromStock = signal(true);
+  
   quickFeedingForm = signal({ type: 'breastmilk' as 'breastmilk' | 'pumped' | 'formula', portions: 1, pumpedVolume: 90, consumedMl: null as number | null });
   consumeFormulaFromStock = signal(true);
-  consumeDiaperFromStock = signal(true);
+  breastSide = signal<'left' | 'right' | 'both'>('left');
+  leftBreastDuration = signal(0);
+  rightBreastDuration = signal(0);
+  
   consumeMedicineFromStock = signal(true);
   breastfeedingStartTime = signal<number | null>(null);
   breastfeedingElapsed = signal(0);
@@ -152,9 +175,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   breastfeedingFinalDuration = signal(0);
   breastfeedingFinalVolume = signal(0);
   breastfeedingTimer: any = null;
-  breastSide = signal<'left' | 'right' | 'both'>('left');
-  leftBreastDuration = signal(0);
-  rightBreastDuration = signal(0);
   breastfeedingNotificationInterval = signal(30);
   breastfeedingTimerId: string | null = null;
   breastfeedingVolumeMode = signal<'time' | 'age' | 'blend' | 'custom'>('blend');
@@ -285,38 +305,9 @@ export class LandingComponent implements OnInit, OnDestroy {
     });
   });
 
-  availableFormulas = computed(() => {
-    const childId = this.childForQuickFeeding();
-    if (!childId) return [];
-    
-    const all = this.formulaService.allFormula();
-    return all.filter(f => {
-      // Calculate total portions from numberOfPackages * packageGrams / doseMl
-      const totalPortions = f.numberOfPackages && f.packageGrams && f.doseMl
-        ? Math.floor((f.numberOfPackages * f.packageGrams) / f.doseMl)
-        : 0;
-      const remainingPortions = Math.max(0, totalPortions - (f.consumedPortions || 0));
-      const hasStock = remainingPortions > 0;
-      const isAssignedToThisChild = f.usedBy && f.usedBy.includes(childId);
-      
-      // Show formulas with stock OR already assigned to this child
-      return hasStock || isAssignedToThisChild;
-    });
-  });
 
-  availableDiapersForQuick = computed(() => {
-    const childId = this.childForQuickDiaper();
-    if (!childId) return [];
-    
-    const all = this.diaperService.allDiapers();
-    return all.filter(d => {
-      const hasStock = d.stockCount > 0;
-      const isAssignedToThisChild = d.usedBy && d.usedBy.includes(childId);
-      
-      // Show diapers with stock OR already assigned to this child
-      return hasStock || isAssignedToThisChild;
-    });
-  });
+
+
 
   isDemo = false;
 
@@ -487,9 +478,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     return local.toISOString().slice(0, 19);
   }
 
-  hasActiveDiaper(childId: string): boolean {
-    return !!this.diaperService.getActiveDiaperByChild(childId)();
-  }
+
 
   openDiaperAssignModal(childId: string, event?: Event) {
     event?.stopPropagation();
@@ -500,20 +489,12 @@ export class LandingComponent implements OnInit, OnDestroy {
   openQuickDiaperModal(childId: string, event?: Event) {
     event?.stopPropagation();
     this.childForQuickDiaper.set(childId);
-    this.consumeDiaperFromStock.set(true);
-    this.quickDiaperType.set('wet');
-    this.quickDiaperNote.set('normal');
     this.showQuickDiaperModal.set(true);
   }
 
   closeQuickDiaperModal() {
     this.showQuickDiaperModal.set(false);
     this.childForQuickDiaper.set(null);
-  }
-
-  onDiaperNoteInput(event: Event) {
-    const value = ((event.target as HTMLInputElement).value || '').trim();
-    this.quickDiaperNote.set(value || 'normal');
   }
 
   closeDiaperAssignModal() {
@@ -528,71 +509,6 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.diaperService.addChildToDiaper(diaperId, childId);
     this.toast.success(this.translate.instant('toasts.success.diaperBatchAssigned'));
     this.closeDiaperAssignModal();
-  }
-
-  assignDiaperAndContinue(diaperId: string) {
-    const childId = this.childForQuickDiaper();
-    if (!childId) return;
-    
-    // Assign diaper to child if not already assigned
-    const diaper = this.diaperService.allDiapers().find(d => d.id === diaperId);
-    if (diaper && (!diaper.usedBy || !diaper.usedBy.includes(childId))) {
-      this.diaperService.addChildToDiaper(diaperId, childId);
-    }
-    
-    // Enable stock consumption by default when selecting
-    this.consumeDiaperFromStock.set(true);
-  }
-
-  getDiaperLabel(diaper: any): string {
-    const brandLabels: Record<string, string> = {
-      'pampers': 'Pampers',
-      'pampers-premium': 'Pampers Premium',
-      'huggies': 'Huggies',
-      'libero': 'Libero',
-      'lillydoo': 'Lillydoo',
-      'other': 'Altele'
-    };
-    const sizeLabels: Record<string, string> = {
-      'newborn': this.translate.instant('landing.diaperSizes.newborn'),
-      'small': this.translate.instant('landing.diaperSizes.small'),
-      'medium': this.translate.instant('landing.diaperSizes.medium'),
-      'large': this.translate.instant('landing.diaperSizes.large'),
-      'xlarge': this.translate.instant('landing.diaperSizes.xlarge')
-    };
-    return `${brandLabels[diaper.brand] || diaper.brand} - ${sizeLabels[diaper.size] || diaper.size}`;
-  }
-
-  canSaveQuickFeeding(): boolean {
-    const form = this.quickFeedingForm();
-    
-    // For direct breastfeeding, must be complete (timer stopped)
-    if (form.type === 'breastmilk') {
-      return this.breastfeedingCompleted();
-    }
-    
-    // For pumped milk, always valid
-    if (form.type === 'pumped') return true;
-    
-    // For formula, validate portions and actual consumption
-    if (form.type === 'formula') {
-      const portions = form.portions || 0;
-      const preparedVolume = portions > 0 ? portions * 30 : 0;
-      const consumed = form.consumedMl ?? preparedVolume;
-      return portions > 0 && preparedVolume > 0 && consumed > 0 && consumed <= preparedVolume + 1e-6;
-    }
-    
-    return false;
-  }
-
-  hasActiveFormula(childId: string): boolean {
-    return !!this.formulaService.getActiveFormulaByChild(childId)();
-  }
-
-  assignFormulaAndContinue(formulaId: string) {
-    const childId = this.childForQuickFeeding()!;
-    this.formulaService.addChildToFormula(formulaId, childId);
-    // Form will automatically update since we're using signals
   }
 
   getDefaultPortions(childId: string): number {
@@ -635,13 +551,6 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.leftBreastDuration.set(0);
     this.rightBreastDuration.set(0);
     this.breastSide.set('left');
-  }
-
-  getFormulaPortions(formula: any): number {
-    if (!formula.numberOfPackages || !formula.packageGrams || !formula.doseMl) return 0;
-    const totalPortions = Math.floor((formula.numberOfPackages * formula.packageGrams) / formula.doseMl);
-    const consumed = formula.consumedPortions || 0;
-    return Math.max(0, totalPortions - consumed);
   }
 
   startBreastfeedingTimer() {
@@ -1035,134 +944,34 @@ export class LandingComponent implements OnInit, OnDestroy {
     return Math.min(timeBasedVolume, maxReasonable);
   }
 
-  updateQuickFeedingType(type: 'breastmilk' | 'pumped' | 'formula') {
-    this.quickFeedingForm.update(form => {
-      const next = { ...form, type };
-      if (type === 'formula') {
-        const prepared = (next.portions || 0) * 30;
-        if (next.consumedMl === null || next.consumedMl === undefined) {
-          next.consumedMl = prepared || null;
-        }
-      }
-      return next;
-    });
-    // Reset breastfeeding timer when switching away from breastmilk
-    if (type !== 'breastmilk') {
-      this.resetBreastfeedingTimer();
-    }
-  }
-
-  setAsDefaultFeedingType() {
-    const currentType = this.quickFeedingForm().type;
-    this.storage.setDefaultFeedingType(currentType);
-    this.toast.show(this.translate.instant('landing.defaultTypeSet', { type: this.getFeedingTypeLabel(currentType) }), 'success');
-  }
-
-  private getFeedingTypeLabel(type: 'breastmilk' | 'pumped' | 'formula'): string {
-    const labels = {
-      'breastmilk': this.translate.instant('landing.breastmilk'),
-      'pumped': this.translate.instant('landing.pumped'),
-      'formula': this.translate.instant('landing.formula')
-    };
-    return labels[type];
-  }
-
-  updatePumpedVolume(volume: number) {
-    const v = Number(volume);
-    if (isNaN(v)) return;
-    const clamped = Math.max(10, v);
-    this.quickFeedingForm.update(form => ({ ...form, pumpedVolume: clamped }));
-  }
-
-  updateQuickFeedingPortions(portions: number) {
-    this.quickFeedingForm.update(form => {
-      const prevPrepared = (form.portions || 0) * 30;
-      const newPortions = Math.max(1, Math.min(10, portions));
-      const newPrepared = newPortions * 30;
-      const wasDefault = form.consumedMl === null || form.consumedMl === undefined || Math.abs((form.consumedMl || 0) - prevPrepared) < 0.5;
-      return {
-        ...form,
-        portions: newPortions,
-        consumedMl: wasDefault ? newPrepared : form.consumedMl
-      };
-    });
-  }
-
-  updateQuickFeedingConsumed(volume: number) {
-    const v = Number(volume);
-    if (isNaN(v)) return;
-    this.quickFeedingForm.update(form => {
-      const prepared = (form.portions || 0) * 30;
-      const clamped = Math.max(0, Math.min(v, prepared || v));
-      return { ...form, consumedMl: clamped };
-    });
-  }
-
-  saveQuickFeeding() {
-    const childId = this.childForQuickFeeding();
+  saveQuickFeeding(event: { childId: string; type: 'breastmilk' | 'pumped' | 'formula'; volumeMl: number; notes: string; consumeFromStock: boolean }) {
+    const childId = event.childId;
     if (!childId) return;
 
-    const form = this.quickFeedingForm();
     const activeFormula = this.formulaService.getActiveFormulaByChild(childId)();
-    
-    let volumeMl: number;
-    let notes: string;
-    
-    if (form.type === 'breastmilk') {
-      // Use calculated volume from breastfeeding timer
-      volumeMl = this.breastfeedingCompleted() ? this.breastfeedingFinalVolume() : this.calculateBreastmilkVolume();
-      const leftMins = Math.floor(this.leftBreastDuration() / 60);
-      const rightMins = Math.floor(this.rightBreastDuration() / 60);
-      const leftSecs = this.leftBreastDuration() % 60;
-      const rightSecs = this.rightBreastDuration() % 60;
-      
-      let breastInfo = '';
-      if (leftMins > 0 || leftSecs > 0) {
-        breastInfo += `${this.translate.instant('landing.leftBreast')}: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
-      }
-      if (rightMins > 0 || rightSecs > 0) {
-        if (breastInfo) breastInfo += ' | ';
-        breastInfo += `${this.translate.instant('landing.rightBreast')}: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
-      }
-      
-      notes = this.translate.instant('landing.breastfeedingNote', { info: breastInfo, volume: volumeMl });
-    } else if (form.type === 'pumped') {
-      volumeMl = form.pumpedVolume;
-      notes = this.translate.instant('landing.pumpedMilkNote', { volume: volumeMl });
-    } else {
-      // Formula: calculate prepared vs. consumed
-      const scoops = form.portions;
-      const preparedVolume = scoops * 30;
-      const consumed = form.consumedMl ?? preparedVolume;
-      const safeConsumed = Math.max(0, Math.min(consumed, preparedVolume));
-      volumeMl = safeConsumed;
-      notes = safeConsumed < preparedVolume
-        ? this.translate.instant('landing.formulaNoteFull', { scoops, grams: scoops * 5, consumed: safeConsumed, prepared: preparedVolume })
-        : this.translate.instant('landing.formulaNoteShort', { scoops, grams: scoops * 5 });
-    }
 
     // Add feeding record
     this.feedingService.addFeeding({
       childId,
-      volumeMl,
-      preparedVolumeMl: form.type === 'formula' ? form.portions * 30 : undefined,
-      preparedPortions: form.type === 'formula' ? form.portions : undefined,
-      type: form.type,
+      volumeMl: event.volumeMl,
+      preparedVolumeMl: event.type === 'formula' ? this.quickFeedingForm().portions * 30 : undefined,
+      preparedPortions: event.type === 'formula' ? this.quickFeedingForm().portions : undefined,
+      type: event.type,
       // Use local time (no UTC shift) so timer resets correctly for formula/pumped/mixt
       timestamp: this.getLocalIsoSeconds(),
-      notes,
-      formulaLotId: form.type === 'formula' && activeFormula ? activeFormula.id : undefined
+      notes: event.notes,
+      formulaLotId: event.type === 'formula' && activeFormula ? activeFormula.id : undefined
     });
 
     // Consume scoops from formula lot stock if applicable
     // stockCount is in scoops (măsuri/linguriți), so we consume the exact number used
-    if (form.type === 'formula' && activeFormula && this.consumeFormulaFromStock()) {
-      const scoops = form.portions;
+    if (event.type === 'formula' && activeFormula && event.consumeFromStock) {
+      const scoops = this.quickFeedingForm().portions;
       this.formulaService.consumePortionsFromLot(activeFormula.id, scoops);
       this.notifyIfHalfBoxOrLess(activeFormula.id);
     }
 
-    this.toast.success(this.translate.instant('toasts.success.feedingSaved', { volume: volumeMl }));
+    this.toast.success(this.translate.instant('toasts.success.feedingSaved', { volume: event.volumeMl }));
     this.closeQuickFeedingModal();
   }
 
@@ -1196,11 +1005,6 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.formulaService.addChildToFormula(formulaId, childId);
     this.toast.success(this.translate.instant('toasts.success.formulaBatchAssigned'));
     this.closeQuickFeedingModal();
-  }
-
-  getFormulaLabel(formula: any): string {
-    const variant = formula.variant ? ` - ${this.translate.instant('landing.variant')} ${formula.variant}` : '';
-    return `${formula.brand}${variant} - ${formula.doseMl}ml/${this.translate.instant('landing.portion')}`;
   }
 
   @HostListener('window:popstate', ['$event'])
@@ -1536,18 +1340,18 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   // Use the active diaper lot for the child and decrement stock by 1
-  useActiveDiaper() {
-    const childId = this.childForQuickDiaper();
+  useActiveDiaper(event: { childId: string; type: 'wet' | 'poop' | 'dry'; notes: string; diaperIds: string[]; consumeFromStock: boolean }) {
+    const childId = event.childId;
     if (!childId) return;
 
     // If user doesn't want to consume from stock, just close modal
     const activeDiaper = this.diaperService.getActiveDiaperByChild(childId)();
 
     // Log the change regardless of stock consumption
-    this.diaperService.logDiaperChange(childId, activeDiaper?.id, this.consumeDiaperFromStock(), this.quickDiaperType(), this.quickDiaperNote());
+    this.diaperService.logDiaperChange(childId, activeDiaper?.id, event.consumeFromStock, event.type, event.notes);
 
     // If user doesn't want to consume from stock, just log and close
-    if (!this.consumeDiaperFromStock()) {
+    if (!event.consumeFromStock) {
       this.toast.success(this.translate.instant('toasts.success.diaperRecorded'));
       this.closeQuickDiaperModal();
       return;
