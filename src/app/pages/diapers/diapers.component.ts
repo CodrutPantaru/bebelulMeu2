@@ -17,12 +17,11 @@ import { Header } from '../../components/header/header';
 
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
-import { SeoContentComponent } from '../../components/shared/seo-content/seo-content.component';
 
 @Component({
   selector: 'app-diapers',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective, SeoContentComponent],
+  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, ModalLayoutComponent, SelectOnFocusDirective],
   templateUrl: './diapers.component.html',
   styleUrl: './diapers.component.css'
 })

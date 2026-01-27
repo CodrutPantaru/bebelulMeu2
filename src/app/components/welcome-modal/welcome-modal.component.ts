@@ -60,7 +60,6 @@ export class WelcomeModalComponent implements OnInit, OnDestroy {
 
     // Don't show modal for search engine crawlers/bots
     if (this.isBotUserAgent()) {
-      console.log('[WelcomeModal] Bot detected - suppressing modal');
       return;
     }
 

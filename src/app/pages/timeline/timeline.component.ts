@@ -196,7 +196,6 @@ export class TimelineComponent implements OnInit {
     if (!activeChildId) return;
 
     const selectedDate = this.vaccineDate();
-    console.log('Saving vaccine with date:', item.id, selectedDate);
 
     // Mark as done in doneMap with date
     this.doneMap.update(map => {

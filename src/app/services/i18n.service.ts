@@ -148,7 +148,6 @@ export class I18nService {
       }
     } catch (e) {
       // Silently ignore any errors updating manifest
-      console.debug('Could not update PWA manifest:', e);
     }
   }
 

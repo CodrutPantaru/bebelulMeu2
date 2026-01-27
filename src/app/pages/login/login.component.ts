@@ -47,7 +47,6 @@ export class LoginComponent {
     // Load dark mode preference from localStorage
     const savedDarkMode = localStorage.getItem('darkMode');
     this.isDarkMode = savedDarkMode === 'true';
-    console.log('Dark mode on init:', this.isDarkMode, 'localStorage value:', savedDarkMode);
     this.applyDarkMode();
   }
 
@@ -55,7 +54,6 @@ export class LoginComponent {
     this.isDarkMode = !this.isDarkMode;
     localStorage.setItem('darkMode', this.isDarkMode.toString());
     this.applyDarkMode();
-    console.log('Dark mode toggled:', this.isDarkMode);
   }
 
   private applyDarkMode() {
@@ -63,11 +61,9 @@ export class LoginComponent {
     if (this.isDarkMode) {
       this.renderer.addClass(htmlElement, 'dark');
       this.renderer.setAttribute(htmlElement, 'data-theme', 'dark');
-      console.log('Dark mode applied - HTML classes:', htmlElement.className);
     } else {
       this.renderer.removeClass(htmlElement, 'dark');
       this.renderer.setAttribute(htmlElement, 'data-theme', 'light');
-      console.log('Dark mode removed - HTML classes:', htmlElement.className);
     }
   }
 

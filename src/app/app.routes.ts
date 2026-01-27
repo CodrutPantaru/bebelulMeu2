@@ -1,62 +1,52 @@
 import { Routes } from '@angular/router';
-import { LandingComponent } from './pages/landing/landing.component';
-import { TimelineComponent } from './pages/timeline/timeline.component';
-import { MeasurementsComponent } from './pages/measurements/measurements.component';
-import { MedsComponent } from './pages/meds/meds.component';
-import { DiapersComponent } from './pages/diapers/diapers.component';
-import { DiversificareComponent } from './pages/diversificare/diversificare.component';
-import { TeethingComponent } from './pages/teething/teething.component';
-import { FeedingComponent } from './pages/feeding/feeding.component';
-import { FormulaComponent } from './pages/formula/formula.component';
-import { DevelopmentComponent } from './pages/development/development.component';
-import { SleepingComponent } from './pages/sleeping/sleeping.component';
-import { TreatmentsComponent } from './pages/treatments/treatments.component';
-import { LoginComponent } from './pages/login/login.component';
-import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
-import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
-import { UpgradeComponent } from './pages/upgrade/upgrade.component';
-import { SettingsComponent } from './pages/settings/settings.component';
-import { ConfigComponent } from './pages/config/config.component';
-import { DataBackupComponent } from './pages/data-backup/data-backup.component';
-import { PrivacyComponent } from './pages/privacy/privacy.component';
-import { TermsComponent } from './pages/terms/terms.component';
-import { ChangelogComponent } from './pages/changelog/changelog.component';
-import { ResourcesComponent } from './pages/resources/resources.component';
-import { ArticleDetailComponent } from './pages/article-detail/article-detail.component';
-import { DiaperHistoryComponent } from './pages/diaper-history/diaper-history.component';
-import { TemperatureComponent } from './pages/temperature/temperature.component';
-import { ReportsComponent } from './pages/reports/reports.component';
 import { authGuard } from './guards/auth.guard';
 import { proGuard } from './guards/pro.guard';
 import { platformGuard } from './guards/platform.guard';
 
 export const routes: Routes = [
-  { path: '', component: LandingComponent },
-  { path: 'login', component: LoginComponent, canActivate: [platformGuard] },
-  { path: 'forgot-password', component: ForgotPasswordComponent, canActivate: [platformGuard] },
-  { path: 'reset-password', component: ResetPasswordComponent, canActivate: [platformGuard] },
-  { path: 'upgrade', component: UpgradeComponent },
-  { path: 'settings', component: SettingsComponent },
-  { path: 'config', component: ConfigComponent },
-  { path: 'data-backup', component: DataBackupComponent },
-  { path: 'privacy', component: PrivacyComponent },
-  { path: 'terms', component: TermsComponent },
-  { path: 'changelog', component: ChangelogComponent },
-  { path: 'resources', component: ResourcesComponent }, // Resources & Articles (SEO)
-  { path: 'resources/:slug', component: ArticleDetailComponent }, // Article detail
-  { path: 'diaper-history', component: DiaperHistoryComponent }, // Free - Diaper change history with charts
-  { path: 'reports', component: ReportsComponent, canActivate: [authGuard, proGuard] }, // Free - Generate PDF reports
-  { path: 'timeline', component: TimelineComponent }, // Free - vaccination timeline
-  { path: 'measurements', component: MeasurementsComponent }, // Free/guest; charts remain PRO
-  { path: 'temperature', component: TemperatureComponent }, // Free - temperature tracking
-  { path: 'meds', component: MedsComponent }, // Free - medicine cabinet
-  { path: 'diapers', component: DiapersComponent }, // Free - global diapers inventory
-  { path: 'diversificare', component: DiversificareComponent, canActivate: [authGuard, proGuard] }, // Pro
-  { path: 'feeding', component: FeedingComponent, canActivate: [authGuard, proGuard] }, // Pro
-  { path: 'formula', component: FormulaComponent }, // Free - global formula inventory
-  { path: 'teething', component: TeethingComponent, canActivate: [authGuard, proGuard] }, // Pro
-  { path: 'development', component: DevelopmentComponent, canActivate: [authGuard, proGuard] }, // Pro
-  { path: 'sleeping', component: SleepingComponent }, // Free - sleep tracking
-  { path: 'treatments', component: TreatmentsComponent, canActivate: [authGuard, proGuard] }, // Pro
+  // Landing page - keep static (homepage)
+  { path: '', loadComponent: () => import('./pages/landing/landing.component').then(m => m.LandingComponent) },
+  
+  // Auth routes
+  { path: 'login', loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent), canActivate: [platformGuard] },
+  { path: 'forgot-password', loadComponent: () => import('./pages/forgot-password/forgot-password.component').then(m => m.ForgotPasswordComponent), canActivate: [platformGuard] },
+  { path: 'reset-password', loadComponent: () => import('./pages/reset-password/reset-password.component').then(m => m.ResetPasswordComponent), canActivate: [platformGuard] },
+  
+  // Settings & Info
+  { path: 'upgrade', loadComponent: () => import('./pages/upgrade/upgrade.component').then(m => m.UpgradeComponent) },
+  { path: 'settings', loadComponent: () => import('./pages/settings/settings.component').then(m => m.SettingsComponent) },
+  { path: 'config', loadComponent: () => import('./pages/config/config.component').then(m => m.ConfigComponent) },
+  { path: 'data-backup', loadComponent: () => import('./pages/data-backup/data-backup.component').then(m => m.DataBackupComponent) },
+  { path: 'privacy', loadComponent: () => import('./pages/privacy/privacy.component').then(m => m.PrivacyComponent) },
+  { path: 'terms', loadComponent: () => import('./pages/terms/terms.component').then(m => m.TermsComponent) },
+  { path: 'changelog', loadComponent: () => import('./pages/changelog/changelog.component').then(m => m.ChangelogComponent) },
+  
+  // Resources & Articles (SEO)
+  { path: 'resources', loadComponent: () => import('./pages/resources/resources.component').then(m => m.ResourcesComponent) },
+  { path: 'resources/:slug', loadComponent: () => import('./pages/article-detail/article-detail.component').then(m => m.ArticleDetailComponent) },
+  
+  // Free tracking tools
+  { path: 'timeline', loadComponent: () => import('./pages/timeline/timeline.component').then(m => m.TimelineComponent) },
+  { path: 'measurements', loadComponent: () => import('./pages/measurements/measurements.component').then(m => m.MeasurementsComponent) },
+  { path: 'temperature', loadComponent: () => import('./pages/temperature/temperature.component').then(m => m.TemperatureComponent) },
+  { path: 'diaper-history', loadComponent: () => import('./pages/diaper-history/diaper-history.component').then(m => m.DiaperHistoryComponent) },
+  { path: 'sleeping', loadComponent: () => import('./pages/sleeping/sleeping.component').then(m => m.SleepingComponent) },
+  
+  // Inventory/Info pages
+  { path: 'meds', loadComponent: () => import('./pages/meds/meds.component').then(m => m.MedsComponent) },
+  { path: 'diapers', loadComponent: () => import('./pages/diapers/diapers.component').then(m => m.DiapersComponent) },
+  { path: 'formula', loadComponent: () => import('./pages/formula/formula.component').then(m => m.FormulaComponent) },
+  
+  // Reports
+  { path: 'reports', loadComponent: () => import('./pages/reports/reports.component').then(m => m.ReportsComponent), canActivate: [authGuard, proGuard] },
+  
+  // PRO features
+  { path: 'diversificare', loadComponent: () => import('./pages/diversificare/diversificare.component').then(m => m.DiversificareComponent), canActivate: [authGuard, proGuard] },
+  { path: 'feeding', loadComponent: () => import('./pages/feeding/feeding.component').then(m => m.FeedingComponent), canActivate: [authGuard, proGuard] },
+  { path: 'teething', loadComponent: () => import('./pages/teething/teething.component').then(m => m.TeethingComponent), canActivate: [authGuard, proGuard] },
+  { path: 'development', loadComponent: () => import('./pages/development/development.component').then(m => m.DevelopmentComponent), canActivate: [authGuard, proGuard] },
+  { path: 'treatments', loadComponent: () => import('./pages/treatments/treatments.component').then(m => m.TreatmentsComponent), canActivate: [authGuard, proGuard] },
+  
+  // Catch-all
   { path: '**', redirectTo: '' }
 ];

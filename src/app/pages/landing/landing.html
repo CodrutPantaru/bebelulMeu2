@@ -1,6 +1,10 @@
-﻿<app-header [showBack]="false" [title]="'landing.appTitle' | translate" [subtitle]="'landing.dashboard' | translate"
-  [breastfeedingDuration]="getBreastfeedingDuration()" [isBreastfeedingActive]="isBreastfeedingActive()">
-</app-header>
+﻿@defer {
+  <app-header [showBack]="false" [title]="'landing.appTitle' | translate" [subtitle]="'landing.dashboard' | translate"
+    [breastfeedingDuration]="getBreastfeedingDuration()" [isBreastfeedingActive]="isBreastfeedingActive()">
+  </app-header>
+} @placeholder {
+  <div class="h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700"></div>
+}
 
 <!-- AdBlock Modal - Completely blocks the app -->
 @if (showAdBlockModal() && false) {
@@ -48,7 +52,8 @@
 <div [class.opacity-30]="showAdBlockModal()" [class.pointer-events-none]="showAdBlockModal()">
 
 <!-- Diaper Warning Modal -->
-<app-modal-layout *ngIf="showDiaperWarningModal()" [title]="'diapers.runningOut' | translate" [icon]="'⚠️'" [theme]="'orange'"
+@defer (when showDiaperWarningModal()) {
+<app-modal-layout [title]="'diapers.runningOut' | translate" [icon]="'⚠️'" [theme]="'orange'"
   [closeLabel]="'landing.laterButton' | translate" [saveLabel]="'landing.buyNowButton' | translate" [isSaveDisabled]="false" (close)="closeDiaperWarningModal()"
   (save)="buyDiapersNow()">
   <div content class="space-y-4">
@@ -59,9 +64,11 @@
     </div>
   </div>
 </app-modal-layout>
+}
 
 <!-- Diaper Assign Modal -->
-<app-modal-layout *ngIf="showDiaperAssignModal()" [title]="'landing.assignDiaperBatch' | translate" [icon]="'📦'"
+@defer (when showDiaperAssignModal()) {
+<app-modal-layout [title]="'landing.assignDiaperBatch' | translate" [icon]="'📦'"
   [theme]="'green'" [closeLabel]="'common.cancel' | translate" [saveLabel]="''" [isSaveDisabled]="true"
   (close)="closeDiaperAssignModal()">
   <div content class="space-y-4">
@@ -96,9 +103,11 @@
     }
   </div>
 </app-modal-layout>
+}
 
 <!-- Quick Diaper Modal -->
-<app-modal-layout *ngIf="showQuickDiaperModal()" [title]="'landing.usedDiaper' | translate" [icon]="'🧷'" [theme]="'green'"
+@defer (when showQuickDiaperModal()) {
+<app-modal-layout [title]="'landing.usedDiaper' | translate" [icon]="'🧷'" [theme]="'green'"
   [closeLabel]="'common.cancel' | translate" [saveLabel]="'landing.use' | translate" [isSaveDisabled]="false" (close)="closeQuickDiaperModal()"
   (save)="useActiveDiaper()">
   <div content class="space-y-4">
@@ -225,9 +234,11 @@
     </div>
   </div>
 </app-modal-layout>
+}
 
 <!-- Quick Feeding Modal -->
-<app-modal-layout *ngIf="showQuickFeedingModal()" [title]="'landing.quickFeeding' | translate" [icon]="'🍼'" [theme]="'emerald'"
+@defer (when showQuickFeedingModal()) {
+<app-modal-layout [title]="'landing.quickFeeding' | translate" [icon]="'🍼'" [theme]="'emerald'"
   [closeLabel]="'common.cancel' | translate" [saveLabel]="'landing.feed' | translate"
   [showSaveButton]="quickFeedingForm().type !== 'breastmilk' && !isBreastfeedingActive() && canSaveQuickFeeding()"
   [isSaveDisabled]="!canSaveQuickFeeding() || isBreastfeedingActive()" [isCloseDisabled]="isBreastfeedingActive()"
@@ -489,6 +500,7 @@
     }
   </div>
 </app-modal-layout>
+}
 
 <div [ngClass]="{ 
   'landing-bg-girl': selectedChild()?.sex === 'female',
@@ -912,7 +924,11 @@
               [style.userSelect]="'none'"
               class="transition-all duration-200 relative group block">
               <div class="w-full" (click)="isEditingToolButtons() && $event.stopPropagation()">
-                <app-tool-button [config]="button" [hasProAccess]="auth.hasProAccess()"></app-tool-button>
+                @defer {
+                  <app-tool-button [config]="button" [hasProAccess]="auth.hasProAccess()"></app-tool-button>
+                } @placeholder {
+                  <div class="h-24 bg-slate-100 dark:bg-slate-700 rounded-xl animate-pulse"></div>
+                }
               </div>
               <!-- Visual drag indicator when hovering in edit mode -->
               @if (isEditingToolButtons()) {
@@ -1233,7 +1249,8 @@
 
 
   <!-- Add Child Modal -->
-  <app-modal-layout *ngIf="modal.modalState().addChild"
+  @defer (when modal.modalState().addChild) {
+  <app-modal-layout
     [title]="hasChildren ? ('landing.addAnotherChild' | translate) : ('landing.addChild' | translate)" icon="👶" theme="blue" [showFooter]="true"
     [showSaveButton]="true" [saveLabel]="'common.save' | translate" [closeLabel]="'common.cancel' | translate" [isSaveDisabled]="!isAddChildFormValid()"
     [maxWidth]="'max-w-md'" (close)="handleCloseAddChild()" (save)="startJourney()">
@@ -1432,9 +1449,11 @@
       </button>
     </div>
   </div>
+  }
 
   <!-- Edit Useful Numbers Modal -->
-  <app-modal-layout *ngIf="modal.modalState().editPhoneNumbers" [title]="'landing.manageUsefulNumbers' | translate" icon="📞" theme="blue"
+  @defer (when modal.modalState().editPhoneNumbers) {
+  <app-modal-layout [title]="'landing.manageUsefulNumbers' | translate" icon="📞" theme="blue"
     [showFooter]="true" [showSaveButton]="false" [closeLabel]="'landing.done' | translate" [maxWidth]="'max-w-2xl'"
     (close)="closeEditNumbersModal()">
 
@@ -1556,9 +1575,11 @@
     </div>
 
   </app-modal-layout>
+  }
 
   <!-- Edit Child Name Modal -->
-  <app-modal-layout *ngIf="modal.modalState().editChild" [title]="'landing.modifyInfo' | translate" icon="✏️" theme="blue"
+  @defer (when modal.modalState().editChild) {
+  <app-modal-layout [title]="'landing.modifyInfo' | translate" icon="✏️" theme="blue"
     [showFooter]="false" [maxWidth]="'max-w-md'" (close)="closeEditChildNameModal()">
 
     <div content class="space-y-4">
@@ -1652,9 +1673,11 @@
     </div>
 
   </app-modal-layout>
+  }
 
   <!-- Medication Dose Modal -->
-  <app-modal-layout *ngIf="selectedDoseInfo()" [title]="'landing.administerDose' | translate" [icon]="'💊'" [theme]="'purple'"
+  @defer (when selectedDoseInfo()) {
+  <app-modal-layout [title]="'landing.administerDose' | translate" [icon]="'💊'" [theme]="'purple'"
     [closeLabel]="'common.cancel' | translate" [saveLabel]="'landing.administer' | translate" (close)="closeDoseModal()" (save)="administreDose()">
     <div content class="space-y-4">
       @if (selectedDoseInfo()) {
@@ -1748,5 +1771,6 @@
       }
     </div>
   </app-modal-layout>
+  }
 </div>
 </div>

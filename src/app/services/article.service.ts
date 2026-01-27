@@ -12,7 +12,6 @@ export class ArticleService {
 
   constructor() {
     // Articles are now loaded from hardcoded data
-    console.log(`✅ Loaded ${ALL_ARTICLES.length} articles from hardcoded data`);
   }
 
   // Computed values
