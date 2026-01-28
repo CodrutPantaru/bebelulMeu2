@@ -187,7 +187,6 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
             <label class="text-slate-600 dark:text-slate-400 text-xs font-black uppercase tracking-widest block mb-2">{{ 'landing.actualQuantity' | translate }}</label>
             <div class="flex items-center gap-3">
               <input type="number" [ngModel]="feedingForm().consumedMl" (ngModelChange)="updateQuickFeedingConsumed($event)"
-                (blur)="autoFillConsumedMl()"
                 min="0" [max]="feedingForm().portions * 30" step="10" [placeholder]="'landing.exPumpedVolume' | translate" appSelectOnFocus
                 [ngClass]="isDarkMode ? 'w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg bg-slate-700 border-slate-600' : 'w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg bg-white border-slate-200'" />
               <span class="text-slate-600 dark:text-slate-400 font-bold">ml</span>
@@ -404,17 +403,12 @@ export class QuickFeedingModalComponent {
 
   updateFeedingPortions(portions: number) {
     if (portions < 1) return;
-    this.feedingForm.update(f => ({ ...f, portions }));
+    this.feedingForm.update(f => ({ ...f, portions,  consumedMl: portions * 30 }));
+
   }
 
   updateQuickFeedingConsumed(consumedMl: number | null) {
     this.feedingForm.update(f => ({ ...f, consumedMl }));
-  }
-
-  autoFillConsumedMl() {
-    if (this.feedingForm().consumedMl === null || this.feedingForm().consumedMl === undefined) {
-      this.feedingForm.update(f => ({ ...f, consumedMl: f.portions * 30 }));
-    }
   }
 
   startBreastfeedingTimer() {
