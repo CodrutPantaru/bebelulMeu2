@@ -933,91 +933,6 @@
     </div>
 
   </app-modal-layout>
-
-  <!-- Delete Child Modal -->
-  <div *ngIf="modal.modalState().deleteChild"
-    class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10000] p-4">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200"
-      (click)="$event.stopPropagation()">
-      <div class="flex items-start gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-2xl">🗑️</div>
-        <div>
-          <p class="text-xs font-black uppercase tracking-[0.14em] text-red-500">{{ 'landing.confirmDelete' | translate }}</p>
-          <h3 class="text-xl font-black text-slate-900">{{ 'landing.deleteChildConfirm' | translate }}</h3>
-          <p class="text-sm text-slate-600 mt-1">{{ 'landing.deleteChildMessage' | translate }}</p>
-        </div>
-      </div>
-
-      <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 text-sm text-slate-700"
-        *ngIf="childPendingDelete() as child">
-        <div class="font-black text-slate-900 truncate">{{ child.name }}</div>
-        <div class="text-xs text-slate-500">{{ 'landing.born' | translate }} {{ child.birthDate | date:'dd MMMM yyyy' }}</div>
-      </div>
-
-      <div class="flex gap-3 pt-2">
-        <button (click)="cancelDelete()"
-          class="flex-1 py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition">
-          {{ 'common.cancel' | translate }}
-        </button>
-        <button (click)="confirmDeleteChild()"
-          class="flex-1 py-3 rounded-xl font-black text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow-lg active:scale-95 transition">
-          {{ 'common.delete' | translate }}
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Phone Numbers Modal -->
-  <div *ngIf="modal.modalState().phoneNumbers"
-    [ngClass]="isDarkMode ? 'bg-black/60' : 'bg-black/50'"
-    class="fixed inset-0 backdrop-blur-sm flex items-center justify-center z-[10000] p-4 overflow-y-auto">
-    <div [ngClass]="isDarkMode ? 'bg-slate-900 shadow-black/60' : 'bg-white shadow-2xl'"
-      class="rounded-3xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200 my-auto"
-      (click)="$event.stopPropagation()">
-      <div class="flex items-start gap-3 justify-between">
-        <div class="flex items-start gap-3 flex-1">
-          <div
-            [ngClass]="isDarkMode ? 'bg-blue-900/40 text-blue-400' : 'bg-blue-100 text-blue-600'"
-            class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
-            📞</div>
-          <div>
-            <p [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-500'" class="text-xs font-black uppercase tracking-[0.14em]">{{ 'landing.emergencyNumbers' | translate }}</p>
-            <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl font-black">{{ 'landing.usefulNumbers' | translate }}</h3>
-          </div>
-        </div>
-        <button type="button" (click)="openEditNumbersModal()" class="text-2xl hover:scale-110 transition"
-          [title]="'common.edit' | translate">
-          ✏️
-        </button>
-      </div>
-
-      <div class="space-y-2 max-h-96 overflow-y-auto">
-        @for (num of usefulNumbers(); track num.id) {
-        <a [href]="'tel:' + num.number.replace(/-/g, '')"
-          [ngClass]="isDarkMode ? 'hover:shadow-lg' : 'hover:shadow-lg'"
-          class="block p-4 rounded-2xl bg-gradient-to-br border border-opacity-60 transition"
-          [class]="getColorClasses(num.colorClass) + (isDarkMode ? ' dark-number-card' : '')">
-          <p class="text-xs font-bold uppercase tracking-wide mb-1"
-            [ngClass]="'text-' + (num.colorClass === 'red' ? (isDarkMode ? 'red-300' : 'red-600') : num.colorClass === 'purple' ? (isDarkMode ? 'purple-300' : 'purple-600') : num.colorClass === 'blue' ? (isDarkMode ? 'blue-300' : 'blue-600') : num.colorClass === 'amber' ? (isDarkMode ? 'amber-300' : 'amber-600') : num.colorClass === 'green' ? (isDarkMode ? 'green-300' : 'green-600') : (isDarkMode ? 'pink-300' : 'pink-600'))">
-            {{ num.title }}
-            @if (num.isCustom) {
-            <span [ngClass]="isDarkMode ? 'bg-slate-900/60 text-slate-100' : 'bg-slate-200 text-slate-700'" class="text-[10px] font-black px-1.5 py-0.5 rounded ml-1">CUSTOM</span>
-            }
-          </p>
-          <p class="text-lg font-black"
-            [ngClass]="'text-' + (num.colorClass === 'red' ? (isDarkMode ? 'red-100' : 'red-700') : num.colorClass === 'purple' ? (isDarkMode ? 'purple-100' : 'purple-700') : num.colorClass === 'blue' ? (isDarkMode ? 'blue-100' : 'blue-700') : num.colorClass === 'amber' ? (isDarkMode ? 'amber-100' : 'amber-700') : num.colorClass === 'green' ? (isDarkMode ? 'green-100' : 'green-700') : (isDarkMode ? 'pink-100' : 'pink-700'))">
-            {{ num.number }}</p>
-        </a>
-        }
-      </div>
-
-      <button (click)="modal.closePhoneNumbers()"
-        [ngClass]="isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-slate-200' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'"
-        class="w-full py-3 rounded-xl font-black active:scale-95 transition">
-        {{ 'common.close' | translate }}
-      </button>
-    </div>
-  </div>
   }
 
   <!-- Edit Useful Numbers Modal -->
@@ -1342,4 +1257,89 @@
   </app-modal-layout>
   }
 </div>
+</div>
+
+<!-- Delete Child Modal - Outside main content div to avoid pointer-events-none -->
+<div *ngIf="modal.modalState().deleteChild"
+  class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[10000] p-4">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200"
+    (click)="$event.stopPropagation()">
+    <div class="flex items-start gap-3">
+      <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-2xl">🗑️</div>
+      <div>
+        <p class="text-xs font-black uppercase tracking-[0.14em] text-red-500">{{ 'landing.confirmDelete' | translate }}</p>
+        <h3 class="text-xl font-black text-slate-900">{{ 'landing.deleteChildConfirm' | translate }}</h3>
+        <p class="text-sm text-slate-600 mt-1">{{ 'landing.deleteChildMessage' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 text-sm text-slate-700"
+      *ngIf="childPendingDelete() as child">
+      <div class="font-black text-slate-900 truncate">{{ child.name }}</div>
+      <div class="text-xs text-slate-500">{{ 'landing.born' | translate }} {{ child.birthDate | date:'dd MMMM yyyy' }}</div>
+    </div>
+
+    <div class="flex gap-3 pt-2">
+      <button (click)="cancelDelete()"
+        class="flex-1 py-3 rounded-xl font-black text-slate-700 bg-slate-100 hover:bg-slate-200 active:scale-95 transition">
+        {{ 'common.cancel' | translate }}
+      </button>
+      <button (click)="confirmDeleteChild()"
+        class="flex-1 py-3 rounded-xl font-black text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow-lg active:scale-95 transition">
+        {{ 'common.delete' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Phone Numbers Modal - Outside main content div to avoid pointer-events-none -->
+<div *ngIf="modal.modalState().phoneNumbers"
+  [ngClass]="isDarkMode ? 'bg-black/60' : 'bg-black/50'"
+  class="fixed inset-0 backdrop-blur-sm flex items-center justify-center z-[10000] p-4 overflow-y-auto">
+  <div [ngClass]="isDarkMode ? 'bg-slate-900 shadow-black/60' : 'bg-white shadow-2xl'"
+    class="rounded-3xl w-full max-w-md p-7 space-y-5 animate-in zoom-in duration-200 my-auto"
+    (click)="$event.stopPropagation()">
+    <div class="flex items-start gap-3 justify-between">
+      <div class="flex items-start gap-3 flex-1">
+        <div
+          [ngClass]="isDarkMode ? 'bg-blue-900/40 text-blue-400' : 'bg-blue-100 text-blue-600'"
+          class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
+          📞</div>
+        <div>
+          <p [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-500'" class="text-xs font-black uppercase tracking-[0.14em]">{{ 'landing.emergencyNumbers' | translate }}</p>
+          <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-xl font-black">{{ 'landing.usefulNumbers' | translate }}</h3>
+        </div>
+      </div>
+      <button type="button" (click)="openEditNumbersModal()" class="text-2xl hover:scale-110 transition"
+        [title]="'common.edit' | translate">
+        ✏️
+      </button>
+    </div>
+
+    <div class="space-y-2 max-h-96 overflow-y-auto">
+      @for (num of usefulNumbers(); track num.id) {
+      <a [href]="'tel:' + num.number.replace(/-/g, '')"
+        [ngClass]="isDarkMode ? 'hover:shadow-lg' : 'hover:shadow-lg'"
+        class="block p-4 rounded-2xl bg-gradient-to-br border border-opacity-60 transition"
+        [class]="getColorClasses(num.colorClass) + (isDarkMode ? ' dark-number-card' : '')">
+        <p class="text-xs font-bold uppercase tracking-wide mb-1"
+          [ngClass]="'text-' + (num.colorClass === 'red' ? (isDarkMode ? 'red-300' : 'red-600') : num.colorClass === 'purple' ? (isDarkMode ? 'purple-300' : 'purple-600') : num.colorClass === 'blue' ? (isDarkMode ? 'blue-300' : 'blue-600') : num.colorClass === 'amber' ? (isDarkMode ? 'amber-300' : 'amber-600') : num.colorClass === 'green' ? (isDarkMode ? 'green-300' : 'green-600') : (isDarkMode ? 'pink-300' : 'pink-600'))">
+          {{ num.title }}
+          @if (num.isCustom) {
+          <span [ngClass]="isDarkMode ? 'bg-slate-900/60 text-slate-100' : 'bg-slate-200 text-slate-700'" class="text-[10px] font-black px-1.5 py-0.5 rounded ml-1">CUSTOM</span>
+          }
+        </p>
+        <p class="text-lg font-black"
+          [ngClass]="'text-' + (num.colorClass === 'red' ? (isDarkMode ? 'red-100' : 'red-700') : num.colorClass === 'purple' ? (isDarkMode ? 'purple-100' : 'purple-700') : num.colorClass === 'blue' ? (isDarkMode ? 'blue-100' : 'blue-700') : num.colorClass === 'amber' ? (isDarkMode ? 'amber-100' : 'amber-700') : num.colorClass === 'green' ? (isDarkMode ? 'green-100' : 'green-700') : (isDarkMode ? 'pink-100' : 'pink-700'))">
+          {{ num.number }}</p>
+      </a>
+      }
+    </div>
+
+    <button (click)="modal.closePhoneNumbers()"
+      [ngClass]="isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-slate-200' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'"
+      class="w-full py-3 rounded-xl font-black active:scale-95 transition">
+      {{ 'common.close' | translate }}
+    </button>
+  </div>
 </div>
