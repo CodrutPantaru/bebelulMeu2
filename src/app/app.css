@@ -9,6 +9,11 @@ main.with-header-footer {
   padding-bottom: 80px; /* Space for fixed footer */
 }
 
+/* Additional padding when banner ad is visible at bottom */
+main.with-banner-ad {
+  padding-bottom: calc(80px + 65px) !important; /* Footer space + Banner ad space (~65px) */
+}
+
 /* Smooth transitions */
 * {
   -webkit-tap-highlight-color: transparent;

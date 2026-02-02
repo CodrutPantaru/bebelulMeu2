@@ -2,7 +2,7 @@
 
 <app-welcome-modal></app-welcome-modal>
 
-<main class="flex flex-col overflow-auto">
+<main class="flex flex-col overflow-auto" [class.with-banner-ad]="admob.bannerAdVisible()">
   <div class="flex-1 overflow-auto">
     <router-outlet></router-outlet>
   </div>

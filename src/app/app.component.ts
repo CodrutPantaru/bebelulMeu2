@@ -19,6 +19,7 @@ import { AuthService } from './services/auth.service';
 import { PwaService } from './services/pwa.service';
 import { CapacitorService } from './core/capacitor.service';
 import { DarkModeService } from './services/dark-mode.service';
+import { AdMobService } from './services/admob.service';
 import { ToastContainerComponent } from './components/toast-container/toast-container.component';
 import { ModalLayoutComponent } from './components/shared/modal-layout/modal-layout.component';
 import { FreeTrialWelcomeComponent } from './components/free-trial-welcome/free-trial-welcome.component';
@@ -52,8 +53,9 @@ import { EnvConfig } from './config/env.config';
 })
 export class AppComponent implements OnInit, OnDestroy {
   protected readonly title = signal('Bebelul Meu');
-  private i18n = inject(I18nService); // Initialize translations
+  // private i18n = inject(I18nService); // TODO: Lazy load i18n
   private darkMode = inject(DarkModeService); // Initialize dark mode (will restore from localStorage)
+  protected admob = inject(AdMobService); // Initialize AdMob (expose for template)
   protected translate = inject(TranslateService);
   private manifest = inject(ManifestService);
   modal = inject(ModalService);
@@ -149,66 +151,81 @@ export class AppComponent implements OnInit, OnDestroy {
   };
 
   ngOnInit() {
-    // Sync environment to window for early scripts (index.html)
-    EnvConfig.syncToWindow();
-
-    // Initialize Capacitor for mobile platforms
-    this.capacitor.initializeApp();
-
-    // Set default birth date to today
-    const today = new Date();
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, '0');
-    const day = String(today.getDate()).padStart(2, '0');
-    this.newBirthDate = `${year}-${month}-${day}`;
-
-    // Check if user just returned from Stripe checkout
-    this.checkUpgradeStatus();
-
-    window.addEventListener('driveSyncData', this.driveDataListener);
-    window.addEventListener('driveDataSummary', this.driveSummaryListener);
-
-    // Add global click marker
-    document.addEventListener('click', this.createClickMarker.bind(this));
-
-    // Scroll to top on every route change and update header/footer visibility
-    this.routerSub = this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event) => {
-        // Update manifest when navigation happens (in case language changed)
-        this.manifest.updateManifestLink(this.translate.currentLang);
-        
-        // Scroll to top on main content element
-        if (event.urlAfterRedirects !== '/') {
-          const mainContent = document.querySelector('app-root > main > div');
-          if (mainContent) {
-            mainContent.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }
-
-        
-        // Update current route and determine header/footer visibility
-        const nav = event as NavigationEnd;
-        this.currentRoute.set(nav.urlAfterRedirects);
-        
-        // Hide header/footer on login, landing, and feature pages (which have their own headers)
-        const hideRoutes = ['/login', '/', '/vaccinations', '/measurements', '/diapers', '/feeding', '/sleep', '/development', '/medicine', '/tracker'];
-        this.showHeaderFooter.set(!hideRoutes.includes(nav.urlAfterRedirects.split('?')[0]));
-      });
+    console.log('=== APP INIT START ===');
+    try {
+      console.log('Stage 1: Basic init');
+      // Just set birth date and that's it
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, '0');
+      const day = String(today.getDate()).padStart(2, '0');
+      this.newBirthDate = `${year}-${month}-${day}`;
       
-    // Initial check for current route
-    const initialRoute = this.router.url.split('?')[0];
-    this.currentRoute.set(initialRoute);
-    const hideRoutes = ['/login', '/', '/vaccinations', '/measurements', '/diapers', '/feeding', '/sleep', '/development', '/medicine', '/tracker'];
-    this.showHeaderFooter.set(!hideRoutes.includes(initialRoute));
+      console.log('=== APP INIT COMPLETE ===');
+      
+      // Defer EVERYTHING else
+      setTimeout(() => this.deferredInit(), 2000);
+    } catch (error) {
+      console.error('CRITICAL ERROR:', error);
+    }
+  }
 
-    // Update manifest on language changes
-    this.translate.onLangChange.subscribe(() => {
-      this.manifest.updateManifestLink(this.translate.currentLang);
-    });
+  private deferredInit(): void {
+    console.log('Deferred init starting...');
+    try {
+      // Sync environment
+      EnvConfig.syncToWindow();
 
-    // Initial manifest setup
-    this.manifest.updateManifestLink(this.translate.currentLang);
+      // Initialize Capacitor
+      this.capacitor.initializeApp();
+
+      // Initialize AdMob and show test banner ad
+      this.initializeAdMob().catch(err => console.error('AdMob error:', err));
+
+      // Check Stripe status
+      this.checkUpgradeStatus();
+
+      console.log('All deferred init complete');
+    } catch (error) {
+      console.error('Deferred init error:', error);
+    }
+  }
+
+  /**
+   * Initialize AdMob and show banner ads
+   */
+  private async initializeAdMob(): Promise<void> {
+    try {
+      if (!this.admob.isNativePlatform()) {
+        console.log('Not on native platform, skipping AdMob initialization');
+        return;
+      }
+
+      console.log('Initializing AdMob...');
+
+      // Configure AdMob with test IDs (replace with production IDs)
+      this.admob.updateConfig({
+        appId: 'ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy', // Replace with your AdMob App ID
+        bannerAdId: 'ca-app-pub-3940256099942544/6300978111', // Test Banner Ad ID
+        interstitialAdId: 'ca-app-pub-3940256099942544/1033173712', // Test Interstitial Ad ID
+        rewardAdId: 'ca-app-pub-3940256099942544/5224354917' // Test Reward Ad ID
+      });
+
+      // Show banner ad at the BOTTOM (below footer with higher padding)
+      const timeout = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error('AdMob timeout')), 5000)
+      );
+      
+      await Promise.race([
+        this.admob.showBannerAd('bottom'),
+        timeout
+      ]);
+      
+      console.log('AdMob initialized and banner ad displayed');
+    } catch (error) {
+      console.warn('AdMob initialization warning:', error);
+      // Don't throw - let app continue even if AdMob fails
+    }
   }
 
 
