@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ModalService } from '../../services/modal.service';
 import { AuthService } from '../../services/auth.service';
@@ -16,7 +16,7 @@ import { Router } from '@angular/router';
         [title]="'proGuestModal.title' | translate"
         [icon]="'⭐'"
         [showFooter]="false"
-        (onClose)="close()">
+        (close)="close()">
         <div content class="w-full max-w-md mx-auto">
           <!-- Header -->
           <div class="text-center mb-6">
@@ -54,7 +54,9 @@ import { Router } from '@angular/router';
           </div>
 
           <!-- Note about authentication -->
-          <p *ngIf="!hasUsedTrial && trialDaysLeft === null" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-xs mb-6 p-3 rounded-lg" [ngClass]="isDarkMode ? 'bg-slate-800' : 'bg-slate-100'">
+          <p *ngIf="!hasUsedTrial && trialDaysLeft === null"
+             [ngClass]="isDarkMode ? 'text-slate-400 bg-slate-800' : 'text-slate-600 bg-slate-100'"
+             class="text-xs mb-6 p-3 rounded-lg">
             💡 {{ 'proGuestModal.note' | translate }}
           </p>
 
@@ -121,9 +123,13 @@ export class ProGuestModalComponent {
   auth = inject(AuthService);
   private router = inject(Router);
   private translate = inject(TranslateService);
+  private document = inject(DOCUMENT);
 
-  isDarkMode = document.documentElement.classList.contains('dark');
   isLoading = false;
+  
+  get isDarkMode(): boolean {
+    return this.document.documentElement.classList.contains('dark');
+  }
 
   get trialDaysLeft(): number | null {
     return this.modalService.proGuestTrialDaysLeft();
@@ -172,3 +178,4 @@ export class ProGuestModalComponent {
     this.router.navigate(['/login']);
   }
 }
+
