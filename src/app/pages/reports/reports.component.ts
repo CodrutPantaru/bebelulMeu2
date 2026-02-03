@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal, computed, Renderer2 } from '@angular
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Header } from '../../components/header/header';
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
 import { ReportDataService } from '../../services/report-data.service';
@@ -42,6 +42,7 @@ export class ReportsComponent implements OnInit {
   private vaccineService = inject(VaccineService);
   private storage = inject(StorageService);
   private renderer = inject(Renderer2);
+  private translate = inject(TranslateService);
   private document = inject(DOCUMENT);
   isDarkMode = false;
 
@@ -262,7 +263,7 @@ export class ReportsComponent implements OnInit {
       );
     } catch (error) {
       console.error('Error generating PDF:', error);
-      alert('Error generating PDF. Please check the console for details.');
+      alert(this.translate.instant('reports.pdfError'));
     } finally {
       this.isGenerating.set(false);
     }

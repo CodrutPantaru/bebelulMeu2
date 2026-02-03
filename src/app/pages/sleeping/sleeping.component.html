@@ -58,7 +58,7 @@
         @if (auth.hasProAccess()) {
           <div class="flex gap-2">
             <button (click)="resetChartZoom()" class="px-2 py-2 md:px-4 md:py-2 rounded-xl font-bold text-xs md:text-sm transition-all active:scale-95 whitespace-nowrap" [ngClass]="isDarkTheme ? 'bg-slate-800 text-emerald-200 hover:bg-slate-700' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-700'">
-              <span class="hidden md:inline">🔄 Reset Zoom</span>
+              <span class="hidden md:inline">🔄 {{ 'common.resetZoom' | translate }}</span>
               <span class="md:hidden">🔄</span>
             </button>
           </div>
@@ -80,7 +80,7 @@
       } @else {
         <div class="pro-cta rounded-2xl bg-white/90 border border-slate-200 shadow-md p-5 md:p-6 flex flex-col gap-3" [ngClass]="isDarkTheme ? 'bg-slate-900/70 border-slate-800 text-slate-100' : ''">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl font-bold">PRO</div>
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl font-bold">{{ 'common.pro' | translate }}</div>
             <div>
               <p class="text-base font-black" [ngClass]="isDarkTheme ? 'text-slate-100' : 'text-slate-900'">{{ 'sleeping.chartsProOnlyTitle' | translate }}</p>
               <p class="text-sm" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-600'">{{ 'sleeping.chartsProOnlyDescription' | translate }}</p>

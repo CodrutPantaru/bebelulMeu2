@@ -96,7 +96,19 @@
     "type": "Type",
     "value": "Waarde",
     "volume": "Volume",
-    "dosage": "Dosering"
+    "dosage": "Dosering",
+    "resetZoom": "Zoom opnieuw instellen",
+    "pro": "PRO",
+    "logoAlt": "Mijn Baby-logo",
+    "sleepStatusAlt": "Slaapstand",
+    "weightAlt": "Gewicht",
+    "units": {
+      "ml": "ml",
+      "tablets": "tablet",
+      "capsules": "capsule",
+      "sachets": "enveloppen",
+      "doses": "DOSES"
+    }
   },
   "errors": {
     "waitForDriveData": "Wacht tot de gegevens van Drive zijn geladen."
@@ -264,6 +276,86 @@
       "lowStock": "Voorraden raken op!",
       "message": "Je hebt nog maar {{days}} dagen. Bestel nu om niet zonder luiers te zitten.",
       "orderNow": "Nu bestellen"
+    },
+    "seo": {
+      "title": "Volledige gids: luiers kiezen en beheren",
+      "subtitle": "Nuttige informatie over maatkeuze, aanbevolen merken en luiervoorraadbeheer",
+      "size": {
+        "title": "Hoe kies je de juiste maat??",
+        "body": "Het kiezen van de juiste maat is essentieel? voor het comfort en de gezondheid van de babyhuid. Hoewel de graphics variëren? gemakkelijk onder fabrikanten is de standaardhiërarchie:",
+        "bullets": {
+          "1": "Maat 1 (Pasgeboren): 2-5 kg? voor pasgeborenen",
+          "2": "Maat 2 (Mini): 3-6 kg ? voor de eerste levensmaanden??",
+          "3": "Maat 3 (Midi): 4-9 kg ? voor steeds actievere baby's",
+          "4": "Maat 4 (Maxi): 7-18 kg ? voor de periode van de laatste wandeling",
+          "5": "Maat 5+ (Junior): 11-25 kg ? voor grote en actieve kinderen"
+        }
+      },
+      "signs": {
+        "title": "Tekent dat? klopt de maat niet?",
+        "bullets": {
+          "1": "Frequente lekkages: Ja? op de benen of rug verschijnen, is de luier meestal te klein.",
+          "2": "Rode vlekken op de huid: Indien? Er verschijnen irritaties bij de sluiting of op de dijen, het is tijd voor een grotere maat.",
+          "3": "Luier \"spelen?\": Ja? ga je verhuizen? gemakkelijk en laat vrije ruimtes over, het is te groot.",
+          "4": "Bandjes: Ja? ze ontmoeten elkaar nauwelijks in het midden, je hebt de volgende maat nodig.",
+          "5": "Terugkerende huiduitslag: kunnen ze wijzen op een allergische reactie? aan de materialen van een bepaald merk."
+        }
+      },
+      "brands": {
+        "title": "Populaire merken en functies",
+        "pampers": {
+          "title": "verwent",
+          "body": "De meest bekende? merk? (Premium Care, Active Baby, Broekreeksen). Aanbod? uitstekende absorptie? en een heel dunne buitenlaag, maar ze kunnen een specifieke lotiongeur hebben."
+        },
+        "huggies": {
+          "title": "Knuffels",
+          "body": "Gewaardeerd vanwege de elasticiteit van de rugband (Elite Soft-reeks), waardoor ruglekken worden voorkomen. Ze worden vaak als \"pluiziger\" beschouwd en zonder? sterke geur"
+        },
+        "eco": {
+          "title": "Eco-luiers / Huidvriendelijk",
+          "body": "Merken als Pufies, Lupilu (Lidl), Bambo Nature of herbruikbare kits. Ik ben vaak zonder chloor, parfum of plastic, waardoor de kans op dermatitis kleiner wordt."
+        }
+      },
+      "consumption": {
+        "title": "Gemiddeld dagelijks verbruik",
+        "body": "De frequentie van verandering varieert, maar medisch advies? is de verandering daarna? elke ontlasting of elke 3-4 uur:",
+        "table": {
+          "age": "Leeftijd?",
+          "perDay": "Luiers / dag (geschat)",
+          "perMonth": "Totaal / maand?"
+        },
+        "rows": {
+          "0": {
+            "age": "0-1 maand?",
+            "perDay": "8-12",
+            "perMonth": "~300 stuks"
+          },
+          "1": {
+            "age": "1-3 maanden",
+            "perDay": "7-10",
+            "perMonth": "~240 stuks"
+          },
+          "2": {
+            "age": "3-6 maanden",
+            "perDay": "6-8",
+            "perMonth": "~200 stuks"
+          },
+          "3": {
+            "age": "6+ maanden",
+            "perDay": "5-7",
+            "perMonth": "~160 stuks"
+          }
+        }
+      },
+      "tips": {
+        "title": "Tips om te besparen",
+        "bullets": {
+          "1": "koop pakketten zoals \"Monthly Box\" of \"Giant Pack\" (de kosten per stuk zijn aanzienlijk lager).",
+          "2": "Gebruik de prijsvergelijkingstool in de Mio Bebe-app om de beste deals te vinden.",
+          "3": "Activeren? voorraadwaarschuwingen om noodaankopen, die meestal het duurst zijn, te voorkomen.",
+          "4": "Maak geen grote voorraden van maat 1; baby's groeien heel snel in de eerste maand?!"
+        }
+      }
     }
   },
   "diaperHistory": {
@@ -349,7 +441,8 @@
       "dailyConsumption": "Dagelijks verbruik",
       "portionsPerDay": "schepjes/dag",
       "portionsPerBox": "Totaal schepjes/bus",
-      "notes": "Notities"
+      "notes": "Notities",
+      "usedBy": "Gebruikt door"
     },
     "tip": {
       "portionsPerDay": "💡 Schepjes/dag = hoeveel schepjes melk je dagelijks gebruikt voor de schatting van de resterende dagen."
@@ -404,6 +497,102 @@
       "low": "📉 Laag",
       "unknown": "ℹ️ Stel maaltijden/dag in",
       "ok": "✓ OK"
+    },
+    "seo": {
+      "title": "Volledige gids: melkformule kiezen en bereiden",
+      "subtitle": "Medische informatie over de selectie, bereiding en opslag van zuigelingenvoeding",
+      "notice": {
+        "title": "Belangrijke informatie?",
+        "body": "Exclusief borstvoeding geven? wordt het aanbevolen? tot 6 maanden. Is flesvoeding een alternatief? uitstekend?, speciaal gemaakt? om aan de voedingsbehoeften van het kind te voldoen. Adviseren? de kinderarts om de beste te kiezen? optie voor uw kind."
+      },
+      "types": {
+        "title": "Soorten formules en gebruik",
+        "stage1": {
+          "title": "Formule fase 1 (0-6 maanden)",
+          "body": "Op basis? koemelk? gewijzigd. Licht verteerbaar, met een voedingsprofiel vergelijkbaar met moedermelk. Voorbeelden: Aptamil, Nan, Similac."
+        },
+        "stage2": {
+          "title": "Formule fase 2 (6+ maanden)",
+          "body": "Het bevat een aangepast aanbod van ijzer en voedingsstoffen voor de periode van diversificatie. Heeft het consistentie?? iets dichter? dan fase 1."
+        },
+        "special": {
+          "title": "Speciale formules",
+          "body": "Gehydrolyseerd: Voor kinderen met een melkeiwitallergie. Hypoallergeen (HA): Met gedeeltelijk afgebroken eiwitten. zonder lactose?: Voor intolerantie?? aan lactose?"
+        }
+      },
+      "needs": {
+        "title": "Hoeveel melk heeft de baby nodig?",
+        "body": "De hoeveelheid is afhankelijk van gewicht en leeftijd. Een regel? algemeen? is het ongeveer 150 ml per kg lichaamsgewicht? per dag.",
+        "table": {
+          "age": "Leeftijd?",
+          "perMeal": "Ml/mas?",
+          "meals": "Maaltijden / dag"
+        },
+        "rows": {
+          "0": {
+            "age": "Week 1",
+            "perMeal": "30-90 ml",
+            "meals": "8-12"
+          },
+          "1": {
+            "age": "1-3 maanden",
+            "perMeal": "120-180 ml",
+            "meals": "6-8"
+          },
+          "2": {
+            "age": "3-6 maanden",
+            "perMeal": "180-240 ml",
+            "meals": "5-6"
+          },
+          "3": {
+            "age": "6+ maanden",
+            "perMeal": "220-240 ml",
+            "meals": "4-5"
+          }
+        },
+        "note": "Dit zijn indicatieve waarden. Ieder kindje? het is uniek. Adviseren? de kinderarts voor een gepersonaliseerde dosering."
+      },
+      "steps": {
+        "title": "Stappen voor een veilige voorbereiding? van de formule",
+        "1": "1. Bereid het water voor: Kook het water en laat het koud worden. Voor baby's jonger dan 3 maanden is het essentieel dat u ap gebruikt? vlak? getest? microbiologisch of water? gekookt? Ik heb het koud.",
+        "2": "2. Meten? met precisie: Gebruik alleen de maat uit de doos. Voeg ik toe? geschoren maatregelen, zonder? om het poeder aan te drukken.",
+        "3": "3. Optimale temperatuur?: Het water moet? heb ik ongeveer 37-40°C (controleer altijd aan de pols).",
+        "4": "4. Bestelling is belangrijk: eerst het water in de fles doen en dan toevoegen? poeder (om de juiste concentratie te garanderen?).",
+        "5": "5. Homogeniseren?: Agiteren? ok tot wanneer het poeder oplost? helemaal zonder klontjes?",
+        "6": "6. Moet ik controleren? nogmaals: De melk moet? wees warm, niet heet (om brandwonden te voorkomen).",
+        "7": "7. Conserveringsregel: Formule voorbereid? worden ze geconsumeerd? ?hoogstens een uur?. Verwarm de resterende melk niet opnieuw!"
+      },
+      "tolerance": {
+        "title": "Tekent dat? de baby verdraagt ​​het niet? formule",
+        "severe": {
+          "title": "Ernstige symptomen (noodgeval??)",
+          "items": {
+            "1": "Moeilijkheden met ademhalen / piepende ademhaling",
+            "2": "Uitgebreide uitslag op het gezicht?? of lichaam",
+            "3": "Zwelling van de lippen, tong of keel",
+            "4": "Extreme lethargie? of slaperig?? ongebruikelijk?"
+          }
+        },
+        "moderate": {
+          "title": "Matige symptomen",
+          "items": {
+            "1": "Ernstige obstipatie? of diarree",
+            "2": "Intense koliek en buikpijn",
+            "3": "Lichte irritatie in het mondgebied",
+            "4": "Frequent braken (niet alleen oprispingen)"
+          }
+        },
+        "action": "Actie: Bij ernstige klachten direct 112 bellen. Bij matige klachten contact opnemen? de kinderarts?voordat u het merk van de formule verandert?."
+      },
+      "tips": {
+        "title": "Tips voor ouders",
+        "items": {
+          "1": "koop economische of \"bulk\" -pakketten (de kosten per portie dalen).",
+          "2": "Vergelijk ik? de samenstelling van de merken; veiligheidsnormen?? zijn streng voor alle producenten.",
+          "3": "Gebruik de Mio Bebe-app om het verbruik bij te houden en waarschuwingen voor bijvullen te ontvangen.",
+          "4": "Rekening? Controleer vóór aankoop altijd de integriteit van de verpakking en de vervaldatum."
+        }
+      }
     }
   },
   "freeTrial": {
@@ -621,6 +810,78 @@
       "validDays": "Houdbaarheid (dagen)",
       "notes": "Notities",
       "notesPlaceholder": "Bijv: partij, recept, symptomen"
+    },
+    "seo": {
+      "title": "Veiligheidsgids: Geneesmiddelen en behandelingen voor baby's",
+      "subtitle": "Essentiële informatie en aanbevelingen voor een correcte administratie? van behandelingen",
+      "warning": {
+        "title": "Belangrijke waarschuwing",
+        "body": "De informatie in deze sectie is louter informatief. Adviseren? ALTIJD de kinderarts raadplegen VOORDAT u medicijnen aan de baby toedient. Neem geen medische beslissingen uitsluitend op basis van online bronnen. ?in geval van nood??, contact opnemen? meteen de 112-service."
+      },
+      "common": {
+        "title": "Gebruikelijke medicijnen voor zuigelingen",
+        "paracetamol": {
+          "title": "Paracetamol (Panadol, Efferalgan)",
+          "body": "Antithermische en veilige pijnstiller bij koorts? en pijnen. Dosis: ~15 mg/kg per dosis, maximaal 4 doses per 24 uur. Het kan worden gebruikt vanaf de leeftijd van 2 maanden (of volgens de instructies van de arts)."
+        },
+        "ibuprofen": {
+          "title": "Ibuprofen (Nurofen, Algin)",
+          "body": "Niet-steroïde anti-inflammatoire geneesmiddelen (NSAID's). Dosis: ~10 mg/kg per dosis, maximaal 3 doses per 24 uur. Wordt het gebruikt?, in de regel?, volgens? leeftijd van 3-6 maanden."
+        },
+        "probiotics": {
+          "title": "probiotisch",
+          "body": "Hulp? om de darmflora in balans te brengen. Kunnen ze nog worden toegediend? vanaf de eerste levensdagen??, vooral nuttig tijdens of na? behandeling met antibiotica."
+        },
+        "vitaminD": {
+          "title": "Vitamine D",
+          "body": "essentieel? voor de ontwikkeling van botten en het immuunsysteem. Zijn ze aanbevolen? dagelijkse administratie? ?nog steeds? vanaf de eerste dagen. Gebruikelijke dosis?: 400-800 IE/dag."
+        }
+      },
+      "avoid": {
+        "title": "Wat moet je doen? EVI?I",
+        "items": {
+          "1": "Aspirine: Groot risico op het syndroom van Reye (ernstige ziekte) bij virale infecties.",
+          "2": "Vrij verkrijgbare medicijnen: Dien geen hoest- of verkoudheidssiropen toe zonder toestemming van de kinderarts.",
+          "3": "Niet-goedgekeurde natuurlijke remedies: Veel planten kunnen giftig zijn of ernstige allergieën veroorzaken bij baby's.",
+          "4": "Doseringen voor volwassenen: Nooit proberen? S? fractioneer je een pil? als volwassene voor een kind."
+        }
+      },
+      "rules": {
+        "title": "Regels voor veilige administratie?",
+        "items": {
+          "1": "1. Bereken jij? correct: Wordt de dosering altijd bepaald op basis van het huidige gewicht? van het kind, niet van de leeftijd.",
+          "2": "2. Gebruik de doseerspuit: Gebruik geen keukenlepels. Spuit inbegrepen? zeker in de medicijndoos? de precisie.",
+          "3": "3. Het behandeldagboek: moet ik het opschrijven? tijdstip en dosis toegediend. Mio Bebe kan ik je helpen? S? vermijd het verdubbelen of overslaan van doses.",
+          "4": "4. Houd ik toezicht? reacties: Huiduitslag, braken? of slaperig?? ongebruikelijk? moet het gemeld worden? onmiddellijk naar de dokter.",
+          "5": "5. Respecteren? tijdsinterval: De aanbevolen pauze aanhouden? Tussen de doses (meestal 6-8 uur) om de lever of de nieren niet te overbelasten.",
+          "6": "6. Handhygiëne: Was uw handen voor en na wat u de behandeling bereidt of toedient."
+        }
+      },
+      "conditions": {
+        "title": "Veelvoorkomende aandoeningen: Eerste stappen",
+        "fever": {
+          "title": "Koorts (temperatuur > 38ºC rectaal)",
+          "body": "Actie: Voldoende hydratatie en losse kleding. Beheren? antithermisch als? algemene toestand? wordt het beïnvloed? Bel de dokter als: Koorts hoger is dan 39ºC, aanhoudt? meer dan 3 dagen of de baby is jonger dan 3 maanden."
+        },
+        "cold": {
+          "title": "Verstopte neus? en hoesten",
+          "body": "Behandeling: Neushygiëne met zoutoplossing of water? van de zee, waardoor de luchtvochtigheid in de kamer behouden blijft. Belangrijk: vermijden? hoestsiropen voor kinderen jonger dan 2-4 jaar zonder medisch advies? expliciet?."
+        },
+        "colic": {
+          "title": "Koliek en buikpijn",
+          "body": "Wat kan ik helpen?: Circulaire buikmassage, \"tummy time\"-techniek onder begeleiding, probiotica indien nodig. Vermijd ik? de \"wondermedicijnen\" zonder? klinisch bewijs."
+        }
+      },
+      "help": {
+        "title": "Hoe kan ik u Mio Bebe helpen bij het behandelmanagement?",
+        "items": {
+          "1": "?opname? elke dosis? beheerd? een duidelijke geschiedenis hebben.",
+          "2": "Voeg ik toe? foto's van het recept of de prospectus om ze altijd bij de hand te hebben.",
+          "3": "Merk je het op? observaties over de evolutie van de symptomen om deze aan de kinderarts te melden.",
+          "4": "genereren? een volledig gezondheidsrapport in geval van nood? of routinecontrole?.",
+          "5": "Heb je honger? herinneringen (alarmen) voor medicijnen met vaste toediening? (antibiotica, vitamines)."
+        }
+      }
     }
   },
   "measurements": {
@@ -682,7 +943,14 @@
       "normal": "Normaal",
       "high": "Bovengrens (P85-P97)",
       "severely-high": "Boven normaal (boven P97)"
-    }
+    },
+    "lastMeasurement": "Laatste meting",
+    "total": "Totaal",
+    "measurementsCount": "meeteenheid",
+    "reset": "Opnieuw instellen",
+    "chartLegendDate": "gegevens",
+    "addFirstHint": "Heb ik gedrukt? + om de eerste meting toe te voegen",
+    "child": "Kind"
   },
   "temperature": {
     "title": "Temperatuur",
@@ -715,6 +983,11 @@
       "fever": "Koorts (38°C)",
       "yAxisLabel": "Temperatuur (°C)",
       "all": "Alle"
+    },
+    "placeholder": {
+      "value": "Bijv.: 37,5",
+      "date": "JJJJ-MM-DD",
+      "time": "HH:MM"
     }
   },
   "monthlyReports": {
@@ -1170,7 +1443,8 @@
     "modal": {
       "addTitle": "Voeding toevoegen",
       "editTitle": "Voeding bewerken"
-    }
+    },
+    "estimatedMlPerKg": "(~150 ml/kg)"
   },
   "teething": {
     "title": "Tandjes",
@@ -1376,7 +1650,13 @@
     "daysUntil": "dagen",
     "deleteOptional": "Verwijder optioneel vaccin",
     "nationalSchemeNote": "Hieronder vind je de aanbevolen vaccins volgens het nationale schema in {{country}}",
-    "noVaccines": "Nog geen vaccinaties gepland"
+    "noVaccines": "Nog geen vaccinaties gepland",
+    "markAsDone": "Markeer als klaar",
+    "markAsNotDone": "Markeer als niet gedaan",
+    "marked": "Klaar",
+    "modify": "Wijzigen",
+    "vaccineDateLabel": "De datum waarop het vaccin is toegediend",
+    "vaccineDateTitle": "Datum van toediening"
   },
   "countries": {
     "ro": "Roemenië",
@@ -1589,7 +1869,8 @@
       "teething": "Tandjes PRO",
       "development": "Ontwikkeling PRO",
       "treatments": "Behandelingen PRO",
-      "default": "PRO functionaliteit"
+      "default": "PRO functionaliteit",
+      "diversification": "Diversificatie PRO"
     }
   },
   "article": {
@@ -1607,7 +1888,8 @@
       "teething": "Tandjes PRO",
       "development": "Ontwikkeling PRO",
       "treatments": "Behandelingen PRO",
-      "default": "PRO functionaliteit"
+      "default": "PRO functionaliteit",
+      "diversification": "Diversificatie PRO"
     }
   },
   "articleDetail": {
@@ -1646,6 +1928,48 @@
           "i5": "Subtiele animaties bij wisselen van kind",
           "i6": "Taalcorrectie bij borstvoeding berekeningen",
           "i7": "Export vereenvoudiging: luierprijzen verwijderd uit formulieren en PDF"
+        }
+      },
+      "v1_0_0": {
+        "features": {
+          "f1": "Google Drive back-up en herstel van kinderen",
+          "f2": "Profielen voor meerdere kinderen met actief kind en ga naar gast → account om in te loggen",
+          "f3": "Installeerbare PWA met servicemedewerker en offline ondersteuning",
+          "f4": "Kinderen: maken/bewerken, persistent activeChildId",
+          "f5": "Slaapregistratie: intervallen met duur en kwaliteit",
+          "f6": "Luierlogboek: luierlogboek + voorraad met laag/nul waarschuwingen en partij per kind",
+          "f7": "Voorraadformule: batches met kopieeropdrachten en statusbadges",
+          "f8": "Vaccins: kalender/status; geen herinnering voor ingenomen doses",
+          "f9": "Veilig betalen met Stripe"
+        },
+        "proFeatures": {
+          "p1": "Gedetailleerde metingen (gewicht, lengte, hoofdomtrek, volledige geschiedenis)",
+          "p2": "Volledige voeding + verpleegtimers met meldingen",
+          "p3": "Voedseldiversificatieplan en fasen",
+          "p4": "Tandenbewaking",
+          "p5": "Ontwikkelingsfasen met aanbevelingen",
+          "p6": "Behandelingen/medicijnen met meldingen",
+          "p7": "PDF-export met gedetailleerde statistieken",
+          "p8": "Meldingen gegroepeerd in Instellingen, met optie om uit te schakelen"
+        }
+      },
+      "v1_0_1": {
+        "features": {
+          "f1": "Met één tik kunt u medische aandoeningen markeren als 'genezen'",
+          "f2": "Uitgeharde aandoeningen kunnen op elk moment opnieuw worden geactiveerd",
+          "f3": "Nieuwe medicijnen worden geblokkeerd vanwege aandoeningen die als genezen zijn gemarkeerd (in afwachting van reactivering)",
+          "f4": "Gescheiden en gereorganiseerde instellingenpagina voor duidelijkheid",
+          "f5": "Aangepaste meldingsintervallen voor borstvoeding en medicatie (uit, 15 min, 30 min)",
+          "f6": "Aangepaste stroomsnelheid voor elke borst (5-60 ml/min)",
+          "f7": "Berekeningsmethode voor het melkvolume: op tijd, op leeftijd, gemengd of vast volume",
+          "f8": "Op maat gemaakt vast volume melk (10-300 ml) per sessie"
+        },
+        "uiImprovements": {
+          "i1": "Bewerk- en verwijderknoppen in de slaapgeschiedenis zijn nu altijd zichtbaar (geen hover vereist)",
+          "i2": "Responsievere en gebruiksvriendelijkere knoppen op mobiele apparaten",
+          "i3": "Constante labels in het Roemeens voor alle opties",
+          "i4": "Voorkeuren automatisch opgeslagen op je telefoon (werkt offline)",
+          "i5": "Schonere en gemakkelijker te navigeren interface"
         }
       }
     }
@@ -1826,7 +2150,11 @@
     "cookiesAmazonTitle": "Amazon trackingcookies (affiliate)",
     "cookiesAmazonDesc": "Onze Amazon‑affiliatelinks kunnen cookies tot 24 uur zetten om in aanmerking komende aankopen toe te wijzen. We ontvangen geen persoonlijke gegevens van Amazon; alleen geaggregeerde rapporten over conversies/omzet.",
     "localizationTitle": "Lokalisatie via Cloudflare (IP‑gebaseerd)",
-    "localizationDesc": "Het land wordt aan de edge door Cloudflare gedetecteerd (op basis van IP) en we zetten de cookie \"user_country\". We slaan je identiteit niet op en koppelen het IP niet aan je account; geen profilering of gedragsreclame."
+    "localizationDesc": "Het land wordt aan de edge door Cloudflare gedetecteerd (op basis van IP) en we zetten de cookie \"user_country\". We slaan je identiteit niet op en koppelen het IP niet aan je account; geen profilering of gedragsreclame.",
+    "contactEmail": "E-mail: bebelulmeu.ro@gmail.com",
+    "rightCorrectionDesc": "U kunt de gegevens wijzigen of bijwerken",
+    "rightDeletionDesc": "U kunt elke datum op elk gewenst moment verwijderen",
+    "rightInfoDesc": "U heeft altijd toegang tot uw gegevens"
   },
   "modal": {
     "close": "Sluiten"
@@ -2039,7 +2367,124 @@
       "feedings": "{{count}} voedingen"
     },
     "cannotChangeBirthDate": "Geboortedatum kan niet gewijzigd worden",
-    "invalidRecordsMessage": "Er zijn {{records}} items vóór de nieuwe geboortedatum ({{date}}). Wis deze eerst."
+    "invalidRecordsMessage": "Er zijn {{records}} items vóór de nieuwe geboortedatum ({{date}}). Wis deze eerst.",
+    "seo": {
+      "title": "Baby Tracker-applicatie - Monitor? Jouw baby met Mio Bebe",
+      "subtitle": "De volledige oplossing? kinderopvang? voor het volgen van de ontwikkeling, slaap, voeding en gezondheid van de baby",
+      "sections": {
+        "monitoring": {
+          "title": "?? Controle voltooid? van Ontwikkeling",
+          "body": "Mio Bebe is een geavanceerde applicatie? van het type Baby Tracker, ontworpen? om ouders te helpen volgen? elke fase? belangrijk? uit het leven van de pasgeborene en het kleine kind.",
+          "bullets": {
+            "1": "Monitoren van maaltijden (borstvoeding, fles, melkpoeder)",
+            "2": "De voorraad luiers en hygiëne beheren?",
+            "3": "Kalender van vaccinaties en behandelingen",
+            "4": "Groeigrafieken gebaseerd op officiële WHO-gegevens"
+          }
+        },
+        "sleep": {
+          "title": "?? Slaap en gezonde routines",
+          "body": "Creëer en volg gezonde routines door gedetailleerde monitoring? van slaapcycli en het dagelijkse schema van de baby.",
+          "bullets": {
+            "1": "Registratie van slaapperioden en dutjes",
+            "2": "Analyse van slaapduur en -kwaliteit",
+            "3": "Meldingen voor voedsel- en medicatietoediening",
+            "4": "Gepersonaliseerde routines voor elk individueel kind"
+          }
+        },
+        "growth": {
+          "title": "?? Professionele groeigrafieken",
+          "body": "Volg de fysieke vooruitgang van uw kind met medische gegevens die zijn gevalideerd door pediatrische specialisten.",
+          "bullets": {
+            "1": "Controle van gewicht, lengte en hoofdomtrek",
+            "2": "Grafisch volgens WHO- en CDC-normen",
+            "3": "Automatische vergelijking? met de gemiddelde leeftijd?",
+            "4": "Waarschuwingen voor significante afwijkingen van de groeicurve"
+          }
+        },
+        "security": {
+          "title": "?? Zeker?? en vertrouwelijkheid",
+          "body": "Zijn de gegevens van uw kind compleet? Zeker?? Het blijft onder uw exclusieve controle.",
+          "bullets": {
+            "1": "Lokale opslag? zeker? op uw apparaat",
+            "2": "Optionele back-up naar uw eigen Google Drive-account",
+            "3": "zonder reclametracking? of verkoop van gegevens",
+            "4": "Geavanceerde encryptie? voor synchronisatie tussen apparaten"
+          }
+        }
+      },
+      "why": {
+        "title": "Waarom kies je voor Mio Bebe?",
+        "items": {
+          "smart": {
+            "title": "Intelligente functies",
+            "body": "De applicatie analyseert automatisch slaap- en voedingspatronen en biedt nuttige inzichten voor het verbeteren van de dagelijkse routines van het gezin."
+          },
+          "sync": {
+            "title": "Synchronisatie voor ouders",
+            "body": "Zijn de gegevens bijgewerkt? in realtime tussen de apparaten van beide ouders, waardoor een perfecte communicatie wordt gegarandeerd? bij de verzorging van het kindje."
+          },
+          "offline": {
+            "title": "Offline-werking",
+            "body": "U kunt zelfs zonder gegevens opnemen? internetverbinding. De synchronisatie gebeurt automatisch zodra u weer online bent."
+          },
+          "install": {
+            "title": "Snelle installatie? (PWA)",
+            "body": "Mio Bebe is een vooruitstrevende webapplicatie? welke is geïnstalleerd? meteen, druk? minimale ruimte en aanbod? ervaring met een native applicatie."
+          }
+        }
+      },
+      "manage": {
+        "title": "Wat kunt u regelen met Mio Bebe?",
+        "items": {
+          "feeding": {
+            "title": "Controle van voeding en hydratatie",
+            "body": "?opname? de duur van de borstvoeding (op elke borst) of de hoeveelheid melk in de fles en ontvangt schattingen over de dagelijkse behoeften van het kind."
+          },
+          "diapers": {
+            "title": "Luierbeheer en hygiëne?",
+            "body": "houden? een bewijs?? duidelijk? van luierwissels en monitoren? darmtransit, een essentieel aspect in de eerste levensmaanden."
+          },
+          "vaccines": {
+            "title": "Vaccinaties en gezondheidskalender",
+            "body": "Geen enkel belangrijk schema missen?! Lukt het jou? de geschiedenis van vaccinaties en het dagboek van door de arts voorgeschreven medicijnen."
+          }
+        }
+      },
+      "cta": {
+        "title": "Ben je klaar om te beginnen?",
+        "guides": "Lees onze gidsen",
+        "addChild": "Voeg ik toe? PROFIEL Baby?"
+      }
+    },
+    "faq": {
+      "title": "Veelgestelde vragen",
+      "subtitle": "Vind antwoorden op de meest voorkomende vragen",
+      "items": {
+        "free": {
+          "q": "Is de Mio Bebe-applicatie gratis?",
+          "a": "Ja, essentiële babybewakingsfuncties zijn volledig gratis. De app kan afzonderlijke advertenties bevatten om de onderhoudskosten te ondersteunen? en de ontwikkeling van nieuwe hulpmiddelen voor ouders."
+        },
+        "storage": {
+          "q": "Waar worden mijn gegevens opgeslagen?",
+          "a": "Is veiligheid een prioriteit? Gegevens worden lokaal op uw apparaat opgeslagen. Zo ja? Als u voor de synchronisatieoptie kiest, worden ze veilig opgeslagen in uw Google Drive-account, zonder dat wij toegang hebben tot uw privégegevens."
+        },
+        "install": {
+          "q": "Hoe installeer ik de applicatie op mijn telefoon?",
+          "a": "Omdat het een PWA-applicatie is, is de App Store niet nodig. Open de website in de browser van de telefoon (Chrome of Safari) en selecteer \"Toevoegen aan startscherm\". Je hebt het applicatiepictogram direct op het scherm!"
+        },
+        "medical": {
+          "q": "Aanbod? de toepassing van medische aanbevelingen?",
+          "a": "Mio Bebe is een organisatie- en monitoringtool. De informatie is informatief en vervangt geen medisch advies. Neem altijd contact op met de kinderarts als u zich zorgen maakt over de gezondheid van het kind."
+        }
+      }
+    },
+    "footer": {
+      "privacy": "Politiek? van vertrouwelijkheid",
+      "terms": "Algemene voorwaarden",
+      "disclaimer": "? 2026 Mijn schatje. Alle rechten voorbehouden. Als Amazon-partner kunnen we een commissie verdienen op in aanmerking komende aankopen."
+    },
+    "customLabel": "AANGEPAST"
   },
   "alerts": {
     "deleteNumber": "Nummer verwijderen?",
@@ -2175,7 +2620,25 @@
     "usefulNumbers": "Nuttige nummers",
     "backupGoogleDrive": "Drive-synchronisatie",
     "generateTestData": "Demodata maken",
-    "clearTestData": "Demodata wissen"
+    "clearTestData": "Demodata wissen",
+    "brand": {
+      "ad": {
+        "prefix": "Mio",
+        "suffix": "Bebe"
+      },
+      "main": {
+        "prefix": "Bebelul",
+        "suffix": "Meu"
+      }
+    },
+    "testData": {
+      "confirmDelete": "?het testkind en alle gegevens verwijderen?",
+      "generated": "? Demogegevens gegenereerd!",
+      "enabled": "?? Demomodus geactiveerd. herladen? pagina.",
+      "disabled": "? Demomodus uitgeschakeld",
+      "deleted": "??? Demogegevens verwijderd"
+    },
+    "settings": "Instellingen"
   },
   "stripe": {
     "errors": {
@@ -2323,7 +2786,8 @@
     "sleepHours": "Uren slaap",
     "feedingSessions": "Voedingssessies",
     "totalFeeding": "Totale voeding",
-    "avgFeeding": "Gemiddelde voeding"
+    "avgFeeding": "Gemiddelde voeding",
+    "pdfError": "Fout bij genereren van PDF. Rekening? console voor details."
   },
   "welcomeHero": {
     "defaultTitle": "Hoi! Welkom bij MioBebe.",

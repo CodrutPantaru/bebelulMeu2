@@ -16,7 +16,8 @@ import { buildAffiliateLink } from '../../config/affiliate.config';
 import { Header } from '../../components/header/header';
 
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
-import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
+import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';
+import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 
 @Component({
   selector: 'app-diapers',
@@ -34,7 +35,7 @@ export class DiapersComponent implements OnInit {
   modal = inject(ModalService);
   private translate = inject(TranslateService);
   private document = inject(DOCUMENT);
-  private platformConfig = inject(PlatformConfigService);
+  platformConfig = inject(PlatformConfigService);
   private affiliateService = inject(AffiliateService);
   // expose service to template for direct actions like assignChildrenToDiaper
   diaperServiceRef = this.diaperService;

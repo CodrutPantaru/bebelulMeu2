@@ -58,7 +58,7 @@
   <div [ngClass]="isDarkMode ? 'login-container-dark' : 'login-container-light'" class="w-full max-w-md rounded-3xl shadow-2xl overflow-hidden transition-colors duration-300">
     <div [ngClass]="isDarkMode ? 'login-header-dark' : 'login-header-light'" class="h-56 flex flex-col items-center justify-center gap-3 transition-colors duration-300">
       <div [ngClass]="isDarkMode ? 'bg-slate-800/95' : 'bg-white/95'" class="w-35 h-35 rounded-full shadow-lg flex items-center justify-center transition-colors duration-300">
-        <img src="/assets/icons/appHeader.png" alt="BebelulMeu" class="w-35 h-35 object-contain circle-mask" />
+        <img src="/assets/icons/appHeader.png" [attr.alt]="'common.logoAlt' | translate" class="w-35 h-35 object-contain circle-mask" />
       </div>
     </div>
 

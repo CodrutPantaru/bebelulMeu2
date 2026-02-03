@@ -398,3 +398,7 @@
 .modal-text-dark {
   color: #f8fafc;
 }
+
+.dropdown-indicator {
+  transform: scale(0.8);
+}

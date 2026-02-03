@@ -96,7 +96,19 @@
     "type": "Tipo",
     "value": "Valor",
     "volume": "Volumen",
-    "dosage": "Dosis"
+    "dosage": "Dosis",
+    "resetZoom": "Restablecer zoom",
+    "pro": "PRO",
+    "logoAlt": "Logotipo de mi bebé",
+    "sleepStatusAlt": "Estado de sueño",
+    "weightAlt": "Peso",
+    "units": {
+      "ml": "ml",
+      "tablets": "tableta",
+      "capsules": "cápsula",
+      "sachets": "sobres",
+      "doses": "DOSIS"
+    }
   },
   "errors": {
     "waitForDriveData": "Espera a que se carguen los datos de Drive."
@@ -264,6 +276,86 @@
       "lowStock": "¡El stock se está agotando!",
       "message": "Solo te quedan {{days}} días. Ordena ahora para no quedarte sin pañales.",
       "orderNow": "Ordenar ahora"
+    },
+    "seo": {
+      "title": "Guía completa: elección y manejo de pañales",
+      "subtitle": "Información útil sobre selección de tallas, marcas recomendadas y gestión del stock de pañales.",
+      "size": {
+        "title": "¿Cómo se elige el tamaño correcto?",
+        "body": "¿Es fundamental elegir la talla adecuada? para el confort y la salud de la piel del bebé. ¿Aunque los gráficos varían? Fácilmente entre fabricantes, la jerarquía estándar es:",
+        "bullets": {
+          "1": "Talla 1 (Recién nacido): 2-5 kg? para recién nacidos",
+          "2": "Talla 2 (Mini): 3-6 kg ? para los primeros meses de vida??",
+          "3": "Talla 3 (Midi): 4-9 kg ? para bebés cada vez más activos",
+          "4": "Talla 4 (Maxi): 7-18 kg ? para el período de la última caminata",
+          "5": "Talla 5+ (Júnior): 11-25 kg ? para niños grandes y activos"
+        }
+      },
+      "signs": {
+        "title": "¿Señales eso? ¿El tamaño es incorrecto?",
+        "bullets": {
+          "1": "Fugas frecuentes: ¿Sí? aparecen en las piernas o en la espalda, el pañal suele ser demasiado pequeño.",
+          "2": "Marcas rojas en la piel: ¿Si? Aparecen irritaciones en el cierre o en los muslos, es hora de elegir una talla más grande.",
+          "3": "Pañal \"¿jugar?\": ¿Sí? ¿te mudas? fácil y dejar espacios libres, es demasiado grande.",
+          "4": "Correas: ¿Sí? Apenas se juntan en el medio, necesitas el siguiente tamaño.",
+          "5": "Erupciones recurrentes: ¿pueden indicar una reacción alérgica? a los materiales de una determinada marca."
+        }
+      },
+      "brands": {
+        "title": "Marcas y características populares",
+        "pampers": {
+          "title": "mima",
+          "body": "¿El más famoso? ¿marca? (gamas Premium Care, Active Baby, Pants). ¿Oferta? excelente absorción? y una capa exterior muy fina, pero pueden tener un olor a loción específico."
+        },
+        "huggies": {
+          "title": "abrazos",
+          "body": "Apreciado por la elasticidad de la banda trasera (gama Elite Soft), evitando fugas en la espalda. ¿A menudo se los considera más \"esponjosos\" y sin ellos? olor fuerte"
+        },
+        "eco": {
+          "title": "Pañales ecológicos / Amigables con la piel",
+          "body": "Marcas como Pufies, Lupilu (Lidl), Bambo Nature o kits reutilizables. A menudo estoy sin cloro, perfume ni plástico, lo que reduce el riesgo de dermatitis."
+        }
+      },
+      "consumption": {
+        "title": "Consumo medio diario",
+        "body": "La frecuencia del cambio varía, pero ¿recomendación médica? ¿El cambio es posterior? cada deposición o cada 3-4 horas:",
+        "table": {
+          "age": "¿Edad?",
+          "perDay": "Pañales/día (estimado)",
+          "perMonth": "Total/mes?"
+        },
+        "rows": {
+          "0": {
+            "age": "0-1 mes?",
+            "perDay": "8-12",
+            "perMonth": "~300 piezas"
+          },
+          "1": {
+            "age": "1-3 meses",
+            "perDay": "7-10",
+            "perMonth": "~240 piezas"
+          },
+          "2": {
+            "age": "3-6 meses",
+            "perDay": "6-8",
+            "perMonth": "~200 piezas"
+          },
+          "3": {
+            "age": "6+ meses",
+            "perDay": "5-7",
+            "perMonth": "~160 piezas"
+          }
+        }
+      },
+      "tips": {
+        "title": "Consejos para ahorrar",
+        "bullets": {
+          "1": "compre paquetes como \"Caja Mensual\" o \"Paquete Gigante\" (¿el costo por pieza? es significativamente menor).",
+          "2": "Utilice la herramienta de comparación de precios en la aplicación Mio Bebe para encontrar las mejores ofertas.",
+          "3": "¿Activar? Alertas de stock para evitar compras de emergencia, que suelen ser las más caras.",
+          "4": "No hagas grandes existencias de tamaño 1; ¿Los bebés crecen muy rápido durante el primer mes?"
+        }
+      }
     }
   },
   "diaperHistory": {
@@ -349,7 +441,8 @@
       "dailyConsumption": "Consumo diario",
       "portionsPerDay": "porciones/día",
       "portionsPerBox": "Porciones totales/bote",
-      "notes": "Notas"
+      "notes": "Notas",
+      "usedBy": "Utilizado por"
     },
     "tip": {
       "portionsPerDay": "💡 Porciones (cacitos)/día = cuántos cacitos de leche usas al día para estimar los días restantes."
@@ -404,6 +497,102 @@
       "low": "📉 Bajo",
       "unknown": "ℹ️ Configura tomas/día",
       "ok": "✓ OK"
+    },
+    "seo": {
+      "title": "Guía completa: elección y preparación de fórmula láctea",
+      "subtitle": "Información médica sobre la selección, preparación y almacenamiento de fórmulas infantiles.",
+      "notice": {
+        "title": "¿Información importante?",
+        "body": "¿Lactancia materna exclusiva? ¿es recomendable? hasta los 6 meses. ¿Es la leche de fórmula una alternativa? ¿Excelente?, ¿ser creado especialmente? para satisfacer las necesidades nutricionales del lactante. ¿Consultante? ¿El pediatra elige el mejor? opción para su hijo."
+      },
+      "types": {
+        "title": "Tipos de fórmulas y uso",
+        "stage1": {
+          "title": "Fórmula Etapa 1 (0-6 meses)",
+          "body": "¿Sobre la base? leche de vaca? modificado. De fácil digestión, con un perfil nutricional similar a la leche materna. Ejemplos: Aptamil, Nan, Similac."
+        },
+        "stage2": {
+          "title": "Fórmula Etapa 2 (6+ meses)",
+          "body": "Contiene un aporte adaptado de hierro y nutrientes para el período de diversificación. ¿Tiene consistencia? un poco más denso? que la etapa 1."
+        },
+        "special": {
+          "title": "Fórmulas especiales",
+          "body": "Hidrolizado: Para niños con alergia a las proteínas de la leche. Hipoalergénico (HA): Con proteínas parcialmente descompuestas. ¿sin lactosa?: ¿Para intolerantes? a la lactosa?"
+        }
+      },
+      "needs": {
+        "title": "¿Cuánta leche necesita el bebé?",
+        "body": "La cantidad depende del peso y la edad. ¿Una regla? ¿genérico? ¿Son unos 150 ml por kg de peso corporal? por día.",
+        "table": {
+          "age": "¿Edad?",
+          "perMeal": "¿Ml/más?",
+          "meals": "Comidas / día"
+        },
+        "rows": {
+          "0": {
+            "age": "Semana 1",
+            "perMeal": "30-90ml",
+            "meals": "8-12"
+          },
+          "1": {
+            "age": "1-3 meses",
+            "perMeal": "120-180ml",
+            "meals": "6-8"
+          },
+          "2": {
+            "age": "3-6 meses",
+            "perMeal": "180-240ml",
+            "meals": "5-6"
+          },
+          "3": {
+            "age": "6+ meses",
+            "perMeal": "220-240ml",
+            "meals": "4-5"
+          }
+        },
+        "note": "Estos son valores orientativos. ¿Cada bebé? es único. ¿Consultante? Consulte al pediatra para obtener una dosis personalizada."
+      },
+      "steps": {
+        "title": "¿Pasos para una preparación segura? de la fórmula",
+        "1": "1. Preparar el agua: Hervir el agua y dejar que se vaya enfriando. Para bebés menores de 3 meses es imprescindible el uso de ap? ¿departamento? probado? ¿microbiológico o agua? ¿hervido? Tengo frio.",
+        "2": "2. ¿Medir? con precisión: Utilice sólo la medida de la caja. ¿Agrego? medidas afeitadas, sin? para presionar el polvo.",
+        "3": "3. ¿Temperatura óptima?: ¿El agua debe? ¿Tengo alrededor de 37-40°C (comprobar siempre en la muñeca)?",
+        "4": "4. El orden importa: ¿poner primero el agua en la botella y luego agregar? polvo (¿para asegurar la concentración correcta?).",
+        "5": "5. ¿Homogeneizar?: ¿Agitar? ¿Hasta cuando el polvo se disuelve? completamente sin grumos?",
+        "6": "6. ¿Lo compruebo? De nuevo: ¿La leche debe? estar tibio, no caliente (para evitar quemaduras).",
+        "7": "7. Regla de conservación: ¿Fórmula preparada? ¿se consumen? ?como máximo una hora?. ¡No recalientes la leche restante!"
+      },
+      "tolerance": {
+        "title": "¿Señales eso? ¿El bebé no lo tolera? fórmula",
+        "severe": {
+          "title": "Síntomas graves (¿Emergencia??)",
+          "items": {
+            "1": "Dificultad para respirar/sibilancias",
+            "2": "¿Erupciones extensas en la cara? o cuerpo",
+            "3": "Hinchazón de los labios, lengua o garganta.",
+            "4": "¿Letargo extremo? o sueño?? ¿inusual?"
+          }
+        },
+        "moderate": {
+          "title": "Síntomas moderados",
+          "items": {
+            "1": "¿Estreñimiento severo? o diarrea",
+            "2": "Cólicos intensos y dolor abdominal.",
+            "3": "Ligera irritación en la zona de la boca.",
+            "4": "Vómitos frecuentes (no solo regurgitación)"
+          }
+        },
+        "action": "Acción: Ante síntomas graves llamar inmediatamente al 112. Ante síntomas moderados contactar? el pediatra ?antes de cambiar la marca de la fórmula?."
+      },
+      "tips": {
+        "title": "Consejos para padres",
+        "items": {
+          "1": "comprar paquetes económicos o \"al por mayor\" (el costo por porción disminuye).",
+          "2": "¿Comparo? la composición de las marcas; normas de seguridad?? son estrictos para todos los productores.",
+          "3": "Utilice la aplicación Mio Bebe para realizar un seguimiento del consumo y recibir alertas de recarga.",
+          "4": "¿Controlar? Verifique siempre la integridad del embalaje y la fecha de vencimiento antes de comprar."
+        }
+      }
     }
   },
   "freeTrial": {
@@ -621,6 +810,78 @@
       "validDays": "Validez (días)",
       "notes": "Notas",
       "notesPlaceholder": "Ej: lote, receta, síntomas"
+    },
+    "seo": {
+      "title": "Guía de seguridad: medicamentos y tratamientos para bebés",
+      "subtitle": "¿Información esencial y recomendaciones para una correcta administración? de tratamientos",
+      "warning": {
+        "title": "Advertencia importante",
+        "body": "La información contenida en este apartado es meramente informativa. ¿Consultante? SIEMPRE consultar al pediatra ANTES de darle cualquier medicamento al bebé. No tome decisiones médicas basándose únicamente en fuentes en línea. ?en caso de emergencia??, contactar? inmediatamente el servicio 112."
+      },
+      "common": {
+        "title": "Medicamentos comunes para bebés.",
+        "paracetamol": {
+          "title": "Paracetamol (Panadol, Efferalgan)",
+          "body": "¿Analgésico antitérmico y seguro para la fiebre? y dolores. Dosis: ~15 mg/kg por dosis, máximo 4 dosis en 24h. Se puede utilizar a partir de los 2 meses (o según indicaciones del médico)."
+        },
+        "ibuprofen": {
+          "title": "Ibuprofeno (Nurofen, Algin)",
+          "body": "Medicamentos antiinflamatorios no esteroides (AINE). Dosis: ~10 mg/kg por dosis, máximo 3 dosis en 24h. ¿Se utiliza?, ¿por regla general?, ¿según? edad de 3-6 meses."
+        },
+        "probiotics": {
+          "title": "probiótico",
+          "body": "¿Ayuda? para equilibrar la flora intestinal. ¿Todavía se pueden administrar? ¿desde los primeros días de vida?, siendo especialmente útil durante o después? tratamiento con antibióticos."
+        },
+        "vitaminD": {
+          "title": "vitamina d",
+          "body": "¿básico? para el desarrollo de los huesos y el sistema inmunológico. ¿Son recomendables? administración diaria? ?¿aún? desde los primeros días. ¿Dosis habitual?: 400-800 UI/día."
+        }
+      },
+      "avoid": {
+        "title": "¿Qué tienes que hacer? EVI?I",
+        "items": {
+          "1": "Aspirina: Mayor riesgo de síndrome de Reye (enfermedad grave) en el caso de infecciones virales.",
+          "2": "Medicamentos de venta libre sin receta: No administrar jarabes para la tos o el resfriado sin el consentimiento del pediatra.",
+          "3": "Remedios naturales no aprobados: muchas plantas pueden ser tóxicas o provocar alergias graves en los bebés.",
+          "4": "Dosis para adultos: ¿Nunca lo intentas? ¿s? ¿fraccionas una pastilla? como un adulto para un niño."
+        }
+      },
+      "rules": {
+        "title": "¿Reglas para una administración segura?",
+        "items": {
+          "1": "1. ¿Haces cálculos? correcto: ¿La dosis siempre se determina según el peso actual? del niño, no de la edad.",
+          "2": "2. Utilice la jeringa dosificadora: No utilice cucharas de cocina. ¿Jeringa incluida? ¿Seguramente en la caja de medicinas? la precisión.",
+          "3": "3. El diario de tratamiento: ¿lo anoto? tiempo y dosis administrada. Mio Bebe, ¿puedo ayudarte? ¿s? Evite duplicar u omitir dosis.",
+          "4": "4. ¿Hago seguimiento? reacciones: ¿Alguna erupción, vómitos? o sueño?? ¿inusual? ¿se debe informar? inmediatamente al médico.",
+          "5": "5. ¿Respeto? Intervalo de tiempo: ¿Mantener el descanso recomendado? Entre dosis (normalmente 6-8 horas) para no sobrecargar el hígado ni los riñones.",
+          "6": "6. Higiene de manos: Lávese las manos antes y después de preparar o administrar el tratamiento."
+        }
+      },
+      "conditions": {
+        "title": "Condiciones comunes: primeros pasos",
+        "fever": {
+          "title": "Fiebre (temperatura > 38°C rectal)",
+          "body": "Acción: Hidratación adecuada y ropa holgada. ¿Administrar? antitérmico si? estado general? ¿Está afectado? Llame al médico si: La fiebre supera los 39°C, ¿persiste? más de 3 días o el bebé tiene menos de 3 meses."
+        },
+        "cold": {
+          "title": "¿Congestión nasal? y tos",
+          "body": "Tratamiento: ¿Higiene nasal con suero o agua? del mar, manteniendo la humedad en la habitación. Importante: ¿Evitar? ¿Jarabes para la tos para niños menores de 2-4 años sin recomendación médica? ¿explícito?."
+        },
+        "colic": {
+          "title": "Cólicos y malestar abdominal.",
+          "body": "¿En qué puedo ayudar?: Masaje abdominal circular, técnica “tummy time” bajo supervisión, probióticos si es necesario. ¿Lo evito? ¿Las drogas \"milagrosas\" sin ellas? evidencia clínica."
+        }
+      },
+      "help": {
+        "title": "¿Cómo puedo ayudarte Mio Bebe en la gestión del tratamiento?",
+        "items": {
+          "1": "?¿grabación? cada dosis? ¿administrado? tener una historia clara.",
+          "2": "¿Agrego? Fotografías de la receta o del prospecto para tenerlas siempre a mano.",
+          "3": "¿Lo notas? observaciones sobre la evolución de los síntomas para reportarlas al pediatra.",
+          "4": "¿generar? ¿Un informe de salud completo en caso de emergencia? o control rutinario?.",
+          "5": "¿Tienes hambre? ¿Recordatorios (alarmas) de medicamentos con administración fija? (antibióticos, vitaminas)."
+        }
+      }
     }
   },
   "measurements": {
@@ -682,7 +943,14 @@
       "normal": "Normal",
       "high": "Límite superior (P85-P97)",
       "severely-high": "Sobre lo normal (sobre P97)"
-    }
+    },
+    "lastMeasurement": "Última medición",
+    "total": "Total",
+    "measurementsCount": "medida",
+    "reset": "Reiniciar",
+    "chartLegendDate": "datos",
+    "addFirstHint": "¿Presioné? + para agregar la primera medida",
+    "child": "Niño"
   },
   "temperature": {
     "title": "Temperatura",
@@ -715,6 +983,11 @@
       "fever": "Fiebre (38°C)",
       "yAxisLabel": "Temperatura (°C)",
       "all": "Todo"
+    },
+    "placeholder": {
+      "value": "Ej: 37,5",
+      "date": "AAAA-MM-DD",
+      "time": "HH:MM"
     }
   },
   "monthlyReports": {
@@ -1170,7 +1443,8 @@
     "modal": {
       "addTitle": "Añadir toma",
       "editTitle": "Editar toma"
-    }
+    },
+    "estimatedMlPerKg": "(~150ml/kg)"
   },
   "teething": {
     "title": "Dentición",
@@ -1376,7 +1650,13 @@
     "daysUntil": "días",
     "deleteOptional": "Borrar vacuna opcional",
     "nationalSchemeNote": "Abajo tienes las vacunas del calendario oficial de {{country}}",
-    "noVaccines": "No hay vacunas programadas aún"
+    "noVaccines": "No hay vacunas programadas aún",
+    "markAsDone": "Marcar como hecho",
+    "markAsNotDone": "Marcar como no hecho",
+    "marked": "Hecho",
+    "modify": "Enmendar",
+    "vaccineDateLabel": "La fecha en que se administró la vacuna.",
+    "vaccineDateTitle": "Fecha de administración"
   },
   "countries": {
     "ro": "Rumanía",
@@ -1589,7 +1869,8 @@
       "teething": "Dientes PRO",
       "development": "Desarrollo PRO",
       "treatments": "Tratamientos PRO",
-      "default": "Función PRO"
+      "default": "Función PRO",
+      "diversification": "Diversificación PRO"
     }
   },
   "article": {
@@ -1607,7 +1888,8 @@
       "teething": "Dientes PRO",
       "development": "Desarrollo PRO",
       "treatments": "Tratamientos PRO",
-      "default": "Función PRO"
+      "default": "Función PRO",
+      "diversification": "Diversificación PRO"
     }
   },
   "articleDetail": {
@@ -1646,6 +1928,48 @@
           "i5": "Nuevas animaciones",
           "i6": "Ajustes de texto",
           "i7": "Simplificación del PDF"
+        }
+      },
+      "v1_0_0": {
+        "features": {
+          "f1": "Copia de seguridad y recuperación de Google Drive para niños",
+          "f2": "Perfiles de varios niños con niño activo y vaya invitado → cuenta para iniciar sesión",
+          "f3": "PWA instalable con trabajador de servicio y soporte fuera de línea",
+          "f4": "Niños: crear/editar, activeChildId persistente",
+          "f5": "Seguimiento del sueño: intervalos con duración y calidad",
+          "f6": "Registro de pañales: registro de pañales + existencias con alertas bajas/cero y lote por niño",
+          "f7": "Fórmula de stock: lotes con asignaciones de copias e insignias de estado",
+          "f8": "Vacunas: calendario/estado; no hay recordatorio de las dosis tomadas",
+          "f9": "Pago seguro con Stripe"
+        },
+        "proFeatures": {
+          "p1": "Medidas detalladas (peso, altura, circunferencia de la cabeza, historial completo)",
+          "p2": "Alimentación completa + temporizadores de lactancia con notificaciones.",
+          "p3": "Plan y etapas de diversificación de alimentos.",
+          "p4": "Monitoreo de dientes",
+          "p5": "Etapas de desarrollo con recomendaciones.",
+          "p6": "Tratamientos/medicación con notificaciones",
+          "p7": "Exportaciones de PDF con estadísticas detalladas",
+          "p8": "Notificaciones agrupadas en Configuración, con opción de desactivarlas"
+        }
+      },
+      "v1_0_1": {
+        "features": {
+          "f1": "Puede marcar condiciones médicas como \"curadas\" con un solo toque",
+          "f2": "Las condiciones curadas se pueden reactivar en cualquier momento.",
+          "f3": "Nuevos medicamentos están bloqueados para afecciones marcadas como curadas (en espera de reactivación)",
+          "f4": "Página de configuración separada y reorganizada para mayor claridad",
+          "f5": "Intervalos de notificación personalizados para lactancia y medicación (apagado, 15 min, 30 min)",
+          "f6": "Caudal personalizado para cada seno (5-60 ml/min)",
+          "f7": "Método de cálculo del volumen de leche: por tiempo, por edad, volumen mixto o fijo",
+          "f8": "Volumen fijo personalizado de leche (10-300 ml) por sesión"
+        },
+        "uiImprovements": {
+          "i1": "Los botones de editar y eliminar en el historial de sueño ahora están siempre visibles (no es necesario pasar el cursor sobre ellos)",
+          "i2": "Botones más responsivos y fáciles de usar en dispositivos móviles",
+          "i3": "Etiquetas constantes en rumano para todas las opciones.",
+          "i4": "Preferencias guardadas automáticamente en su teléfono (funciona sin conexión)",
+          "i5": "Interfaz más limpia y fácil de navegar"
         }
       }
     }
@@ -1829,7 +2153,8 @@
     "cookiesAmazonTitle": "Cookies de seguimiento de Amazon (afiliados)",
     "cookiesAmazonDesc": "Nuestros enlaces de afiliado de Amazon pueden establecer cookies de hasta 24 horas para atribuir compras elegibles. No recibimos datos personales de Amazon; solo informes agregados de conversiones/ingresos.",
     "localizationTitle": "Localización vía Cloudflare (basada en IP)",
-    "localizationDesc": "El país se detecta en el edge por Cloudflare (basado en IP) y establecemos la cookie \"user_country\". No almacenamos tu identidad ni asociamos la IP con tu cuenta; no usamos esto para perfiles ni publicidad comportamental."
+    "localizationDesc": "El país se detecta en el edge por Cloudflare (basado en IP) y establecemos la cookie \"user_country\". No almacenamos tu identidad ni asociamos la IP con tu cuenta; no usamos esto para perfiles ni publicidad comportamental.",
+    "contactEmail": "Correo electrónico: bebelulmeu.ro@gmail.com"
   },
   "modal": {
     "close": "Cerrar"
@@ -2042,7 +2367,124 @@
       "feedings": "{{count}} tomas"
     },
     "cannotChangeBirthDate": "No se puede cambiar",
-    "invalidRecordsMessage": "Hay {{records}} registros antes de nacer. Bórralos primero."
+    "invalidRecordsMessage": "Hay {{records}} registros antes de nacer. Bórralos primero.",
+    "seo": {
+      "title": "Aplicación Baby Tracker: ¿Monitor? Tu bebé con Mio Bebe",
+      "subtitle": "¿La solución completa? ¿cuidado de los niños? para seguir el desarrollo, el sueño, la nutrición y la salud del bebé",
+      "sections": {
+        "monitoring": {
+          "title": "?? ¿Seguimiento completo? de Desarrollo",
+          "body": "Mio Bebe es una aplicación avanzada? del tipo Baby Tracker, diseñado? para ayudar a los padres a seguir? cada etapa? ¿importante? de la vida del recién nacido y del niño pequeño.",
+          "bullets": {
+            "1": "Seguimiento de las comidas (lactancia materna, biberón, leche en polvo)",
+            "2": "¿Gestionar el inventario de pañales e higiene?",
+            "3": "Calendario de vacunas y tratamientos.",
+            "4": "Gráficos de crecimiento basados ​​en datos oficiales de la OMS"
+          }
+        },
+        "sleep": {
+          "title": "?? Sueño y rutinas saludables",
+          "body": "¿Establecer y seguir rutinas saludables mediante un seguimiento detallado? de los ciclos de sueño y el horario diario del bebé.",
+          "bullets": {
+            "1": "Grabar períodos de sueño y sesiones de siesta.",
+            "2": "Análisis de la duración y calidad del sueño.",
+            "3": "Notificaciones de administración de alimentos y medicamentos",
+            "4": "Rutinas personalizadas para cada niño individual."
+          }
+        },
+        "growth": {
+          "title": "?? Gráficos de crecimiento profesional",
+          "body": "Realice un seguimiento del progreso físico de su hijo con datos médicos validados por especialistas en pediatría.",
+          "bullets": {
+            "1": "Monitoreo de peso, altura y circunferencia de la cabeza.",
+            "2": "Gráficos según estándares de la OMS y CDC.",
+            "3": "¿Comparación automática? con la edad promedio?",
+            "4": "Alertas por desviaciones significativas de la curva de crecimiento"
+          }
+        },
+        "security": {
+          "title": "?? ¿¿Seguro?? y confidencialidad",
+          "body": "¿Están completos los datos de su hijo? ¿¿seguro?? Permanece bajo su control exclusivo.",
+          "bullets": {
+            "1": "¿Almacenamiento local? ¿seguro? en tu dispositivo",
+            "2": "Copia de seguridad opcional en su propia cuenta de Google Drive",
+            "3": "¿Sin seguimiento publicitario? o venta de datos",
+            "4": "¿Cifrado avanzado? para sincronización entre dispositivos"
+          }
+        }
+      },
+      "why": {
+        "title": "¿Por qué eliges Mio Bebe?",
+        "items": {
+          "smart": {
+            "title": "Funciones inteligentes",
+            "body": "La aplicación analiza automáticamente los patrones de sueño y alimentación, proporcionando información útil para mejorar las rutinas diarias de la familia."
+          },
+          "sync": {
+            "title": "Sincronización para padres",
+            "body": "¿Están actualizados los datos? en tiempo real entre los dispositivos de ambos padres, asegurando una perfecta comunicación? en el cuidado del bebé."
+          },
+          "offline": {
+            "title": "Operación sin conexión",
+            "body": "¿Puedes grabar datos incluso sin? conexión a internet. La sincronización se realizará automáticamente tan pronto como vuelva a estar en línea."
+          },
+          "install": {
+            "title": "¿Instalación rápida? (PWA)",
+            "body": "¿Mio Bebe es una aplicación web progresiva? cual esta instalado? instantáneo, ocupado? espacio mínimo y oferta? experiencia de una aplicación nativa."
+          }
+        }
+      },
+      "manage": {
+        "title": "¿Qué puedes gestionar con Mio Bebe?",
+        "items": {
+          "feeding": {
+            "title": "Monitoreo de nutrición e hidratación",
+            "body": "?¿grabación? la duración de la lactancia (en cada pecho) o la cantidad de leche en el biberón y recibe estimaciones sobre las necesidades diarias del lactante."
+          },
+          "diapers": {
+            "title": "¿Manejo e higiene del pañal?",
+            "body": "¿mantener? una evidencia?? ¿claro? de cambios de pañal y monitor? Tránsito intestinal, aspecto esencial en los primeros meses de vida."
+          },
+          "vaccines": {
+            "title": "Calendario de vacunas y salud",
+            "body": "¡¿No te pierdas ningún horario importante?! ¿Te las arreglas? el historial de vacunas y el diario de medicamentos recetados por el médico."
+          }
+        }
+      },
+      "cta": {
+        "title": "¿Estás listo para? empezar?",
+        "guides": "Lea nuestras guías",
+        "addChild": "¿Agrego? Perfil ¿Bebé?"
+      }
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "subtitle": "Encuentre respuestas a las preguntas más comunes",
+      "items": {
+        "free": {
+          "q": "¿La aplicación Mio Bebe es gratuita?",
+          "a": "Sí, las funciones esenciales de vigilancia de bebés son completamente gratuitas. ¿La aplicación puede incluir anuncios discretos para cubrir los costos de mantenimiento? y el desarrollo de nuevas herramientas para los padres."
+        },
+        "storage": {
+          "q": "¿Dónde se guardan mis datos?",
+          "a": "¿Es la seguridad una prioridad? Los datos se almacenan localmente en su dispositivo. ¿En ese caso? Elige la opción de sincronización, se guardan de forma segura en tu cuenta de Google Drive, sin que tengamos acceso a tu información privada."
+        },
+        "install": {
+          "q": "¿Cómo instalo la aplicación en mi teléfono?",
+          "a": "Al ser una aplicación PWA, no es necesaria la App Store. Abra el sitio web en el navegador del teléfono (Chrome o Safari) y seleccione \"Agregar a la pantalla de inicio\". ¡Tendrás el ícono de la aplicación directamente en la pantalla!"
+        },
+        "medical": {
+          "q": "¿Oferta? ¿La aplicación de recomendaciones médicas?",
+          "a": "Mio Bebe es una herramienta de organización y seguimiento. La información es informativa y no reemplaza el consejo médico. Comuníquese siempre con el pediatra ante cualquier inquietud relacionada con la salud del niño."
+        }
+      }
+    },
+    "footer": {
+      "privacy": "¿Político? de Confidencialidad",
+      "terms": "Términos y condiciones",
+      "disclaimer": "? 2026 Mi bebé. Reservados todos los derechos. Como afiliado de Amazon, podemos ganar una comisión por compras elegibles."
+    },
+    "customLabel": "COSTUMBRE"
   },
   "alerts": {
     "deleteNumber": "¿Borrar número?",
@@ -2179,7 +2621,24 @@
     "usefulNumbers": "Números",
     "backupGoogleDrive": "Drive Sync",
     "generateTestData": "Demo",
-    "clearTestData": "Borrar demo"
+    "clearTestData": "Borrar demo",
+    "brand": {
+      "ad": {
+        "prefix": "Mio",
+        "suffix": "Bebe"
+      },
+      "main": {
+        "prefix": "Bebelul",
+        "suffix": "Meu"
+      }
+    },
+    "testData": {
+      "confirmDelete": "¿Eliminar el niño de prueba y todos los datos?",
+      "generated": "? ¡Datos de demostración generados!",
+      "enabled": "?? Modo demostración activado. ¿recargar? página.",
+      "disabled": "? Modo de demostración desactivado",
+      "deleted": "??? Datos de demostración eliminados"
+    }
   },
   "stripe": {
     "errors": {
@@ -2327,7 +2786,8 @@
     "sleepHours": "Horas de sueño",
     "feedingSessions": "Sesiones de alimentación",
     "totalFeeding": "Alimentación total",
-    "avgFeeding": "Alimentacion promedio"
+    "avgFeeding": "Alimentacion promedio",
+    "pdfError": "Error al generar PDF. ¿Controlar? consola para más detalles."
   },
   "welcomeHero": {
     "defaultTitle": "Hola! Bienvenido a MioBebe.",

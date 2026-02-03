@@ -96,7 +96,19 @@
     "type": "Typ",
     "value": "Wartość",
     "volume": "Objętość",
-    "dosage": "Dawka"
+    "dosage": "Dawka",
+    "resetZoom": "Zresetuj Zoom",
+    "pro": "PRO",
+    "logoAlt": "Logo Mojego Dziecka",
+    "sleepStatusAlt": "Stan snu",
+    "weightAlt": "Waga",
+    "units": {
+      "ml": "ml",
+      "tablets": "tabletka",
+      "capsules": "kapsułka",
+      "sachets": "koperty",
+      "doses": "DAWKI"
+    }
   },
   "errors": {
     "waitForDriveData": "Poczekaj na załadowanie danych z Drive."
@@ -264,6 +276,86 @@
       "lowStock": "Zapasy się kończą!",
       "message": "Masz tylko {{days}} dni. Zamów teraz, aby nie zabrakło ci pieluch.",
       "orderNow": "Zamów teraz"
+    },
+    "seo": {
+      "title": "Kompletny przewodnik: Wybór pieluch i zarządzanie nimi",
+      "subtitle": "Przydatne informacje na temat doboru rozmiaru, polecanych marek i zarządzania zapasami pieluch",
+      "size": {
+        "title": "Jak wybrać odpowiedni rozmiar??",
+        "body": "Wybór odpowiedniego rozmiaru jest kluczowy? dla komfortu i zdrowia skóry dziecka. Chociaż grafika jest różna? łatwo wśród producentów, standardowa hierarchia to:",
+        "bullets": {
+          "1": "Rozmiar 1 (noworodek): 2-5 kg? dla noworodków",
+          "2": "Rozmiar 2 (Mini): 3-6 kg ? przez pierwsze miesiące życia??",
+          "3": "Rozmiar 3 (Midi): 4-9 kg ? dla coraz bardziej aktywnych dzieci",
+          "4": "Rozmiar 4 (Maxi): 7-18 kg ? na okres ostatniego spaceru",
+          "5": "Rozmiar 5+ (Junior): 11-25 kg ? dla dużych i aktywnych dzieci"
+        }
+      },
+      "signs": {
+        "title": "Znaczy to? czy rozmiar jest zły?",
+        "bullets": {
+          "1": "Częste wycieki: Tak? pojawiają się na nogach lub plecach, pieluszka jest zazwyczaj za mała.",
+          "2": "Czerwone plamy na skórze: Jeśli? pojawiają się podrażnienia przy zapięciu lub na udach, czas na większy rozmiar.",
+          "3": "Pieluszka „zabawa?”: Tak? ruszasz się? łatwe i zostaw wolne miejsca, jest za duże.",
+          "4": "Paski: Tak? ledwo spotykają się na środku, potrzebujesz następnego rozmiaru.",
+          "5": "Nawracające wysypki: czy mogą wskazywać na reakcję alergiczną? do materiałów określonej marki."
+        }
+      },
+      "brands": {
+        "title": "Popularne marki i funkcje",
+        "pampers": {
+          "title": "pampersy",
+          "body": "Najbardziej znany? marka? (seria Premium Care, Active Baby, spodnie). Oferta? doskonałe wchłanianie? i bardzo cienką warstwę zewnętrzną, ale mogą mieć specyficzny zapach balsamu."
+        },
+        "huggies": {
+          "title": "Uściski",
+          "body": "Ceniony za elastyczność paska na plecach (seria Elite Soft), zapobiegającą przeciekaniu pleców. Często są uważane za bardziej „puszyste” i pozbawione? silny zapach"
+        },
+        "eco": {
+          "title": "Ekologiczne pieluszki / Przyjazne dla skóry",
+          "body": "Takie marki jak Pufies, Lupilu (Lidl), Bambo Nature czy zestawy wielokrotnego użytku. Często nie mam chloru, perfum ani plastiku, co zmniejsza ryzyko zapalenia skóry."
+        }
+      },
+      "consumption": {
+        "title": "Średnie dzienne spożycie",
+        "body": "Częstotliwość zmian jest różna, ale zalecenie lekarskie? jest zmiana po? przy każdym stolcu lub co 3-4 godziny:",
+        "table": {
+          "age": "Wiek?",
+          "perDay": "Pieluchy / dzień (szacunkowo)",
+          "perMonth": "Razem/miesiąc?"
+        },
+        "rows": {
+          "0": {
+            "age": "0-1 miesiąc?",
+            "perDay": "8-12",
+            "perMonth": "~300 sztuk"
+          },
+          "1": {
+            "age": "1-3 miesiące",
+            "perDay": "7-10",
+            "perMonth": "~240 sztuk"
+          },
+          "2": {
+            "age": "3-6 miesięcy",
+            "perDay": "6-8",
+            "perMonth": "~200 sztuk"
+          },
+          "3": {
+            "age": "ponad 6 miesięcy",
+            "perDay": "5-7",
+            "perMonth": "~160 sztuk"
+          }
+        }
+      },
+      "tips": {
+        "title": "Wskazówki dotyczące oszczędzania",
+        "bullets": {
+          "1": "kupuj pakiety typu „Monthly Box” lub „Giant Pack” (koszt za sztukę? jest znacznie niższy).",
+          "2": "Skorzystaj z porównywarki cen w aplikacji Mio Bebe, aby znaleźć najlepsze oferty.",
+          "3": "Aktywować? alerty giełdowe, aby uniknąć zakupów awaryjnych, które zwykle są najdroższe.",
+          "4": "Nie rób ogromnych zapasów rozmiaru 1; dzieci rosną bardzo szybko w pierwszym miesiącu?!"
+        }
+      }
     }
   },
   "diaperHistory": {
@@ -349,7 +441,8 @@
       "dailyConsumption": "Dzienne zużycie",
       "portionsPerDay": "porcji/dzień",
       "portionsPerBox": "Suma porcji/puszka",
-      "notes": "Notatki"
+      "notes": "Notatki",
+      "usedBy": "Używany przez"
     },
     "tip": {
       "portionsPerDay": "💡 Porcje (miarki)/dzień = ile miarek mleka zużywasz dziennie do oszacowania pozostałych dni."
@@ -404,6 +497,102 @@
       "low": "📉 Mało",
       "unknown": "ℹ️ Ustaw posiłki/dzień",
       "ok": "✓ OK"
+    },
+    "seo": {
+      "title": "Kompletny przewodnik: Wybór i przygotowanie formuły mleka",
+      "subtitle": "Informacje medyczne dotyczące wyboru, przygotowania i przechowywania preparatów do początkowego żywienia niemowląt",
+      "notice": {
+        "title": "Ważne informacje?",
+        "body": "Wyłączne karmienie piersią? czy jest to zalecane? do 6 miesiąca. Czy mleko modyfikowane jest alternatywą? doskonały?, specjalnie stworzony? w celu zaspokojenia potrzeb żywieniowych niemowlęcia. Ordynacyjny? pediatra, aby wybrać najlepiej? opcja dla Twojego dziecka."
+      },
+      "types": {
+        "title": "Rodzaje receptur i zastosowanie",
+        "stage1": {
+          "title": "Formuła Etap 1 (0-6 miesięcy)",
+          "body": "Na podstawie? mleko krowie? zmodyfikowany. Łatwostrawne, o profilu odżywczym podobnym do mleka matki. Przykłady: Aptamil, Nan, Similac."
+        },
+        "stage2": {
+          "title": "Formuła Etap 2 (6+ miesięcy)",
+          "body": "Zawiera dostosowaną podaż żelaza i składników odżywczych na okres dywersyfikacji. Czy ma konsystencję?? nieco gęstszy? niż etap 1."
+        },
+        "special": {
+          "title": "Specjalne formuły",
+          "body": "Hydrolizowany: Dla dzieci z alergią na białko mleka. Hipoalergiczny (HA): Z częściowo rozłożonymi białkami. bez laktozy?: Dla osób nietolerujących?? do laktozy?"
+        }
+      },
+      "needs": {
+        "title": "Ile mleka potrzebuje dziecko?",
+        "body": "Ilość zależy od wagi i wieku. Zasada? ogólny? czy to około 150 ml na kg masy ciała? za dzień.",
+        "table": {
+          "age": "Wiek?",
+          "perMeal": "ml/mas?",
+          "meals": "Posiłki / dzień"
+        },
+        "rows": {
+          "0": {
+            "age": "Tydzień 1",
+            "perMeal": "30-90 ml",
+            "meals": "8-12"
+          },
+          "1": {
+            "age": "1-3 miesiące",
+            "perMeal": "120-180 ml",
+            "meals": "6-8"
+          },
+          "2": {
+            "age": "3-6 miesięcy",
+            "perMeal": "180-240ml",
+            "meals": "5-6"
+          },
+          "3": {
+            "age": "ponad 6 miesięcy",
+            "perMeal": "220-240ml",
+            "meals": "4-5"
+          }
+        },
+        "note": "Są to wartości orientacyjne. Każde dziecko? to jest wyjątkowe. Ordynacyjny? pediatry w celu ustalenia spersonalizowanej dawki."
+      },
+      "steps": {
+        "title": "Kroki bezpiecznego przygotowania? formuły",
+        "1": "1. Przygotuj wodę: Zagotuj wodę i poczekaj, aż wystygnie. W przypadku dzieci w wieku poniżej 3 miesięcy konieczne jest korzystanie z aplikacji? płaski? przetestowany? mikrobiologiczne czy wodne? gotowany? jest mi zimno.",
+        "2": "2. Zmierzyć? z precyzją: Używaj tylko wymiarów z pudełka. Czy dodaję? ogolone środki, bez? do wciśnięcia proszku.",
+        "3": "3. Optymalna temperatura?: Woda musi? czy mam około 37-40°C (zawsze sprawdzaj na nadgarstku).",
+        "4": "4. Porządek ma znaczenie: Najpierw wlej wodę do butelki, potem dolej? proszek (w celu zapewnienia odpowiedniego stężenia?).",
+        "5": "5. Homogenizować?: Mieszać? ok, do momentu rozpuszczenia proszku? zupełnie bez grudek?",
+        "6": "6. Czy sprawdzam? jeszcze raz: mleko musi? być ciepły, a nie gorący (aby uniknąć oparzeń).",
+        "7": "7. Zasada zachowania: Formuła przygotowana? czy są spożywane? „maksymalnie godzinę”. Nie podgrzewaj pozostałego mleka!"
+      },
+      "tolerance": {
+        "title": "Znaczy to? dziecko nie toleruje? formuła",
+        "severe": {
+          "title": "Poważne objawy (nagły wypadek??)",
+          "items": {
+            "1": "Trudności w oddychaniu / świszczący oddech",
+            "2": "Rozległe wysypki na twarzy?? lub ciało",
+            "3": "Obrzęk warg, języka lub gardła",
+            "4": "Skrajny letarg? czy śpiący?? niezwykłe?"
+          }
+        },
+        "moderate": {
+          "title": "Umiarkowane objawy",
+          "items": {
+            "1": "Ciężkie zaparcia? lub biegunka",
+            "2": "Intensywne kolki i bóle brzucha",
+            "3": "Łagodne podrażnienie w okolicy ust",
+            "4": "Częste wymioty (nie tylko niedomykalność)"
+          }
+        },
+        "action": "Działanie: W przypadku poważnych objawów należy natychmiast zadzwonić pod numer 112. W przypadku umiarkowanych objawów należy się skontaktować? pediatry „przed zmianą marki preparatu”."
+      },
+      "tips": {
+        "title": "Wskazówki dla rodziców",
+        "items": {
+          "1": "kupuj opakowania ekonomiczne lub „luzowe” (koszt za porcję spada).",
+          "2": "Czy porównuję? skład marek; standardy bezpieczeństwa?? są rygorystyczne dla wszystkich producentów.",
+          "3": "Użyj aplikacji Mio Bebe, aby śledzić zużycie i otrzymywać powiadomienia o uzupełnieniach.",
+          "4": "Sprawdzać? Przed zakupem zawsze sprawdź integralność opakowania i datę ważności."
+        }
+      }
     }
   },
   "freeTrial": {
@@ -621,6 +810,78 @@
       "validDays": "Ważność po otwarciu (dni)",
       "notes": "Notatki",
       "notesPlaceholder": "Np: partia, zalecenia lekarza"
+    },
+    "seo": {
+      "title": "Przewodnik bezpieczeństwa: leki i metody leczenia niemowląt",
+      "subtitle": "Niezbędne informacje i zalecenia dotyczące prawidłowego podawania? zabiegów",
+      "warning": {
+        "title": "Ważne ostrzeżenie",
+        "body": "Informacje zawarte w tej sekcji mają charakter wyłącznie informacyjny. Ordynacyjny? ZAWSZE skonsultuj się z pediatrą PRZED podaniem dziecku jakiegokolwiek leku. Nie podejmuj decyzji medycznych wyłącznie w oparciu o źródła internetowe. „w nagłym przypadku” kontakt? natychmiast pod numer 112."
+      },
+      "common": {
+        "title": "Typowe leki dla niemowląt",
+        "paracetamol": {
+          "title": "Paracetamol (Panadol, Efferalgan)",
+          "body": "Antytermiczny i bezpieczny środek przeciwbólowy na gorączkę? i bóle. Dawka: ~15 mg/kg na dawkę, maksymalnie 4 dawki w ciągu 24h. Można go stosować już od 2. miesiąca życia (lub według zaleceń lekarza)."
+        },
+        "ibuprofen": {
+          "title": "Ibuprofen (Nurofen, Algin)",
+          "body": "Niesteroidowe leki przeciwzapalne (NLPZ). Dawka: ~10 mg/kg na dawkę, maksymalnie 3 dawki w ciągu 24h. Czy jest używany?, z reguły?, zgodnie z? wiek 3-6 miesięcy."
+        },
+        "probiotics": {
+          "title": "probiotyk",
+          "body": "Pomoc? w celu zrównoważenia flory jelitowej. Czy nadal można je podawać? od pierwszych dni życia??, szczególnie przydatne w trakcie lub po? leczenie antybiotykami."
+        },
+        "vitaminD": {
+          "title": "Witamina D",
+          "body": "niezbędny? dla rozwoju kości i układu odpornościowego. Czy są zalecane? codzienne podawanie? ?Nadal? od pierwszych dni. Zwykła dawka?: 400-800 IU/dzień."
+        }
+      },
+      "avoid": {
+        "title": "Co musisz zrobić? EVI?I",
+        "items": {
+          "1": "Aspiryna: Duże ryzyko wystąpienia zespołu Reye'a (poważnej choroby) w przypadku infekcji wirusowych.",
+          "2": "Leki OTC bez recepty: Bez zgody pediatry nie należy podawać syropów na kaszel ani na przeziębienie.",
+          "3": "Niezatwierdzone naturalne środki zaradcze: Wiele roślin może być toksycznych lub powodować poważne alergie u dzieci.",
+          "4": "Dawki dla dorosłych: Nigdy nie próbuj? S? frakcjonujesz pigułkę? jako dorosły dla dziecka."
+        }
+      },
+      "rules": {
+        "title": "Zasady bezpiecznego podawania?",
+        "items": {
+          "1": "1. Czy kalkulujesz? poprawnie: Czy dozowanie jest zawsze ustalane na podstawie aktualnej wagi? dziecka, a nie jego wieku.",
+          "2": "2. Stosowanie strzykawki dozującej: Nie używać łyżek kuchennych. Strzykawka w zestawie? na pewno w apteczce? precyzja.",
+          "3": "3. Dziennik leczenia: Czy zapisuję? podany czas i dawka. Mio Bebe, w czym mogę pomóc? S? unikać podwajania lub pomijania dawek.",
+          "4": "4. Czy monitoruję? reakcje: Jakieś wysypki, wymioty? czy śpiący?? niezwykłe? należy to zgłosić? natychmiast do lekarza.",
+          "5": "5. Szacunek? przedział czasowy: Zachować zalecaną przerwę? Pomiędzy dawkami (zwykle 6-8 godzin), aby nie przeciążać wątroby lub nerek.",
+          "6": "6. Higiena rąk: Umyj ręce przed i po przygotowaniu lub wykonaniu zabiegu."
+        }
+      },
+      "conditions": {
+        "title": "Typowe warunki: Pierwsze kroki",
+        "fever": {
+          "title": "Gorączka (temperatura > 38°C w odbytnicy)",
+          "body": "Działanie: Odpowiednie nawodnienie i luźna odzież. Administrować? antytermiczny jeśli? stan ogólny? czy ma to wpływ? Zadzwoń do lekarza, jeśli: Gorączka przekracza 39°C, utrzymuje się? dłużej niż 3 dni lub dziecko ma mniej niż 3 miesiące."
+        },
+        "cold": {
+          "title": "Zatkany nos? i kaszel",
+          "body": "Leczenie: Higiena nosa solą fizjologiczną czy wodą? morza, utrzymując wilgotność w pomieszczeniu. Ważne: Unikać? syropy na kaszel dla dzieci do 2-4 lat bez zalecenia lekarskiego? wyraźny?."
+        },
+        "colic": {
+          "title": "Kolka i dyskomfort w jamie brzusznej",
+          "body": "W czym mogę pomóc?: Okrągły masaż brzucha, technika „czasu na brzuch” pod nadzorem, w razie potrzeby probiotyki. Czy unikam? „cudowne” leki bez? dowody kliniczne."
+        }
+      },
+      "help": {
+        "title": "jak mogę pomóc Mio Bebe w zarządzaniu leczeniem?",
+        "items": {
+          "1": "?nagranie? każda dawka? zarządzany? mieć jasną historię.",
+          "2": "Czy dodaję? zdjęcia przepisu czy prospektu, aby mieć je zawsze pod ręką.",
+          "3": "Czy zauważasz? obserwacje dotyczące rozwoju objawów w celu zgłoszenia ich pediatrze.",
+          "4": "spowodować? pełny raport o stanie zdrowia w nagłych przypadkach? czy rutynowa kontrola?.",
+          "5": "Czy jesteś głodny? przypomnienia (alarmy) o lekach o ustalonym podaniu? (antybiotyki, witaminy)."
+        }
+      }
     }
   },
   "measurements": {
@@ -681,7 +942,15 @@
       "normal": "Norma",
       "high": "Granica górna (P85-P97)",
       "severely-high": "Powyżej normy (powyżej P97)"
-    }
+    },
+    "lastMeasurement": "Ostatni pomiar",
+    "total": "Całkowity",
+    "measurementsCount": "mierzyć",
+    "reset": "Nastawić",
+    "chartLegendDate": "dane",
+    "addFirstHint": "Czy nacisnąłem? +, aby dodać pierwszy pomiar",
+    "child": "Dziecko",
+    "units": "jedność"
   },
   "temperature": {
     "title": "Temperatura",
@@ -714,6 +983,11 @@
       "fever": "Gorączka (38°C)",
       "yAxisLabel": "Temperatura (°C)",
       "all": "Wszystkie"
+    },
+    "placeholder": {
+      "value": "Np.: 37,5",
+      "date": "RRRR-MM-DD",
+      "time": "GG:MM"
     }
   },
   "monthlyReports": {
@@ -1169,7 +1443,8 @@
     "modal": {
       "addTitle": "Dodaj karmienie",
       "editTitle": "Edytuj karmienie"
-    }
+    },
+    "estimatedMlPerKg": "(~150ml/kg)"
   },
   "teething": {
     "title": "Ząbkowanie",
@@ -1263,63 +1538,65 @@
     }
   },
   "terms": {
-    "title": "Terminy i Warunki",
-    "subtitle": "Użytkowanie serwisu",
-    "close": "Zamknij",
-    "lastUpdated": "Ostatnia aktualizacja",
-    "lastUpdatedDate": "3 stycznia 2026",
-    "acceptTitle": "1. Akceptacja Warunków",
-    "acceptText": "Poprzez dostęp i korzystanie z tej aplikacji (\"Mio Bebe\"), zgadzasz się na wszystkie przedstawione warunki. Jeśli nie zgadzasz się z którąkolwiek częścią, nie możesz korzystać z serwisu.",
-    "servicesTitle": "2. Opis Usług",
-    "servicesIntro": "Mio Bebe oferuje funkcjonalności do śledzenia rozwoju i zdrowia dzieci, w tym:",
-    "servicesMeasurements": "Śledzenie pomiarów (wzrost, waga, obwód głowy)",
-    "servicesVaccines": "Kalendarz i tracker szczepień",
-    "servicesFeeding": "Śledzenie karmienia i wprowadzanie nowych pokarmów",
-    "servicesTeething": "Tracker ząbkowania i inne funkcje zdrowotne",
-    "servicesDriveSync": "Synchronizacja z Google Drive",
-    "accountTitle": "3. Odpowiedzialność Konta Użytkownika",
-    "accountPassword": "Bezpieczne hasło: odpowiadasz za zachowanie poufności hasła",
-    "accountAccuracy": "Dokładne informacje: musisz podać prawdziwe dane podczas rejestracji",
-    "accountActivity": "Aktywność konta: odpowiadasz za wszelkie działania na swoim koncie",
-    "accountAge": "Wiek: musisz mieć ukończone 18 lat, aby korzystać z serwisu",
-    "acceptableUseTitle": "4. Dopuszczalne Użytkowanie",
-    "acceptableUseIntro": "Niedozwolone jest:",
-    "acceptableUseIllegal": "Korzystanie w celach nielegalnych lub nieautoryzowanych",
+    "amazonDisclosureTitle": "Oświadczenie o udziale w programie partnerskim Amazon",
+    "amazonDisclosureText": "Jako uczestnik programu Amazon Associates ten serwis zarabia na kwalifikujących się zakupach. Linki afiliacyjne mogą ustawiać tymczasowe pliki cookie (zwykle do 24 h) na potrzeby atrybucji. Nie otrzymujemy Twoich danych osobowych od Amazon.",
+    "acceptText": "Uzyskując dostęp i korzystając z tej aplikacji („Mio Bebe”), wyrażasz zgodę na wszystkie określone warunki. Jeśli nie zgadzasz się z jakąkolwiek częścią niniejszych warunków, nie możesz korzystać z usługi.",
+    "acceptTitle": "1. Akceptacja Regulaminu",
+    "acceptableUseBots": "Korzystanie z botów lub automatycznych skryptów",
+    "acceptableUseHarassment": "Nękanie, obelgi słowne lub groźby",
+    "acceptableUseIllegal": "Używaj do celów nielegalnych lub nieautoryzowanych",
+    "acceptableUseIntro": "Niedozwolony:",
+    "acceptableUseMalware": "Dystrybucja złośliwego oprogramowania lub szkodliwego oprogramowania",
+    "acceptableUseTitle": "4. Dopuszczalne użycie",
     "acceptableUseUnauthorized": "Nieautoryzowany dostęp do innych kont lub systemów",
-    "acceptableUseMalware": "Rozpowszechnianie złośliwego oprogramowania",
-    "acceptableUseBots": "Używanie botów lub zautomatyzowanych skryptów",
-    "acceptableUseHarassment": "Nękanie, nadużycia słowne lub groźby",
-    "ipTitle": "5. Własność Intelektualna",
-    "ipContent": "Wszystkie treści aplikacji, w tym logo, tekst, grafiki i oprogramowanie, są naszą własnością i są chronione prawem autorskim.",
-    "ipDataOwnership": "Twoje dane (pomiary, informacje o dziecku) pozostają w całości Twoją własnością.",
-    "liabilityTitle": "6. Ograniczenie Odpowiedzialności",
-    "medicalDisclaimerLabel": "ZASTRZEŻENIE MEDYCZNE:",
-    "medicalDisclaimer": "Aplikacja jest narzędziem do organizacji danych. NIE stanowi porady medycznej i nie powinna zastępować konsultacji z lekarzem. Zawsze skonsultuj się z lekarzem w celu diagnozy i leczenia.",
-    "asIs": "Usługa jest dostarczana \"taka, jaka jest\" bez żadnych gwarancji.",
-    "notResponsible": "Nie odpowiadamy za:",
-    "notResponsibleDataLoss": "Utratę danych lub przerwy w działaniu serwisu",
-    "notResponsibleErrors": "Błędy lub niedokładności w informacjach",
-    "notResponsibleDamages": "Szkody pośrednie lub następcze",
-    "notResponsibleMedical": "Decyzje medyczne podjęte na podstawie danych z aplikacji",
-    "paymentsTitle": "7. Płatności i Subskrypcje PRO",
-    "paymentsStripe": "Płatności są przetwarzane przez Stripe",
-    "paymentsRenewal": "Subskrypcje odnawiają się automatycznie",
-    "paymentsCancel": "Możesz anulować w dowolnym momencie w Ustawieniach",
-    "paymentsEmail": "Otrzymasz potwierdzenie email po każdej transakcji",
-    "terminationTitle": "8. Prawa do Wypowiedzenia",
-    "terminationIntro": "Możemy wypowiedzieć lub zawiesić dostęp do usługi bez uprzedzenia, jeśli:",
-    "terminationBreach": "Naruszasz niniejsze warunki",
-    "terminationIllegal": "Korzystasz z usługi nielegalnie",
-    "terminationAbuse": "Szkodliwe lub niewłaściwe zachowanie",
-    "terminationNonPayment": "Brak płatności za subskrypcję",
-    "changesTitle": "9. Zmiany Warunków i Usług",
-    "changesText": "Zastrzegamy sobie prawo do modyfikacji tych warunków. Ważne zmiany zostaną zakomunikowane mailowo.",
-    "governingLawTitle": "10. Prawo Właściwe i Jurysdykcja",
-    "governingLawText1": "Niniejsze warunki podlegają prawu Rumunii.",
-    "governingLawText2": "Wszelkie spory będą rozstrzygane polubownie lub przez sądy właściwe w Rumunii.",
-    "contactTitle": "Kontakt",
+    "accountAccuracy": "Dokładne informacje: Podczas rejestracji musisz podać dokładne informacje",
+    "accountActivity": "Aktywność na koncie: Ponosisz odpowiedzialność za wszelkie działania na swoim koncie",
+    "accountAge": "Wiek: Aby móc korzystać z Usługi, musisz mieć ukończone 18 lat",
+    "accountPassword": "Bezpieczne hasło: Jesteś odpowiedzialny za zachowanie poufności swojego hasła",
+    "accountTitle": "3. Obowiązki Konta Użytkownika",
+    "asIs": "Usługa jest świadczona w stanie „takim, jaki jest”, bez jakichkolwiek gwarancji, wyraźnych lub dorozumianych.",
+    "changesText": "Zastrzegamy sobie prawo do zmiany niniejszych warunków w dowolnym momencie. O istotnych zmianach poinformujemy e-mailem. Dalsze korzystanie z serwisu po zmianach oznacza akceptację nowego regulaminu.",
+    "changesTitle": "9. Zmiany Regulaminu i Usług",
+    "close": "Zamknąć",
+    "contactEmail": "E-mail: bebelulmeu.ro@gmail.com",
     "contactQuestion": "Jeśli masz pytania dotyczące tych warunków:",
-    "contactEmail": "Email: bebelulmeu.ro@gmail.com"
+    "contactTitle": "Kontakt",
+    "governingLawText1": "Warunki te podlegają prawu rumuńskiemu i będą interpretowane zgodnie z nim.",
+    "governingLawText2": "Wszelkie spory będą rozstrzygane w drodze polubownej lub za pośrednictwem właściwych sądów w Rumunii.",
+    "governingLawTitle": "10. Obowiązujące prawo i jurysdykcja",
+    "ipContent": "Cała zawartość Aplikacji, w tym logo, tekst, grafika i oprogramowanie, jest własnością nas lub naszych licencjodawców i jest chroniona prawem autorskim.",
+    "ipDataOwnership": "Twoje dane (wymiary, informacje o dziecku) pozostają wyłącznie Twoją własnością.",
+    "ipTitle": "5. Własność intelektualna",
+    "lastUpdated": "Ostatnia aktualizacja",
+    "lastUpdatedDate": "3 stycznia 2026 r",
+    "liabilityTitle": "6. Ograniczenia odpowiedzialności",
+    "medicalDisclaimer": "Aplikacja jest narzędziem do porządkowania i śledzenia danych. NIE stanowi porady lekarskiej i nie powinna zastępować profesjonalnej porady lekarskiej. Zawsze skonsultuj się z lekarzem w celu diagnozy i leczenia.",
+    "medicalDisclaimerLabel": "ZASTRZEŻENIE MEDYCZNE:",
+    "notResponsible": "Nie odpowiadamy za:",
+    "notResponsibleDamages": "Szkody pośrednie lub wtórne",
+    "notResponsibleDataLoss": "Utrata danych lub przerwy w świadczeniu usług",
+    "notResponsibleErrors": "Błędy lub nieścisłości w informacjach",
+    "notResponsibleMedical": "Decyzje medyczne na podstawie danych z aplikacji",
+    "paymentsCancel": "Możesz anulować w dowolnym momencie w Ustawieniach",
+    "paymentsEmail": "Każdą transakcję otrzymasz e-mailem z potwierdzeniem",
+    "paymentsRenewal": "Subskrypcje odnawiają się automatycznie w każdym cyklu",
+    "paymentsStripe": "Płatności realizowane są poprzez Stripe",
+    "paymentsTitle": "7. Płatności i Abonamenty PRO",
+    "servicesDriveSync": "Synchronizuj z Dyskiem Google",
+    "servicesFeeding": "Śledzenie diety i wprowadzanie nowej żywności",
+    "servicesIntro": "Mio Bebe oferuje funkcje umożliwiające śledzenie rozwoju i zdrowia dzieci, w tym:",
+    "servicesMeasurements": "Śledzenie pomiarów (wzrost, waga, obwód głowy)",
+    "servicesTeething": "Monitor ząbkowania i inne funkcje zdrowotne",
+    "servicesTitle": "2. Opis Usług",
+    "servicesVaccines": "Kalendarz szczepień i tracker",
+    "subtitle": "Korzystanie z usługi",
+    "terminationAbuse": "Szkodliwe lub obraźliwe zachowanie",
+    "terminationBreach": "Łamiesz te warunki",
+    "terminationIllegal": "Korzystasz z usługi w sposób nielegalny lub nieautoryzowany",
+    "terminationIntro": "Możemy zakończyć lub zawiesić Twój dostęp do Usługi bez uprzedzenia, jeżeli:",
+    "terminationNonPayment": "Nieopłacenie abonamentu",
+    "terminationTitle": "8. Prawa do rozwiązania umowy",
+    "title": "Regulamin"
   },
   "timeline": {
     "title": "Kalendarz szczepień",
@@ -1373,7 +1650,13 @@
     "daysUntil": "dni",
     "deleteOptional": "Usuń szczepionkę opcjonalną",
     "nationalSchemeNote": "Poniżej znajdziesz szczepienia zalecane w kalendarzu krajowym w {{country}}",
-    "noVaccines": "Brak zaplanowanych szczepień"
+    "noVaccines": "Brak zaplanowanych szczepień",
+    "markAsDone": "Oznacz jako gotowe",
+    "markAsNotDone": "Oznacz jako niewykonane",
+    "marked": "Zrobione",
+    "modify": "Poprawiać",
+    "vaccineDateLabel": "Data podania szczepionki",
+    "vaccineDateTitle": "Data podania"
   },
   "countries": {
     "ro": "Rumunia",
@@ -1586,7 +1869,8 @@
       "teething": "Ząbki PRO",
       "development": "Rozwój PRO",
       "treatments": "Kuracje PRO",
-      "default": "Funkcja PRO"
+      "default": "Funkcja PRO",
+      "diversification": "Dywersyfikacja PRO"
     }
   },
   "article": {
@@ -1604,7 +1888,8 @@
       "teething": "Ząbki PRO",
       "development": "Rozwój PRO",
       "treatments": "Kuracje PRO",
-      "default": "Funkcja PRO"
+      "default": "Funkcja PRO",
+      "diversification": "Dywersyfikacja PRO"
     }
   },
   "articleDetail": {
@@ -1641,7 +1926,50 @@
           "i3": "Szybki dostęp do Szczepień i Pomiarów przy wejściu",
           "i4": "Pobieranie i usuwanie profilu dziecka ulepszone",
           "i5": "Subtelne animacje przy zmianie dziecka",
-          "i7": "Uproszczenie eksportu PDF"
+          "i7": "Uproszczenie eksportu PDF",
+          "i6": "Korekcja językowa: „Po 10 minutach: ~10 ml/min dla obu piersi”"
+        }
+      },
+      "v1_0_0": {
+        "features": {
+          "f1": "Kopia zapasowa i odzyskiwanie danych na Dysku Google dla dzieci",
+          "f2": "Profile wielu dzieci z aktywnym dzieckiem i przejdź jako gość → konto do logowania",
+          "f3": "Instalowalne oprogramowanie PWA z obsługą Service Worker i obsługą offline",
+          "f4": "Dzieci: utwórz/edytuj, trwały aktywny identyfikator dziecka",
+          "f5": "Śledzenie snu: interwały z czasem trwania i jakością",
+          "f6": "Dziennik pieluch: dziennik pieluch + zapasy z alertami o niskim/zero i partii na dziecko",
+          "f7": "Formuła zapasów: partie z przypisaniem kopii i plakietkami statusu",
+          "f8": "Szczepionki: kalendarz/status; brak przypomnienia o przyjętych dawkach",
+          "f9": "Bezpieczne płatności ze Stripe"
+        },
+        "proFeatures": {
+          "p1": "Szczegółowe pomiary (waga, wzrost, obwód głowy, pełna historia)",
+          "p2": "Timery pełnego karmienia i karmienia z powiadomieniami",
+          "p3": "Plan i etapy dywersyfikacji żywności",
+          "p4": "Monitorowanie zębów",
+          "p5": "Etapy rozwoju z rekomendacjami",
+          "p6": "Zabiegi/leki z powiadomieniami",
+          "p7": "Eksport PDF ze szczegółowymi statystykami",
+          "p8": "Powiadomienia pogrupowane w Ustawieniach, z możliwością wyłączenia"
+        }
+      },
+      "v1_0_1": {
+        "features": {
+          "f1": "Jednym dotknięciem możesz oznaczyć schorzenia jako „wyleczone”.",
+          "f2": "Wyleczone warunki można reaktywować w dowolnym momencie",
+          "f3": "Nowe leki są blokowane w przypadku schorzeń oznaczonych jako wyleczone (oczekujące na reaktywację)",
+          "f4": "Oddzielona i zreorganizowana strona ustawień dla przejrzystości",
+          "f5": "Niestandardowe interwały powiadomień dotyczące karmienia piersią i leków (wyłączone, 15 min, 30 min)",
+          "f6": "Niestandardowe natężenie wypływu dla każdej piersi (5–60 ml/min)",
+          "f7": "Metoda obliczania objętości mleka: według czasu, wieku, objętości mieszanej lub stałej",
+          "f8": "Indywidualna stała objętość mleka (10-300 ml) na sesję"
+        },
+        "uiImprovements": {
+          "i1": "Przyciski edycji i usuwania w historii snu są teraz zawsze widoczne (nie wymaga najechania kursorem)",
+          "i2": "Bardziej responsywne i przyjazne dla użytkownika przyciski na urządzeniach mobilnych",
+          "i3": "Stałe etykiety w języku rumuńskim dla wszystkich opcji",
+          "i4": "Preferencje automatycznie zapisywane na Twoim telefonie (działa offline)",
+          "i5": "Czystszy i łatwiejszy w nawigacji interfejs"
         }
       }
     }
@@ -1822,11 +2150,11 @@
     "cookiesAmazonTitle": "Śledzące pliki cookie Amazon (program afiliacyjny)",
     "cookiesAmazonDesc": "Nasze linki afiliacyjne do Amazon mogą ustawiać tymczasowe pliki cookie (zwykle do 24 godzin) w celu atrybucji kwalifikujących się zakupów. Nie otrzymujemy Twoich danych osobowych od Amazon; jedynie zagregowane raporty o konwersjach/przychodach.",
     "localizationTitle": "Lokalizacja poprzez Cloudflare (na podstawie adresu IP)",
-    "localizationDesc": "Kraj jest wykrywany na brzegu sieci przez Cloudflare (na podstawie adresu IP) i ustawiamy plik cookie \"user_country\". Nie przechowujemy Twojej tożsamości ani nie łączymy adresu IP z Twoim kontem; nie wykorzystujemy tego do profilowania ani reklam behawioralnych."
-  },
-  "terms": {
-    "amazonDisclosureTitle": "Oświadczenie o udziale w programie partnerskim Amazon",
-    "amazonDisclosureText": "Jako uczestnik programu Amazon Associates ten serwis zarabia na kwalifikujących się zakupach. Linki afiliacyjne mogą ustawiać tymczasowe pliki cookie (zwykle do 24 h) na potrzeby atrybucji. Nie otrzymujemy Twoich danych osobowych od Amazon."
+    "localizationDesc": "Kraj jest wykrywany na brzegu sieci przez Cloudflare (na podstawie adresu IP) i ustawiamy plik cookie \"user_country\". Nie przechowujemy Twojej tożsamości ani nie łączymy adresu IP z Twoim kontem; nie wykorzystujemy tego do profilowania ani reklam behawioralnych.",
+    "contactEmail": "E-mail: bebelulmeu.ro@gmail.com",
+    "rightCorrectionDesc": "Dane możesz zmienić lub zaktualizować",
+    "rightDeletionDesc": "Możesz usunąć dowolną datę w dowolnym momencie",
+    "rightInfoDesc": "Zawsze masz dostęp do swoich danych"
   },
   "modal": {
     "close": "Zamknij"
@@ -2039,7 +2367,124 @@
       "feedings": "{{count}} karmień"
     },
     "cannotChangeBirthDate": "Nie można zmienić daty urodzenia",
-    "invalidRecordsMessage": "Istnieje {{records}} wpisów przed nową datą urodzenia ({{date}}). Usuń je najpierw."
+    "invalidRecordsMessage": "Istnieje {{records}} wpisów przed nową datą urodzenia ({{date}}). Usuń je najpierw.",
+    "seo": {
+      "title": "Aplikacja do śledzenia dziecka - monitoruj? Twoje dziecko z Mio Bebe",
+      "subtitle": "Kompletne rozwiązanie? opieka nad dzieckiem? do śledzenia rozwoju dziecka, snu, odżywiania i zdrowia",
+      "sections": {
+        "monitoring": {
+          "title": "?? Monitorowanie zakończone? Rozwoju",
+          "body": "Mio Bebe to zaawansowana aplikacja? typu Baby Tracker, zaprojektowany? pomóc rodzicom naśladować? każdy etap? ważny? z życia noworodka i małego dziecka.",
+          "bullets": {
+            "1": "Monitorowanie posiłków (karmienie piersią, butelka, mleko w proszku)",
+            "2": "Zarządzanie zapasami pieluch i środków higieny?",
+            "3": "Kalendarz szczepień i zabiegów",
+            "4": "Wykresy wzrostu oparte na oficjalnych danych WHO"
+          }
+        },
+        "sleep": {
+          "title": "?? Sen i zdrowe nawyki",
+          "body": "Ustalić i przestrzegać zdrowych nawyków poprzez szczegółowe monitorowanie? cykli snu i harmonogramu dnia dziecka.",
+          "bullets": {
+            "1": "Rejestrowanie okresów snu i sesji drzemek",
+            "2": "Analiza czasu trwania i jakości snu",
+            "3": "Powiadomienia dotyczące podawania żywności i leków",
+            "4": "Indywidualne programy zajęć dla każdego dziecka"
+          }
+        },
+        "growth": {
+          "title": "?? Wykresy rozwoju zawodowego",
+          "body": "Śledź postępy fizyczne swojego dziecka, korzystając z danych medycznych zatwierdzonych przez specjalistów pediatrów.",
+          "bullets": {
+            "1": "Monitorowanie masy ciała, wzrostu i obwodu głowy",
+            "2": "Grafika zgodna ze standardami WHO i CDC",
+            "3": "Automatyczne porównanie? ze średnim wiekiem?",
+            "4": "Alerty o znacznych odchyleniach od krzywej wzrostu"
+          }
+        },
+        "security": {
+          "title": "?? Jasne?? i poufność",
+          "body": "Czy dane Twojego dziecka są kompletne? Jasne?? Pozostaje pod Twoją wyłączną kontrolą.",
+          "bullets": {
+            "1": "Magazyn lokalny? bezpieczny? na Twoim urządzeniu",
+            "2": "Opcjonalna kopia zapasowa na własnym koncie Google Drive",
+            "3": "bez śledzenia reklam? lub sprzedaż danych",
+            "4": "Zaawansowane szyfrowanie? do synchronizacji pomiędzy urządzeniami"
+          }
+        }
+      },
+      "why": {
+        "title": "dlaczego wybrałeś Mio Bebe?",
+        "items": {
+          "smart": {
+            "title": "Inteligentne funkcje",
+            "body": "Aplikacja automatycznie analizuje wzorce snu i karmienia, dostarczając przydatnych informacji pozwalających usprawnić codzienną rutynę rodziny."
+          },
+          "sync": {
+            "title": "Synchronizacja dla rodziców",
+            "body": "Czy dane są aktualizowane? w czasie rzeczywistym pomiędzy urządzeniami obojga rodziców, zapewniając doskonałą komunikację? w opiece nad dzieckiem."
+          },
+          "offline": {
+            "title": "Działanie offline",
+            "body": "Możesz nagrywać dane nawet bez? połączenie internetowe. Synchronizacja zostanie przeprowadzona automatycznie, gdy tylko ponownie połączysz się z Internetem."
+          },
+          "install": {
+            "title": "Szybki montaż? (PWA)",
+            "body": "Mio Bebe to progresywna aplikacja internetowa? który jest zainstalowany? natychmiastowy, zajęty? minimalna przestrzeń i oferta? doświadczenie aplikacji natywnej."
+          }
+        }
+      },
+      "manage": {
+        "title": "Co możesz zrobić dzięki Mio Bebe?",
+        "items": {
+          "feeding": {
+            "title": "Monitorowanie odżywiania i nawodnienia",
+            "body": "?nagranie? czas karmienia piersią (na każdą pierś) czy ilość mleka w butelce i otrzymuje szacunki dotyczące codziennych potrzeb niemowlęcia."
+          },
+          "diapers": {
+            "title": "Zarządzanie pieluchami i higiena?",
+            "body": "trzymać? dowód?? jasne? zmiany pieluszki i monitorowania? pasaż jelitowy, istotny aspekt w pierwszych miesiącach życia."
+          },
+          "vaccines": {
+            "title": "Szczepienia i kalendarz zdrowia",
+            "body": "Nie przegapisz żadnego ważnego harmonogramu?! Czy sobie radzisz? historia szczepień i dzienniczek leków przepisanych przez lekarza."
+          }
+        }
+      },
+      "cta": {
+        "title": "Czy jesteś gotowy, aby zacząć?",
+        "guides": "Przeczytaj nasze Poradniki",
+        "addChild": "Czy dodaję? Profil dziecka?"
+      }
+    },
+    "faq": {
+      "title": "Często zadawane pytania",
+      "subtitle": "Znajdź odpowiedzi na najczęściej zadawane pytania",
+      "items": {
+        "free": {
+          "q": "Czy aplikacja Mio Bebe jest darmowa?",
+          "a": "Tak, podstawowe funkcje monitorowania dziecka są całkowicie bezpłatne. Aplikacja może zawierać oddzielne reklamy w celu pokrycia kosztów utrzymania? oraz rozwój nowych narzędzi dla rodziców."
+        },
+        "storage": {
+          "q": "Gdzie są zapisywane moje dane?",
+          "a": "Czy bezpieczeństwo jest priorytetem? Dane są przechowywane lokalnie na Twoim urządzeniu. W takim razie? wybierz opcję synchronizacji, zostaną one bezpiecznie zapisane na Twoim koncie Google Drive, bez tego nie będziemy mieli dostępu do Twoich prywatnych informacji."
+        },
+        "install": {
+          "q": "Jak zainstalować aplikację na telefonie?",
+          "a": "Będąc aplikacją PWA, nie ma potrzeby korzystania z App Store. Otwórz stronę w przeglądarce telefonu (Chrome lub Safari) i wybierz opcję „Dodaj do ekranu głównego”. Ikona aplikacji będzie widoczna bezpośrednio na ekranie!"
+        },
+        "medical": {
+          "q": "Oferta? stosowania zaleceń lekarskich?",
+          "a": "Mio Bebe to narzędzie do organizacji i monitorowania. Informacje te mają charakter informacyjny i nie zastępują porady lekarskiej. W przypadku jakichkolwiek wątpliwości dotyczących zdrowia dziecka należy zawsze kontaktować się z pediatrą."
+        }
+      }
+    },
+    "footer": {
+      "privacy": "Polityczny? poufności",
+      "terms": "Regulamin",
+      "disclaimer": "? 2026 Moje dziecko. Wszelkie prawa zastrzeżone. Jako partner Amazon możemy otrzymać prowizję od kwalifikujących się zakupów."
+    },
+    "customLabel": "ZWYCZAJ"
   },
   "app": {
     "syncChoice": {
@@ -2106,7 +2551,25 @@
     "usefulNumbers": "Ważne numery",
     "backupGoogleDrive": "Synchronizacja Drive",
     "generateTestData": "Generuj dane demo",
-    "clearTestData": "Usuń dane demo"
+    "clearTestData": "Usuń dane demo",
+    "brand": {
+      "ad": {
+        "prefix": "Mio",
+        "suffix": "Bebe"
+      },
+      "main": {
+        "prefix": "Bebelul",
+        "suffix": "Meu"
+      }
+    },
+    "testData": {
+      "confirmDelete": "?usunąć dziecko testowe i wszystkie dane?",
+      "generated": "? Wygenerowano dane demonstracyjne!",
+      "enabled": "?? Włączono tryb demonstracyjny. przeładować? strona.",
+      "disabled": "? Tryb demonstracyjny wyłączony",
+      "deleted": "??? Dane demonstracyjne zostały usunięte"
+    },
+    "settings": "Ustawienia"
   },
   "stripe": {
     "errors": {
@@ -2254,7 +2717,8 @@
     "sleepHours": "Godziny snu",
     "feedingSessions": "Sesje karmienia",
     "totalFeeding": "Całkowite karmienie",
-    "avgFeeding": "Średnie karmienie"
+    "avgFeeding": "Średnie karmienie",
+    "pdfError": "Błąd podczas generowania pliku PDF. Sprawdzać? konsoli, aby uzyskać szczegółowe informacje."
   },
   "welcomeHero": {
     "defaultTitle": "Cześć! Witamy w MioBebe.",
@@ -2277,5 +2741,74 @@
     "terms": "Regulamin",
     "cta": "Potwierdź i kontynuuj",
     "footnote": "Możesz przeglądać polityki w każdej chwili z menu aplikacji."
+  },
+  "alerts": {
+    "appTitle": "Mio",
+    "articlesResources": "Artykuły i zasoby",
+    "assignDiaperBatch": "Wybierz pakiet pieluch",
+    "blue": "Niebieski",
+    "born": "Urodzić się:",
+    "canAddFeedingAnyway": "Możesz zarejestrować posiłek lub dodać nowe pole na stronie Late Praf.",
+    "category": "Kategoria",
+    "childIsSleeping": "Dziecko śpi",
+    "color": "Kolor",
+    "condition": "oddziaływać",
+    "dashboard": "Panel",
+    "decreaseStockLabel": "Niski poziom zapasów",
+    "defaultLabel": "Standard",
+    "deleteNumber": "Czy na pewno chcesz usunąć ten numer?",
+    "deleteTestData": "Usunąć testowe dziecko i wszystkie powiązane dane?",
+    "development": "Rozwój",
+    "diaperBatchLabel": "📦 Paczka pieluch",
+    "diapers": "Pieluchy",
+    "discoverPlans": "Zobacz plany",
+    "diversification": "Dywersyfikacja",
+    "diversificationLabel": "🥣 Dywersyfikacja:",
+    "diversificationReady": "przygotowany ({{month}} miesięcy)",
+    "diversificationRecommended": "zalecane przez {{date}}",
+    "diversificationStarted": "rozpoczęty",
+    "done": "Gotowy",
+    "exampleNameAndrei": "Np.: Andriej",
+    "exampleNameLuca": "Np.: Łukasz",
+    "exampleNameMaria": "Np.: Maryja",
+    "examplePhone": "Np.: 07xxxxxxxxx",
+    "export": "Eksport",
+    "feedAction": "Karmić",
+    "feeding": "Żywność",
+    "formulaMilk": "Mleko w proszku",
+    "green": "Zielenisty",
+    "measurements": "mierzyć",
+    "medical": "Medyczny",
+    "medicalGuides": "Wytyczne medyczne",
+    "moveDown": "W dół",
+    "moveUp": "Powyżej",
+    "normal": "normalna",
+    "normalPlaceholder": "Np.: normalny wygląd",
+    "notesLabel": "Notatki",
+    "options": "wybór",
+    "other": "Inny",
+    "pink": "Różowy",
+    "premiumFeatures": "Raporty w formacie PDF, wykresy rozwoju i kopie zapasowe w chmurze.",
+    "premiumTrialPill": "✨ Bezpłatny okres próbny",
+    "purple": "Fioletowy",
+    "quickActions": "Szybkie działania",
+    "red": "Czerwony",
+    "resetNumbers": "Chcesz wrócić do standardowych numerów alarmowych?",
+    "resetToDefaults": "Nastawić",
+    "sleep": "Spać",
+    "sleepInProgress": "Dziecko śpi...",
+    "sleepInProgressTime": "Śpi od zajęć",
+    "support": "Wsparcie",
+    "teething": "Uzębienie",
+    "testDataDeleted": "Dane demonstracyjne zostały usunięte.",
+    "testDataGenerated": "Dane demonstracyjne zostały wygenerowane!",
+    "testModeDisabled": "Tryb demonstracyjny wyłączony.",
+    "testModeEnabled": "Włączono tryb demonstracyjny. Załaduj ponownie stronę.",
+    "title": "Tytuł",
+    "treatments": "zabiegi",
+    "unlockAdvancedFeatures": "Aktywuj funkcje premium",
+    "useDiaper": "Zmień pieluchę",
+    "vaccinations": "Szczepienia",
+    "yellow": "Żółty"
   }
 }

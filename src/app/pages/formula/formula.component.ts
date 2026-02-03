@@ -29,7 +29,7 @@ export class FormulaComponent implements OnInit {
   private feedingService = inject(FeedingService);
   private storageService = inject(StorageService);
   private translate = inject(TranslateService);
-  private platformConfig = inject(PlatformConfigService);
+  platformConfig = inject(PlatformConfigService);
   private affiliateService = inject(AffiliateService);
   modal = inject(ModalService);
   private document = inject(DOCUMENT);

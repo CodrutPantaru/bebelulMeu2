@@ -4,7 +4,7 @@
     <div class="brand flex items-center gap-2.5">
       <ng-template #logoAvatar>
         <div class="logo-box">
-          <img [src]="logoSrc" width="48" height="48" alt="Logo" class="logo-img" />
+          <img [src]="logoSrc" width="48" height="48" [attr.alt]="'common.logoAlt' | translate" class="logo-img" />
         </div>
       </ng-template>
       <ng-template #iconAvatar>
@@ -28,9 +28,9 @@
         <div class="brand-info">
           <div [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="app-title text-base font-extrabold">
             @if (platformConfig.isAdSupportedPlatform) {
-              Mio <span class="text-blue-500">Bebe</span>
+              {{ 'header.brand.ad.prefix' | translate }} <span class="text-blue-500">{{ 'header.brand.ad.suffix' | translate }}</span>
             } @else {
-              Bebelul <span class="text-blue-500">Meu</span>
+              {{ 'header.brand.main.prefix' | translate }} <span class="text-blue-500">{{ 'header.brand.main.suffix' | translate }}</span>
             }
           </div>
         </div>
@@ -42,9 +42,10 @@
       <!-- PWA Install Button (header CTA) -->
       @if (pwa.showInstallCta()) {
         <button (click)="pwa.installPwa()"
+                [attr.aria-label]="'header.install' | translate"
                 class="px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 text-white text-sm font-black shadow-md hover:shadow-lg active:scale-95 transition flex items-center gap-1.5">
           <span>📲</span>
-          <span>{{ 'header.install' | translate }}</span>
+          <span class="hidden sm:inline">{{ 'header.install' | translate }}</span>
         </button>
       }
       <!-- Breastfeeding Timer Badge -->
@@ -66,13 +67,12 @@
         </button>
         <!-- Crown for PRO users - centered above avatar -->
         @if (auth.isPro()) {
-          <span class="absolute -top-4 left-1/2 -translate-x-1/2 text-base pointer-events-none" title="PRO">👑</span>
+          <span class="absolute -top-4 left-1/2 -translate-x-1/2 text-base pointer-events-none" [attr.title]="'common.pro' | translate">👑</span>
         }
         <!-- Dropdown indicator - bottom right circle -->
-        <span class="absolute w-4 h-4 rounded-full bg-gradient-to-r from-blue-500/60 to-green-500/60 text-white flex items-center justify-center text-[8px] shadow-sm pointer-events-none transition-transform" 
+        <span class="absolute w-4 h-4 rounded-full bg-gradient-to-r from-blue-500/60 to-green-500/60 text-white flex items-center justify-center text-[8px] shadow-sm pointer-events-none transition-transform dropdown-indicator" 
               [style.right]="'0px'" 
               [style.bottom]="'0px'" 
-              [style.zoom]="'0.8'"
               [class.rotate-90]="menuOpen()">▼</span>
         
         @if (menuOpen()) {

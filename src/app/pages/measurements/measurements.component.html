@@ -56,7 +56,7 @@
         @if (getLastMeasurement()) {
           <div [ngClass]="isDarkMode ? 'bg-slate-800/80 border-slate-700/50' : 'bg-white/90 border-slate-100'" 
                class="rounded-2xl p-4 border backdrop-blur-sm">
-            <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-bold mb-1">Ultima măsurare</p>
+            <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-bold mb-1">{{ 'measurements.lastMeasurement' | translate }}</p>
             <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-2xl font-black">
               {{ formatMeasurementValue(getLastMeasurement()!) }} <span class="text-sm">{{ getCategoryUnit(formData().type) }}</span>
             </p>
@@ -67,16 +67,16 @@
         }
         <div [ngClass]="isDarkMode ? 'bg-slate-800/80 border-slate-700/50' : 'bg-white/90 border-slate-100'" 
              class="rounded-2xl p-4 border backdrop-blur-sm">
-          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-bold mb-1">Total</p>
+          <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-bold mb-1">{{ 'measurements.total' | translate }}</p>
           <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-2xl font-black">
             {{ getChildMeasurements().length }}
           </p>
-          <p [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-[10px] mt-1">măsurători</p>
+          <p [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-[10px] mt-1">{{ 'measurements.measurementsCount' | translate }}</p>
         </div>
       </div>
     }
 
-    <!-- Chart via shared component (PRO only) -->
+    <!-- Chart via shared component ({{ 'common.pro' | translate }} only) -->
     <div>
       @if (auth.hasProAccess()) {
         <div [ngClass]="isDarkMode ? 'rounded-2xl bg-slate-800/80 border border-slate-700/50 shadow-xl' : 'rounded-2xl bg-white/90 border border-slate-100 shadow-xl backdrop-blur-sm'" 
@@ -93,7 +93,7 @@
             <button (click)="resetChartZoom()" 
                     class="px-3 py-2 rounded-xl font-bold text-xs transition-all active:scale-95 whitespace-nowrap self-start" 
                     [ngClass]="isDarkMode ? 'bg-slate-900/80 text-emerald-400 border border-slate-700 hover:bg-slate-800' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'">
-              🔄 <span class="hidden sm:inline">Reset</span>
+              🔄 <span class="hidden sm:inline">{{ 'measurements.reset' | translate }}</span>
             </button>
           </div>
 
@@ -131,7 +131,7 @@
               <span class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg" 
                     [ngClass]="isDarkMode ? 'bg-blue-900/30' : 'bg-blue-50'">
                 <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                <span class="whitespace-nowrap font-semibold">Date</span>
+                <span class="whitespace-nowrap font-semibold">{{ 'measurements.chartLegendDate' | translate }}</span>
               </span>
             }
           </div>
@@ -142,7 +142,7 @@
           <div class="flex items-start gap-3 mb-4">
             <div [ngClass]="isDarkMode ? 'w-12 h-12 rounded-xl bg-blue-900/40 text-blue-400' : 'w-12 h-12 rounded-xl bg-blue-50 text-blue-700'" 
                  class="flex items-center justify-center text-xl font-bold flex-shrink-0">
-              PRO
+              {{ 'common.pro' | translate }}
             </div>
             <div class="flex-1">
               <p [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-900'" class="text-base font-black mb-1">
@@ -339,7 +339,7 @@
             {{ 'measurements.noMeasurementsFor' | translate }} {{ getCategoryLabel(formData().type) }}
           </p>
           <p [ngClass]="isDarkMode ? 'text-slate-500' : 'text-slate-400'" class="text-sm">
-            Apasă + pentru a adăuga prima măsurare
+            {{ 'measurements.addFirstHint' | translate }}
           </p>
         </div>
       }

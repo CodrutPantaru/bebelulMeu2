@@ -15,6 +15,7 @@ import { Header } from '../../components/header/header';
 
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
+import { PlatformConfigService } from '../../services/platform-config.service';
 
 type FormState = {
   name: string;
@@ -45,6 +46,7 @@ export class MedsComponent implements OnInit {
   private translate = inject(TranslateService);
   private renderer = inject(Renderer2);
   private document = inject(DOCUMENT);
+  platformConfig = inject(PlatformConfigService)
 
   get isDarkMode(): boolean {
     return this.document.documentElement.classList.contains('dark');

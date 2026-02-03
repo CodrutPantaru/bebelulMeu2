@@ -96,7 +96,19 @@
     "type": "Tip",
     "value": "Valoare",
     "volume": "Volum",
-    "dosage": "Doză"
+    "dosage": "Doză",
+    "resetZoom": "Reset Zoom",
+    "pro": "PRO",
+    "logoAlt": "Logo Bebelul Meu",
+    "sleepStatusAlt": "Stare somn",
+    "weightAlt": "Greutate",
+    "units": {
+      "ml": "ml",
+      "tablets": "comprimate",
+      "capsules": "capsule",
+      "sachets": "plicuri",
+      "doses": "doze"
+    }
   },
   "errors": {
     "waitForDriveData": "Așteaptă să se încarce datele din Drive."
@@ -264,6 +276,86 @@
       "lowStock": "Stoc pe cale să se epuizeze!",
       "message": "Mai ai doar {{days}} zile. Comandă din timp pentru a nu rămâne fără scutece.",
       "orderNow": "Comandă din timp"
+    },
+    "seo": {
+      "title": "Ghid Complet: Alegerea și Gestionarea Scutecelor",
+      "subtitle": "Informații utile despre selecția mărimii, mărci recomandate și gestionarea stocului de scutece",
+      "size": {
+        "title": "Cum alegi mărimea potrivită?",
+        "body": "Alegerea mărimii corecte este esențială pentru confortul și sănătatea pielii bebelușului. Deși graficele variază ușor între producători, ierarhia standard este:",
+        "bullets": {
+          "1": "Mărimea 1 (Newborn): 2-5 kg – pentru nou-născuți",
+          "2": "Mărimea 2 (Mini): 3-6 kg – pentru primele luni de viață",
+          "3": "Mărimea 3 (Midi): 4-9 kg – pentru bebeluși tot mai activi",
+          "4": "Mărimea 4 (Maxi): 7-18 kg – pentru perioada mersului de-a bușilea",
+          "5": "Mărimea 5+ (Junior): 11-25 kg – pentru copii mari și activi"
+        }
+      },
+      "signs": {
+        "title": "Semne că mărimea este nepotrivită",
+        "bullets": {
+          "1": "✓ Scurgeri frecvente: Dacă apar la picioare sau spate, scutecul este, de regulă, prea mic.",
+          "2": "✓ Urme roșii pe piele: Dacă apar iritații la închidere sau pe coapse, e timpul pentru o mărime mai mare.",
+          "3": "✓ Scutecul \"joacă\": Dacă se mișcă ușor și lasă spații libere, este prea mare.",
+          "4": "✓ Benzile de prindere: Dacă abia se mai întâlnesc la mijloc, ai nevoie de mărimea următoare.",
+          "5": "✓ Erupții recurente: Pot indica o reacție alergică la materialele unei anumite mărci."
+        }
+      },
+      "brands": {
+        "title": "Mărci populare și caracteristici",
+        "pampers": {
+          "title": "Pampers",
+          "body": "Cea mai cunoscută marcă (gamele Premium Care, Active Baby, Pants). Oferă absorbție excelentă și un strat exterior foarte subțire, dar pot avea un miros specific de loțiune."
+        },
+        "huggies": {
+          "title": "Huggies",
+          "body": "Apreciate pentru elasticitatea benzii de la spate (gama Elite Soft), prevenind scurgerile dorsale. Sunt adesea considerate mai \"pufoase\" și fără miros puternic."
+        },
+        "eco": {
+          "title": "Scutece Eco / Prietenoase cu pielea",
+          "body": "Mărci precum Pufies, Lupilu (Lidl), Bambo Nature sau kit-uri reutilizabile. Sunt adesea fără clor, parfum sau plastic, reducând riscul de dermatită."
+        }
+      },
+      "consumption": {
+        "title": "Consumul mediu zilnic",
+        "body": "Frecvența schimbării variază, însă recomandarea medicală este schimbarea după fiecare scaun sau la interval de 3-4 ore:",
+        "table": {
+          "age": "Vârstă",
+          "perDay": "Scutece / zi (estimat)",
+          "perMonth": "Total / lună"
+        },
+        "rows": {
+          "0": {
+            "age": "0-1 lună",
+            "perDay": "8-12",
+            "perMonth": "~300 bucăți"
+          },
+          "1": {
+            "age": "1-3 luni",
+            "perDay": "7-10",
+            "perMonth": "~240 bucăți"
+          },
+          "2": {
+            "age": "3-6 luni",
+            "perDay": "6-8",
+            "perMonth": "~200 bucăți"
+          },
+          "3": {
+            "age": "6+ luni",
+            "perDay": "5-7",
+            "perMonth": "~160 bucăți"
+          }
+        }
+      },
+      "tips": {
+        "title": "💡 Sfaturi pentru economisire",
+        "bullets": {
+          "1": "• Cumpără pachete tip \"Monthly Box\" sau \"Giant Pack\" (costul per bucată este semnificativ mai mic).",
+          "2": "• Folosește comparatorul de prețuri din aplicația Mio Bebe pentru a găsi cele mai bune oferte.",
+          "3": "• Activează alertele de stoc pentru a evita achizițiile de urgență, care sunt de obicei cele mai scumpe.",
+          "4": "• Nu face stocuri imense de mărimea 1; bebelușii cresc foarte repede în prima lună!"
+        }
+      }
     }
   },
   "diaperHistory": {
@@ -349,7 +441,8 @@
       "dailyConsumption": "Consum zilnic",
       "portionsPerDay": "porții/zi",
       "portionsPerBox": "Total porții/cutie",
-      "notes": "Note"
+      "notes": "Note",
+      "usedBy": "Folosit de"
     },
     "tip": {
       "portionsPerDay": "💡 Porții (măsuri)/zi = câte măsuri de lapte folosești zilnic pentru estimarea zilelor rămase."
@@ -404,6 +497,102 @@
       "low": "📉 Mic",
       "unknown": "ℹ️ Setează mese/zi",
       "ok": "✓ OK"
+    },
+    "seo": {
+      "title": "Ghid Complet: Alegerea și Prepararea Formulei de Lapte",
+      "subtitle": "Informații medicale despre selecția, prepararea și stocarea formulei pentru bebeluși",
+      "notice": {
+        "title": "💡 Informație Importantă",
+        "body": "Alăptarea exclusivă este recomandată până la 6 luni. Formula de lapte este o alternativă excelentă, fiind special creată pentru a îndeplini nevoile nutriționale ale sugarului. Consultă pediatrul pentru a alege cea mai bună opțiune pentru copilul tău."
+      },
+      "types": {
+        "title": "Tipuri de formule și utilizare",
+        "stage1": {
+          "title": "Formula Etapa 1 (0-6 luni)",
+          "body": "Pe bază de lapte de vacă modificat. Ușor digestibilă, cu un profil nutrițional similar laptelui matern. Exemple: Aptamil, Nan, Similac."
+        },
+        "stage2": {
+          "title": "Formula Etapa 2 (6+ luni)",
+          "body": "Conține un aport adaptat de fier și nutrienți pentru perioada diversificării. Are o consistență ușor mai densă decât etapa 1."
+        },
+        "special": {
+          "title": "Formule Speciale",
+          "body": "Hidrolizate: Pentru copii cu alergie la proteina din lapte. Hipoalergenice (HA): Cu proteine parțial descompuse. Fără lactoză: Pentru intoleranță la lactoză."
+        }
+      },
+      "needs": {
+        "title": "De cât lapte are nevoie bebelușul?",
+        "body": "Cantitatea depinde de greutate și vârstă. O regulă generală este de aproximativ 150 ml per kg de greutate corporală pe zi.",
+        "table": {
+          "age": "Vârstă",
+          "perMeal": "Ml / masă",
+          "meals": "Mese / zi"
+        },
+        "rows": {
+          "0": {
+            "age": "Săptămâna 1",
+            "perMeal": "30-90 ml",
+            "meals": "8-12"
+          },
+          "1": {
+            "age": "1-3 luni",
+            "perMeal": "120-180 ml",
+            "meals": "6-8"
+          },
+          "2": {
+            "age": "3-6 luni",
+            "perMeal": "180-240 ml",
+            "meals": "5-6"
+          },
+          "3": {
+            "age": "6+ luni",
+            "perMeal": "220-240 ml",
+            "meals": "4-5"
+          }
+        },
+        "note": "Acestea sunt valori orientative. Fiecare bebeluș este unic. Consultă pediatrul pentru un dozaj personalizat."
+      },
+      "steps": {
+        "title": "Pași pentru prepararea sigură a formulei",
+        "1": "1. Pregătește apa: Fierbe apa și las-o să se răcească. Pentru bebelușii sub 3 luni, este esențial să folosești apă plată testată microbiologic sau apă fiartă și răcită.",
+        "2": "2. Măsoară cu precizie: Folosește doar măsura din cutie. Adaugă măsuri rase, fără a presa pudra.",
+        "3": "3. Temperatura optimă: Apa trebuie să aibă aproximativ 37-40°C (verifică întotdeauna pe încheietura mâinii).",
+        "4": "4. Ordinea contează: Pune întâi apa în biberon, apoi adaugă pudra (pentru a asigura concentrația corectă).",
+        "5": "5. Omogenizează: Agită bine până când pudra se dizolvă complet, fără cocoloașe.",
+        "6": "6. Verifică din nou: Laptele trebuie să fie călduț, nu fierbinte (pentru a evita arsurile).",
+        "7": "7. Regula de conservare: Formula preparată se consumă în maximum o oră. Nu reîncălzi laptele rămas!"
+      },
+      "tolerance": {
+        "title": "Semne că bebelușul nu tolerează formula",
+        "severe": {
+          "title": "⚠️ Simptome grave (Urgență)",
+          "items": {
+            "1": "✗ Dificultăți de respirație / respirație șuierătoare",
+            "2": "✗ Erupții cutanate extinse pe față sau corp",
+            "3": "✗ Umflarea buzelor, a limbii sau a gâtului",
+            "4": "✗ Letargie extremă sau somnolență neobișnuită"
+          }
+        },
+        "moderate": {
+          "title": "⚠️ Simptome moderate",
+          "items": {
+            "1": "✗ Constipație severă sau diaree",
+            "2": "✗ Colici intense și dureri abdominale",
+            "3": "✗ Iritații ușoare în zona gurii",
+            "4": "✗ Vărsături frecvente (nu doar regurgitare)"
+          }
+        },
+        "action": "Acțiune: Pentru simptome grave, sună imediat la 112. Pentru simptome moderate, contactează pediatrul înainte de a schimba marca de formulă."
+      },
+      "tips": {
+        "title": "💡 Sfaturi pentru părinți",
+        "items": {
+          "1": "• Cumpără pachete economice sau \"bulk\" (scade costul per porție).",
+          "2": "• Compară compoziția mărcilor; standardele de siguranță sunt stricte pentru toți producătorii.",
+          "3": "• Folosește aplicația Mio Bebe pentru a urmări consumul și a primi alerte de reaprovizionare.",
+          "4": "• Verifică întotdeauna integritatea ambalajului și data expirării înainte de achiziție."
+        }
+      }
     }
   },
   "freeTrial": {
@@ -621,6 +810,78 @@
       "validDays": "Valabil (zile)",
       "notes": "Note",
       "notesPlaceholder": "Ex: lot, prescripție, simptome"
+    },
+    "seo": {
+      "title": "Ghid de Siguranță: Medicamente și Tratamente pentru Bebeluși",
+      "subtitle": "Informații esențiale și recomandări pentru administrarea corectă a tratamentelor",
+      "warning": {
+        "title": "⚠️ Avertisment Important",
+        "body": "Informațiile din această secțiune sunt pur informative. Consultă ÎNTOTDEAUNA pediatrul ÎNAINTE de a administra orice medicament bebelușului. Nu lua decizii medicale bazate exclusiv pe surse online. În caz de urgență, contactează imediat serviciul 112."
+      },
+      "common": {
+        "title": "Medicamente uzuale pentru sugari",
+        "paracetamol": {
+          "title": "Paracetamol (Panadol, Efferalgan)",
+          "body": "Antitermic și analgezic sigur pentru febră și dureri. Doza: ~15 mg/kg per doză, maxim 4 doze în 24h. Se poate utiliza de la vârsta de 2 luni (sau conform indicațiilor medicului)."
+        },
+        "ibuprofen": {
+          "title": "Ibuprofen (Nurofen, Algin)",
+          "body": "Antiinflamator nesteroidian (AINS). Doza: ~10 mg/kg per doză, maxim 3 doze în 24h. Se utilizează, de regulă, după vârsta de 3-6 luni."
+        },
+        "probiotics": {
+          "title": "Probiotice",
+          "body": "Ajută la echilibrarea florei intestinale. Pot fi administrate încă din primele zile de viață, fiind utile mai ales în timpul sau după tratamentul cu antibiotice."
+        },
+        "vitaminD": {
+          "title": "Vitamina D",
+          "body": "Esențială pentru dezvoltarea oaselor și a sistemului imunitar. Se recomandă administrarea zilnică încă din primele zile. Doza uzuală: 400-800 UI/zi."
+        }
+      },
+      "avoid": {
+        "title": "Ce trebuie să EVIȚI",
+        "items": {
+          "1": "✗ Aspirina: Risc major de Sindrom Reye (afecțiune gravă) în cazul infecțiilor virale.",
+          "2": "✗ Medicamente OTC la liber: Nu administra siropuri de tuse sau antigripale fără acordul pediatrului.",
+          "3": "✗ Remedii naturiste neavizate: Multe plante pot fi toxice sau pot provoca alergii severe bebelușilor.",
+          "4": "✗ Dozele de adulți: Nu încerca niciodată să fracționezi o pastilă de adult pentru un copil."
+        }
+      },
+      "rules": {
+        "title": "Reguli pentru administrarea sigură",
+        "items": {
+          "1": "1. Calculează corect: Dozajul se stabilește întotdeauna în funcție de greutatea actuală a copilului, nu de vârstă.",
+          "2": "2. Folosește seringa dozatoare: Nu folosi lingurițe de bucătărie. Seringa inclusă în cutia medicamentului asigură precizia.",
+          "3": "3. Jurnalul de tratament: Notează ora și doza administrată. Mio Bebe te ajută să eviți dublarea dozelor sau omiterea lor.",
+          "4": "4. Monitorizează reacțiile: Orice erupție, vărsătură sau somnolență neobișnuită trebuie raportată imediat medicului.",
+          "5": "5. Respectă intervalul orar: Menține pauza recomandată între doze (de regulă 6-8 ore) pentru a nu suprasolicita ficatul sau rinichii.",
+          "6": "6. Igiena mâinilor: Spală-te pe mâini înainte și după ce prepari sau administrezi tratamentul."
+        }
+      },
+      "conditions": {
+        "title": "Afecțiuni comune: Primii pași",
+        "fever": {
+          "title": "Febra (Temperatura > 38°C rectal)",
+          "body": "Acțiune: Hidratare corespunzătoare și îmbrăcăminte lejeră. Administrează antitermic dacă starea generală este afectată. Sunați medicul dacă: Febra depășește 39°C, persistă mai mult de 3 zile sau bebelușul are sub 3 luni."
+        },
+        "cold": {
+          "title": "Congestie nazală și tuse",
+          "body": "Tratament: Igiena nasului cu ser fiziologic sau apă de mare, menținerea umidității în cameră. Important: Evită siropurile de tuse pentru copiii sub 2-4 ani fără recomandare medicală explicită."
+        },
+        "colic": {
+          "title": "Colici și disconfort abdominal",
+          "body": "Ce ajută: Masaj abdominal circular, tehnica \"tummy time\" sub supraveghere, probiotice la nevoie. Evită medicamentele \"minune\" fără dovezi clinice."
+        }
+      },
+      "help": {
+        "title": "📋 Cum te ajută Mio Bebe în gestionarea tratamentelor?",
+        "items": {
+          "1": "✓ Înregistrează fiecare doză administrată pentru a avea un istoric clar.",
+          "2": "✓ Adaugă poze cu rețeta sau prospectul pentru a le avea mereu la îndemână.",
+          "3": "✓ Notează observații despre evoluția simptomelor pentru a le raporta pediatrului.",
+          "4": "✓ Generează un raport complet de sănătate în caz de urgență sau control de rutină.",
+          "5": "✓ Setează memento-uri (alarme) pentru medicamentele cu administrare fixă (antibiotice, vitamine)."
+        }
+      }
     }
   },
   "measurements": {
@@ -683,7 +944,13 @@
       "normal": "Normal",
       "high": "Limită superioară (P85-P97)",
       "severely-high": "Peste normal (peste P97)"
-    }
+    },
+    "lastMeasurement": "Ultima Äsurare",
+    "total": "Total",
+    "measurementsCount": "mÄsurÄtori",
+    "reset": "Reset",
+    "chartLegendDate": "Date",
+    "addFirstHint": "ApasÄ + pentru a adÄuga prima mÄsurare"
   },
   "temperature": {
     "title": "Temperatură",
@@ -716,6 +983,11 @@
       "fever": "Febră (38°C)",
       "yAxisLabel": "Temperatură (°C)",
       "all": "Toate"
+    },
+    "placeholder": {
+      "value": "Ex: 37.5",
+      "date": "YYYY-MM-DD",
+      "time": "HH:MM"
     }
   },
   "monthlyReports": {
@@ -1171,7 +1443,8 @@
     "modal": {
       "addTitle": "Adaugă alimentație",
       "editTitle": "Editează alimentație"
-    }
+    },
+    "estimatedMlPerKg": "(~150 ml/kg)"
   },
   "teething": {
     "title": "Dentiție",
@@ -1383,8 +1656,7 @@
     "modify": "Modifica",
     "vaccineDateTitle": "Data administrării",
     "vaccineDateLabel": "Data când a fost efectuat vaccinul",
-    "markAsNotDone": "Marchează ca neefectuat",
-    "save": "Salvează"
+    "markAsNotDone": "Marchează ca neefectuat"
   },
   "countries": {
     "ro": "România",
@@ -1597,7 +1869,8 @@
       "teething": "Dințișori PRO",
       "development": "Dezvoltare PRO",
       "treatments": "Tratamente PRO",
-      "default": "Funcționalitate PRO"
+      "default": "Funcționalitate PRO",
+      "diversification": "Diversificare PRO"
     }
   },
   "article": {
@@ -1615,7 +1888,8 @@
       "teething": "Dințișori PRO",
       "development": "Dezvoltare PRO",
       "treatments": "Tratamente PRO",
-      "default": "Funcționalitate PRO"
+      "default": "Funcționalitate PRO",
+      "diversification": "Diversificare PRO"
     }
   },
   "articleDetail": {
@@ -1879,7 +2153,8 @@
     "cookiesAmazonTitle": "Cookie-uri de tracking Amazon (afiliere)",
     "cookiesAmazonDesc": "Link-urile noastre de afiliat Amazon pot seta cookie-uri cu o durată de până la 24 de ore pentru a atribui achizițiile eligibile. Nu primim date personale de la Amazon; primim doar rapoarte agregate despre conversii și venituri.",
     "localizationTitle": "Localizare prin Cloudflare (bazată pe IP)",
-    "localizationDesc": "Țara este detectată la nivel de edge prin Cloudflare (pe baza IP-ului) și setăm cookie-ul \"user_country\". Nu stocăm identitatea ta și nu asociem IP-ul cu contul tău. Nu folosim aceste informații pentru profilare sau publicitate comportamentală."
+    "localizationDesc": "Țara este detectată la nivel de edge prin Cloudflare (pe baza IP-ului) și setăm cookie-ul \"user_country\". Nu stocăm identitatea ta și nu asociem IP-ul cu contul tău. Nu folosim aceste informații pentru profilare sau publicitate comportamentală.",
+    "contactEmail": "Email: bebelulmeu.ro@gmail.com"
   },
   "modal": {
     "close": "Închide"
@@ -2092,7 +2367,124 @@
       "feedings": "{{count}} hrăniri"
     },
     "cannotChangeBirthDate": "Nu se poate modifica data nașterii",
-    "invalidRecordsMessage": "Există {{records}} înregistrări cu date anterioare noii date a nașterii ({{date}}). Șterge sau modifică aceste înregistrări mai întâi."
+    "invalidRecordsMessage": "Există {{records}} înregistrări cu date anterioare noii date a nașterii ({{date}}). Șterge sau modifică aceste înregistrări mai întâi.",
+    "seo": {
+      "title": "Aplicație Baby Tracker - Monitorizează Bebeluşul tău cu Mio Bebe",
+      "subtitle": "Soluția completă de puericultură pentru urmărirea dezvoltării, somnului, alimentației și sănătății bebelușului",
+      "sections": {
+        "monitoring": {
+          "title": "📊 Monitorizarea Completă a Dezvoltării",
+          "body": "Mio Bebe este o aplicație avansată de tip Baby Tracker, concepută pentru a ajuta părinții să urmărească fiecare etapă importantă din viața nou-născutului și a copilului mic.",
+          "bullets": {
+            "1": "✓ Urmărirea meselor (alăptare, biberon, lapte praf)",
+            "2": "✓ Gestionarea inventarului de scutece și igienă",
+            "3": "✓ Calendar de vaccinări și tratamente",
+            "4": "✓ Grafice de creștere bazate pe datele oficiale WHO (OMS)"
+          }
+        },
+        "sleep": {
+          "title": "😴 Somn și Rutine Sănătoase",
+          "body": "Stabilește și urmărește rutine sănătoase prin monitorizarea detaliată a ciclurilor de somn și a programului zilnic al bebelușului.",
+          "bullets": {
+            "1": "✓ Înregistrarea perioadelor de somn și a reprizelor de nani",
+            "2": "✓ Analiza duratei și a calității somnului",
+            "3": "✓ Notificări pentru alimentare și administrare medicamente",
+            "4": "✓ Rutine personalizate pentru fiecare copil în parte"
+          }
+        },
+        "growth": {
+          "title": "📈 Grafice de Creștere Profesionale",
+          "body": "Urmărește progresul fizic al copilului tău cu date medicale validate de specialiști pediatri.",
+          "bullets": {
+            "1": "✓ Monitorizare greutate, înălțime și circumferința capului",
+            "2": "✓ Grafice conform standardelor WHO și CDC",
+            "3": "✓ Comparație automată cu mediile de vârstă",
+            "4": "✓ Alerte pentru abateri semnificative de la curba de creștere"
+          }
+        },
+        "security": {
+          "title": "🔒 Siguranță și Confidențialitate",
+          "body": "Datele copilului tău sunt în deplină siguranță și rămân sub controlul tău exclusiv.",
+          "bullets": {
+            "1": "✓ Stocare locală securizată pe dispozitivul tău",
+            "2": "✓ Backup opțional în propriul tău cont Google Drive",
+            "3": "✓ Fără urmărire publicitară sau vânzare de date",
+            "4": "✓ Criptare avansată pentru sincronizarea între dispozitive"
+          }
+        }
+      },
+      "why": {
+        "title": "De ce să alegi Mio Bebe?",
+        "items": {
+          "smart": {
+            "title": "Funcții Inteligente",
+            "body": "Aplicația analizează automat tiparele de somn și hrănire, oferind perspective utile pentru îmbunătățirea rutinelor zilnice ale familiei."
+          },
+          "sync": {
+            "title": "Sincronizare pentru Părinți",
+            "body": "Datele se actualizează în timp real între dispozitivele ambilor părinți, asigurând o comunicare perfectă în îngrijirea bebelușului."
+          },
+          "offline": {
+            "title": "Funcționare Offline",
+            "body": "Poți înregistra date chiar și fără conexiune la internet. Sincronizarea se va face automat imediat ce ești din nou online."
+          },
+          "install": {
+            "title": "Instalare Rapidă (PWA)",
+            "body": "Mio Bebe este o aplicație web progresivă care se instalează instant, ocupă spațiu minim și oferă experiența unei aplicații native."
+          }
+        }
+      },
+      "manage": {
+        "title": "Ce poți gestiona cu Mio Bebe?",
+        "items": {
+          "feeding": {
+            "title": "Urmărire Alimentație și Hidratare",
+            "body": "Înregistrează durata alăptării (pe fiecare sân) sau cantitatea de lapte din biberon și primește estimări despre necesarul zilnic al sugarului."
+          },
+          "diapers": {
+            "title": "Managementul Scutecelor și Igienă",
+            "body": "Păstrează o evidență clară a schimbărilor de scutec și monitorizează tranzitul intestinal, aspect esențial în primele luni de viață."
+          },
+          "vaccines": {
+            "title": "Calendar Vaccinări și Sănătate",
+            "body": "Nu rata nicio programare importantă! Gestionează istoricul vaccinărilor și jurnalul de medicamente prescrise de medic."
+          }
+        }
+      },
+      "cta": {
+        "title": "Ești gata să începi?",
+        "guides": "📖 Citește Ghidurile Noastre",
+        "addChild": "👶 Adaugă Profil Bebeluș"
+      }
+    },
+    "faq": {
+      "title": "📊 Monitorizarea Completă a Dezvoltării",
+      "subtitle": "Soluția completă de puericultură pentru urmărirea dezvoltării, somnului, alimentației și sănătății bebelușului",
+      "items": {
+        "free": {
+          "q": "Funcții Inteligente",
+          "a": "Aplicația analizează automat tiparele de somn și hrănire, oferind perspective utile pentru îmbunătățirea rutinelor zilnice ale familiei."
+        },
+        "storage": {
+          "q": "Sincronizare pentru Părinți",
+          "a": "Datele se actualizează în timp real între dispozitivele ambilor părinți, asigurând o comunicare perfectă în îngrijirea bebelușului."
+        },
+        "install": {
+          "q": "Funcționare Offline",
+          "a": "Poți înregistra date chiar și fără conexiune la internet. Sincronizarea se va face automat imediat ce ești din nou online."
+        },
+        "medical": {
+          "q": "Instalare Rapidă (PWA)",
+          "a": "Mio Bebe este o aplicație web progresivă care se instalează instant, ocupă spațiu minim și oferă experiența unei aplicații native."
+        }
+      }
+    },
+    "footer": {
+      "privacy": "Politică de Confidențialitate",
+      "terms": "Termeni și Condiții",
+      "disclaimer": "© 2026 Mio Bebe. Toate drepturile rezervate. În calitate de afiliat Amazon, putem obține un comision din achizițiile eligibile."
+    },
+    "customLabel": "CUSTOM"
   },
   "alerts": {
     "deleteNumber": "Sigur vrei să ștergi acest număr?",
@@ -2228,7 +2620,25 @@
     "usefulNumbers": "Numere utile",
     "backupGoogleDrive": "Sincronizare Drive",
     "generateTestData": "Generează date demo",
-    "clearTestData": "Șterge datele demo"
+    "clearTestData": "Șterge datele demo",
+    "brand": {
+      "ad": {
+        "prefix": "Mio",
+        "suffix": "Bebe"
+      },
+      "main": {
+        "prefix": "Bebelul",
+        "suffix": "Meu"
+      }
+    },
+    "testData": {
+      "confirmDelete": "?tergi copilul de test ?i toate datele?",
+      "generated": "? Date demo generate!",
+      "enabled": "â Modul demo activat. ReÃ®ncarcÄ pagina.",
+      "disabled": "? Modul demo dezactivat",
+      "deleted": "â Date demo Èterse"
+    },
+    "settings": "SetÄri"
   },
   "stripe": {
     "errors": {
@@ -2376,7 +2786,8 @@
     "sleepHours": "Ore de somn",
     "feedingSessions": "Sesiuni hrănire",
     "totalFeeding": "Total hrănire",
-    "avgFeeding": "Medie hrănire"
+    "avgFeeding": "Medie hrănire",
+    "pdfError": "Eroare la generarea PDF. Verific? consola pentru detalii."
   },
   "welcomeHero": {
     "defaultTitle": "Buna! Bine ai venit pe MioBebe.",

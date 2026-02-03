@@ -5,7 +5,7 @@
             [ngClass]="isDarkMode ? 'back-button-dark' : 'back-button-light'"
             class="flex flex-col items-center justify-center gap-0.5 px-3 md:px-4 py-2 rounded-xl font-black shadow-lg transition-all active:scale-95 uppercase tracking-wide">
       <span class="text-base">←</span>
-      <span class="text-[8px] md:text-[9px]">{{ backLabel | translate }}</span>
+      <span class="text-[11px] md:text-xs">{{ backLabel | translate }}</span>
     </button>
 
     <!-- Add Button -->
@@ -35,7 +35,7 @@
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
         </svg>
       </ng-template>
-      <span class="text-[10px] md:text-xs">{{ addLabel | translate }}</span>
+      <span class="text-[11px] md:text-sm">{{ addLabel | translate }}</span>
     </button>
   </div>
 </footer>

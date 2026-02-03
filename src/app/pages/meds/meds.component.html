@@ -129,110 +129,111 @@
       <p class="text-sm mt-1">{{ 'meds.addFirstMedicine' | translate }}</p>
     </div>
     
+  @if (platformConfig.isAdSupportedPlatform) {
   <div class="max-w-4xl mx-auto px-6 py-12">
     <section class="bg-slate-900 rounded-3xl border-2 border-slate-600 p-8 shadow-2xl">
-      <h2 class="text-3xl font-black mb-2 text-white">Ghid de Siguranță: Medicamente și Tratamente pentru Bebeluși</h2>
-      <p class="text-slate-100 mb-8 text-lg">Informații esențiale și recomandări pentru administrarea corectă a tratamentelor</p>
+      <h2 class="text-3xl font-black mb-2 text-white">{{ 'meds.seo.title' | translate }}</h2>
+      <p class="text-slate-100 mb-8 text-lg">{{ 'meds.seo.subtitle' | translate }}</p>
 
       <div class="bg-red-900 border border-red-700 rounded-xl p-6 mb-8">
-        <h3 class="font-bold text-red-200 mb-2">⚠️ Avertisment Important</h3>
+        <h3 class="font-bold text-red-200 mb-2">{{ 'meds.seo.warning.title' | translate }}</h3>
         <p class="text-sm text-red-100">
-          Informațiile din această secțiune sunt pur informative. <strong>Consultă ÎNTOTDEAUNA pediatrul ÎNAINTE de a administra orice medicament bebelușului.</strong> Nu lua decizii medicale bazate exclusiv pe surse online. În caz de urgență, contactează imediat serviciul 112.
+          {{ 'meds.seo.warning.body' | translate }}
         </p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-8">
         <div>
-          <h3 class="text-xl font-bold mb-4 text-white">Medicamente uzuale pentru sugari</h3>
+          <h3 class="text-xl font-bold mb-4 text-white">{{ 'meds.seo.common.title' | translate }}</h3>
           <div class="space-y-4">
             <div class="border-l-4 border-blue-500 pl-4">
-              <h4 class="font-bold text-white">Paracetamol (Panadol, Efferalgan)</h4>
+              <h4 class="font-bold text-white">{{ 'meds.seo.common.paracetamol.title' | translate }}</h4>
               <p class="text-sm text-slate-100">
-                Antitermic și analgezic sigur pentru febră și dureri. Doza: ~15 mg/kg per doză, maxim 4 doze în 24h. Se poate utiliza de la vârsta de 2 luni (sau conform indicațiilor medicului).
+                {{ 'meds.seo.common.paracetamol.body' | translate }}
               </p>
             </div>
             <div class="border-l-4 border-blue-500 pl-4">
-              <h4 class="font-bold text-white">Ibuprofen (Nurofen, Algin)</h4>
+              <h4 class="font-bold text-white">{{ 'meds.seo.common.ibuprofen.title' | translate }}</h4>
               <p class="text-sm text-slate-100">
-                Antiinflamator nesteroidian (AINS). Doza: ~10 mg/kg per doză, maxim 3 doze în 24h. Se utilizează, de regulă, după vârsta de 3-6 luni.
+                {{ 'meds.seo.common.ibuprofen.body' | translate }}
               </p>
             </div>
             <div class="border-l-4 border-green-500 pl-4">
-              <h4 class="font-bold text-white">Probiotice</h4>
+              <h4 class="font-bold text-white">{{ 'meds.seo.common.probiotics.title' | translate }}</h4>
               <p class="text-sm text-slate-100">
-                Ajută la echilibrarea florei intestinale. Pot fi administrate încă din primele zile de viață, fiind utile mai ales în timpul sau după tratamentul cu antibiotice.
+                {{ 'meds.seo.common.probiotics.body' | translate }}
               </p>
             </div>
             <div class="border-l-4 border-green-500 pl-4">
-              <h4 class="font-bold text-white">Vitamina D</h4>
+              <h4 class="font-bold text-white">{{ 'meds.seo.common.vitaminD.title' | translate }}</h4>
               <p class="text-sm text-slate-100">
-                Esențială pentru dezvoltarea oaselor și a sistemului imunitar. Se recomandă administrarea zilnică încă din primele zile. Doza uzuală: 400-800 UI/zi.
+                {{ 'meds.seo.common.vitaminD.body' | translate }}
               </p>
             </div>
           </div>
         </div>
 
         <div>
-          <h3 class="text-xl font-bold mb-4 text-white">Ce trebuie să EVIȚI</h3>
+          <h3 class="text-xl font-bold mb-4 text-white">{{ 'meds.seo.avoid.title' | translate }}</h3>
           <ul class="space-y-3 text-slate-100">
-            <li class="flex gap-2"><span class="text-red-500 font-bold">✗</span> <span><strong>Aspirina:</strong> Risc major de Sindrom Reye (afecțiune gravă) în cazul infecțiilor virale.</span></li>
-            <li class="flex gap-2"><span class="text-red-500 font-bold">✗</span> <span><strong>Medicamente OTC la liber:</strong> Nu administra siropuri de tuse sau antigripale fără acordul pediatrului.</span></li>
-            <li class="flex gap-2"><span class="text-red-500 font-bold">✗</span> <span><strong>Remedii naturiste neavizate:</strong> Multe plante pot fi toxice sau pot provoca alergii severe bebelușilor.</span></li>
-            <li class="flex gap-2"><span class="text-red-500 font-bold">✗</span> <span><strong>Dozele de adulți:</strong> Nu încerca niciodată să fracționezi o pastilă de adult pentru un copil.</span></li>
+            <li class="flex gap-2"><span class="text-red-500 font-bold">&#10007;</span> <span>{{ 'meds.seo.avoid.items.1' | translate }}</span></li>
+            <li class="flex gap-2"><span class="text-red-500 font-bold">&#10007;</span> <span>{{ 'meds.seo.avoid.items.2' | translate }}</span></li>
+            <li class="flex gap-2"><span class="text-red-500 font-bold">&#10007;</span> <span>{{ 'meds.seo.avoid.items.3' | translate }}</span></li>
+            <li class="flex gap-2"><span class="text-red-500 font-bold">&#10007;</span> <span>{{ 'meds.seo.avoid.items.4' | translate }}</span></li>
           </ul>
         </div>
       </div>
 
       <div class="border-t border-slate-600 my-8 pt-8">
-        <h3 class="text-xl font-bold mb-4 text-white">Reguli pentru administrarea sigură</h3>
+        <h3 class="text-xl font-bold mb-4 text-white">{{ 'meds.seo.rules.title' | translate }}</h3>
         <ol class="space-y-3 text-slate-100">
-          <li><strong>1. Calculează corect:</strong> Dozajul se stabilește întotdeauna în funcție de greutatea actuală a copilului, nu de vârstă.</li>
-          <li><strong>2. Folosește seringa dozatoare:</strong> Nu folosi lingurițe de bucătărie. Seringa inclusă în cutia medicamentului asigură precizia.</li>
-          <li><strong>3. Jurnalul de tratament:</strong> Notează ora și doza administrată. Mio Bebe te ajută să eviți dublarea dozelor sau omiterea lor.</li>
-          <li><strong>4. Monitorizează reacțiile:</strong> Orice erupție, vărsătură sau somnolență neobișnuită trebuie raportată imediat medicului.</li>
-          <li><strong>5. Respectă intervalul orar:</strong> Menține pauza recomandată între doze (de regulă 6-8 ore) pentru a nu suprasolicita ficatul sau rinichii.</li>
-          <li><strong>6. Igiena mâinilor:</strong> Spală-te pe mâini înainte și după ce prepari sau administrezi tratamentul.</li>
+          <li>{{ 'meds.seo.rules.items.1' | translate }}</li>
+          <li>{{ 'meds.seo.rules.items.2' | translate }}</li>
+          <li>{{ 'meds.seo.rules.items.3' | translate }}</li>
+          <li>{{ 'meds.seo.rules.items.4' | translate }}</li>
+          <li>{{ 'meds.seo.rules.items.5' | translate }}</li>
+          <li>{{ 'meds.seo.rules.items.6' | translate }}</li>
         </ol>
       </div>
 
       <div class="border-t border-slate-600 my-8 pt-8">
-        <h3 class="text-xl font-bold mb-4 text-white">Afecțiuni comune: Primii pași</h3>
+        <h3 class="text-xl font-bold mb-4 text-white">{{ 'meds.seo.conditions.title' | translate }}</h3>
         <div class="space-y-4">
           <div class="bg-yellow-900/40 p-4 rounded-lg border border-yellow-700">
-            <h4 class="font-bold text-yellow-200">Febra (Temperatura > 38°C rectal)</h4>
+            <h4 class="font-bold text-yellow-200">{{ 'meds.seo.conditions.fever.title' | translate }}</h4>
             <p class="text-sm text-slate-100 mt-2">
-              <strong>Acțiune:</strong> Hidratare corespunzătoare și îmbrăcăminte lejeră. Administrează antitermic dacă starea generală este afectată. 
-              <strong>Sunați medicul dacă:</strong> Febra depășește 39°C, persistă mai mult de 3 zile sau bebelușul are sub 3 luni.
+              {{ 'meds.seo.conditions.fever.body' | translate }}
             </p>
           </div>
           <div class="bg-yellow-900/40 p-4 rounded-lg border border-yellow-700">
-            <h4 class="font-bold text-yellow-200">Congestie nazală și tuse</h4>
+            <h4 class="font-bold text-yellow-200">{{ 'meds.seo.conditions.cold.title' | translate }}</h4>
             <p class="text-sm text-slate-100 mt-2">
-              <strong>Tratament:</strong> Igiena nasului cu ser fiziologic sau apă de mare, menținerea umidității în cameră. 
-              <strong>Important:</strong> Evită siropurile de tuse pentru copiii sub 2-4 ani fără recomandare medicală explicită.
+              {{ 'meds.seo.conditions.cold.body' | translate }}
             </p>
           </div>
           <div class="bg-yellow-900/40 p-4 rounded-lg border border-yellow-700">
-            <h4 class="font-bold text-yellow-200">Colici și disconfort abdominal</h4>
+            <h4 class="font-bold text-yellow-200">{{ 'meds.seo.conditions.colic.title' | translate }}</h4>
             <p class="text-sm text-slate-100 mt-2">
-              <strong>Ce ajută:</strong> Masaj abdominal circular, tehnica "tummy time" sub supraveghere, probiotice la nevoie. Evită medicamentele "minune" fără dovezi clinice.
+              {{ 'meds.seo.conditions.colic.body' | translate }}
             </p>
           </div>
         </div>
       </div>
 
       <div class="bg-blue-900 border border-blue-700 rounded-xl p-6 mt-8">
-        <h3 class="font-bold text-blue-200 mb-3">📋 Cum te ajută Mio Bebe în gestionarea tratamentelor?</h3>
+        <h3 class="font-bold text-blue-200 mb-3">{{ 'meds.seo.help.title' | translate }}</h3>
         <ul class="space-y-2 text-sm text-slate-100">
-          <li>✓ Înregistrează fiecare doză administrată pentru a avea un istoric clar.</li>
-          <li>✓ Adaugă poze cu rețeta sau prospectul pentru a le avea mereu la îndemână.</li>
-          <li>✓ Notează observații despre evoluția simptomelor pentru a le raporta pediatrului.</li>
-          <li>✓ Generează un raport complet de sănătate în caz de urgență sau control de rutină.</li>
-          <li>✓ Setează memento-uri (alarme) pentru medicamentele cu administrare fixă (antibiotice, vitamine).</li>
+          <li>&#10007; {{ 'meds.seo.help.items.1' | translate }}</li>
+          <li>&#10007; {{ 'meds.seo.help.items.2' | translate }}</li>
+          <li>&#10007; {{ 'meds.seo.help.items.3' | translate }}</li>
+          <li>&#10007; {{ 'meds.seo.help.items.4' | translate }}</li>
+          <li>&#10007; {{ 'meds.seo.help.items.5' | translate }}</li>
         </ul>
       </div>
     </section>
-</div></div>
+  </div>
+  }
+</div>
 
   <!-- Page Footer -->
  </div>
@@ -286,11 +287,11 @@
                       (change)="onFormChange('unit', $any($event.target).value)"
                       [ngClass]="isDarkMode ? 'form-select-dark' : 'form-select-light'"
                       class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg transition-all duration-200">
-                <option value="ml">ml</option>
-                <option value="comprimate">comprimate</option>
-                <option value="capsule">capsule</option>
-                <option value="plicuri">plicuri</option>
-                <option value="doze">doze</option>
+                <option value="ml">{{ 'common.units.ml' | translate }}</option>
+                <option value="comprimate">{{ 'common.units.tablets' | translate }}</option>
+                <option value="capsule">{{ 'common.units.capsules' | translate }}</option>
+                <option value="plicuri">{{ 'common.units.sachets' | translate }}</option>
+                <option value="doze">{{ 'common.units.doses' | translate }}</option>
               </select>
             </div>
           </div>
