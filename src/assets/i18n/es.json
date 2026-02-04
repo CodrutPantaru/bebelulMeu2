@@ -107,7 +107,8 @@
       "tablets": "tableta",
       "capsules": "cápsula",
       "sachets": "sobres",
-      "doses": "DOSIS"
+      "doses": "DOSIS",
+      "drops": "gotas"
     }
   },
   "errors": {
@@ -553,14 +554,14 @@
         "note": "Estos son valores orientativos. ¿Cada bebé? es único. ¿Consultante? Consulte al pediatra para obtener una dosis personalizada."
       },
       "steps": {
-        "title": "¿Pasos para una preparación segura? de la fórmula",
         "1": "1. Preparar el agua: Hervir el agua y dejar que se vaya enfriando. Para bebés menores de 3 meses es imprescindible el uso de ap? ¿departamento? probado? ¿microbiológico o agua? ¿hervido? Tengo frio.",
         "2": "2. ¿Medir? con precisión: Utilice sólo la medida de la caja. ¿Agrego? medidas afeitadas, sin? para presionar el polvo.",
         "3": "3. ¿Temperatura óptima?: ¿El agua debe? ¿Tengo alrededor de 37-40°C (comprobar siempre en la muñeca)?",
         "4": "4. El orden importa: ¿poner primero el agua en la botella y luego agregar? polvo (¿para asegurar la concentración correcta?).",
         "5": "5. ¿Homogeneizar?: ¿Agitar? ¿Hasta cuando el polvo se disuelve? completamente sin grumos?",
         "6": "6. ¿Lo compruebo? De nuevo: ¿La leche debe? estar tibio, no caliente (para evitar quemaduras).",
-        "7": "7. Regla de conservación: ¿Fórmula preparada? ¿se consumen? ?como máximo una hora?. ¡No recalientes la leche restante!"
+        "7": "7. Regla de conservación: ¿Fórmula preparada? ¿se consumen? ?como máximo una hora?. ¡No recalientes la leche restante!",
+        "title": "¿Pasos para una preparación segura? de la fórmula"
       },
       "tolerance": {
         "title": "¿Señales eso? ¿El bebé no lo tolera? fórmula",
@@ -881,6 +882,11 @@
           "4": "¿generar? ¿Un informe de salud completo en caso de emergencia? o control rutinario?.",
           "5": "¿Tienes hambre? ¿Recordatorios (alarmas) de medicamentos con administración fija? (antibióticos, vitaminas)."
         }
+      }
+    },
+    "placeholders": {
+      "dose": {
+        "drops": "Ej.: 5 gotas, 10 gotas"
       }
     }
   },
@@ -1247,7 +1253,8 @@
         "pills": "Ej: 1 comprimido, 2 comprimidos",
         "capsules": "Ej: 1 cápsula, 2 cápsulas",
         "sachets": "Ej: 1 sobre, 2 sobres",
-        "doses": "Ej: 1 dosis, 2 dosis"
+        "doses": "Ej: 1 dosis, 2 dosis",
+        "drops": "Ej.: 5 gotas/d?a, 10 gotas"
       },
       "medicineName": "Ej: Apiretal",
       "medicineNotes": "Ej: lote, prescripción",
@@ -2787,7 +2794,48 @@
     "feedingSessions": "Sesiones de alimentación",
     "totalFeeding": "Alimentación total",
     "avgFeeding": "Alimentacion promedio",
-    "pdfError": "Error al generar PDF. ¿Controlar? consola para más detalles."
+    "pdfError": "Error al generar PDF. ¿Controlar? consola para más detalles.",
+    "dailyFeedingVolumeChart": "Volumen total diario (ml)",
+    "wet": "Mojado",
+    "poop": "Heces",
+    "dry": "Seco",
+    "temperatureHistory": "Temperature history",
+    "noTemperatureEntries": "No temperature entries.",
+    "temperatureValue": "Temperature",
+    "diversificationHistory": "Diversification history",
+    "noDiversificationEntries": "No diversification entries.",
+    "food": "Food",
+    "category": "Category",
+    "stage": "Stage",
+    "introducedAt": "Introduced",
+    "liked": "Liked",
+    "rejected": "Rejected",
+    "neutral": "Neutral",
+    "developmentHistory": "Development history",
+    "noDevelopmentEntries": "No development entries.",
+    "milestone": "Milestone",
+    "teethingHistory": "Teething history",
+    "noTeethingEntries": "No teething entries.",
+    "tooth": "Tooth",
+    "stocksSection": "Stocks",
+    "stocksDiapers": "Diapers stock",
+    "stocksFormula": "Formula stock",
+    "stocksMedicines": "Medicines stock",
+    "stock": "Stock",
+    "remainingPortions": "Remaining portions",
+    "noStockEntries": "No stock entries.",
+    "quantity": "Quantity",
+    "brand": "Brand",
+    "size": "Size",
+    "formulaBatch": "Formula batch",
+    "avg": "Average",
+    "max": "Max",
+    "completed": "Completed",
+    "emerged": "Erupted",
+    "chartDisplay": "Chart display",
+    "chartStacked": "Stacked (all together)",
+    "chartSeparate": "Separate charts",
+    "diaperOptions": "Diaper chart options"
   },
   "welcomeHero": {
     "defaultTitle": "Hola! Bienvenido a MioBebe.",

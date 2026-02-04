@@ -107,7 +107,8 @@
       "tablets": "tabletka",
       "capsules": "kapsułka",
       "sachets": "koperty",
-      "doses": "DAWKI"
+      "doses": "DAWKI",
+      "drops": "krople"
     }
   },
   "errors": {
@@ -553,14 +554,14 @@
         "note": "Są to wartości orientacyjne. Każde dziecko? to jest wyjątkowe. Ordynacyjny? pediatry w celu ustalenia spersonalizowanej dawki."
       },
       "steps": {
-        "title": "Kroki bezpiecznego przygotowania? formuły",
         "1": "1. Przygotuj wodę: Zagotuj wodę i poczekaj, aż wystygnie. W przypadku dzieci w wieku poniżej 3 miesięcy konieczne jest korzystanie z aplikacji? płaski? przetestowany? mikrobiologiczne czy wodne? gotowany? jest mi zimno.",
         "2": "2. Zmierzyć? z precyzją: Używaj tylko wymiarów z pudełka. Czy dodaję? ogolone środki, bez? do wciśnięcia proszku.",
         "3": "3. Optymalna temperatura?: Woda musi? czy mam około 37-40°C (zawsze sprawdzaj na nadgarstku).",
         "4": "4. Porządek ma znaczenie: Najpierw wlej wodę do butelki, potem dolej? proszek (w celu zapewnienia odpowiedniego stężenia?).",
         "5": "5. Homogenizować?: Mieszać? ok, do momentu rozpuszczenia proszku? zupełnie bez grudek?",
         "6": "6. Czy sprawdzam? jeszcze raz: mleko musi? być ciepły, a nie gorący (aby uniknąć oparzeń).",
-        "7": "7. Zasada zachowania: Formuła przygotowana? czy są spożywane? „maksymalnie godzinę”. Nie podgrzewaj pozostałego mleka!"
+        "7": "7. Zasada zachowania: Formuła przygotowana? czy są spożywane? „maksymalnie godzinę”. Nie podgrzewaj pozostałego mleka!",
+        "title": "Kroki bezpiecznego przygotowania? formuły"
       },
       "tolerance": {
         "title": "Znaczy to? dziecko nie toleruje? formuła",
@@ -881,6 +882,11 @@
           "4": "spowodować? pełny raport o stanie zdrowia w nagłych przypadkach? czy rutynowa kontrola?.",
           "5": "Czy jesteś głodny? przypomnienia (alarmy) o lekach o ustalonym podaniu? (antybiotyki, witaminy)."
         }
+      }
+    },
+    "placeholders": {
+      "dose": {
+        "drops": "Np. 5 kropli, 10 kropli"
       }
     }
   },
@@ -1247,7 +1253,8 @@
         "pills": "Np: 1 tabl./dzień, 2 tabletki",
         "capsules": "Np: 1 kaps./dzień, 2 kapsułki",
         "sachets": "Np: 1 saszetka/dzień, 2 saszetki",
-        "doses": "Np: 1 dawka/dzień, 2 dawki"
+        "doses": "Np: 1 dawka/dzień, 2 dawki",
+        "drops": "Np. 5 kropli/dzie?, 10 kropli"
       },
       "medicineName": "Np: Nurofen",
       "medicineNotes": "Np: partia, nr recepty",
@@ -2718,7 +2725,48 @@
     "feedingSessions": "Sesje karmienia",
     "totalFeeding": "Całkowite karmienie",
     "avgFeeding": "Średnie karmienie",
-    "pdfError": "Błąd podczas generowania pliku PDF. Sprawdzać? konsoli, aby uzyskać szczegółowe informacje."
+    "pdfError": "Błąd podczas generowania pliku PDF. Sprawdzać? konsoli, aby uzyskać szczegółowe informacje.",
+    "dailyFeedingVolumeChart": "Dzienna ??czna ilo?? (ml)",
+    "wet": "Mokre",
+    "poop": "Stolec",
+    "dry": "Suche",
+    "temperatureHistory": "Temperature history",
+    "noTemperatureEntries": "No temperature entries.",
+    "temperatureValue": "Temperature",
+    "diversificationHistory": "Diversification history",
+    "noDiversificationEntries": "No diversification entries.",
+    "food": "Food",
+    "category": "Category",
+    "stage": "Stage",
+    "introducedAt": "Introduced",
+    "liked": "Liked",
+    "rejected": "Rejected",
+    "neutral": "Neutral",
+    "developmentHistory": "Development history",
+    "noDevelopmentEntries": "No development entries.",
+    "milestone": "Milestone",
+    "teethingHistory": "Teething history",
+    "noTeethingEntries": "No teething entries.",
+    "tooth": "Tooth",
+    "stocksSection": "Stocks",
+    "stocksDiapers": "Diapers stock",
+    "stocksFormula": "Formula stock",
+    "stocksMedicines": "Medicines stock",
+    "stock": "Stock",
+    "remainingPortions": "Remaining portions",
+    "noStockEntries": "No stock entries.",
+    "quantity": "Quantity",
+    "brand": "Brand",
+    "size": "Size",
+    "formulaBatch": "Formula batch",
+    "avg": "Average",
+    "max": "Max",
+    "completed": "Completed",
+    "emerged": "Erupted",
+    "chartDisplay": "Chart display",
+    "chartStacked": "Stacked (all together)",
+    "chartSeparate": "Separate charts",
+    "diaperOptions": "Diaper chart options"
   },
   "welcomeHero": {
     "defaultTitle": "Cześć! Witamy w MioBebe.",

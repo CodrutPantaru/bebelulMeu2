@@ -15,9 +15,17 @@ import {
   SleepEntry,
   TreatmentEntry,
   VaccineEntry,
+  TemperatureEntry,
+  DiversificareEntry,
+  DevelopmentEntry,
+  TeethingEntry,
+  DiaperStockEntry,
+  FormulaStockEntry,
+  MedicineStockEntry,
   ReportOptions,
   ReportSummary,
   FeedingType,
+  ChartMode,
 } from '../../models/report-types';
 import { Measurement } from '../../models/measurement.model';
 import { computeSummary, filterByDateRange } from '../../utils/report-utils';
@@ -57,12 +65,22 @@ export class ReportsComponent implements OnInit {
   includeTreatments = signal(true);
   includeVaccinations = signal(true);
   includeMeasurements = signal(true);
+  includeTemperature = signal(true);
+  includeDiversification = signal(true);
+  includeDevelopment = signal(true);
+  includeTeething = signal(true);
+  includeStocks = signal(true);
 
   // Feeding filters
   feedingTypeNatural = signal(true);
   feedingTypeBottle = signal(true);
   feedingTypeFormula = signal(true);
   feedingIncludeChart = signal(true);
+  feedingChartMode = signal<ChartMode>('stacked');
+
+  // Diaper filters
+  diaperIncludeChart = signal(true);
+  diaperChartMode = signal<ChartMode>('stacked');
 
   // Sleep filters
   sleepIncludeChart = signal(true);
@@ -77,6 +95,13 @@ export class ReportsComponent implements OnInit {
   allTreatmentEntries = signal<TreatmentEntry[]>([]);
   allVaccineEntries = signal<VaccineEntry[]>([]);
   allMeasurementEntries = signal<Measurement[]>([]);
+  allTemperatureEntries = signal<TemperatureEntry[]>([]);
+  allDiversificareEntries = signal<DiversificareEntry[]>([]);
+  allDevelopmentEntries = signal<DevelopmentEntry[]>([]);
+  allTeethingEntries = signal<TeethingEntry[]>([]);
+  allDiaperStocks = signal<DiaperStockEntry[]>([]);
+  allFormulaStocks = signal<FormulaStockEntry[]>([]);
+  allMedicineStocks = signal<MedicineStockEntry[]>([]);
 
   // Computed filtered data
   filteredFeedingEntries = computed(() => {
@@ -157,6 +182,42 @@ export class ReportsComponent implements OnInit {
     );
   });
 
+  filteredTemperatureEntries = computed(() => {
+    return filterByDateRange(
+      this.allTemperatureEntries(),
+      (e) => e.datetime,
+      new Date(this.dateFrom()),
+      new Date(this.dateTo())
+    );
+  });
+
+  filteredDiversificareEntries = computed(() => {
+    return filterByDateRange(
+      this.allDiversificareEntries(),
+      (e) => e.introducedAt,
+      new Date(this.dateFrom()),
+      new Date(this.dateTo())
+    );
+  });
+
+  filteredDevelopmentEntries = computed(() => {
+    return filterByDateRange(
+      this.allDevelopmentEntries().filter(d => !!d.completedAt) as any,
+      (e: any) => e.completedAt,
+      new Date(this.dateFrom()),
+      new Date(this.dateTo())
+    );
+  });
+
+  filteredTeethingEntries = computed(() => {
+    return filterByDateRange(
+      this.allTeethingEntries().filter(t => !!t.emergedAt) as any,
+      (e: any) => e.emergedAt,
+      new Date(this.dateFrom()),
+      new Date(this.dateTo())
+    );
+  });
+
   // Computed summary
   summary = computed<ReportSummary>(() => {
     return computeSummary(
@@ -166,6 +227,13 @@ export class ReportsComponent implements OnInit {
       this.filteredTreatmentEntries(),
       this.filteredVaccineEntries(),
       this.filteredMeasurementEntries(),
+      this.filteredTemperatureEntries(),
+      this.filteredDiversificareEntries(),
+      this.filteredDevelopmentEntries(),
+      this.filteredTeethingEntries(),
+      this.allDiaperStocks(),
+      this.allFormulaStocks(),
+      this.allMedicineStocks(),
       new Date(this.dateFrom()),
       new Date(this.dateTo())
     );
@@ -204,6 +272,13 @@ export class ReportsComponent implements OnInit {
     this.allTreatmentEntries.set(this.reportDataService.getTreatmentEntries());
     this.allVaccineEntries.set(this.reportDataService.getVaccineEntries());
     this.allMeasurementEntries.set(this.reportDataService.getMeasurementEntries());
+    this.allTemperatureEntries.set(this.reportDataService.getTemperatureEntries());
+    this.allDiversificareEntries.set(this.reportDataService.getDiversificareEntries());
+    this.allDevelopmentEntries.set(this.reportDataService.getDevelopmentEntries());
+    this.allTeethingEntries.set(this.reportDataService.getTeethingEntries());
+    this.allDiaperStocks.set(this.reportDataService.getDiaperStocks());
+    this.allFormulaStocks.set(this.reportDataService.getFormulaStocks());
+    this.allMedicineStocks.set(this.reportDataService.getMedicineStocks());
     this.childName.set(this.reportDataService.getChildName());
   }
 
@@ -259,7 +334,14 @@ export class ReportsComponent implements OnInit {
         this.filteredSleepEntries(),
         this.filteredTreatmentEntries(),
         this.filteredVaccineEntries(),
-        this.filteredMeasurementEntries()
+        this.filteredMeasurementEntries(),
+        this.filteredTemperatureEntries(),
+        this.filteredDiversificareEntries(),
+        this.filteredDevelopmentEntries(),
+        this.filteredTeethingEntries(),
+        this.allDiaperStocks(),
+        this.allFormulaStocks(),
+        this.allMedicineStocks()
       );
     } catch (error) {
       console.error('Error generating PDF:', error);
@@ -288,10 +370,20 @@ export class ReportsComponent implements OnInit {
         treatments: this.includeTreatments(),
         vaccinations: this.includeVaccinations(),
         measurements: this.includeMeasurements(),
+        temperature: this.includeTemperature(),
+        diversification: this.includeDiversification(),
+        development: this.includeDevelopment(),
+        teething: this.includeTeething(),
+        stocks: this.includeStocks(),
       },
       feedingFilters: {
         types: selectedTypes,
         includeChart: this.feedingIncludeChart(),
+        chartMode: this.feedingChartMode(),
+      },
+      diaperFilters: {
+        includeChart: this.diaperIncludeChart(),
+        chartMode: this.diaperChartMode(),
       },
       sleepFilters: {
         includeChart: this.sleepIncludeChart(),
@@ -309,7 +401,12 @@ export class ReportsComponent implements OnInit {
       this.includeSleep() ||
       this.includeTreatments() ||
       this.includeVaccinations() ||
-      this.includeMeasurements()
+      this.includeMeasurements() ||
+      this.includeTemperature() ||
+      this.includeDiversification() ||
+      this.includeDevelopment() ||
+      this.includeTeething() ||
+      this.includeStocks()
     );
   }
 

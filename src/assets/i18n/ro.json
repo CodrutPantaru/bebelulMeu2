@@ -107,7 +107,8 @@
       "tablets": "comprimate",
       "capsules": "capsule",
       "sachets": "plicuri",
-      "doses": "doze"
+      "doses": "doze",
+      "drops": "pic?turi"
     }
   },
   "errors": {
@@ -553,14 +554,14 @@
         "note": "Acestea sunt valori orientative. Fiecare bebeluș este unic. Consultă pediatrul pentru un dozaj personalizat."
       },
       "steps": {
-        "title": "Pași pentru prepararea sigură a formulei",
         "1": "1. Pregătește apa: Fierbe apa și las-o să se răcească. Pentru bebelușii sub 3 luni, este esențial să folosești apă plată testată microbiologic sau apă fiartă și răcită.",
         "2": "2. Măsoară cu precizie: Folosește doar măsura din cutie. Adaugă măsuri rase, fără a presa pudra.",
         "3": "3. Temperatura optimă: Apa trebuie să aibă aproximativ 37-40°C (verifică întotdeauna pe încheietura mâinii).",
         "4": "4. Ordinea contează: Pune întâi apa în biberon, apoi adaugă pudra (pentru a asigura concentrația corectă).",
         "5": "5. Omogenizează: Agită bine până când pudra se dizolvă complet, fără cocoloașe.",
         "6": "6. Verifică din nou: Laptele trebuie să fie călduț, nu fierbinte (pentru a evita arsurile).",
-        "7": "7. Regula de conservare: Formula preparată se consumă în maximum o oră. Nu reîncălzi laptele rămas!"
+        "7": "7. Regula de conservare: Formula preparată se consumă în maximum o oră. Nu reîncălzi laptele rămas!",
+        "title": "Pași pentru prepararea sigură a formulei"
       },
       "tolerance": {
         "title": "Semne că bebelușul nu tolerează formula",
@@ -881,6 +882,11 @@
           "4": "✓ Generează un raport complet de sănătate în caz de urgență sau control de rutină.",
           "5": "✓ Setează memento-uri (alarme) pentru medicamentele cu administrare fixă (antibiotice, vitamine)."
         }
+      }
+    },
+    "placeholders": {
+      "dose": {
+        "drops": "Ex: 5 pic?turi, 10 pic?turi"
       }
     }
   },
@@ -1247,7 +1253,8 @@
         "pills": "Ex: 1 comprimat/zi, 2 comprimate",
         "capsules": "Ex: 1 capsulă/zi, 2 capsule",
         "sachets": "Ex: 1 plic/zi, 2 plicuri",
-        "doses": "Ex: 1 doză/zi, 2 doze"
+        "doses": "Ex: 1 doză/zi, 2 doze",
+        "drops": "Ex: 5 pic?turi/zi, 10 pic?turi"
       },
       "medicineName": "Ex: Nurofen",
       "medicineNotes": "Ex: lot, prescripție",
@@ -2787,7 +2794,48 @@
     "feedingSessions": "Sesiuni hrănire",
     "totalFeeding": "Total hrănire",
     "avgFeeding": "Medie hrănire",
-    "pdfError": "Eroare la generarea PDF. Verific? consola pentru detalii."
+    "pdfError": "Eroare la generarea PDF. Verific? consola pentru detalii.",
+    "dailyFeedingVolumeChart": "Cantitate total? zilnic? (ml)",
+    "wet": "Udat",
+    "poop": "Scaun",
+    "dry": "Uscat",
+    "temperatureHistory": "Istoric temperatură",
+    "noTemperatureEntries": "Nu există înregistrări de temperatură.",
+    "temperatureValue": "Temperatură",
+    "diversificationHistory": "Istoric diversificare",
+    "noDiversificationEntries": "Nu există înregistrări de diversificare.",
+    "food": "Aliment",
+    "category": "Categorie",
+    "stage": "Etapă",
+    "introducedAt": "Introdus la",
+    "liked": "Plăcut",
+    "rejected": "Respins",
+    "neutral": "Neutru",
+    "developmentHistory": "Istoric dezvoltare",
+    "noDevelopmentEntries": "Nu există înregistrări de dezvoltare.",
+    "milestone": "Reper",
+    "teethingHistory": "Istoric erupție dentară",
+    "noTeethingEntries": "Nu există înregistrări de erupție dentară.",
+    "tooth": "Dintele",
+    "stocksSection": "Stocuri",
+    "stocksDiapers": "Stoc scutece",
+    "stocksFormula": "Stoc lapte praf",
+    "stocksMedicines": "Stoc medicamente",
+    "stock": "Stoc",
+    "remainingPortions": "Porții rămase",
+    "noStockEntries": "Nu există înregistrări de stoc.",
+    "quantity": "Cantitate",
+    "brand": "Marcă",
+    "size": "Mărime",
+    "formulaBatch": "Lot lapte praf",
+    "avg": "Medie",
+    "max": "Maxim",
+    "completed": "Finalizate",
+    "emerged": "Erupt",
+    "chartDisplay": "Afisare grafic",
+    "chartStacked": "Stacked (toate impreuna)",
+    "chartSeparate": "Grafice separate",
+    "diaperOptions": "Optiuni grafice scutece"
   },
   "welcomeHero": {
     "defaultTitle": "Buna! Bine ai venit pe MioBebe.",

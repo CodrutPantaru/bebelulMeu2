@@ -4,6 +4,13 @@ import {
   SleepEntry,
   TreatmentEntry,
   VaccineEntry,
+  TemperatureEntry,
+  DiversificareEntry,
+  DevelopmentEntry,
+  TeethingEntry,
+  DiaperStockEntry,
+  FormulaStockEntry,
+  MedicineStockEntry,
   FeedingType,
   DiaperKind,
   VaccineStatus,
@@ -115,6 +122,13 @@ export function computeSummary(
   treatmentEntries: TreatmentEntry[],
   vaccineEntries: VaccineEntry[],
   measurementEntries: Measurement[],
+  temperatureEntries: TemperatureEntry[],
+  diversificationEntries: DiversificareEntry[],
+  developmentEntries: DevelopmentEntry[],
+  teethingEntries: TeethingEntry[],
+  diaperStocks: DiaperStockEntry[],
+  formulaStocks: FormulaStockEntry[],
+  medicineStocks: MedicineStockEntry[],
   dateFrom: Date,
   dateTo: Date
 ): ReportSummary {
@@ -130,6 +144,10 @@ export function computeSummary(
     dateFrom,
     dateTo
   );
+  const temps = filterByDateRange(temperatureEntries, (e) => e.datetime, dateFrom, dateTo);
+  const diversification = filterByDateRange(diversificationEntries, (e) => e.introducedAt, dateFrom, dateTo);
+  const development = filterByDateRange(developmentEntries.filter(d => !!d.completedAt) as any, (e: any) => e.completedAt, dateFrom, dateTo);
+  const teething = filterByDateRange(teethingEntries.filter(t => !!t.emergedAt) as any, (e: any) => e.emergedAt, dateFrom, dateTo);
 
   // Feeding summary
   const feedingByType: Record<FeedingType, number> = {
@@ -143,8 +161,8 @@ export function computeSummary(
 
   // Diaper summary
   const diapersByKind: Record<DiaperKind, number> = {
-    pee: 0,
-    poo: 0,
+    wet: 0,
+    poop: 0,
     mixed: 0,
   };
   diapers.forEach((entry) => {
@@ -174,6 +192,17 @@ export function computeSummary(
 
   const latestMeasurements = computeLatestMeasurements(measurements, measurementUnits);
 
+  const tempAvg = temps.length > 0 ? temps.reduce((sum, t) => sum + t.valueC, 0) / temps.length : 0;
+  const tempMax = temps.length > 0 ? Math.max(...temps.map(t => t.valueC)) : 0;
+
+  const likedFoods = diversification.filter(f => f.liked).length;
+  const rejectedFoods = diversification.filter(f => f.rejected).length;
+
+  const devCompleted = development.filter(d => d.completedAt).length;
+  const devTotal = developmentEntries.length;
+
+  const teethEmerged = teething.filter(t => t.emergedAt).length;
+
   return {
     feeding: {
       total: feeding.length,
@@ -198,6 +227,29 @@ export function computeSummary(
     measurements: {
       total: measurements.length,
       latestByType: latestMeasurements,
+    },
+    temperature: {
+      total: temps.length,
+      avgCelsius: tempAvg,
+      maxCelsius: tempMax,
+    },
+    diversification: {
+      total: diversification.length,
+      liked: likedFoods,
+      rejected: rejectedFoods,
+    },
+    development: {
+      completed: devCompleted,
+      total: devTotal,
+    },
+    teething: {
+      emerged: teethEmerged,
+      total: teethingEntries.length,
+    },
+    stocks: {
+      diapers: diaperStocks.length,
+      formulas: formulaStocks.length,
+      medicines: medicineStocks.length,
     },
   };
 }
@@ -257,10 +309,14 @@ export function computeFeedingSeriesByDay(
       natural: 0,
       bottle_breastmilk: 0,
       formula: 0,
+      totalEntries: 0,
+      totalMl: 0,
     };
 
     dayEntries.forEach((entry) => {
       data[entry.type]++;
+      data.totalEntries++;
+      data.totalMl += entry.amountMl || 0;
     });
 
     result.push(data);
@@ -321,14 +377,14 @@ export function computeDiaperSeriesByDay(
     const dayKey = formatDate(currentDate);
     const dayEntries = grouped.get(dayKey) || [];
 
-    const pee = dayEntries.filter((e) => e.kind === 'pee').length;
-    const poo = dayEntries.filter((e) => e.kind === 'poo').length;
+    const wet = dayEntries.filter((e) => e.kind === 'wet').length;
+    const poop = dayEntries.filter((e) => e.kind === 'poop').length;
     const mixed = dayEntries.filter((e) => e.kind === 'mixed').length;
 
     result.push({
       date: dayKey,
-      pee,
-      poo,
+      wet,
+      poop,
       mixed,
     });
 

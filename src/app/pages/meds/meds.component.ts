@@ -25,7 +25,7 @@ type FormState = {
   isOpened: boolean;
   shelfLifeDays: number;
   quantity: number;
-  unit: 'ml' | 'comprimate' | 'capsule' | 'plicuri' | 'doze';
+  unit: 'ml' | 'comprimate' | 'capsule' | 'plicuri' | 'doze' | 'picaturi';
   notes: string;
 };
 
@@ -122,6 +122,8 @@ export class MedsComponent implements OnInit {
         return 'Ex: 1, 2';
       case 'doze':
         return 'Ex: 1, 2';
+      case 'picaturi':
+        return this.translate.instant('meds.placeholders.dose.drops');
       default:
         return this.translate.instant('meds.enterDose');
     }
@@ -273,13 +275,14 @@ export class MedsComponent implements OnInit {
 
   getUnitIcon(unit: string): string {
     const icons: { [key: string]: string } = {
-      'ml': '💧',
-      'comprimate': '⭕',
-      'capsule': '💊',
-      'plicuri': '🔖',
-      'doze': '🥄'
+      'ml': '\uD83D\uDCA7',
+      'comprimate': '\u2B50',
+      'capsule': '\uD83D\uDC8A',
+      'plicuri': '\uD83D\uDD16',
+      'doze': '\uD83E\uDD84',
+      'picaturi': '\uD83D\uDCA7'
     };
-    return icons[unit] || '💊';
+    return icons[unit] || '\uD83D\uDC8A';
   }
 
   getUnitIconSVG(unit: string): SafeHtml {
@@ -334,7 +337,8 @@ export class MedsComponent implements OnInit {
         <path d="M6 9c0-1.5 1.34-2.7 3-2.7 1.66 0 3 1.2 3 2.7s-1.34 2.7-3 2.7c-1.66 0-3-1.2-3-2.7Z" fill="url(#spoonGradient)"/>
         <path d="M9 12v7c0 0.55-0.45 1-1 1s-1-0.45-1-1v-7h2Z" fill="currentColor" opacity="0.6"/>
         <circle cx="9" cy="8.5" r="0.6" fill="white" opacity="0.4"/>
-      </svg>`
+      </svg>`,
+      'picaturi': `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;"><path d="M12 2s5 6.09 5 10a5 5 0 1 1-10 0c0-3.91 5-10 5-10Z" fill="currentColor" opacity="0.9"/></svg>`
     };
     const svg = svgs[unit] || `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="margin: 0 auto; display: block;"><circle cx="7" cy="8" r="3"/><path d="M17 8c0-1.66-1.34-3-3-3-1.65 0-3 1.34-3 3 0 1.66 1.35 3 3 3 1.66 0 3-1.34 3-3zM10 12H5c-2.76 0-5 2.24-5 5v7h20v-7c0-2.76-2.24-5-5-5h-5z"/></svg>`;
     return this.sanitizer.bypassSecurityTrustHtml(svg);

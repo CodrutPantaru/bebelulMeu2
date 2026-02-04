@@ -107,7 +107,8 @@
       "tablets": "comprimé",
       "capsules": "capsule",
       "sachets": "enveloppes",
-      "doses": "DOSES"
+      "doses": "DOSES",
+      "drops": "gouttes"
     }
   },
   "errors": {
@@ -553,14 +554,14 @@
         "note": "Ce sont des valeurs indicatives. Chaque bébé ? c'est unique. Consultant? le pédiatre pour un dosage personnalisé."
       },
       "steps": {
-        "title": "Étapes pour une préparation en toute sécurité ? de la formule",
         "1": "1. Préparez l'eau : Faites bouillir l'eau et laissez-la refroidir. Pour les bébés de moins de 3 mois, il est indispensable d'utiliser de l'ap ? plat? testé ? microbiologique ou eau ? bouilli? J'ai froid.",
         "2": "2. Mesurer ? avec précision : Utilisez uniquement la mesure de la boîte. Est-ce que j'ajoute ? mesures rasées, sans ? pour presser la poudre.",
         "3": "3. Température optimale ? : L’eau doit-elle ? ai-je environ 37-40°C (vérifiez toujours au poignet).",
         "4": "4. L'ordre compte : mettez d'abord l'eau dans la bouteille, puis ajoutez-la ? poudre (pour assurer la bonne concentration ?).",
         "5": "5. Homogénéiser ? : Agiter ? ok jusqu'à ce que la poudre se dissolve ? complètement sans grumeaux ?",
         "6": "6. Est-ce que je vérifie ? encore une fois : Le lait doit-il ? être tiède, pas brûlant (pour éviter les brûlures).",
-        "7": "7. Règle de conservation : Formule préparée ? sont-ils consommés ? « au plus une heure ? ». Ne réchauffez pas le lait restant !"
+        "7": "7. Règle de conservation : Formule préparée ? sont-ils consommés ? « au plus une heure ? ». Ne réchauffez pas le lait restant !",
+        "title": "Étapes pour une préparation en toute sécurité ? de la formule"
       },
       "tolerance": {
         "title": "Des signes ça ? le bébé ne tolère pas ? formule",
@@ -881,6 +882,11 @@
           "4": "générer? un rapport de santé complet en cas d'urgence ?? ou contrôle de routine ?.",
           "5": "Avez-vous faim? des rappels (alarmes) pour les médicaments à administration fixe ? (antibiotiques, vitamines)."
         }
+      }
+    },
+    "placeholders": {
+      "dose": {
+        "drops": "Ex : 5 gouttes, 10 gouttes"
       }
     }
   },
@@ -1247,7 +1253,8 @@
         "pills": "Ex: 1 comp/j, 2 comprimés",
         "capsules": "Ex: 1 gélule/j, 2 gélules",
         "sachets": "Ex: 1 sachet/j, 2 sachets",
-        "doses": "Ex: 1 dose/j, 2 doses"
+        "doses": "Ex: 1 dose/j, 2 doses",
+        "drops": "Ex : 5 gouttes/jour, 10 gouttes"
       },
       "medicineName": "Ex: Doliprane",
       "medicineNotes": "Ex: lot, ordonnance",
@@ -2787,7 +2794,48 @@
     "feedingSessions": "Sessions d'alimentation",
     "totalFeeding": "Alimentation totale",
     "avgFeeding": "Alimentation moyenne",
-    "pdfError": "Erreur lors de la génération du PDF. Vérifier? console pour plus de détails."
+    "pdfError": "Erreur lors de la génération du PDF. Vérifier? console pour plus de détails.",
+    "dailyFeedingVolumeChart": "Volume total quotidien (ml)",
+    "wet": "Mouill?",
+    "poop": "Selles",
+    "dry": "Sec",
+    "temperatureHistory": "Temperature history",
+    "noTemperatureEntries": "No temperature entries.",
+    "temperatureValue": "Temperature",
+    "diversificationHistory": "Diversification history",
+    "noDiversificationEntries": "No diversification entries.",
+    "food": "Food",
+    "category": "Category",
+    "stage": "Stage",
+    "introducedAt": "Introduced",
+    "liked": "Liked",
+    "rejected": "Rejected",
+    "neutral": "Neutral",
+    "developmentHistory": "Development history",
+    "noDevelopmentEntries": "No development entries.",
+    "milestone": "Milestone",
+    "teethingHistory": "Teething history",
+    "noTeethingEntries": "No teething entries.",
+    "tooth": "Tooth",
+    "stocksSection": "Stocks",
+    "stocksDiapers": "Diapers stock",
+    "stocksFormula": "Formula stock",
+    "stocksMedicines": "Medicines stock",
+    "stock": "Stock",
+    "remainingPortions": "Remaining portions",
+    "noStockEntries": "No stock entries.",
+    "quantity": "Quantity",
+    "brand": "Brand",
+    "size": "Size",
+    "formulaBatch": "Formula batch",
+    "avg": "Average",
+    "max": "Max",
+    "completed": "Completed",
+    "emerged": "Erupted",
+    "chartDisplay": "Chart display",
+    "chartStacked": "Stacked (all together)",
+    "chartSeparate": "Separate charts",
+    "diaperOptions": "Diaper chart options"
   },
   "welcomeHero": {
     "defaultTitle": "Salut ! Bienvenue sur MioBebe.",

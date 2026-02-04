@@ -98,6 +98,56 @@
           />
           <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'measurements.title' | translate }}</span>
         </label>
+
+        <label class="flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            [checked]="includeTemperature()"
+            (change)="includeTemperature.set($any($event.target).checked)"
+            class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+          />
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.temperatureHistory' | translate }}</span>
+        </label>
+
+        <label class="flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            [checked]="includeDiversification()"
+            (change)="includeDiversification.set($any($event.target).checked)"
+            class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+          />
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.diversificationHistory' | translate }}</span>
+        </label>
+
+        <label class="flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            [checked]="includeDevelopment()"
+            (change)="includeDevelopment.set($any($event.target).checked)"
+            class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+          />
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.developmentHistory' | translate }}</span>
+        </label>
+
+        <label class="flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            [checked]="includeTeething()"
+            (change)="includeTeething.set($any($event.target).checked)"
+            class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+          />
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.teethingHistory' | translate }}</span>
+        </label>
+
+        <label class="flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            [checked]="includeStocks()"
+            (change)="includeStocks.set($any($event.target).checked)"
+            class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+          />
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.stocksSection' | translate }}</span>
+        </label>
       </div>
     </div>
 
@@ -148,8 +198,81 @@
             (change)="feedingIncludeChart.set($any($event.target).checked)"
             class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
           />
-          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'Include Chart' | translate }}</span>
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.includeChart' | translate }}</span>
         </label>
+
+        @if (feedingIncludeChart()) {
+          <div class="mt-4">
+            <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="text-sm font-medium mb-2">{{ 'reports.chartDisplay' | translate }}</p>
+            <div class="space-y-2">
+              <label class="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  name="feedingChartMode"
+                  [checked]="feedingChartMode() === 'stacked'"
+                  (change)="feedingChartMode.set('stacked')"
+                  class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                />
+                <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.chartStacked' | translate }}</span>
+              </label>
+              <label class="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  name="feedingChartMode"
+                  [checked]="feedingChartMode() === 'separate'"
+                  (change)="feedingChartMode.set('separate')"
+                  class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                />
+                <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.chartSeparate' | translate }}</span>
+              </label>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Diaper Filters -->
+    @if (includeDiapers()) {
+      <div [ngClass]="isDarkMode ? 'filter-card-yellow-dark' : 'filter-card-yellow-light'" class="rounded-lg shadow-md p-6 mb-6 border">
+        <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-lg font-semibold mb-4">{{ 'reports.diaperOptions' | translate }}</h3>
+        
+        <label class="flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            [checked]="diaperIncludeChart()"
+            (change)="diaperIncludeChart.set($any($event.target).checked)"
+            class="w-4 h-4 text-yellow-600 border-gray-300 rounded focus:ring-yellow-500"
+          />
+          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.includeChart' | translate }}</span>
+        </label>
+
+        @if (diaperIncludeChart()) {
+          <div class="mt-4">
+            <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="text-sm font-medium mb-2">{{ 'reports.chartDisplay' | translate }}</p>
+            <div class="space-y-2">
+              <label class="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  name="diaperChartMode"
+                  [checked]="diaperChartMode() === 'stacked'"
+                  (change)="diaperChartMode.set('stacked')"
+                  class="w-4 h-4 text-yellow-600 border-gray-300 focus:ring-yellow-500"
+                />
+                <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.chartStacked' | translate }}</span>
+              </label>
+              <label class="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  name="diaperChartMode"
+                  [checked]="diaperChartMode() === 'separate'"
+                  (change)="diaperChartMode.set('separate')"
+                  class="w-4 h-4 text-yellow-600 border-gray-300 focus:ring-yellow-500"
+                />
+                <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.chartSeparate' | translate }}</span>
+              </label>
+            </div>
+          </div>
+        }
       </div>
     }
 
@@ -192,8 +315,8 @@
               <h4 class="text-sm font-semibold text-yellow-600 mb-2">{{ 'reports.diapersSection' | translate }}</h4>
               <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().diapers.total }}</p>
               <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
-                <p>{{ 'reports.pee' | translate }}: {{ summary().diapers.byKind.pee }}</p>
-                <p>{{ 'reports.poo' | translate }}: {{ summary().diapers.byKind.poo }}</p>
+                <p>{{ 'reports.wet' | translate }}: {{ summary().diapers.byKind.wet }}</p>
+                <p>{{ 'reports.poop' | translate }}: {{ summary().diapers.byKind.poop }}</p>
                 <p>{{ 'reports.mixed' | translate }}: {{ summary().diapers.byKind.mixed }}</p>
               </div>
             </div>
@@ -236,6 +359,60 @@
                 @for (item of summary().measurements.latestByType; track item.type) {
                   <p>{{ ('measurements.categories.' + item.type) | translate }}: {{ item.value }} {{ item.unit }} ({{ item.date | date:'shortDate' }})</p>
                 }
+              </div>
+            </div>
+          }
+
+          @if (includeTemperature()) {
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
+              <h4 class="text-sm font-semibold text-rose-600 mb-2">{{ 'reports.temperatureHistory' | translate }}</h4>
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().temperature.total }}</p>
+              <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
+                <p>{{ 'reports.avg' | translate }}: {{ summary().temperature.avgCelsius.toFixed(1) }}°C</p>
+                <p>{{ 'reports.max' | translate }}: {{ summary().temperature.maxCelsius.toFixed(1) }}°C</p>
+              </div>
+            </div>
+          }
+
+          @if (includeDiversification()) {
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
+              <h4 class="text-sm font-semibold text-emerald-600 mb-2">{{ 'reports.diversificationHistory' | translate }}</h4>
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().diversification.total }}</p>
+              <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
+                <p>{{ 'reports.liked' | translate }}: {{ summary().diversification.liked }}</p>
+                <p>{{ 'reports.rejected' | translate }}: {{ summary().diversification.rejected }}</p>
+              </div>
+            </div>
+          }
+
+          @if (includeDevelopment()) {
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
+              <h4 class="text-sm font-semibold text-sky-600 mb-2">{{ 'reports.developmentHistory' | translate }}</h4>
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().development.completed }}</p>
+              <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
+                <p>{{ 'reports.total' | translate }}: {{ summary().development.total }}</p>
+              </div>
+            </div>
+          }
+
+          @if (includeTeething()) {
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
+              <h4 class="text-sm font-semibold text-amber-600 mb-2">{{ 'reports.teethingHistory' | translate }}</h4>
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().teething.emerged }}</p>
+              <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
+                <p>{{ 'reports.total' | translate }}: {{ summary().teething.total }}</p>
+              </div>
+            </div>
+          }
+
+          @if (includeStocks()) {
+            <div [ngClass]="isDarkMode ? 'stat-card-dark' : 'stat-card-light'" class="rounded-lg p-4 shadow-sm">
+              <h4 class="text-sm font-semibold text-lime-600 mb-2">{{ 'reports.stocksSection' | translate }}</h4>
+              <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-2xl font-bold">{{ summary().stocks.diapers + summary().stocks.formulas + summary().stocks.medicines }}</p>
+              <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-gray-600'" class="mt-2 text-xs space-y-1">
+                <p>{{ 'reports.stocksDiapers' | translate }}: {{ summary().stocks.diapers }}</p>
+                <p>{{ 'reports.stocksFormula' | translate }}: {{ summary().stocks.formulas }}</p>
+                <p>{{ 'reports.stocksMedicines' | translate }}: {{ summary().stocks.medicines }}</p>
               </div>
             </div>
           }

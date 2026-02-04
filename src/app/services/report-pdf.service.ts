@@ -9,6 +9,13 @@ import {
   SleepEntry,
   TreatmentEntry,
   VaccineEntry,
+  TemperatureEntry,
+  DiversificareEntry,
+  DevelopmentEntry,
+  TeethingEntry,
+  DiaperStockEntry,
+  FormulaStockEntry,
+  MedicineStockEntry,
   ReportOptions,
   ReportSummary,
   FeedingDailyData,
@@ -18,6 +25,9 @@ import {
 } from '../models/report-types';
 import { Measurement } from '../models/measurement.model';
 import { WHOPercentileService } from './who-percentile.service';
+import { DevelopmentTranslationService } from './development-translation.service';
+import { PRIMARY_TEETH } from '../models/tooth.model';
+import { FOOD_STAGES } from '../models/diversificare.model';
 import {
   formatDateTime,
   formatDate,
@@ -38,7 +48,8 @@ import {
 export class ReportPdfService {
   constructor(
     private translate: TranslateService,
-    private whoService: WHOPercentileService
+    private whoService: WHOPercentileService,
+    private developmentTranslations: DevelopmentTranslationService
   ) {}
 
   /** Convenience wrapper for i18n keys */
@@ -77,7 +88,14 @@ export class ReportPdfService {
     sleepEntries: SleepEntry[],
     treatmentEntries: TreatmentEntry[],
     vaccineEntries: VaccineEntry[],
-    measurementEntries: Measurement[]
+    measurementEntries: Measurement[],
+    temperatureEntries: TemperatureEntry[],
+    diversificationEntries: DiversificareEntry[],
+    developmentEntries: DevelopmentEntry[],
+    teethingEntries: TeethingEntry[],
+    diaperStocks: DiaperStockEntry[],
+    formulaStocks: FormulaStockEntry[],
+    medicineStocks: MedicineStockEntry[]
   ): Promise<void> {
     const docDefinition = await this.buildDocDefinition(
       childName,
@@ -88,7 +106,14 @@ export class ReportPdfService {
       sleepEntries,
       treatmentEntries,
       vaccineEntries,
-      measurementEntries
+      measurementEntries,
+      temperatureEntries,
+      diversificationEntries,
+      developmentEntries,
+      teethingEntries,
+      diaperStocks,
+      formulaStocks,
+      medicineStocks
     );
 
     const fileName = this.generateFileName(childName, options.dateFrom, options.dateTo);
@@ -107,7 +132,14 @@ export class ReportPdfService {
     sleepEntries: SleepEntry[],
     treatmentEntries: TreatmentEntry[],
     vaccineEntries: VaccineEntry[],
-    measurementEntries: Measurement[]
+    measurementEntries: Measurement[],
+    temperatureEntries: TemperatureEntry[],
+    diversificationEntries: DiversificareEntry[],
+    developmentEntries: DevelopmentEntry[],
+    teethingEntries: TeethingEntry[],
+    diaperStocks: DiaperStockEntry[],
+    formulaStocks: FormulaStockEntry[],
+    medicineStocks: MedicineStockEntry[]
   ): Promise<any> {
     const content: any[] = [];
 
@@ -141,6 +173,26 @@ export class ReportPdfService {
 
     if (options.includeSections.vaccinations) {
       content.push(...this.buildVaccinationsSection(vaccineEntries));
+    }
+
+    if (options.includeSections.temperature) {
+      content.push(...this.buildTemperatureSection(temperatureEntries));
+    }
+
+    if (options.includeSections.diversification) {
+      content.push(...this.buildDiversificationSection(diversificationEntries));
+    }
+
+    if (options.includeSections.development) {
+      content.push(...this.buildDevelopmentSection(developmentEntries));
+    }
+
+    if (options.includeSections.teething) {
+      content.push(...this.buildTeethingSection(teethingEntries));
+    }
+
+    if (options.includeSections.stocks) {
+      content.push(...this.buildStocksSection(diaperStocks, formulaStocks, medicineStocks));
     }
 
     return {
@@ -235,8 +287,8 @@ export class ReportPdfService {
         text: [
           { text: `${this.t('diapersSection')}\n`, bold: true, fontSize: 11 },
           `${this.t('total')}: ${summary.diapers.total}\n`,
-          `${this.t('pee')}: ${summary.diapers.byKind.pee}\n`,
-          `${this.t('poo')}: ${summary.diapers.byKind.poo}\n`,
+          `${this.t('wet')}: ${summary.diapers.byKind.wet}\n`,
+          `${this.t('poop')}: ${summary.diapers.byKind.poop}\n`,
           `${this.t('mixed')}: ${summary.diapers.byKind.mixed}`,
         ],
         style: 'summaryCard',
@@ -283,7 +335,8 @@ export class ReportPdfService {
         margin: [5, 5, 5, 5] as [number, number, number, number],
       });
     }
-   if (options.includeSections.measurements) {
+
+    if (options.includeSections.measurements) {
       const latestLines = summary.measurements.latestByType.map(
         (item) =>
           `${this.formatMeasurementType(item.type)}: ${item.value} ${item.unit} (${formatDate(new Date(item.date))})`
@@ -304,18 +357,91 @@ export class ReportPdfService {
       });
     }
 
-    // Create a grid layout for summary cards
-    const columns: any[] = [];
-    for (let i = 0; i < summaryCards.length; i += 2) {
-      const col: any[] = [summaryCards[i]];
-      if (summaryCards[i + 1]) {
-        col.push(summaryCards[i + 1]);
-      }
-      columns.push({ width: '*', stack: col });
+    if (options.includeSections.temperature) {
+      summaryCards.push({
+        text: [
+          { text: `${this.t('temperatureHistory')}\n`, bold: true, fontSize: 11 },
+          `${this.t('total')}: ${summary.temperature.total}\n`,
+          `${this.t('avg')}: ${summary.temperature.avgCelsius.toFixed(1)}°C\n`,
+          `${this.t('max')}: ${summary.temperature.maxCelsius.toFixed(1)}°C`,
+        ],
+        style: 'summaryCard',
+        fillColor: '#ffe4e6',
+        margin: [5, 5, 5, 5] as [number, number, number, number],
+      });
     }
 
+    if (options.includeSections.diversification) {
+      summaryCards.push({
+        text: [
+          { text: `${this.t('diversificationHistory')}\n`, bold: true, fontSize: 11 },
+          `${this.t('total')}: ${summary.diversification.total}\n`,
+          `${this.t('liked')}: ${summary.diversification.liked}\n`,
+          `${this.t('rejected')}: ${summary.diversification.rejected}`,
+        ],
+        style: 'summaryCard',
+        fillColor: '#ecfdf3',
+        margin: [5, 5, 5, 5] as [number, number, number, number],
+      });
+    }
+
+    if (options.includeSections.development) {
+      summaryCards.push({
+        text: [
+          { text: `${this.t('developmentHistory')}\n`, bold: true, fontSize: 11 },
+          `${this.t('completed')}: ${summary.development.completed}\n`,
+          `${this.t('total')}: ${summary.development.total}`,
+        ],
+        style: 'summaryCard',
+        fillColor: '#e0f2fe',
+        margin: [5, 5, 5, 5] as [number, number, number, number],
+      });
+    }
+
+    if (options.includeSections.teething) {
+      summaryCards.push({
+        text: [
+          { text: `${this.t('teethingHistory')}\n`, bold: true, fontSize: 11 },
+          `${this.t('emerged')}: ${summary.teething.emerged}\n`,
+          `${this.t('total')}: ${summary.teething.total}`,
+        ],
+        style: 'summaryCard',
+        fillColor: '#fef3c7',
+        margin: [5, 5, 5, 5] as [number, number, number, number],
+      });
+    }
+
+    if (options.includeSections.stocks) {
+      summaryCards.push({
+        text: [
+          { text: `${this.t('stocksSection')}\n`, bold: true, fontSize: 11 },
+          `${this.t('stocksDiapers')}: ${summary.stocks.diapers}\n`,
+          `${this.t('stocksFormula')}: ${summary.stocks.formulas}\n`,
+          `${this.t('stocksMedicines')}: ${summary.stocks.medicines}`,
+        ],
+        style: 'summaryCard',
+        fillColor: '#ecfccb',
+        margin: [5, 5, 5, 5] as [number, number, number, number],
+      });
+    }
+
+    // Create a two-column layout for summary cards
+    const leftColumn: any[] = [];
+    const rightColumn: any[] = [];
+
+    summaryCards.forEach((card, index) => {
+      if (index % 2 === 0) {
+        leftColumn.push(card);
+      } else {
+        rightColumn.push(card);
+      }
+    });
+
     content.push({
-      columns,
+      columns: [
+        { width: '*', stack: leftColumn },
+        { width: '*', stack: rightColumn },
+      ],
       columnGap: 10,
       margin: [0, 0, 0, 10] as [number, number, number, number],
     });
@@ -416,6 +542,310 @@ export class ReportPdfService {
     return content;
   }
 
+  private buildTemperatureSection(entries: TemperatureEntry[]): any[] {
+    const content: any[] = [{ text: this.t('temperatureHistory'), style: 'sectionTitle' }];
+
+    if (entries.length === 0) {
+      content.push({ text: this.t('noTemperatureEntries'), italics: true, margin: [0, 5, 0, 10] as [number, number, number, number] });
+      return content;
+    }
+
+    const tableBody: any[][] = [
+      [
+        { text: this.t('dateTime'), style: 'tableHeader' },
+        { text: `${this.t('temperatureValue')} (°C)`, style: 'tableHeader' },
+        { text: this.t('notes'), style: 'tableHeader' },
+      ],
+    ];
+
+    const sorted = [...entries].sort(
+      (a, b) => new Date(b.datetime).getTime() - new Date(a.datetime).getTime()
+    );
+
+    sorted.forEach((entry) => {
+      tableBody.push([
+        formatDateTime(new Date(entry.datetime)),
+        entry.valueC.toFixed(1),
+        entry.notes || '',
+      ]);
+    });
+
+    const table: any = {
+      table: {
+        headerRows: 1,
+        widths: ['30%', '20%', '50%'],
+        body: tableBody,
+      },
+      layout: {
+        fillColor: (rowIndex: number) => (rowIndex === 0 ? '#ef4444' : rowIndex % 2 === 0 ? '#f3f4f6' : null),
+      },
+      margin: [0, 5, 0, 15] as [number, number, number, number],
+    };
+
+    content.push(table);
+    return content;
+  }
+
+  private buildDiversificationSection(entries: DiversificareEntry[]): any[] {
+    const content: any[] = [{ text: this.t('diversificationHistory'), style: 'sectionTitle' }];
+
+    if (entries.length === 0) {
+      content.push({ text: this.t('noDiversificationEntries'), italics: true, margin: [0, 5, 0, 10] as [number, number, number, number] });
+      return content;
+    }
+
+    const tableBody: any[][] = [
+      [
+        { text: this.t('food'), style: 'tableHeader' },
+        { text: this.t('category'), style: 'tableHeader' },
+        { text: this.t('stage'), style: 'tableHeader' },
+        { text: this.t('introducedAt'), style: 'tableHeader' },
+        { text: this.t('status'), style: 'tableHeader' },
+      ],
+    ];
+
+    const stageLabel = (stage: string) => {
+      const found = FOOD_STAGES.find(s => s.value === stage);
+      return found ? this.translate.instant(found.labelKey) : stage;
+    };
+
+    const statusLabel = (item: DiversificareEntry) => {
+      if (item.liked) return this.t('liked');
+      if (item.rejected) return this.t('rejected');
+      return this.t('neutral');
+    };
+
+    const sorted = [...entries].sort(
+      (a, b) => new Date(b.introducedAt).getTime() - new Date(a.introducedAt).getTime()
+    );
+
+    sorted.forEach((entry) => {
+      tableBody.push([
+        entry.name,
+        this.translate.instant(entry.categoryKey),
+        stageLabel(entry.stage),
+        formatDate(new Date(entry.introducedAt)),
+        statusLabel(entry),
+      ]);
+    });
+
+    const table: any = {
+      table: {
+        headerRows: 1,
+        widths: ['25%', '25%', '20%', '15%', '15%'],
+        body: tableBody,
+      },
+      layout: {
+        fillColor: (rowIndex: number) => (rowIndex === 0 ? '#10b981' : rowIndex % 2 === 0 ? '#f3f4f6' : null),
+      },
+      margin: [0, 5, 0, 15] as [number, number, number, number],
+    };
+
+    content.push(table);
+    return content;
+  }
+
+  private buildDevelopmentSection(entries: DevelopmentEntry[]): any[] {
+    const content: any[] = [{ text: this.t('developmentHistory'), style: 'sectionTitle' }];
+
+    const completed = entries.filter(e => !!e.completedAt);
+    if (completed.length === 0) {
+      content.push({ text: this.t('noDevelopmentEntries'), italics: true, margin: [0, 5, 0, 10] as [number, number, number, number] });
+      return content;
+    }
+
+    const tableBody: any[][] = [
+      [
+        { text: this.t('date'), style: 'tableHeader' },
+        { text: this.t('category'), style: 'tableHeader' },
+        { text: this.t('milestone'), style: 'tableHeader' },
+        { text: this.t('notes'), style: 'tableHeader' },
+      ],
+    ];
+
+    const sorted = [...completed].sort(
+      (a, b) => new Date(b.completedAt || 0).getTime() - new Date(a.completedAt || 0).getTime()
+    );
+
+    sorted.forEach((entry) => {
+      const translation = this.developmentTranslations.getMilestoneTranslation(entry.milestoneId);
+      tableBody.push([
+        entry.completedAt ? formatDate(new Date(entry.completedAt)) : '-',
+        this.translate.instant(`development.categories.${entry.category}`),
+        translation.title || entry.milestoneId,
+        entry.notes || '',
+      ]);
+    });
+
+    const table: any = {
+      table: {
+        headerRows: 1,
+        widths: ['20%', '20%', '35%', '25%'],
+        body: tableBody,
+      },
+      layout: {
+        fillColor: (rowIndex: number) => (rowIndex === 0 ? '#8b5cf6' : rowIndex % 2 === 0 ? '#f3f4f6' : null),
+      },
+      margin: [0, 5, 0, 15] as [number, number, number, number],
+    };
+
+    content.push(table);
+    return content;
+  }
+
+  private buildTeethingSection(entries: TeethingEntry[]): any[] {
+    const content: any[] = [{ text: this.t('teethingHistory'), style: 'sectionTitle' }];
+
+    const emerged = entries.filter(e => !!e.emergedAt);
+    if (emerged.length === 0) {
+      content.push({ text: this.t('noTeethingEntries'), italics: true, margin: [0, 5, 0, 10] as [number, number, number, number] });
+      return content;
+    }
+
+    const tableBody: any[][] = [
+      [
+        { text: this.t('date'), style: 'tableHeader' },
+        { text: this.t('tooth'), style: 'tableHeader' },
+        { text: this.t('notes'), style: 'tableHeader' },
+      ],
+    ];
+
+    const sorted = [...emerged].sort(
+      (a, b) => new Date(b.emergedAt || 0).getTime() - new Date(a.emergedAt || 0).getTime()
+    );
+
+    sorted.forEach((entry) => {
+      const tooth = PRIMARY_TEETH.find(t => t.id === entry.toothId);
+      const toothName = tooth?.nameKey ? this.translate.instant(tooth.nameKey) : entry.toothId;
+      tableBody.push([
+        entry.emergedAt ? formatDate(new Date(entry.emergedAt)) : '-',
+        toothName,
+        entry.notes || '',
+      ]);
+    });
+
+    const table: any = {
+      table: {
+        headerRows: 1,
+        widths: ['20%', '40%', '40%'],
+        body: tableBody,
+      },
+      layout: {
+        fillColor: (rowIndex: number) => (rowIndex === 0 ? '#0ea5e9' : rowIndex % 2 === 0 ? '#f3f4f6' : null),
+      },
+      margin: [0, 5, 0, 15] as [number, number, number, number],
+    };
+
+    content.push(table);
+    return content;
+  }
+
+  private buildStocksSection(diapers: DiaperStockEntry[], formulas: FormulaStockEntry[], medicines: MedicineStockEntry[]): any[] {
+    const content: any[] = [{ text: this.t('stocksSection'), style: 'sectionTitle' }];
+
+    // Diapers
+    content.push({ text: this.t('stocksDiapers'), style: 'subheader', margin: [0, 5, 0, 5] as [number, number, number, number] });
+    if (diapers.length === 0) {
+      content.push({ text: this.t('noStockEntries'), italics: true, margin: [0, 5, 0, 10] as [number, number, number, number] });
+    } else {
+      const tableBody: any[][] = [
+        [
+          { text: this.t('brand'), style: 'tableHeader' },
+          { text: this.t('size'), style: 'tableHeader' },
+          { text: this.t('stock'), style: 'tableHeader' },
+          { text: this.t('avgPerDay'), style: 'tableHeader' },
+        ],
+      ];
+
+      diapers.forEach((d) => {
+        tableBody.push([
+          this.translate.instant(d.brandLabel),
+          this.translate.instant(d.sizeLabel),
+          d.stockCount.toString(),
+          d.avgDailyUsage ? d.avgDailyUsage.toString() : '0',
+        ]);
+      });
+
+      content.push({
+        table: {
+          headerRows: 1,
+          widths: ['30%', '20%', '20%', '30%'],
+          body: tableBody,
+        },
+        layout: { fillColor: (rowIndex: number) => (rowIndex === 0 ? '#10b981' : rowIndex % 2 === 0 ? '#f3f4f6' : null) },
+        margin: [0, 5, 0, 10] as [number, number, number, number],
+      });
+    }
+
+    // Formula
+    content.push({ text: this.t('stocksFormula'), style: 'subheader', margin: [0, 5, 0, 5] as [number, number, number, number] });
+    if (formulas.length === 0) {
+      content.push({ text: this.t('noStockEntries'), italics: true, margin: [0, 5, 0, 10] as [number, number, number, number] });
+    } else {
+      const tableBody: any[][] = [
+        [
+          { text: this.t('formulaBatch'), style: 'tableHeader' },
+          { text: this.t('remainingPortions'), style: 'tableHeader' },
+          { text: this.t('avgPerDay'), style: 'tableHeader' },
+        ],
+      ];
+
+      formulas.forEach((f) => {
+        tableBody.push([
+          f.label,
+          f.remainingPortions.toString(),
+          f.avgDailyUsage ? f.avgDailyUsage.toString() : '0',
+        ]);
+      });
+
+      content.push({
+        table: {
+          headerRows: 1,
+          widths: ['50%', '25%', '25%'],
+          body: tableBody,
+        },
+        layout: { fillColor: (rowIndex: number) => (rowIndex === 0 ? '#f59e0b' : rowIndex % 2 === 0 ? '#f3f4f6' : null) },
+        margin: [0, 5, 0, 10] as [number, number, number, number],
+      });
+    }
+
+    // Medicines
+    content.push({ text: this.t('stocksMedicines'), style: 'subheader', margin: [0, 5, 0, 5] as [number, number, number, number] });
+    if (medicines.length === 0) {
+      content.push({ text: this.t('noStockEntries'), italics: true, margin: [0, 5, 0, 10] as [number, number, number, number] });
+    } else {
+      const tableBody: any[][] = [
+        [
+          { text: this.t('name'), style: 'tableHeader' },
+          { text: this.t('quantity'), style: 'tableHeader' },
+          { text: this.t('unit'), style: 'tableHeader' },
+          { text: this.t('status'), style: 'tableHeader' },
+        ],
+      ];
+
+      medicines.forEach((m) => {
+        tableBody.push([
+          m.name,
+          m.quantity.toString(),
+          m.unit,
+          m.status,
+        ]);
+      });
+
+      content.push({
+        table: {
+          headerRows: 1,
+          widths: ['40%', '20%', '15%', '25%'],
+          body: tableBody,
+        },
+        layout: { fillColor: (rowIndex: number) => (rowIndex === 0 ? '#ef4444' : rowIndex % 2 === 0 ? '#f3f4f6' : null) },
+        margin: [0, 5, 0, 15] as [number, number, number, number],
+      });
+    }
+
+    return content;
+  }
+
   /**
    * Build a chart for a single measurement type using Chart.js
    */
@@ -500,6 +930,7 @@ export class ReportPdfService {
       },
       options: {
         responsive: false,
+        animation: false,
         plugins: {
           legend: {
             display: true,
@@ -564,8 +995,23 @@ export class ReportPdfService {
     // Add chart if requested
     if (options.feedingFilters.includeChart && entries.length > 0) {
       const chartData = computeFeedingSeriesByDay(entries, options.dateFrom, options.dateTo);
-      const chart = await this.buildFeedingChartJS(chartData);
-      content.push(chart);
+      const summaryTable = this.buildFeedingDailySummaryTable(chartData);
+      content.push(summaryTable);
+      if (options.feedingFilters.chartMode === 'stacked') {
+        const chart = await this.buildFeedingChartJS(chartData);
+        content.push(chart);
+      } else {
+        for (const type of options.feedingFilters.types) {
+          const chart = await this.buildFeedingSingleChartJS(chartData, type);
+          if (chart) content.push(chart);
+        }
+      }
+      const volumeChart = await this.buildFeedingVolumeChartJS(chartData);
+      if (volumeChart) content.push(volumeChart);
+    } else if (entries.length > 0) {
+      const chartData = computeFeedingSeriesByDay(entries, options.dateFrom, options.dateTo);
+      const summaryTable = this.buildFeedingDailySummaryTable(chartData);
+      content.push(summaryTable);
     }
 
     // Filter by selected types
@@ -620,11 +1066,73 @@ export class ReportPdfService {
     return content;
   }
 
+  private buildFeedingDailySummaryTable(data: FeedingDailyData[]): any {
+    const tableBody: any[][] = [
+      [
+        { text: this.t('date'), style: 'tableHeader' },
+        { text: this.t('entries'), style: 'tableHeader' },
+        { text: `${this.t('amount')} (ml)`, style: 'tableHeader' },
+      ],
+    ];
+
+    data.forEach((day) => {
+      tableBody.push([
+        formatDate(new Date(day.date)),
+        day.totalEntries.toString(),
+        day.totalMl ? Math.round(day.totalMl).toString() : '0',
+      ]);
+    });
+
+    return {
+      table: {
+        headerRows: 1,
+        widths: ['35%', '20%', '45%'],
+        body: tableBody,
+      },
+      layout: {
+        fillColor: (rowIndex: number) => (rowIndex === 0 ? '#3b82f6' : rowIndex % 2 === 0 ? '#f3f4f6' : null),
+      },
+      margin: [0, 5, 0, 10] as [number, number, number, number],
+    };
+  }
+
+  private buildSleepDailySummaryTable(data: SleepDailyData[]): any {
+    const tableBody: any[][] = [
+      [
+        { text: this.t('date'), style: 'tableHeader' },
+        { text: this.t('sleepHours'), style: 'tableHeader' },
+      ],
+    ];
+
+    data.forEach((day) => {
+      tableBody.push([
+        formatDate(new Date(day.date)),
+        day.totalHours ? day.totalHours.toFixed(1) : '0',
+      ]);
+    });
+
+    return {
+      table: {
+        headerRows: 1,
+        widths: ['50%', '50%'],
+        body: tableBody,
+      },
+      layout: {
+        fillColor: (rowIndex: number) => (rowIndex === 0 ? '#3b82f6' : rowIndex % 2 === 0 ? '#f3f4f6' : null),
+      },
+      margin: [0, 5, 0, 10] as [number, number, number, number],
+    };
+  }
+
   /**
    * Build feeding chart using Chart.js (stacked bar chart)
    */
   private async buildFeedingChartJS(data: FeedingDailyData[]): Promise<any> {
     const labels = data.map((d) => formatDate(new Date(d.date)));
+    const maxEntries = Math.max(
+      1,
+      ...data.map((d) => d.natural + d.bottle_breastmilk + d.formula)
+    );
 
     const chartConfig: ChartConfiguration = {
       type: 'bar',
@@ -656,6 +1164,7 @@ export class ReportPdfService {
       },
       options: {
         responsive: false,
+        animation: false,
         plugins: {
           legend: {
             display: true,
@@ -680,6 +1189,12 @@ export class ReportPdfService {
               display: true,
               text: this.t('entries'),
             },
+            ticks: {
+              stepSize: 1,
+              precision: 0,
+            },
+            min: 0,
+            max: maxEntries,
             beginAtZero: true,
           },
         },
@@ -700,6 +1215,157 @@ export class ReportPdfService {
       image: imageData,
       width: 500,
       margin: [0, 10, 0, 10] as [number, number, number, number],
+    };
+  }
+
+  private async buildFeedingSingleChartJS(
+    data: FeedingDailyData[],
+    type: FeedingType
+  ): Promise<any | null> {
+    const labels = data.map((d) => formatDate(new Date(d.date)));
+    const values = data.map((d) => d[type]);
+    const hasData = values.some((value) => value > 0);
+    if (!hasData) return null;
+
+    const maxEntries = Math.max(1, ...values);
+    const colors: Record<FeedingType, { background: string; border: string }> = {
+      natural: { background: '#10b981', border: '#059669' },
+      bottle_breastmilk: { background: '#3b82f6', border: '#2563eb' },
+      formula: { background: '#f59e0b', border: '#d97706' },
+    };
+
+    const chartConfig: ChartConfiguration = {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: this.formatFeedingType(type),
+            data: values,
+            backgroundColor: colors[type].background,
+            borderColor: colors[type].border,
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        responsive: false,
+        animation: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'bottom',
+          },
+          title: {
+            display: true,
+            text: `${this.t('dailyFeedingChart')} - ${this.formatFeedingType(type)}`,
+          },
+        },
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: this.t('date'),
+            },
+          },
+          y: {
+            title: {
+              display: true,
+              text: this.t('entries'),
+            },
+            ticks: {
+              stepSize: 1,
+              precision: 0,
+            },
+            min: 0,
+            max: maxEntries,
+            beginAtZero: true,
+          },
+        },
+      },
+    };
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 500;
+    canvas.height = 300;
+    const chart = new Chart(canvas, chartConfig);
+
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    const imageData = canvas.toDataURL('image/png');
+    chart.destroy();
+
+    return {
+      image: imageData,
+      width: 500,
+      margin: [0, 10, 0, 10] as [number, number, number, number],
+    };
+  }
+
+  private async buildFeedingVolumeChartJS(data: FeedingDailyData[]): Promise<any | null> {
+    const hasVolume = data.some((d) => (d.totalMl || 0) > 0);
+    if (!hasVolume) return null;
+
+    const labels = data.map((d) => formatDate(new Date(d.date)));
+    const chartConfig: ChartConfiguration = {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: `${this.t('amount')} (ml)`,
+            data: data.map((d) => Math.round(d.totalMl || 0)),
+            backgroundColor: '#60a5fa',
+            borderColor: '#3b82f6',
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        responsive: false,
+        animation: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'bottom',
+          },
+          title: {
+            display: true,
+            text: this.t('dailyFeedingVolumeChart'),
+          },
+        },
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: this.t('date'),
+            },
+          },
+          y: {
+            title: {
+              display: true,
+              text: this.t('amount'),
+            },
+            beginAtZero: true,
+          },
+        },
+      },
+    };
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 500;
+    canvas.height = 260;
+    const chart = new Chart(canvas, chartConfig);
+
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    const imageData = canvas.toDataURL('image/png');
+    chart.destroy();
+
+    return {
+      image: imageData,
+      width: 500,
+      margin: [0, 5, 0, 10] as [number, number, number, number],
     };
   }
 
@@ -781,9 +1447,13 @@ export class ReportPdfService {
         day: 'numeric'
       });
     });
+    const maxEntries = Math.max(
+      1,
+      ...data.map((d) => d.wet + d.poop + d.mixed)
+    );
 
-    const peeData = data.map(d => d.pee);
-    const pooData = data.map(d => d.poo);
+    const wetData = data.map(d => d.wet);
+    const poopData = data.map(d => d.poop);
     const mixedData = data.map(d => d.mixed);
 
     const chartConfig: ChartConfiguration = {
@@ -792,26 +1462,26 @@ export class ReportPdfService {
         labels,
         datasets: [
           {
-            label: this.t('pee'),
-            data: peeData,
-            backgroundColor: '#fbbf24',
-            borderColor: '#f59e0b',
+            label: this.t('wet'),
+            data: wetData,
+            backgroundColor: 'rgba(59, 130, 246, 0.6)',
+            borderColor: 'rgb(59, 130, 246)',
             borderWidth: 1,
             stack: 'stack0'
           },
           {
-            label: this.t('poo'),
-            data: pooData,
-            backgroundColor: '#92400e',
-            borderColor: '#78350f',
+            label: this.t('poop'),
+            data: poopData,
+            backgroundColor: 'rgba(245, 158, 11, 0.6)',
+            borderColor: 'rgb(245, 158, 11)',
             borderWidth: 1,
             stack: 'stack0'
           },
           {
             label: this.t('mixed'),
             data: mixedData,
-            backgroundColor: '#f97316',
-            borderColor: '#ea580c',
+            backgroundColor: 'rgba(107, 114, 128, 0.6)',
+            borderColor: 'rgb(107, 114, 128)',
             borderWidth: 1,
             stack: 'stack0'
           }
@@ -819,6 +1489,7 @@ export class ReportPdfService {
       },
       options: {
         responsive: false,
+        animation: false,
         plugins: {
           legend: {
             position: 'top',
@@ -847,8 +1518,109 @@ export class ReportPdfService {
             beginAtZero: true,
             ticks: {
               font: { size: 9 },
-              stepSize: 1
+              stepSize: 1,
+              precision: 0
             },
+            min: 0,
+            max: maxEntries,
+            title: {
+              display: true,
+              text: this.t('count'),
+              font: { size: 10 }
+            }
+          }
+        }
+      }
+    };
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 500;
+    canvas.height = 300;
+    const chart = new Chart(canvas, chartConfig);
+
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    const imageData = canvas.toDataURL('image/png');
+    chart.destroy();
+
+    return {
+      image: imageData,
+      width: 500,
+      margin: [0, 10, 0, 10] as [number, number, number, number],
+    };
+  }
+
+  private async buildDiaperSingleChartJS(
+    data: DiaperDailyData[],
+    kind: 'wet' | 'poop' | 'mixed'
+  ): Promise<any | null> {
+    const labels = data.map(d => {
+      const date = new Date(d.date);
+      return date.toLocaleDateString(this.translate.currentLang === 'ro' ? 'ro-RO' : 'it-IT', {
+        month: 'short',
+        day: 'numeric'
+      });
+    });
+
+    const values = data.map(d => d[kind]);
+    const hasData = values.some((value) => value > 0);
+    if (!hasData) return null;
+
+    const maxEntries = Math.max(1, ...values);
+    const colors: Record<'wet' | 'poop' | 'mixed', { background: string; border: string }> = {
+      wet: { background: 'rgba(59, 130, 246, 0.6)', border: 'rgb(59, 130, 246)' },
+      poop: { background: 'rgba(245, 158, 11, 0.6)', border: 'rgb(245, 158, 11)' },
+      mixed: { background: 'rgba(107, 114, 128, 0.6)', border: 'rgb(107, 114, 128)' },
+    };
+
+    const chartConfig: ChartConfiguration = {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: this.formatDiaperKind(kind),
+            data: values,
+            backgroundColor: colors[kind].background,
+            borderColor: colors[kind].border,
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        responsive: false,
+        animation: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              font: { size: 10 }
+            }
+          },
+          title: {
+            display: true,
+            text: `${this.t('diaperChangesChart')} - ${this.formatDiaperKind(kind)}`,
+            font: { size: 14, weight: 'bold' }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { font: { size: 9 } },
+            title: {
+              display: true,
+              text: this.t('date'),
+              font: { size: 10 }
+            }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: {
+              font: { size: 9 },
+              stepSize: 1,
+              precision: 0
+            },
+            min: 0,
+            max: maxEntries,
             title: {
               display: true,
               text: this.t('count'),
@@ -1001,10 +1773,18 @@ export class ReportPdfService {
     const content: any[] = [{ text: this.t('diaperChanges'), style: 'sectionTitle' }];
 
     // Add chart if entries exist
-    if (entries.length > 0) {
+    if (options.diaperFilters.includeChart && entries.length > 0) {
       const chartData = computeDiaperSeriesByDay(entries, options.dateFrom, options.dateTo);
-      const chart = await this.buildDiaperChartJS(chartData);
-      content.push(chart);
+      if (options.diaperFilters.chartMode === 'stacked') {
+        const chart = await this.buildDiaperChartJS(chartData);
+        content.push(chart);
+      } else {
+        const kinds: Array<'wet' | 'poop' | 'mixed'> = ['wet', 'poop', 'mixed'];
+        for (const kind of kinds) {
+          const chart = await this.buildDiaperSingleChartJS(chartData, kind);
+          if (chart) content.push(chart);
+        }
+      }
     }
 
     if (entries.length === 0) {
@@ -1054,11 +1834,14 @@ export class ReportPdfService {
   private async buildSleepSection(entries: SleepEntry[], options: ReportOptions): Promise<any[]> {
     const content: any[] = [{ text: this.t('sleepHistory'), style: 'sectionTitle' }];
 
-    // Add chart if requested
-    if (options.sleepFilters.includeChart && entries.length > 0) {
+    if (entries.length > 0) {
       const chartData = computeSleepSeriesByDay(entries, options.dateFrom, options.dateTo);
-      const chart = await this.buildSleepChartJS(chartData);
-      content.push(chart);
+      const summaryTable = this.buildSleepDailySummaryTable(chartData);
+      content.push(summaryTable);
+      if (options.sleepFilters.includeChart) {
+        const chart = await this.buildSleepChartJS(chartData);
+        content.push(chart);
+      }
     }
 
     if (entries.length === 0) {
@@ -1332,8 +2115,8 @@ export class ReportPdfService {
    */
   private formatDiaperKind(kind: string): string {
     const labels: Record<string, string> = {
-      pee: this.t('pee'),
-      poo: this.t('poo'),
+      wet: this.t('wet'),
+      poop: this.t('poop'),
       mixed: this.t('mixed'),
     };
     return labels[kind] || kind;
