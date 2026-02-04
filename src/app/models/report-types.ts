@@ -5,6 +5,7 @@ import { Measurement } from './measurement.model';
 import { DevelopmentCategory } from './development.model';
 export type FeedingType = 'natural' | 'bottle_breastmilk' | 'formula';
 export type ChartMode = 'stacked' | 'separate';
+export type SleepQuality = 'excellent' | 'good' | 'fair' | 'poor' | 'very-poor';
 
 export interface FeedingEntry {
   id: string;
@@ -29,6 +30,7 @@ export interface SleepEntry {
   start: string; // ISO 8601 datetime
   end: string; // ISO 8601 datetime
   notes?: string;
+  quality?: SleepQuality;
 }
 
 export interface TreatmentEntry {
@@ -149,6 +151,7 @@ export interface ReportOptions {
   };
   sleepFilters: {
     includeChart: boolean;
+    qualities: SleepQuality[];
   };
 }
 

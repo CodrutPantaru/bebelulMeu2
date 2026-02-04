@@ -138,16 +138,6 @@
           />
           <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.teethingHistory' | translate }}</span>
         </label>
-
-        <label class="flex items-center cursor-pointer">
-          <input
-            type="checkbox"
-            [checked]="includeStocks()"
-            (change)="includeStocks.set($any($event.target).checked)"
-            class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-          />
-          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-3">{{ 'reports.stocksSection' | translate }}</span>
-        </label>
       </div>
     </div>
 
@@ -280,18 +270,64 @@
     @if (includeSleep()) {
       <div [ngClass]="isDarkMode ? 'filter-card-purple-dark' : 'filter-card-purple-light'" class="rounded-lg shadow-md p-6 mb-6 border">
         <h3 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-gray-800'" class="text-lg font-semibold mb-4">{{ 'reports.sleepOptions' | translate }}</h3>
-        
-        <label class="flex items-center cursor-pointer">
-          <input
-            type="checkbox"
-            [checked]="sleepIncludeChart()"
-            (change)="sleepIncludeChart.set($any($event.target).checked)"
-            class="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
-          />
-          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">{{ 'reports.includeChart' | translate }}</span>
-        </label>
+        <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="text-sm">
+          {{ 'reports.sleepChartAuto' | translate }}
+        </p>
+        <div class="mt-4">
+          <p [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="text-sm font-medium mb-2">
+            {{ 'sleeping.sleepQuality' | translate }}
+          </p>
+          <div class="space-y-2">
+            <label class="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                [checked]="sleepQualityExcellent()"
+                (change)="sleepQualityExcellent.set($any($event.target).checked)"
+                class="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
+              />
+              <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">⭐⭐⭐⭐⭐ {{ 'sleeping.qualityExcellent' | translate }}</span>
+            </label>
+            <label class="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                [checked]="sleepQualityGood()"
+                (change)="sleepQualityGood.set($any($event.target).checked)"
+                class="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
+              />
+              <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">⭐⭐⭐⭐ {{ 'sleeping.qualityGood' | translate }}</span>
+            </label>
+            <label class="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                [checked]="sleepQualityFair()"
+                (change)="sleepQualityFair.set($any($event.target).checked)"
+                class="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
+              />
+              <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">⭐⭐⭐ {{ 'sleeping.qualityFair' | translate }}</span>
+            </label>
+            <label class="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                [checked]="sleepQualityPoor()"
+                (change)="sleepQualityPoor.set($any($event.target).checked)"
+                class="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
+              />
+              <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">⭐⭐ {{ 'sleeping.qualityPoor' | translate }}</span>
+            </label>
+            <label class="flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                [checked]="sleepQualityVeryPoor()"
+                (change)="sleepQualityVeryPoor.set($any($event.target).checked)"
+                class="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"
+              />
+              <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-gray-700'" class="ml-2">⭐ {{ 'sleeping.qualityVeryPoor' | translate }}</span>
+            </label>
+          </div>
+        </div>
       </div>
     }
+
 
     <!-- Summary Preview -->
     @if (hasSelectedSections()) {
@@ -432,6 +468,8 @@
             {{ 'reports.validationSelectSections' | translate }}
           } @else if (includeFeeding() && !hasSelectedFeedingTypes()) {
             {{ 'reports.validationSelectFeedingTypes' | translate }}
+          } @else if (includeSleep() && !hasSelectedSleepQualities()) {
+            {{ 'reports.validationSelectSleepQualities' | translate }}
           }
         </p>
       </div>

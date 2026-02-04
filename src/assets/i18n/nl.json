@@ -373,7 +373,7 @@
       "total": "Totaal",
       "wet": "💧 Nat",
       "poop": "💩 Ontlasting",
-      "dry": "✨ Schoon",
+      "dry": "🥣 Gemengd",
       "averagePerDay": "Gemiddelde/Dag"
     },
     "chart": {
@@ -391,7 +391,7 @@
     "changeTypes": {
       "wet": "Nat",
       "poop": "Ontlasting",
-      "dry": "Schoon"
+      "dry": "Gemengd"
     },
     "stock": {
       "consumed": "📦 Verbruikt uit voorraad",
@@ -1398,7 +1398,8 @@
       "variant": "Var",
       "grams": "g",
       "notesPlaceholder": "slaap, eetlust etc.",
-      "futureWarning": "Let op! Je hebt een datum in de toekomst geselecteerd. Dit kan invloed hebben op statistieken."
+      "futureWarning": "Let op! Je hebt een datum in de toekomst geselecteerd. Dit kan invloed hebben op statistieken.",
+      "noLot": "No batch (outside stock)"
     },
     "types": {
       "breastmilk": "Borst",
@@ -2213,7 +2214,7 @@
     "diaperType": "Status luier",
     "wet": "Plas",
     "poop": "Poep",
-    "dry": "Schoon",
+    "dry": "Gemengd",
     "notesLabel": "Observaties",
     "normalPlaceholder": "Bijv: Normaal",
     "diaperBatchLabel": "📦 Luierpakket",
@@ -2835,7 +2836,20 @@
     "chartDisplay": "Chart display",
     "chartStacked": "Stacked (all together)",
     "chartSeparate": "Separate charts",
-    "diaperOptions": "Diaper chart options"
+    "diaperOptions": "Diaper chart options",
+    "sleepChartAuto": "The sleep chart is included automatically when sleep history is selected.",
+    "validationSelectSleepQualities": "Select at least one sleep quality.",
+    "timeRange": "Time range",
+    "sleepQuality": "Sleep quality",
+    "hours": "Hours",
+    "time": "Time",
+    "feedingType": "Feeding type",
+    "totalBreast": "Total breast",
+    "totalMixed": "Total mixed",
+    "totalFormula": "Total formula",
+    "totalDay": "Total day",
+    "pageOf": "Page {{current}} of {{total}}",
+    "missingSectionsNotice": "Sections {{sections}} have no recorded data for the report period ({{period}})."
   },
   "welcomeHero": {
     "defaultTitle": "Hoi! Welkom bij MioBebe.",

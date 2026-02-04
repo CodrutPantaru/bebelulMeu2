@@ -107,7 +107,7 @@
               <label [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="text-xs font-black uppercase tracking-widest block mb-2 mt-4">{{ 'feeding.form.selectLot' | translate }}</label>
               <select [ngModel]="form().formulaLotId" (ngModelChange)="updateForm('formulaLotId', $event)"
                       [ngClass]="isDarkMode ? 'bg-slate-700/60 border-slate-600 focus:border-emerald-500 text-slate-100' : 'bg-white border-slate-200 focus:border-emerald-500 text-gray-900'" class="w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold">
-                <option value="" disabled>{{ 'feeding.form.selectLotPlaceholder' | translate }}</option>
+                <option value="">{{ 'feeding.form.noLot' | translate }}</option>
                 <option *ngFor="let lot of formulaLots()" [value]="lot.id">
                   {{ lot.brand }} • {{ 'feeding.form.variant' | translate }} {{ lot.variant || '—' }} • {{ lot.packageGrams || '—' }} {{ 'feeding.form.grams' | translate }} • {{ getRemainingPortions(lot) }} {{ 'feeding.form.portionsRemaining' | translate }}
                 </option>
@@ -237,3 +237,4 @@
   </app-page-footer>
 
 </div>
+

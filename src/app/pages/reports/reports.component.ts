@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, computed, Renderer2 } from '@angular/core';
+import { Component, OnInit, inject, signal, computed, Renderer2, effect } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -26,6 +26,7 @@ import {
   ReportSummary,
   FeedingType,
   ChartMode,
+  SleepQuality,
 } from '../../models/report-types';
 import { Measurement } from '../../models/measurement.model';
 import { computeSummary, filterByDateRange } from '../../utils/report-utils';
@@ -82,8 +83,12 @@ export class ReportsComponent implements OnInit {
   diaperIncludeChart = signal(true);
   diaperChartMode = signal<ChartMode>('stacked');
 
-  // Sleep filters
-  sleepIncludeChart = signal(true);
+  // Sleep quality filters
+  sleepQualityExcellent = signal(true);
+  sleepQualityGood = signal(true);
+  sleepQualityFair = signal(true);
+  sleepQualityPoor = signal(true);
+  sleepQualityVeryPoor = signal(true);
 
   // Child name
   childName = signal<string>('');
@@ -123,12 +128,15 @@ export class ReportsComponent implements OnInit {
   });
 
   filteredSleepEntries = computed(() => {
-    return filterByDateRange(
+    const byDate = filterByDateRange(
       this.allSleepEntries(),
       (e) => e.start,
       new Date(this.dateFrom()),
       new Date(this.dateTo())
     );
+    const qualities = this.getSelectedSleepQualities();
+    if (qualities.length === 0) return [];
+    return byDate.filter((entry) => !entry.quality || qualities.includes(entry.quality));
   });
 
   filteredTreatmentEntries = computed(() => {
@@ -241,6 +249,7 @@ export class ReportsComponent implements OnInit {
 
   // UI state
   isGenerating = signal(false);
+  private prefsReady = signal(false);
 
   constructor() {
     // Read initial dark mode state from HTML element
@@ -256,10 +265,42 @@ export class ReportsComponent implements OnInit {
       attributes: true,
       attributeFilter: ['class']
     });
+
+    effect(() => {
+      if (!this.prefsReady()) return;
+      this.storage.saveReportPrefs({
+        dateFrom: this.dateFrom(),
+        dateTo: this.dateTo(),
+        includeFeeding: this.includeFeeding(),
+        includeDiapers: this.includeDiapers(),
+        includeSleep: this.includeSleep(),
+        includeTreatments: this.includeTreatments(),
+        includeVaccinations: this.includeVaccinations(),
+        includeMeasurements: this.includeMeasurements(),
+        includeTemperature: this.includeTemperature(),
+        includeDiversification: this.includeDiversification(),
+        includeDevelopment: this.includeDevelopment(),
+        includeTeething: this.includeTeething(),
+        includeStocks: this.includeStocks(),
+        feedingTypeNatural: this.feedingTypeNatural(),
+        feedingTypeBottle: this.feedingTypeBottle(),
+        feedingTypeFormula: this.feedingTypeFormula(),
+        feedingIncludeChart: this.feedingIncludeChart(),
+        feedingChartMode: this.feedingChartMode(),
+        diaperIncludeChart: this.diaperIncludeChart(),
+        diaperChartMode: this.diaperChartMode(),
+        sleepQualityExcellent: this.sleepQualityExcellent(),
+        sleepQualityGood: this.sleepQualityGood(),
+        sleepQualityFair: this.sleepQualityFair(),
+        sleepQualityPoor: this.sleepQualityPoor(),
+        sleepQualityVeryPoor: this.sleepQualityVeryPoor(),
+      });
+    });
   }
 
   ngOnInit() {
     this.loadData();
+    this.loadReportPrefs();
   }
 
   /**
@@ -280,6 +321,57 @@ export class ReportsComponent implements OnInit {
     this.allFormulaStocks.set(this.reportDataService.getFormulaStocks());
     this.allMedicineStocks.set(this.reportDataService.getMedicineStocks());
     this.childName.set(this.reportDataService.getChildName());
+  }
+
+  private loadReportPrefs() {
+    const prefs = this.storage.getReportPrefs();
+    if (!prefs) {
+      this.prefsReady.set(true);
+      return;
+    }
+
+    const applyBool = (value: any, setter: (v: boolean) => void) => {
+      if (typeof value === 'boolean') setter(value);
+    };
+    const applyString = (value: any, setter: (v: string) => void) => {
+      if (typeof value === 'string' && value.length > 0) setter(value);
+    };
+
+    applyString(prefs.dateFrom, (v) => this.dateFrom.set(v));
+    applyString(prefs.dateTo, (v) => this.dateTo.set(v));
+
+    applyBool(prefs.includeFeeding, (v) => this.includeFeeding.set(v));
+    applyBool(prefs.includeDiapers, (v) => this.includeDiapers.set(v));
+    applyBool(prefs.includeSleep, (v) => this.includeSleep.set(v));
+    applyBool(prefs.includeTreatments, (v) => this.includeTreatments.set(v));
+    applyBool(prefs.includeVaccinations, (v) => this.includeVaccinations.set(v));
+    applyBool(prefs.includeMeasurements, (v) => this.includeMeasurements.set(v));
+    applyBool(prefs.includeTemperature, (v) => this.includeTemperature.set(v));
+    applyBool(prefs.includeDiversification, (v) => this.includeDiversification.set(v));
+    applyBool(prefs.includeDevelopment, (v) => this.includeDevelopment.set(v));
+    applyBool(prefs.includeTeething, (v) => this.includeTeething.set(v));
+    applyBool(prefs.includeStocks, (v) => this.includeStocks.set(v));
+
+    applyBool(prefs.feedingTypeNatural, (v) => this.feedingTypeNatural.set(v));
+    applyBool(prefs.feedingTypeBottle, (v) => this.feedingTypeBottle.set(v));
+    applyBool(prefs.feedingTypeFormula, (v) => this.feedingTypeFormula.set(v));
+    applyBool(prefs.feedingIncludeChart, (v) => this.feedingIncludeChart.set(v));
+    if (prefs.feedingChartMode === 'stacked' || prefs.feedingChartMode === 'separate') {
+      this.feedingChartMode.set(prefs.feedingChartMode);
+    }
+
+    applyBool(prefs.diaperIncludeChart, (v) => this.diaperIncludeChart.set(v));
+    if (prefs.diaperChartMode === 'stacked' || prefs.diaperChartMode === 'separate') {
+      this.diaperChartMode.set(prefs.diaperChartMode);
+    }
+
+    applyBool(prefs.sleepQualityExcellent, (v) => this.sleepQualityExcellent.set(v));
+    applyBool(prefs.sleepQualityGood, (v) => this.sleepQualityGood.set(v));
+    applyBool(prefs.sleepQualityFair, (v) => this.sleepQualityFair.set(v));
+    applyBool(prefs.sleepQualityPoor, (v) => this.sleepQualityPoor.set(v));
+    applyBool(prefs.sleepQualityVeryPoor, (v) => this.sleepQualityVeryPoor.set(v));
+
+    this.prefsReady.set(true);
   }
 
   /**
@@ -386,7 +478,8 @@ export class ReportsComponent implements OnInit {
         chartMode: this.diaperChartMode(),
       },
       sleepFilters: {
-        includeChart: this.sleepIncludeChart(),
+        includeChart: true,
+        qualities: this.getSelectedSleepQualities(),
       },
     };
   }
@@ -420,6 +513,19 @@ export class ReportsComponent implements OnInit {
   }
 
   /**
+   * Check if at least one sleep quality is selected
+   */
+  hasSelectedSleepQualities(): boolean {
+    return (
+      this.sleepQualityExcellent() ||
+      this.sleepQualityGood() ||
+      this.sleepQualityFair() ||
+      this.sleepQualityPoor() ||
+      this.sleepQualityVeryPoor()
+    );
+  }
+
+  /**
    * Validate form before PDF generation
    */
   canGeneratePdf(): boolean {
@@ -427,6 +533,7 @@ export class ReportsComponent implements OnInit {
     if (new Date(this.dateFrom()) > new Date(this.dateTo())) return false;
     if (!this.hasSelectedSections()) return false;
     if (this.includeFeeding() && !this.hasSelectedFeedingTypes()) return false;
+    if (this.includeSleep() && !this.hasSelectedSleepQualities()) return false;
     return true;
   }
 
@@ -436,5 +543,15 @@ export class ReportsComponent implements OnInit {
   isDateRangeInvalid(): boolean {
     if (!this.dateFrom() || !this.dateTo()) return false;
     return new Date(this.dateFrom()) > new Date(this.dateTo());
+  }
+
+  private getSelectedSleepQualities(): SleepQuality[] {
+    const qualities: SleepQuality[] = [];
+    if (this.sleepQualityExcellent()) qualities.push('excellent');
+    if (this.sleepQualityGood()) qualities.push('good');
+    if (this.sleepQualityFair()) qualities.push('fair');
+    if (this.sleepQualityPoor()) qualities.push('poor');
+    if (this.sleepQualityVeryPoor()) qualities.push('very-poor');
+    return qualities;
   }
 }

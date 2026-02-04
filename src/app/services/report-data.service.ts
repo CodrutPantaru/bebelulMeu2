@@ -244,6 +244,7 @@ export class ReportDataService {
       start: start.toISOString(),
       end: end.toISOString(),
       notes: entry.notes || '',
+      quality: entry.quality,
     };
   }
 

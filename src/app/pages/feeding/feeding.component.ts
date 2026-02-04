@@ -124,12 +124,9 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     if (this.form().type === 'formula') {
-      const lots = this.formulaLots();
-      const needLot = lots.length > 0;
-      const hasLot = !needLot || !!this.form().formulaLotId;
       const preparedVolume = portions > 0 ? portions * 30 : 0;
       const consumedVolume = isNaN(consumed) || consumed <= 0 ? preparedVolume : consumed;
-      return portions > 0 && hasLot && hasTime && preparedVolume > 0 && consumedVolume > 0 && consumedVolume <= preparedVolume + 1e-6;
+      return portions > 0 && hasTime && preparedVolume > 0 && consumedVolume > 0 && consumedVolume <= preparedVolume + 1e-6;
     }
 
     return false;

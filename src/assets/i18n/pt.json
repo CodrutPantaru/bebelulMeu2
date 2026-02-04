@@ -373,7 +373,7 @@
       "total": "Total",
       "wet": "💧 Xixi",
       "poop": "💩 Cocó",
-      "dry": "✨ Limpa",
+      "dry": "🥣 Misto",
       "averagePerDay": "Média/Dia"
     },
     "chart": {
@@ -391,7 +391,7 @@
     "changeTypes": {
       "wet": "Xixi",
       "poop": "Cocó",
-      "dry": "Limpa"
+      "dry": "Misto"
     },
     "stock": {
       "consumed": "📦 Consumido do estoque",
@@ -1398,7 +1398,8 @@
       "variant": "Var",
       "grams": "g",
       "notesPlaceholder": "sono, apetite etc.",
-      "futureWarning": "Atenção! Selecionou uma data no futuro. Isto pode afetar estatísticas e timers."
+      "futureWarning": "Atenção! Selecionou uma data no futuro. Isto pode afetar estatísticas e timers.",
+      "noLot": "No batch (outside stock)"
     },
     "types": {
       "breastmilk": "Peito",
@@ -2213,7 +2214,7 @@
     "diaperType": "Estado da fralda",
     "wet": "Xixi",
     "poop": "Cocó",
-    "dry": "Limpa",
+    "dry": "Misto",
     "notesLabel": "Observações",
     "normalPlaceholder": "Ex: Normal",
     "diaperBatchLabel": "📦 Pacote de fraldas",
@@ -2835,7 +2836,20 @@
     "chartDisplay": "Chart display",
     "chartStacked": "Stacked (all together)",
     "chartSeparate": "Separate charts",
-    "diaperOptions": "Diaper chart options"
+    "diaperOptions": "Diaper chart options",
+    "sleepChartAuto": "The sleep chart is included automatically when sleep history is selected.",
+    "validationSelectSleepQualities": "Select at least one sleep quality.",
+    "timeRange": "Time range",
+    "sleepQuality": "Sleep quality",
+    "hours": "Hours",
+    "time": "Time",
+    "feedingType": "Feeding type",
+    "totalBreast": "Total breast",
+    "totalMixed": "Total mixed",
+    "totalFormula": "Total formula",
+    "totalDay": "Total day",
+    "pageOf": "Page {{current}} of {{total}}",
+    "missingSectionsNotice": "Sections {{sections}} have no recorded data for the report period ({{period}})."
   },
   "welcomeHero": {
     "defaultTitle": "Olá! Bem-vindo ao MioBebe.",

@@ -373,7 +373,7 @@
       "total": "Totale",
       "wet": "💧 Bagnato",
       "poop": "💩 Feci",
-      "dry": "✨ Pulito",
+      "dry": "🥣 Misto",
       "averagePerDay": "Media/Giorno"
     },
     "chart": {
@@ -391,7 +391,7 @@
     "changeTypes": {
       "wet": "Bagnato",
       "poop": "Feci",
-      "dry": "Pulito"
+      "dry": "Misto"
     },
     "stock": {
       "consumed": "📦 Consumato dalle scorte",
@@ -1398,7 +1398,8 @@
       "variant": "Var",
       "grams": "g",
       "notesPlaceholder": "sonno, appetito ecc.",
-      "futureWarning": "Attenzione! Hai selezionato una data nel futuro. Questo può influire su statistiche e timer."
+      "futureWarning": "Attenzione! Hai selezionato una data nel futuro. Questo può influire su statistiche e timer.",
+      "noLot": "No batch (outside stock)"
     },
     "types": {
       "breastmilk": "Seno",
@@ -2213,7 +2214,7 @@
     "diaperType": "Stato pannolino",
     "wet": "Bagnato",
     "poop": "Pupù",
-    "dry": "Pulito",
+    "dry": "Misto",
     "notesLabel": "Osservazioni",
     "normalPlaceholder": "Es: Normale",
     "diaperBatchLabel": "📦 Pacco pannolini",
@@ -2835,7 +2836,20 @@
     "chartDisplay": "Chart display",
     "chartStacked": "Stacked (all together)",
     "chartSeparate": "Separate charts",
-    "diaperOptions": "Diaper chart options"
+    "diaperOptions": "Diaper chart options",
+    "sleepChartAuto": "The sleep chart is included automatically when sleep history is selected.",
+    "validationSelectSleepQualities": "Select at least one sleep quality.",
+    "timeRange": "Time range",
+    "sleepQuality": "Sleep quality",
+    "hours": "Hours",
+    "time": "Time",
+    "feedingType": "Feeding type",
+    "totalBreast": "Total breast",
+    "totalMixed": "Total mixed",
+    "totalFormula": "Total formula",
+    "totalDay": "Total day",
+    "pageOf": "Page {{current}} of {{total}}",
+    "missingSectionsNotice": "Sections {{sections}} have no recorded data for the report period ({{period}})."
   },
   "welcomeHero": {
     "defaultTitle": "Ciao! Benvenuto su MioBebe.",

@@ -108,7 +108,7 @@
       "capsules": "capsule",
       "sachets": "plicuri",
       "doses": "doze",
-      "drops": "pic?turi"
+      "drops": "picături"
     }
   },
   "errors": {
@@ -373,7 +373,7 @@
       "total": "Total",
       "wet": "💧 Umed",
       "poop": "💩 Scaun",
-      "dry": "✨ Curat",
+      "dry": "🥣 Mixt",
       "averagePerDay": "Medie/Zi"
     },
     "chart": {
@@ -391,7 +391,7 @@
     "changeTypes": {
       "wet": "Umed",
       "poop": "Scaun",
-      "dry": "Curat"
+      "dry": "Mixt"
     },
     "stock": {
       "consumed": "📦 Consumat din stoc",
@@ -886,7 +886,7 @@
     },
     "placeholders": {
       "dose": {
-        "drops": "Ex: 5 pic?turi, 10 pic?turi"
+        "drops": "Ex: 5 picături, 10 picături"
       }
     }
   },
@@ -1254,7 +1254,7 @@
         "capsules": "Ex: 1 capsulă/zi, 2 capsule",
         "sachets": "Ex: 1 plic/zi, 2 plicuri",
         "doses": "Ex: 1 doză/zi, 2 doze",
-        "drops": "Ex: 5 pic?turi/zi, 10 pic?turi"
+        "drops": "Ex: 5 picături/zi, 10 picături"
       },
       "medicineName": "Ex: Nurofen",
       "medicineNotes": "Ex: lot, prescripție",
@@ -1398,7 +1398,8 @@
       "variant": "Var",
       "grams": "g",
       "notesPlaceholder": "somn, apetit etc.",
-      "futureWarning": "Atenție! Ați selectat o dată în viitor. Acest lucru poate afecta statisticile și timerele."
+      "futureWarning": "Atenție! Ați selectat o dată în viitor. Acest lucru poate afecta statisticile și timerele.",
+      "noLot": "Fara lot (in afara stocului)"
     },
     "types": {
       "breastmilk": "Sân",
@@ -1408,7 +1409,7 @@
     "chart": {
       "title": "Grafic",
       "fullscreen": "Ecran complet",
-      "yAxisLabel": "Cantitate (ml)",
+      "yAxisLabel": "Cantitate",
       "consumptionLabel": "Consum zilnic (ml)",
       "periods": {
         "daily": "Zilnic",
@@ -2213,7 +2214,7 @@
     "diaperType": "Stare scutec",
     "wet": "Umed",
     "poop": "Scaun",
-    "dry": "Curat",
+    "dry": "Mixt",
     "notesLabel": "Observații",
     "normalPlaceholder": "Ex: Normal",
     "diaperBatchLabel": "📦 Pachet scutece",
@@ -2762,7 +2763,7 @@
     "noVaccineEntries": "Nicio vaccinare în această perioadă.",
     "dateTime": "Data și ora",
     "type": "Tip",
-    "amount": "Cantitate (ml)",
+    "amount": "Cantitate",
     "durationMin": "Durată (min)",
     "kind": "Tip",
     "notes": "Note",
@@ -2794,8 +2795,8 @@
     "feedingSessions": "Sesiuni hrănire",
     "totalFeeding": "Total hrănire",
     "avgFeeding": "Medie hrănire",
-    "pdfError": "Eroare la generarea PDF. Verific? consola pentru detalii.",
-    "dailyFeedingVolumeChart": "Cantitate total? zilnic? (ml)",
+    "pdfError": "Eroare la generarea PDF. Verifică consola pentru detalii.",
+    "dailyFeedingVolumeChart": "Cantitate totală zilnică (ml)",
     "wet": "Udat",
     "poop": "Scaun",
     "dry": "Uscat",
@@ -2835,7 +2836,20 @@
     "chartDisplay": "Afisare grafic",
     "chartStacked": "Stacked (toate impreuna)",
     "chartSeparate": "Grafice separate",
-    "diaperOptions": "Optiuni grafice scutece"
+    "diaperOptions": "Optiuni grafice scutece",
+    "sleepChartAuto": "Graficul de somn se include automat cand este selectat istoricul de somn.",
+    "validationSelectSleepQualities": "Selecteaza cel putin o calitate a somnului.",
+    "timeRange": "Interval orar",
+    "sleepQuality": "Calitate somn",
+    "hours": "Numar ore",
+    "time": "Ora",
+    "feedingType": "Tip alimentare",
+    "totalBreast": "Total san",
+    "totalMixed": "Total mixt",
+    "totalFormula": "Total formula",
+    "totalDay": "Total tot",
+    "pageOf": "Pagina {{current}} din {{total}}",
+    "missingSectionsNotice": "Sectiunile {{sections}} nu au date inregistrate pentru raport in perioada {{period}}."
   },
   "welcomeHero": {
     "defaultTitle": "Buna! Bine ai venit pe MioBebe.",
