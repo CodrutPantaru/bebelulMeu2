@@ -19,6 +19,7 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
   showFooter = input<boolean>(true);
   showSaveButton = input<boolean>(true);
   contentPaddingTop = input<string>('pt-6');
+  darkModeOverride = input<boolean | null>(null);
   
   saveLabel = input<string>('Save');
   closeLabel = input<string>('Close');
@@ -44,6 +45,8 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
   }
 
   get isDarkMode(): boolean {
+    const override = this.darkModeOverride();
+    if (override !== null) return override;
     return this.document.documentElement.classList.contains('dark');
   }
 

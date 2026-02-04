@@ -35,6 +35,7 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
       [title]="'landing.quickFeeding' | translate" 
       [icon]="'🍼'" 
       [theme]="'emerald'"
+      [darkModeOverride]="isDarkMode"
       [closeLabel]="'common.cancel' | translate" 
       [saveLabel]="'landing.feed' | translate"
       [showSaveButton]="feedingForm().type !== 'breastmilk' && !isBreastfeedingActive() && canSaveFeeding()"
@@ -92,11 +93,11 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
             <!-- Breast Side Selector -->
             <div class="flex gap-2 justify-center">
               <button (click)="breastSide.set('left')"
-                [ngClass]="breastSide() === 'left' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : isDarkMode ? 'px-4 py-2 bg-slate-700 border-2 border-slate-600 rounded-lg font-bold text-sm' : 'px-4 py-2 bg-slate-100 border-2 border-slate-300 rounded-lg font-bold text-sm'">
+                [ngClass]="breastSide() === 'left' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : isDarkMode ? 'px-4 py-2 bg-slate-700 border-2 border-slate-600 rounded-lg font-bold text-sm text-slate-100' : 'px-4 py-2 bg-slate-100 border-2 border-slate-300 rounded-lg font-bold text-sm text-slate-800'">
                 {{ 'landing.leftBreast' | translate }}
               </button>
               <button (click)="breastSide.set('right')"
-                [ngClass]="breastSide() === 'right' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : isDarkMode ? 'px-4 py-2 bg-slate-700 border-2 border-slate-600 rounded-lg font-bold text-sm' : 'px-4 py-2 bg-slate-100 border-2 border-slate-300 rounded-lg font-bold text-sm'">
+                [ngClass]="breastSide() === 'right' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : isDarkMode ? 'px-4 py-2 bg-slate-700 border-2 border-slate-600 rounded-lg font-bold text-sm text-slate-100' : 'px-4 py-2 bg-slate-100 border-2 border-slate-300 rounded-lg font-bold text-sm text-slate-800'">
                 {{ 'landing.rightBreast' | translate }}
               </button>
             </div>
@@ -114,18 +115,18 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
               <div class="text-5xl font-black tabular-nums text-blue-600 dark:text-blue-400">
                 {{ formatBreastfeedingTime() }}
               </div>
-              <p class="text-xs mt-1 text-slate-600 dark:text-slate-400">
+              <p class="text-xs mt-1 text-slate-700 dark:text-slate-400">
                 {{ 'landing.currentBreast' | translate }} <span class="font-bold text-pink-600">{{ breastSide() === 'left' ? ('landing.leftBreast' | translate) : ('landing.rightBreast' | translate) }}</span>
               </p>
             </div>
 
             <!-- Quick Duration Summary -->
-            <div [ngClass]="isDarkMode ? 'bg-slate-700 rounded-lg p-3 text-xs space-y-1 text-center' : 'bg-slate-100 rounded-lg p-3 text-xs space-y-1 text-center'">
-              <div class="text-slate-700 dark:text-slate-300 flex justify-between items-center text-sm font-bold">
+            <div [ngClass]="isDarkMode ? 'bg-slate-700 rounded-lg p-3 text-xs space-y-1 text-center text-slate-100' : 'bg-slate-100 rounded-lg p-3 text-xs space-y-1 text-center text-slate-800'">
+              <div class="text-slate-800 dark:text-slate-300 flex justify-between items-center text-sm font-bold">
                 <span>{{ 'landing.leftBreast' | translate }}</span>
                 <span class="font-mono">{{ formatTime(leftBreastDuration()) }}</span>
               </div>
-              <div class="text-slate-700 dark:text-slate-300 flex justify-between items-center text-sm font-bold">
+              <div class="text-slate-800 dark:text-slate-300 flex justify-between items-center text-sm font-bold">
                 <span>{{ 'landing.rightBreast' | translate }}</span>
                 <span class="font-mono">{{ formatTime(rightBreastDuration()) }}</span>
               </div>
@@ -468,6 +469,11 @@ export class QuickFeedingModalComponent {
     this.breastfeedingStartTime.set(null);
     this.breastfeedingElapsed.set(0);
     this.breastSide.set('left');
+
+    // Auto-save breastfeeding when the timer is stopped.
+    if (this.feedingForm().type === 'breastmilk' && this.canSaveFeeding()) {
+      this.onFeed();
+    }
   }
 
   formatBreastfeedingTime(): string {

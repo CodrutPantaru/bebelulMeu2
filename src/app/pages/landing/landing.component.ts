@@ -36,6 +36,7 @@ import { ModalLayoutComponent } from "../../components/shared/modal-layout/modal
 import { ToolButtonComponent, ToolButtonConfig } from "../../components/shared/tool-button/tool-button.component";
 import { AffiliateService } from "../../services/affiliate.service";
 import { UsefulNumbersService } from "../../services/useful-numbers.service";
+import { DarkModeService } from "../../services/dark-mode.service";
 import { QuickDiaperModalComponent } from "./modals/quick-diaper-modal.component";
 import { QuickFeedingModalComponent } from "./modals/quick-feeding-modal.component";
 import { DiaperAssignmentModalComponent } from "./modals/diaper-assignment-modal.component";
@@ -88,6 +89,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   private i18n = inject(I18nService);
   private renderer = inject(Renderer2);
   private document = inject(DOCUMENT);
+  private darkModeService = inject(DarkModeService);
   auth = inject(AuthService);
   modal = inject(ModalService);
   platformConfig = inject(PlatformConfigService);
@@ -98,7 +100,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   Math = Math;
 
   get isDarkMode(): boolean {
-    return this.document.documentElement.classList.contains('dark');
+    return this.darkModeService.getDarkMode();
   }
 
   // Locale used for date pipes, tied to current i18n language
@@ -1030,14 +1032,6 @@ export class LandingComponent implements OnInit, OnDestroy {
         ? 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
         : 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
     });
-
-    // Load dark mode preference
-    const savedDarkMode = localStorage.getItem('darkMode');
-    if (savedDarkMode === 'true') {
-      this.renderer.addClass(this.document.documentElement, 'dark');
-    } else {
-      this.renderer.removeClass(this.document.documentElement, 'dark');
-    }
 
     // Load disabled tool buttons
     const savedDisabled = localStorage.getItem('disabledToolButtons');

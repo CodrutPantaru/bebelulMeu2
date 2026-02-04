@@ -945,12 +945,12 @@
       "high": "Limită superioară (P85-P97)",
       "severely-high": "Peste normal (peste P97)"
     },
-    "lastMeasurement": "Ultima Äsurare",
+    "lastMeasurement": "Ultima ăsurare",
     "total": "Total",
-    "measurementsCount": "mÄsurÄtori",
+    "measurementsCount": "măsurători",
     "reset": "Reset",
     "chartLegendDate": "Date",
-    "addFirstHint": "ApasÄ + pentru a adÄuga prima mÄsurare"
+    "addFirstHint": "Apasă + pentru a adăuga prima măsurare"
   },
   "temperature": {
     "title": "Temperatură",
@@ -2634,11 +2634,11 @@
     "testData": {
       "confirmDelete": "?tergi copilul de test ?i toate datele?",
       "generated": "? Date demo generate!",
-      "enabled": "â Modul demo activat. ReÃ®ncarcÄ pagina.",
+      "enabled": "â Modul demo activat. ReÃ®ncarcă pagina.",
       "disabled": "? Modul demo dezactivat",
       "deleted": "â Date demo Èterse"
     },
-    "settings": "SetÄri"
+    "settings": "Setări"
   },
   "stripe": {
     "errors": {
