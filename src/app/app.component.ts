@@ -1,6 +1,7 @@
 import { Component, signal, inject, OnInit, OnDestroy, effect } from '@angular/core';
 import { RouterOutlet, Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { IonicModule } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { ModalService } from './services/modal.service';
 import { StorageService } from './services/storage.service';
@@ -46,7 +47,7 @@ import { EnvConfig } from './config/env.config';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent, ProGuestModalComponent, WelcomeModalComponent, TranslateModule],
+  imports: [RouterOutlet, CommonModule, FormsModule, IonicModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent, ProGuestModalComponent, WelcomeModalComponent, TranslateModule],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })

@@ -3,7 +3,7 @@ import { Component, Input, Output, EventEmitter, inject, signal, computed, effec
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { ModalLayoutComponent } from '../../../components/shared/modal-layout/modal-layout.component';
+import { IonicModalLayoutComponent } from '../../../components/shared/ionic-modal-layout/ionic-modal-layout.component';
 import { FeedingService } from '../../../services/feeding.service';
 import { FormulaService } from '../../../services/formula.service';
 import { StorageService } from '../../../services/storage.service';
@@ -28,10 +28,9 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
 @Component({
   selector: 'app-quick-feeding-modal',
   standalone: true,
-  imports: [CommonModule, FormsModule, ModalLayoutComponent, SelectOnFocusDirective, TranslatePipe, RouterLink],
+  imports: [CommonModule, FormsModule, IonicModalLayoutComponent, SelectOnFocusDirective, TranslatePipe, RouterLink],
   template: `
-    @if (isOpen) {
-    <app-modal-layout 
+    <app-ionic-modal-layout
       [title]="'landing.quickFeeding' | translate" 
       [icon]="'🍼'" 
       [theme]="'emerald'"
@@ -41,6 +40,7 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
       [showSaveButton]="feedingForm().type !== 'breastmilk' && !isBreastfeedingActive() && canSaveFeeding()"
       [isSaveDisabled]="!canSaveFeeding() || isBreastfeedingActive()" 
       [isCloseDisabled]="isBreastfeedingActive()"
+      
       (close)="onClose()"
       (save)="onFeed()">
       
@@ -279,8 +279,7 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
         </div>
         }
       </div>
-    </app-modal-layout>
-    }
+    </app-ionic-modal-layout>
   `,
   styles: []
 })
@@ -290,7 +289,6 @@ export class QuickFeedingModalComponent {
   private toast = inject(ToastService);
   private translate = inject(TranslateService);
 
-  @Input() isOpen = false;
   @Input() childId: string | null = null;
   @Input() isDarkMode = false;
   

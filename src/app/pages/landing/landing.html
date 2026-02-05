@@ -61,7 +61,16 @@
 <app-quick-diaper-modal [isOpen]="showQuickDiaperModal()" [childId]="childForQuickDiaper()" [isDarkMode]="isDarkMode" (close)="closeQuickDiaperModal()" (use)="useActiveDiaper($event)"></app-quick-diaper-modal>
 
 <!-- Quick Feeding Modal -->
-<app-quick-feeding-modal [isOpen]="showQuickFeedingModal()" [childId]="childForQuickFeeding()" [isDarkMode]="isDarkMode" (close)="closeQuickFeedingModal()" (feed)="saveQuickFeeding($event)"></app-quick-feeding-modal>
+<ion-modal
+  [isOpen]="showQuickFeedingModal()"
+  [presentingElement]="presentingElement"
+  [cssClass]="['ionic-modal-layout']"
+  [backdropDismiss]="false">
+  <ng-template>
+    <app-quick-feeding-modal [childId]="childForQuickFeeding()" [isDarkMode]="isDarkMode" (close)="closeQuickFeedingModal()" (feed)="saveQuickFeeding($event)"></app-quick-feeding-modal>
+  </ng-template>
+</ion-modal>
+
 
 <div [ngClass]="{ 
   'landing-bg-girl': selectedChild()?.sex === 'female',

@@ -41,6 +41,7 @@ import { QuickDiaperModalComponent } from "./modals/quick-diaper-modal.component
 import { QuickFeedingModalComponent } from "./modals/quick-feeding-modal.component";
 import { DiaperAssignmentModalComponent } from "./modals/diaper-assignment-modal.component";
 import { DiaperWarningModalComponent } from "./modals/diaper-warning-modal.component";
+import { IonicModule } from "@ionic/angular";
 
 @Component({
   selector: 'app-landing',
@@ -49,6 +50,7 @@ import { DiaperWarningModalComponent } from "./modals/diaper-warning-modal.compo
     CommonModule, 
     FormsModule, 
     RouterModule, 
+    IonicModule,
     Header, 
     ModalLayoutComponent, 
     ToolButtonComponent, 
@@ -98,6 +100,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   private sanitizer = inject(DomSanitizer);
   private seoService = inject(SeoService);
   Math = Math;
+  presentingElement = this.document.querySelector('ion-app') as HTMLElement | null;
 
   get isDarkMode(): boolean {
     return this.darkModeService.getDarkMode();

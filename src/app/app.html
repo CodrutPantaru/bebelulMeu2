@@ -1,21 +1,22 @@
-<!-- No global header -->
+<ion-app>
+  <!-- No global header -->
 
-<app-welcome-modal></app-welcome-modal>
+  <app-welcome-modal></app-welcome-modal>
 
-<main class="flex flex-col overflow-auto">
-  <div class="flex-1 overflow-auto">
-    <router-outlet></router-outlet>
-  </div>
-</main>
+  <main class="flex flex-col overflow-auto">
+    <div class="flex-1 overflow-auto">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
 
-<!-- Toast Container -->
-<app-toast-container></app-toast-container>
+  <!-- Toast Container -->
+  <app-toast-container></app-toast-container>
 
-<!-- Free Trial Welcome Modal -->
-<app-free-trial-welcome></app-free-trial-welcome>
+  <!-- Free Trial Welcome Modal -->
+  <app-free-trial-welcome></app-free-trial-welcome>
 
-<!-- Pro Guest Modal -->
-<app-pro-guest-modal></app-pro-guest-modal>
+  <!-- Pro Guest Modal -->
+  <app-pro-guest-modal></app-pro-guest-modal>
 
 
 <!-- Sync Choice Modal (common layout) -->
@@ -128,4 +129,5 @@
   </div>
 </div>
 
-<!-- Terms/Privacy modals rendered within specific pages (e.g., Login) -->
+  <!-- Terms/Privacy modals rendered within specific pages (e.g., Login) -->
+</ion-app>

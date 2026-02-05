@@ -1,0 +1,58 @@
+﻿<div [ngClass]="isDarkMode ? 'modal-dark' : 'modal-light'" class="modal-shell">
+  <ion-header class="ion-no-border">
+    <ion-toolbar [ngClass]="isDarkMode ? 'modal-header-dark' : 'modal-header-light'">
+      <div class="flex items-center justify-between px-5 pt-4 pb-3">
+        <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-lg font-black flex items-center gap-2 transition-colors duration-300">
+          @if (icon()) {
+            <span class="text-lg">{{ icon() }}</span>
+          }
+          {{ title() }}
+        </h2>
+        <button (click)="onClose()"
+                [disabled]="isCloseDisabled()"
+                [ngClass]="isDarkMode
+                  ? 'bg-slate-700 hover:bg-slate-600 text-slate-300 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed'
+                  : 'bg-white hover:bg-slate-200 text-slate-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed'"
+                class="w-7 h-7 rounded-full flex items-center justify-center transition-all hover:rotate-90 duration-300 shadow-sm hover:shadow text-xs">
+          x
+        </button>
+      </div>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="modal-content">
+    <div [ngClass]="isDarkMode ? 'bg-slate-800' : 'bg-white'" [class]="'px-8 ' + contentPaddingTop() + ' pb-6 transition-colors duration-300'">
+      <ng-content select="[content]"></ng-content>
+    </div>
+  </div>
+
+  @if (showFooter()) {
+    <ion-footer class="ion-no-border">
+      <div [ngClass]="isDarkMode ? 'modal-footer-dark' : 'modal-footer-light'" class="px-8 py-3 border-t-2 transition-colors duration-300 shadow-inner">
+        <div class="flex gap-3">
+          @if (showSaveButton()) {
+            <button (click)="onClose()"
+                    [disabled]="isLoading()"
+                    [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 disabled:bg-slate-800 text-slate-300' : 'bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 text-slate-700'"
+                    class="flex-1 py-3 rounded-xl font-black transition-all active:scale-95 disabled:cursor-not-allowed">
+              {{ closeLabel() }}
+            </button>
+            <button (click)="onSave()"
+                    [disabled]="isLoading() || isSaveDisabled()"
+                    [ngClass]="saveButtonClass"
+                    class="flex-1 py-3 text-white rounded-xl font-black shadow-lg transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+              {{ isLoading() ? '... ' : '' }}{{ saveLabel() }}
+            </button>
+          } @else {
+            <button (click)="onClose()"
+                    [disabled]="isLoading() || isCloseDisabled()"
+                    [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 disabled:bg-slate-800 text-slate-300 disabled:cursor-not-allowed' : 'bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 disabled:cursor-not-allowed text-slate-700'"
+                    class="flex-1 py-3 rounded-xl font-black transition-all active:scale-95">
+              {{ closeLabel() }}
+            </button>
+          }
+        </div>
+      </div>
+    </ion-footer>
+  }
+</div>

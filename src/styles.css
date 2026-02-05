@@ -2,6 +2,25 @@
 
 @import 'tailwindcss';
 
+/* Ionic modal global skin */
+ion-modal.ionic-modal-layout::part(content) {
+  --background: transparent;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  width: min(92vw, 620px);
+  max-height: 90vh;
+}
+
+ion-modal.ionic-modal-layout::part(backdrop) {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(8px);
+}
+
 /* Rezervă spațiu pentru logo ca să nu mai sară pagina */
 .logo-img {
   width: 48px;
