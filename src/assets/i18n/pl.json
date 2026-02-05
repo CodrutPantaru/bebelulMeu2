@@ -1621,6 +1621,7 @@
     "tryAnotherFilter": "Spróbuj innego filtra",
     "locationLabel": "Lokalizacja",
     "typeLabel": "Typ",
+    "painLevelLabel": "Poziom b?lu",
     "procedureLabel": "Sposób podania",
     "discomfort": "Szacowany dyskomfort",
     "reactions": "Możliwe reakcje",
@@ -1664,7 +1665,13 @@
     "marked": "Zrobione",
     "modify": "Poprawiać",
     "vaccineDateLabel": "Data podania szczepionki",
-    "vaccineDateTitle": "Data podania"
+    "vaccineDateTitle": "Data podania",
+    "administration": {
+      "injection": "Iniekcja",
+      "oral": "Doustnie"
+    },
+    "painLow": "Niski",
+    "painHigh": "Wysoki"
   },
   "countries": {
     "ro": "Rumunia",

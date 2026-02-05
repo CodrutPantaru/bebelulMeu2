@@ -1621,6 +1621,7 @@
     "tryAnotherFilter": "Probeer een ander filter",
     "locationLabel": "Locatie",
     "typeLabel": "Type",
+    "painLevelLabel": "Pijnniveau",
     "procedureLabel": "Toedieningsmethode",
     "discomfort": "Verwacht ongemak",
     "reactions": "Mogelijke reacties",
@@ -1664,7 +1665,13 @@
     "marked": "Klaar",
     "modify": "Wijzigen",
     "vaccineDateLabel": "De datum waarop het vaccin is toegediend",
-    "vaccineDateTitle": "Datum van toediening"
+    "vaccineDateTitle": "Datum van toediening",
+    "administration": {
+      "injection": "Injectie",
+      "oral": "Oral"
+    },
+    "painLow": "Laag",
+    "painHigh": "Hoog"
   },
   "countries": {
     "ro": "Roemenië",

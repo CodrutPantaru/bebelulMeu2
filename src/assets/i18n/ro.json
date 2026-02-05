@@ -1621,6 +1621,7 @@
     "tryAnotherFilter": "Încearcă alt filtru",
     "locationLabel": "Locație",
     "typeLabel": "Tip",
+    "painLevelLabel": "Nivel durere",
     "procedureLabel": "Procedură de administrare",
     "discomfort": "Disconfort estimat",
     "reactions": "Reacții posibile",
@@ -1664,7 +1665,13 @@
     "modify": "Modifica",
     "vaccineDateTitle": "Data administrării",
     "vaccineDateLabel": "Data când a fost efectuat vaccinul",
-    "markAsNotDone": "Marchează ca neefectuat"
+    "markAsNotDone": "Marchează ca neefectuat",
+    "administration": {
+      "injection": "Injecție",
+      "oral": "Oral"
+    },
+    "painLow": "Scazut",
+    "painHigh": "Ridicat"
   },
   "countries": {
     "ro": "România",

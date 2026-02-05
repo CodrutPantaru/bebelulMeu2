@@ -1,251 +1,260 @@
 <app-header
-  [showBack]="true"
-  backRoute="/"
-  [title]="'timeline.title' | translate"
-  [subtitle]="'timeline.subtitle' | translate"
-  icon="💉">
+ [showBack]="true"
+ backRoute="/"
+ [title]="'timeline.title' | translate"
+ [subtitle]="'timeline.subtitle' | translate"
+ icon="💉">
 </app-header>
 
-  <div class="page-content-wrapper">
-
-<div class="min-h-screen pb-32 font-sans relative overflow-x-hidden timeline-shell" [ngClass]="isDarkMode ? 'timeline-bg-dark text-slate-100' : 'bg-gradient-to-b from-slate-50 to-blue-50/30 text-slate-900'">
-  
-  <section class="px-6 mb-6">
-    <div class="p-4 rounded-2xl border shadow-sm"
-         [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100 shadow-black/40' : 'bg-white/90 border-slate-200 text-slate-700'">
-      <p class="text-base font-black tracking-wide"
-         [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">
-        {{ 'timeline.nationalSchemeNote' | translate:{ country: activeVaccineCountryLabel() } }}
-      </p>
+<div class="page-content-wrapper">
+ <div class="timeline-shell" [ngClass]="isDarkMode ? 'timeline-dark' : 'timeline-light'">
+  <section class="timeline-hero">
+   <div class="hero-card" [ngClass]="isDarkMode ? 'hero-card-dark' : 'hero-card-light'">
+    <div class="hero-head">
+     <div class="hero-text">
+      <span class="hero-kicker">{{ 'timeline.subtitle' | translate }}</span>
+      <h1 class="hero-title">{{ 'timeline.title' | translate }}</h1>
+      <p class="hero-note">{{ 'timeline.nationalSchemeNote' | translate:{ country: activeVaccineCountryLabel() } }}</p>
+     </div>
+     <div class="hero-progress">
+      <div class="progress-ring">
+       <div class="progress-value">{{ progressPercent() | number:'1.0-0' }}%</div>
+       <div class="progress-label">{{ 'timeline.statusDone' | translate }}</div>
+      </div>
+      <div class="progress-bar">
+       <div class="progress-fill" [style.width]="progressPercent() + '%'" aria-hidden="true"></div>
+      </div>
+      <div class="progress-meta">
+       <span class="progress-count">{{ vaccineStats().done }}/{{ vaccineStats().total }}</span>
+       <span class="progress-text">{{ 'timeline.completed' | translate }}</span>
+      </div>
+     </div>
     </div>
+    <div class="hero-stats">
+     <div class="stat-card">
+      <div class="stat-value">{{ vaccineStats().upcoming }}</div>
+      <div class="stat-label">{{ 'timeline.upcoming' | translate }}</div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-value">{{ vaccineStats().optional }}</div>
+      <div class="stat-label">{{ 'timeline.optional' | translate }}</div>
+     </div>
+     <div class="stat-card">
+      <div class="stat-value">{{ vaccineStats().total }}</div>
+      <div class="stat-label">{{ 'timeline.allVaccines' | translate }}</div>
+     </div>
+    </div>
+   </div>
   </section>
 
-  <nav class="px-6 flex gap-3 mb-8 sticky top-20 z-30 backdrop-blur-sm py-3 shadow-sm border-b filter-nav"
-       [ngClass]="isDarkMode ? 'bg-slate-900/80 border-slate-800 shadow-black/30' : 'bg-gradient-to-b from-slate-50/95 to-blue-50/70 border-white/60'">
-    @for (f of ['timeline.allVaccines', 'timeline.upcoming', 'timeline.completed']; track f) {
-      <button (click)="currentFilter.set(f)"
-              class="flex-1 py-4 rounded-3xl text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300 filter-btn"
-              [ngClass]="currentFilter() === f 
-                ? (isDarkMode 
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-blue-900/50 scale-105' 
-                    : 'bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-2xl shadow-slate-400/30 scale-105')
-                : (isDarkMode 
-                    ? 'bg-slate-800/80 border border-slate-700 text-slate-300 shadow-black/30 hover:border-slate-500 hover:text-white hover:scale-102' 
-                    : 'bg-white/90 backdrop-blur-md text-slate-400 shadow-lg shadow-slate-200/50 border border-slate-200/50 hover:scale-102')">
-        {{ f | translate }}
-      </button>
-    }
+  <nav class="timeline-filters" [ngClass]="isDarkMode ? 'filters-dark' : 'filters-light'">
+   @for (f of ['timeline.allVaccines', 'timeline.upcoming', 'timeline.completed']; track f) {
+    <button (click)="currentFilter.set(f)"
+        class="filter-pill"
+        [ngClass]="currentFilter() === f
+         ? (isDarkMode ? 'filter-pill-active-dark' : 'filter-pill-active')
+         : (isDarkMode ? 'filter-pill-dark' : 'filter-pill-light')">
+     <span class="filter-label">{{ f | translate }}</span>
+    </button>
+   }
   </nav>
 
-  <main class="px-6 relative">
-    <div class="absolute left-11 top-2 bottom-4 w-1 bg-gradient-to-b from-blue-200 via-purple-200 to-transparent rounded-full timeline-line" [ngClass]="isDarkMode ? 'from-blue-500/40 via-purple-500/30 to-transparent' : ''"></div>
+  <main class="timeline-list">
+   <div class="timeline-rail" [ngClass]="isDarkMode ? 'timeline-rail-dark' : ''"></div>
+   <div class="timeline-items">
+    @for (item of displayList(); track item.id) {
+     <article class="timeline-item" [ngClass]="item.isDone ? 'item-done' : item.isUpcoming ? 'item-soon' : 'item-later'"
+          [style.animation-delay]="$index * 60 + 'ms'">
+      <div class="timeline-marker">
+       <div class="marker-core" [ngClass]="item.isDone ? 'marker-done' : item.isUpcoming ? 'marker-soon' : 'marker-wait'">
+        @if (item.isDone) {
+         <span class="marker-icon">OK</span>
+        } @else if (item.isUpcoming) {
+         <span class="marker-icon">!</span>
+        } @else {
+         <div class="marker-age">
+          <span class="marker-age-value">{{ item.ageInMonths }}</span>
+          <span class="marker-age-label">{{ 'timeline.months' | translate }}</span>
+         </div>
+        }
+       </div>
+      </div>
 
-    <div class="space-y-8 relative">
-      @for (item of displayList(); track item.id) {
-        <div [class]="'flex gap-5 group animate-in slide-in-from-bottom-5 duration-500 ' + 
-                      (item.isUpcoming && !item.isDone ? 'relative' : '')" 
-             [style.animation-delay]="$index * 50 + 'ms'">
-          
-          @if (item.isUpcoming && !item.isDone) {
-            <div class="absolute -inset-2 bg-gradient-to-r from-orange-400 to-red-500 rounded-[2.5rem] opacity-10 blur-lg"></div>
-          }
-          
-          <div class="relative z-10 flex flex-col items-center pt-1">
-            <div [class]="'w-14 h-14 rounded-2xl flex items-center justify-center border-4 transition-all duration-500 shadow-lg relative ' + 
-                 (item.isDone 
-                   ? (isDarkMode 
-                       ? 'bg-gradient-to-br from-emerald-600 to-emerald-700 shadow-emerald-900/40 border-emerald-700 scale-110 rotate-6' 
-                       : 'bg-gradient-to-br from-green-400 to-green-600 shadow-green-200 border-white scale-110 rotate-6') 
-                   : item.isUpcoming 
-                     ? (isDarkMode 
-                         ? 'bg-gradient-to-br from-orange-700 to-red-800 shadow-black/40 border-slate-900' 
-                         : 'bg-gradient-to-br from-orange-400 to-red-500 shadow-orange-300 border-white') 
-                     : (isDarkMode 
-                         ? 'bg-gradient-to-br from-slate-800 to-slate-900 shadow-black/40 border-slate-800 text-slate-100' 
-                         : 'bg-gradient-to-br from-white to-slate-50 shadow-slate-200 border-slate-200'))">
-              @if (item.isDone) {
-                <span class="text-white text-2xl font-bold animate-in zoom-in duration-300">✓</span>
-              } @else if (item.isUpcoming) {
-                <span class="text-white text-2xl">⚠️</span>
-              } @else {
-                <div class="text-center">
-                  <div class="text-slate-600 text-sm font-black">{{ item.ageInMonths }}</div>
-                  <div class="text-[8px] text-slate-400 font-bold -mt-0.5">{{ 'timeline.months' | translate }}</div>
-                </div>
-              }
-            </div>
-          </div>
-
-            <div [class]="'flex-1 p-6 rounded-[2rem] shadow-xl border relative transition-all hover:shadow-2xl group-hover:scale-[1.02] timeline-card ' + 
-               (item.isUpcoming && !item.isDone 
-                 ? (isDarkMode 
-                   ? 'bg-gradient-to-br from-orange-900 via-red-900 to-red-950 border-red-800 shadow-black/40 text-orange-100' 
-                   : 'bg-gradient-to-br from-orange-50 via-orange-100/30 to-red-50 border-orange-200 shadow-orange-200/50') 
-                 : (isDarkMode 
-                   ? 'bg-slate-800/80 border-slate-700 shadow-black/40 text-slate-100' 
-                   : 'bg-white shadow-slate-200/50 border-slate-100'))">
-            
-            <div class="absolute -top-4 -right-3 flex gap-2 z-10">
-              @if (item.isOptional) {
-                <button (click)="deleteOptionalVaccine(item.id, $event)"
-                        class="w-11 h-11 rounded-2xl flex items-center justify-center border-4 border-white shadow-lg active:scale-90 transition-all bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-purple-200"
-                        [title]="'timeline.deleteOptional' | translate">
-                  <span class="text-lg">🗑️</span>
-                </button>
-              }
-              @if (item.isUpcoming && !item.isDone) {
-                <div class="px-5 py-2.5 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg shadow-orange-300/50 border-4" [ngClass]="isDarkMode ? 'border-slate-900 shadow-black/40' : 'border-white'">
-                  🔥 {{ item.daysUntil }} {{ 'timeline.daysUntil' | translate }}
-                </div>
-              }
-              @if (!item.isDone) {
-                <button (click)="scheduleReminder(item, $event)" 
-                        [class]="'w-11 h-11 rounded-2xl flex items-center justify-center border-4 border-white shadow-lg active:scale-90 transition-all ' + 
-                                 (item.isUpcoming && !item.isDone ? 'bg-gradient-to-br from-red-500 to-red-600 text-white shadow-red-200' : 
-                                  'bg-gradient-to-br from-orange-400 to-orange-500 text-white shadow-orange-200 hover:from-orange-500 hover:to-orange-600')"
-                        [title]="'timeline.scheduleReminder' | translate">
-                  <span class="text-lg">🔔</span>
-                </button>
-              }
-            </div>
-
-            <div class="mb-4 cursor-pointer active:scale-[0.98] transition-all" (click)="selectedVaccine.set(item)">
-              <div class="flex justify-center items-start mb-3 gap-2">
-                @if (item.isOptional) {
-                  <span class="text-[9px] font-black px-3 py-1.5 rounded-xl border shadow-sm" [ngClass]="isDarkMode ? 'bg-purple-900/30 text-purple-200 border-purple-700' : 'bg-purple-50 text-purple-700 border-purple-200'">
-                    ⭐ {{ 'timeline.optional' | translate }}
-                  </span>
-                }
-                <span class="text-[11px] font-black px-3 py-1.5 rounded-xl border shadow-sm date-chip" [ngClass]="item.isUpcoming && !item.isDone
-                    ? (isDarkMode ? 'text-orange-100 bg-gradient-to-r from-orange-700 to-red-700 border-orange-600' : 'text-orange-700 bg-orange-50 border-orange-200')
-                    : (isDarkMode ? 'text-blue-100 bg-gradient-to-r from-slate-800 to-slate-900 border-slate-700' : 'text-blue-600 bg-gradient-to-r from-blue-50 to-purple-50 border-blue-100/50')">
-                  📅 {{ item.dueDate | date:'dd MMMM yyyy' }}
-                </span>
-              </div>
-              <h3 [class]="'font-black text-lg leading-tight mb-2 ' + 
-                          (item.isUpcoming && !item.isDone ? 'text-red-800' : 'text-slate-800')" [ngClass]="isDarkMode ? 'text-slate-100' : ''">
-                {{ item.name }}
-              </h3>
-              <p class="text-xs font-semibold leading-relaxed" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">🛡️ {{ item.diseases }}</p>
-            </div>
-
-            <div class="flex items-center justify-between pt-4 border-t-2 border-slate-50" [ngClass]="isDarkMode ? 'border-slate-700' : ''">
-              <span class="text-[10px] font-black tracking-[0.1em] px-4 py-2 rounded-xl shadow-sm status-chip" [ngClass]="item.isDone
-                ? (isDarkMode ? 'text-emerald-200 bg-emerald-900/40 border border-emerald-700 shadow-emerald-900/30' : 'text-green-600 bg-green-50')
-                : item.isUpcoming ? 'text-white bg-gradient-to-r from-orange-600 to-red-600 shadow-orange-300' 
-                : (isDarkMode ? 'text-slate-200 bg-slate-800 border border-slate-700 shadow-black/20' : 'text-slate-400 bg-slate-50')">
-                {{ item.isDone ? ('timeline.statusDone' | translate) : item.isUpcoming ? ('timeline.statusUrgent' | translate) : ('timeline.statusSchedule' | translate) }}
-              </span>
-              <button (click)="openVaccineDateModal(item, $event)"
-                      class="px-6 py-2.5 rounded-2xl border-2 font-bold text-sm transition-all active:scale-90 shadow-md done-button"
-                      [ngClass]="item.isDone 
-                        ? (isDarkMode ? 'bg-gradient-to-br from-blue-600 to-blue-700 border-blue-600 text-white shadow-blue-900/40' : 'bg-gradient-to-br from-blue-500 to-blue-600 border-blue-600 text-white shadow-blue-300') 
-                        : (isDarkMode ? 'bg-slate-800 border-blue-500 text-blue-400 hover:border-blue-400 hover:shadow-blue-900/30' : 'bg-white border-blue-500 text-blue-600 hover:border-blue-600 hover:shadow-lg shadow-slate-200')">
-                @if (item.isDone) { 
-                  <span class="mr-1">✏️</span>{{ 'timeline.modify' | translate }}
-                } @else {
-                  {{ 'timeline.markAsDone' | translate }}
-                }
-              </button>
-            </div>
-          </div>
+      <div class="timeline-card" [ngClass]="item.isUpcoming && !item.isDone ? 'card-soon' : ''">
+       <div class="card-top">
+        <div class="chip-row">
+         <span class="chip chip-date">
+          {{ item.dueDate | date:'dd MMMM yyyy' }}
+         </span>
+         @if (item.isOptional) {
+          <span class="chip chip-optional">{{ 'timeline.optional' | translate }}</span>
+         }
+         @if (item.isUpcoming && !item.isDone) {
+          <span class="chip chip-soon">{{ item.daysUntil }} {{ 'timeline.daysUntil' | translate }}</span>
+         }
         </div>
-      } @empty {
-        <div class="flex flex-col items-center justify-center py-24 text-center empty-state" [ngClass]="isDarkMode ? 'text-slate-200' : ''">
-          <div class="w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 rounded-[2rem] flex items-center justify-center mb-6 shadow-xl shadow-blue-100" [ngClass]="isDarkMode ? 'from-slate-800 to-slate-900 shadow-black/40 text-white' : ''">
-            <span class="text-5xl">✨</span>
-          </div>
-          <p class="font-bold text-lg" [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-600'">{{ 'timeline.noVaccines' | translate }}</p>
-          <p class="text-sm mt-2" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'">{{ 'timeline.tryAnotherFilter' | translate }}</p>
+        <div class="card-actions">
+         @if (!item.isDone) {
+          <button (click)="scheduleReminder(item, $event)" class="icon-btn" [title]="'timeline.scheduleReminder' | translate">
+           🔔
+          </button>
+         }
         </div>
-      }
-    </div>
+       </div>
+
+       <div class="card-body" (click)="openDetailsModal(item)">
+        <h3 class="card-title">{{ item.name }}</h3>
+        <p class="card-sub">{{ item.diseases }}</p>
+        <div class="card-meta">
+         <span class="meta-chip">{{ 'timeline.locationLabel' | translate }}: {{ getLocationLabel(item.location) }}</span>
+         <span class="meta-chip">{{ 'timeline.typeLabel' | translate }}: {{ item.administration.split(' ')[0] }}</span>
+         @if (item.painLevel !== undefined && item.painLevel !== null) {
+          <span class="meta-chip pain-chip" [ngClass]="painChipClass(item.painLevel)">
+            {{ 'timeline.painLevelLabel' | translate }}: {{ item.painLevel }}/10
+          </span>
+         }
+        </div>
+      </div>
+
+       <div class="card-footer">
+        <button (click)="openVaccineDateModal(item, $event)" class="primary-btn"
+            [ngClass]="item.isDone ? 'primary-btn-edit' : 'primary-btn-mark'">
+         @if (item.isDone) {
+          {{ 'timeline.modify' | translate }}
+         } @else {
+          {{ 'timeline.markAsDone' | translate }}
+         }
+        </button>
+       </div>
+      </div>
+     </article>
+    } @empty {
+     <div class="empty-state" [ngClass]="isDarkMode ? 'empty-dark' : ''">
+      <div class="empty-icon">*</div>
+      <p class="empty-title">{{ 'timeline.noVaccines' | translate }}</p>
+      <p class="empty-subtitle">{{ 'timeline.tryAnotherFilter' | translate }}</p>
+     </div>
+    }
+   </div>
   </main>
 
-  @if (selectedVaccine(); as v) {
-    <div class="fixed inset-0 z-[100] flex items-end justify-center bg-slate-900/60 backdrop-blur-sm transition-all">
-      
-       <div class="w-full max-w-md rounded-t-[3.5rem] p-8 shadow-2xl popup-container transform transition-transform timeline-modal"
-         [ngClass]="isDarkMode ? 'bg-slate-900/95 text-slate-100 shadow-black/60 border border-slate-800' : 'bg-white text-slate-900'"
-           [style.transform]="'translateY(' + popupOffset() + 'px)'"
-           (mousedown)="onDragStart($event)"
-           (touchstart)="onDragStart($event)"
-           (click)="$event.stopPropagation()">
-        
-        <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-8 cursor-grab active:cursor-grabbing" [ngClass]="isDarkMode ? 'bg-slate-600' : ''"></div>
-
-        <div class="flex justify-between items-start mb-6">
-          <div class="pr-8">
-            <h3 class="text-2xl font-black leading-tight" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ v.name }}</h3>
-            <p class="font-bold text-xs mt-1 uppercase tracking-widest italic" [ngClass]="isDarkMode ? 'text-blue-300' : 'text-blue-500'">{{ v.diseases }}</p>
-          </div>
-          <button (click)="selectedVaccine.set(null)" class="w-10 h-10 rounded-full flex items-center justify-center" [ngClass]="isDarkMode ? 'bg-slate-800 text-slate-200' : 'bg-slate-50 text-slate-400'">✕</button>
-        </div>
-
-        <div class="space-y-6">
-          <div class="grid grid-cols-2 gap-4">
-            <div class="p-4 rounded-3xl border" [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-700'">
-              <span class="text-[9px] font-black uppercase tracking-widest block mb-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'">📍 {{ 'timeline.locationLabel' | translate }}</span>
-              <p class="text-xs font-bold" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">{{ v.location }}</p>
-            </div>
-            <div class="p-4 rounded-3xl border" [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-700'">
-              <span class="text-[9px] font-black uppercase tracking-widest block mb-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'">💉 {{ 'timeline.typeLabel' | translate }}</span>
-              <p class="text-xs font-bold" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">{{ v.administration.split(' ')[0] }}</p>
-            </div>
-          </div>
-
-          <div class="p-5 rounded-[2rem] border" [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-blue-50/40 border-blue-50'">
-            <p class="text-[9px] font-black uppercase tracking-widest mb-2 px-1" [ngClass]="isDarkMode ? 'text-blue-300' : 'text-blue-400'">{{ 'timeline.procedureLabel' | translate }}</p>
-            <p class="text-xs leading-relaxed font-medium italic" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">"{{ v.administration }}"</p>
-          </div>
-
-          <div>
-            <div class="flex justify-between items-end mb-3 px-1">
-              <span class="text-[10px] font-black uppercase tracking-widest" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'">{{ 'timeline.discomfort' | translate }}</span>
-              <span class="text-sm font-black" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ v.painLevel }}/10</span>
-            </div>
-            <div class="flex gap-1.5 h-2.5">
-              @for (step of [1,2,3,4,5,6,7,8,9,10]; track step) {
-                <div [class]="'flex-1 rounded-full transition-all duration-700 ' + 
-                     (step <= v.painLevel ? (v.painLevel <= 3 ? 'bg-green-400' : v.painLevel <= 6 ? 'bg-yellow-400' : 'bg-red-400') : 'bg-slate-100')"
-                     [ngClass]="isDarkMode && step > v.painLevel ? 'bg-slate-700' : ''">
-                </div>
-              }
-            </div>
-          </div>
-
-          <div>
-            <span class="text-[10px] font-black uppercase tracking-widest block mb-3 px-1" [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-400'">{{ 'timeline.reactions' | translate }}</span>
-            <div class="flex flex-wrap gap-2">
-              @for (effect of v.sideEffects; track effect) {
-                <span class="px-4 py-2 text-[10px] font-black rounded-2xl border shadow-sm" [ngClass]="isDarkMode ? 'bg-red-900/30 text-red-100 border-red-700 shadow-red-900/40' : 'bg-red-50 text-red-600 border-red-100/30 shadow-red-50'">
-                  {{ effect }}
-                </span>
-              }
-            </div>
-          </div>
-        </div>
-
-        <button (click)="selectedVaccine.set(null)" 
-                class="w-full mt-10 py-5 rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] shadow-xl active:scale-95 transition-all" [ngClass]="isDarkMode ? 'bg-blue-600 text-white shadow-blue-900/50' : 'bg-slate-900 text-white shadow-slate-200'">
-          {{ 'timeline.gotIt' | translate }}
-        </button>
-      </div>
-    </div>
-  }
-
-  <!-- Add Vaccine Modal -->
-  @if (modal.modalState().addVaccine) {
+  @if (showDetailsModal() && selectedVaccineDetails(); as v) {
     <app-modal-layout
-      [title]="'timeline.addOptionalTitle' | translate"
-      [icon]="'💉'"
-      [theme]="'purple'"
+      [title]="v.name"
       [closeLabel]="'timeline.close' | translate"
       [saveLabel]="'timeline.save' | translate"
-      [isSaveDisabled]="!isVaccineFormValid()"
-      (save)="addOptionalVaccine()"
-      (close)="modal.toggleAddVaccine()">
-      
+      [showSaveButton]="v.isOptional"
+      (close)="closeDetailsModal()"
+      (save)="saveDetails()">
+      <div content class="space-y-4">
+        @if (v.isOptional) {
+          <div>
+            <label class="block text-sm font-bold mb-2" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">
+              {{ 'timeline.vaccineNameLabel' | translate }}
+            </label>
+            <input
+              [(ngModel)]="editVaccineName"
+              type="text"
+              class="w-full px-4 py-3 rounded-xl border-2 transition-all"
+              [ngClass]="isDarkMode
+                ? 'bg-slate-800 border-slate-600 text-white focus:border-blue-500 focus:outline-none'
+                : 'bg-white border-slate-300 text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200'">
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-2" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">
+              {{ 'timeline.diseasesLabel' | translate }}
+            </label>
+            <input
+              [(ngModel)]="editVaccineDiseases"
+              type="text"
+              class="w-full px-4 py-3 rounded-xl border-2 transition-all"
+              [ngClass]="isDarkMode
+                ? 'bg-slate-800 border-slate-600 text-white focus:border-blue-500 focus:outline-none'
+                : 'bg-white border-slate-300 text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200'">
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-2" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">
+              {{ 'timeline.typeLabel' | translate }}
+            </label>
+            <select
+              [(ngModel)]="editVaccineAdministration"
+              class="w-full px-4 py-3 rounded-xl border-2 transition-all"
+              [ngClass]="isDarkMode
+                ? 'bg-slate-800 border-slate-600 text-white focus:border-blue-500 focus:outline-none'
+                : 'bg-white border-slate-300 text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200'">
+              <option value="injection">{{ 'timeline.administration.injection' | translate }}</option>
+              <option value="oral">{{ 'timeline.administration.oral' | translate }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-2" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">
+              {{ 'timeline.locationLabel' | translate }}
+            </label>
+            <select
+              [(ngModel)]="editVaccineLocation"
+              class="w-full px-4 py-3 rounded-xl border-2 transition-all"
+              [ngClass]="isDarkMode
+                ? 'bg-slate-800 border-slate-600 text-white focus:border-blue-500 focus:outline-none'
+                : 'bg-white border-slate-300 text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200'">
+              <option value="familyDoctor">{{ 'timeline.location.familyDoctor' | translate }}</option>
+              <option value="privateClinic">{{ 'timeline.location.privateClinic' | translate }}</option>
+              <option value="hospital">{{ 'timeline.location.hospital' | translate }}</option>
+              <option value="pediatricsOffice">{{ 'timeline.location.pediatricsOffice' | translate }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-2" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">
+              {{ 'timeline.painLevelLabel' | translate }}
+            </label>
+            <div class="flex items-center gap-4">
+              <input
+                [ngModel]="editVaccinePain()"
+                (ngModelChange)="editVaccinePain.set(+$event)"
+                type="range"
+                min="1"
+                max="10"
+                step="1"
+                class="w-full pain-slider">
+              <span class="text-sm font-bold w-8 text-right" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-700'">
+                {{ editVaccinePain() }}
+              </span>
+            </div>
+            <div class="pain-labels">
+              <span>{{ 'timeline.painLow' | translate }}</span>
+              <span>{{ 'timeline.painHigh' | translate }}</span>
+            </div>
+          </div>
+          <button
+            (click)="deleteOptionalVaccine(v.id)"
+            class="w-full py-3 rounded-2xl font-bold text-sm border-2 transition-all active:scale-95"
+            [ngClass]="isDarkMode
+              ? 'border-red-500 text-red-200 hover:bg-red-500/10'
+              : 'border-red-500 text-red-600 hover:bg-red-50'">
+            {{ 'timeline.deleteOptional' | translate }}
+          </button>
+        } @else {
+          <div class="space-y-3 text-sm">
+            <div><strong>{{ 'timeline.diseasesLabel' | translate }}:</strong> {{ v.diseases }}</div>
+            <div><strong>{{ 'timeline.typeLabel' | translate }}:</strong> {{ v.administration }}</div>
+            <div><strong>{{ 'timeline.locationLabel' | translate }}:</strong> {{ getLocationLabel(v.location) }}</div>
+          </div>
+        }
+      </div>
+    </app-modal-layout>
+  }
+
+<!-- Add Vaccine Modal -->
+ @if (modal.modalState().addVaccine) {
+  <app-modal-layout
+   [title]="'timeline.addOptionalTitle' | translate"
+   [icon]="'ADD'"
+   [theme]="'purple'"
+   [closeLabel]="'timeline.close' | translate"
+   [saveLabel]="'timeline.save' | translate"
+   [isSaveDisabled]="!isVaccineFormValid()"
+   (save)="addOptionalVaccine()"
+   (close)="modal.toggleAddVaccine()">
+   
       <div content class="space-y-5">
         <div>
           <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.vaccineNameLabel' | translate }} <span class="text-red-600">*</span></label>
@@ -257,15 +266,15 @@
             [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100 placeholder:text-slate-500' : 'bg-slate-50 border-slate-200 text-slate-800 placeholder:text-slate-400'">
         </div>
 
-        <div>
-          <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.dateLabel' | translate }} <span class="text-red-600">*</span></label>
-          <input 
-            [(ngModel)]="newVaccineDate"
-            type="date" 
-            lang="ro" 
-            class="w-full px-4 py-3 border-2 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
-            [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-800'">
-        </div>
+    <div>
+     <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.dateLabel' | translate }} <span class="text-red-600">*</span></label>
+     <input 
+      [(ngModel)]="newVaccineDate"
+      type="date" 
+      lang="ro" 
+      class="w-full px-4 py-3 border-2 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
+      [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-800'">
+    </div>
 
         <div>
           <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.diseasesLabel' | translate }}</label>
@@ -276,86 +285,65 @@
             class="w-full px-4 py-3 border-2 rounded-2xl text-sm font-semibold placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
             [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100 placeholder:text-slate-500' : 'bg-slate-50 border-slate-200 text-slate-800'">
         </div>
-
         <div>
-          <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.locationLabel' | translate }}</label>
-          <select 
-            [(ngModel)]="newVaccineLocation"
+          <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.typeLabel' | translate }}</label>
+          <select
+            [(ngModel)]="newVaccineAdministration"
             class="w-full px-4 py-3 border-2 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
             [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-800'">
-            <option value="familyDoctor">{{ 'timeline.location.familyDoctor' | translate }}</option>
-            <option value="privateClinic">{{ 'timeline.location.privateClinic' | translate }}</option>
-            <option value="hospital">{{ 'timeline.location.hospital' | translate }}</option>
-            <option value="pediatricsOffice">{{ 'timeline.location.pediatricsOffice' | translate }}</option>
+            <option value="injection">{{ 'timeline.administration.injection' | translate }}</option>
+            <option value="oral">{{ 'timeline.administration.oral' | translate }}</option>
           </select>
         </div>
-      </div>
-    </app-modal-layout>
-  }
 
-  <!-- Calendar Confirmation Modal -->
-  @if (showCalendarConfirm()) {
-    <div class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
-         (click)="showCalendarConfirm.set(false)">
-      
-      <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300 timeline-modal" [ngClass]="isDarkMode ? 'bg-slate-900/95 text-slate-100 shadow-black/60 border border-slate-800' : ''"
-           (click)="$event.stopPropagation()">
-        
-        <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg" [ngClass]="isDarkMode ? 'from-orange-500 to-red-500 shadow-black/40' : ''">
-          <span class="text-4xl">🔔</span>
-        </div>
-
-        <h3 class="text-xl font-black text-center mb-3" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ 'timeline.calendarQuestion' | translate }}</h3>
-        <p class="text-sm text-center mb-8 leading-relaxed" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">
-          {{ 'timeline.calendarInfo' | translate }}
-        </p>
-
-        <div class="flex gap-3">
-          <button (click)="showCalendarConfirm.set(false)" 
-                  class="flex-1 py-3 rounded-2xl font-bold text-sm active:scale-95 transition-all" [ngClass]="isDarkMode ? 'bg-slate-800 text-slate-100' : 'bg-slate-100 text-slate-700'">
-            {{ 'timeline.cancel' | translate }}
-          </button>
-          <button (click)="confirmCalendarReminder()" 
-                  class="flex-1 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-200 active:scale-95 transition-all" [ngClass]="isDarkMode ? 'shadow-black/40' : ''">
-            {{ 'timeline.continue' | translate }}
-          </button>
-        </div>
-      </div>
+    <div>
+     <label class="text-xs font-black uppercase tracking-widest block mb-2" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">{{ 'timeline.locationLabel' | translate }}</label>
+     <select 
+      [(ngModel)]="newVaccineLocation"
+      class="w-full px-4 py-3 border-2 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
+      [ngClass]="isDarkMode ? 'bg-slate-800 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-800'">
+      <option value="familyDoctor">{{ 'timeline.location.familyDoctor' | translate }}</option>
+      <option value="privateClinic">{{ 'timeline.location.privateClinic' | translate }}</option>
+      <option value="hospital">{{ 'timeline.location.hospital' | translate }}</option>
+      <option value="pediatricsOffice">{{ 'timeline.location.pediatricsOffice' | translate }}</option>
+     </select>
     </div>
-  }
+   </div>
+  </app-modal-layout>
+ }
 
-  <!-- Delete Confirmation Modal -->
-  @if (showDeleteConfirm()) {
-    <div class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
-         (click)="showDeleteConfirm.set(false)">
-      
-      <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300"
-           (click)="$event.stopPropagation()">
-        
-        <div class="w-16 h-16 bg-gradient-to-br from-red-400 to-red-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-          <span class="text-4xl">🗑️</span>
-        </div>
-
-        <h3 class="text-xl font-black text-slate-800 text-center mb-3">{{ 'timeline.deleteQuestion' | translate }}</h3>
-        <p class="text-sm text-slate-500 text-center mb-8 leading-relaxed">
-          {{ 'timeline.deleteWarning' | translate }}
-        </p>
-
-        <div class="flex gap-3">
-          <button (click)="showDeleteConfirm.set(false)" 
-                  class="flex-1 py-3 bg-slate-100 text-slate-700 rounded-2xl font-bold text-sm active:scale-95 transition-all">
-            {{ 'timeline.cancel' | translate }}
-          </button>
-          <button (click)="confirmDeleteVaccine()" 
-                  class="flex-1 py-3 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-red-200 active:scale-95 transition-all">
-            {{ 'timeline.delete' | translate }}
-          </button>
-        </div>
-      </div>
+ <!-- Calendar Confirmation Modal -->
+ @if (showCalendarConfirm()) {
+  <div class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
+     (click)="showCalendarConfirm.set(false)">
+   
+   <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-2xl animate-in zoom-in duration-300 timeline-modal" [ngClass]="isDarkMode ? 'bg-slate-900/95 text-slate-100 shadow-black/60 border border-slate-800' : ''"
+      (click)="$event.stopPropagation()">
+    
+    <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg" [ngClass]="isDarkMode ? 'from-orange-500 to-red-500 shadow-black/40' : ''">
+     <span class="text-3xl font-black tracking-wide">🔔</span>
     </div>
-  }
 
-  <!-- Vaccine Date Modal -->
+    <h3 class="text-xl font-black text-center mb-3" [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-800'">{{ 'timeline.calendarQuestion' | translate }}</h3>
+    <p class="text-sm text-center mb-8 leading-relaxed" [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-500'">
+     {{ 'timeline.calendarInfo' | translate }}
+    </p>
+
+    <div class="flex gap-3">
+     <button (click)="showCalendarConfirm.set(false)" 
+         class="flex-1 py-3 rounded-2xl font-bold text-sm active:scale-95 transition-all" [ngClass]="isDarkMode ? 'bg-slate-800 text-slate-100' : 'bg-slate-100 text-slate-700'">
+      {{ 'timeline.cancel' | translate }}
+     </button>
+     <button (click)="confirmCalendarReminder()" 
+         class="flex-1 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-2xl font-bold text-sm shadow-lg shadow-orange-200 active:scale-95 transition-all" [ngClass]="isDarkMode ? 'shadow-black/40' : ''">
+      {{ 'timeline.continue' | translate }}
+     </button>
+    </div>
+   </div>
+  </div>
+ }
+
+ <!-- Vaccine Date Modal -->
   @if (showVaccineDateModal() && selectedVaccineForDate(); as item) {
     <app-modal-layout 
       [title]="'timeline.vaccineDateTitle' | translate" 
@@ -388,14 +376,14 @@
     </app-modal-layout>
   }
 
-  <!-- Page Footer -->
+<!-- Page Footer -->
  </div>
-  <app-page-footer 
-    backRoute="/" 
-    [backLabel]="'timeline.back' | translate" 
-    [addLabel]="'timeline.add' | translate" 
-    buttonColor="purple"
-    [hidden]="modal.modalState().addVaccine || selectedVaccine() || showVaccineDateModal()"
-    (add)="modal.toggleAddVaccine()">
-  </app-page-footer>
+ <app-page-footer 
+  backRoute="/" 
+  [backLabel]="'timeline.back' | translate" 
+  [addLabel]="'timeline.add' | translate" 
+  buttonColor="purple"
+  [hidden]="modal.modalState().addVaccine || showDetailsModal() || showVaccineDateModal()"
+  (add)="modal.toggleAddVaccine()">
+ </app-page-footer>
 </div>

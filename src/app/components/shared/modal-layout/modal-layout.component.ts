@@ -12,6 +12,8 @@ import { ModalService } from '../../../services/modal.service';
 export class ModalLayoutComponent implements OnInit, OnDestroy {
   private modal = inject(ModalService);
   private document = inject(DOCUMENT);
+  private scrollY = 0;
+  private touchMoveHandler?: (event: TouchEvent) => void;
   
   title = input.required<string>();
   icon = input<string>('');
@@ -72,7 +74,21 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    document.body.style.overflow = 'hidden';
+    const doc = this.document;
+    this.scrollY = window.scrollY || 0;
+
+    doc.documentElement.style.overflow = 'hidden';
+    doc.body.style.overflow = 'hidden';
+    doc.body.style.position = 'fixed';
+    doc.body.style.top = `-${this.scrollY}px`;
+    doc.body.style.left = '0';
+    doc.body.style.right = '0';
+    doc.body.style.width = '100%';
+
+    this.touchMoveHandler = (event: TouchEvent) => {
+      event.preventDefault();
+    };
+    doc.addEventListener('touchmove', this.touchMoveHandler, { passive: false });
     
     // Watch for dark mode changes and trigger change detection
     const observer = new MutationObserver(() => {
@@ -86,6 +102,18 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    document.body.style.overflow = '';
+    const doc = this.document;
+    if (this.touchMoveHandler) {
+      doc.removeEventListener('touchmove', this.touchMoveHandler);
+      this.touchMoveHandler = undefined;
+    }
+    doc.documentElement.style.overflow = '';
+    doc.body.style.overflow = '';
+    doc.body.style.position = '';
+    doc.body.style.top = '';
+    doc.body.style.left = '';
+    doc.body.style.right = '';
+    doc.body.style.width = '';
+    window.scrollTo(0, this.scrollY);
   }
 }

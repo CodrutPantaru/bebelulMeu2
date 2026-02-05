@@ -1621,6 +1621,7 @@
     "tryAnotherFilter": "Changez de filtre",
     "locationLabel": "Lieu",
     "typeLabel": "Type",
+    "painLevelLabel": "Niveau de douleur",
     "procedureLabel": "Mode",
     "discomfort": "Inconfort estimé",
     "reactions": "Effets possibles",
@@ -1664,7 +1665,13 @@
     "marked": "Fait",
     "modify": "Modifier",
     "vaccineDateLabel": "La date à laquelle le vaccin a été administré",
-    "vaccineDateTitle": "Date d'administration"
+    "vaccineDateTitle": "Date d'administration",
+    "administration": {
+      "injection": "Injection",
+      "oral": "Oral"
+    },
+    "painLow": "Faible",
+    "painHigh": "Eleve"
   },
   "countries": {
     "ro": "Roumanie",

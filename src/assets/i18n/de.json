@@ -1621,6 +1621,7 @@
     "tryAnotherFilter": "Anderen Filter versuchen",
     "locationLabel": "Ort",
     "typeLabel": "Typ",
+    "painLevelLabel": "Schmerzlevel",
     "procedureLabel": "Verabreichung",
     "discomfort": "Geschätzte Unannehmlichkeit",
     "reactions": "Mögliche Reaktionen",
@@ -1664,7 +1665,13 @@
     "marked": "Erledigt",
     "modify": "Ändern",
     "vaccineDateLabel": "Das Datum, an dem der Impfstoff verabreicht wurde",
-    "vaccineDateTitle": "Datum der Verabreichung"
+    "vaccineDateTitle": "Datum der Verabreichung",
+    "administration": {
+      "injection": "Injektion",
+      "oral": "Oral"
+    },
+    "painLow": "Niedrig",
+    "painHigh": "Hoch"
   },
   "countries": {
     "ro": "Rumänien",
