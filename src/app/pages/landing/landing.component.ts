@@ -37,10 +37,12 @@ import { ToolButtonComponent, ToolButtonConfig } from "../../components/shared/t
 import { AffiliateService } from "../../services/affiliate.service";
 import { UsefulNumbersService } from "../../services/useful-numbers.service";
 import { DarkModeService } from "../../services/dark-mode.service";
-import { QuickDiaperModalComponent } from "./modals/quick-diaper-modal.component";
-import { QuickFeedingModalComponent } from "./modals/quick-feeding-modal.component";
-import { DiaperAssignmentModalComponent } from "./modals/diaper-assignment-modal.component";
-import { DiaperWarningModalComponent } from "./modals/diaper-warning-modal.component";
+import { LandingEmptyContentComponent } from "./landing-empty-content.component";
+import { LandingBottomNavComponent } from "./landing-bottom-nav.component";
+import { CountryLanguageCode, CountryLanguageSelectorComponent } from "../../components/country-language-selector/country-language-selector.component";
+import { LandingQuickFeedingActionComponent } from "./quick-actions/quick-feeding-action.component";
+import { LandingQuickDiaperActionComponent } from "./quick-actions/quick-diaper-action.component";
+import { LandingDoseActionComponent } from "./quick-actions/dose-action.component";
 
 @Component({
   selector: 'app-landing',
@@ -53,10 +55,12 @@ import { DiaperWarningModalComponent } from "./modals/diaper-warning-modal.compo
     ModalLayoutComponent, 
     ToolButtonComponent, 
     TranslatePipe,
-    QuickDiaperModalComponent,
-    QuickFeedingModalComponent,
-    DiaperAssignmentModalComponent,
-    DiaperWarningModalComponent
+    LandingEmptyContentComponent,
+    LandingBottomNavComponent,
+    CountryLanguageSelectorComponent,
+    LandingQuickFeedingActionComponent,
+    LandingQuickDiaperActionComponent,
+    LandingDoseActionComponent
   ],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css'],
@@ -112,8 +116,8 @@ export class LandingComponent implements OnInit, OnDestroy {
   babyName = '';
   birthDate = new Date().toISOString().split('T')[0];
   babySex: 'male' | 'female' = 'male';
-  babyCountry: 'ro' | 'en' | 'it' | 'fr' | 'es' | 'de' | 'nl' | 'pl' | 'pt' = 'ro';
-  editChildCountry: 'ro' | 'en' | 'it' | 'fr' | 'es' | 'de' | 'nl' | 'pl' | 'pt' = 'ro';
+  babyCountry: CountryLanguageCode = 'ro';
+  editChildCountry: CountryLanguageCode = 'ro';
   showChildDrawer = signal(false);
   selectedChildId = signal<string | null>(null);
   

@@ -83,21 +83,21 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
 
         <!-- Breastfeeding Timer (only for direct breastmilk) -->
         @if (feedingForm().type === 'breastmilk') {
-        <div class="bg-gradient-to-br from-blue-50 dark:from-blue-900/30 to-indigo-50 dark:to-indigo-900/30 border-2 border-blue-200 dark:border-blue-600 rounded-xl p-4 mt-4">
+        <div class="bg-gradient-to-br from-white via-blue-50 to-indigo-100/70 dark:from-slate-900 dark:via-blue-950/70 dark:to-indigo-950/70 border-2 border-blue-300 dark:border-blue-500 rounded-xl p-4 mt-4">
 
           @if (!isBreastfeedingActive()) {
           <!-- Inactive State - Compact -->
           <div class="space-y-3 text-center">
-            <p class="text-sm font-bold text-blue-700 dark:text-blue-400">{{ 'landing.breastfeedingTimer' | translate }}</p>
+            <p class="text-sm font-bold text-blue-900 dark:text-blue-200">{{ 'landing.breastfeedingTimer' | translate }}</p>
 
             <!-- Breast Side Selector -->
             <div class="flex gap-2 justify-center">
               <button (click)="breastSide.set('left')"
-                [ngClass]="breastSide() === 'left' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : isDarkMode ? 'px-4 py-2 bg-slate-700 border-2 border-slate-600 rounded-lg font-bold text-sm text-slate-100' : 'px-4 py-2 bg-slate-100 border-2 border-slate-300 rounded-lg font-bold text-sm text-slate-800'">
+                [ngClass]="breastSide() === 'left' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : isDarkMode ? 'px-4 py-2 bg-slate-700 border-2 border-slate-600 rounded-lg font-bold text-sm text-slate-100' : 'px-4 py-2 bg-white border-2 border-slate-400 rounded-lg font-bold text-sm text-slate-900'">
                 {{ 'landing.leftBreast' | translate }}
               </button>
               <button (click)="breastSide.set('right')"
-                [ngClass]="breastSide() === 'right' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : isDarkMode ? 'px-4 py-2 bg-slate-700 border-2 border-slate-600 rounded-lg font-bold text-sm text-slate-100' : 'px-4 py-2 bg-slate-100 border-2 border-slate-300 rounded-lg font-bold text-sm text-slate-800'">
+                [ngClass]="breastSide() === 'right' ? 'px-4 py-2 bg-pink-500 text-white rounded-lg font-bold text-sm' : isDarkMode ? 'px-4 py-2 bg-slate-700 border-2 border-slate-600 rounded-lg font-bold text-sm text-slate-100' : 'px-4 py-2 bg-white border-2 border-slate-400 rounded-lg font-bold text-sm text-slate-900'">
                 {{ 'landing.rightBreast' | translate }}
               </button>
             </div>
@@ -109,26 +109,26 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
           </div>
           } @else {
           <!-- Active State - Compact Timer -->
-          <div class="space-y-3">
+          <div [ngClass]="isDarkMode ? 'space-y-3 text-slate-100' : 'space-y-3 text-slate-900'">
             <!-- Timer Display -->
             <div class="text-center">
-              <div class="text-5xl font-black tabular-nums text-blue-600 dark:text-blue-400">
+              <div class="text-5xl font-black tabular-nums text-blue-900 dark:text-blue-100">
                 {{ formatBreastfeedingTime() }}
               </div>
-              <p class="text-xs mt-1 text-slate-700 dark:text-slate-400">
-                {{ 'landing.currentBreast' | translate }} <span class="font-bold text-pink-600">{{ breastSide() === 'left' ? ('landing.leftBreast' | translate) : ('landing.rightBreast' | translate) }}</span>
+              <p class="text-xs mt-1 text-slate-900 dark:text-slate-200">
+                {{ 'landing.currentBreast' | translate }} <span class="font-bold text-pink-700 dark:text-pink-300">{{ breastSide() === 'left' ? ('landing.leftBreast' | translate) : ('landing.rightBreast' | translate) }}</span>
               </p>
             </div>
 
             <!-- Quick Duration Summary -->
-            <div [ngClass]="isDarkMode ? 'bg-slate-700 rounded-lg p-3 text-xs space-y-1 text-center text-slate-100' : 'bg-slate-100 rounded-lg p-3 text-xs space-y-1 text-center text-slate-800'">
-              <div class="text-slate-800 dark:text-slate-300 flex justify-between items-center text-sm font-bold">
-                <span>{{ 'landing.leftBreast' | translate }}</span>
-                <span class="font-mono">{{ formatTime(leftBreastDuration()) }}</span>
+            <div [ngClass]="isDarkMode ? 'bg-slate-800 border border-slate-600 rounded-lg p-3 text-xs space-y-1 text-center' : 'bg-slate-50 border-2 border-slate-400 rounded-lg p-3 text-xs space-y-1 text-center'">
+              <div [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-950'" class="flex justify-between items-center text-sm font-bold">
+                <span [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-950'">{{ 'landing.leftBreast' | translate }}</span>
+                <span [ngClass]="isDarkMode ? 'text-blue-200' : 'text-blue-900'" class="font-mono">{{ formatTime(leftBreastDuration()) }}</span>
               </div>
-              <div class="text-slate-800 dark:text-slate-300 flex justify-between items-center text-sm font-bold">
-                <span>{{ 'landing.rightBreast' | translate }}</span>
-                <span class="font-mono">{{ formatTime(rightBreastDuration()) }}</span>
+              <div [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-950'" class="flex justify-between items-center text-sm font-bold">
+                <span [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-950'">{{ 'landing.rightBreast' | translate }}</span>
+                <span [ngClass]="isDarkMode ? 'text-blue-200' : 'text-blue-900'" class="font-mono">{{ formatTime(rightBreastDuration()) }}</span>
               </div>
             </div>
 
@@ -272,7 +272,7 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
         }
 
         <!-- Link to Settings (only for breastmilk) -->
-        @if (feedingForm().type === 'breastmilk') {
+        @if (feedingForm().type === 'breastmilk' && !isBreastfeedingActive()) {
         <div [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="flex items-center justify-center gap-2 text-xs">
           <span>⚙️</span>
           <a routerLink="/config" [ngClass]="isDarkMode ? 'hover:text-slate-300' : 'hover:text-slate-800'" class="font-bold">{{ 'landing.configureBreastflow' | translate }}</a>
