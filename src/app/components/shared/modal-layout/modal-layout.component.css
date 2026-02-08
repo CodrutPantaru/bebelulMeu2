@@ -1,5 +1,8 @@
 .modal-content {
-  max-height: calc(90vh - 180px);
+  max-height: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 /* Light mode */
