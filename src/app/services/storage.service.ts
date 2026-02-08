@@ -727,4 +727,22 @@ export class StorageService {
   setDefaultFeedingType(type: 'breastmilk' | 'pumped' | 'formula') {
     this.scopedStorage.setItem('quick_feeding_default_type', type);
   }
+
+  // Report preferences (AppReports)
+  getReportPrefs(): any | null {
+    try {
+      const raw = this.scopedStorage.getItem('report_prefs');
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  saveReportPrefs(prefs: any): void {
+    try {
+      this.scopedStorage.setItem('report_prefs', JSON.stringify(prefs));
+    } catch {
+      // ignore storage errors
+    }
+  }
 }

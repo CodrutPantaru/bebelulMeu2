@@ -107,7 +107,8 @@
       "tablets": "Tablette",
       "capsules": "Kapsel",
       "sachets": "Umschläge",
-      "doses": "DOSEN"
+      "doses": "DOSEN",
+      "drops": "Tropfen"
     }
   },
   "errors": {
@@ -372,7 +373,7 @@
       "total": "Gesamt",
       "wet": "💧 Nass",
       "poop": "💩 Stuhl",
-      "dry": "✨ Sauber",
+      "dry": "🥣 Gemischt",
       "averagePerDay": "Schnitt/Tag"
     },
     "chart": {
@@ -390,7 +391,7 @@
     "changeTypes": {
       "wet": "Nass",
       "poop": "Stuhl",
-      "dry": "Sauber"
+      "dry": "Gemischt"
     },
     "stock": {
       "consumed": "📦 Vom Vorrat abgezogen",
@@ -553,14 +554,14 @@
         "note": "Dies sind Richtwerte. Jedes Baby? es ist einzigartig. Beratung? den Kinderarzt für eine individuelle Dosierung."
       },
       "steps": {
-        "title": "Schritte zur sicheren Vorbereitung? der Formel",
         "1": "1. Bereiten Sie das Wasser vor: Kochen Sie das Wasser und lassen Sie es kalt werden. Für Babys unter 3 Monaten ist es wichtig, dass Sie Ap? Wohnung? getestet? mikrobiologisch oder Wasser? gekocht? Mir ist kalt.",
         "2": "2. Messen? mit Präzision: Verwenden Sie nur das Maß aus der Box. Soll ich hinzufügen? rasierte Maßnahmen, ohne? um das Pulver zu pressen.",
         "3": "3. Optimale Temperatur?: Das Wasser muss? habe ich ca. 37-40°C (immer am Handgelenk prüfen).",
         "4": "4. Auf die Reihenfolge kommt es an: Zuerst das Wasser in die Flasche geben, dann hinzufügen? Pulver (um die richtige Konzentration sicherzustellen?).",
         "5": "5. Homogenisieren?: Rühren? Ok, bis sich das Pulver auflöst? Ganz ohne Klumpen?",
         "6": "6. Muss ich nachsehen? nochmal: Die Milch muss? warm und nicht heiß sein (um Verbrennungen zu vermeiden).",
-        "7": "7. Erhaltungsregel: Formel vorbereitet? werden sie verzehrt? ?höchstens eine Stunde?. Erhitzen Sie die restliche Milch nicht erneut!"
+        "7": "7. Erhaltungsregel: Formel vorbereitet? werden sie verzehrt? ?höchstens eine Stunde?. Erhitzen Sie die restliche Milch nicht erneut!",
+        "title": "Schritte zur sicheren Vorbereitung? der Formel"
       },
       "tolerance": {
         "title": "Zeichen das? verträgt das Baby das nicht? Formel",
@@ -881,6 +882,11 @@
           "4": "erzeugen? ein vollständiger Gesundheitsbericht für den Notfall?? oder Routinekontrolle?",
           "5": "Bist du hungrig? Erinnerungen (Alarme) für Medikamente mit fester Verabreichung? (Antibiotika, Vitamine)."
         }
+      }
+    },
+    "placeholders": {
+      "dose": {
+        "drops": "z. B. 5 Tropfen, 10 Tropfen"
       }
     }
   },
@@ -1247,7 +1253,8 @@
         "pills": "z.B. 1 Tablette/Tag, 2 Tabletten",
         "capsules": "z.B. 1 Kapsel/Tag, 2 Kapseln",
         "sachets": "z.B. 1 Beutel/Tag, 2 Beutel",
-        "doses": "z.B. 1 Dosis/Tag, 2 Dosen"
+        "doses": "z.B. 1 Dosis/Tag, 2 Dosen",
+        "drops": "z. B. 5 Tropfen/Tag, 10 Tropfen"
       },
       "medicineName": "z.B. Nurofen",
       "medicineNotes": "z.B. Charge, Rezept",
@@ -1391,7 +1398,8 @@
       "variant": "Var.",
       "grams": "g",
       "notesPlaceholder": "Schlaf, Appetit etc.",
-      "futureWarning": "Achtung! Sie haben ein Datum in der Zukunft gewählt. Dies kann Statistiken beeinflussen."
+      "futureWarning": "Achtung! Sie haben ein Datum in der Zukunft gewählt. Dies kann Statistiken beeinflussen.",
+      "noLot": "No batch (outside stock)"
     },
     "types": {
       "breastmilk": "Brust",
@@ -1613,6 +1621,7 @@
     "tryAnotherFilter": "Anderen Filter versuchen",
     "locationLabel": "Ort",
     "typeLabel": "Typ",
+    "painLevelLabel": "Schmerzlevel",
     "procedureLabel": "Verabreichung",
     "discomfort": "Geschätzte Unannehmlichkeit",
     "reactions": "Mögliche Reaktionen",
@@ -1656,7 +1665,13 @@
     "marked": "Erledigt",
     "modify": "Ändern",
     "vaccineDateLabel": "Das Datum, an dem der Impfstoff verabreicht wurde",
-    "vaccineDateTitle": "Datum der Verabreichung"
+    "vaccineDateTitle": "Datum der Verabreichung",
+    "administration": {
+      "injection": "Injektion",
+      "oral": "Oral"
+    },
+    "painLow": "Niedrig",
+    "painHigh": "Hoch"
   },
   "countries": {
     "ro": "Rumänien",
@@ -2206,7 +2221,7 @@
     "diaperType": "Windelstatus",
     "wet": "Nass",
     "poop": "Stuhl",
-    "dry": "Sauber",
+    "dry": "Gemischt",
     "notesLabel": "Beobachtungen",
     "normalPlaceholder": "z.B. Normal",
     "diaperBatchLabel": "📦 Windelpaket",
@@ -2787,7 +2802,61 @@
     "feedingSessions": "Fütterungssitzungen",
     "totalFeeding": "Gesamte Fütterung",
     "avgFeeding": "Durchschnittliche Fütterung",
-    "pdfError": "Fehler beim Generieren der PDF-Datei. Überprüfen? Konsole für Einzelheiten."
+    "pdfError": "Fehler beim Generieren der PDF-Datei. Überprüfen? Konsole für Einzelheiten.",
+    "dailyFeedingVolumeChart": "T?gliche Gesamtmenge (ml)",
+    "wet": "Nass",
+    "poop": "Stuhl",
+    "dry": "Trocken",
+    "temperatureHistory": "Temperature history",
+    "noTemperatureEntries": "No temperature entries.",
+    "temperatureValue": "Temperature",
+    "diversificationHistory": "Diversification history",
+    "noDiversificationEntries": "No diversification entries.",
+    "food": "Food",
+    "category": "Category",
+    "stage": "Stage",
+    "introducedAt": "Introduced",
+    "liked": "Liked",
+    "rejected": "Rejected",
+    "neutral": "Neutral",
+    "developmentHistory": "Development history",
+    "noDevelopmentEntries": "No development entries.",
+    "milestone": "Milestone",
+    "teethingHistory": "Teething history",
+    "noTeethingEntries": "No teething entries.",
+    "tooth": "Tooth",
+    "stocksSection": "Stocks",
+    "stocksDiapers": "Diapers stock",
+    "stocksFormula": "Formula stock",
+    "stocksMedicines": "Medicines stock",
+    "stock": "Stock",
+    "remainingPortions": "Remaining portions",
+    "noStockEntries": "No stock entries.",
+    "quantity": "Quantity",
+    "brand": "Brand",
+    "size": "Size",
+    "formulaBatch": "Formula batch",
+    "avg": "Average",
+    "max": "Max",
+    "completed": "Completed",
+    "emerged": "Erupted",
+    "chartDisplay": "Chart display",
+    "chartStacked": "Stacked (all together)",
+    "chartSeparate": "Separate charts",
+    "diaperOptions": "Diaper chart options",
+    "sleepChartAuto": "The sleep chart is included automatically when sleep history is selected.",
+    "validationSelectSleepQualities": "Select at least one sleep quality.",
+    "timeRange": "Time range",
+    "sleepQuality": "Sleep quality",
+    "hours": "Hours",
+    "time": "Time",
+    "feedingType": "Feeding type",
+    "totalBreast": "Total breast",
+    "totalMixed": "Total mixed",
+    "totalFormula": "Total formula",
+    "totalDay": "Total day",
+    "pageOf": "Page {{current}} of {{total}}",
+    "missingSectionsNotice": "Sections {{sections}} have no recorded data for the report period ({{period}})."
   },
   "welcomeHero": {
     "defaultTitle": "Hallo! Willkommen bei MioBebe.",

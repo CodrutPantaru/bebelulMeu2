@@ -165,4 +165,25 @@ export class VaccineService {
       // Remove failed
     }
   }
+
+  /**
+   * Update an optional vaccine
+   */
+  updateOptionalVaccine(vaccineId: string, childId: string, patch: Partial<VaccineItem>): void {
+    try {
+      const stored = this.scopedStorage.getItem('optional_vaccines') || localStorage.getItem('optional_vaccines');
+      if (!stored) return;
+      const allOptional: VaccineItem[] = JSON.parse(stored);
+      const updated = allOptional.map(v => {
+        if (v.id === vaccineId && v.childId === childId) {
+          return { ...v, ...patch };
+        }
+        return v;
+      });
+      this.scopedStorage.setItem('optional_vaccines', JSON.stringify(updated));
+      this.optionalVaccinesVersion.update(v => v + 1);
+    } catch (e) {
+      // Update failed
+    }
+  }
 }

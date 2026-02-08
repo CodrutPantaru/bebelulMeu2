@@ -1,5 +1,5 @@
 export type MedicineStatus = 'active' | 'expired' | 'discarded';
-export type MedicineUnit = 'ml' | 'comprimate' | 'capsule' | 'plicuri' | 'doze';
+export type MedicineUnit = 'ml' | 'comprimate' | 'capsule' | 'plicuri' | 'doze' | 'picaturi';
 
 export interface Medicine {
   id: string;

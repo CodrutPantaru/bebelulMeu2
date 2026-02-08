@@ -1,5 +1,5 @@
-﻿import { CommonModule, DOCUMENT } from '@angular/common';
-import { Component, inject, Input, signal, HostListener, ElementRef, effect, Renderer2 } from '@angular/core';
+﻿import { CommonModule } from '@angular/common';
+import { Component, inject, Input, signal, HostListener, ElementRef, effect } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
@@ -23,6 +23,7 @@ import { ModalService } from '../../services/modal.service';
 import { TestDataService } from '../../services/test-data.service';
 import { PlatformConfigService } from '../../services/platform-config.service';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';
+import { DarkModeService } from '../../services/dark-mode.service';
 @Component({
   selector: 'app-header',
   standalone: true,
@@ -61,8 +62,7 @@ export class Header {
   private stripe = inject(StripeService);
   private toast = inject(ToastService);
   private elementRef = inject(ElementRef);
-  private document = inject(DOCUMENT);
-  private renderer = inject(Renderer2);
+  private darkModeService = inject(DarkModeService);
   modal = inject(ModalService);
   private translate = inject(TranslateService);
   menuOpen = signal(false);
@@ -71,7 +71,7 @@ export class Header {
   private usesDefaultSubtitle: boolean = true;
 
   get isDarkMode(): boolean {
-    return this.document.documentElement.classList.contains('dark');
+    return this.darkModeService.getDarkMode();
   }
 
   isLoggingOut = signal(false);
@@ -166,13 +166,7 @@ export class Header {
 
   toggleDarkMode() {
     this.ignoreNextClick = true;
-    if (this.isDarkMode) {
-      this.renderer.removeClass(this.document.documentElement, 'dark');
-      localStorage.removeItem('darkMode');
-    } else {
-      this.renderer.addClass(this.document.documentElement, 'dark');
-      localStorage.setItem('darkMode', 'true');
-    }
+    this.darkModeService.toggleDarkMode();
     this.closeMenu();
   }
 

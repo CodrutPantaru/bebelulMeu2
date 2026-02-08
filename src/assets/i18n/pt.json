@@ -107,7 +107,8 @@
       "tablets": "comprimido",
       "capsules": "cápsula",
       "sachets": "envelopes",
-      "doses": "DOSES"
+      "doses": "DOSES",
+      "drops": "gotas"
     }
   },
   "errors": {
@@ -372,7 +373,7 @@
       "total": "Total",
       "wet": "💧 Xixi",
       "poop": "💩 Cocó",
-      "dry": "✨ Limpa",
+      "dry": "🥣 Misto",
       "averagePerDay": "Média/Dia"
     },
     "chart": {
@@ -390,7 +391,7 @@
     "changeTypes": {
       "wet": "Xixi",
       "poop": "Cocó",
-      "dry": "Limpa"
+      "dry": "Misto"
     },
     "stock": {
       "consumed": "📦 Consumido do estoque",
@@ -553,14 +554,14 @@
         "note": "Estes são valores indicativos. Cada bebê? é único. Consultoria? ao pediatra para uma dosagem personalizada."
       },
       "steps": {
-        "title": "Passos para uma preparação segura? da fórmula",
         "1": "1. Prepare a água: Ferva a água e deixe esfriar. Para bebês menores de 3 meses é imprescindível usar ap? plano? testado? microbiológico ou água? fervido? Estou com frio.",
         "2": "2. Medir? com precisão: Use apenas a medida da caixa. Eu adiciono? medidas raspadas, sem? para pressionar o pó.",
         "3": "3. Temperatura ideal?: A água deve? tenho cerca de 37-40°C (verifique sempre no pulso).",
         "4": "4. A ordem é importante: coloque primeiro a água na garrafa e depois adicione? pó (para garantir a concentração correta?).",
         "5": "5. Homogeneizar?: Agitar? ok até quando o pó se dissolve? completamente sem grumos?",
         "6": "6. Devo verificar? novamente: O leite deve? esteja morno, não quente (para evitar queimaduras).",
-        "7": "7. Regra de conservação: Fórmula preparada? eles são consumidos? ?no máximo uma hora?. Não reaqueça o leite restante!"
+        "7": "7. Regra de conservação: Fórmula preparada? eles são consumidos? ?no máximo uma hora?. Não reaqueça o leite restante!",
+        "title": "Passos para uma preparação segura? da fórmula"
       },
       "tolerance": {
         "title": "Sinais disso? o bebê não tolera? fórmula",
@@ -881,6 +882,11 @@
           "4": "gerar? um relatório de saúde completo em caso de emergência?? ou controle de rotina?.",
           "5": "Está com fome? lembretes (alarmes) para medicamentos com administração fixa? (antibióticos, vitaminas)."
         }
+      }
+    },
+    "placeholders": {
+      "dose": {
+        "drops": "Ex.: 5 gotas, 10 gotas"
       }
     }
   },
@@ -1247,7 +1253,8 @@
         "pills": "Ex: 1 comprimido/dia, 2 comprimidos",
         "capsules": "Ex: 1 cápsula/dia, 2 cápsulas",
         "sachets": "Ex: 1 saqueta/dia, 2 saquetas",
-        "doses": "Ex: 1 dose/dia, 2 doses"
+        "doses": "Ex: 1 dose/dia, 2 doses",
+        "drops": "Ex.: 5 gotas/dia, 10 gotas"
       },
       "medicineName": "Ex: Ben-u-ron",
       "medicineNotes": "Ex: lote, prescrição",
@@ -1391,7 +1398,8 @@
       "variant": "Var",
       "grams": "g",
       "notesPlaceholder": "sono, apetite etc.",
-      "futureWarning": "Atenção! Selecionou uma data no futuro. Isto pode afetar estatísticas e timers."
+      "futureWarning": "Atenção! Selecionou uma data no futuro. Isto pode afetar estatísticas e timers.",
+      "noLot": "No batch (outside stock)"
     },
     "types": {
       "breastmilk": "Peito",
@@ -1613,6 +1621,7 @@
     "tryAnotherFilter": "Tente outro filtro",
     "locationLabel": "Localização",
     "typeLabel": "Tipo",
+    "painLevelLabel": "Nivel de dor",
     "procedureLabel": "Procedimento de administração",
     "discomfort": "Desconforto estimado",
     "reactions": "Possíveis reações",
@@ -1656,7 +1665,13 @@
     "marked": "Feito",
     "modify": "Alterar",
     "vaccineDateLabel": "A data em que a vacina foi administrada",
-    "vaccineDateTitle": "Data de administração"
+    "vaccineDateTitle": "Data de administração",
+    "administration": {
+      "injection": "Inje??o",
+      "oral": "Oral"
+    },
+    "painLow": "Baixo",
+    "painHigh": "Alto"
   },
   "countries": {
     "ro": "Roménia",
@@ -2206,7 +2221,7 @@
     "diaperType": "Estado da fralda",
     "wet": "Xixi",
     "poop": "Cocó",
-    "dry": "Limpa",
+    "dry": "Misto",
     "notesLabel": "Observações",
     "normalPlaceholder": "Ex: Normal",
     "diaperBatchLabel": "📦 Pacote de fraldas",
@@ -2787,7 +2802,61 @@
     "feedingSessions": "Sessões de alimentação",
     "totalFeeding": "Alimentação total",
     "avgFeeding": "Alimentação média",
-    "pdfError": "Erro ao gerar PDF. Verificar? console para obter detalhes."
+    "pdfError": "Erro ao gerar PDF. Verificar? console para obter detalhes.",
+    "dailyFeedingVolumeChart": "Volume total di?rio (ml)",
+    "wet": "Molhado",
+    "poop": "Fezes",
+    "dry": "Seco",
+    "temperatureHistory": "Temperature history",
+    "noTemperatureEntries": "No temperature entries.",
+    "temperatureValue": "Temperature",
+    "diversificationHistory": "Diversification history",
+    "noDiversificationEntries": "No diversification entries.",
+    "food": "Food",
+    "category": "Category",
+    "stage": "Stage",
+    "introducedAt": "Introduced",
+    "liked": "Liked",
+    "rejected": "Rejected",
+    "neutral": "Neutral",
+    "developmentHistory": "Development history",
+    "noDevelopmentEntries": "No development entries.",
+    "milestone": "Milestone",
+    "teethingHistory": "Teething history",
+    "noTeethingEntries": "No teething entries.",
+    "tooth": "Tooth",
+    "stocksSection": "Stocks",
+    "stocksDiapers": "Diapers stock",
+    "stocksFormula": "Formula stock",
+    "stocksMedicines": "Medicines stock",
+    "stock": "Stock",
+    "remainingPortions": "Remaining portions",
+    "noStockEntries": "No stock entries.",
+    "quantity": "Quantity",
+    "brand": "Brand",
+    "size": "Size",
+    "formulaBatch": "Formula batch",
+    "avg": "Average",
+    "max": "Max",
+    "completed": "Completed",
+    "emerged": "Erupted",
+    "chartDisplay": "Chart display",
+    "chartStacked": "Stacked (all together)",
+    "chartSeparate": "Separate charts",
+    "diaperOptions": "Diaper chart options",
+    "sleepChartAuto": "The sleep chart is included automatically when sleep history is selected.",
+    "validationSelectSleepQualities": "Select at least one sleep quality.",
+    "timeRange": "Time range",
+    "sleepQuality": "Sleep quality",
+    "hours": "Hours",
+    "time": "Time",
+    "feedingType": "Feeding type",
+    "totalBreast": "Total breast",
+    "totalMixed": "Total mixed",
+    "totalFormula": "Total formula",
+    "totalDay": "Total day",
+    "pageOf": "Page {{current}} of {{total}}",
+    "missingSectionsNotice": "Sections {{sections}} have no recorded data for the report period ({{period}})."
   },
   "welcomeHero": {
     "defaultTitle": "Olá! Bem-vindo ao MioBebe.",

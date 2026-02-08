@@ -9,7 +9,8 @@ import { ModalService } from '../../services/modal.service';
 import { Header } from '../../components/header/header';
 
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
-import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { VaccineItem } from '../../models/vaccine-item.model';
+import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';
+import { VaccineItem } from '../../models/vaccine-item.model';
 
 @Component({
   selector: 'app-timeline',
@@ -29,13 +30,19 @@ export class TimelineComponent implements OnInit {
   // Map of childId -> array of vaccine ids marked done (scoped per user via StorageService)
   doneMap = this.storage.vaccineDoneMap;
   currentFilter = signal<'timeline.allVaccines' | 'timeline.upcoming' | 'timeline.completed' | string>('timeline.allVaccines');
-  selectedVaccine = signal<any | null>(null);
+  selectedVaccineDetails = signal<any | null>(null);
   selectedVaccineForDate = signal<any | null>(null);
   vaccineDate = signal<string>(this.getTodayDate());
   newVaccineName = signal('');
   newVaccineDate = signal('');
   newVaccineDiseases = signal('');
-  newVaccineLocation = signal(this.translate.instant('timeline.location.familyDoctor'));
+  newVaccineLocation = signal('familyDoctor');
+  newVaccineAdministration = signal<'injection' | 'oral'>('injection');
+  editVaccineName = signal('');
+  editVaccineAdministration = signal<'injection' | 'oral'>('injection');
+  editVaccineDiseases = signal('');
+  editVaccineLocation = signal('');
+  editVaccinePain = signal(3);
   
   isVaccineFormValid = computed(() => {
     return this.newVaccineName().trim().length > 0 && this.newVaccineDate().trim().length > 0;
@@ -44,13 +51,8 @@ export class TimelineComponent implements OnInit {
   showCalendarConfirm = signal(false);
   pendingCalendarItem = signal<any>(null);
   
-  showDeleteConfirm = signal(false);
-  pendingDeleteId = signal<string | null>(null);
-
   showVaccineDateModal = signal(false);
-
-  touchStartY = 0;
-  popupOffset = signal(0);
+  showDetailsModal = signal(false);
 
   get isDarkMode(): boolean {
     return this.document.documentElement.classList.contains('dark');
@@ -106,13 +108,6 @@ export class TimelineComponent implements OnInit {
       this.storage.saveVaccineEntries(doneVaccines);
     });
 
-    effect(() => {
-      if (this.selectedVaccine()) {
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.overflow = 'auto';
-      }
-    });
   }
 
   displayList = computed(() => {
@@ -168,6 +163,31 @@ export class TimelineComponent implements OnInit {
     return (this.doneList().length / total) * 100;
   });
 
+  vaccineStats = computed(() => {
+    const timeline = this.vaccineService.personalizedTimeline();
+    const optionalVaccines = this.vaccineService.getOptionalVaccinesSignal();
+    const allVaccines = [...timeline, ...optionalVaccines];
+    const activeChildId = this.storage.activeChildId();
+    const doneEntries = activeChildId ? (this.doneMap()[activeChildId] || []) : [];
+    const doneIds = new Set(doneEntries.map(e => e.vaccineId));
+    const now = new Date();
+
+    let upcoming = 0;
+    for (const v of allVaccines) {
+      const daysUntil = Math.floor((v.dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+      if (!doneIds.has(v.id) && daysUntil >= 0 && daysUntil <= 30) {
+        upcoming += 1;
+      }
+    }
+
+    return {
+      total: allVaccines.length,
+      done: doneEntries.length,
+      upcoming,
+      optional: optionalVaccines.length
+    };
+  });
+
   private getTodayDate(): string {
     const today = new Date();
     const year = today.getFullYear();
@@ -179,13 +199,52 @@ export class TimelineComponent implements OnInit {
   openVaccineDateModal(item: any, event: Event) {
     event.stopPropagation();
     this.selectedVaccineForDate.set(item);
-    this.vaccineDate.set(this.getTodayDate());
+    const activeChildId = this.storage.activeChildId();
+    const doneEntries = activeChildId ? (this.doneMap()[activeChildId] || []) : [];
+    const existing = doneEntries.find(entry => entry.vaccineId === item.id);
+    this.vaccineDate.set(existing?.dateAdministered || this.getTodayDate());
     this.showVaccineDateModal.set(true);
   }
 
   closeVaccineDateModal() {
     this.showVaccineDateModal.set(false);
     this.selectedVaccineForDate.set(null);
+  }
+
+  openDetailsModal(item: any) {
+    this.selectedVaccineDetails.set(item);
+    this.editVaccineName.set(item?.name || '');
+    this.editVaccineAdministration.set(this.getAdministrationCode(item?.administration || ''));
+    this.editVaccineDiseases.set(item?.diseases || '');
+    this.editVaccineLocation.set(this.getLocationKey(item?.location));
+    this.editVaccinePain.set(typeof item?.painLevel === 'number' ? item.painLevel : 3);
+    this.showDetailsModal.set(true);
+  }
+
+  closeDetailsModal() {
+    this.showDetailsModal.set(false);
+    this.selectedVaccineDetails.set(null);
+  }
+
+  saveDetails() {
+    const item = this.selectedVaccineDetails();
+    if (!item || !item.isOptional) {
+      this.closeDetailsModal();
+      return;
+    }
+
+    const activeChildId = this.storage.activeChildId();
+    if (!activeChildId) return;
+
+    this.vaccineService.updateOptionalVaccine(item.id, activeChildId, {
+      name: this.editVaccineName().trim() || item.name,
+      administration: this.getAdministrationLabel(this.editVaccineAdministration()),
+      diseases: this.editVaccineDiseases().trim() || item.diseases,
+      location: this.editVaccineLocation().trim() || item.location,
+      painLevel: this.editVaccinePain()
+    });
+
+    this.closeDetailsModal();
   }
 
   saveVaccineDate() {
@@ -287,47 +346,13 @@ export class TimelineComponent implements OnInit {
     
     const childName = this.activeChild?.name || this.translate.instant('timeline.baby');
     const title = encodeURIComponent(this.translate.instant('timeline.calendarTitle', { name: item.name, child: childName }));
-    const details = encodeURIComponent(this.translate.instant('timeline.calendarDetails', { diseases: item.diseases, location: item.location }));
+    const details = encodeURIComponent(this.translate.instant('timeline.calendarDetails', { diseases: item.diseases, location: this.getLocationLabel(item.location) }));
     const dateStr = item.dueDate.toISOString().replace(/-|:|\.\d\d\d/g, "");
     const googleCalendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&dates=${dateStr}/${dateStr}`;
     window.open(googleCalendarUrl, '_blank');
     
     this.showCalendarConfirm.set(false);
     this.pendingCalendarItem.set(null);
-  }
-
-  onDragStart(event: MouseEvent | TouchEvent) {
-    // Only start drag from the handle area (top of popup)
-    const target = event.target as HTMLElement;
-    if (!target.closest('.w-12.h-1')) return; // Only drag from handle
-    
-    this.touchStartY = event instanceof MouseEvent ? event.clientY : event.touches[0].clientY;
-    
-    const onMove = (e: MouseEvent | TouchEvent) => {
-      const currentY = e instanceof MouseEvent ? e.clientY : e.touches[0].clientY;
-      const deltaY = currentY - this.touchStartY;
-      
-      if (deltaY > 0) {
-        this.popupOffset.set(deltaY);
-      }
-    };
-    
-    const onEnd = () => {
-      if (this.popupOffset() > 120) {
-        this.selectedVaccine.set(null);
-      }
-      this.popupOffset.set(0);
-      
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onEnd);
-      document.removeEventListener('touchmove', onMove);
-      document.removeEventListener('touchend', onEnd);
-    };
-    
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onEnd);
-    document.addEventListener('touchmove', onMove);
-    document.addEventListener('touchend', onEnd);
   }
 
   goBack() {
@@ -346,7 +371,7 @@ export class TimelineComponent implements OnInit {
       name: this.newVaccineName(),
       ageInMonths: 0,
       diseases: this.newVaccineDiseases() || this.translate.instant('timeline.optionalProtection'),
-      administration: this.translate.instant('timeline.administrationType'),
+      administration: this.getAdministrationLabel(this.newVaccineAdministration()),
       sideEffects: [this.translate.instant('timeline.defaultSideEffect')],
       location: this.newVaccineLocation(),
       painLevel: 4,
@@ -358,23 +383,82 @@ export class TimelineComponent implements OnInit {
     this.newVaccineName.set('');
     this.newVaccineDate.set('');
     this.newVaccineDiseases.set('');
-    this.newVaccineLocation.set(this.translate.instant('timeline.location.familyDoctor'));
+    this.newVaccineLocation.set('familyDoctor');
+    this.newVaccineAdministration.set('injection');
     this.modal.toggleAddVaccine();
   }
 
-  deleteOptionalVaccine(vaccineId: string, event: Event) {
-    event.stopPropagation();
-    this.pendingDeleteId.set(vaccineId);
-    this.showDeleteConfirm.set(true);
+  private getAdministrationLabel(code: string): string {
+    if (code === 'oral') return this.translate.instant('timeline.administration.oral');
+    return this.translate.instant('timeline.administration.injection');
   }
 
-  confirmDeleteVaccine() {
-    const vaccineId = this.pendingDeleteId();
+  private getAdministrationCode(value: string): 'injection' | 'oral' {
+    const injectionLabel = this.translate.instant('timeline.administration.injection').toLowerCase();
+    const oralLabel = this.translate.instant('timeline.administration.oral').toLowerCase();
+    const raw = (value || '').toLowerCase();
+    if (raw === oralLabel || raw.includes('oral')) return 'oral';
+    if (raw === injectionLabel || raw.includes('injec') || raw.includes('inject')) return 'injection';
+    return 'injection';
+  }
+
+  painChipClass(level: number | null | undefined): string {
+    if (level === null || level === undefined) return '';
+    if (level <= 3) return 'pain-low';
+    if (level <= 6) return 'pain-mid';
+    return 'pain-high';
+  }
+
+  getLocationLabel(value: string): string {
+    const mapping: Record<string, string> = {
+      familyDoctor: 'timeline.location.familyDoctor',
+      privateClinic: 'timeline.location.privateClinic',
+      hospital: 'timeline.location.hospital',
+      pediatricsOffice: 'timeline.location.pediatricsOffice'
+    };
+    if (!value) {
+      return this.translate.instant(mapping['familyDoctor']);
+    }
+    if (mapping[value]) {
+      return this.translate.instant(mapping[value]);
+    }
+    const entries = Object.entries(mapping);
+    for (const [key, i18nKey] of entries) {
+      if (value === this.translate.instant(i18nKey)) {
+        return this.translate.instant(i18nKey);
+      }
+    }
+    return value;
+  }
+
+  private getLocationKey(value: string): string {
+    const mapping: Record<string, string> = {
+      familyDoctor: 'timeline.location.familyDoctor',
+      privateClinic: 'timeline.location.privateClinic',
+      hospital: 'timeline.location.hospital',
+      pediatricsOffice: 'timeline.location.pediatricsOffice'
+    };
+    if (!value) {
+      return 'familyDoctor';
+    }
+    if (mapping[value]) {
+      return value;
+    }
+    const entries = Object.entries(mapping);
+    for (const [key, i18nKey] of entries) {
+      if (value === this.translate.instant(i18nKey)) {
+        return key;
+      }
+    }
+    return value;
+  }
+
+  deleteOptionalVaccine(vaccineId: string, event?: Event) {
+    event?.stopPropagation();
     const activeChildId = this.storage.activeChildId();
     if (!vaccineId || !activeChildId) return;
     
     this.vaccineService.removeOptionalVaccine(vaccineId, activeChildId);
-    this.showDeleteConfirm.set(false);
-    this.pendingDeleteId.set(null);
+    this.closeDetailsModal();
   }
 }

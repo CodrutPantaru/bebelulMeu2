@@ -1,21 +1,22 @@
-import { Component, inject } from '@angular/core';
+﻿import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { CountryLanguageCode, CountryLanguageSelectorComponent } from '../country-language-selector/country-language-selector.component';
 import { I18nService } from '../../services/i18n.service';
 
 @Component({
   selector: 'app-language-selector',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, CountryLanguageSelectorComponent],
   template: `
     <div class="flex items-center gap-2">
-      <select 
-        [value]="i18n.getLanguage()" 
-        (change)="onLanguageChange($event)"
-        class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:border-slate-300 cursor-pointer">
-        <option *ngFor="let lang of i18n.getAvailableLanguages()" [value]="lang">
-          {{ i18n.getLanguageName(lang) }}
-        </option>
-      </select>
+      <app-country-language-selector
+        [mode]="'language'"
+        [value]="languageValue"
+        [columns]="2"
+        [compact]="true"
+        [showFlags]="false"
+        (valueChange)="onLanguageChange($event)">
+      </app-country-language-selector>
     </div>
   `,
   styles: [`
@@ -27,8 +28,13 @@ import { I18nService } from '../../services/i18n.service';
 export class LanguageSelectorComponent {
   i18n = inject(I18nService);
 
-  onLanguageChange(event: Event): void {
-    const target = event.target as HTMLSelectElement;
-    this.i18n.setLanguage(target.value);
+  get languageValue(): CountryLanguageCode {
+    const code = this.i18n.getLanguage();
+    const available = this.i18n.getAvailableLanguages() as CountryLanguageCode[];
+    return available.includes(code as CountryLanguageCode) ? (code as CountryLanguageCode) : 'ro';
+  }
+
+  onLanguageChange(language: CountryLanguageCode): void {
+    this.i18n.setLanguage(language);
   }
 }

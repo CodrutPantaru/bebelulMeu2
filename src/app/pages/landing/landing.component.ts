@@ -36,10 +36,13 @@ import { ModalLayoutComponent } from "../../components/shared/modal-layout/modal
 import { ToolButtonComponent, ToolButtonConfig } from "../../components/shared/tool-button/tool-button.component";
 import { AffiliateService } from "../../services/affiliate.service";
 import { UsefulNumbersService } from "../../services/useful-numbers.service";
-import { QuickDiaperModalComponent } from "./modals/quick-diaper-modal.component";
-import { QuickFeedingModalComponent } from "./modals/quick-feeding-modal.component";
-import { DiaperAssignmentModalComponent } from "./modals/diaper-assignment-modal.component";
-import { DiaperWarningModalComponent } from "./modals/diaper-warning-modal.component";
+import { DarkModeService } from "../../services/dark-mode.service";
+import { LandingEmptyContentComponent } from "./landing-empty-content.component";
+import { LandingBottomNavComponent } from "./landing-bottom-nav.component";
+import { CountryLanguageCode, CountryLanguageSelectorComponent } from "../../components/country-language-selector/country-language-selector.component";
+import { LandingQuickFeedingActionComponent } from "./quick-actions/quick-feeding-action.component";
+import { LandingQuickDiaperActionComponent } from "./quick-actions/quick-diaper-action.component";
+import { LandingDoseActionComponent } from "./quick-actions/dose-action.component";
 
 @Component({
   selector: 'app-landing',
@@ -52,10 +55,12 @@ import { DiaperWarningModalComponent } from "./modals/diaper-warning-modal.compo
     ModalLayoutComponent, 
     ToolButtonComponent, 
     TranslatePipe,
-    QuickDiaperModalComponent,
-    QuickFeedingModalComponent,
-    DiaperAssignmentModalComponent,
-    DiaperWarningModalComponent
+    LandingEmptyContentComponent,
+    LandingBottomNavComponent,
+    CountryLanguageSelectorComponent,
+    LandingQuickFeedingActionComponent,
+    LandingQuickDiaperActionComponent,
+    LandingDoseActionComponent
   ],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css'],
@@ -88,6 +93,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   private i18n = inject(I18nService);
   private renderer = inject(Renderer2);
   private document = inject(DOCUMENT);
+  private darkModeService = inject(DarkModeService);
   auth = inject(AuthService);
   modal = inject(ModalService);
   platformConfig = inject(PlatformConfigService);
@@ -98,7 +104,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   Math = Math;
 
   get isDarkMode(): boolean {
-    return this.document.documentElement.classList.contains('dark');
+    return this.darkModeService.getDarkMode();
   }
 
   // Locale used for date pipes, tied to current i18n language
@@ -110,8 +116,8 @@ export class LandingComponent implements OnInit, OnDestroy {
   babyName = '';
   birthDate = new Date().toISOString().split('T')[0];
   babySex: 'male' | 'female' = 'male';
-  babyCountry: 'ro' | 'en' | 'it' | 'fr' | 'es' | 'de' | 'nl' | 'pl' | 'pt' = 'ro';
-  editChildCountry: 'ro' | 'en' | 'it' | 'fr' | 'es' | 'de' | 'nl' | 'pl' | 'pt' = 'ro';
+  babyCountry: CountryLanguageCode = 'ro';
+  editChildCountry: CountryLanguageCode = 'ro';
   showChildDrawer = signal(false);
   selectedChildId = signal<string | null>(null);
   
@@ -1030,14 +1036,6 @@ export class LandingComponent implements OnInit, OnDestroy {
         ? 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
         : 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
     });
-
-    // Load dark mode preference
-    const savedDarkMode = localStorage.getItem('darkMode');
-    if (savedDarkMode === 'true') {
-      this.renderer.addClass(this.document.documentElement, 'dark');
-    } else {
-      this.renderer.removeClass(this.document.documentElement, 'dark');
-    }
 
     // Load disabled tool buttons
     const savedDisabled = localStorage.getItem('disabledToolButtons');

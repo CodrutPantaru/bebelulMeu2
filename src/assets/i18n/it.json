@@ -107,7 +107,8 @@
       "tablets": "tavoletta",
       "capsules": "capsula",
       "sachets": "buste",
-      "doses": "DOSI"
+      "doses": "DOSI",
+      "drops": "gocce"
     }
   },
   "errors": {
@@ -372,7 +373,7 @@
       "total": "Totale",
       "wet": "💧 Bagnato",
       "poop": "💩 Feci",
-      "dry": "✨ Pulito",
+      "dry": "🥣 Misto",
       "averagePerDay": "Media/Giorno"
     },
     "chart": {
@@ -390,7 +391,7 @@
     "changeTypes": {
       "wet": "Bagnato",
       "poop": "Feci",
-      "dry": "Pulito"
+      "dry": "Misto"
     },
     "stock": {
       "consumed": "📦 Consumato dalle scorte",
@@ -553,14 +554,14 @@
         "note": "Questi sono valori indicativi. Ogni bambino? è unico. Consulenza? il pediatra per un dosaggio personalizzato."
       },
       "steps": {
-        "title": "Passi per una preparazione sicura? della formula",
         "1": "1. Preparare l'acqua: fai bollire l'acqua e lasciala raffreddare. Per i bambini di età inferiore a 3 mesi è essenziale utilizzare l'ap? Piatto? testato? microbiologico o idrico? bollito? Ho freddo.",
         "2": "2. Misurare? con precisione: utilizzare solo la misurazione della scatola. Aggiungo? misure rasate, senza? per pressare la polvere.",
         "3": "3. Temperatura ottimale?: L'acqua deve? ho circa 37-40°C (controlla sempre sul polso).",
         "4": "4. L'ordine è importante: metti prima l'acqua nella bottiglia, poi aggiungi? polvere (per garantire la corretta concentrazione?).",
         "5": "5. Omogeneizzare?: Agitare? ok fino a quando la polvere si scioglie? completamente senza grumi?",
         "6": "6. Controllo? ancora: Il latte deve? essere caldo, non bollente (per evitare scottature).",
-        "7": "7. Regola di conservazione: formula preparata? sono consumati? ?al massimo un'ora?. Non riscaldare il latte rimanente!"
+        "7": "7. Regola di conservazione: formula preparata? sono consumati? ?al massimo un'ora?. Non riscaldare il latte rimanente!",
+        "title": "Passi per una preparazione sicura? della formula"
       },
       "tolerance": {
         "title": "Lo firma? il bambino non tollera? formula",
@@ -881,6 +882,11 @@
           "4": "generare? un rapporto sanitario completo in caso di emergenza?? o controllo di routine?.",
           "5": "Hai fame? promemoria (allarmi) per farmaci a somministrazione fissa? (antibiotici, vitamine)."
         }
+      }
+    },
+    "placeholders": {
+      "dose": {
+        "drops": "Es: 5 gocce, 10 gocce"
       }
     }
   },
@@ -1247,7 +1253,8 @@
         "pills": "Es: 1 compressa/gì, 2 compresse",
         "capsules": "Es: 1 capsula/gì, 2 capsule",
         "sachets": "Es: 1 bustina/gì, 2 bustine",
-        "doses": "Es: 1 dose/gì, 2 dosi"
+        "doses": "Es: 1 dose/gì, 2 dosi",
+        "drops": "Es: 5 gocce/giorno, 10 gocce"
       },
       "medicineName": "Es: Tachipirina",
       "medicineNotes": "Es: lotto, prescrizione",
@@ -1391,7 +1398,8 @@
       "variant": "Var",
       "grams": "g",
       "notesPlaceholder": "sonno, appetito ecc.",
-      "futureWarning": "Attenzione! Hai selezionato una data nel futuro. Questo può influire su statistiche e timer."
+      "futureWarning": "Attenzione! Hai selezionato una data nel futuro. Questo può influire su statistiche e timer.",
+      "noLot": "No batch (outside stock)"
     },
     "types": {
       "breastmilk": "Seno",
@@ -1613,6 +1621,7 @@
     "tryAnotherFilter": "Prova un altro filtro",
     "locationLabel": "Luogo",
     "typeLabel": "Tipo",
+    "painLevelLabel": "Livello di dolore",
     "procedureLabel": "Procedura di somministrazione",
     "discomfort": "Fastidio stimato",
     "reactions": "Possibili reazioni",
@@ -1656,7 +1665,13 @@
     "modify": "Modifica",
     "vaccineDateTitle": "Data di somministrazione",
     "vaccineDateLabel": "Data in cui è stato somministrato il vaccino",
-    "markAsNotDone": "Segna come non effettuato"
+    "markAsNotDone": "Segna come non effettuato",
+    "administration": {
+      "injection": "Iniezione",
+      "oral": "Orale"
+    },
+    "painLow": "Basso",
+    "painHigh": "Alto"
   },
   "countries": {
     "ro": "Romania",
@@ -2206,7 +2221,7 @@
     "diaperType": "Stato pannolino",
     "wet": "Bagnato",
     "poop": "Pupù",
-    "dry": "Pulito",
+    "dry": "Misto",
     "notesLabel": "Osservazioni",
     "normalPlaceholder": "Es: Normale",
     "diaperBatchLabel": "📦 Pacco pannolini",
@@ -2787,7 +2802,61 @@
     "feedingSessions": "Sessioni alimentazione",
     "totalFeeding": "Alimentazione totale",
     "avgFeeding": "Alimentazione media",
-    "pdfError": "Errore durante la generazione del PDF. Controllo? consolle per i dettagli."
+    "pdfError": "Errore durante la generazione del PDF. Controllo? consolle per i dettagli.",
+    "dailyFeedingVolumeChart": "Volume totale giornaliero (ml)",
+    "wet": "Bagnato",
+    "poop": "Feci",
+    "dry": "Asciutto",
+    "temperatureHistory": "Temperature history",
+    "noTemperatureEntries": "No temperature entries.",
+    "temperatureValue": "Temperature",
+    "diversificationHistory": "Diversification history",
+    "noDiversificationEntries": "No diversification entries.",
+    "food": "Food",
+    "category": "Category",
+    "stage": "Stage",
+    "introducedAt": "Introduced",
+    "liked": "Liked",
+    "rejected": "Rejected",
+    "neutral": "Neutral",
+    "developmentHistory": "Development history",
+    "noDevelopmentEntries": "No development entries.",
+    "milestone": "Milestone",
+    "teethingHistory": "Teething history",
+    "noTeethingEntries": "No teething entries.",
+    "tooth": "Tooth",
+    "stocksSection": "Stocks",
+    "stocksDiapers": "Diapers stock",
+    "stocksFormula": "Formula stock",
+    "stocksMedicines": "Medicines stock",
+    "stock": "Stock",
+    "remainingPortions": "Remaining portions",
+    "noStockEntries": "No stock entries.",
+    "quantity": "Quantity",
+    "brand": "Brand",
+    "size": "Size",
+    "formulaBatch": "Formula batch",
+    "avg": "Average",
+    "max": "Max",
+    "completed": "Completed",
+    "emerged": "Erupted",
+    "chartDisplay": "Chart display",
+    "chartStacked": "Stacked (all together)",
+    "chartSeparate": "Separate charts",
+    "diaperOptions": "Diaper chart options",
+    "sleepChartAuto": "The sleep chart is included automatically when sleep history is selected.",
+    "validationSelectSleepQualities": "Select at least one sleep quality.",
+    "timeRange": "Time range",
+    "sleepQuality": "Sleep quality",
+    "hours": "Hours",
+    "time": "Time",
+    "feedingType": "Feeding type",
+    "totalBreast": "Total breast",
+    "totalMixed": "Total mixed",
+    "totalFormula": "Total formula",
+    "totalDay": "Total day",
+    "pageOf": "Page {{current}} of {{total}}",
+    "missingSectionsNotice": "Sections {{sections}} have no recorded data for the report period ({{period}})."
   },
   "welcomeHero": {
     "defaultTitle": "Ciao! Benvenuto su MioBebe.",

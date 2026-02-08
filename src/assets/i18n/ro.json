@@ -107,7 +107,8 @@
       "tablets": "comprimate",
       "capsules": "capsule",
       "sachets": "plicuri",
-      "doses": "doze"
+      "doses": "doze",
+      "drops": "picături"
     }
   },
   "errors": {
@@ -372,7 +373,7 @@
       "total": "Total",
       "wet": "💧 Umed",
       "poop": "💩 Scaun",
-      "dry": "✨ Curat",
+      "dry": "🥣 Mixt",
       "averagePerDay": "Medie/Zi"
     },
     "chart": {
@@ -390,7 +391,7 @@
     "changeTypes": {
       "wet": "Umed",
       "poop": "Scaun",
-      "dry": "Curat"
+      "dry": "Mixt"
     },
     "stock": {
       "consumed": "📦 Consumat din stoc",
@@ -553,14 +554,14 @@
         "note": "Acestea sunt valori orientative. Fiecare bebeluș este unic. Consultă pediatrul pentru un dozaj personalizat."
       },
       "steps": {
-        "title": "Pași pentru prepararea sigură a formulei",
         "1": "1. Pregătește apa: Fierbe apa și las-o să se răcească. Pentru bebelușii sub 3 luni, este esențial să folosești apă plată testată microbiologic sau apă fiartă și răcită.",
         "2": "2. Măsoară cu precizie: Folosește doar măsura din cutie. Adaugă măsuri rase, fără a presa pudra.",
         "3": "3. Temperatura optimă: Apa trebuie să aibă aproximativ 37-40°C (verifică întotdeauna pe încheietura mâinii).",
         "4": "4. Ordinea contează: Pune întâi apa în biberon, apoi adaugă pudra (pentru a asigura concentrația corectă).",
         "5": "5. Omogenizează: Agită bine până când pudra se dizolvă complet, fără cocoloașe.",
         "6": "6. Verifică din nou: Laptele trebuie să fie călduț, nu fierbinte (pentru a evita arsurile).",
-        "7": "7. Regula de conservare: Formula preparată se consumă în maximum o oră. Nu reîncălzi laptele rămas!"
+        "7": "7. Regula de conservare: Formula preparată se consumă în maximum o oră. Nu reîncălzi laptele rămas!",
+        "title": "Pași pentru prepararea sigură a formulei"
       },
       "tolerance": {
         "title": "Semne că bebelușul nu tolerează formula",
@@ -882,6 +883,11 @@
           "5": "✓ Setează memento-uri (alarme) pentru medicamentele cu administrare fixă (antibiotice, vitamine)."
         }
       }
+    },
+    "placeholders": {
+      "dose": {
+        "drops": "Ex: 5 picături, 10 picături"
+      }
     }
   },
   "measurements": {
@@ -945,12 +951,12 @@
       "high": "Limită superioară (P85-P97)",
       "severely-high": "Peste normal (peste P97)"
     },
-    "lastMeasurement": "Ultima Äsurare",
+    "lastMeasurement": "Ultima ăsurare",
     "total": "Total",
-    "measurementsCount": "mÄsurÄtori",
+    "measurementsCount": "măsurători",
     "reset": "Reset",
     "chartLegendDate": "Date",
-    "addFirstHint": "ApasÄ + pentru a adÄuga prima mÄsurare"
+    "addFirstHint": "Apasă + pentru a adăuga prima măsurare"
   },
   "temperature": {
     "title": "Temperatură",
@@ -1247,7 +1253,8 @@
         "pills": "Ex: 1 comprimat/zi, 2 comprimate",
         "capsules": "Ex: 1 capsulă/zi, 2 capsule",
         "sachets": "Ex: 1 plic/zi, 2 plicuri",
-        "doses": "Ex: 1 doză/zi, 2 doze"
+        "doses": "Ex: 1 doză/zi, 2 doze",
+        "drops": "Ex: 5 picături/zi, 10 picături"
       },
       "medicineName": "Ex: Nurofen",
       "medicineNotes": "Ex: lot, prescripție",
@@ -1391,7 +1398,8 @@
       "variant": "Var",
       "grams": "g",
       "notesPlaceholder": "somn, apetit etc.",
-      "futureWarning": "Atenție! Ați selectat o dată în viitor. Acest lucru poate afecta statisticile și timerele."
+      "futureWarning": "Atenție! Ați selectat o dată în viitor. Acest lucru poate afecta statisticile și timerele.",
+      "noLot": "Fara lot (in afara stocului)"
     },
     "types": {
       "breastmilk": "Sân",
@@ -1401,7 +1409,7 @@
     "chart": {
       "title": "Grafic",
       "fullscreen": "Ecran complet",
-      "yAxisLabel": "Cantitate (ml)",
+      "yAxisLabel": "Cantitate",
       "consumptionLabel": "Consum zilnic (ml)",
       "periods": {
         "daily": "Zilnic",
@@ -1613,6 +1621,7 @@
     "tryAnotherFilter": "Încearcă alt filtru",
     "locationLabel": "Locație",
     "typeLabel": "Tip",
+    "painLevelLabel": "Nivel durere",
     "procedureLabel": "Procedură de administrare",
     "discomfort": "Disconfort estimat",
     "reactions": "Reacții posibile",
@@ -1656,7 +1665,13 @@
     "modify": "Modifica",
     "vaccineDateTitle": "Data administrării",
     "vaccineDateLabel": "Data când a fost efectuat vaccinul",
-    "markAsNotDone": "Marchează ca neefectuat"
+    "markAsNotDone": "Marchează ca neefectuat",
+    "administration": {
+      "injection": "Injecție",
+      "oral": "Oral"
+    },
+    "painLow": "Scazut",
+    "painHigh": "Ridicat"
   },
   "countries": {
     "ro": "România",
@@ -2206,7 +2221,7 @@
     "diaperType": "Stare scutec",
     "wet": "Umed",
     "poop": "Scaun",
-    "dry": "Curat",
+    "dry": "Mixt",
     "notesLabel": "Observații",
     "normalPlaceholder": "Ex: Normal",
     "diaperBatchLabel": "📦 Pachet scutece",
@@ -2634,11 +2649,11 @@
     "testData": {
       "confirmDelete": "?tergi copilul de test ?i toate datele?",
       "generated": "? Date demo generate!",
-      "enabled": "â Modul demo activat. ReÃ®ncarcÄ pagina.",
+      "enabled": "â Modul demo activat. ReÃ®ncarcă pagina.",
       "disabled": "? Modul demo dezactivat",
       "deleted": "â Date demo Èterse"
     },
-    "settings": "SetÄri"
+    "settings": "Setări"
   },
   "stripe": {
     "errors": {
@@ -2755,7 +2770,7 @@
     "noVaccineEntries": "Nicio vaccinare în această perioadă.",
     "dateTime": "Data și ora",
     "type": "Tip",
-    "amount": "Cantitate (ml)",
+    "amount": "Cantitate",
     "durationMin": "Durată (min)",
     "kind": "Tip",
     "notes": "Note",
@@ -2787,7 +2802,61 @@
     "feedingSessions": "Sesiuni hrănire",
     "totalFeeding": "Total hrănire",
     "avgFeeding": "Medie hrănire",
-    "pdfError": "Eroare la generarea PDF. Verific? consola pentru detalii."
+    "pdfError": "Eroare la generarea PDF. Verifică consola pentru detalii.",
+    "dailyFeedingVolumeChart": "Cantitate totală zilnică (ml)",
+    "wet": "Udat",
+    "poop": "Scaun",
+    "dry": "Uscat",
+    "temperatureHistory": "Istoric temperatură",
+    "noTemperatureEntries": "Nu există înregistrări de temperatură.",
+    "temperatureValue": "Temperatură",
+    "diversificationHistory": "Istoric diversificare",
+    "noDiversificationEntries": "Nu există înregistrări de diversificare.",
+    "food": "Aliment",
+    "category": "Categorie",
+    "stage": "Etapă",
+    "introducedAt": "Introdus la",
+    "liked": "Plăcut",
+    "rejected": "Respins",
+    "neutral": "Neutru",
+    "developmentHistory": "Istoric dezvoltare",
+    "noDevelopmentEntries": "Nu există înregistrări de dezvoltare.",
+    "milestone": "Reper",
+    "teethingHistory": "Istoric erupție dentară",
+    "noTeethingEntries": "Nu există înregistrări de erupție dentară.",
+    "tooth": "Dintele",
+    "stocksSection": "Stocuri",
+    "stocksDiapers": "Stoc scutece",
+    "stocksFormula": "Stoc lapte praf",
+    "stocksMedicines": "Stoc medicamente",
+    "stock": "Stoc",
+    "remainingPortions": "Porții rămase",
+    "noStockEntries": "Nu există înregistrări de stoc.",
+    "quantity": "Cantitate",
+    "brand": "Marcă",
+    "size": "Mărime",
+    "formulaBatch": "Lot lapte praf",
+    "avg": "Medie",
+    "max": "Maxim",
+    "completed": "Finalizate",
+    "emerged": "Erupt",
+    "chartDisplay": "Afisare grafic",
+    "chartStacked": "Stacked (toate impreuna)",
+    "chartSeparate": "Grafice separate",
+    "diaperOptions": "Optiuni grafice scutece",
+    "sleepChartAuto": "Graficul de somn se include automat cand este selectat istoricul de somn.",
+    "validationSelectSleepQualities": "Selecteaza cel putin o calitate a somnului.",
+    "timeRange": "Interval orar",
+    "sleepQuality": "Calitate somn",
+    "hours": "Numar ore",
+    "time": "Ora",
+    "feedingType": "Tip alimentare",
+    "totalBreast": "Total san",
+    "totalMixed": "Total mixt",
+    "totalFormula": "Total formula",
+    "totalDay": "Total tot",
+    "pageOf": "Pagina {{current}} din {{total}}",
+    "missingSectionsNotice": "Sectiunile {{sections}} nu au date inregistrate pentru raport in perioada {{period}}."
   },
   "welcomeHero": {
     "defaultTitle": "Buna! Bine ai venit pe MioBebe.",

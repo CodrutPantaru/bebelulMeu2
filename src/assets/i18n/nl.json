@@ -107,7 +107,8 @@
       "tablets": "tablet",
       "capsules": "capsule",
       "sachets": "enveloppen",
-      "doses": "DOSES"
+      "doses": "DOSES",
+      "drops": "druppels"
     }
   },
   "errors": {
@@ -372,7 +373,7 @@
       "total": "Totaal",
       "wet": "💧 Nat",
       "poop": "💩 Ontlasting",
-      "dry": "✨ Schoon",
+      "dry": "🥣 Gemengd",
       "averagePerDay": "Gemiddelde/Dag"
     },
     "chart": {
@@ -390,7 +391,7 @@
     "changeTypes": {
       "wet": "Nat",
       "poop": "Ontlasting",
-      "dry": "Schoon"
+      "dry": "Gemengd"
     },
     "stock": {
       "consumed": "📦 Verbruikt uit voorraad",
@@ -553,14 +554,14 @@
         "note": "Dit zijn indicatieve waarden. Ieder kindje? het is uniek. Adviseren? de kinderarts voor een gepersonaliseerde dosering."
       },
       "steps": {
-        "title": "Stappen voor een veilige voorbereiding? van de formule",
         "1": "1. Bereid het water voor: Kook het water en laat het koud worden. Voor baby's jonger dan 3 maanden is het essentieel dat u ap gebruikt? vlak? getest? microbiologisch of water? gekookt? Ik heb het koud.",
         "2": "2. Meten? met precisie: Gebruik alleen de maat uit de doos. Voeg ik toe? geschoren maatregelen, zonder? om het poeder aan te drukken.",
         "3": "3. Optimale temperatuur?: Het water moet? heb ik ongeveer 37-40°C (controleer altijd aan de pols).",
         "4": "4. Bestelling is belangrijk: eerst het water in de fles doen en dan toevoegen? poeder (om de juiste concentratie te garanderen?).",
         "5": "5. Homogeniseren?: Agiteren? ok tot wanneer het poeder oplost? helemaal zonder klontjes?",
         "6": "6. Moet ik controleren? nogmaals: De melk moet? wees warm, niet heet (om brandwonden te voorkomen).",
-        "7": "7. Conserveringsregel: Formule voorbereid? worden ze geconsumeerd? ?hoogstens een uur?. Verwarm de resterende melk niet opnieuw!"
+        "7": "7. Conserveringsregel: Formule voorbereid? worden ze geconsumeerd? ?hoogstens een uur?. Verwarm de resterende melk niet opnieuw!",
+        "title": "Stappen voor een veilige voorbereiding? van de formule"
       },
       "tolerance": {
         "title": "Tekent dat? de baby verdraagt ​​het niet? formule",
@@ -881,6 +882,11 @@
           "4": "genereren? een volledig gezondheidsrapport in geval van nood? of routinecontrole?.",
           "5": "Heb je honger? herinneringen (alarmen) voor medicijnen met vaste toediening? (antibiotica, vitamines)."
         }
+      }
+    },
+    "placeholders": {
+      "dose": {
+        "drops": "Bijv. 5 druppels, 10 druppels"
       }
     }
   },
@@ -1247,7 +1253,8 @@
         "pills": "Bijv: 1 tablet/dag, 2 tabletten",
         "capsules": "Bijv: 1 capsule/dag, 2 capsules",
         "sachets": "Bijv: 1 zakje/dag, 2 zakjes",
-        "doses": "Bijv: 1 dosis/dag, 2 doses"
+        "doses": "Bijv: 1 dosis/dag, 2 doses",
+        "drops": "Bijv. 5 druppels/dag, 10 druppels"
       },
       "medicineName": "Bijv: Nurofen, Paracetamol",
       "medicineNotes": "Bijv: partijnummer, voorschrift",
@@ -1391,7 +1398,8 @@
       "variant": "Var",
       "grams": "g",
       "notesPlaceholder": "slaap, eetlust etc.",
-      "futureWarning": "Let op! Je hebt een datum in de toekomst geselecteerd. Dit kan invloed hebben op statistieken."
+      "futureWarning": "Let op! Je hebt een datum in de toekomst geselecteerd. Dit kan invloed hebben op statistieken.",
+      "noLot": "No batch (outside stock)"
     },
     "types": {
       "breastmilk": "Borst",
@@ -1613,6 +1621,7 @@
     "tryAnotherFilter": "Probeer een ander filter",
     "locationLabel": "Locatie",
     "typeLabel": "Type",
+    "painLevelLabel": "Pijnniveau",
     "procedureLabel": "Toedieningsmethode",
     "discomfort": "Verwacht ongemak",
     "reactions": "Mogelijke reacties",
@@ -1656,7 +1665,13 @@
     "marked": "Klaar",
     "modify": "Wijzigen",
     "vaccineDateLabel": "De datum waarop het vaccin is toegediend",
-    "vaccineDateTitle": "Datum van toediening"
+    "vaccineDateTitle": "Datum van toediening",
+    "administration": {
+      "injection": "Injectie",
+      "oral": "Oral"
+    },
+    "painLow": "Laag",
+    "painHigh": "Hoog"
   },
   "countries": {
     "ro": "Roemenië",
@@ -2206,7 +2221,7 @@
     "diaperType": "Status luier",
     "wet": "Plas",
     "poop": "Poep",
-    "dry": "Schoon",
+    "dry": "Gemengd",
     "notesLabel": "Observaties",
     "normalPlaceholder": "Bijv: Normaal",
     "diaperBatchLabel": "📦 Luierpakket",
@@ -2787,7 +2802,61 @@
     "feedingSessions": "Voedingssessies",
     "totalFeeding": "Totale voeding",
     "avgFeeding": "Gemiddelde voeding",
-    "pdfError": "Fout bij genereren van PDF. Rekening? console voor details."
+    "pdfError": "Fout bij genereren van PDF. Rekening? console voor details.",
+    "dailyFeedingVolumeChart": "Dagelijkse totale hoeveelheid (ml)",
+    "wet": "Nat",
+    "poop": "Ontlasting",
+    "dry": "Droog",
+    "temperatureHistory": "Temperature history",
+    "noTemperatureEntries": "No temperature entries.",
+    "temperatureValue": "Temperature",
+    "diversificationHistory": "Diversification history",
+    "noDiversificationEntries": "No diversification entries.",
+    "food": "Food",
+    "category": "Category",
+    "stage": "Stage",
+    "introducedAt": "Introduced",
+    "liked": "Liked",
+    "rejected": "Rejected",
+    "neutral": "Neutral",
+    "developmentHistory": "Development history",
+    "noDevelopmentEntries": "No development entries.",
+    "milestone": "Milestone",
+    "teethingHistory": "Teething history",
+    "noTeethingEntries": "No teething entries.",
+    "tooth": "Tooth",
+    "stocksSection": "Stocks",
+    "stocksDiapers": "Diapers stock",
+    "stocksFormula": "Formula stock",
+    "stocksMedicines": "Medicines stock",
+    "stock": "Stock",
+    "remainingPortions": "Remaining portions",
+    "noStockEntries": "No stock entries.",
+    "quantity": "Quantity",
+    "brand": "Brand",
+    "size": "Size",
+    "formulaBatch": "Formula batch",
+    "avg": "Average",
+    "max": "Max",
+    "completed": "Completed",
+    "emerged": "Erupted",
+    "chartDisplay": "Chart display",
+    "chartStacked": "Stacked (all together)",
+    "chartSeparate": "Separate charts",
+    "diaperOptions": "Diaper chart options",
+    "sleepChartAuto": "The sleep chart is included automatically when sleep history is selected.",
+    "validationSelectSleepQualities": "Select at least one sleep quality.",
+    "timeRange": "Time range",
+    "sleepQuality": "Sleep quality",
+    "hours": "Hours",
+    "time": "Time",
+    "feedingType": "Feeding type",
+    "totalBreast": "Total breast",
+    "totalMixed": "Total mixed",
+    "totalFormula": "Total formula",
+    "totalDay": "Total day",
+    "pageOf": "Page {{current}} of {{total}}",
+    "missingSectionsNotice": "Sections {{sections}} have no recorded data for the report period ({{period}})."
   },
   "welcomeHero": {
     "defaultTitle": "Hoi! Welkom bij MioBebe.",
