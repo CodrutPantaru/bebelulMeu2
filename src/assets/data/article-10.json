@@ -5,10 +5,26 @@
   "excerpt": "Află câți bani vei primi efectiv în 2026. Totul despre reținerea CASS de 10%, plafoanele minime și maxime, și actele necesare pentru dosar.",
   "category": "Finanțe Familie",
   "readTime": "5 min",
-  "publishedDate": "2026-01-12",
+  "publishedDate": "2026-02-12",
   "author": "Echipa Editorială",
   "imageUrl": "https://example.com/images/indemnizatie-2026.jpg",
-  "tags": ["indemnizatie", "bani", "legislatie", "2026", "concediu crestere copil", "ccc", "CASS", "taxe", "finante familie", "AJPIS", "calcul indemnizatie", "plafon indemnizatie", "dosar CCC"],
+  "tags": [
+    "indemnizatie",
+    "bani",
+    "legislatie",
+    "2026",
+    "concediu crestere copil",
+    "ccc",
+    "CASS",
+    "taxe",
+    "finante familie",
+    "AJPIS",
+    "calcul indemnizatie",
+    "plafon indemnizatie",
+    "dosar CCC",
+    "ghid practic",
+    "actualizat 2026"
+  ],
   "premiumFeature": "budget_calculator",
   "relatedArticles": [],
   "content": [
@@ -104,6 +120,33 @@
         "Legea nr. 227/2015 (Codul Fiscal) cu modificările privind CASS aplicabile din 2025/2026.",
         "Date AJPIS (Agenția Județeană pentru Plăți și Inspeție Socială)."
       ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Checklist rapid pentru parinti"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Noteaza simptomele si momentul aparitiei lor pentru comparatie in timp.",
+        "Urmareste starea generala, hidratarea si somnul, nu doar un singur simptom.",
+        "Evita automedicatia fara recomandare medicala, mai ales la sugarii mici.",
+        "Solicita consult daca apar semne de alarma sau daca evolutia nu este favorabila."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cand actualizam acest ghid"
+    },
+    {
+      "type": "paragraph",
+      "content": "Acest articol este revizuit periodic pe baza recomandarilor medicale publice disponibile. Ultima revizie editoriala: 2026-02-12."
     }
   ]
 }

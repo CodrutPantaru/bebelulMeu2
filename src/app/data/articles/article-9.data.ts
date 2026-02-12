@@ -287,11 +287,38 @@ export const ARTICLE_9_DATA: Article = {
     {
       "type": "paragraph",
       "content": "*Surse: AAP (Academia Americană de Pediatrie), AAD (Academia Americană de Dermatologie), CDC*"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Checklist rapid pentru parinti"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Noteaza simptomele si momentul aparitiei lor pentru comparatie in timp.",
+        "Urmareste starea generala, hidratarea si somnul, nu doar un singur simptom.",
+        "Evita automedicatia fara recomandare medicala, mai ales la sugarii mici.",
+        "Solicita consult daca apar semne de alarma sau daca evolutia nu este favorabila."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cand actualizam acest ghid"
+    },
+    {
+      "type": "paragraph",
+      "content": "Acest articol este revizuit periodic pe baza recomandarilor medicale publice disponibile. Ultima revizie editoriala: 2026-02-12."
     }
   ],
   "category": "Sănătate & Piele",
   "readTime": "11 min",
-  "publishedDate": "2026-01-06",
+  "publishedDate": "2026-02-12",
   "author": "Dr. Maria Georgescu - Dermatolog Pediatric",
   "imageUrl": "/assets/articles/baby-skin-rash.jpg",
   "tags": [
@@ -306,7 +333,9 @@ export const ARTICLE_9_DATA: Article = {
     "iritații piele",
     "tratament rash",
     "cremă zinc",
-    "hidratare piele"
+    "hidratare piele",
+    "ghid practic",
+    "actualizat 2026"
   ],
   "relatedArticles": [
     8,

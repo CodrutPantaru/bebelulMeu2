@@ -580,11 +580,38 @@ export const ARTICLE_2_DATA: Article = {
     {
       "type": "paragraph",
       "content": "*Surse: OMS (World Health Organization), CDC (Centers for Disease Control), ECDC (European Centre), Ministerul Sănătății România, Recomandările Academiei Americane de Pediatrie (AAP)*"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Checklist rapid pentru parinti"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Noteaza simptomele si momentul aparitiei lor pentru comparatie in timp.",
+        "Urmareste starea generala, hidratarea si somnul, nu doar un singur simptom.",
+        "Evita automedicatia fara recomandare medicala, mai ales la sugarii mici.",
+        "Solicita consult daca apar semne de alarma sau daca evolutia nu este favorabila."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cand actualizam acest ghid"
+    },
+    {
+      "type": "paragraph",
+      "content": "Acest articol este revizuit periodic pe baza recomandarilor medicale publice disponibile. Ultima revizie editoriala: 2026-02-12."
     }
   ],
   "category": "Imunizare & Vaccinuri",
   "readTime": "15 min",
-  "publishedDate": "2026-01-09",
+  "publishedDate": "2026-02-12",
   "author": "Dr. Elena Ionescu - Medic Infecționist",
   "imageUrl": "/assets/articles/vaccination-calendar.jpg",
   "tags": [
@@ -601,7 +628,9 @@ export const ARTICLE_2_DATA: Article = {
     "efecte secundare",
     "pediatru",
     "protecție",
-    "imunodeficiență"
+    "imunodeficiență",
+    "ghid practic",
+    "actualizat 2026"
   ],
   "relatedArticles": [
     1,

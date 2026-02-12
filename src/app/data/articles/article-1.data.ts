@@ -491,11 +491,38 @@ export const ARTICLE_1_DATA: Article = {
     {
       "type": "paragraph",
       "content": "*Articol bazat pe: CDC Developmental Milestones, WHO Growth Standards, Recomandări AAP (American Academy of Pediatrics)*"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Checklist rapid pentru parinti"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Noteaza simptomele si momentul aparitiei lor pentru comparatie in timp.",
+        "Urmareste starea generala, hidratarea si somnul, nu doar un singur simptom.",
+        "Evita automedicatia fara recomandare medicala, mai ales la sugarii mici.",
+        "Solicita consult daca apar semne de alarma sau daca evolutia nu este favorabila."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cand actualizam acest ghid"
+    },
+    {
+      "type": "paragraph",
+      "content": "Acest articol este revizuit periodic pe baza recomandarilor medicale publice disponibile. Ultima revizie editoriala: 2026-02-12."
     }
   ],
   "category": "Dezvoltare & Creștere",
   "readTime": "12 min",
-  "publishedDate": "2026-01-10",
+  "publishedDate": "2026-02-12",
   "author": "Dr. Cristian Popescu - Pediatru",
   "imageUrl": "/assets/articles/baby-growth-milestones.jpg",
   "tags": [
@@ -527,7 +554,9 @@ export const ARTICLE_1_DATA: Article = {
     "tummy time",
     "nutriție bebeluș",
     "somn bebeluș",
-    "explorare sigură"
+    "explorare sigură",
+    "ghid practic",
+    "actualizat 2026"
   ],
   "premiumFeature": "measurements",
   "relatedArticles": [

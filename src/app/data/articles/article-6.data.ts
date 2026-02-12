@@ -211,11 +211,38 @@ export const ARTICLE_6_DATA: Article = {
     {
       "type": "paragraph",
       "content": "*Surse: CDC, OMS, AAP, La Leche League*"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Checklist rapid pentru parinti"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Noteaza simptomele si momentul aparitiei lor pentru comparatie in timp.",
+        "Urmareste starea generala, hidratarea si somnul, nu doar un singur simptom.",
+        "Evita automedicatia fara recomandare medicala, mai ales la sugarii mici.",
+        "Solicita consult daca apar semne de alarma sau daca evolutia nu este favorabila."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cand actualizam acest ghid"
+    },
+    {
+      "type": "paragraph",
+      "content": "Acest articol este revizuit periodic pe baza recomandarilor medicale publice disponibile. Ultima revizie editoriala: 2026-02-12."
     }
   ],
   "category": "Nutriție & Sănătate",
   "readTime": "14 min",
-  "publishedDate": "2026-01-06",
+  "publishedDate": "2026-02-12",
   "author": "Dr. Ana Constantinescu - Consultant Lactație IBCLC",
   "imageUrl": "/assets/articles/breastfeeding-guide.jpg",
   "tags": [
@@ -230,7 +257,9 @@ export const ARTICLE_6_DATA: Article = {
     "OMS",
     "CDC",
     "consultant lactație",
-    "alăptat"
+    "alăptat",
+    "ghid practic",
+    "actualizat 2026"
   ],
   "relatedArticles": [
     3,
