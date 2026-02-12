@@ -35,6 +35,8 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
       [title]="'landing.quickFeeding' | translate" 
       [icon]="'🍼'" 
       [theme]="'emerald'"
+      [maxWidth]="'max-w-xl'"
+      [contentPaddingTop]="'pt-4'"
       [darkModeOverride]="isDarkMode"
       [closeLabel]="'common.cancel' | translate" 
       [saveLabel]="'landing.feed' | translate"
@@ -44,7 +46,7 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
       (close)="onClose()"
       (save)="onFeed()">
       
-      <div content class="space-y-4">
+      <div content class="space-y-3 sm:space-y-4">
         <p class="text-slate-600 dark:text-slate-400 text-sm">{{ 'landing.selectTypeAndQuantity' | translate }}</p>
 
         <!-- Type Selection -->
@@ -83,11 +85,11 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
 
         <!-- Breastfeeding Timer (only for direct breastmilk) -->
         @if (feedingForm().type === 'breastmilk') {
-        <div class="bg-gradient-to-br from-white via-blue-50 to-indigo-100/70 dark:from-slate-900 dark:via-blue-950/70 dark:to-indigo-950/70 border-2 border-blue-300 dark:border-blue-500 rounded-xl p-4 mt-4">
+        <div class="bg-gradient-to-br from-white via-blue-50 to-indigo-100/70 dark:from-slate-900 dark:via-blue-950/70 dark:to-indigo-950/70 border-2 border-blue-300 dark:border-blue-500 rounded-xl p-3 sm:p-4 mt-3">
 
           @if (!isBreastfeedingActive()) {
           <!-- Inactive State - Compact -->
-          <div class="space-y-3 text-center">
+          <div class="space-y-2.5 text-center">
             <p class="text-sm font-bold text-blue-900 dark:text-blue-200">{{ 'landing.breastfeedingTimer' | translate }}</p>
 
             <!-- Breast Side Selector -->
@@ -109,7 +111,7 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
           </div>
           } @else {
           <!-- Active State - Compact Timer -->
-          <div [ngClass]="isDarkMode ? 'space-y-3 text-slate-100' : 'space-y-3 text-slate-900'">
+          <div [ngClass]="isDarkMode ? 'space-y-2.5 text-slate-100' : 'space-y-2.5 text-slate-900'">
             <!-- Timer Display -->
             <div class="text-center">
               <div class="text-5xl font-black tabular-nums text-blue-900 dark:text-blue-100">
@@ -161,7 +163,7 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
 
         <!-- Portions Selection (for formula type) -->
         @if (feedingForm().type === 'formula') {
-        <div class="space-y-3">
+        <div class="space-y-2.5">
           <div>
             <label class="text-slate-600 dark:text-slate-400 text-xs font-black uppercase tracking-widest block mb-2">{{ 'landing.spoonsFeedingFormula' | translate }}</label>
             <div class="flex items-center gap-3">
@@ -198,11 +200,11 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
           </div>
 
           <!-- Lot Selection -->
-          <div [ngClass]="isDarkMode ? 'bg-blue-900/20 border-blue-600/50' : 'bg-blue-50 border-blue-200'" class="border-2 rounded-xl p-4 space-y-3">
+          <div [ngClass]="isDarkMode ? 'bg-blue-900/20 border-blue-600/50' : 'bg-blue-50 border-blue-200'" class="border-2 rounded-xl p-3 sm:p-4 space-y-2.5">
             <label [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-700'" class="text-xs font-black uppercase tracking-widest block">📦 {{ 'landing.formulaBatch' | translate }}</label>
 
             @if (availableFormulas().length > 0) {
-            <div class="space-y-2 relative">
+            <div class="space-y-2 relative max-h-64 md:max-h-72 overflow-y-auto pr-1">
               <!-- Selected formula first -->
               @for (formula of availableFormulas(); track formula.id) {
               @if (hasActiveFormula() && activeFormulaId() === formula.id) {

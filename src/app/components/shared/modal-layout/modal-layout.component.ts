@@ -86,7 +86,11 @@ export class ModalLayoutComponent implements OnInit, OnDestroy {
     doc.body.style.width = '100%';
 
     this.touchMoveHandler = (event: TouchEvent) => {
-      event.preventDefault();
+      const target = event.target as Element | null;
+      const canScrollModalContent = !!target?.closest('[data-modal-scroll]');
+      if (!canScrollModalContent) {
+        event.preventDefault();
+      }
     };
     doc.addEventListener('touchmove', this.touchMoveHandler, { passive: false });
     

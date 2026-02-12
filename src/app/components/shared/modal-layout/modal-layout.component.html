@@ -1,5 +1,5 @@
-<div [class]="'fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 overflow-hidden overscroll-contain ' + getZIndex()">
-  <div [ngClass]="isDarkMode ? 'modal-dark' : 'modal-light'" [class]="'rounded-3xl shadow-2xl w-full max-h-[90vh] overflow-hidden animate-in zoom-in duration-300 ' + maxWidth()">
+<div [class]="'fixed inset-0 bg-black/60 backdrop-blur-md flex items-start md:items-center justify-center p-4 overflow-y-auto overscroll-contain ' + getZIndex()">
+  <div data-modal-root [ngClass]="isDarkMode ? 'modal-dark' : 'modal-light'" [class]="'rounded-3xl shadow-2xl w-full max-h-[90vh] overflow-hidden animate-in zoom-in duration-300 my-auto ' + maxWidth()">
     
     <!-- Header -->
     <div [ngClass]="isDarkMode ? 'modal-header-dark' : 'modal-header-light'" class="flex items-center justify-between px-5 pt-4 pb-3 border-b transition-colors duration-300">
@@ -20,7 +20,7 @@
     </div>
 
     <!-- Content -->
-    <div [ngClass]="isDarkMode ? 'bg-slate-800' : 'bg-white'" [class]="'modal-content px-8 ' + contentPaddingTop() + ' pb-6 overflow-y-auto transition-colors duration-300'">
+    <div data-modal-scroll [ngClass]="isDarkMode ? 'bg-slate-800' : 'bg-white'" [class]="'modal-content px-8 ' + contentPaddingTop() + ' pb-6 overflow-y-auto transition-colors duration-300'">
       <ng-content select="[content]"></ng-content>
     </div>
 
