@@ -19,6 +19,9 @@ export const routes: Routes = [
   { path: 'data-backup', loadComponent: () => import('./pages/data-backup/data-backup.component').then(m => m.DataBackupComponent) },
   { path: 'privacy', loadComponent: () => import('./pages/privacy/privacy.component').then(m => m.PrivacyComponent) },
   { path: 'terms', loadComponent: () => import('./pages/terms/terms.component').then(m => m.TermsComponent) },
+  { path: 'about', loadComponent: () => import('./pages/about/about.component').then(m => m.AboutComponent) },
+  { path: 'contact', loadComponent: () => import('./pages/contact/contact.component').then(m => m.ContactComponent) },
+  { path: 'medical-disclaimer', loadComponent: () => import('./pages/medical-disclaimer/medical-disclaimer.component').then(m => m.MedicalDisclaimerComponent) },
   { path: 'changelog', loadComponent: () => import('./pages/changelog/changelog.component').then(m => m.ChangelogComponent) },
   
   // Resources & Articles (SEO)

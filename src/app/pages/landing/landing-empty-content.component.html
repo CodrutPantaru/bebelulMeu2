@@ -164,7 +164,12 @@
 </section>
 
 <footer class="mt-20 py-10 border-t border-slate-200 dark:border-slate-700 text-center text-slate-600 dark:text-slate-400 text-xs">
-  <div class="flex justify-center gap-6 mb-4">
+  <div class="flex flex-wrap justify-center gap-4 mb-3">
+    <a routerLink="/about" class="hover:text-blue-600 dark:hover:text-blue-400">Despre noi</a>
+    <a routerLink="/contact" class="hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+    <a routerLink="/medical-disclaimer" class="hover:text-blue-600 dark:hover:text-blue-400">Disclaimer medical</a>
+  </div>
+  <div class="flex flex-wrap justify-center gap-6 mb-4">
     <a routerLink="/privacy" class="hover:text-blue-600 dark:hover:text-blue-400">{{ 'landing.footer.privacy' | translate }}</a>
     <a routerLink="/terms" class="hover:text-blue-600 dark:hover:text-blue-400">{{ 'landing.footer.terms' | translate }}</a>
   </div>
