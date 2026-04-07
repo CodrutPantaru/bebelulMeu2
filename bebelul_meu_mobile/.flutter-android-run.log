@@ -1,0 +1,248 @@
+Launching lib\main.dart on sdk gphone64 x86 64 in debug mode...
+Running Gradle task 'assembleDebug'...                          
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>if "Windows_NT" == "Windows_NT" setlocal
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>set DEFAULT_JVM_OPTS= 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>set DIRNAME=E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android\ 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>if "E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android\" == "" set DIRNAME=. 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>set APP_BASE_NAME=gradlew 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>set APP_HOME=E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android\ 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>if defined JAVA_HOME goto findJavaFromJavaHome 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>set JAVA_HOME=E:\Program Files\Android\Android Studio\jbr 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>set JAVA_EXE=E:\Program Files\Android\Android Studio\jbr/bin/java.exe 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>if exist "E:\Program Files\Android\Android Studio\jbr/bin/java.exe" goto init 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>if not "Windows_NT" == "Windows_NT" goto win9xME_args 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>if "@eval[2+2]" == "4" goto 4NT_args 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>set CMD_LINE_ARGS= 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>set _SKIP=2 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>if "x-q" == "x" goto execute 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>set CMD_LINE_ARGS=-q -Ptarget-platform=android-x64 -Ptarget=E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\lib\main.dart -Pbase-application-name=android.app.Application -Pdart-defines=RkxVVFRFUl9WRVJTSU9OPTMuNDEuNg==,RkxVVFRFUl9DSEFOTkVMPXN0YWJsZQ==,RkxVVFRFUl9HSVRfVVJMPWh0dHBzOi8vZ2l0aHViLmNvbS9mbHV0dGVyL2ZsdXR0ZXIuZ2l0,RkxVVFRFUl9GUkFNRVdPUktfUkVWSVNJT049ZGI1MGUyMDE2OA==,RkxVVFRFUl9FTkdJTkVfUkVWSVNJT049NDI1Y2ZiNTRkMA==,RkxVVFRFUl9EQVJUX1ZFUlNJT049My4xMS40 -Pdart-obfuscation=false -Ptrack-widget-creation=true -Ptree-shake-icons=false -Pfilesystem-scheme=org-dartlang-root assembleDebug 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>goto execute 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>set CLASSPATH=E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android\\gradle\wrapper\gradle-wrapper.jar 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>"E:\Program Files\Android\Android Studio\jbr/bin/java.exe"    "-Dorg.gradle.appname=gradlew" -classpath "E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android\\gradle\wrapper\gradle-wrapper.jar" org.gradle.wrapper.GradleWrapperMain -q -Ptarget-platform=android-x64 -Ptarget=E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\lib\main.dart -Pbase-application-name=android.app.Application -Pdart-defines=RkxVVFRFUl9WRVJTSU9OPTMuNDEuNg==,RkxVVFRFUl9DSEFOTkVMPXN0YWJsZQ==,RkxVVFRFUl9HSVRfVVJMPWh0dHBzOi8vZ2l0aHViLmNvbS9mbHV0dGVyL2ZsdXR0ZXIuZ2l0,RkxVVFRFUl9GUkFNRVdPUktfUkVWSVNJT049ZGI1MGUyMDE2OA==,RkxVVFRFUl9FTkdJTkVfUkVWSVNJT049NDI1Y2ZiNTRkMA==,RkxVVFRFUl9EQVJUX1ZFUlNJT049My4xMS40 -Pdart-obfuscation=false -Ptrack-widget-creation=true -Ptree-shake-icons=false -Pfilesystem-scheme=org-dartlang-root assembleDebug 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>if "0" == "0" goto mainEnd 
+
+E:\bebelulMeu\bebelulMeu2\bebelul_meu_mobile\android>if "Windows_NT" == "Windows_NT" endlocal
+Running Gradle task 'assembleDebug'...                             49.1s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,460ms
+D/FlutterJNI( 6767): Beginning load of flutter...
+D/FlutterJNI( 6767): flutter (null) was loaded normally!
+I/flutter ( 6767): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+D/FlutterRenderer( 6767): Width is zero. 0,0
+Syncing files to device sdk gphone64 x86 64...                     100ms
+
+Flutter run key commands.
+r Hot reload. 
+R Hot restart.
+h List all available interactive commands.
+d Detach (terminate "flutter run" but leave application running).
+c Clear the screen
+q Quit (terminate the application on the device).
+
+A Dart VM Service on sdk gphone64 x86 64 is available at: http://127.0.0.1:12874/VwgBhDlIoUI=/
+The Flutter DevTools debugger and profiler on sdk gphone64 x86 64 is available at: http://127.0.0.1:12874/VwgBhDlIoUI=/devtools/?uri=ws://127.0.0.1:12874/VwgBhDlIoUI=/ws
+
+══╡ EXCEPTION CAUGHT BY WIDGETS LIBRARY ╞═══════════════════════════════════════════════════════════
+The following assertion was thrown building LayoutBuilder:
+BoxConstraints has a negative minimum width.
+The offending constraints were:
+  BoxConstraints(w=-5.0, 0.0<=h<=Infinity; NOT NORMALIZED)
+
+The relevant error-causing widget was:
+  LayoutBuilder
+  LayoutBuilder:file:///E:/bebelulMeu/bebelulMeu2/bebelul_meu_mobile/lib/features/dashboard/presentation/dashboard_cards.dart:250:12
+
+When the exception was thrown, this was the stack:
+#0      BoxConstraints.debugAssertIsValid.<anonymous closure>.throwError (package:flutter/src/rendering/box.dart:549:9)
+#1      BoxConstraints.debugAssertIsValid.<anonymous closure> (package:flutter/src/rendering/box.dart:590:9)
+#2      BoxConstraints.debugAssertIsValid (package:flutter/src/rendering/box.dart:619:6)
+#3      new RenderConstrainedBox (package:flutter/src/rendering/proxy_box.dart:219:36)
+#4      SizedBox.createRenderObject (package:flutter/src/widgets/basic.dart:2764:12)
+#5      RenderObjectElement.mount (package:flutter/src/widgets/framework.dart:6790:52)
+#6      SingleChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7114:11)
+#7      Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#8      MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7264:36)
+#9      MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7279:32)
+#10     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4587:20)
+#11     Element.updateChild (package:flutter/src/widgets/framework.dart:4059:18)
+#12     _LayoutBuilderElement._rebuildWithConstraints.updateChildCallback (package:flutter/src/widgets/layout_builder.dart:247:18)
+#13     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3101:19)
+#14     _LayoutBuilderElement._rebuildWithConstraints (package:flutter/src/widgets/layout_builder.dart:270:12)
+#15     RenderAbstractLayoutBuilderMixin.layoutCallback (package:flutter/src/widgets/layout_builder.dart:333:38)
+#16     RenderObjectWithLayoutCallbackMixin.runLayoutCallback.<anonymous closure> (package:flutter/src/rendering/object.dart:4162:33)
+#17     RenderObject.invokeLayoutCallback.<anonymous closure> (package:flutter/src/rendering/object.dart:2887:17)
+#18     PipelineOwner._enableMutationsToDirtySubtrees (package:flutter/src/rendering/object.dart:1223:15)
+#19     RenderObject.invokeLayoutCallback (package:flutter/src/rendering/object.dart:2886:14)
+#20     RenderObjectWithLayoutCallbackMixin.runLayoutCallback (package:flutter/src/rendering/object.dart:4162:5)
+#21     _RenderLayoutBuilder.performLayout (package:flutter/src/widgets/layout_builder.dart:447:5)
+#22     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#23     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#24     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#25     ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#26     RenderStack._computeSize (package:flutter/src/rendering/stack.dart:645:43)
+#27     RenderStack.performLayout (package:flutter/src/rendering/stack.dart:680:12)
+#28     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#29     ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#30     RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1237:28)
+#31     RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1329:32)
+#32     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#33     _RenderLayoutBuilder.performLayout (package:flutter/src/widgets/layout_builder.dart:449:14)
+#34     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#35     RenderConstrainedBox.performLayout (package:flutter/src/rendering/proxy_box.dart:296:14)
+#36     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#37     RenderPositionedBox.performLayout (package:flutter/src/rendering/shifted_box.dart:484:14)
+#38     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#39     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:262:12)
+#40     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#41     _RenderSingleChildViewport.performLayout (package:flutter/src/widgets/single_child_scroll_view.dart:502:14)
+#42     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#43     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#44     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#45     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#46     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#47     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#48     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#49     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#50     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#51     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#52     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#53     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#54     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#55     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#56     RenderCustomPaint.performLayout (package:flutter/src/rendering/custom_paint.dart:574:11)
+#57     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#58     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#59     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#60     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#61     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1549:11)
+#62     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#63     ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#64     RenderFlex._computeSizes (package:flutter/src/rendering/flex.dart:1275:26)
+#65     RenderFlex.performLayout (package:flutter/src/rendering/flex.dart:1329:32)
+#66     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#67     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:262:12)
+#68     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#69     ChildLayoutHelper.layoutChild (package:flutter/src/rendering/layout_helper.dart:62:11)
+#70     RenderStack._computeSize (package:flutter/src/rendering/stack.dart:645:43)
+#71     RenderStack.performLayout (package:flutter/src/rendering/stack.dart:680:12)
+#72     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#73     MultiChildLayoutDelegate.layoutChild (package:flutter/src/rendering/custom_layout.dart:180:12)
+#74     _ScaffoldLayout.performLayout (package:flutter/src/material/scaffold.dart:1113:7)
+#75     MultiChildLayoutDelegate._callPerformLayout (package:flutter/src/rendering/custom_layout.dart:246:7)
+#76     RenderCustomMultiChildLayoutBox.performLayout (package:flutter/src/rendering/custom_layout.dart:417:14)
+#77     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#78     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#79     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#80     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#81     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1549:11)
+#82     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#83     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#84     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#85     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#86     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#87     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#88     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#89     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#90     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#91     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#92     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#93     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#94     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#95     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#96     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#97     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#98     RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#99     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#100    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#101    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#102    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#103    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#104    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#105    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#106    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#107    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#108    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#109    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#110    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#111    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#112    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#113    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#114    RenderOffstage.performLayout (package:flutter/src/rendering/proxy_box.dart:3923:13)
+#115    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#116    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#117    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#118    _RenderTheaterMixin.layoutChild (package:flutter/src/widgets/overlay.dart:1084:13)
+#119    _RenderTheater.performLayout (package:flutter/src/widgets/overlay.dart:1429:9)
+#120    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#121    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#122    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#123    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#124    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#125    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#126    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#127    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#128    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#129    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#130    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#131    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#132    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#133    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#134    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#135    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#136    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#137    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:118:18)
+#138    RenderObject.layout (package:flutter/src/rendering/object.dart:2768:7)
+#139    RenderView.performLayout (package:flutter/src/rendering/view.dart:292:12)
+#140    RenderObject._layoutWithoutResize (package:flutter/src/rendering/object.dart:2616:7)
+#141    PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1174:18)
+#142    PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1187:15)
+#143    RendererBinding.drawFrame (package:flutter/src/rendering/binding.dart:629:23)
+#144    WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1304:13)
+#145    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:495:5)
+#146    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1430:15)
+#147    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1345:9)
+#148    SchedulerBinding.scheduleWarmUpFrame.<anonymous closure> (package:flutter/src/scheduler/binding.dart:1055:9)
+#149    PlatformDispatcher.scheduleWarmUpFrame.<anonymous closure> (dart:ui/platform_dispatcher.dart:906:16)
+#153    _RawReceivePort._handleMessage (dart:isolate-patch/isolate_patch.dart:193:12)
+(elided 3 frames from class _Timer and dart:async-patch)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+
+I/Choreographer( 6767): Skipped 193 frames!  The application may be doing too much work on its main thread.
+D/WindowOnBackDispatcher( 6767): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@ad28dd1
+I/elul_meu_mobile( 6767): Compiler allocated 5082KB to compile void android.view.ViewRootImpl.performTraversals()
+I/WindowExtensionsImpl( 6767): Initializing Window Extensions, vendor API level=9, activity embedding enabled=true
+D/VRI[MainActivity]( 6767): WindowInsets changed: 1080x2400 statusBars:[0,63,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,63,0,84] 
+D/FlutterRenderer( 6767): Width is zero. 0,0
+D/FlutterRenderer( 6767): Width is zero. 0,0
+D/FlutterJNI( 6767): Sending viewport metrics to the engine.
+D/ProfileInstaller( 6767): Installing profile for com.example.bebelul_meu_mobile
+I/Choreographer( 6767): Skipped 156 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 6767): Sending viewport metrics to the engine.
+D/WindowLayoutComponentImpl( 6767): Register WindowLayoutInfoListener on Context=com.example.bebelul_meu_mobile.MainActivity@ef992ca, of which baseContext=android.app.ContextImpl@4ad5c0f
+W/elul_meu_mobile( 6767): userfaultfd: MOVE ioctl seems unsupported: Connection timed out
+I/elul_meu_mobile( 6767): Background concurrent mark compact GC freed 3407KB AllocSpace bytes, 10(428KB) LOS objects, 49% free, 2327KB/4654KB, paused 5.620ms,7.927ms total 78.647ms
+D/FlutterJNI( 6767): Sending viewport metrics to the engine.
+D/InsetsController( 6767): hide(ime())
+I/ImeTracker( 6767): com.example.bebelul_meu_mobile:5d785596: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/WindowOnBackDispatcher( 6767): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@564a6d2
