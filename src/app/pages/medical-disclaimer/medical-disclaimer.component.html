@@ -1,37 +1,56 @@
-<div class="min-h-screen bg-gradient-to-br from-slate-50 to-amber-50/40 pb-20">
-  <article class="max-w-4xl mx-auto px-6 py-10 space-y-6">
-    <header class="bg-white rounded-2xl border border-amber-200 shadow-sm p-6">
-      <p class="text-xs font-black tracking-widest text-amber-700 uppercase">Disclaimer medical</p>
-      <h1 class="text-3xl font-black text-slate-900 mt-2">Informatii importante despre continut</h1>
-      <p class="text-slate-700 mt-4 leading-relaxed">
-        Informatiile publicate in aplicatie si in articole au scop exclusiv informativ si educational. Nu reprezinta consult medical personalizat.
-      </p>
-    </header>
+<app-header
+  [showBack]="true"
+  backRoute="/"
+  title="Disclaimer medical"
+  subtitle="Informatii importante"
+  icon="⚕️">
+</app-header>
 
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-      <h2 class="text-2xl font-black text-slate-900 mb-3">Ce inseamna acest lucru</h2>
-      <ul class="space-y-2 text-slate-700">
-        <li>- Continutul nu inlocuieste evaluarea realizata de un medic.</li>
-        <li>- Recomandarile generale nu se aplica identic fiecarui copil.</li>
-        <li>- Deciziile medicale trebuie luate impreuna cu pediatrul.</li>
-      </ul>
-    </section>
+<div class="page-content-wrapper">
+  <div class="min-h-screen bg-gradient-to-br from-slate-50 to-amber-50/40 pb-20">
+    <article class="max-w-4xl mx-auto px-6 py-10 space-y-6">
+      <header class="bg-white rounded-2xl border border-amber-200 shadow-sm p-6">
+        <p class="text-xs font-black tracking-widest text-amber-700 uppercase">Disclaimer medical</p>
+        <h1 class="text-3xl font-black text-slate-900 mt-2">Informatii importante despre continut</h1>
+        <p class="text-slate-700 mt-4 leading-relaxed">
+          Informatiile publicate in aplicatie si in articole au scop exclusiv informativ si educational. Nu reprezinta consult medical personalizat.
+        </p>
+      </header>
 
-    <section class="bg-red-50 rounded-2xl border border-red-300 p-6">
-      <h2 class="text-xl font-black text-red-800 mb-2">Cand trebuie sa ceri ajutor medical imediat</h2>
-      <p class="text-red-900 leading-relaxed">
-        Pentru febra mare, dificultati de respiratie, deshidratare, letargie, convulsii sau orice simptom sever, contacteaza serviciile medicale de urgenta.
-      </p>
-    </section>
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h2 class="text-2xl font-black text-slate-900 mb-3">Ce inseamna acest lucru</h2>
+        <ul class="space-y-2 text-slate-700">
+          <li>- Continutul nu inlocuieste evaluarea realizata de un medic.</li>
+          <li>- Recomandarile generale nu se aplica identic fiecarui copil.</li>
+          <li>- Deciziile medicale trebuie luate impreuna cu pediatrul.</li>
+        </ul>
+      </section>
 
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-      <h2 class="text-xl font-black text-slate-900 mb-3">Transparenta continut</h2>
-      <p class="text-slate-700 leading-relaxed mb-3">
-        Continutul este revizuit periodic pentru corectii si clarificari, dar pot exista intarzieri intre publicare si ultimele recomandari oficiale.
-      </p>
-      <p class="text-slate-700 leading-relaxed">
-        Daca observi informatii inexacte, scrie-ne la <a class="text-blue-700 font-semibold hover:underline" href="mailto:bebelulmeu.ro@gmail.com">bebelulmeu.ro@gmail.com</a>.
-      </p>
-    </section>
-  </article>
+      <section class="bg-red-50 rounded-2xl border border-red-300 p-6">
+        <h2 class="text-xl font-black text-red-800 mb-2">Cand trebuie sa ceri ajutor medical imediat</h2>
+        <p class="text-red-900 leading-relaxed">
+          Pentru febra mare, dificultati de respiratie, deshidratare, letargie, convulsii sau orice simptom sever, contacteaza serviciile medicale de urgenta.
+        </p>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h2 class="text-xl font-black text-slate-900 mb-3">Transparenta continut</h2>
+        <p class="text-slate-700 leading-relaxed mb-3">
+          Continutul este revizuit periodic pentru corectii si clarificari, dar pot exista intarzieri intre publicare si ultimele recomandari oficiale.
+        </p>
+        <p class="text-slate-700 leading-relaxed">
+          Daca observi informatii inexacte, scrie-ne la <a class="text-blue-700 font-semibold hover:underline" href="mailto:bebelulmeu.ro@gmail.com">bebelulmeu.ro@gmail.com</a>.
+        </p>
+        <p class="text-slate-700 leading-relaxed mt-3">
+          Pentru metodologia editoriala, vezi si <a class="text-blue-700 font-semibold hover:underline" routerLink="/politica-editoriala">politica editoriala</a>.
+        </p>
+      </section>
+    </article>
+  </div>
+
+  <app-page-footer
+    backRoute="/"
+    backLabel="Inapoi"
+    [showAdd]="false">
+  </app-page-footer>
 </div>

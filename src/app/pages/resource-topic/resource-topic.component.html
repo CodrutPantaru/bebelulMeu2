@@ -1,0 +1,72 @@
+@if (topic(); as hub) {
+  <app-header
+    [showBack]="true"
+    backRoute="/resources"
+    title="Topic medical"
+    [subtitle]="hub.title"
+    icon="📚">
+  </app-header>
+
+  <div class="page-content-wrapper">
+    <div class="bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 min-h-screen pb-24">
+      <div class="max-w-5xl mx-auto px-6 pt-16 space-y-8">
+        <section class="hero-card">
+          <p class="eyebrow">Hub tematic</p>
+          <h1>{{ hub.title }}</h1>
+          <p class="hero-copy">{{ hub.description }}</p>
+
+          <div class="answer-box">
+            <h2>Pe scurt</h2>
+            <p>{{ hub.shortAnswer }}</p>
+          </div>
+
+          <div class="chip-row">
+            @for (term of hub.focusTerms; track term) {
+              <span class="chip">{{ term }}</span>
+            }
+          </div>
+        </section>
+
+        <section class="trust-grid">
+          <div class="trust-card">
+            <h2>Cum citesti articolele</h2>
+            <p>Cauta intai sectiunile despre semne de alarma, ce urmaresti acasa si cand suni medicul.</p>
+          </div>
+          <div class="trust-card">
+            <h2>Surse</h2>
+            <p>Legam continutul de surse pediatrice si institutionale.</p>
+            <a routerLink="/politica-editoriala">Vezi politica editoriala</a>
+          </div>
+          <div class="trust-card">
+            <h2>Limita importanta</h2>
+            <p>Articolele sunt educationale. Nu inlocuiesc consultul medical.</p>
+            <a routerLink="/medical-disclaimer">Vezi disclaimerul medical</a>
+          </div>
+        </section>
+
+        <section class="articles-card">
+          <div class="section-head">
+            <h2>Articole din acest topic</h2>
+            <span>{{ articles().length }} articole</span>
+          </div>
+
+          <div class="articles-grid">
+            @for (article of articles(); track article.id) {
+              <a class="article-card" [routerLink]="['/resources', article.slug]">
+                <p class="meta">{{ article.category }} • {{ article.readTime }}</p>
+                <h3>{{ article.title }}</h3>
+                <p>{{ article.answerSummary || article.excerpt }}</p>
+              </a>
+            }
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <app-page-footer
+      backRoute="/resources"
+      backLabel="Inapoi la resurse"
+      [showAdd]="false">
+    </app-page-footer>
+  </div>
+}

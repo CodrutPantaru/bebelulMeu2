@@ -11,6 +11,23 @@ export interface ContentBlock {
   }; // For table
 }
 
+export interface ArticleReference {
+  label: string;
+  url: string;
+  publisher?: string;
+}
+
+export interface ArticleFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface ArticleReviewInfo {
+  lastReviewed: string;
+  reviewedBy: string;
+  methodology?: string;
+}
+
 export interface Article {
   id: number;
   title: string;
@@ -25,6 +42,10 @@ export interface Article {
   tags: string[];
   premiumFeature?: string; // Legătura cu funcțiile Pro (measurements, feeding, etc.)
   relatedArticles?: number[]; // IDs of related articles
+  answerSummary?: string;
+  faq?: ArticleFaqItem[];
+  references?: ArticleReference[];
+  review?: ArticleReviewInfo;
 }
 
 export interface ArticleCategory {

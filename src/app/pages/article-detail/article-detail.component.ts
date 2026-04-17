@@ -57,8 +57,8 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
 
       // SEO with article-specific meta tags
       this.seo.updateMetaTags({
-        title: `${article.title} - Mio Bebe`,
-        description: article.excerpt,
+        title: `${article.title} - Bebelul Meu`,
+        description: article.answerSummary || article.excerpt,
         keywords: article.tags.join(', '),
         author: article.author,
         type: 'article',
@@ -68,6 +68,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
 
       // Add article-specific meta tags
       this.addArticleMetaTags(article);
+      this.addArticleStructuredData(article);
     });
   }
 
@@ -277,6 +278,85 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
       meta.setAttribute('content', tagData.content);
       metaService.appendChild(meta);
     });
+  }
+
+  private addArticleStructuredData(article: Article): void {
+    const articleUrl = `https://bebelulmeu.ro/resources/${article.slug}`;
+    const imageUrl = article.imageUrl?.startsWith('http')
+      ? article.imageUrl
+      : `https://bebelulmeu.ro${article.imageUrl || '/assets/icons/pwaIcons/maskable_icon_x512.png'}`;
+
+    this.seo.addStructuredData(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.title,
+        description: article.answerSummary || article.excerpt,
+        author: {
+          '@type': 'Person',
+          name: article.author
+        },
+        datePublished: article.publishedDate,
+        dateModified: article.publishedDate,
+        image: imageUrl,
+        mainEntityOfPage: articleUrl,
+        publisher: {
+          '@type': 'Organization',
+          name: 'Bebelul Meu',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://bebelulmeu.ro/assets/icons/pwaIcons/maskable_icon_x512.png'
+          }
+        }
+      },
+      'article-page'
+    );
+
+    this.seo.addStructuredData(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Acasa',
+            item: 'https://bebelulmeu.ro/'
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Resurse',
+            item: 'https://bebelulmeu.ro/resources'
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: article.title,
+            item: articleUrl
+          }
+        ]
+      },
+      'article-breadcrumbs'
+    );
+
+    if (article.faq?.length) {
+      this.seo.addStructuredData(
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: article.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer
+            }
+          }))
+        },
+        'article-faq'
+      );
+    }
   }
 
   ngOnDestroy() {

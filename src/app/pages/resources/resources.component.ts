@@ -1,7 +1,6 @@
-import { Component, OnDestroy, inject, computed, signal } from '@angular/core';
+import { Component, inject, computed, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule, ActivatedRoute } from '@angular/router';
-import { Subject, takeUntil } from 'rxjs';
+import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ArticleService } from '../../services/article.service';
 import { SeoService } from '../../services/seo.service';
@@ -16,20 +15,16 @@ import { PageFooterComponent } from '../../components/page-footer/page-footer.co
   templateUrl: './resources.component.html',
   styleUrl: './resources.component.css'
 })
-export class ResourcesComponent implements OnDestroy {
+export class ResourcesComponent {
   articleService = inject(ArticleService); // Made public for template access
   private router = inject(Router);
-  private route = inject(ActivatedRoute);
   private seo = inject(SeoService);
   private translate = inject(TranslateService);
-  private destroy$ = new Subject<void>();
 
   searchQuery = signal('');
-  selectedCategory = signal<string | null>(null);
 
   articles = computed(() => {
     const query = this.searchQuery();
-    const category = this.selectedCategory();
 
     let filtered = this.articleService.allArticles();
 
@@ -37,14 +32,10 @@ export class ResourcesComponent implements OnDestroy {
       filtered = this.articleService.searchArticles(query);
     }
 
-    if (category) {
-      filtered = filtered.filter(a => a.category === category);
-    }
-
     return filtered;
   });
 
-  categories = this.articleService.categories;
+  topicHubs = this.articleService.topicHubs;
 
   constructor() {
     this.seo.updateMetaTags({
@@ -54,12 +45,34 @@ export class ResourcesComponent implements OnDestroy {
       author: this.translate.instant('resources.seo.author'),
       type: 'website'
     });
+    this.seo.addStructuredData(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: this.translate.instant('resources.seo.title'),
+        url: 'https://bebelulmeu.ro/resources',
+        description: this.translate.instant('resources.seo.description')
+      },
+      'resources-page'
+    );
 
-    // Restore selected category from query params
-    this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params => {
-      const category = params['category'] || null;
-      this.selectedCategory.set(category);
+    effect(() => {
+      const articles = this.articles();
+      this.seo.addStructuredData(
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          itemListElement: articles.map((article, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: `https://bebelulmeu.ro/resources/${article.slug}`,
+            name: article.title
+          }))
+        },
+        'resources-list'
+      );
     });
+
   }
 
   onSearch(event: Event) {
@@ -67,19 +80,8 @@ export class ResourcesComponent implements OnDestroy {
     this.searchQuery.set(input.value);
   }
 
-  selectCategory(categoryName: string | null) {
-    this.selectedCategory.set(categoryName);
-  }
-
-  getCategoryClass(categoryName: string | null): string {
-    return this.selectedCategory() === categoryName 
-      ? 'bg-indigo-600 text-white' 
-      : 'bg-white text-slate-700 hover:bg-slate-50';
-  }
-
   openArticle(slug: string) {
-    const queryParams = this.selectedCategory() ? { category: this.selectedCategory() } : {};
-    this.router.navigate(['/resources', slug], { queryParams });
+    this.router.navigate(['/resources', slug]);
   }
 
   getPremiumBadgeText(premiumFeature: string): string {
@@ -94,8 +96,4 @@ export class ResourcesComponent implements OnDestroy {
     return features[premiumFeature] || this.translate.instant('resources.premiumFeatures.default');
   }
 
-  ngOnDestroy() {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
 }

@@ -1,0 +1,70 @@
+<app-header
+  [showBack]="true"
+  backRoute="/"
+  title="Politica editoriala"
+  subtitle="Cum lucram pe continut"
+  icon="📘">
+</app-header>
+
+<div class="page-content-wrapper">
+  <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 pb-20">
+    <article class="max-w-4xl mx-auto px-6 py-10 space-y-6">
+      <header class="panel panel-hero">
+        <p class="eyebrow">Politica editoriala</p>
+        <h1>Cum lucram pe continutul medical</h1>
+        <p>
+          Articolele din Bebelul Meu sunt materiale educationale pentru parinti. Scopul lor este sa explice clar ce poate fi frecvent, ce monitorizezi acasa si cand trebuie cerut ajutor medical.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Ce urmarim</h2>
+        <ul>
+          <li>Raspuns scurt si clar la inceputul articolului.</li>
+          <li>Semne de alarma separate de recomandarile generale.</li>
+          <li>Pasii practici pe care parintele ii poate intelege usor.</li>
+          <li>Actualizare periodica atunci cand apar clarificari necesare.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Ce surse folosim</h2>
+        <p>
+          Ne orientam catre surse institutionale si pediatrice, de exemplu American Academy of Pediatrics, CDC, MedlinePlus, NHS si WHO.
+        </p>
+        <div class="links">
+          <a href="https://www.healthychildren.org/English/ages-stages/baby/Pages/default.aspx" target="_blank" rel="noopener">HealthyChildren.org</a>
+          <a href="https://medlineplus.gov/childrenshealth.html" target="_blank" rel="noopener">MedlinePlus</a>
+          <a href="https://www.cdc.gov/infant-toddler-nutrition/index.html" target="_blank" rel="noopener">CDC Infant and Toddler Nutrition</a>
+          <a href="https://www.nhs.uk/baby/" target="_blank" rel="noopener">NHS Baby</a>
+          <a href="https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding" target="_blank" rel="noopener">WHO Infant and Young Child Feeding</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Cum revizuim</h2>
+        <ul>
+          <li>Fiecare articol afiseaza data ultimei revizuiri.</li>
+          <li>Legam explicatiile de surse vizibile si de un disclaimer medical clar.</li>
+          <li>Nu folosim articolele pentru diagnostic individual.</li>
+        </ul>
+      </section>
+
+      <section class="panel panel-warn">
+        <h2>Ce nu face continutul</h2>
+        <p>
+          Nu inlocuieste consultul pediatric, evaluarea de urgenta sau recomandarile primite pentru un copil cu probleme medicale specifice.
+        </p>
+        <p>
+          Vezi si <a routerLink="/medical-disclaimer">disclaimerul medical</a>.
+        </p>
+      </section>
+    </article>
+  </div>
+
+  <app-page-footer
+    backRoute="/"
+    backLabel="Inapoi"
+    [showAdd]="false">
+  </app-page-footer>
+</div>

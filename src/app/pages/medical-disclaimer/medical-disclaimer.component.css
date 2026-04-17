@@ -1,1 +1,4 @@
-/* Uses utility classes in template */
+:host {
+  display: block;
+  margin-top: -52px;
+}

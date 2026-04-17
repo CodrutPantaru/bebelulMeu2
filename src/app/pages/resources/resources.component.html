@@ -25,30 +25,46 @@
       </div>
     </div>
 
-    <!-- Categories Filter -->
-    <div class="mb-8 flex gap-2 overflow-x-auto pb-3">
-      <button
-        class="px-4 py-2.5 text-sm font-bold whitespace-nowrap transition-all rounded-2xl flex-shrink-0"
-        [class]="selectedCategory() === null 
-          ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200' 
-          : 'bg-white text-slate-600 hover:bg-slate-50 shadow-md'"
-        (click)="selectCategory(null)"
-      >
-        {{ 'resources.all' | translate }} ({{ articleService.allArticles().length }})
-      </button>
-      @for (category of categories(); track category.id) {
-        <button
-          class="px-4 py-2.5 text-sm font-bold whitespace-nowrap transition-all rounded-2xl flex-shrink-0"
-          [class]="selectedCategory() === category.name
-            ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200'
-            : 'bg-white text-slate-600 hover:bg-slate-50 shadow-md'"
-          (click)="selectCategory(category.name)"
-        >
-          <span class="mr-2">{{ category.icon }}</span>
-          {{ category.name }}
-        </button>
-      }
-    </div>
+    <section class="mb-10 bg-white rounded-3xl shadow-xl p-6 md:p-8">
+      <div class="mb-5">
+        <p class="text-xs font-black tracking-widest text-sky-700 uppercase">Topic hubs</p>
+        <h2 class="text-2xl font-black text-slate-900 mt-2">Clustere usor de citat si usor de parcurs</h2>
+        <p class="text-slate-600 mt-3 max-w-3xl">
+          Am grupat articolele pe intrebari mari ale parintilor: respiratie, febra, hranire, somn, digestie, piele si primele saptamani.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+        @for (topic of topicHubs(); track topic.slug) {
+          <a
+            class="topic-hub-card"
+            [routerLink]="['/resources/topic', topic.slug]">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-lg font-black text-slate-900">{{ topic.title }}</h3>
+              <span class="text-xs font-black text-sky-700 bg-sky-100 rounded-full px-3 py-1">{{ topic.count }}</span>
+            </div>
+            <p class="text-slate-600 mt-3 text-sm leading-6">{{ topic.shortAnswer }}</p>
+          </a>
+        }
+      </div>
+    </section>
+
+    <section class="mb-10 grid md:grid-cols-3 gap-4">
+      <div class="trust-card">
+        <h3 class="text-lg font-black text-slate-900">Cum sunt scrise</h3>
+        <p class="text-slate-600 mt-2 text-sm leading-6">Format direct: ce inseamna, ce urmaresti acasa, cand suni medicul, cand mergi la urgenta.</p>
+      </div>
+      <div class="trust-card">
+        <h3 class="text-lg font-black text-slate-900">Surse si revizuire</h3>
+        <p class="text-slate-600 mt-2 text-sm leading-6">Fiecare articol poate afisa data ultimei revizuiri si surse institutionale.</p>
+        <a routerLink="/politica-editoriala" class="trust-link">Vezi politica editoriala</a>
+      </div>
+      <div class="trust-card">
+        <h3 class="text-lg font-black text-slate-900">Limita importanta</h3>
+        <p class="text-slate-600 mt-2 text-sm leading-6">Continut educational, nu diagnostic individual.</p>
+        <a routerLink="/medical-disclaimer" class="trust-link">Vezi disclaimerul medical</a>
+      </div>
+    </section>
 
     <!-- Articles Grid -->
     @if (articles().length === 0) {
@@ -60,7 +76,7 @@
         </p>
         <button
           class="px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition-colors"
-          (click)="searchQuery.set(''); selectCategory(null)"
+          (click)="searchQuery.set('')"
         >
           {{ 'resources.seeAllArticles' | translate }}
         </button>

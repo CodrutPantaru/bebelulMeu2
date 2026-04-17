@@ -1032,10 +1032,26 @@ export class LandingComponent implements OnInit, OnDestroy {
   ngOnInit() {
     // Update page title dynamically based on platform and language
     this.seoService.updateMetaTags({
+      title: this.platformConfig.isAdSupportedPlatform
+        ? 'Mio Bebe - aplicatie pentru monitorizarea bebelusului'
+        : 'Bebelul Meu - aplicatie pentru monitorizarea bebelusului',
       description: this.platformConfig.isAdSupportedPlatform 
         ? 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
         : 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
     });
+    this.seoService.addOrganizationStructuredData();
+    this.seoService.addSoftwareApplicationData();
+    this.seoService.addWebsiteStructuredData();
+    this.seoService.addStructuredData(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: this.platformConfig.isAdSupportedPlatform ? 'Mio Bebe' : 'Bebelul Meu',
+        url: this.platformConfig.isAdSupportedPlatform ? 'https://miobebe.com/' : 'https://bebelulmeu.ro/',
+        description: 'Aplicatie pentru urmarirea meselor, somnului, scutecelor si dezvoltarii bebelusului.'
+      },
+      'landing-webpage'
+    );
 
     // Load disabled tool buttons
     const savedDisabled = localStorage.getItem('disabledToolButtons');

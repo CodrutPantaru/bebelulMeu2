@@ -247,6 +247,73 @@
   overflow: hidden;
 }
 
+.answer-summary-box,
+.faq-box,
+.references-box {
+  border: 1px solid #bfdbfe;
+  background: linear-gradient(135deg, #eff6ff, #ffffff);
+}
+
+.answer-summary-label,
+.review-label {
+  margin: 0 0 0.35rem;
+  color: #0369a1;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.answer-summary-text,
+.review-value,
+.faq-item p,
+.references-list li {
+  margin: 0;
+  color: #334155;
+  line-height: 1.8;
+}
+
+.review-box {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.faq-title,
+.references-title {
+  margin: 0 0 1rem;
+  color: #0f172a;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.faq-item {
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #dbeafe;
+}
+
+.faq-item h3 {
+  margin: 0 0 0.5rem;
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.references-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.references-list a {
+  color: #2563eb;
+  font-weight: 700;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .article-content {

@@ -43,6 +43,7 @@ import { I18nService } from './services/i18n.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ManifestService } from './services/manifest.service';
 import { EnvConfig } from './config/env.config';
+import { SeoService } from './services/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -75,6 +76,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   protected auth = inject(AuthService);
+  private seo = inject(SeoService);
   private routerSub: Subscription | null = null;
 
   // Navigation state
@@ -190,6 +192,7 @@ export class AppComponent implements OnInit, OnDestroy {
         // Update current route and determine header/footer visibility
         const nav = event as NavigationEnd;
         this.currentRoute.set(nav.urlAfterRedirects);
+        this.applyRouteSeo(nav.urlAfterRedirects);
         
         // Hide header/footer on login, landing, and feature pages (which have their own headers)
         const hideRoutes = ['/login', '/', '/vaccinations', '/measurements', '/diapers', '/feeding', '/sleep', '/development', '/medicine', '/tracker'];
@@ -199,6 +202,7 @@ export class AppComponent implements OnInit, OnDestroy {
     // Initial check for current route
     const initialRoute = this.router.url.split('?')[0];
     this.currentRoute.set(initialRoute);
+    this.applyRouteSeo(this.router.url);
     const hideRoutes = ['/login', '/', '/vaccinations', '/measurements', '/diapers', '/feeding', '/sleep', '/development', '/medicine', '/tracker'];
     this.showHeaderFooter.set(!hideRoutes.includes(initialRoute));
 
@@ -209,6 +213,28 @@ export class AppComponent implements OnInit, OnDestroy {
 
     // Initial manifest setup
     this.manifest.updateManifestLink(this.translate.currentLang);
+  }
+
+  private applyRouteSeo(url: string): void {
+    const current = this.getDeepestActivatedRoute(this.route);
+    const seoConfig = current.snapshot.data?.['seo'];
+
+    if (!seoConfig) {
+      return;
+    }
+
+    const path = url.split('?')[0] || '/';
+    this.seo.applyRouteSeo(seoConfig, path);
+  }
+
+  private getDeepestActivatedRoute(route: ActivatedRoute): ActivatedRoute {
+    let current = route;
+
+    while (current.firstChild) {
+      current = current.firstChild;
+    }
+
+    return current;
   }
 
 

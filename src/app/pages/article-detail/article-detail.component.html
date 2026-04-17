@@ -58,6 +58,30 @@
           {{ art.excerpt }}
         </div>
 
+        <section class="mb-10 p-6 rounded-2xl answer-summary-box">
+          <p class="answer-summary-label">Raspuns scurt</p>
+          <p class="answer-summary-text">{{ art.answerSummary || art.excerpt }}</p>
+        </section>
+
+        @if (art.review) {
+          <section class="mb-10 review-box">
+            <div>
+              <p class="review-label">Ultima revizuire</p>
+              <p class="review-value">{{ art.review.lastReviewed }}</p>
+            </div>
+            <div>
+              <p class="review-label">Revizuit de</p>
+              <p class="review-value">{{ art.review.reviewedBy }}</p>
+            </div>
+            @if (art.review.methodology) {
+              <div class="md:col-span-2">
+                <p class="review-label">Metodologie</p>
+                <p class="review-value">{{ art.review.methodology }}</p>
+              </div>
+            }
+          </section>
+        }
+
         <!-- Content (Blocks) -->
         <div class="article-content">
           @for (block of art.content; let idx = $index; track idx) {
@@ -148,6 +172,36 @@
             }
           }
         </div>
+
+        @if (art.faq?.length) {
+          <section class="mt-12 p-6 rounded-2xl faq-box">
+            <h2 class="faq-title">Intrebari rapide</h2>
+            <div class="space-y-4">
+              @for (item of art.faq; track item.question) {
+                <article class="faq-item">
+                  <h3>{{ item.question }}</h3>
+                  <p>{{ item.answer }}</p>
+                </article>
+              }
+            </div>
+          </section>
+        }
+
+        @if (art.references?.length) {
+          <section class="mt-12 p-6 rounded-2xl references-box">
+            <h2 class="references-title">Surse utile</h2>
+            <ul class="references-list">
+              @for (reference of art.references; track reference.url) {
+                <li>
+                  <a [href]="reference.url" target="_blank" rel="noopener">{{ reference.label }}</a>
+                  @if (reference.publisher) {
+                    <span> - {{ reference.publisher }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          </section>
+        }
 
         <!-- Tags -->
         <div class="mt-12 pt-8 border-t border-slate-200">
