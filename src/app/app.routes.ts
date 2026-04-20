@@ -124,6 +124,7 @@ export const routes: Routes = [
   { path: 'h/:topic', loadComponent: () => import('./pages/resource-topic/resource-topic.component').then(m => m.ResourceTopicComponent) },
   { path: 'r/t/:topic', loadComponent: () => import('./pages/resource-topic/resource-topic.component').then(m => m.ResourceTopicComponent) },
   { path: 'resources/topic/:topic', loadComponent: () => import('./pages/resource-topic/resource-topic.component').then(m => m.ResourceTopicComponent) },
+  { path: 'p/:id', loadComponent: () => import('./pages/article-detail/article-detail.component').then(m => m.ArticleDetailComponent) },
   { path: 'a/:slug', loadComponent: () => import('./pages/article-detail/article-detail.component').then(m => m.ArticleDetailComponent) },
   { path: 'r/:slug', loadComponent: () => import('./pages/article-detail/article-detail.component').then(m => m.ArticleDetailComponent) },
   { path: 'resources/:slug', loadComponent: () => import('./pages/article-detail/article-detail.component').then(m => m.ArticleDetailComponent) },

@@ -62,7 +62,7 @@ export class ResourceTopicComponent {
           itemListElement: articles.slice(0, 20).map((article, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            url: `https://bebelulmeu.ro/a/${article.slug}`,
+            url: `https://bebelulmeu.ro/p/${this.articleService.getArticleUrlSlug(article)}`,
             name: article.title
           }))
         },

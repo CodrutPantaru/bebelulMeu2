@@ -65,7 +65,7 @@ export class ResourcesComponent {
           itemListElement: articles.map((article, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            url: `https://bebelulmeu.ro/a/${article.slug}`,
+            url: `https://bebelulmeu.ro/p/${this.articleService.getArticleUrlSlug(article)}`,
             name: article.title
           }))
         },
@@ -81,7 +81,9 @@ export class ResourcesComponent {
   }
 
   openArticle(slug: string) {
-    this.router.navigate(['/a', slug]);
+    const article = this.articles().find((item) => item.slug === slug);
+    if (!article) return;
+    this.router.navigate(['/p', this.articleService.getArticleUrlSlug(article)]);
   }
 
   getPremiumBadgeText(premiumFeature: string): string {

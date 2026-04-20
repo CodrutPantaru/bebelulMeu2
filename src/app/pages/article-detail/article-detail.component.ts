@@ -39,8 +39,8 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
 
   ngOnInit() {
     this.route.params.pipe(takeUntil(this.destroy$)).subscribe(params => {
-      const slug = params['slug'];
-      const article = this.articleService.getArticleBySlug(slug);
+      const idParam = params['id'] || params['slug'];
+      const article = this.articleService.getArticleBySlug(idParam);
 
       if (!article) {
         this.router.navigate(['/h']);
@@ -63,7 +63,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
         author: article.author,
         type: 'article',
         image: article.imageUrl,
-        url: `https://bebelulmeu.ro/a/${article.slug}`
+        url: `https://bebelulmeu.ro/p/${this.articleService.getArticleUrlSlug(article)}`
       });
 
       // Add article-specific meta tags
@@ -73,7 +73,9 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   openArticle(slug: string) {
-    this.router.navigate(['/a', slug]);
+    const article = this.article();
+    if (!article) return;
+    this.router.navigate(['/p', this.articleService.getArticleUrlSlug(article)]);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -281,7 +283,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   private addArticleStructuredData(article: Article): void {
-const articleUrl = `https://bebelulmeu.ro/a/${article.slug}`;
+const articleUrl = `https://bebelulmeu.ro/p/${this.articleService.getArticleUrlSlug(article)}`;
     const imageUrl = article.imageUrl?.startsWith('http')
       ? article.imageUrl
       : `https://bebelulmeu.ro${article.imageUrl || '/assets/icons/pwaIcons/maskable_icon_x512.png'}`;

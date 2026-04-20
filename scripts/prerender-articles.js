@@ -6,7 +6,7 @@ const path = require('path');
 const PROJECT_ROOT = path.join(__dirname, '..');
 const ARTICLES_DIR = path.join(PROJECT_ROOT, 'src', 'assets', 'data');
 const OUTPUT_ROOT = path.join(PROJECT_ROOT, 'dist', 'bebelulMeu2', 'browser');
-const RESOURCES_DIR = path.join(OUTPUT_ROOT, 'a');
+const RESOURCES_DIR = path.join(OUTPUT_ROOT, 'p');
 const PUBLIC_SITEMAP = path.join(PROJECT_ROOT, 'public', 'sitemap.xml');
 const DIST_SITEMAP = path.join(OUTPUT_ROOT, 'sitemap.xml');
 const BASE_URL = 'https://bebelulmeu.ro';
@@ -109,6 +109,7 @@ function loadArticles() {
 function enrichArticle(article) {
   return {
     ...article,
+    shortSlug: buildShortSlug(article.title),
     answerSummary: article.answerSummary || article.excerpt || article.title,
     review: article.review || {
       lastReviewed: article.publishedDate || BUILD_DATE,
@@ -139,11 +140,11 @@ function generateResourcesHub(articles) {
       (article) => `
         <article class="card">
           <p class="meta">${escapeHtml(article.category || 'Resurse')}</p>
-          <h2><a href="/a/${article.slug}/">${escapeHtml(article.title)}</a></h2>
+          <h2><a href="/p/${article.shortSlug}/">${escapeHtml(article.title)}</a></h2>
           <p>${escapeHtml(article.answerSummary || article.excerpt || '')}</p>
           <div class="footer">
             <span>${escapeHtml(article.readTime || '')}</span>
-            <a href="/a/${article.slug}/">Citeste articolul</a>
+            <a href="/p/${article.shortSlug}/">Citeste articolul</a>
           </div>
         </article>
       `
@@ -222,7 +223,7 @@ function generateTopicPages(articles) {
         (article) => `
           <article class="card">
             <p class="meta">${escapeHtml(article.category || 'Resurse')}</p>
-            <h2><a href="/a/${article.slug}/">${escapeHtml(article.title)}</a></h2>
+            <h2><a href="/p/${article.shortSlug}/">${escapeHtml(article.title)}</a></h2>
             <p>${escapeHtml(article.answerSummary || article.excerpt || '')}</p>
           </article>
         `
@@ -243,7 +244,7 @@ function generateTopicPages(articles) {
         itemListElement: topicArticles.map((article, index) => ({
           '@type': 'ListItem',
           position: index + 1,
-          url: `${BASE_URL}/a/${article.slug}`,
+          url: `${BASE_URL}/p/${article.shortSlug}`,
           name: article.title
         }))
       }
@@ -350,10 +351,10 @@ function generateArticlePages(articles) {
       continue;
     }
 
-    const articleDir = path.join(RESOURCES_DIR, article.slug);
+    const articleDir = path.join(RESOURCES_DIR, article.shortSlug);
     ensureDir(articleDir);
 
-    const articleUrl = `${BASE_URL}/a/${article.slug}`;
+    const articleUrl = `${BASE_URL}/p/${article.shortSlug}`;
     const articleHtml = renderContentBlocks(article.content || []);
     const imageUrl = article.imageUrl && article.imageUrl.startsWith('http')
       ? article.imageUrl
@@ -471,7 +472,7 @@ function generateSitemap(articles) {
   }));
 
   const articleEntries = articles.map((article) => ({
-    path: `/a/${article.slug}`,
+    path: `/p/${article.shortSlug}`,
     priority: '0.85',
     changefreq: 'monthly',
     lastmod: article.review?.lastReviewed || article.publishedDate || BUILD_DATE
@@ -647,6 +648,15 @@ function normalize(value) {
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
+}
+
+function buildShortSlug(title) {
+  const stopwords = new Set(['si', 'de', 'la', 'din', 'cu', 'pentru', 'sau', 'in', 'pe', 'ca', 'este', 'cand', 'ce', 'cum', 'un', 'o']);
+  const words = normalize(title)
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word && !stopwords.has(word));
+
+  return words.slice(0, 4).join('-') || normalize(title).split(/[^a-z0-9]+/).filter(Boolean).slice(0, 4).join('-');
 }
 
 function renderFaq(faq) {
