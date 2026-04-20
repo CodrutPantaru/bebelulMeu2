@@ -83,11 +83,9 @@ export class AuthService implements OnDestroy {
   });
 
   hasProAccess = computed(() => {
-    // On ad-supported platform (miobebe.com), all features are free
     if (!this.platformConfig.hasUpgradeFeatures) {
       return true;
     }
-    // On premium platform (bebelulmeu.ro), require PRO or active trial
     return this.isPro() || this.isTrialActive();
   });
 

@@ -38,7 +38,7 @@
         @for (topic of topicHubs(); track topic.slug) {
           <a
             class="topic-hub-card"
-            [routerLink]="['/resources/topic', topic.slug]">
+            [routerLink]="['/h', topic.slug]">
             <div class="flex items-center justify-between gap-3">
               <h3 class="text-lg font-black text-slate-900">{{ topic.title }}</h3>
               <span class="text-xs font-black text-sky-700 bg-sky-100 rounded-full px-3 py-1">{{ topic.count }}</span>

@@ -9,6 +9,7 @@
     "build": "ng build --configuration production && node scripts/prerender-articles.js",
     "build:premium": "ng build --configuration production && node scripts/prerender-articles.js",
     "build:ads": "ng build --configuration ads-production && node scripts/rename-index.js && node scripts/prerender-articles.js",
+    "indexnow": "node scripts/indexnow-submit.js",
     "build:dev": "ng build --configuration development",
     "build:analyze": "ng build --configuration production --stats-json && webpack-bundle-analyzer dist/bebelul-meu/browser/stats.json",
     "watch": "ng build --watch --configuration development",

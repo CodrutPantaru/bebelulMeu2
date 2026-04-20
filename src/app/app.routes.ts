@@ -118,8 +118,14 @@ export const routes: Routes = [
   },
   
   // Resources & Articles (SEO)
+  { path: 'h', loadComponent: () => import('./pages/resources/resources.component').then(m => m.ResourcesComponent) },
+  { path: 'r', loadComponent: () => import('./pages/resources/resources.component').then(m => m.ResourcesComponent) },
   { path: 'resources', loadComponent: () => import('./pages/resources/resources.component').then(m => m.ResourcesComponent) },
+  { path: 'h/:topic', loadComponent: () => import('./pages/resource-topic/resource-topic.component').then(m => m.ResourceTopicComponent) },
+  { path: 'r/t/:topic', loadComponent: () => import('./pages/resource-topic/resource-topic.component').then(m => m.ResourceTopicComponent) },
   { path: 'resources/topic/:topic', loadComponent: () => import('./pages/resource-topic/resource-topic.component').then(m => m.ResourceTopicComponent) },
+  { path: 'a/:slug', loadComponent: () => import('./pages/article-detail/article-detail.component').then(m => m.ArticleDetailComponent) },
+  { path: 'r/:slug', loadComponent: () => import('./pages/article-detail/article-detail.component').then(m => m.ArticleDetailComponent) },
   { path: 'resources/:slug', loadComponent: () => import('./pages/article-detail/article-detail.component').then(m => m.ArticleDetailComponent) },
   
   // Free tracking tools

@@ -50,7 +50,7 @@ export class ResourcesComponent {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: this.translate.instant('resources.seo.title'),
-        url: 'https://bebelulmeu.ro/resources',
+        url: 'https://bebelulmeu.ro/h',
         description: this.translate.instant('resources.seo.description')
       },
       'resources-page'
@@ -65,7 +65,7 @@ export class ResourcesComponent {
           itemListElement: articles.map((article, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            url: `https://bebelulmeu.ro/resources/${article.slug}`,
+            url: `https://bebelulmeu.ro/a/${article.slug}`,
             name: article.title
           }))
         },
@@ -81,7 +81,7 @@ export class ResourcesComponent {
   }
 
   openArticle(slug: string) {
-    this.router.navigate(['/resources', slug]);
+    this.router.navigate(['/a', slug]);
   }
 
   getPremiumBadgeText(premiumFeature: string): string {

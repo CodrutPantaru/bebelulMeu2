@@ -90,6 +90,6 @@ export class SeoContentComponent {
   private platformConfig = inject(PlatformConfigService);
 
   get shouldShow(): boolean {
-    return this.show && this.platformConfig.isAdSupportedPlatform;
+    return this.show && this.platformConfig.hasAds;
   }
 }

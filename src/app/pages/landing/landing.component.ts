@@ -1032,12 +1032,12 @@ export class LandingComponent implements OnInit, OnDestroy {
   ngOnInit() {
     // Update page title dynamically based on platform and language
     this.seoService.updateMetaTags({
-      title: this.platformConfig.isAdSupportedPlatform
-        ? 'Mio Bebe - aplicatie pentru monitorizarea bebelusului'
-        : 'Bebelul Meu - aplicatie pentru monitorizarea bebelusului',
-      description: this.platformConfig.isAdSupportedPlatform 
+      title: `${this.platformConfig.brandName} - aplicatie pentru monitorizarea bebelusului`,
+      description: 'Monitorizeaza dezvoltarea copilului: alaptare, biberoane, scutece, medicamente cu notificari automate, masuratori, grafice de crestere. Date offline, sincronizare Google Drive, suport multipli copii.',
+      /*
         ? 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
         : 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
+      */
     });
     this.seoService.addOrganizationStructuredData();
     this.seoService.addSoftwareApplicationData();
@@ -1046,7 +1046,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
-        name: this.platformConfig.isAdSupportedPlatform ? 'Mio Bebe' : 'Bebelul Meu',
+        name: this.platformConfig.brandName,
         url: this.platformConfig.isAdSupportedPlatform ? 'https://miobebe.com/' : 'https://bebelulmeu.ro/',
         description: 'Aplicatie pentru urmarirea meselor, somnului, scutecelor si dezvoltarii bebelusului.'
       },
@@ -1825,8 +1825,7 @@ export class LandingComponent implements OnInit, OnDestroy {
    * If yes, shows the pro guest modal; otherwise navigates normally
    */
   private checkProAccessAndNavigate(isPro: boolean, featureName: string, navigateFn: () => void): void {
-    // If it's not a pro feature, just navigate
-    if(this.platformConfig.isAdSupportedPlatform){
+    if (!this.platformConfig.hasUpgradeFeatures) {
       navigateFn();
       return;
     }

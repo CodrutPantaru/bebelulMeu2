@@ -432,7 +432,7 @@
         <p class="text-slate-700 dark:text-slate-400 font-medium mb-6">{{ 'landing.addFirstChild' | translate }}</p>
         <button (click)="modal.openAddChild()" class="cta-primary">{{ 'landing.startNow' | translate }}</button>
       </div>
-      <app-landing-empty-content *ngIf="platformConfig.isAdSupportedPlatform" (addChild)="modal.openAddChild()"></app-landing-empty-content>
+      <app-landing-empty-content *ngIf="platformConfig.hasAds" (addChild)="modal.openAddChild()"></app-landing-empty-content>
 
     </div>
   </div>

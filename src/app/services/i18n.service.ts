@@ -128,15 +128,15 @@ export class I18nService {
         // Update page title with localized + platform-aware titles
         const isAdSupported = this.platformConfig.isAdSupportedPlatform;
         const titles: Record<string, Record<string, string>> = {
-          ro: { ads: 'Mio Bebe - Monitorizare Dezvoltare Bebe', premium: 'Bebelul Meu - Monitorizare Dezvoltare Bebe' },
-          en: { ads: 'Mio Bebe - Baby Development Monitoring', premium: 'Bebelul Meu - Baby Development Monitoring' },
-          it: { ads: 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino', premium: 'Bebelul Meu - Monitoraggio dello Sviluppo del Bambino' },
-          fr: { ads: 'Mio Bebe - Suivi du développement du bébé', premium: 'Bebelul Meu - Suivi du développement du bébé' },
-          es: { ads: 'Mio Bebe - Seguimiento del desarrollo del bebé', premium: 'Bebelul Meu - Seguimiento del desarrollo del bebé' },
-          de: { ads: 'Mio Bebe - Überwachung der Kindesentwicklung', premium: 'Bebelul Meu - Überwachung der Kindesentwicklung' },
-          nl: { ads: 'Mio Bebe - Ontwikkelingsmonitoring voor baby\'s', premium: 'Bebelul Meu - Ontwikkelingsmonitoring voor baby\'s' },
-          pl: { ads: 'Mio Bebe - Monitorowanie rozwoju dziecka', premium: 'Bebelul Meu - Monitorowanie rozwoju dziecka' },
-          pt: { ads: 'Mio Bebe - Monitorização do desenvolvimento do bebé', premium: 'Bebelul Meu - Monitorização do desenvolvimento do bebé' }
+          ro: { ads: 'miobebe - Monitorizare Dezvoltare Bebe', premium: 'bebelulmeu - Monitorizare Dezvoltare Bebe' },
+          en: { ads: 'miobebe - Baby Development Monitoring', premium: 'bebelulmeu - Baby Development Monitoring' },
+          it: { ads: 'miobebe - Monitoraggio dello Sviluppo del Bambino', premium: 'bebelulmeu - Monitoraggio dello Sviluppo del Bambino' },
+          fr: { ads: 'miobebe - Suivi du développement du bébé', premium: 'bebelulmeu - Suivi du développement du bébé' },
+          es: { ads: 'miobebe - Seguimiento del desarrollo del bebé', premium: 'bebelulmeu - Seguimiento del desarrollo del bebé' },
+          de: { ads: 'miobebe - Überwachung der Kindesentwicklung', premium: 'bebelulmeu - Überwachung der Kindesentwicklung' },
+          nl: { ads: 'miobebe - Ontwikkelingsmonitoring voor baby\'s', premium: 'bebelulmeu - Ontwikkelingsmonitoring voor baby\'s' },
+          pl: { ads: 'miobebe - Monitorowanie rozwoju dziecka', premium: 'bebelulmeu - Monitorowanie rozwoju dziecka' },
+          pt: { ads: 'miobebe - Monitorização do desenvolvimento do bebé', premium: 'bebelulmeu - Monitorização do desenvolvimento do bebé' }
         };
         
         const platform = isAdSupported ? 'ads' : 'premium';

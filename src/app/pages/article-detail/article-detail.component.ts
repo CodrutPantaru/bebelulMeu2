@@ -43,7 +43,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
       const article = this.articleService.getArticleBySlug(slug);
 
       if (!article) {
-        this.router.navigate(['/resources']);
+        this.router.navigate(['/h']);
         return;
       }
 
@@ -63,7 +63,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
         author: article.author,
         type: 'article',
         image: article.imageUrl,
-        url: `https://bebelulmeu.ro/resources/${article.slug}`
+        url: `https://bebelulmeu.ro/a/${article.slug}`
       });
 
       // Add article-specific meta tags
@@ -73,7 +73,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   openArticle(slug: string) {
-    this.router.navigate(['/resources', slug]);
+    this.router.navigate(['/a', slug]);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -281,7 +281,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   private addArticleStructuredData(article: Article): void {
-    const articleUrl = `https://bebelulmeu.ro/resources/${article.slug}`;
+const articleUrl = `https://bebelulmeu.ro/a/${article.slug}`;
     const imageUrl = article.imageUrl?.startsWith('http')
       ? article.imageUrl
       : `https://bebelulmeu.ro${article.imageUrl || '/assets/icons/pwaIcons/maskable_icon_x512.png'}`;
@@ -327,7 +327,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
             '@type': 'ListItem',
             position: 2,
             name: 'Resurse',
-            item: 'https://bebelulmeu.ro/resources'
+            item: 'https://bebelulmeu.ro/h'
           },
           {
             '@type': 'ListItem',

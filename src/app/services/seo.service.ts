@@ -43,13 +43,9 @@ export class SeoService {
     : 'https://bebelulmeu.ro';
 
   private readonly defaultImage = this.toAbsoluteUrl('/assets/icons/pwaIcons/maskable_icon_x512.png');
-  private readonly defaultAuthor = this.platformConfig.isAdSupportedPlatform ? 'Mio Bebe Team' : 'Bebelul Meu Team';
-  private readonly defaultTitle = this.platformConfig.isAdSupportedPlatform
-    ? 'Mio Bebe - Monitorizare dezvoltare bebe'
-    : 'Bebelul Meu - Monitorizare dezvoltare bebe';
-  private readonly defaultDescription = this.platformConfig.isAdSupportedPlatform
-    ? 'Monitorizeaza mesele, somnul, scutecele, cresterea si articolele utile pentru parinti intr-o singura aplicatie.'
-    : 'Monitorizeaza mesele, somnul, scutecele, cresterea si articolele utile pentru parinti intr-o singura aplicatie.';
+  private readonly defaultAuthor = `echipa ${this.platformConfig.brandName}`;
+  private readonly defaultTitle = `${this.platformConfig.brandName} - Monitorizare dezvoltare bebe`;
+  private readonly defaultDescription = 'Monitorizeaza mesele, somnul, scutecele, cresterea si articolele utile pentru parinti intr-o singura aplicatie.';
 
   constructor() {
     this.initDefaultMetaTags();
@@ -203,7 +199,7 @@ export class SeoService {
   }
 
   getCountryForSeo(): { country: string | null; supported: boolean } {
-    if (!this.platformConfig.isAdSupportedPlatform) {
+    if (!this.platformConfig.hasAds) {
       return { country: null, supported: false };
     }
 
@@ -211,7 +207,7 @@ export class SeoService {
   }
 
   isCountrySupportedForAds(): boolean {
-    if (!this.platformConfig.isAdSupportedPlatform) {
+    if (!this.platformConfig.hasAds) {
       return false;
     }
 
@@ -227,7 +223,7 @@ export class SeoService {
   }
 
   logGeoTargetingAnalytics(pageUrl: string, pageTitle: string): void {
-    if (!this.platformConfig.isAdSupportedPlatform) {
+    if (!this.platformConfig.hasAds) {
       return;
     }
 

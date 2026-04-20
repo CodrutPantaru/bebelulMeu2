@@ -7,12 +7,11 @@ import { PlatformConfigService } from '../services/platform-config.service';
 export const authGuard: CanActivateFn = async (route, state): Promise<boolean | UrlTree> => {
   const platformConfig = inject(PlatformConfigService);
   
-  // On ad-supported platform (miobebe.com), allow access without auth
+  // If a build ever disables auth features, let it through.
   if (!platformConfig.hasAuthFeatures) {
     return true;
   }
   
-  // On premium platform (bebelulmeu.ro), require authentication
   const auth = inject(AuthService);
   const supabaseSvc = inject(SupabaseService);
   // Wait briefly for secure rehydration to complete to avoid flicker

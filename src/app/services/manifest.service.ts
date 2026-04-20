@@ -78,40 +78,40 @@ export class ManifestService {
   private getAppName(isAdSupported: boolean, lang: string): string {
     const descriptions: Record<string, Record<string, string>> = {
       ro: {
-        'true': 'Mio Bebe - Monitorizare Dezvoltare Bebe',
-        'false': 'Bebelul Meu - Monitorizare Dezvoltare Bebe'
+        'true': 'miobebe - Monitorizare Dezvoltare Bebe',
+        'false': 'bebelulmeu - Monitorizare Dezvoltare Bebe'
       },
       en: {
-        'true': 'Mio Bebe - Baby Development Monitoring',
-        'false': 'Bebelul Meu - Baby Development Monitoring'
+        'true': 'miobebe - Baby Development Monitoring',
+        'false': 'bebelulmeu - Baby Development Monitoring'
       },
       it: {
-        'true': 'Mio Bebe - Monitoraggio dello Sviluppo del Bambino',
-        'false': 'Bebelul Meu - Monitoraggio dello Sviluppo del Bambino'
+        'true': 'miobebe - Monitoraggio dello Sviluppo del Bambino',
+        'false': 'bebelulmeu - Monitoraggio dello Sviluppo del Bambino'
       },
       es: {
-        'true': 'Mio Bebe - Monitoreo del Desarrollo del Bebé',
-        'false': 'Bebelul Meu - Monitoreo del Desarrollo del Bebé'
+        'true': 'miobebe - Monitoreo del Desarrollo del Bebé',
+        'false': 'bebelulmeu - Monitoreo del Desarrollo del Bebé'
       },
       pt: {
-        'true': 'Mio Bebe - Monitoramento do Desenvolvimento do Bebé',
-        'false': 'Bebelul Meu - Monitoramento do Desenvolvimento do Bebé'
+        'true': 'miobebe - Monitoramento do Desenvolvimento do Bebé',
+        'false': 'bebelulmeu - Monitoramento do Desenvolvimento do Bebé'
       },
       pl: {
-        'true': 'Mio Bebe - Monitorowanie Rozwoju Dziecka',
-        'false': 'Bebelul Meu - Monitorowanie Rozwoju Dziecka'
+        'true': 'miobebe - Monitorowanie Rozwoju Dziecka',
+        'false': 'bebelulmeu - Monitorowanie Rozwoju Dziecka'
       },
       de: {
-        'true': 'Mio Bebe - Babys Entwicklung Verfolgen',
-        'false': 'Bebelul Meu - Babys Entwicklung Verfolgen'
+        'true': 'miobebe - Babys Entwicklung Verfolgen',
+        'false': 'bebelulmeu - Babys Entwicklung Verfolgen'
       },
       fr: {
-        'true': 'Mio Bebe - Suivi du Développement du Bébé',
-        'false': 'Bebelul Meu - Suivi du Développement du Bébé'
+        'true': 'miobebe - Suivi du Développement du Bébé',
+        'false': 'bebelulmeu - Suivi du Développement du Bébé'
       },
       nl: {
-        'true': 'Mio Bebe - Babyo ntwikkeling Monitoren',
-        'false': 'Bebelul Meu - Babyo ntwikkeling Monitoren'
+        'true': 'miobebe - Babyo ntwikkeling Monitoren',
+        'false': 'bebelulmeu - Babyo ntwikkeling Monitoren'
       }
     };
 
@@ -122,7 +122,7 @@ export class ManifestService {
    * Get short app name based on platform
    */
   private getShortName(isAdSupported: boolean): string {
-    return isAdSupported ? 'Mio Bebe' : 'Bebelul Meu';
+    return isAdSupported ? 'miobebe' : 'bebelulmeu';
   }
 
   /**

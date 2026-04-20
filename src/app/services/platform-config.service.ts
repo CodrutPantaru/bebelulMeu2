@@ -4,79 +4,66 @@ import { CloudflareCountryService } from './cloudflare-country.service';
 
 /**
  * Platform Configuration Service
- * Determines app features based on the hostname
- * 
- * - bebelulmeu.ro: Full features with auth/subscriptions (premium model)
- * - miobebe.com: Ad-supported, no auth required (free model)
- * 
- * For adSupported platforms, integrates Cloudflare country detection for SEO
+ * Keeps platform-specific branding while runtime features stay identical.
  */
 @Injectable({
   providedIn: 'root'
 })
 export class PlatformConfigService {
-  private readonly adSupported: boolean;
+  private readonly adSupportedBrand: boolean;
   private cloudflareCountry = inject(CloudflareCountryService);
   
   constructor() {
-    // Ads support is controlled via environment flag
-    this.adSupported = environment.features?.adSupported ?? false;
-    
-    // Initialize Cloudflare country detection only for ad-supported platforms
-    if (this.adSupported) {
-      this.initializeCountryDetection();
-    }
+    this.adSupportedBrand = environment.features?.adSupported ?? false;
+    this.initializeCountryDetection();
   }
   
   /**
-   * Initialize country detection for SEO optimization
-   * Only runs on ad-supported platforms
+   * Warm up geo info once so language/SEO helpers can read it later.
    */
   private initializeCountryDetection(): void {
-    const geoInfo = this.cloudflareCountry.getGeoInfo();
+    this.cloudflareCountry.getGeoInfo();
   }
 
   /**
-   * Check if running on bebelulmeu.ro (premium platform)
+   * Premium brand build.
    */
   get isPremiumPlatform(): boolean {
-    return !this.isAdSupportedPlatform
+    return !this.isAdSupportedPlatform;
   }
 
   /**
-   * Check if running on miobebe.com (ad-supported platform)
+   * Alternate brand build.
    */
   get isAdSupportedPlatform(): boolean {
-    return this.adSupported;
+    return this.adSupportedBrand;
   }
 
   /**
-   * Should show authentication features (login/register/logout)
+   * Both brands use the full authenticated product.
    */
   get hasAuthFeatures(): boolean {
-    return !this.isAdSupportedPlatform;
+    return true;
   }
 
   /**
-   * Should show upgrade/subscription features
+   * Both brands use the same subscription model.
    */
   get hasUpgradeFeatures(): boolean {
-    return !this.isAdSupportedPlatform;
+    return true;
   }
 
   /**
-   * Should show ads
+   * Ads are disabled for both brands.
    */
   get hasAds(): boolean {
-    return this.isAdSupportedPlatform;
+    return false;
   }
 
   /**
-   * Brand name shown in UI
-   * - Ad-supported builds: "Mio Bebe"
-   * - Premium (no ads) builds: "Bebelul Meu"
+   * Public brand name shown in UI/SEO.
    */
   get brandName(): string {
-    return this.isAdSupportedPlatform ? 'Mio Bebe' : 'Bebelul Meu';
+    return this.isAdSupportedPlatform ? 'miobebe' : 'bebelulmeu';
   }
 }

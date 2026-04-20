@@ -26,13 +26,7 @@
           <ng-container *ngTemplateOutlet="logoAvatar"></ng-container>
         </ng-container>
         <div class="brand-info">
-          <div [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="app-title text-base font-extrabold">
-            @if (platformConfig.isAdSupportedPlatform) {
-              {{ 'header.brand.ad.prefix' | translate }} <span class="text-blue-500">{{ 'header.brand.ad.suffix' | translate }}</span>
-            } @else {
-              {{ 'header.brand.main.prefix' | translate }} <span class="text-blue-500">{{ 'header.brand.main.suffix' | translate }}</span>
-            }
-          </div>
+          <div [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-800'" class="app-title text-base font-extrabold">{{ platformConfig.brandName }}</div>
         </div>
       }
     </div>

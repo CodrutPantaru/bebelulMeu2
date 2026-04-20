@@ -75,12 +75,12 @@ export class FreeTrialWelcomeComponent implements OnInit, OnDestroy {
   welcomeIcon = this.isAdSupported ? '🎁' : '💝';
 
   ngOnInit() {
-    if(!this.isAdSupported){{
-    const hasSeenWelcome = localStorage.getItem('hasSeenFreeTrialWelcome');
-    if (!hasSeenWelcome) {
+    if (!this.isAdSupported) {
+      const hasSeenWelcome = localStorage.getItem('hasSeenFreeTrialWelcome');
+      if (!hasSeenWelcome) {
         this.modal.openFreeTrialWelcome();
+      }
     }
-    }}
   }
 
   closeFreeTrialWelcome() {
