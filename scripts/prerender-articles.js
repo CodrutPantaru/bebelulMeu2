@@ -173,7 +173,7 @@ function generateResourcesHub(articles) {
   const html = buildDocument({
     title: 'Resurse pentru parinti - Bebelul Meu',
     description: 'Articole utile despre bebelusi, dezvoltare, vaccinare, somn, alimentatie si ingrijire.',
-      canonicalUrl: `${BASE_URL}/h`,
+      canonicalUrl: `${BASE_URL}/resources`,
     imageUrl: DEFAULT_IMAGE,
     type: 'website',
     body: `
