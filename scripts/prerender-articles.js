@@ -6,7 +6,7 @@ const path = require('path');
 const PROJECT_ROOT = path.join(__dirname, '..');
 const ARTICLES_DIR = path.join(PROJECT_ROOT, 'src', 'assets', 'data');
 const OUTPUT_ROOT = path.join(PROJECT_ROOT, 'dist', 'bebelulMeu2', 'browser');
-const RESOURCES_DIR = path.join(OUTPUT_ROOT, 'p');
+const RESOURCES_DIR = path.join(OUTPUT_ROOT, 'resources');
 const PUBLIC_SITEMAP = path.join(PROJECT_ROOT, 'public', 'sitemap.xml');
 const DIST_SITEMAP = path.join(OUTPUT_ROOT, 'sitemap.xml');
 const BASE_URL = 'https://bebelulmeu.ro';
@@ -66,7 +66,7 @@ const RESOURCE_TOPICS = [
 
 const INDEXABLE_PAGES = [
   { path: '/', priority: '1.0', changefreq: 'weekly', lastmod: BUILD_DATE },
-  { path: '/h', priority: '0.95', changefreq: 'weekly', lastmod: BUILD_DATE },
+  { path: '/resources', priority: '0.95', changefreq: 'weekly', lastmod: BUILD_DATE },
   { path: '/politica-editoriala', priority: '0.70', changefreq: 'monthly', lastmod: BUILD_DATE },
   { path: '/about', priority: '0.60', changefreq: 'monthly', lastmod: BUILD_DATE },
   { path: '/contact', priority: '0.60', changefreq: 'monthly', lastmod: BUILD_DATE },
@@ -109,7 +109,6 @@ function loadArticles() {
 function enrichArticle(article) {
   return {
     ...article,
-    shortSlug: buildShortSlug(article.title),
     answerSummary: article.answerSummary || article.excerpt || article.title,
     review: article.review || {
       lastReviewed: article.publishedDate || BUILD_DATE,
@@ -125,7 +124,7 @@ function generateResourcesHub(articles) {
   const topicCards = RESOURCE_TOPICS.map((topic) => {
     const count = articles.filter((article) => matchesTopic(article, topic)).length;
     return `
-        <a class="topic-card" href="/h/${topic.slug}/">
+        <a class="topic-card" href="/resources/topic/${topic.slug}/">
         <div class="topic-head">
           <h2>${escapeHtml(topic.title)}</h2>
           <span>${count}</span>
@@ -140,11 +139,11 @@ function generateResourcesHub(articles) {
       (article) => `
         <article class="card">
           <p class="meta">${escapeHtml(article.category || 'Resurse')}</p>
-          <h2><a href="/p/${article.shortSlug}/">${escapeHtml(article.title)}</a></h2>
+          <h2><a href="/resources/${article.slug}/">${escapeHtml(article.title)}</a></h2>
           <p>${escapeHtml(article.answerSummary || article.excerpt || '')}</p>
           <div class="footer">
             <span>${escapeHtml(article.readTime || '')}</span>
-            <a href="/p/${article.shortSlug}/">Citeste articolul</a>
+            <a href="/resources/${article.slug}/">Citeste articolul</a>
           </div>
         </article>
       `
@@ -156,7 +155,7 @@ function generateResourcesHub(articles) {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'Resurse pentru parinti - Bebelul Meu',
-      url: `${BASE_URL}/h`,
+      url: `${BASE_URL}/resources`,
       description: 'Articole utile despre bebelusi, dezvoltare, vaccinare, somn, alimentatie si ingrijire.'
     },
     {
@@ -165,7 +164,7 @@ function generateResourcesHub(articles) {
       itemListElement: RESOURCE_TOPICS.map((topic, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        url: `${BASE_URL}/h/${topic.slug}`,
+        url: `${BASE_URL}/resources/topic/${topic.slug}`,
         name: topic.title
       }))
     }
@@ -208,14 +207,12 @@ function generateResourcesHub(articles) {
   });
 
   fs.writeFileSync(path.join(RESOURCES_DIR, 'index.html'), html, 'utf8');
-  fs.writeFileSync(path.join(OUTPUT_ROOT, 'resources', 'index.html'), html, 'utf8');
-  fs.writeFileSync(path.join(OUTPUT_ROOT, 'h', 'index.html'), html, 'utf8');
 }
 
 function generateTopicPages(articles) {
   for (const topic of RESOURCE_TOPICS) {
     const topicArticles = articles.filter((article) => matchesTopic(article, topic));
-    const topicDir = path.join(RESOURCES_DIR, 't', topic.slug);
+    const topicDir = path.join(RESOURCES_DIR, 'topic', topic.slug);
     ensureDir(topicDir);
 
     const cards = topicArticles
@@ -223,7 +220,7 @@ function generateTopicPages(articles) {
         (article) => `
           <article class="card">
             <p class="meta">${escapeHtml(article.category || 'Resurse')}</p>
-            <h2><a href="/p/${article.shortSlug}/">${escapeHtml(article.title)}</a></h2>
+            <h2><a href="/resources/${article.slug}/">${escapeHtml(article.title)}</a></h2>
             <p>${escapeHtml(article.answerSummary || article.excerpt || '')}</p>
           </article>
         `
@@ -235,7 +232,7 @@ function generateTopicPages(articles) {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: topic.title,
-        url: `${BASE_URL}/h/${topic.slug}`,
+        url: `${BASE_URL}/resources/topic/${topic.slug}`,
         description: topic.description
       },
       {
@@ -244,7 +241,7 @@ function generateTopicPages(articles) {
         itemListElement: topicArticles.map((article, index) => ({
           '@type': 'ListItem',
           position: index + 1,
-          url: `${BASE_URL}/p/${article.shortSlug}`,
+          url: `${BASE_URL}/resources/${article.slug}`,
           name: article.title
         }))
       }
@@ -253,7 +250,7 @@ function generateTopicPages(articles) {
     const html = buildDocument({
       title: `${topic.title} - Bebelul Meu`,
       description: topic.description,
-      canonicalUrl: `${BASE_URL}/h/${topic.slug}`,
+      canonicalUrl: `${BASE_URL}/resources/topic/${topic.slug}`,
       imageUrl: DEFAULT_IMAGE,
       type: 'website',
       body: `
@@ -261,7 +258,7 @@ function generateTopicPages(articles) {
           <nav class="breadcrumbs">
             <a href="/">Acasa</a>
             <span>/</span>
-          <a href="/h/">Resurse</a>
+          <a href="/resources/">Resurse</a>
             <span>/</span>
             <span>${escapeHtml(topic.title)}</span>
           </nav>
@@ -351,10 +348,10 @@ function generateArticlePages(articles) {
       continue;
     }
 
-    const articleDir = path.join(RESOURCES_DIR, article.shortSlug);
+    const articleDir = path.join(RESOURCES_DIR, article.slug);
     ensureDir(articleDir);
 
-    const articleUrl = `${BASE_URL}/p/${article.shortSlug}`;
+    const articleUrl = `${BASE_URL}/resources/${article.slug}`;
     const articleHtml = renderContentBlocks(article.content || []);
     const imageUrl = article.imageUrl && article.imageUrl.startsWith('http')
       ? article.imageUrl
@@ -385,7 +382,7 @@ function generateArticlePages(articles) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Acasa', item: `${BASE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Resurse', item: `${BASE_URL}/h` },
+          { '@type': 'ListItem', position: 2, name: 'Resurse', item: `${BASE_URL}/resources` },
           { '@type': 'ListItem', position: 3, name: article.title, item: articleUrl }
         ]
       }
@@ -404,7 +401,7 @@ function generateArticlePages(articles) {
     }
 
     const html = buildDocument({
-      title: `${article.title} - Bebelul Meu`,
+      title: article.title,
       description: article.answerSummary || article.excerpt || article.title,
       canonicalUrl: articleUrl,
       imageUrl,
@@ -415,7 +412,7 @@ function generateArticlePages(articles) {
           <nav class="breadcrumbs">
             <a href="/">Acasa</a>
             <span>/</span>
-            <a href="/h/">Resurse</a>
+            <a href="/resources/">Resurse</a>
             <span>/</span>
             <span>${escapeHtml(article.title)}</span>
           </nav>
@@ -465,14 +462,14 @@ function generateArticlePages(articles) {
 
 function generateSitemap(articles) {
   const topicEntries = RESOURCE_TOPICS.map((topic) => ({
-    path: `/h/${topic.slug}`,
+    path: `/resources/topic/${topic.slug}`,
     priority: '0.75',
     changefreq: 'weekly',
     lastmod: BUILD_DATE
   }));
 
   const articleEntries = articles.map((article) => ({
-    path: `/p/${article.shortSlug}`,
+    path: `/resources/${article.slug}`,
     priority: '0.85',
     changefreq: 'monthly',
     lastmod: article.review?.lastReviewed || article.publishedDate || BUILD_DATE
@@ -648,15 +645,6 @@ function normalize(value) {
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
-}
-
-function buildShortSlug(title) {
-  const stopwords = new Set(['si', 'de', 'la', 'din', 'cu', 'pentru', 'sau', 'in', 'pe', 'ca', 'este', 'cand', 'ce', 'cum', 'un', 'o']);
-  const words = normalize(title)
-    .split(/[^a-z0-9]+/)
-    .filter((word) => word && !stopwords.has(word));
-
-  return words.slice(0, 4).join('-') || normalize(title).split(/[^a-z0-9]+/).filter(Boolean).slice(0, 4).join('-');
 }
 
 function renderFaq(faq) {

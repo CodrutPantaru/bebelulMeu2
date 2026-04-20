@@ -35,7 +35,7 @@ export class ResourceTopicComponent {
         return;
       }
 
-      const url = `/h/${topic.slug}`;
+      const url = `/resources/topic/${topic.slug}`;
       this.seo.updateMetaTags({
         title: `${topic.title} - Bebelul Meu`,
         description: topic.description,
@@ -62,7 +62,7 @@ export class ResourceTopicComponent {
           itemListElement: articles.slice(0, 20).map((article, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            url: `https://bebelulmeu.ro/p/${this.articleService.getArticleUrlSlug(article)}`,
+            url: `https://bebelulmeu.ro/resources/${article.slug}`,
             name: article.title
           }))
         },

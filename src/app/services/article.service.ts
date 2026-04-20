@@ -39,12 +39,7 @@ export class ArticleService {
   });
 
   getArticleBySlug(slug: string): Article | undefined {
-    const normalized = this.normalizeForSearch(slug);
-    return this.articles().find((article) => article.slug === slug || this.buildShortSlug(article.title) === slug || this.normalizeForSearch(article.slug) === normalized);
-  }
-
-  getArticleUrlSlug(article: Article): string {
-    return this.buildShortSlug(article.title);
+    return this.articles().find((article) => article.slug === slug);
   }
 
   getArticlesByCategory(categoryId: string): Article[] {
@@ -94,15 +89,6 @@ export class ArticleService {
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '');
-  }
-
-  private buildShortSlug(title: string): string {
-    const stopwords = new Set(['si', 'de', 'la', 'din', 'cu', 'pentru', 'sau', 'in', 'pe', 'ca', 'este', 'cand', 'ce', 'cum', 'la', 'un', 'o']);
-    const words = this.normalizeForSearch(title)
-      .split(/[^a-z0-9]+/)
-      .filter((word) => word && !stopwords.has(word));
-
-    return words.slice(0, 4).join('-') || this.normalizeForSearch(title).split(/[^a-z0-9]+/).filter(Boolean).slice(0, 4).join('-');
   }
 
   private matchesTopic(article: Article, topic: ResourceTopic): boolean {
