@@ -6,9 +6,9 @@ const https = require('https');
 
 const PROJECT_ROOT = path.join(__dirname, '..');
 const SITEMAP_PATH = path.join(PROJECT_ROOT, 'public', 'sitemap.xml');
-const KEY_FILE_PATH = path.join(PROJECT_ROOT, 'public', 'indexnow-key.txt');
 const HOST = 'bebelulmeu.ro';
 const KEY = '37cc9cd01ac94291a3e679fcd1a37ddf';
+const KEY_FILE_PATH = path.join(PROJECT_ROOT, 'public', `${KEY}.txt`);
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const ENDPOINTS = ['https://www.bing.com/indexnow', 'https://api.indexnow.org/indexnow'];
 
@@ -39,6 +39,9 @@ async function main() {
   for (const endpoint of ENDPOINTS) {
     const response = await postJson(endpoint, payload);
     console.log(`${endpoint} -> ${response.statusCode}`);
+    if (response.statusCode >= 400 && response.body) {
+      console.log(response.body);
+    }
   }
 }
 
