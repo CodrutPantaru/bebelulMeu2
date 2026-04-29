@@ -1,5 +1,6 @@
 import 'package:bebelul_meu_mobile/app/app_scope.dart';
 import 'package:bebelul_meu_mobile/core/theme/app_theme.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_shell_widgets.dart';
 import 'package:bebelul_meu_mobile/features/development/domain/models/development_entry.dart';
 import 'package:bebelul_meu_mobile/features/diversification/domain/models/diversification_entry.dart';
 import 'package:bebelul_meu_mobile/features/measurements/domain/models/measurement.dart';
@@ -124,7 +125,7 @@ class _ReportsPageState extends State<ReportsPage> {
           bottom: false,
           child: Column(
             children: [
-              _Header(
+              FeatureHeader(
                 title: 'Rapoarte',
                 subtitle: child == null
                     ? 'Niciun copil selectat'
@@ -334,49 +335,6 @@ class _ReportsPageState extends State<ReportsPage> {
       minutes += item.duration.inMinutes as int;
     }
     return minutes / 60;
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header({required this.title, required this.subtitle});
-  final String title;
-  final String subtitle;
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.dashboardPalette;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: () => Navigator.of(context).maybePop(),
-            style: IconButton.styleFrom(
-              backgroundColor: palette.surface,
-              side: BorderSide(color: palette.surfaceBorder),
-            ),
-            icon: Icon(Icons.arrow_back_rounded, color: palette.textPrimary),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title,
-                    style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w900,
-                        color: palette.textPrimary)),
-                Text(subtitle,
-                    style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: palette.textSecondary)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 

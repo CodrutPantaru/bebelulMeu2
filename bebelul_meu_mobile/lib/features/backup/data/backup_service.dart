@@ -15,7 +15,9 @@ class BackupService {
     'feedings_by_child',
     'treatments',
     'treatment_doses',
+    'medicines',
     'formula_stock',
+    'diaper_stock',
     'sleep_entries',
     'temperatures',
     'vaccines',
@@ -25,6 +27,7 @@ class BackupService {
     'development_entries',
     'useful_numbers',
     'app_preferences',
+    'auth_session',
   ];
 
   Future<String> exportBackupJson() async {

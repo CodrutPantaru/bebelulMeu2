@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:bebelul_meu_mobile/app/app_scope.dart';
 import 'package:bebelul_meu_mobile/core/theme/app_theme.dart';
 import 'package:bebelul_meu_mobile/features/children/domain/models/child.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_shell_widgets.dart';
 import 'package:bebelul_meu_mobile/features/measurements/domain/models/measurement.dart';
 import 'package:flutter/material.dart';
 
@@ -86,7 +87,7 @@ class _MeasurementsPageState extends State<MeasurementsPage> {
           bottom: false,
           child: Column(
             children: [
-              _MeasurementsHeader(
+              FeatureHeader(
                 title: 'Masuratori',
                 subtitle: activeChild == null
                     ? 'Niciun copil selectat'
@@ -200,11 +201,13 @@ class _MeasurementsPageState extends State<MeasurementsPage> {
                   ),
                 ),
               ),
-              _BottomActionBar(
-                label: 'Adauga masuratoare',
-                onPressed: activeChild == null
-                    ? null
-                    : () => _openMeasurementSheet(context),
+              PageActionFooter(
+                backLabel: 'Inapoi',
+                actionLabel: 'Adauga masuratoare',
+                actionIcon: Icons.add_rounded,
+                actionDisabled: activeChild == null,
+                onBack: () => Navigator.of(context).maybePop(),
+                onAction: () => _openMeasurementSheet(context),
               ),
             ],
           ),
@@ -384,64 +387,6 @@ class _MeasurementsPageState extends State<MeasurementsPage> {
     }
 
     return '${delta >= 0 ? '+' : ''}${delta.toStringAsFixed(1)} cm';
-  }
-}
-
-class _MeasurementsHeader extends StatelessWidget {
-  const _MeasurementsHeader({
-    required this.title,
-    required this.subtitle,
-    required this.onBack,
-  });
-
-  final String title;
-  final String subtitle;
-  final VoidCallback onBack;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.dashboardPalette;
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: onBack,
-            style: IconButton.styleFrom(
-              backgroundColor: palette.surface,
-              side: BorderSide(color: palette.surfaceBorder),
-            ),
-            icon: Icon(Icons.arrow_back_rounded, color: palette.textPrimary),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    color: palette.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: palette.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 
@@ -1319,6 +1264,7 @@ class _EmptyMeasurementsState extends StatelessWidget {
   }
 }
 
+// ignore: unused_element
 class _BottomActionBar extends StatelessWidget {
   const _BottomActionBar({
     required this.label,

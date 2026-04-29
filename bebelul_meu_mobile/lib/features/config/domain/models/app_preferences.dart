@@ -6,6 +6,9 @@ enum BreastfeedingVolumeMode { time, age, blend, custom }
 
 class AppPreferences {
   const AppPreferences({
+    required this.themeMode,
+    required this.themeVariant,
+    required this.languageCode,
     required this.weightUnit,
     required this.heightUnit,
     required this.headCircumferenceUnit,
@@ -18,6 +21,9 @@ class AppPreferences {
     required this.customBreastfeedingVolume,
   });
 
+  final String themeMode;
+  final String themeVariant;
+  final String languageCode;
   final WeightUnit weightUnit;
   final LengthUnit heightUnit;
   final LengthUnit headCircumferenceUnit;
@@ -31,6 +37,9 @@ class AppPreferences {
 
   factory AppPreferences.defaults() {
     return const AppPreferences(
+      themeMode: 'system',
+      themeVariant: 'softPastel',
+      languageCode: 'ro',
       weightUnit: WeightUnit.g,
       heightUnit: LengthUnit.cm,
       headCircumferenceUnit: LengthUnit.cm,
@@ -45,6 +54,9 @@ class AppPreferences {
   }
 
   AppPreferences copyWith({
+    String? themeMode,
+    String? themeVariant,
+    String? languageCode,
     WeightUnit? weightUnit,
     LengthUnit? heightUnit,
     LengthUnit? headCircumferenceUnit,
@@ -57,6 +69,9 @@ class AppPreferences {
     int? customBreastfeedingVolume,
   }) {
     return AppPreferences(
+      themeMode: themeMode ?? this.themeMode,
+      themeVariant: themeVariant ?? this.themeVariant,
+      languageCode: languageCode ?? this.languageCode,
       weightUnit: weightUnit ?? this.weightUnit,
       heightUnit: heightUnit ?? this.heightUnit,
       headCircumferenceUnit:
@@ -80,6 +95,9 @@ class AppPreferences {
 
   Map<String, dynamic> toMap() {
     return {
+      'themeMode': themeMode,
+      'themeVariant': themeVariant,
+      'languageCode': languageCode,
       'weightUnit': weightUnit.name,
       'heightUnit': heightUnit.name,
       'headCircumferenceUnit': headCircumferenceUnit.name,
@@ -96,7 +114,32 @@ class AppPreferences {
   }
 
   factory AppPreferences.fromMap(Map<String, dynamic> map) {
+    final rawThemeMode = map['themeMode'] as String? ?? 'system';
+    final rawThemeVariant = map['themeVariant'] as String? ?? 'softPastel';
+    final rawLanguageCode = map['languageCode'] as String? ?? 'ro';
+
     return AppPreferences(
+      themeMode: switch (rawThemeMode) {
+        'light' || 'dark' || 'system' => rawThemeMode,
+        _ => 'system',
+      },
+      themeVariant: switch (rawThemeVariant) {
+        'softPastel' || 'oceanTriplet' => rawThemeVariant,
+        _ => 'softPastel',
+      },
+      languageCode: switch (rawLanguageCode) {
+        'ro' ||
+        'en' ||
+        'it' ||
+        'fr' ||
+        'es' ||
+        'de' ||
+        'nl' ||
+        'pl' ||
+        'pt' =>
+          rawLanguageCode,
+        _ => 'ro',
+      },
       weightUnit: WeightUnit.values.byName(
         map['weightUnit'] as String? ?? WeightUnit.g.name,
       ),

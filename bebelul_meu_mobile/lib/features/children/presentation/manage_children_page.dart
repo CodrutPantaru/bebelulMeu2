@@ -1,6 +1,7 @@
 import 'package:bebelul_meu_mobile/app/app_scope.dart';
 import 'package:bebelul_meu_mobile/core/theme/app_theme.dart';
 import 'package:bebelul_meu_mobile/features/children/domain/models/child.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_shell_widgets.dart';
 import 'package:flutter/material.dart';
 
 class ManageChildrenPage extends StatelessWidget {
@@ -9,51 +10,33 @@ class ManageChildrenPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = AppScope.of(context);
-    final palette = context.dashboardPalette;
-
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        title: const Text('Copii'),
-        backgroundColor: palette.surface,
-        foregroundColor: palette.textPrimary,
-        elevation: 0,
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showChildEditor(context),
-        backgroundColor: palette.primary,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('Adauga copil'),
-      ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: palette.backgroundGradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
-          children: [
-            _HeroCard(childCount: controller.children.length),
-            const SizedBox(height: 18),
-            for (final child in controller.children) ...[
-              _ChildCard(
-                child: child,
-                isActive: controller.activeChildId == child.id,
-                canDelete: controller.children.length > 1,
-                onSelect: () => controller.selectActiveChild(child.id),
-                onEdit: () => _showChildEditor(context, child: child),
-                onDelete: controller.children.length > 1
-                    ? () => _confirmDelete(context, child)
-                    : null,
-              ),
-              const SizedBox(height: 12),
-            ],
+    return FeaturePageScaffold(
+      title: 'Profiluri copii',
+      subtitle: 'Selectează copilul activ și actualizează detaliile.',
+      contentPadding: const EdgeInsets.fromLTRB(20, 18, 20, 100),
+      showFooter: true,
+      footerActionLabel: 'Adauga copil',
+      footerActionIcon: Icons.add_rounded,
+      onFooterAction: () => _showChildEditor(context),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _HeroCard(childCount: controller.children.length),
+          const SizedBox(height: 18),
+          for (final child in controller.children) ...[
+            _ChildCard(
+              child: child,
+              isActive: controller.activeChildId == child.id,
+              canDelete: controller.children.length > 1,
+              onSelect: () => controller.selectActiveChild(child.id),
+              onEdit: () => _showChildEditor(context, child: child),
+              onDelete: controller.children.length > 1
+                  ? () => _confirmDelete(context, child)
+                  : null,
+            ),
+            const SizedBox(height: 12),
           ],
-        ),
+        ],
       ),
     );
   }

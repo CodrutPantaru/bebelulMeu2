@@ -9,7 +9,9 @@ class AppStorageKeys {
   static const feedings = 'feedings_by_child';
   static const treatments = 'treatments';
   static const treatmentDoses = 'treatment_doses';
+  static const medicines = 'medicines';
   static const formulas = 'formula_stock';
+  static const diaperStock = 'diaper_stock';
   static const sleeps = 'sleep_entries';
   static const temperatures = 'temperatures';
   static const vaccines = 'vaccines';
@@ -19,4 +21,5 @@ class AppStorageKeys {
   static const developments = 'development_entries';
   static const usefulNumbers = 'useful_numbers';
   static const appPreferences = 'app_preferences';
+  static const authSession = 'auth_session';
 }

@@ -2,6 +2,7 @@ import 'package:bebelul_meu_mobile/app/app_scope.dart';
 import 'package:bebelul_meu_mobile/core/theme/app_theme.dart';
 import 'package:bebelul_meu_mobile/features/backup/presentation/backup_page.dart';
 import 'package:bebelul_meu_mobile/features/config/domain/models/app_preferences.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_shell_widgets.dart';
 import 'package:flutter/material.dart';
 
 class ConfigPage extends StatelessWidget {
@@ -13,241 +14,331 @@ class ConfigPage extends StatelessWidget {
     final palette = context.dashboardPalette;
     final preferences = controller.preferences;
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        title: const Text('Config'),
-        backgroundColor: palette.surface,
-        foregroundColor: palette.textPrimary,
-        elevation: 0,
-      ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: palette.backgroundGradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-          children: [
-            _SectionCard(
-              title: 'Unitati de masura',
-              icon: Icons.straighten_rounded,
-              child: Column(
-                children: [
-                  _SettingRow(
-                    title: 'Greutate',
-                    child: _SegmentedOption<WeightUnit>(
-                      value: preferences.weightUnit,
-                      options: const {
-                        WeightUnit.g: 'g',
-                        WeightUnit.lb: 'lb',
-                      },
-                      onChanged: (value) {
-                        if (value != null) {
-                          controller.updatePreferences(
-                            preferences.copyWith(weightUnit: value),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  _SettingRow(
-                    title: 'Inaltime',
-                    child: _SegmentedOption<LengthUnit>(
-                      value: preferences.heightUnit,
-                      options: const {
-                        LengthUnit.cm: 'cm',
-                        LengthUnit.inch: 'in',
-                      },
-                      onChanged: (value) {
-                        if (value != null) {
-                          controller.updatePreferences(
-                            preferences.copyWith(heightUnit: value),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  _SettingRow(
-                    title: 'Circumferinta cap',
-                    child: _SegmentedOption<LengthUnit>(
-                      value: preferences.headCircumferenceUnit,
-                      options: const {
-                        LengthUnit.cm: 'cm',
-                        LengthUnit.inch: 'in',
-                      },
-                      onChanged: (value) {
-                        if (value != null) {
-                          controller.updatePreferences(
-                            preferences.copyWith(headCircumferenceUnit: value),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 18),
-            _SectionCard(
-              title: 'Notificari',
-              icon: Icons.notifications_active_rounded,
-              child: Column(
-                children: [
-                  _MinutePickerRow(
-                    title: 'Alaptare',
-                    value: preferences.breastfeedingNotificationIntervalMinutes,
-                    presets: const [0, 15, 30],
+    return FeaturePageScaffold(
+      title: 'Config',
+      subtitle: 'Teme, unități de măsură, notificări și backup.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _SectionCard(
+            title: 'Aspect',
+            icon: Icons.palette_outlined,
+            child: Column(
+              children: [
+                _SettingRow(
+                  title: 'Mod tema',
+                  child: _SegmentedOption<String>(
+                    value: preferences.themeMode,
+                    options: const {
+                      'system': 'Sistem',
+                      'light': 'Light',
+                      'dark': 'Dark',
+                    },
                     onChanged: (value) {
-                      controller.updatePreferences(
-                        preferences.copyWith(
-                          breastfeedingNotificationIntervalMinutes: value,
-                        ),
-                      );
+                      if (value != null) {
+                        controller.updatePreferences(
+                          preferences.copyWith(themeMode: value),
+                        );
+                      }
                     },
                   ),
-                  const SizedBox(height: 14),
-                  SwitchListTile.adaptive(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      'Notificari medicamente',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        color: palette.textPrimary,
+                ),
+                const SizedBox(height: 14),
+                _SettingRow(
+                  title: 'Limba',
+                  child: DropdownButtonFormField<String>(
+                    initialValue: preferences.languageCode,
+                    decoration: const InputDecoration(
+                      border: OutlineInputBorder(),
+                    ),
+                    items: const [
+                      DropdownMenuItem(value: 'ro', child: Text('Romana')),
+                      DropdownMenuItem(value: 'en', child: Text('English')),
+                      DropdownMenuItem(value: 'it', child: Text('Italiano')),
+                      DropdownMenuItem(value: 'fr', child: Text('Francais')),
+                      DropdownMenuItem(value: 'es', child: Text('Espanol')),
+                      DropdownMenuItem(value: 'de', child: Text('Deutsch')),
+                    ],
+                    onChanged: (value) {
+                      if (value != null) {
+                        controller.updatePreferences(
+                          preferences.copyWith(languageCode: value),
+                        );
+                      }
+                    },
+                  ),
+                ),
+                const SizedBox(height: 14),
+                _SettingRow(
+                  title: 'Paleta',
+                  child: _SegmentedOption<String>(
+                    value: preferences.themeVariant,
+                    options: {
+                      AppThemeVariant.softPastel.storageValue:
+                          AppThemeVariant.softPastel.label,
+                      AppThemeVariant.oceanTriplet.storageValue:
+                          AppThemeVariant.oceanTriplet.label,
+                    },
+                    onChanged: (value) {
+                      if (value != null) {
+                        controller.updatePreferences(
+                          preferences.copyWith(themeVariant: value),
+                        );
+                      }
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          _SectionCard(
+            title: 'Unitati de masura',
+            icon: Icons.straighten_rounded,
+            child: Column(
+              children: [
+                _SettingRow(
+                  title: 'Greutate',
+                  child: _SegmentedOption<WeightUnit>(
+                    value: preferences.weightUnit,
+                    options: const {
+                      WeightUnit.g: 'g',
+                      WeightUnit.lb: 'lb',
+                    },
+                    onChanged: (value) {
+                      if (value != null) {
+                        controller.updatePreferences(
+                          preferences.copyWith(weightUnit: value),
+                        );
+                      }
+                    },
+                  ),
+                ),
+                const SizedBox(height: 14),
+                _SettingRow(
+                  title: 'Inaltime',
+                  child: _SegmentedOption<LengthUnit>(
+                    value: preferences.heightUnit,
+                    options: const {
+                      LengthUnit.cm: 'cm',
+                      LengthUnit.inch: 'in',
+                    },
+                    onChanged: (value) {
+                      if (value != null) {
+                        controller.updatePreferences(
+                          preferences.copyWith(heightUnit: value),
+                        );
+                      }
+                    },
+                  ),
+                ),
+                const SizedBox(height: 14),
+                _SettingRow(
+                  title: 'Circumferinta cap',
+                  child: _SegmentedOption<LengthUnit>(
+                    value: preferences.headCircumferenceUnit,
+                    options: const {
+                      LengthUnit.cm: 'cm',
+                      LengthUnit.inch: 'in',
+                    },
+                    onChanged: (value) {
+                      if (value != null) {
+                        controller.updatePreferences(
+                          preferences.copyWith(headCircumferenceUnit: value),
+                        );
+                      }
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          _SectionCard(
+            title: 'Notificari',
+            icon: Icons.notifications_active_rounded,
+            child: Column(
+              children: [
+                _MinutePickerRow(
+                  title: 'Alaptare',
+                  value: preferences.breastfeedingNotificationIntervalMinutes,
+                  presets: const [0, 15, 30],
+                  onChanged: (value) {
+                    controller.updatePreferences(
+                      preferences.copyWith(
+                        breastfeedingNotificationIntervalMinutes: value,
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: 14),
+                SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    'Notificari medicamente',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: palette.textPrimary,
+                    ),
+                  ),
+                  subtitle: Text(
+                    'Porneste sau opreste reminderele pentru doze.',
+                    style: TextStyle(color: palette.textSecondary),
+                  ),
+                  value: preferences.medicationNotificationsEnabled,
+                  activeThumbColor: palette.primary,
+                  onChanged: (value) {
+                    controller.updatePreferences(
+                      preferences.copyWith(
+                        medicationNotificationsEnabled: value,
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: 8),
+                _MinutePickerRow(
+                  title: 'Avertizare inainte de doza',
+                  value: preferences.medicationNotificationMinutesBefore,
+                  presets: const [0, 15, 30],
+                  onChanged: (value) {
+                    controller.updatePreferences(
+                      preferences.copyWith(
+                        medicationNotificationMinutesBefore: value,
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () async {
+                          final granted =
+                              await controller.requestNotificationPermission();
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  granted
+                                      ? 'Notificarile au fost activate.'
+                                      : 'Permisiunea pentru notificari nu este activa.',
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.notifications_active_outlined),
+                        label: const Text('Activeaza notificari'),
                       ),
                     ),
-                    subtitle: Text(
-                      'Porneste sau opreste reminderele pentru doze.',
-                      style: TextStyle(color: palette.textSecondary),
+                    const SizedBox(width: 10),
+                    IconButton.filledTonal(
+                      onPressed: controller.sendTestNotification,
+                      tooltip: 'Trimite test',
+                      icon: const Icon(Icons.send_rounded),
                     ),
-                    value: preferences.medicationNotificationsEnabled,
-                    activeThumbColor: palette.primary,
-                    onChanged: (value) {
-                      controller.updatePreferences(
-                        preferences.copyWith(
-                          medicationNotificationsEnabled: value,
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 8),
-                  _MinutePickerRow(
-                    title: 'Avertizare inainte de doza',
-                    value: preferences.medicationNotificationMinutesBefore,
-                    presets: const [0, 15, 30],
-                    onChanged: (value) {
-                      controller.updatePreferences(
-                        preferences.copyWith(
-                          medicationNotificationMinutesBefore: value,
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
+                  ],
+                ),
+              ],
             ),
-            const SizedBox(height: 18),
-            _SectionCard(
-              title: 'Preferinte alaptare',
-              icon: Icons.water_drop_rounded,
-              child: Column(
-                children: [
-                  _StepperRow(
-                    title: 'Flux san stang',
-                    unit: 'ml/min',
-                    value: preferences.leftBreastFlowRate,
-                    min: 5,
-                    max: 60,
+          ),
+          const SizedBox(height: 18),
+          _SectionCard(
+            title: 'Preferinte alaptare',
+            icon: Icons.water_drop_rounded,
+            child: Column(
+              children: [
+                _StepperRow(
+                  title: 'Flux san stang',
+                  unit: 'ml/min',
+                  value: preferences.leftBreastFlowRate,
+                  min: 5,
+                  max: 60,
+                  onChanged: (value) {
+                    controller.updatePreferences(
+                      preferences.copyWith(leftBreastFlowRate: value),
+                    );
+                  },
+                ),
+                const SizedBox(height: 14),
+                _StepperRow(
+                  title: 'Flux san drept',
+                  unit: 'ml/min',
+                  value: preferences.rightBreastFlowRate,
+                  min: 5,
+                  max: 60,
+                  onChanged: (value) {
+                    controller.updatePreferences(
+                      preferences.copyWith(rightBreastFlowRate: value),
+                    );
+                  },
+                ),
+                const SizedBox(height: 14),
+                _SettingRow(
+                  title: 'Mod calcul volum',
+                  child: _SegmentedOption<BreastfeedingVolumeMode>(
+                    value: preferences.breastfeedingVolumeMode,
+                    options: const {
+                      BreastfeedingVolumeMode.time: 'Timp',
+                      BreastfeedingVolumeMode.age: 'Varsta',
+                      BreastfeedingVolumeMode.blend: 'Mix',
+                      BreastfeedingVolumeMode.custom: 'Custom',
+                    },
                     onChanged: (value) {
-                      controller.updatePreferences(
-                        preferences.copyWith(leftBreastFlowRate: value),
-                      );
+                      if (value != null) {
+                        controller.updatePreferences(
+                          preferences.copyWith(
+                            breastfeedingVolumeMode: value,
+                          ),
+                        );
+                      }
                     },
                   ),
-                  const SizedBox(height: 14),
-                  _StepperRow(
-                    title: 'Flux san drept',
-                    unit: 'ml/min',
-                    value: preferences.rightBreastFlowRate,
-                    min: 5,
-                    max: 60,
-                    onChanged: (value) {
-                      controller.updatePreferences(
-                        preferences.copyWith(rightBreastFlowRate: value),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 14),
-                  _SettingRow(
-                    title: 'Mod calcul volum',
-                    child: _SegmentedOption<BreastfeedingVolumeMode>(
-                      value: preferences.breastfeedingVolumeMode,
-                      options: const {
-                        BreastfeedingVolumeMode.time: 'Timp',
-                        BreastfeedingVolumeMode.age: 'Varsta',
-                        BreastfeedingVolumeMode.blend: 'Mix',
-                        BreastfeedingVolumeMode.custom: 'Custom',
-                      },
-                      onChanged: (value) {
-                        if (value != null) {
-                          controller.updatePreferences(
-                            preferences.copyWith(
-                              breastfeedingVolumeMode: value,
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  _StepperRow(
-                    title: 'Volum custom',
-                    unit: 'ml',
-                    value: preferences.customBreastfeedingVolume,
-                    min: 10,
-                    max: 300,
-                    onChanged: (value) {
-                      controller.updatePreferences(
-                        preferences.copyWith(
-                          customBreastfeedingVolume: value,
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 14),
+                _StepperRow(
+                  title: 'Volum custom',
+                  unit: 'ml',
+                  value: preferences.customBreastfeedingVolume,
+                  min: 10,
+                  max: 300,
+                  onChanged: (value) {
+                    controller.updatePreferences(
+                      preferences.copyWith(
+                        customBreastfeedingVolume: value,
+                      ),
+                    );
+                  },
+                ),
+              ],
             ),
-            const SizedBox(height: 18),
-            FilledButton.tonal(
-              onPressed: controller.resetPreferences,
-              style: FilledButton.styleFrom(
-                foregroundColor: palette.textPrimary,
-                backgroundColor: palette.warningSoft,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-              ),
-              child: const Text('Reseteaza la valorile implicite'),
+          ),
+          const SizedBox(height: 18),
+          FilledButton.tonal(
+            onPressed: controller.resetPreferences,
+            style: FilledButton.styleFrom(
+              foregroundColor: palette.textPrimary,
+              backgroundColor: palette.warningSoft,
+              padding: const EdgeInsets.symmetric(vertical: 14),
             ),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => BackupPage(
-                      onReload: controller.load,
-                    ),
+            child: const Text('Reseteaza la valorile implicite'),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => BackupPage(
+                    onReload: controller.load,
                   ),
-                );
-              },
-              icon: const Icon(Icons.backup_rounded),
-              label: const Text('Backup si restore'),
-            ),
-          ],
-        ),
+                ),
+              );
+            },
+            icon: const Icon(Icons.backup_rounded),
+            label: const Text('Backup si restore'),
+          ),
+        ],
       ),
     );
   }

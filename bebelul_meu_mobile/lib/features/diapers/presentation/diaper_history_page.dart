@@ -3,6 +3,7 @@ import 'package:bebelul_meu_mobile/core/theme/app_theme.dart';
 import 'package:bebelul_meu_mobile/features/children/domain/models/child.dart';
 import 'package:bebelul_meu_mobile/features/dashboard/domain/models/dashboard_activity.dart';
 import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_quick_action_sheets.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_shell_widgets.dart';
 import 'package:flutter/material.dart';
 
 class DiaperHistoryPage extends StatefulWidget {
@@ -53,7 +54,7 @@ class _DiaperHistoryPageState extends State<DiaperHistoryPage> {
           bottom: false,
           child: Column(
             children: [
-              _Header(
+              FeatureHeader(
                 title: 'Istoric scutece',
                 subtitle: activeChild == null
                     ? 'Niciun copil selectat'
@@ -124,9 +125,13 @@ class _DiaperHistoryPageState extends State<DiaperHistoryPage> {
                   ),
                 ),
               ),
-              _BottomActionBar(
-                label: 'Adauga schimbare',
-                onPressed: activeChild == null ? null : _openQuickAdd,
+              PageActionFooter(
+                backLabel: 'Inapoi',
+                actionLabel: 'Adauga schimbare',
+                actionIcon: Icons.add_rounded,
+                actionDisabled: activeChild == null,
+                onBack: () => Navigator.of(context).maybePop(),
+                onAction: _openQuickAdd,
               ),
             ],
           ),
@@ -148,14 +153,27 @@ class _DiaperHistoryPageState extends State<DiaperHistoryPage> {
       backgroundColor: Colors.transparent,
       builder: (_) {
         return QuickDiaperSheet(
+          childId: child.id,
           childName: child.name,
+          diaperStock: controller.diaperStockForChild(child.id),
+          activeDiaperStock: controller.activeDiaperStockForChild(child.id),
+          onAssignDiaperStock: (itemId) {
+            return controller.assignDiaperStockToChild(
+              itemId: itemId,
+              childId: child.id,
+            );
+          },
           onSubmit: ({
             required DiaperChangeType type,
+            String? diaperStockId,
+            required bool consumeFromStock,
             String? notes,
           }) async {
             await controller.addDiaperChange(
               childId: child.id,
               type: type,
+              diaperStockId: diaperStockId,
+              consumeFromStock: consumeFromStock,
               notes: notes,
             );
           },
@@ -219,64 +237,6 @@ class _DiaperHistoryPageState extends State<DiaperHistoryPage> {
     if (confirmed == true) {
       await controller.deleteDiaperChange(id);
     }
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header({
-    required this.title,
-    required this.subtitle,
-    required this.onBack,
-  });
-
-  final String title;
-  final String subtitle;
-  final VoidCallback onBack;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.dashboardPalette;
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: onBack,
-            style: IconButton.styleFrom(
-              backgroundColor: palette.surface,
-              side: BorderSide(color: palette.surfaceBorder),
-            ),
-            icon: Icon(Icons.arrow_back_rounded, color: palette.textPrimary),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    color: palette.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: palette.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 
@@ -703,6 +663,7 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
+// ignore: unused_element
 class _BottomActionBar extends StatelessWidget {
   const _BottomActionBar({
     required this.label,

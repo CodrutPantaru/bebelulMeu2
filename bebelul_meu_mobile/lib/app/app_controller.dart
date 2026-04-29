@@ -1,5 +1,8 @@
+import 'package:bebelul_meu_mobile/core/notifications/app_notification_service.dart';
 import 'package:bebelul_meu_mobile/features/children/domain/models/child.dart';
 import 'package:bebelul_meu_mobile/features/children/domain/repositories/child_repository.dart';
+import 'package:bebelul_meu_mobile/features/auth/domain/models/auth_session.dart';
+import 'package:bebelul_meu_mobile/features/auth/domain/repositories/auth_repository.dart';
 import 'package:bebelul_meu_mobile/features/backup/data/backup_service.dart';
 import 'package:bebelul_meu_mobile/features/backup/data/google_drive_sync_service.dart';
 import 'package:bebelul_meu_mobile/features/config/domain/models/app_preferences.dart';
@@ -8,6 +11,8 @@ import 'package:bebelul_meu_mobile/features/dashboard/domain/models/dashboard_ac
 import 'package:bebelul_meu_mobile/features/dashboard/domain/repositories/dashboard_activity_repository.dart';
 import 'package:bebelul_meu_mobile/features/development/domain/models/development_entry.dart';
 import 'package:bebelul_meu_mobile/features/development/domain/repositories/development_repository.dart';
+import 'package:bebelul_meu_mobile/features/diaper_stock/domain/models/diaper_stock_item.dart';
+import 'package:bebelul_meu_mobile/features/diaper_stock/domain/repositories/diaper_stock_repository.dart';
 import 'package:bebelul_meu_mobile/features/diversification/data/seed/seed_diversification.dart';
 import 'package:bebelul_meu_mobile/features/diversification/domain/models/diversification_entry.dart';
 import 'package:bebelul_meu_mobile/features/diversification/domain/repositories/diversification_repository.dart';
@@ -16,6 +21,8 @@ import 'package:bebelul_meu_mobile/features/formula/domain/models/formula_lot.da
 import 'package:bebelul_meu_mobile/features/formula/domain/repositories/formula_repository.dart';
 import 'package:bebelul_meu_mobile/features/measurements/domain/models/measurement.dart';
 import 'package:bebelul_meu_mobile/features/measurements/domain/repositories/measurement_repository.dart';
+import 'package:bebelul_meu_mobile/features/medicines/domain/models/medicine.dart';
+import 'package:bebelul_meu_mobile/features/medicines/domain/repositories/medicine_repository.dart';
 import 'package:bebelul_meu_mobile/features/temperature/domain/models/temperature_entry.dart';
 import 'package:bebelul_meu_mobile/features/temperature/domain/repositories/temperature_repository.dart';
 import 'package:bebelul_meu_mobile/features/teething/data/seed/seed_teething.dart';
@@ -33,60 +40,74 @@ import 'package:flutter/foundation.dart';
 
 class AppController extends ChangeNotifier {
   AppController({
+    required AuthRepository authRepository,
     required ChildRepository childRepository,
     required BackupService backupService,
     required GoogleDriveSyncService googleDriveSyncService,
     required AppPreferencesRepository appPreferencesRepository,
     required DashboardActivityRepository dashboardActivityRepository,
     required DevelopmentRepository developmentRepository,
+    required DiaperStockRepository diaperStockRepository,
     required DiversificationRepository diversificationRepository,
     required FormulaRepository formulaRepository,
     required MeasurementRepository measurementRepository,
+    required MedicineRepository medicineRepository,
     required TemperatureRepository temperatureRepository,
     required TeethingRepository teethingRepository,
     required TreatmentRepository treatmentRepository,
     required UsefulNumberRepository usefulNumberRepository,
     required VaccineRepository vaccineRepository,
-  })  : _childRepository = childRepository,
+    required AppNotificationService notificationService,
+  })  : _authRepository = authRepository,
+        _childRepository = childRepository,
         _backupService = backupService,
         _googleDriveSyncService = googleDriveSyncService,
         _appPreferencesRepository = appPreferencesRepository,
         _dashboardActivityRepository = dashboardActivityRepository,
         _developmentRepository = developmentRepository,
+        _diaperStockRepository = diaperStockRepository,
         _diversificationRepository = diversificationRepository,
         _formulaRepository = formulaRepository,
         _measurementRepository = measurementRepository,
+        _medicineRepository = medicineRepository,
         _temperatureRepository = temperatureRepository,
         _teethingRepository = teethingRepository,
         _treatmentRepository = treatmentRepository,
         _usefulNumberRepository = usefulNumberRepository,
-        _vaccineRepository = vaccineRepository;
+        _vaccineRepository = vaccineRepository,
+        _notificationService = notificationService;
 
+  final AuthRepository _authRepository;
   final ChildRepository _childRepository;
   final BackupService _backupService;
   final GoogleDriveSyncService _googleDriveSyncService;
   final AppPreferencesRepository _appPreferencesRepository;
   final DashboardActivityRepository _dashboardActivityRepository;
   final DevelopmentRepository _developmentRepository;
+  final DiaperStockRepository _diaperStockRepository;
   final DiversificationRepository _diversificationRepository;
   final FormulaRepository _formulaRepository;
   final MeasurementRepository _measurementRepository;
+  final MedicineRepository _medicineRepository;
   final TemperatureRepository _temperatureRepository;
   final TeethingRepository _teethingRepository;
   final TreatmentRepository _treatmentRepository;
   final UsefulNumberRepository _usefulNumberRepository;
   final VaccineRepository _vaccineRepository;
+  final AppNotificationService _notificationService;
 
   bool _isReady = false;
   bool _isLoading = false;
   List<Child> _children = const [];
   List<FeedingEntry> _feedings = const [];
   List<DiaperChangeEntry> _diaperChanges = const [];
+  List<DiaperStockItem> _diaperStock = const [];
   List<ChildMilestoneEntry> _developmentMilestones = const [];
   List<DiversificationFoodEntry> _diversificationFoods = const [];
   List<DiversificationRecord> _diversificationRecords = const [];
   List<FormulaLot> _formulaLots = const [];
   List<Measurement> _measurements = const [];
+  List<Medicine> _medicines = const [];
   List<TemperatureEntry> _temperatures = const [];
   List<ChildToothEntry> _childTeeth = const [];
   List<VaccineEntry> _vaccines = const [];
@@ -95,6 +116,7 @@ class AppController extends ChangeNotifier {
   List<TreatmentDose> _treatmentDoses = const [];
   List<UsefulNumber> _usefulNumbers = const [];
   AppPreferences _preferences = AppPreferences.defaults();
+  AuthSession? _authSession;
   String? _activeChildId;
 
   bool get isReady => _isReady;
@@ -103,6 +125,7 @@ class AppController extends ChangeNotifier {
   List<FeedingEntry> get feedings => List.unmodifiable(_feedings);
   List<DiaperChangeEntry> get diaperChanges =>
       List.unmodifiable(_diaperChanges);
+  List<DiaperStockItem> get diaperStock => List.unmodifiable(_diaperStock);
   List<ChildMilestoneEntry> get childDevelopmentMilestones =>
       List.unmodifiable(_developmentMilestones);
   List<DiversificationFoodEntry> get diversificationFoods =>
@@ -111,6 +134,7 @@ class AppController extends ChangeNotifier {
       List.unmodifiable(_diversificationRecords);
   List<FormulaLot> get formulaLots => List.unmodifiable(_formulaLots);
   List<Measurement> get measurements => List.unmodifiable(_measurements);
+  List<Medicine> get medicines => List.unmodifiable(_medicines);
   List<TemperatureEntry> get temperatures => List.unmodifiable(_temperatures);
   List<ChildToothEntry> get childTeeth => List.unmodifiable(_childTeeth);
   List<VaccineEntry> get vaccines => List.unmodifiable(_vaccines);
@@ -119,6 +143,9 @@ class AppController extends ChangeNotifier {
   List<TreatmentDose> get treatmentDoses => List.unmodifiable(_treatmentDoses);
   List<UsefulNumber> get usefulNumbers => List.unmodifiable(_usefulNumbers);
   AppPreferences get preferences => _preferences;
+  AuthSession? get authSession => _authSession;
+  bool get isAuthenticated => _authSession != null && !_authSession!.isGuest;
+  bool get hasProAccess => _authSession?.hasProAccess ?? false;
   String? get activeChildId => _activeChildId;
   bool get isDriveAuthenticated => _googleDriveSyncService.isAuthenticated;
   bool get isDriveBusy => _googleDriveSyncService.isBusy;
@@ -150,8 +177,10 @@ class AppController extends ChangeNotifier {
     notifyListeners();
 
     final children = await _childRepository.getChildren();
+    final authSession = await _authRepository.getSession();
     final activeChildId = await _childRepository.getActiveChildId();
     final diaperChanges = await _dashboardActivityRepository.getDiaperChanges();
+    final diaperStock = await _diaperStockRepository.getItems();
     final feedings = await _dashboardActivityRepository.getFeedings();
     final developmentMilestones = await _developmentRepository.getMilestones();
     final diversificationFoods = await _diversificationRepository.getFoods();
@@ -159,6 +188,7 @@ class AppController extends ChangeNotifier {
         await _diversificationRepository.getRecords();
     final formulaLots = await _formulaRepository.getFormulaLots();
     final measurements = await _measurementRepository.getAllMeasurements();
+    final medicines = await _medicineRepository.getMedicines();
     final preferences = await _appPreferencesRepository.getPreferences();
     final temperatures = await _temperatureRepository.getTemperatures();
     final childTeeth = await _teethingRepository.getChildTeeth();
@@ -169,7 +199,9 @@ class AppController extends ChangeNotifier {
     final usefulNumbers = await _usefulNumberRepository.getUsefulNumbers();
 
     _children = children;
+    _authSession = authSession;
     _diaperChanges = diaperChanges;
+    _diaperStock = diaperStock;
     _feedings = feedings;
     _developmentMilestones = developmentMilestones.isEmpty
         ? _seedDevelopmentMilestones(children)
@@ -184,6 +216,7 @@ class AppController extends ChangeNotifier {
     }
     _formulaLots = formulaLots.isEmpty ? seedFormulaLots : formulaLots;
     _measurements = measurements;
+    _medicines = medicines;
     _preferences = preferences ?? AppPreferences.defaults();
     _temperatures = temperatures;
     _childTeeth =
@@ -225,6 +258,7 @@ class AppController extends ChangeNotifier {
     if (usefulNumbers.isEmpty && _usefulNumbers.isNotEmpty) {
       await _usefulNumberRepository.saveUsefulNumbers(_usefulNumbers);
     }
+    await _rescheduleNotifications();
   }
 
   Future<void> selectActiveChild(String childId) async {
@@ -235,6 +269,84 @@ class AppController extends ChangeNotifier {
     _activeChildId = childId;
     notifyListeners();
     await _childRepository.setActiveChildId(childId);
+  }
+
+  Future<void> continueAsGuest() async {
+    final now = DateTime.now();
+    final session = AuthSession(
+      id: 'guest',
+      email: 'guest@local',
+      isGuest: true,
+      plan: 'free',
+      planStatus: 'inactive',
+      createdAt: now,
+      lastLoginAt: now,
+    );
+    _authSession = session;
+    notifyListeners();
+    await _authRepository.saveSession(session);
+  }
+
+  Future<void> signInWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    if (email.trim().isEmpty || password.length < 6) {
+      throw ArgumentError('Emailul si parola sunt obligatorii.');
+    }
+
+    final now = DateTime.now();
+    final session = AuthSession(
+      id: 'user-${email.trim().toLowerCase().hashCode.abs()}',
+      email: email.trim().toLowerCase(),
+      isGuest: false,
+      plan: 'free',
+      planStatus: 'inactive',
+      createdAt: _authSession?.createdAt ?? now,
+      lastLoginAt: now,
+    );
+    _authSession = session;
+    notifyListeners();
+    await _authRepository.saveSession(session);
+  }
+
+  Future<void> registerWithEmail({
+    required String email,
+    required String password,
+    required bool acceptedTerms,
+  }) async {
+    if (!acceptedTerms) {
+      throw ArgumentError('Trebuie sa accepti termenii si politica.');
+    }
+    await signInWithEmail(email: email, password: password);
+  }
+
+  Future<void> signOut() async {
+    _authSession = null;
+    notifyListeners();
+    await _authRepository.clearSession();
+  }
+
+  Future<void> activateLocalTrial() async {
+    final now = DateTime.now();
+    final session = _authSession ??
+        AuthSession(
+          id: 'guest',
+          email: 'guest@local',
+          isGuest: true,
+          plan: 'free',
+          planStatus: 'inactive',
+          createdAt: now,
+          lastLoginAt: now,
+        );
+    final upgraded = session.copyWith(
+      plan: 'pro',
+      planStatus: 'trialing',
+      lastLoginAt: now,
+    );
+    _authSession = upgraded;
+    notifyListeners();
+    await _authRepository.saveSession(upgraded);
   }
 
   Future<void> addChild({
@@ -256,10 +368,34 @@ class AppController extends ChangeNotifier {
 
     final nextChildren = [..._children, child];
     _children = nextChildren;
+    final nextVaccines = [
+      ..._vaccines,
+      ..._seedVaccinesForChildren([child])
+    ];
+    final nextMilestones = [
+      ..._developmentMilestones,
+      ..._seedDevelopmentMilestones([child]),
+    ];
+    final seededDiversification = _seedDiversificationForChildren([child]);
+    _vaccines = nextVaccines;
+    _developmentMilestones = nextMilestones;
+    _diversificationFoods = [
+      ..._diversificationFoods,
+      ...seededDiversification.$1,
+    ];
+    _diversificationRecords = [
+      ..._diversificationRecords,
+      ...seededDiversification.$2,
+    ];
     _activeChildId = child.id;
     notifyListeners();
     await _childRepository.saveChildren(nextChildren);
     await _childRepository.setActiveChildId(child.id);
+    await _vaccineRepository.saveVaccines(nextVaccines);
+    await _developmentRepository.saveMilestones(nextMilestones);
+    await _diversificationRepository.saveFoods(_diversificationFoods);
+    await _diversificationRepository.saveRecords(_diversificationRecords);
+    await _rescheduleNotifications();
   }
 
   Future<void> updateChild({
@@ -286,6 +422,7 @@ class AppController extends ChangeNotifier {
     _children = nextChildren;
     notifyListeners();
     await _childRepository.saveChildren(nextChildren);
+    await _rescheduleNotifications();
   }
 
   Future<void> deleteChild(String id) async {
@@ -303,6 +440,15 @@ class AppController extends ChangeNotifier {
         _feedings.where((item) => item.childId != id).toList(growable: false);
     _diaperChanges = _diaperChanges
         .where((item) => item.childId != id)
+        .toList(growable: false);
+    _diaperStock = _diaperStock
+        .map(
+          (item) => item.copyWith(
+            usedBy: item.usedBy
+                .where((childId) => childId != id)
+                .toList(growable: false),
+          ),
+        )
         .toList(growable: false);
     _sleeps =
         _sleeps.where((item) => item.childId != id).toList(growable: false);
@@ -351,6 +497,7 @@ class AppController extends ChangeNotifier {
     await _measurementRepository.saveMeasurements(_measurements);
     await _dashboardActivityRepository.saveFeedings(_feedings);
     await _dashboardActivityRepository.saveDiaperChanges(_diaperChanges);
+    await _diaperStockRepository.saveItems(_diaperStock);
     await _dashboardActivityRepository.saveSleepEntries(_sleeps);
     await _temperatureRepository.saveTemperatures(_temperatures);
     await _vaccineRepository.saveVaccines(_vaccines);
@@ -361,6 +508,7 @@ class AppController extends ChangeNotifier {
     await _developmentRepository.saveMilestones(_developmentMilestones);
     await _treatmentRepository.saveTreatments(_treatments);
     await _treatmentRepository.saveDoses(_treatmentDoses);
+    await _rescheduleNotifications();
   }
 
   List<Measurement> measurementsForChild(
@@ -435,6 +583,30 @@ class AppController extends ChangeNotifier {
   DiaperChangeEntry? latestDiaperChangeForChild(String childId) {
     final items = diaperChangesForChild(childId);
     return items.isEmpty ? null : items.first;
+  }
+
+  List<DiaperStockItem> diaperStockForChild(String childId) {
+    final assigned = _diaperStock
+        .where((item) => item.usedBy.isEmpty || item.usedBy.contains(childId))
+        .toList(growable: false);
+    assigned.sort((left, right) {
+      final statusCompare = right.status().index.compareTo(left.status().index);
+      if (statusCompare != 0) {
+        return statusCompare;
+      }
+      return left.displayBrand.compareTo(right.displayBrand);
+    });
+    return assigned;
+  }
+
+  DiaperStockItem? activeDiaperStockForChild(String childId) {
+    final assigned = _diaperStock
+        .where((item) => item.usedBy.contains(childId) && item.stockCount > 0)
+        .toList(growable: false);
+    assigned.sort(
+      (left, right) => right.lastRestockDate.compareTo(left.lastRestockDate),
+    );
+    return assigned.isEmpty ? null : assigned.first;
   }
 
   List<SleepEntry> sleepsForChild(String childId) {
@@ -618,6 +790,7 @@ class AppController extends ChangeNotifier {
     _treatments = nextItems;
     notifyListeners();
     await _treatmentRepository.saveTreatments(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> updateTreatment({
@@ -661,6 +834,7 @@ class AppController extends ChangeNotifier {
     _treatments = nextItems;
     notifyListeners();
     await _treatmentRepository.saveTreatments(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> setTreatmentStatus(
@@ -682,6 +856,7 @@ class AppController extends ChangeNotifier {
     _treatments = nextItems;
     notifyListeners();
     await _treatmentRepository.saveTreatments(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> deleteTreatment(String id) async {
@@ -695,6 +870,7 @@ class AppController extends ChangeNotifier {
     notifyListeners();
     await _treatmentRepository.saveTreatments(nextTreatments);
     await _treatmentRepository.saveDoses(nextDoses);
+    await _rescheduleNotifications();
   }
 
   Future<void> addTreatmentDose({
@@ -702,16 +878,21 @@ class AppController extends ChangeNotifier {
     required DateTime takenAt,
     String? dosage,
     bool skipped = false,
+    bool consumeFromStock = true,
     String? notes,
   }) async {
     final now = DateTime.now().toIso8601String();
+    final resolvedDosage =
+        dosage?.trim().isNotEmpty == true ? dosage!.trim() : treatment.dosage;
+    if (!skipped && consumeFromStock) {
+      await _consumeMedicineForDose(treatment.medicineName, resolvedDosage);
+    }
     final dose = TreatmentDose(
       id: 'dose-${DateTime.now().microsecondsSinceEpoch}',
       treatmentId: treatment.id,
       childId: treatment.childId,
       takenAt: takenAt.toIso8601String(),
-      dosage:
-          dosage?.trim().isNotEmpty == true ? dosage!.trim() : treatment.dosage,
+      dosage: resolvedDosage,
       skipped: skipped,
       createdAt: now,
       notes: _normalizedNotes(notes),
@@ -721,6 +902,152 @@ class AppController extends ChangeNotifier {
     _treatmentDoses = nextItems;
     notifyListeners();
     await _treatmentRepository.saveDoses(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> addMedicine({
+    required String name,
+    required double quantity,
+    required MedicineUnit unit,
+    required int shelfLifeDays,
+    String? producer,
+    double? dosage,
+    DateTime? openedAt,
+    String? notes,
+  }) async {
+    final now = DateTime.now();
+    final medicine = Medicine(
+      id: 'med-${now.microsecondsSinceEpoch}',
+      name: name.trim(),
+      producer: _normalizedNotes(producer),
+      dosage: dosage,
+      quantity: quantity,
+      initialQuantity: quantity,
+      unit: unit,
+      openedAt: openedAt,
+      shelfLifeDays: shelfLifeDays,
+      status: MedicineStatus.active,
+      notes: _normalizedNotes(notes),
+      createdAt: now,
+      lastModified: now,
+    );
+
+    final nextItems = [medicine, ..._medicines];
+    _medicines = nextItems;
+    notifyListeners();
+    await _medicineRepository.saveMedicines(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> updateMedicine({
+    required String id,
+    required String name,
+    required double quantity,
+    required double initialQuantity,
+    required MedicineUnit unit,
+    required int shelfLifeDays,
+    required MedicineStatus status,
+    String? producer,
+    double? dosage,
+    DateTime? openedAt,
+    String? notes,
+  }) async {
+    final index = _medicines.indexWhere((item) => item.id == id);
+    if (index == -1) {
+      return;
+    }
+
+    final updated = _medicines[index].copyWith(
+      name: name.trim(),
+      producer: _normalizedNotes(producer),
+      dosage: dosage,
+      quantity: quantity,
+      initialQuantity: initialQuantity,
+      unit: unit,
+      openedAt: openedAt,
+      shelfLifeDays: shelfLifeDays,
+      status: status,
+      notes: _normalizedNotes(notes),
+      lastModified: DateTime.now(),
+      clearProducer: _normalizedNotes(producer) == null,
+      clearDosage: dosage == null,
+      clearOpenedAt: openedAt == null,
+      clearNotes: _normalizedNotes(notes) == null,
+    );
+
+    final nextItems = [..._medicines];
+    nextItems[index] = updated;
+    _medicines = nextItems;
+    notifyListeners();
+    await _medicineRepository.saveMedicines(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> updateMedicineQuantity(String id, double delta) async {
+    final index = _medicines.indexWhere((item) => item.id == id);
+    if (index == -1) {
+      return;
+    }
+
+    final current = _medicines[index];
+    final updated = current.copyWith(
+      quantity: (current.quantity + delta).clamp(0, 1000000).toDouble(),
+      lastModified: DateTime.now(),
+    );
+    final nextItems = [..._medicines];
+    nextItems[index] = updated;
+    _medicines = nextItems;
+    notifyListeners();
+    await _medicineRepository.saveMedicines(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> deleteMedicine(String id) async {
+    final nextItems =
+        _medicines.where((item) => item.id != id).toList(growable: false);
+    _medicines = nextItems;
+    notifyListeners();
+    await _medicineRepository.saveMedicines(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> _consumeMedicineForDose(
+    String medicineName,
+    String dosage,
+  ) async {
+    final amount = _parseDosageAmount(dosage);
+    if (amount <= 0) {
+      return;
+    }
+
+    final normalizedName = medicineName.trim().toLowerCase();
+    final index = _medicines.indexWhere(
+      (item) =>
+          item.status == MedicineStatus.active &&
+          item.name.trim().toLowerCase() == normalizedName,
+    );
+    if (index == -1) {
+      return;
+    }
+
+    final current = _medicines[index];
+    final updated = current.copyWith(
+      quantity: (current.quantity - amount).clamp(0, 1000000),
+      openedAt: current.openedAt ?? DateTime.now(),
+      lastModified: DateTime.now(),
+    );
+    final nextItems = [..._medicines];
+    nextItems[index] = updated;
+    _medicines = nextItems;
+    await _medicineRepository.saveMedicines(nextItems);
+  }
+
+  double _parseDosageAmount(String value) {
+    final match = RegExp(r'(\d+(?:[,.]\d+)?)').firstMatch(value);
+    if (match == null) {
+      return 0;
+    }
+    return double.tryParse(match.group(1)!.replaceAll(',', '.')) ?? 0;
   }
 
   Future<void> addMeasurement({
@@ -754,28 +1081,56 @@ class AppController extends ChangeNotifier {
     required String childId,
     required FeedingType type,
     int? volumeMl,
+    int? preparedVolumeMl,
+    int? preparedPortions,
+    String? formulaLotId,
+    bool consumeFromStock = true,
+    int? leftBreastSeconds,
+    int? rightBreastSeconds,
     String? notes,
     DateTime? occurredAt,
   }) async {
+    final portionsToConsume = type == FeedingType.formula && consumeFromStock
+        ? (preparedPortions ?? ((volumeMl ?? 0) / 30).ceil()).clamp(0, 1000000)
+        : 0;
+    final resolvedFormulaLotId = type == FeedingType.formula
+        ? formulaLotId ?? activeFormulaLotForChild(childId)?.id
+        : null;
     final entry = FeedingEntry(
       id: 'feed-${DateTime.now().microsecondsSinceEpoch}',
       childId: childId,
       type: type,
       occurredAt: occurredAt ?? DateTime.now(),
       volumeMl: volumeMl,
+      preparedVolumeMl: preparedVolumeMl,
+      preparedPortions: preparedPortions,
+      formulaLotId: resolvedFormulaLotId,
+      consumedFromStock: portionsToConsume > 0 && resolvedFormulaLotId != null,
+      leftBreastSeconds: leftBreastSeconds,
+      rightBreastSeconds: rightBreastSeconds,
       notes: _normalizedNotes(notes),
     );
 
     final nextItems = [..._feedings, entry];
     _feedings = nextItems;
-    notifyListeners();
     await _dashboardActivityRepository.saveFeedings(nextItems);
+    if (portionsToConsume > 0 && resolvedFormulaLotId != null) {
+      await _consumeFormulaLotSilently(resolvedFormulaLotId, portionsToConsume);
+    }
+    notifyListeners();
+    await _rescheduleNotifications();
   }
 
   Future<void> updateFeeding({
     required String id,
     required FeedingType type,
     int? volumeMl,
+    int? preparedVolumeMl,
+    int? preparedPortions,
+    String? formulaLotId,
+    bool consumeFromStock = false,
+    int? leftBreastSeconds,
+    int? rightBreastSeconds,
     String? notes,
     DateTime? occurredAt,
   }) async {
@@ -785,26 +1140,53 @@ class AppController extends ChangeNotifier {
     }
 
     final current = _feedings[index];
+    await _restoreFormulaStockFromFeeding(current);
+    final resolvedFormulaLotId = type == FeedingType.formula
+        ? formulaLotId ??
+            current.formulaLotId ??
+            activeFormulaLotForChild(current.childId)?.id
+        : null;
+    final portionsToConsume = type == FeedingType.formula && consumeFromStock
+        ? (preparedPortions ??
+                current.preparedPortions ??
+                ((volumeMl ?? 0) / 30).ceil())
+            .clamp(0, 1000000)
+        : 0;
     final updated = current.copyWith(
       type: type,
       occurredAt: occurredAt ?? current.occurredAt,
       volumeMl: volumeMl,
+      preparedVolumeMl: preparedVolumeMl,
+      preparedPortions: preparedPortions,
+      formulaLotId: resolvedFormulaLotId,
+      consumedFromStock: portionsToConsume > 0 && resolvedFormulaLotId != null,
+      leftBreastSeconds: leftBreastSeconds,
+      rightBreastSeconds: rightBreastSeconds,
       notes: _normalizedNotes(notes),
     );
 
     final nextItems = [..._feedings];
     nextItems[index] = updated;
     _feedings = nextItems;
-    notifyListeners();
     await _dashboardActivityRepository.saveFeedings(nextItems);
+    if (portionsToConsume > 0 && resolvedFormulaLotId != null) {
+      await _consumeFormulaLotSilently(resolvedFormulaLotId, portionsToConsume);
+    }
+    notifyListeners();
+    await _rescheduleNotifications();
   }
 
   Future<void> deleteFeeding(String id) async {
+    final removed = _feedings.where((item) => item.id == id).toList();
+    for (final item in removed) {
+      await _restoreFormulaStockFromFeeding(item);
+    }
     final nextItems =
         _feedings.where((item) => item.id != id).toList(growable: false);
     _feedings = nextItems;
     notifyListeners();
     await _dashboardActivityRepository.saveFeedings(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> addFormulaLot({
@@ -839,6 +1221,7 @@ class AppController extends ChangeNotifier {
     _formulaLots = nextItems;
     notifyListeners();
     await _formulaRepository.saveFormulaLots(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> updateFormulaLot({
@@ -873,6 +1256,7 @@ class AppController extends ChangeNotifier {
     _formulaLots = nextItems;
     notifyListeners();
     await _formulaRepository.saveFormulaLots(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> deleteFormulaLot(String id) async {
@@ -881,6 +1265,7 @@ class AppController extends ChangeNotifier {
     _formulaLots = nextItems;
     notifyListeners();
     await _formulaRepository.saveFormulaLots(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> assignFormulaLotToChild({
@@ -910,6 +1295,7 @@ class AppController extends ChangeNotifier {
     _formulaLots = nextItems;
     notifyListeners();
     await _formulaRepository.saveFormulaLots(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> restockFormulaLot(String id, int amount) async {
@@ -929,6 +1315,7 @@ class AppController extends ChangeNotifier {
     _formulaLots = nextItems;
     notifyListeners();
     await _formulaRepository.saveFormulaLots(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> consumeFormulaLot(String id, int amount) async {
@@ -948,34 +1335,249 @@ class AppController extends ChangeNotifier {
     _formulaLots = nextItems;
     notifyListeners();
     await _formulaRepository.saveFormulaLots(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> _consumeFormulaLotSilently(String id, int amount) async {
+    final index = _formulaLots.indexWhere((item) => item.id == id);
+    if (index == -1 || amount <= 0) {
+      return;
+    }
+
+    final current = _formulaLots[index];
+    final updated = current.copyWith(
+      stockCount: (current.stockCount - amount).clamp(0, 1000000),
+      consumedPortions: (current.consumedPortions ?? 0) + amount,
+      lastModified: DateTime.now(),
+    );
+    final nextItems = [..._formulaLots];
+    nextItems[index] = updated;
+    _formulaLots = nextItems;
+    await _formulaRepository.saveFormulaLots(nextItems);
+  }
+
+  Future<void> _restoreFormulaStockFromFeeding(FeedingEntry entry) async {
+    if (!entry.consumedFromStock || entry.formulaLotId == null) {
+      return;
+    }
+    final portions =
+        entry.preparedPortions ?? ((entry.volumeMl ?? 0) / 30).ceil();
+    if (portions <= 0) {
+      return;
+    }
+
+    final index =
+        _formulaLots.indexWhere((item) => item.id == entry.formulaLotId);
+    if (index == -1) {
+      return;
+    }
+
+    final current = _formulaLots[index];
+    final updated = current.copyWith(
+      stockCount: (current.stockCount + portions).clamp(0, 1000000),
+      consumedPortions:
+          ((current.consumedPortions ?? 0) - portions).clamp(0, 1000000),
+      lastModified: DateTime.now(),
+    );
+    final nextItems = [..._formulaLots];
+    nextItems[index] = updated;
+    _formulaLots = nextItems;
+    await _formulaRepository.saveFormulaLots(nextItems);
   }
 
   Future<void> addDiaperChange({
     required String childId,
     required DiaperChangeType type,
+    String? diaperStockId,
+    bool consumeFromStock = true,
     String? notes,
     DateTime? occurredAt,
   }) async {
+    final resolvedDiaperStockId =
+        diaperStockId ?? activeDiaperStockForChild(childId)?.id;
+    final shouldConsume = consumeFromStock && resolvedDiaperStockId != null;
     final entry = DiaperChangeEntry(
       id: 'diaper-${DateTime.now().microsecondsSinceEpoch}',
       childId: childId,
       type: type,
       occurredAt: occurredAt ?? DateTime.now(),
+      diaperStockId: resolvedDiaperStockId,
+      consumedFromStock: shouldConsume,
       notes: _normalizedNotes(notes),
     );
 
     final nextItems = [..._diaperChanges, entry];
     _diaperChanges = nextItems;
-    notifyListeners();
     await _dashboardActivityRepository.saveDiaperChanges(nextItems);
+    if (shouldConsume) {
+      await _changeDiaperStockCountSilently(resolvedDiaperStockId, -1);
+    }
+    notifyListeners();
+    await _rescheduleNotifications();
   }
 
   Future<void> deleteDiaperChange(String id) async {
+    final removed = _diaperChanges.where((item) => item.id == id).toList();
+    for (final item in removed) {
+      if (item.consumedFromStock && item.diaperStockId != null) {
+        await _changeDiaperStockCountSilently(item.diaperStockId!, 1);
+      }
+    }
     final nextItems =
         _diaperChanges.where((item) => item.id != id).toList(growable: false);
     _diaperChanges = nextItems;
     notifyListeners();
     await _dashboardActivityRepository.saveDiaperChanges(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> addDiaperStock({
+    required String brand,
+    String? customBrand,
+    required DiaperSize size,
+    required int stockCount,
+    required double avgDailyUsage,
+    double? price,
+    String? notes,
+    List<String> usedBy = const [],
+  }) async {
+    final now = DateTime.now();
+    final item = DiaperStockItem(
+      id: 'diaper-stock-${now.microsecondsSinceEpoch}',
+      brand: brand.trim().isEmpty ? 'pampers' : brand.trim(),
+      customBrand: _normalizedNotes(customBrand),
+      size: size,
+      stockCount: stockCount,
+      initialStock: stockCount,
+      avgDailyUsage: avgDailyUsage,
+      price: price,
+      notes: _normalizedNotes(notes),
+      lastRestockDate: now,
+      lastModified: now,
+      usedBy: usedBy,
+    );
+
+    final nextItems = [item, ..._diaperStock];
+    _diaperStock = nextItems;
+    notifyListeners();
+    await _diaperStockRepository.saveItems(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> updateDiaperStock({
+    required String id,
+    required String brand,
+    String? customBrand,
+    required DiaperSize size,
+    required int stockCount,
+    required int initialStock,
+    required double avgDailyUsage,
+    double? price,
+    String? notes,
+    List<String>? usedBy,
+  }) async {
+    final index = _diaperStock.indexWhere((item) => item.id == id);
+    if (index == -1) {
+      return;
+    }
+
+    final updated = _diaperStock[index].copyWith(
+      brand: brand.trim().isEmpty ? 'pampers' : brand.trim(),
+      customBrand: _normalizedNotes(customBrand),
+      size: size,
+      stockCount: stockCount,
+      initialStock: initialStock,
+      avgDailyUsage: avgDailyUsage,
+      price: price,
+      notes: _normalizedNotes(notes),
+      usedBy: usedBy,
+      lastModified: DateTime.now(),
+      clearCustomBrand: _normalizedNotes(customBrand) == null,
+      clearPrice: price == null,
+      clearNotes: _normalizedNotes(notes) == null,
+    );
+
+    final nextItems = [..._diaperStock];
+    nextItems[index] = updated;
+    _diaperStock = nextItems;
+    notifyListeners();
+    await _diaperStockRepository.saveItems(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> changeDiaperStockCount(String id, int delta) async {
+    final index = _diaperStock.indexWhere((item) => item.id == id);
+    if (index == -1) {
+      return;
+    }
+
+    final current = _diaperStock[index];
+    final updated = current.copyWith(
+      stockCount: (current.stockCount + delta).clamp(0, 1000000),
+      lastRestockDate: delta > 0 ? DateTime.now() : current.lastRestockDate,
+      lastModified: DateTime.now(),
+    );
+    final nextItems = [..._diaperStock];
+    nextItems[index] = updated;
+    _diaperStock = nextItems;
+    notifyListeners();
+    await _diaperStockRepository.saveItems(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> _changeDiaperStockCountSilently(String id, int delta) async {
+    final index = _diaperStock.indexWhere((item) => item.id == id);
+    if (index == -1 || delta == 0) {
+      return;
+    }
+
+    final current = _diaperStock[index];
+    final updated = current.copyWith(
+      stockCount: (current.stockCount + delta).clamp(0, 1000000),
+      lastRestockDate: delta > 0 ? DateTime.now() : current.lastRestockDate,
+      lastModified: DateTime.now(),
+    );
+    final nextItems = [..._diaperStock];
+    nextItems[index] = updated;
+    _diaperStock = nextItems;
+    await _diaperStockRepository.saveItems(nextItems);
+  }
+
+  Future<void> assignDiaperStockToChild({
+    required String itemId,
+    required String childId,
+  }) async {
+    final nextItems = _diaperStock.map((item) {
+      if (item.id == itemId) {
+        return item.copyWith(
+          usedBy: {...item.usedBy, childId}.toList(growable: false),
+          lastModified: DateTime.now(),
+        );
+      }
+      if (!item.usedBy.contains(childId)) {
+        return item;
+      }
+      final remaining = item.usedBy
+          .where((entry) => entry != childId)
+          .toList(growable: false);
+      return item.copyWith(
+        usedBy: remaining,
+        lastModified: DateTime.now(),
+      );
+    }).toList(growable: false);
+    _diaperStock = nextItems;
+    notifyListeners();
+    await _diaperStockRepository.saveItems(nextItems);
+    await _rescheduleNotifications();
+  }
+
+  Future<void> deleteDiaperStock(String id) async {
+    final nextItems =
+        _diaperStock.where((item) => item.id != id).toList(growable: false);
+    _diaperStock = nextItems;
+    notifyListeners();
+    await _diaperStockRepository.saveItems(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> startSleep(String childId) async {
@@ -1077,11 +1679,13 @@ class AppController extends ChangeNotifier {
   Future<void> administerTreatmentDose({
     required Treatment treatment,
     String? notes,
+    bool consumeFromStock = true,
   }) async {
     await addTreatmentDose(
       treatment: treatment,
       takenAt: DateTime.now(),
       notes: notes,
+      consumeFromStock: consumeFromStock,
     );
   }
 
@@ -1176,6 +1780,7 @@ class AppController extends ChangeNotifier {
     _vaccines = nextItems;
     notifyListeners();
     await _vaccineRepository.saveVaccines(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> toggleDevelopmentMilestone({
@@ -1464,6 +2069,7 @@ class AppController extends ChangeNotifier {
     _vaccines = nextItems;
     notifyListeners();
     await _vaccineRepository.saveVaccines(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> setVaccineCompleted({
@@ -1485,6 +2091,7 @@ class AppController extends ChangeNotifier {
     _vaccines = nextItems;
     notifyListeners();
     await _vaccineRepository.saveVaccines(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> markVaccinePending(String id) async {
@@ -1503,6 +2110,7 @@ class AppController extends ChangeNotifier {
     _vaccines = nextItems;
     notifyListeners();
     await _vaccineRepository.saveVaccines(nextItems);
+    await _rescheduleNotifications();
   }
 
   Future<void> deleteVaccine(String id) async {
@@ -1564,6 +2172,7 @@ class AppController extends ChangeNotifier {
     _preferences = preferences;
     notifyListeners();
     await _appPreferencesRepository.savePreferences(preferences);
+    await _rescheduleNotifications();
   }
 
   Future<void> resetPreferences() {
@@ -1845,6 +2454,194 @@ class AppController extends ChangeNotifier {
       case TreatmentFrequency.asNeeded:
         return null;
     }
+  }
+
+  Future<bool> requestNotificationPermission() {
+    return _notificationService.requestPermission();
+  }
+
+  Future<bool> areNotificationsEnabled() {
+    return _notificationService.areNotificationsEnabled();
+  }
+
+  Future<void> sendTestNotification() {
+    return _notificationService.showTestNotification();
+  }
+
+  Future<void> _rescheduleNotifications() async {
+    if (!_isReady || !_notificationService.isAvailable) {
+      return;
+    }
+
+    await _notificationService.cancelAllScheduled();
+    final now = DateTime.now();
+    var scheduledCount = 0;
+
+    if (_preferences.breastfeedingNotificationIntervalMinutes > 0) {
+      for (final child in _children) {
+        final latest = latestFeedingForChild(child.id);
+        if (latest == null) {
+          continue;
+        }
+        final reminderAt = latest.occurredAt.add(
+          Duration(
+            minutes: _preferences.breastfeedingNotificationIntervalMinutes,
+          ),
+        );
+        if (reminderAt.isAfter(now)) {
+          await _notificationService.scheduleFeedingReminder(
+            childId: child.id,
+            childName: child.name,
+            at: reminderAt,
+          );
+          scheduledCount++;
+        }
+      }
+    }
+
+    if (_preferences.medicationNotificationsEnabled) {
+      for (final treatment in _treatments) {
+        if (scheduledCount >= 60 ||
+            treatment.status != TreatmentStatus.active) {
+          continue;
+        }
+        final child = _childById(treatment.childId);
+        final nextDoseTime = calculateNextDoseTime(treatment);
+        if (child == null ||
+            nextDoseTime == null ||
+            nextDoseTime.isBefore(now)) {
+          continue;
+        }
+        final reminderAt = nextDoseTime.subtract(
+          Duration(minutes: _preferences.medicationNotificationMinutesBefore),
+        );
+        await _notificationService.scheduleTreatmentReminder(
+          treatmentId: treatment.id,
+          childName: child.name,
+          medicineName: treatment.medicineName,
+          dosage: treatment.dosage,
+          at: reminderAt.isAfter(now) ? reminderAt : nextDoseTime,
+        );
+        scheduledCount++;
+      }
+    }
+
+    final futureVaccines = _vaccines
+        .where((item) => !item.isDone && item.dueDate.isAfter(now))
+        .toList(growable: false)
+      ..sort((left, right) => left.dueDate.compareTo(right.dueDate));
+    for (final vaccine in futureVaccines.take(20)) {
+      if (scheduledCount >= 60) {
+        break;
+      }
+      final child = _childById(vaccine.childId);
+      if (child == null) {
+        continue;
+      }
+      final dueAt = DateTime(
+        vaccine.dueDate.year,
+        vaccine.dueDate.month,
+        vaccine.dueDate.day,
+        9,
+      );
+      final weekBefore = dueAt.subtract(const Duration(days: 7));
+      if (weekBefore.isAfter(now)) {
+        await _notificationService.scheduleVaccineReminder(
+          vaccineId: vaccine.id,
+          childName: child.name,
+          vaccineName: vaccine.name,
+          dueDate: vaccine.dueDate,
+          at: weekBefore,
+          dueToday: false,
+        );
+        scheduledCount++;
+      }
+      if (dueAt.isAfter(now) && scheduledCount < 60) {
+        await _notificationService.scheduleVaccineReminder(
+          vaccineId: vaccine.id,
+          childName: child.name,
+          vaccineName: vaccine.name,
+          dueDate: vaccine.dueDate,
+          at: dueAt,
+          dueToday: true,
+        );
+        scheduledCount++;
+      }
+    }
+
+    final inventoryAt = _nextNotificationMorning(now);
+    for (final medicine in _medicines) {
+      if (scheduledCount >= 60) {
+        break;
+      }
+      final daysUntilExpiry = medicine.daysUntilExpiry(now);
+      if (!medicine.isLowStock() &&
+          medicine.status != MedicineStatus.expired &&
+          (daysUntilExpiry == null || daysUntilExpiry > 3)) {
+        continue;
+      }
+      await _notificationService.scheduleInventoryReminder(
+        key: 'medicine:${medicine.id}',
+        title: 'Verifica medicamentul',
+        body:
+            '${medicine.name}: stoc ${medicine.quantity.toStringAsFixed(0)} ${medicine.unit.label}.',
+        at: inventoryAt.add(Duration(minutes: scheduledCount)),
+      );
+      scheduledCount++;
+    }
+
+    for (final item in _diaperStock) {
+      if (scheduledCount >= 60) {
+        break;
+      }
+      if (item.status() == DiaperStockStatus.ok) {
+        continue;
+      }
+      await _notificationService.scheduleInventoryReminder(
+        key: 'diaper:${item.id}',
+        title: 'Stoc scutece redus',
+        body:
+            '${item.displayBrand} ${item.size.label}: ${item.stockCount} ramase.',
+        at: inventoryAt.add(Duration(minutes: scheduledCount)),
+      );
+      scheduledCount++;
+    }
+
+    for (final lot in _formulaLots) {
+      if (scheduledCount >= 60) {
+        break;
+      }
+      final daysLeft = lot.avgDailyUsage <= 0
+          ? null
+          : (lot.stockCount / lot.avgDailyUsage).ceil();
+      if (lot.stockCount > 0 && (daysLeft == null || daysLeft > 5)) {
+        continue;
+      }
+      await _notificationService.scheduleInventoryReminder(
+        key: 'formula:${lot.id}',
+        title: 'Stoc lapte praf redus',
+        body: '${lot.brand}: ${lot.stockCount} portii ramase.',
+        at: inventoryAt.add(Duration(minutes: scheduledCount)),
+      );
+      scheduledCount++;
+    }
+  }
+
+  DateTime _nextNotificationMorning(DateTime now) {
+    var candidate = DateTime(now.year, now.month, now.day, 9, 30);
+    if (!candidate.isAfter(now)) {
+      candidate = candidate.add(const Duration(days: 1));
+    }
+    return candidate;
+  }
+
+  Child? _childById(String id) {
+    for (final child in _children) {
+      if (child.id == id) {
+        return child;
+      }
+    }
+    return null;
   }
 
   String? _normalizedNotes(String? value) {

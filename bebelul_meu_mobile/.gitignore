@@ -7,6 +7,11 @@
 build/
 pubspec.lock
 
+# Release signing secrets
+android/key.properties
+*.jks
+*.keystore
+
 # Android Studio / IntelliJ
 *.iml
 .idea/

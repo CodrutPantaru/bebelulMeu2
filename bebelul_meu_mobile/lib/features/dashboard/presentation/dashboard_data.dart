@@ -63,6 +63,7 @@ enum QuickActionKind {
   feeding,
   diaper,
   sleep,
+  temperature,
   medication,
   premium,
 }
@@ -126,17 +127,42 @@ const dashboardChildren = [
 
 const dashboardTools = [
   ToolData(
-    title: 'Vaccinari',
+    title: 'Vaccinări',
     icon: Icons.vaccines_rounded,
     isPro: false,
   ),
   ToolData(
-    title: 'Masuratori',
+    title: 'Măsurători',
     icon: Icons.straighten_rounded,
     isPro: false,
   ),
   ToolData(
-    title: 'Temperatura',
+    title: 'Diversificare',
+    icon: Icons.eco_rounded,
+    isPro: false,
+  ),
+  ToolData(
+    title: 'Dentiție',
+    icon: Icons.mood_rounded,
+    isPro: false,
+  ),
+  ToolData(
+    title: 'Tratamente',
+    icon: Icons.medical_services_rounded,
+    isPro: false,
+  ),
+  ToolData(
+    title: 'Dezvoltare',
+    icon: Icons.psychology_alt_rounded,
+    isPro: false,
+  ),
+  ToolData(
+    title: 'Rapoarte',
+    icon: Icons.bar_chart_rounded,
+    isPro: false,
+  ),
+  ToolData(
+    title: 'Temperatură',
     icon: Icons.thermostat_rounded,
     isPro: false,
   ),
@@ -151,33 +177,33 @@ const dashboardTools = [
     isPro: false,
   ),
   ToolData(
-    title: 'Hranire',
+    title: 'Hrănire',
     icon: Icons.local_drink_rounded,
     isPro: false,
   ),
   ToolData(
-    title: 'Diversificare',
-    icon: Icons.eco_rounded,
+    title: 'Timeline',
+    icon: Icons.timeline_rounded,
     isPro: false,
   ),
   ToolData(
-    title: 'Dentitie',
-    icon: Icons.mood_rounded,
+    title: 'Medicamente',
+    icon: Icons.medication_liquid_rounded,
     isPro: false,
   ),
   ToolData(
-    title: 'Tratamente',
-    icon: Icons.add_rounded,
+    title: 'Stoc scutece',
+    icon: Icons.inventory_2_rounded,
     isPro: false,
   ),
   ToolData(
-    title: 'Dezvoltare',
-    icon: Icons.psychology_alt_rounded,
+    title: 'Formula',
+    icon: Icons.local_cafe_rounded,
     isPro: false,
   ),
   ToolData(
-    title: 'Rapoarte',
-    icon: Icons.bar_chart_rounded,
+    title: 'Resurse',
+    icon: Icons.article_rounded,
     isPro: false,
   ),
 ];

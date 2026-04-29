@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bebelul_meu_mobile/app/app_scope.dart';
 import 'package:bebelul_meu_mobile/core/theme/app_theme.dart';
 import 'package:bebelul_meu_mobile/features/children/domain/models/child.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_shell_widgets.dart';
 import 'package:bebelul_meu_mobile/features/treatments/domain/models/treatment.dart';
 import 'package:flutter/material.dart';
 
@@ -69,7 +70,7 @@ class _TreatmentsPageState extends State<TreatmentsPage> {
           bottom: false,
           child: Column(
             children: [
-              _TreatmentsHeader(
+              FeatureHeader(
                 title: 'Tratamente',
                 subtitle: activeChild == null
                     ? 'Niciun copil selectat'
@@ -188,11 +189,13 @@ class _TreatmentsPageState extends State<TreatmentsPage> {
                   ),
                 ),
               ),
-              _BottomActionBar(
-                label: 'Adauga tratament',
-                onPressed: activeChild == null
-                    ? null
-                    : () => _openTreatmentEditor(context),
+              PageActionFooter(
+                backLabel: 'Inapoi',
+                actionLabel: 'Adauga tratament',
+                actionIcon: Icons.add_rounded,
+                actionDisabled: activeChild == null,
+                onBack: () => Navigator.of(context).maybePop(),
+                onAction: () => _openTreatmentEditor(context),
               ),
             ],
           ),
@@ -439,64 +442,6 @@ class _TreatmentsPageState extends State<TreatmentsPage> {
     for (final treatment in treatments) {
       await controller.setTreatmentStatus(treatment.id, status);
     }
-  }
-}
-
-class _TreatmentsHeader extends StatelessWidget {
-  const _TreatmentsHeader({
-    required this.title,
-    required this.subtitle,
-    required this.onBack,
-  });
-
-  final String title;
-  final String subtitle;
-  final VoidCallback onBack;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.dashboardPalette;
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: onBack,
-            style: IconButton.styleFrom(
-              backgroundColor: palette.surface,
-              side: BorderSide(color: palette.surfaceBorder),
-            ),
-            icon: Icon(Icons.arrow_back_rounded, color: palette.textPrimary),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    color: palette.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: palette.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 
@@ -1413,6 +1358,7 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
+// ignore: unused_element
 class _BottomActionBar extends StatelessWidget {
   const _BottomActionBar({
     required this.label,

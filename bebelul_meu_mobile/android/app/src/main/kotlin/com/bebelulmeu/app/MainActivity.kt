@@ -1,4 +1,4 @@
-package com.example.bebelul_meu_mobile
+package com.bebelulmeu.app
 
 import io.flutter.embedding.android.FlutterActivity
 

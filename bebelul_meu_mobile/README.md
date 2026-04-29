@@ -1,34 +1,55 @@
 # Bebelul Meu Mobile
 
-This folder contains the Flutter mobile rewrite of the existing Angular application.
+Native Flutter rewrite of the Bebelul Meu Angular PWA.
 
-Current status:
-- manual scaffold created because the local machine does not have the Flutter SDK installed
-- initial app shell added
-- first domain models migrated from Angular
-- repository contracts added for the first migrated features
-- migration plan documented in `docs/migration_plan.md`
+## Current Status
 
-## Next steps
+- Flutter app shell and feature-first architecture are in place.
+- Dashboard, vaccines, and the migrated feature flows use the new pastel design system from the supplied references.
+- Light, dark, system mode, and future palette variants are centralized in `lib/core/theme`.
+- Android package id is `com.bebelulmeu.app`.
+- Release signing is configured through `android/key.properties` or Android signing environment variables.
 
-1. Install Flutter SDK and run `flutter create .`
-2. Run `flutter pub get`
-3. Add Android/iOS platform folders
-4. Start migrating storage and auth before screen-by-screen UI work
+## Run Locally
 
-## Why a separate project
+```powershell
+flutter pub get
+flutter run
+```
 
-The Angular app remains the reference implementation while the mobile app is rebuilt in a cleaner architecture:
-- `lib/app` for app bootstrap
-- `lib/core` for shared theme and infrastructure
-- `lib/features` for feature-based modules
+## Verify
 
-## Initial migration targets
+```powershell
+flutter analyze
+flutter test
+flutter build appbundle --release
+```
 
-- children
-- measurements
-- diapers
-- feeding
-- sleep
-- treatments
-- reports
+Flutter was installed locally at `C:\Users\Codrut\dev\flutter`, and `C:\Users\Codrut\dev\flutter\bin` was added to the user `PATH`. Open a new terminal if `flutter` is not resolved in an existing shell.
+
+## Release Artifacts
+
+- `build/app/outputs/bundle/release/app-release.aab`
+- `build/app/outputs/flutter-apk/app-release.apk`
+
+## Release Signing
+
+Create `android/key.properties` from `android/key.properties.example`:
+
+```properties
+storeFile=../release-keystore.jks
+storePassword=...
+keyAlias=bebelul-meu
+keyPassword=...
+```
+
+Equivalent environment variables are also supported:
+
+- `ANDROID_KEYSTORE_FILE`
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+- `ANDROID_KEY_PASSWORD`
+
+## Migration Plan
+
+See `docs/migration_plan.md`.

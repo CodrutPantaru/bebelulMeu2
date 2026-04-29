@@ -1,9 +1,14 @@
 import 'package:bebelul_meu_mobile/app/app_scope.dart';
 import 'package:bebelul_meu_mobile/core/theme/app_theme.dart';
+import 'package:bebelul_meu_mobile/features/children/domain/models/child.dart'
+    as child_model;
+import 'package:bebelul_meu_mobile/features/children/presentation/manage_children_page.dart';
+import 'package:bebelul_meu_mobile/features/config/presentation/config_page.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_cards.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_shell_widgets.dart';
+import 'package:bebelul_meu_mobile/features/measurements/domain/models/measurement.dart';
 import 'package:bebelul_meu_mobile/features/vaccines/domain/models/vaccine_entry.dart';
 import 'package:flutter/material.dart';
-
-enum VaccineFilter { all, upcoming, completed }
 
 class VaccinesPage extends StatefulWidget {
   const VaccinesPage({super.key});
@@ -13,8 +18,6 @@ class VaccinesPage extends StatefulWidget {
 }
 
 class _VaccinesPageState extends State<VaccinesPage> {
-  VaccineFilter _filter = VaccineFilter.all;
-
   @override
   Widget build(BuildContext context) {
     final controller = AppScope.of(context);
@@ -30,8 +33,21 @@ class _VaccinesPageState extends State<VaccinesPage> {
     final vaccines = child == null
         ? const <VaccineEntry>[]
         : controller.vaccinesForChild(child.id);
-    final filtered = _filteredVaccines(vaccines);
+    final filtered = vaccines;
     final stats = _buildStats(vaccines);
+    final nextVaccine = _nextVaccine(vaccines);
+    final latestWeight = child == null
+        ? null
+        : controller.latestMeasurementForChild(
+            child.id,
+            type: MeasurementType.weight,
+          );
+    final latestHeight = child == null
+        ? null
+        : controller.latestMeasurementForChild(
+            child.id,
+            type: MeasurementType.height,
+          );
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -48,65 +64,105 @@ class _VaccinesPageState extends State<VaccinesPage> {
           child: Column(
             children: [
               _Header(
-                title: 'Vaccinari',
-                subtitle: child == null
-                    ? 'Niciun copil selectat'
-                    : 'Calendar de vaccinare pentru ${child.name}',
                 onBack: () => Navigator.of(context).maybePop(),
+                onProfileTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const ConfigPage(),
+                    ),
+                  );
+                },
               ),
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 112),
                   child: Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 980),
+                      constraints: const BoxConstraints(maxWidth: 520),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _Hero(stats: stats),
+                          Text(
+                            'Vaccinări',
+                            style: TextStyle(
+                              fontSize: 32,
+                              height: 1,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: -0.8,
+                              color: palette.textPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Calendar și evidență vaccinuri',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: palette.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                          _ChildProfileCard(
+                            child: child,
+                            weightKg: latestWeight == null
+                                ? null
+                                : latestWeight.value / 1000,
+                            heightCm: latestHeight?.value,
+                            onProfileTap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => const ManageChildrenPage(),
+                                ),
+                              );
+                            },
+                          ),
                           const SizedBox(height: 16),
-                          Wrap(
-                            spacing: 12,
-                            runSpacing: 12,
+                          _Hero(
+                            nextVaccine: nextVaccine,
+                            onDetails: nextVaccine == null
+                                ? null
+                                : () => _openDoneSheet(nextVaccine),
+                          ),
+                          const SizedBox(height: 16),
+                          Row(
                             children: [
-                              _StatCard(
-                                title: 'Facute',
-                                value: '${stats.completed}/${stats.total}',
-                                caption: 'Administrate',
-                                icon: Icons.verified_rounded,
-                                accent: palette.success,
-                                soft: palette.successSoft,
+                              Expanded(
+                                child: _StatCard(
+                                  title: 'Făcute',
+                                  value: '${stats.completed}',
+                                  icon: Icons.check_circle_outline_rounded,
+                                  accent: palette.success,
+                                  soft: palette.successSoft,
+                                ),
                               ),
-                              _StatCard(
-                                title: 'Urmeaza',
-                                value: '${stats.upcoming}',
-                                caption: 'In 30 zile',
-                                icon: Icons.upcoming_rounded,
-                                accent: palette.primary,
-                                soft: palette.primarySoft,
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: _StatCard(
+                                  title: 'Următoare',
+                                  value: '${stats.remaining}',
+                                  icon: Icons.schedule_rounded,
+                                  accent: palette.secondary,
+                                  soft: palette.secondarySoft,
+                                ),
                               ),
-                              _StatCard(
-                                title: 'Optionale',
-                                value: '${stats.optional}',
-                                caption: 'De urmarit',
-                                icon: Icons.stars_rounded,
-                                accent: palette.warning,
-                                soft: palette.warningSoft,
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: _StatCard(
+                                  title: 'Schema',
+                                  value: '0-12 luni',
+                                  icon: Icons.calendar_month_rounded,
+                                  accent: palette.primary,
+                                  soft: palette.primarySoft,
+                                ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 18),
-                          _FilterChips(
-                            value: _filter,
-                            onChanged: (value) =>
-                                setState(() => _filter = value),
-                          ),
-                          const SizedBox(height: 18),
+                          const SizedBox(height: 22),
                           _Section(
-                            title: 'Timeline',
+                            title: 'Calendar vaccinuri',
                             subtitle: filtered.isEmpty
-                                ? 'Nu exista vaccinuri pentru filtrul selectat'
-                                : '${filtered.length} vaccinuri afisate',
+                                ? 'Nu există vaccinuri pentru copilul selectat'
+                                : null,
                             trailing: child == null
                                 ? null
                                 : TextButton.icon(
@@ -140,6 +196,8 @@ class _VaccinesPageState extends State<VaccinesPage> {
                                     ],
                                   ),
                           ),
+                          const SizedBox(height: 18),
+                          const _NoteCard(),
                         ],
                       ),
                     ),
@@ -156,37 +214,25 @@ class _VaccinesPageState extends State<VaccinesPage> {
     );
   }
 
-  List<VaccineEntry> _filteredVaccines(List<VaccineEntry> items) {
-    switch (_filter) {
-      case VaccineFilter.all:
-        return items;
-      case VaccineFilter.upcoming:
-        return items.where((item) => !item.isDone).toList(growable: false);
-      case VaccineFilter.completed:
-        return items.where((item) => item.isDone).toList(growable: false);
-    }
-  }
-
   _VaccineStats _buildStats(List<VaccineEntry> items) {
     var completed = 0;
-    var upcoming = 0;
-    var optional = 0;
     for (final item in items) {
       if (item.isDone) completed += 1;
-      if (item.isOptional) optional += 1;
-      if (!item.isDone &&
-          item.dueDate.difference(DateTime.now()).inDays <= 30) {
-        upcoming += 1;
-      }
     }
-    final safeTotal = items.isEmpty ? 1 : items.length;
     return _VaccineStats(
-      total: items.length,
       completed: completed,
-      upcoming: upcoming,
-      optional: optional,
-      progress: completed / safeTotal,
+      remaining: items.length - completed,
     );
+  }
+
+  VaccineEntry? _nextVaccine(List<VaccineEntry> items) {
+    final pending = items.where((item) => !item.isDone).toList(growable: false);
+    if (pending.isEmpty) {
+      return null;
+    }
+
+    pending.sort((left, right) => left.dueDate.compareTo(right.dueDate));
+    return pending.first;
   }
 
   Future<void> _openDoneSheet(VaccineEntry item) async {
@@ -296,67 +342,139 @@ class _VaccinesPageState extends State<VaccinesPage> {
 
 class _VaccineStats {
   const _VaccineStats({
-    required this.total,
     required this.completed,
-    required this.upcoming,
-    required this.optional,
-    required this.progress,
+    required this.remaining,
   });
 
-  final int total;
   final int completed;
-  final int upcoming;
-  final int optional;
-  final double progress;
+  final int remaining;
 }
 
 class _Header extends StatelessWidget {
   const _Header({
-    required this.title,
-    required this.subtitle,
     required this.onBack,
+    required this.onProfileTap,
   });
 
-  final String title;
-  final String subtitle;
   final VoidCallback onBack;
+  final VoidCallback onProfileTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return DashboardHeader(
+      onBack: onBack,
+      onProfileTap: onProfileTap,
+    );
+  }
+}
+
+class _Hero extends StatelessWidget {
+  const _Hero({
+    required this.nextVaccine,
+    this.onDetails,
+  });
+
+  final VaccineEntry? nextVaccine;
+  final VoidCallback? onDetails;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.dashboardPalette;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+    final item = nextVaccine;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: [palette.warningSoft, palette.surface],
+        ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: palette.warningBorder),
+        boxShadow: [
+          BoxShadow(
+            color: palette.warning.withValues(alpha: 0.10),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
       child: Row(
         children: [
-          IconButton(
-            onPressed: onBack,
-            style: IconButton.styleFrom(
-              backgroundColor: palette.surface,
-              side: BorderSide(color: palette.surfaceBorder),
+          Container(
+            width: 62,
+            height: 62,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: palette.warningSoft,
+              border: Border.all(color: palette.warningBorder),
             ),
-            icon: Icon(Icons.arrow_back_rounded, color: palette.textPrimary),
+            child: Icon(
+              item?.administration == VaccineAdministration.oral
+                  ? Icons.medication_liquid_rounded
+                  : Icons.vaccines_rounded,
+              color: palette.warning,
+              size: 31,
+            ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  item == null ? 'Schema completă' : 'Următorul vaccin',
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w900,
+                    color: palette.warning,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  item?.name ?? 'Nu există vaccinuri restante',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 22,
+                    height: 1.1,
                     fontWeight: FontWeight.w900,
                     color: palette.textPrimary,
                   ),
                 ),
+                const SizedBox(height: 5),
                 Text(
-                  subtitle,
+                  item == null
+                      ? 'Toate vaccinurile sunt marcate ca efectuate.'
+                      : 'Programat: ${_dateLabel(item.dueDate)}',
                   style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
                     color: palette.textSecondary,
                   ),
                 ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          OutlinedButton(
+            onPressed: onDetails,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: palette.warning,
+              side: BorderSide(color: palette.warningBorder),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Vezi',
+                  style: TextStyle(fontWeight: FontWeight.w900),
+                ),
+                SizedBox(width: 4),
+                Icon(Icons.chevron_right_rounded, size: 18),
               ],
             ),
           ),
@@ -366,90 +484,198 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _Hero extends StatelessWidget {
-  const _Hero({
-    required this.stats,
+class _ChildProfileCard extends StatelessWidget {
+  const _ChildProfileCard({
+    required this.child,
+    required this.weightKg,
+    required this.heightCm,
+    required this.onProfileTap,
   });
 
-  final _VaccineStats stats;
+  final child_model.Child? child;
+  final double? weightKg;
+  final double? heightCm;
+  final VoidCallback onProfileTap;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.dashboardPalette;
+    final activeChild = child;
+    final isFemale = activeChild?.sex == child_model.ChildSex.female;
+
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: palette.surface,
-        borderRadius: BorderRadius.circular(26),
+        color: palette.surface.withValues(alpha: 0.9),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(color: palette.surfaceBorder),
         boxShadow: [
           BoxShadow(
-            color: palette.surfaceShadow.withValues(alpha: 0.55),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
+            color: palette.surfaceShadow.withValues(alpha: 0.48),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(
-            'Progres vaccinare',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 0.5,
-              color: palette.textSecondary,
-            ),
+          BabyAvatar(
+            name: activeChild?.name ?? '?',
+            isFemale: isFemale,
+            size: 74,
           ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '${(stats.progress * 100).round()}%',
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  activeChild?.name ?? 'Niciun copil',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 34,
+                    fontSize: 23,
+                    height: 1.08,
                     fontWeight: FontWeight.w900,
                     color: palette.textPrimary,
                   ),
                 ),
-              ),
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                  color: palette.successSoft,
-                  borderRadius: BorderRadius.circular(18),
+                const SizedBox(height: 4),
+                Text(
+                  activeChild == null ? '-' : _ageLabel(activeChild.birthDate),
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w900,
+                    color: palette.textPrimary,
+                  ),
                 ),
-                child: Icon(
-                  Icons.health_and_safety_rounded,
-                  color: palette.success,
-                  size: 34,
+                const SizedBox(height: 6),
+                SizedBox(
+                  width: double.infinity,
+                  child: FittedBox(
+                    alignment: Alignment.centerLeft,
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      activeChild == null
+                          ? 'Adaugă un copil pentru calendar.'
+                          : _childMeta(activeChild, weightKg, heightCm),
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: palette.textSecondary,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            stats.total == 0
-                ? 'Nu exista vaccinuri inca'
-                : '${stats.completed} din ${stats.total} completate',
-            style: TextStyle(
-              fontWeight: FontWeight.w700,
+          OutlinedButton.icon(
+            onPressed: onProfileTap,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: palette.textPrimary,
+              side: BorderSide(color: palette.surfaceBorder),
+              backgroundColor: palette.mutedSurface.withValues(alpha: 0.55),
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
+            ),
+            icon: Icon(
+              Icons.person_search_outlined,
+              size: 16,
               color: palette.textSecondary,
             ),
-          ),
-          const SizedBox(height: 16),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: LinearProgressIndicator(
-              value: stats.progress,
-              minHeight: 10,
-              backgroundColor: palette.backgroundGradient.first,
-              color: palette.success,
+            label: Text(
+              'Vezi profil',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                color: palette.textSecondary,
+              ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _childMeta(
+    child_model.Child child,
+    double? weightKg,
+    double? heightCm,
+  ) {
+    final weight = weightKg == null
+        ? null
+        : '${weightKg.toStringAsFixed(1).replaceAll('.', ',')} kg';
+    final height = heightCm == null
+        ? null
+        : '${heightCm.toStringAsFixed(0).replaceAll('.', ',')} cm';
+    final parts = [
+      _longDateLabel(child.birthDate),
+      if (weight != null) weight,
+      if (height != null) height,
+    ];
+    return parts.join(' • ');
+  }
+}
+
+class _NoteCard extends StatelessWidget {
+  const _NoteCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.dashboardPalette;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [palette.primarySoft, palette.surface],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: palette.primary.withValues(alpha: 0.24)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: palette.surface.withValues(alpha: 0.72),
+            ),
+            child: Icon(Icons.event_note_rounded, color: palette.primary),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Notițe',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w900,
+                    color: palette.primary,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  'Pediatrul recomandă programarea cu 1 săptămână înainte.',
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.25,
+                    fontWeight: FontWeight.w700,
+                    color: palette.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            Icons.chevron_right_rounded,
+            color: palette.textSecondary,
           ),
         ],
       ),
@@ -461,7 +687,6 @@ class _StatCard extends StatelessWidget {
   const _StatCard({
     required this.title,
     required this.value,
-    required this.caption,
     required this.icon,
     required this.accent,
     required this.soft,
@@ -469,7 +694,6 @@ class _StatCard extends StatelessWidget {
 
   final String title;
   final String value;
-  final String caption;
   final IconData icon;
   final Color accent;
   final Color soft;
@@ -477,112 +701,77 @@ class _StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.dashboardPalette;
-    return SizedBox(
-      width: 220,
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: palette.surface,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: palette.surfaceBorder),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: soft,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(icon, color: accent),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              value,
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w900,
-                color: palette.textPrimary,
-              ),
-            ),
-            Text(
-              title,
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                color: palette.textPrimary,
-              ),
-            ),
-            Text(
-              caption,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: palette.textSecondary,
-              ),
-            ),
-          ],
-        ),
+    return Container(
+      height: 78,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        color: palette.surface.withValues(alpha: 0.9),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: palette.surfaceBorder),
+        boxShadow: [
+          BoxShadow(
+            color: palette.surfaceShadow.withValues(alpha: 0.3),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
-    );
-  }
-}
-
-class _FilterChips extends StatelessWidget {
-  const _FilterChips({
-    required this.value,
-    required this.onChanged,
-  });
-
-  final VaccineFilter value;
-  final ValueChanged<VaccineFilter> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    const filters = [
-      (VaccineFilter.all, 'Toate'),
-      (VaccineFilter.upcoming, 'Urmatoare'),
-      (VaccineFilter.completed, 'Facute'),
-    ];
-    final palette = context.dashboardPalette;
-    return Row(
-      children: [
-        for (var index = 0; index < filters.length; index++) ...[
+      child: Row(
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: soft,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: accent, size: 19),
+          ),
+          const SizedBox(width: 7),
           Expanded(
-            child: InkWell(
-              borderRadius: BorderRadius.circular(18),
-              onTap: () => onChanged(filters[index].$1),
-              child: Ink(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                decoration: BoxDecoration(
-                  color: value == filters[index].$1
-                      ? palette.primarySoft
-                      : palette.surface,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: value == filters[index].$1
-                        ? palette.primary
-                        : palette.surfaceBorder,
-                  ),
-                ),
-                child: Center(
-                  child: Text(
-                    filters[index].$2,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w900,
-                      color: value == filters[index].$1
-                          ? palette.primary
-                          : palette.textSecondary,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  child: FittedBox(
+                    alignment: Alignment.centerLeft,
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        color: palette.textSecondary,
+                      ),
                     ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 2),
+                SizedBox(
+                  width: double.infinity,
+                  child: FittedBox(
+                    alignment: Alignment.centerLeft,
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      value,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: value.length > 4 ? 16 : 20,
+                        height: 1.0,
+                        fontWeight: FontWeight.w900,
+                        color: palette.textPrimary,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-          if (index != filters.length - 1) const SizedBox(width: 10),
         ],
-      ],
+      ),
     );
   }
 }
@@ -596,21 +785,15 @@ class _Section extends StatelessWidget {
   });
 
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final Widget child;
   final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.dashboardPalette;
-    return Container(
+    return SizedBox(
       width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: palette.surface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: palette.surfaceBorder),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -628,21 +811,24 @@ class _Section extends StatelessWidget {
                         color: palette.textPrimary,
                       ),
                     ),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: palette.textSecondary,
+                    if (subtitle != null) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        subtitle!,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: palette.textSecondary,
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
               ),
               if (trailing != null) trailing!,
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 12),
           child,
         ],
       ),
@@ -695,38 +881,17 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.dashboardPalette;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
-      decoration: BoxDecoration(
-        color: palette.surface,
-        boxShadow: [
-          BoxShadow(
-            color: palette.surfaceShadow.withValues(alpha: 0.75),
-            blurRadius: 18,
-            offset: const Offset(0, -4),
+    return BottomNavBar(
+      currentIndex: 0,
+      onHomeTap: () => Navigator.of(context).maybePop(),
+      onAddTap: onPressed,
+      onProfileTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const ConfigPage(),
           ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          width: double.infinity,
-          child: FilledButton.icon(
-            onPressed: onPressed,
-            style: FilledButton.styleFrom(
-              backgroundColor: palette.primary,
-              foregroundColor: palette.surface,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-            ),
-            icon: const Icon(Icons.add_rounded),
-            label: const Text(
-              'Adauga vaccin optional',
-              style: TextStyle(fontWeight: FontWeight.w900),
-            ),
-          ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
@@ -751,140 +916,185 @@ class _VaccineTile extends StatelessWidget {
     final palette = context.dashboardPalette;
     final statusColor = _statusColor(palette, item);
     return Padding(
-      padding: EdgeInsets.only(bottom: isLast ? 0 : 12),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: palette.backgroundGradient.first,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: item.isDone ? palette.successBorder : palette.surfaceBorder,
-          ),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: statusColor.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Icon(
-                item.administration == VaccineAdministration.oral
-                    ? Icons.medication_rounded
-                    : Icons.vaccines_rounded,
-                color: statusColor,
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          item.name,
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w900,
-                            color: palette.textPrimary,
-                          ),
-                        ),
-                      ),
-                      _Badge(item: item),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    item.diseases,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: palette.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      _Meta(
-                        icon: Icons.calendar_month_rounded,
-                        label: _dateLabel(
-                          item.isDone
-                              ? (item.completedAt ?? item.dueDate)
-                              : item.dueDate,
-                        ),
-                      ),
-                      _Meta(
-                        icon: Icons.place_rounded,
-                        label: _locationLabel(item.location),
-                      ),
-                      _Meta(
-                        icon: Icons.bolt_rounded,
-                        label: 'Durere ${item.painLevel}/10',
-                      ),
-                      if (item.isOptional)
-                        const _Meta(
-                            icon: Icons.stars_rounded, label: 'Optional'),
-                    ],
-                  ),
-                  if ((item.notes ?? '').trim().isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    Text(
-                      item.notes!,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: palette.textPrimary,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(width: 10),
-            Column(
+      padding: EdgeInsets.only(bottom: isLast ? 0 : 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 34,
+            height: 82,
+            child: Stack(
+              alignment: Alignment.topCenter,
               children: [
-                IconButton(
-                  onPressed: onToggleDone,
-                  style: IconButton.styleFrom(
-                    backgroundColor:
-                        item.isDone ? palette.successSoft : palette.primarySoft,
+                if (!isLast)
+                  Positioned(
+                    top: 26,
+                    bottom: -8,
+                    child: Container(
+                      width: 2,
+                      color: palette.surfaceBorder,
+                    ),
                   ),
-                  icon: Icon(
-                    item.isDone ? Icons.check_rounded : Icons.schedule_rounded,
-                    color: item.isDone ? palette.success : palette.primary,
+                Container(
+                  width: 22,
+                  height: 22,
+                  margin: const EdgeInsets.only(top: 9),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: item.isDone ? statusColor : palette.surface,
+                    border: Border.all(color: statusColor, width: 2),
                   ),
+                  child: item.isDone
+                      ? const Icon(
+                          Icons.check_rounded,
+                          size: 14,
+                          color: Colors.white,
+                        )
+                      : null,
                 ),
-                if (onEdit != null) ...[
-                  const SizedBox(height: 8),
-                  IconButton(
-                    onPressed: onEdit,
-                    style: IconButton.styleFrom(
-                        backgroundColor: palette.warningSoft),
-                    icon: Icon(Icons.edit_rounded, color: palette.warning),
-                  ),
-                ],
-                if (onDelete != null) ...[
-                  const SizedBox(height: 8),
-                  IconButton(
-                    onPressed: onDelete,
-                    style: IconButton.styleFrom(
-                        backgroundColor: palette.dangerSoft),
-                    icon: Icon(Icons.delete_outline_rounded,
-                        color: palette.danger),
-                  ),
-                ],
               ],
             ),
-          ],
-        ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: onToggleDone,
+                borderRadius: BorderRadius.circular(18),
+                child: Ink(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: palette.surface.withValues(alpha: 0.92),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: palette.surfaceBorder),
+                    boxShadow: [
+                      BoxShadow(
+                        color: palette.surfaceShadow.withValues(alpha: 0.26),
+                        blurRadius: 14,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 42,
+                        height: 42,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: statusColor.withValues(alpha: 0.12),
+                        ),
+                        child: Icon(
+                          item.administration == VaccineAdministration.oral
+                              ? Icons.medication_liquid_rounded
+                              : Icons.vaccines_rounded,
+                          color: statusColor,
+                          size: 23,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${_ageStageLabel(item.ageInMonths)} – ${item.name}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 14.5,
+                                height: 1.1,
+                                fontWeight: FontWeight.w900,
+                                color: palette.textPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              _dateLabel(
+                                item.isDone
+                                    ? (item.completedAt ?? item.dueDate)
+                                    : item.dueDate,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                                color: palette.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      _Badge(item: item),
+                      const SizedBox(width: 2),
+                      _TileActions(
+                        onToggleDone: onToggleDone,
+                        onEdit: onEdit,
+                        onDelete: onDelete,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
+    );
+  }
+}
+
+class _TileActions extends StatelessWidget {
+  const _TileActions({
+    required this.onToggleDone,
+    this.onEdit,
+    this.onDelete,
+  });
+
+  final VoidCallback onToggleDone;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.dashboardPalette;
+    final hasMenu = onEdit != null || onDelete != null;
+    if (!hasMenu) {
+      return Icon(
+        Icons.chevron_right_rounded,
+        color: palette.textSecondary,
+      );
+    }
+
+    return PopupMenuButton<String>(
+      padding: EdgeInsets.zero,
+      icon: Icon(Icons.more_vert_rounded, color: palette.textSecondary),
+      onSelected: (value) {
+        switch (value) {
+          case 'status':
+            onToggleDone();
+            return;
+          case 'edit':
+            onEdit?.call();
+            return;
+          case 'delete':
+            onDelete?.call();
+            return;
+        }
+      },
+      itemBuilder: (context) => [
+        const PopupMenuItem(value: 'status', child: Text('Schimbă status')),
+        if (onEdit != null)
+          const PopupMenuItem(value: 'edit', child: Text('Editează')),
+        if (onDelete != null)
+          const PopupMenuItem(value: 'delete', child: Text('Șterge')),
+      ],
     );
   }
 }
@@ -901,11 +1111,11 @@ class _Badge extends StatelessWidget {
     final palette = context.dashboardPalette;
     final color = _statusColor(palette, item);
     final label = item.isDone
-        ? 'Facut'
+        ? 'Efectuat'
         : _isOverdue(item)
-            ? 'Intarziat'
+            ? 'Întârziat'
             : _isUpcoming(item)
-                ? 'Urmeaza'
+                ? 'În curând'
                 : 'Planificat';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -920,44 +1130,6 @@ class _Badge extends StatelessWidget {
           fontWeight: FontWeight.w900,
           color: color,
         ),
-      ),
-    );
-  }
-}
-
-class _Meta extends StatelessWidget {
-  const _Meta({
-    required this.icon,
-    required this.label,
-  });
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.dashboardPalette;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: palette.surface,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: palette.surfaceBorder),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: palette.textSecondary),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: palette.textSecondary,
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -1521,15 +1693,6 @@ bool _isUpcoming(VaccineEntry item) {
   return !item.isDone && days <= 30;
 }
 
-String _locationLabel(VaccineLocation location) {
-  return switch (location) {
-    VaccineLocation.familyDoctor => 'Medic familie',
-    VaccineLocation.privateClinic => 'Clinica privata',
-    VaccineLocation.hospital => 'Spital',
-    VaccineLocation.pediatricsOffice => 'Pediatrie',
-  };
-}
-
 String _dateLabel(DateTime date) {
   final month = switch (date.month) {
     1 => 'ian',
@@ -1546,4 +1709,46 @@ String _dateLabel(DateTime date) {
     _ => 'dec',
   };
   return '${date.day.toString().padLeft(2, '0')} $month ${date.year}';
+}
+
+String _longDateLabel(DateTime date) {
+  final month = switch (date.month) {
+    1 => 'ianuarie',
+    2 => 'februarie',
+    3 => 'martie',
+    4 => 'aprilie',
+    5 => 'mai',
+    6 => 'iunie',
+    7 => 'iulie',
+    8 => 'august',
+    9 => 'septembrie',
+    10 => 'octombrie',
+    11 => 'noiembrie',
+    _ => 'decembrie',
+  };
+  return '${date.day} $month ${date.year}';
+}
+
+String _ageStageLabel(int ageInMonths) {
+  if (ageInMonths <= 0) {
+    return 'La naștere';
+  }
+  if (ageInMonths == 1) {
+    return '1 lună';
+  }
+  return '$ageInMonths luni';
+}
+
+String _ageLabel(DateTime birthDate) {
+  final now = DateTime.now();
+  final months =
+      ((now.year - birthDate.year) * 12 + now.month - birthDate.month)
+          .clamp(0, 240)
+          .toInt();
+  if (months < 12) {
+    return months == 1 ? '1 lună' : '$months luni';
+  }
+
+  final years = months ~/ 12;
+  return years == 1 ? '1 an' : '$years ani';
 }

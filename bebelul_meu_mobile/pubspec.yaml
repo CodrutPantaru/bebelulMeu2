@@ -1,7 +1,7 @@
 name: bebelul_meu_mobile
 description: Mobile rewrite of Bebelul Meu built in Flutter.
 publish_to: none
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
@@ -17,6 +17,9 @@ dependencies:
   http: ^1.5.0
   shared_preferences: ^2.5.3
   url_launcher: ^6.3.2
+  flutter_local_notifications: ^21.0.0
+  timezone: ^0.11.0
+  flutter_timezone: ^5.0.2
 
 dev_dependencies:
   flutter_test:
@@ -25,3 +28,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/articles/
+    - assets/articles_manifest.json

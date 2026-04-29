@@ -4,6 +4,7 @@ import 'package:bebelul_meu_mobile/app/app_scope.dart';
 import 'package:bebelul_meu_mobile/core/theme/app_theme.dart';
 import 'package:bebelul_meu_mobile/features/children/domain/models/child.dart';
 import 'package:bebelul_meu_mobile/features/dashboard/domain/models/dashboard_activity.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_shell_widgets.dart';
 import 'package:flutter/material.dart';
 
 enum _FeedingFilter {
@@ -75,7 +76,7 @@ class _FeedingPageState extends State<FeedingPage> {
           bottom: false,
           child: Column(
             children: [
-              _PageHeader(
+              FeatureHeader(
                 title: widget.initialType == FeedingType.formula
                     ? 'Lapte praf'
                     : 'Hranire',
@@ -196,10 +197,13 @@ class _FeedingPageState extends State<FeedingPage> {
                   ),
                 ),
               ),
-              _BottomActionBar(
-                label: 'Adauga hranire',
-                onPressed:
-                    activeChild == null ? null : () => _openEditor(context),
+              PageActionFooter(
+                backLabel: 'Inapoi',
+                actionLabel: 'Adauga hranire',
+                actionIcon: Icons.add_rounded,
+                actionDisabled: activeChild == null,
+                onBack: () => Navigator.of(context).maybePop(),
+                onAction: () => _openEditor(context),
               ),
             ],
           ),
@@ -233,11 +237,19 @@ class _FeedingPageState extends State<FeedingPage> {
             required DateTime occurredAt,
             String? notes,
           }) async {
+            final formulaPortions =
+                type == FeedingType.formula ? (volumeMl / 30).ceil() : null;
             if (entry == null) {
               await controller.addFeeding(
                 childId: activeChild.id,
                 type: type,
                 volumeMl: volumeMl,
+                preparedVolumeMl:
+                    formulaPortions == null ? null : formulaPortions * 30,
+                preparedPortions: formulaPortions,
+                formulaLotId:
+                    controller.activeFormulaLotForChild(activeChild.id)?.id,
+                consumeFromStock: type == FeedingType.formula,
                 occurredAt: occurredAt,
                 notes: notes,
               );
@@ -246,6 +258,13 @@ class _FeedingPageState extends State<FeedingPage> {
                 id: entry.id,
                 type: type,
                 volumeMl: volumeMl,
+                preparedVolumeMl:
+                    formulaPortions == null ? null : formulaPortions * 30,
+                preparedPortions: formulaPortions,
+                formulaLotId: entry.formulaLotId ??
+                    controller.activeFormulaLotForChild(activeChild.id)?.id,
+                consumeFromStock:
+                    type == FeedingType.formula && entry.consumedFromStock,
                 occurredAt: occurredAt,
                 notes: notes,
               );
@@ -406,64 +425,6 @@ class _FeedingPageState extends State<FeedingPage> {
       _FeedingFilter.pumped => FeedingType.pumped,
       _FeedingFilter.formula => FeedingType.formula,
     };
-  }
-}
-
-class _PageHeader extends StatelessWidget {
-  const _PageHeader({
-    required this.title,
-    required this.subtitle,
-    required this.onBack,
-  });
-
-  final String title;
-  final String subtitle;
-  final VoidCallback onBack;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.dashboardPalette;
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: onBack,
-            style: IconButton.styleFrom(
-              backgroundColor: palette.surface,
-              side: BorderSide(color: palette.surfaceBorder),
-            ),
-            icon: Icon(Icons.arrow_back_rounded, color: palette.textPrimary),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    color: palette.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: palette.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 
@@ -1046,6 +1007,7 @@ class _EmptyHistoryState extends StatelessWidget {
   }
 }
 
+// ignore: unused_element
 class _BottomActionBar extends StatelessWidget {
   const _BottomActionBar({
     required this.label,

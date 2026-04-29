@@ -1,5 +1,6 @@
 import 'package:bebelul_meu_mobile/app/app_scope.dart';
 import 'package:bebelul_meu_mobile/core/theme/app_theme.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_shell_widgets.dart';
 import 'package:bebelul_meu_mobile/features/useful_numbers/domain/models/useful_number.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,76 +19,61 @@ class _UsefulNumbersPageState extends State<UsefulNumbersPage> {
   @override
   Widget build(BuildContext context) {
     final controller = AppScope.of(context);
-    final palette = context.dashboardPalette;
     final items = _filteredNumbers(controller.usefulNumbers);
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        title: const Text('Numere utile'),
-        backgroundColor: palette.surface,
-        foregroundColor: palette.textPrimary,
-        elevation: 0,
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _showEditor,
-        backgroundColor: palette.primary,
-        foregroundColor: Colors.white,
-        label: const Text('Adauga'),
-        icon: const Icon(Icons.add_rounded),
-      ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: palette.backgroundGradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+    return FeaturePageScaffold(
+      title: 'Numere utile',
+      subtitle: 'Contacte rapide pentru urgențe, medici și sprijin.',
+      contentPadding: const EdgeInsets.fromLTRB(20, 18, 20, 100),
+      showFooter: true,
+      footerActionLabel: 'Adauga',
+      footerActionIcon: Icons.add_rounded,
+      onFooterAction: () {
+        _showEditor();
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _HeroCard(
+            totalCount: controller.usefulNumbers.length,
+            emergencyCount: controller.usefulNumbers
+                .where(
+                  (item) => item.category == UsefulNumberCategory.emergency,
+                )
+                .length,
           ),
-        ),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 96),
-          children: [
-            _HeroCard(
-              totalCount: controller.usefulNumbers.length,
-              emergencyCount: controller.usefulNumbers
-                  .where(
-                    (item) => item.category == UsefulNumberCategory.emergency,
-                  )
-                  .length,
-            ),
-            const SizedBox(height: 18),
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                _CategoryChip(
-                  label: 'Toate',
-                  selected: _selectedCategory == null,
-                  onTap: () => setState(() => _selectedCategory = null),
-                ),
-                for (final category in UsefulNumberCategory.values)
-                  _CategoryChip(
-                    label: _categoryLabel(category),
-                    selected: _selectedCategory == category,
-                    onTap: () => setState(() => _selectedCategory = category),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 18),
-            for (final item in items) ...[
-              _NumberCard(
-                item: item,
-                onCall: () => _callNumber(item.number),
-                onCopy: () => _copyNumber(item.number),
-                onEdit: item.isCustom ? () => _showEditor(item: item) : null,
-                onDelete: item.isCustom
-                    ? () => controller.deleteUsefulNumber(item.id)
-                    : null,
+          const SizedBox(height: 18),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              _CategoryChip(
+                label: 'Toate',
+                selected: _selectedCategory == null,
+                onTap: () => setState(() => _selectedCategory = null),
               ),
-              const SizedBox(height: 12),
+              for (final category in UsefulNumberCategory.values)
+                _CategoryChip(
+                  label: _categoryLabel(category),
+                  selected: _selectedCategory == category,
+                  onTap: () => setState(() => _selectedCategory = category),
+                ),
             ],
+          ),
+          const SizedBox(height: 18),
+          for (final item in items) ...[
+            _NumberCard(
+              item: item,
+              onCall: () => _callNumber(item.number),
+              onCopy: () => _copyNumber(item.number),
+              onEdit: item.isCustom ? () => _showEditor(item: item) : null,
+              onDelete: item.isCustom
+                  ? () => controller.deleteUsefulNumber(item.id)
+                  : null,
+            ),
+            const SizedBox(height: 12),
           ],
-        ),
+        ],
       ),
     );
   }

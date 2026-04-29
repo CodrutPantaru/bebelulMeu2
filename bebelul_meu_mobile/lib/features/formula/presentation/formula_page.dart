@@ -1,6 +1,7 @@
 import 'package:bebelul_meu_mobile/app/app_controller.dart';
 import 'package:bebelul_meu_mobile/app/app_scope.dart';
 import 'package:bebelul_meu_mobile/core/theme/app_theme.dart';
+import 'package:bebelul_meu_mobile/features/dashboard/presentation/dashboard_shell_widgets.dart';
 import 'package:bebelul_meu_mobile/features/formula/domain/models/formula_lot.dart';
 import 'package:flutter/material.dart';
 
@@ -29,69 +30,27 @@ class FormulaPage extends StatelessWidget {
     final daysLeft =
         avgDailyUsage <= 0 ? null : (totalPortions / avgDailyUsage).ceil();
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        title: const Text('Lapte praf'),
-        backgroundColor: palette.surface,
-        foregroundColor: palette.textPrimary,
-        elevation: 0,
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showFormulaEditor(context),
-        backgroundColor: palette.primary,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('Adauga lot'),
-      ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: palette.backgroundGradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+    return FeaturePageScaffold(
+      title: 'Lapte praf',
+      subtitle: 'Stoc, consum și loturi asignate copilului activ.',
+      contentPadding: const EdgeInsets.fromLTRB(20, 18, 20, 100),
+      showFooter: true,
+      footerActionLabel: 'Adauga lot',
+      footerActionIcon: Icons.add_rounded,
+      onFooterAction: () => _showFormulaEditor(context),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _FormulaHeroCard(
+            childName: activeChild?.name ?? 'Niciun copil selectat',
+            totalPortions: totalPortions,
+            avgDailyUsage: avgDailyUsage,
+            daysLeft: daysLeft,
           ),
-        ),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 96),
-          children: [
-            _FormulaHeroCard(
-              childName: activeChild?.name ?? 'Niciun copil selectat',
-              totalPortions: totalPortions,
-              avgDailyUsage: avgDailyUsage,
-              daysLeft: daysLeft,
-            ),
-            const SizedBox(height: 18),
-            if (activeChild != null && childLots.isNotEmpty) ...[
-              Text(
-                'Asignate copilului activ',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w900,
-                  color: palette.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 12),
-              for (final item in childLots) ...[
-                _FormulaCard(
-                  item: item,
-                  isAssignedToActiveChild: true,
-                  avgDailyUsage:
-                      _effectiveDailyUsage(controller, item, activeChild.id),
-                  onRestock: () => _changeStock(context, item, increase: true),
-                  onConsume: () => _changeStock(context, item, increase: false),
-                  onAssign: () => controller.assignFormulaLotToChild(
-                    formulaLotId: item.id,
-                    childId: activeChild.id,
-                  ),
-                  onEdit: () => _showFormulaEditor(context, item: item),
-                  onDelete: () => controller.deleteFormulaLot(item.id),
-                ),
-                const SizedBox(height: 12),
-              ],
-            ],
+          const SizedBox(height: 18),
+          if (activeChild != null && childLots.isNotEmpty) ...[
             Text(
-              'Toate loturile',
+              'Asignate copilului activ',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w900,
@@ -99,28 +58,54 @@ class FormulaPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            for (final item in lots) ...[
+            for (final item in childLots) ...[
               _FormulaCard(
                 item: item,
-                isAssignedToActiveChild:
-                    activeChild != null && item.usedBy.contains(activeChild.id),
+                isAssignedToActiveChild: true,
                 avgDailyUsage:
-                    _effectiveDailyUsage(controller, item, activeChild?.id),
+                    _effectiveDailyUsage(controller, item, activeChild.id),
                 onRestock: () => _changeStock(context, item, increase: true),
                 onConsume: () => _changeStock(context, item, increase: false),
-                onAssign: activeChild == null
-                    ? null
-                    : () => controller.assignFormulaLotToChild(
-                          formulaLotId: item.id,
-                          childId: activeChild.id,
-                        ),
+                onAssign: () => controller.assignFormulaLotToChild(
+                  formulaLotId: item.id,
+                  childId: activeChild.id,
+                ),
                 onEdit: () => _showFormulaEditor(context, item: item),
                 onDelete: () => controller.deleteFormulaLot(item.id),
               ),
               const SizedBox(height: 12),
             ],
           ],
-        ),
+          Text(
+            'Toate loturile',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+              color: palette.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          for (final item in lots) ...[
+            _FormulaCard(
+              item: item,
+              isAssignedToActiveChild:
+                  activeChild != null && item.usedBy.contains(activeChild.id),
+              avgDailyUsage:
+                  _effectiveDailyUsage(controller, item, activeChild?.id),
+              onRestock: () => _changeStock(context, item, increase: true),
+              onConsume: () => _changeStock(context, item, increase: false),
+              onAssign: activeChild == null
+                  ? null
+                  : () => controller.assignFormulaLotToChild(
+                        formulaLotId: item.id,
+                        childId: activeChild.id,
+                      ),
+              onEdit: () => _showFormulaEditor(context, item: item),
+              onDelete: () => controller.deleteFormulaLot(item.id),
+            ),
+            const SizedBox(height: 12),
+          ],
+        ],
       ),
     );
   }

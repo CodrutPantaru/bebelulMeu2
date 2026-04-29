@@ -1,0 +1,4 @@
+storeFile=../release-keystore.jks
+storePassword=change-me
+keyAlias=bebelul-meu
+keyPassword=change-me
