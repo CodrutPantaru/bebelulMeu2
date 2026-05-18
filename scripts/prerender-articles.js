@@ -812,11 +812,25 @@ function buildDocument({
       color-scheme: light;
       --bg: #f8fafc;
       --paper: #ffffff;
+      --paper-soft: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
       --line: #dbe4f0;
       --brand: #2563eb;
       --brand-soft: #dbeafe;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0b1220;
+        --paper: #111827;
+        --paper-soft: rgba(15, 23, 42, 0.78);
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --line: rgba(148, 163, 184, 0.22);
+        --brand: #93c5fd;
+        --brand-soft: rgba(59, 130, 246, 0.18);
+      }
     }
     * { box-sizing: border-box; }
     body {
@@ -842,7 +856,19 @@ function buildDocument({
       padding: 24px;
     }
     .hero {
-      background: linear-gradient(135deg, #ffffff, #eff6ff);
+      background: linear-gradient(135deg, var(--paper), var(--brand-soft));
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: radial-gradient(circle at top, rgba(59, 130, 246, 0.14) 0, var(--bg) 38%);
+      }
+      .hero, .card, .article, .cta, .quick-box, .trust-card, .topic-card {
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.3);
+      }
+      .hero,
+      .quick-box {
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(17, 24, 39, 0.98));
+      }
     }
     .hero h1 {
       margin: 0 0 12px;
@@ -907,7 +933,7 @@ function buildDocument({
     }
     .quick-box {
       margin-top: 24px;
-      background: linear-gradient(135deg, #eff6ff, #ffffff);
+      background: linear-gradient(135deg, var(--brand-soft), var(--paper));
     }
     .review-box {
       margin-top: 20px;
@@ -955,7 +981,7 @@ function buildDocument({
       vertical-align: top;
     }
     .content th {
-      background: #f8fafc;
+      background: var(--paper-soft);
       color: var(--text);
       text-align: left;
     }
@@ -963,7 +989,7 @@ function buildDocument({
       margin: 24px 0;
       padding: 16px 20px;
       border-left: 4px solid var(--brand);
-      background: #f8fafc;
+      background: var(--paper-soft);
       border-radius: 0 16px 16px 0;
     }
     .button {
@@ -986,8 +1012,8 @@ function buildDocument({
       display: inline-block;
       padding: 10px 12px;
       border-radius: 999px;
-      background: #e0f2fe;
-      color: #075985;
+      background: var(--brand-soft);
+      color: var(--brand);
       font-size: 0.9rem;
       font-weight: 700;
       text-align: center;

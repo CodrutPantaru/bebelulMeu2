@@ -42,3 +42,83 @@
   font-weight: 700;
   text-decoration: none;
 }
+
+:host-context(.dark) .resources-page {
+  background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.16), transparent 30rem),
+    linear-gradient(180deg, #0f172a 0%, #0b1220 52%, #08111f 100%);
+}
+
+:host-context(.dark) .resource-search {
+  background: #111827;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #f8fafc;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+:host-context(.dark) .resource-search::placeholder {
+  color: #94a3b8;
+}
+
+:host-context(.dark) .resource-panel,
+:host-context(.dark) .resource-empty-state,
+:host-context(.dark) .topic-hub-card,
+:host-context(.dark) .trust-card,
+:host-context(.dark) .resource-article-card {
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.98), rgba(15, 23, 42, 0.98));
+  border-color: rgba(148, 163, 184, 0.2);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+:host-context(.dark) .topic-hub-card:hover,
+:host-context(.dark) .trust-card:hover,
+:host-context(.dark) .resource-article-card:hover {
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.36);
+}
+
+:host-context(.dark) .text-slate-900 {
+  color: #f8fafc;
+}
+
+:host-context(.dark) .text-slate-700,
+:host-context(.dark) .text-slate-600 {
+  color: #cbd5e1;
+}
+
+:host-context(.dark) .text-slate-500 {
+  color: #94a3b8;
+}
+
+:host-context(.dark) .text-slate-400 {
+  color: #64748b;
+}
+
+:host-context(.dark) .bg-sky-100 {
+  background: rgba(14, 165, 233, 0.16);
+}
+
+:host-context(.dark) .text-sky-700 {
+  color: #7dd3fc;
+}
+
+:host-context(.dark) .bg-indigo-100 {
+  background: rgba(99, 102, 241, 0.18);
+}
+
+:host-context(.dark) .text-indigo-700,
+:host-context(.dark) .text-indigo-600 {
+  color: #a5b4fc;
+}
+
+:host-context(.dark) .resource-tag,
+:host-context(.dark) .bg-slate-100 {
+  background: rgba(51, 65, 85, 0.8);
+  color: #cbd5e1;
+}
+
+:host-context(.dark) .resource-article-card .absolute.inset-0 {
+  background: radial-gradient(circle at top right, rgba(129, 140, 248, 0.16), transparent 65%);
+}
+
+:host-context(.dark) .trust-link {
+  color: #93c5fd;
+}
