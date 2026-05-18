@@ -5,17 +5,8 @@
   "excerpt": "Ce inseamna percentilele OMS, de ce trendul este mai important decat cifra izolata si cand trebuie investigat.",
   "category": "Dezvoltare & Crestere",
   "readTime": "9 min",
-  "tags": [
-    "percentile",
-    "greutate",
-    "crestere",
-    "OMS",
-    "monitorizare"
-  ],
-  "relatedArticles": [
-    1,
-    11
-  ],
+  "tags": ["percentile", "greutate", "crestere", "OMS", "monitorizare"],
+  "relatedArticles": [1, 11],
   "content": [
     {
       "type": "heading",
@@ -49,27 +40,15 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Interpretare",
-          "Pas urmator"
-        ],
+        "headers": ["Situatie", "Interpretare", "Pas urmator"],
         "rows": [
-          [
-            "P50 stabil",
-            "Evolutie armonioasa",
-            "Monitorizare de rutina"
-          ],
+          ["P50 stabil", "Evolutie armonioasa", "Monitorizare de rutina"],
           [
             "Scadere de la P50 la P10",
             "Posibila incetinire de crestere",
             "Reevaluare alimentatie + consult"
           ],
-          [
-            "Crestere brusca >2 canale",
-            "Necesita context clinic",
-            "Evaluare medicala"
-          ]
+          ["Crestere brusca >2 canale", "Necesita context clinic", "Evaluare medicala"]
         ]
       }
     },

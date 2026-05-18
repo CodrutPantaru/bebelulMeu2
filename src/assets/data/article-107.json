@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/convulsii-febrile-la-copii-mici-ce-vezi-ce-faci-si-ce-nu.jpg",
-  "tags": [
-    "convulsii febrile",
-    "criza febrila",
-    "copil mic",
-    "urgenta",
-    "febra"
-  ],
-  "relatedArticles": [
-    11,
-    40,
-    111
-  ],
+  "tags": ["convulsii febrile", "criza febrila", "copil mic", "urgenta", "febra"],
+  "relatedArticles": [11, 40, 111],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Episod scurt in context febril cu revenire buna",

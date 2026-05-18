@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/bebelusul-si-zgomotul-alb-cand-ajuta-cum-il-folosesti.jpg",
-  "tags": [
-    "zgomot alb bebelus",
-    "somn bebelus",
-    "linistire sugar",
-    "rutina somn",
-    "sunete albe"
-  ],
-  "relatedArticles": [
-    24,
-    25,
-    37
-  ],
+  "tags": ["zgomot alb bebelus", "somn bebelus", "linistire sugar", "rutina somn", "sunete albe"],
+  "relatedArticles": [24, 25, 37],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Zgomotul alb linisteste copilul la adormire fara alte schimbari negative",

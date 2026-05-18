@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/limba-alba-la-bebelus-cand-este-doar-lapte-si-cand-te-gandesti-la-altceva.jpg",
-  "tags": [
-    "limba alba bebelus",
-    "reziduuri lapte",
-    "candidoza",
-    "gura bebelus",
-    "hranire"
-  ],
-  "relatedArticles": [
-    74,
-    43,
-    60
-  ],
+  "tags": ["limba alba bebelus", "reziduuri lapte", "candidoza", "gura bebelus", "hranire"],
+  "relatedArticles": [74, 43, 60],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Alb doar pe limba, copilul mananca bine",

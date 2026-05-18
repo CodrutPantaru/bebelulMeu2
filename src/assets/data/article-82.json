@@ -15,11 +15,7 @@
     "nou-nascut",
     "eczema"
   ],
-  "relatedArticles": [
-    17,
-    54,
-    81
-  ],
+  "relatedArticles": [17, 54, 81],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Descuamare fina, fara roseata mare",
@@ -63,11 +55,7 @@
             "Nu mai este doar uscaciune banala",
             "Discuta cu medicul"
           ],
-          [
-            "Secretii, febra sau stare generala proasta",
-            "Semn de alarma",
-            "Evaluare medicala"
-          ]
+          ["Secretii, febra sau stare generala proasta", "Semn de alarma", "Evaluare medicala"]
         ]
       }
     },

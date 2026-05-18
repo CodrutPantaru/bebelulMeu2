@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/programul-meselor-la-8-12-luni-cum-impaci-laptele-si-gustarile.jpg",
-  "tags": [
-    "mese 8 12 luni",
-    "program bebe",
-    "diversificare avansata",
-    "gustari",
-    "lapte"
-  ],
-  "relatedArticles": [
-    3,
-    14,
-    33
-  ],
+  "tags": ["mese 8 12 luni", "program bebe", "diversificare avansata", "gustari", "lapte"],
+  "relatedArticles": [3, 14, 33],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Are 3 momente clare de masa si inca primeste lapte adecvat",

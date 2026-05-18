@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/sange-in-scaun-la-bebelus-cand-poate-fi-fisura-si-cand-nu-mai-este-de-asteptat.jpg",
-  "tags": [
-    "sange in scaun bebelus",
-    "scaun cu sange",
-    "fisura anala",
-    "mucus",
-    "pediatru"
-  ],
-  "relatedArticles": [
-    45,
-    52,
-    53
-  ],
+  "tags": ["sange in scaun bebelus", "scaun cu sange", "fisura anala", "mucus", "pediatru"],
+  "relatedArticles": [45, 52, 53],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Urma mica rosie pe scaun tare",

@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/probiotice-la-bebelusi-cand-are-sens-sa-intrebi-medicul-si-cand-nu.jpg",
-  "tags": [
-    "probiotice bebelusi",
-    "colici",
-    "diaree",
-    "gaze",
-    "suplimente"
-  ],
-  "relatedArticles": [
-    5,
-    47,
-    51
-  ],
+  "tags": ["probiotice bebelusi", "colici", "diaree", "gaze", "suplimente"],
+  "relatedArticles": [5, 47, 51],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Parintele vrea ceva pentru gaze usoare sau colici",

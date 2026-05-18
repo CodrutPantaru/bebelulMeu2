@@ -15,11 +15,7 @@
     "camera copil",
     "confort termic"
   ],
-  "relatedArticles": [
-    4,
-    24,
-    35
-  ],
+  "relatedArticles": [4, 24, 35],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Maini usor reci, dar ceafa si pieptul sunt confortabile",

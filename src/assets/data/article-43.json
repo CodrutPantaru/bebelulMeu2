@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/bebelusul-refuza-biberonul-cauze-frecvente-si-pasi-mici.jpg",
-  "tags": [
-    "refuz biberon",
-    "bebelus hranire",
-    "tetina",
-    "lapte formula",
-    "supt"
-  ],
-  "relatedArticles": [
-    6,
-    29,
-    30
-  ],
+  "tags": ["refuz biberon", "bebelus hranire", "tetina", "lapte formula", "supt"],
+  "relatedArticles": [6, 29, 30],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Refuza uneori biberonul, dar alte mese merg rezonabil",

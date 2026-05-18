@@ -15,11 +15,7 @@
     "nou-nascut",
     "ingrijire"
   ],
-  "relatedArticles": [
-    28,
-    39,
-    75
-  ],
+  "relatedArticles": [28, 39, 75],
   "content": [
     {
       "type": "heading",
@@ -42,17 +38,9 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
-          [
-            "Secretie alba mica in primele zile",
-            "Poate fi varianta normala",
-            "Observatie simpla"
-          ],
+          ["Secretie alba mica in primele zile", "Poate fi varianta normala", "Observatie simpla"],
           [
             "Mica sangerare initiala, fara alte simptome",
             "Poate fi influenta hormonala tranzitorie",
@@ -63,11 +51,7 @@
             "Merita evaluare medicala",
             "Discuta cu medicul"
           ],
-          [
-            "Stare generala proasta sau inflamatia pare severa",
-            "Semn de alarma",
-            "Evaluare rapida"
-          ]
+          ["Stare generala proasta sau inflamatia pare severa", "Semn de alarma", "Evaluare rapida"]
         ]
       }
     },

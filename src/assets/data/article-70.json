@@ -15,11 +15,7 @@
     "reactie alergica",
     "semne de alarma"
   ],
-  "relatedArticles": [
-    34,
-    53,
-    69
-  ],
+  "relatedArticles": [34, 53, 69],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Urticarie usoara, copilul altfel bine",

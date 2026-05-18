@@ -5,17 +5,8 @@
   "excerpt": "Cum adaptezi rutina in zilele calde, ce semne arata deficit de lichide si ce faci in primele ore.",
   "category": "Sanatate & Confort",
   "readTime": "7 min",
-  "tags": [
-    "hidratare",
-    "vara",
-    "deshidratare",
-    "canicula",
-    "sugar"
-  ],
-  "relatedArticles": [
-    11,
-    18
-  ],
+  "tags": ["hidratare", "vara", "deshidratare", "canicula", "sugar"],
+  "relatedArticles": [11, 18],
   "content": [
     {
       "type": "heading",
@@ -59,27 +50,11 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Semn observat",
-          "Nivel risc",
-          "Actiune"
-        ],
+        "headers": ["Semn observat", "Nivel risc", "Actiune"],
         "rows": [
-          [
-            "Sete si urina mai concentrata",
-            "Scazut-moderat",
-            "Creste aportul de lichide"
-          ],
-          [
-            "Scutece ude mult mai putine",
-            "Moderat",
-            "Contact pediatru in aceeasi zi"
-          ],
-          [
-            "Letargie, piele rece, confuzie",
-            "Ridicat",
-            "Urgenta medicala"
-          ]
+          ["Sete si urina mai concentrata", "Scazut-moderat", "Creste aportul de lichide"],
+          ["Scutece ude mult mai putine", "Moderat", "Contact pediatru in aceeasi zi"],
+          ["Letargie, piele rece, confuzie", "Ridicat", "Urgenta medicala"]
         ]
       }
     },

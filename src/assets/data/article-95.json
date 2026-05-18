@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/bebelusul-se-intoarce-pe-burta-in-somn-ce-ramane-important-pentru-somnul-sigur.jpg",
-  "tags": [
-    "somn pe burta",
-    "rostogolire bebelus",
-    "somn sigur",
-    "sids",
-    "patut"
-  ],
-  "relatedArticles": [
-    4,
-    24,
-    20
-  ],
+  "tags": ["somn pe burta", "rostogolire bebelus", "somn sigur", "sids", "patut"],
+  "relatedArticles": [4, 24, 20],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Este pus pe spate si se intoarce singur",

@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/respiratie-zgomotoasa-la-bebelus-cand-este-din-secretii-si-cand-te-gandesti-la-altceva.jpg",
-  "tags": [
-    "respiratie zgomotoasa bebelus",
-    "horcaie",
-    "secretii",
-    "stridor",
-    "respiratie"
-  ],
-  "relatedArticles": [
-    22,
-    62,
-    63
-  ],
+  "tags": ["respiratie zgomotoasa bebelus", "horcaie", "secretii", "stridor", "respiratie"],
+  "relatedArticles": [22, 62, 63],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Zgomot nazal sau din secretii, fara efort si cu mese bune",
@@ -63,11 +49,7 @@
             "Devine relevant clinic",
             "Discuta cu pediatrul"
           ],
-          [
-            "Invinetire, retractii, letargie",
-            "Semn de alarma",
-            "Urgenta medicala"
-          ]
+          ["Invinetire, retractii, letargie", "Semn de alarma", "Urgenta medicala"]
         ]
       }
     },

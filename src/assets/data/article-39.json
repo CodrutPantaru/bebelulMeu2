@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/primele-vizite-si-primul-consult-dupa-nastere-intrebari-pregatite.jpg",
-  "tags": [
-    "primul consult bebe",
-    "pediatru",
-    "nou-nascut acasa",
-    "intrebari parinti",
-    "ingrijire"
-  ],
-  "relatedArticles": [
-    1,
-    38,
-    40
-  ],
+  "tags": ["primul consult bebe", "pediatru", "nou-nascut acasa", "intrebari parinti", "ingrijire"],
+  "relatedArticles": [1, 38, 40],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Parintele are cateva date clare despre mese, scutece si somn",

@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/regresia-de-somn-la-4-luni-ce-se-schimba-cum-treci-mai-usor.jpg",
-  "tags": [
-    "regresia de somn 4 luni",
-    "treziri dese",
-    "somn sugar",
-    "rutina",
-    "ferestre de veghe"
-  ],
-  "relatedArticles": [
-    4,
-    24,
-    26
-  ],
+  "tags": ["regresia de somn 4 luni", "treziri dese", "somn sugar", "rutina", "ferestre de veghe"],
+  "relatedArticles": [4, 24, 26],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Treziri mai dese, dar copilul este vioi ziua si continua sa manance bine",

@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/scaun-alb-sau-foarte-deschis-la-bebelus-de-ce-nu-este-un-detaliu-de-ignorat.jpg",
-  "tags": [
-    "scaun alb bebelus",
-    "scaun decolorat",
-    "digestie",
-    "bila",
-    "semne de alarma"
-  ],
-  "relatedArticles": [
-    23,
-    66,
-    102
-  ],
+  "tags": ["scaun alb bebelus", "scaun decolorat", "digestie", "bila", "semne de alarma"],
+  "relatedArticles": [23, 66, 102],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Scaun crem deschis ocazional, greu de descris",
@@ -63,11 +49,7 @@
             "Context mai ingrijorator",
             "Evaluare rapida"
           ],
-          [
-            "Copilul arata rau si are scaune clar decolorate",
-            "Semn de alarma",
-            "Urgenta medicala"
-          ]
+          ["Copilul arata rau si are scaune clar decolorate", "Semn de alarma", "Urgenta medicala"]
         ]
       }
     },

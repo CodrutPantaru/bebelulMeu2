@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/apa-la-bebelusi-cand-se-introduce-cum-eviti-excesul-inutil.jpg",
-  "tags": [
-    "apa bebelusi",
-    "hidratare sugar",
-    "diversificare",
-    "lapte si apa",
-    "alimentatie"
-  ],
-  "relatedArticles": [
-    3,
-    14,
-    16
-  ],
+  "tags": ["apa bebelusi", "hidratare sugar", "diversificare", "lapte si apa", "alimentatie"],
+  "relatedArticles": [3, 14, 16],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Sub 6 luni, copilul e hranit cu lapte si uda scutece normal",

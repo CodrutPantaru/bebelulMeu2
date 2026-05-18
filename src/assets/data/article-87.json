@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/fren-lingual-la-bebelus-cand-suspiciunea-are-sens-si-cand-nu-explica-totul.jpg",
-  "tags": [
-    "fren lingual",
-    "ankyloglossia",
-    "alaptare dificila",
-    "supt",
-    "nou-nascut"
-  ],
-  "relatedArticles": [
-    6,
-    86,
-    88
-  ],
+  "tags": ["fren lingual", "ankyloglossia", "alaptare dificila", "supt", "nou-nascut"],
+  "relatedArticles": [6, 86, 88],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Aspect anatomic de fren, dar mesele merg bine",

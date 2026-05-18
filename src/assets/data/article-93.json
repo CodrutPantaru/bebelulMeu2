@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/primul-dintisor-la-bebelus-cand-incepi-igiena-orala-si-ce-conteaza-de-fapt.jpg",
-  "tags": [
-    "primul dintisor",
-    "igiena orala bebelus",
-    "periaj",
-    "dinti sugar",
-    "sanatate orala"
-  ],
-  "relatedArticles": [
-    13,
-    37,
-    94
-  ],
+  "tags": ["primul dintisor", "igiena orala bebelus", "periaj", "dinti sugar", "sanatate orala"],
+  "relatedArticles": [13, 37, 94],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Apare primul dintisor si copilul tolereaza periajul scurt",

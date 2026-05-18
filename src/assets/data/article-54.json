@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/dermatita-seboreica-la-bebelusi-crustele-de-lapte-si-ingrijirea-blajina.jpg",
-  "tags": [
-    "cruste de lapte",
-    "dermatita seboreica",
-    "scalp bebelus",
-    "ingrijire piele",
-    "bebelus"
-  ],
-  "relatedArticles": [
-    9,
-    17,
-    27
-  ],
+  "tags": ["cruste de lapte", "dermatita seboreica", "scalp bebelus", "ingrijire piele", "bebelus"],
+  "relatedArticles": [9, 17, 27],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Scuame galbene pe scalp fara roseata intensa",

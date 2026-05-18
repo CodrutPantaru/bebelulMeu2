@@ -15,11 +15,7 @@
     "ritual seara",
     "ingrijire sugar"
   ],
-  "relatedArticles": [
-    20,
-    24,
-    27
-  ],
+  "relatedArticles": [20, 24, 27],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "2-3 bai pe saptamana plus igiena zilnica a zonelor importante",

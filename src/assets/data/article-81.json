@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/acneea-neonatala-cand-bubitele-de-pe-fata-sunt-o-etapa-si-nu-o-boala.jpg",
-  "tags": [
-    "acnee neonatala",
-    "bubite fata nou-nascut",
-    "piele bebelus",
-    "rash fata",
-    "nou-nascut"
-  ],
-  "relatedArticles": [
-    54,
-    69,
-    82
-  ],
+  "tags": ["acnee neonatala", "bubite fata nou-nascut", "piele bebelus", "rash fata", "nou-nascut"],
+  "relatedArticles": [54, 69, 82],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Bubite mici pe fata, copilul altfel bine",

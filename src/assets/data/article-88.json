@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/bebelusul-nu-ia-bine-in-greutate-la-san-ce-urmaresti-inainte-sa-tragi-concluzii.jpg",
-  "tags": [
-    "nu ia in greutate",
-    "alaptare",
-    "transfer lapte",
-    "pediatru",
-    "sugar"
-  ],
-  "relatedArticles": [
-    15,
-    87,
-    86
-  ],
+  "tags": ["nu ia in greutate", "alaptare", "transfer lapte", "pediatru", "sugar"],
+  "relatedArticles": [15, 87, 86],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Greutatea urca mai lent, dar copilul are mese eficiente si multe scutece ude",
@@ -58,16 +44,8 @@
             "Transferul poate fi problema",
             "Evaluare de alaptare si pediatrie"
           ],
-          [
-            "Scutece ude putine si crestere slaba",
-            "Aport insuficient probabil",
-            "Consult rapid"
-          ],
-          [
-            "Letargie, deshidratare, refuz alimentar",
-            "Semne de alarma",
-            "Evaluare medicala rapida"
-          ]
+          ["Scutece ude putine si crestere slaba", "Aport insuficient probabil", "Consult rapid"],
+          ["Letargie, deshidratare, refuz alimentar", "Semne de alarma", "Evaluare medicala rapida"]
         ]
       }
     },

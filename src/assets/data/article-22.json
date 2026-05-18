@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/nas-infundat-bebelus-solutii-simple-zile-nopti-mai-usoare.jpg",
-  "tags": [
-    "nas infundat bebelus",
-    "ser fiziologic",
-    "raceala sugar",
-    "respiratie",
-    "somn bebelus"
-  ],
-  "relatedArticles": [
-    4,
-    11,
-    18
-  ],
+  "tags": ["nas infundat bebelus", "ser fiziologic", "raceala sugar", "respiratie", "somn bebelus"],
+  "relatedArticles": [4, 11, 18],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Nas infundat, dar copilul mananca rezonabil si respira fara efort",

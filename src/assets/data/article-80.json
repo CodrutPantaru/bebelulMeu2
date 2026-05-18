@@ -15,11 +15,7 @@
     "conjunctivita",
     "nou-nascut"
   ],
-  "relatedArticles": [
-    55,
-    22,
-    39
-  ],
+  "relatedArticles": [55, 22, 39],
   "content": [
     {
       "type": "heading",
@@ -42,32 +38,20 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Ochi apos, putin lipit, fara roseata mare",
             "Poate fi canal lacrimal blocat",
             "Curata bland si monitorizeaza"
           ],
-          [
-            "Problema reapare des pe acelasi ochi",
-            "Pattern compatibil",
-            "Mentioneaza la consult"
-          ],
+          ["Problema reapare des pe acelasi ochi", "Pattern compatibil", "Mentioneaza la consult"],
           [
             "Roseata importanta, umflare sau puroi mult",
             "Poate fi altceva decat blocaj simplu",
             "Discuta cu medicul"
           ],
-          [
-            "Nou-nascut cu ochi foarte rosu si stare proasta",
-            "Semn de alarma",
-            "Evaluare rapida"
-          ]
+          ["Nou-nascut cu ochi foarte rosu si stare proasta", "Semn de alarma", "Evaluare rapida"]
         ]
       }
     },

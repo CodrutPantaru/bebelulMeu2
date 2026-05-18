@@ -15,11 +15,7 @@
     "circulatie",
     "confort termic"
   ],
-  "relatedArticles": [
-    35,
-    37,
-    41
-  ],
+  "relatedArticles": [35, 37, 41],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Maini reci, dar pieptul si ceafa sunt confortabile",

@@ -15,11 +15,7 @@
     "alimentatie",
     "semne de alarma"
   ],
-  "relatedArticles": [
-    8,
-    12,
-    14
-  ],
+  "relatedArticles": [8, 12, 14],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Scaun verde ocazional, copilul mananca si are scutece ude normale",

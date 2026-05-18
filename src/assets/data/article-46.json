@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/tusea-la-bebelus-ce-poti-monitoriza-acasa-si-semnele-de-alarma.jpg",
-  "tags": [
-    "tuse bebelus",
-    "raceala sugar",
-    "respiratie",
-    "semne de alarma",
-    "pediatru"
-  ],
-  "relatedArticles": [
-    11,
-    22,
-    18
-  ],
+  "tags": ["tuse bebelus", "raceala sugar", "respiratie", "semne de alarma", "pediatru"],
+  "relatedArticles": [11, 22, 18],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Tuse usoara cu nas infundat, copilul respira bine si mananca rezonabil",

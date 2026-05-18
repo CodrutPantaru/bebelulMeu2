@@ -15,11 +15,7 @@
     "igiena ochi",
     "pediatru"
   ],
-  "relatedArticles": [
-    22,
-    46,
-    56
-  ],
+  "relatedArticles": [22, 46, 56],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Ochi usor lipit, fara roseata importanta",

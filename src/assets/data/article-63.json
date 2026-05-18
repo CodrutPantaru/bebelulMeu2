@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/respiratie-rapida-la-bebelus-ce-numeri-si-cand-conteaza.jpg",
-  "tags": [
-    "respiratie rapida bebelus",
-    "tahipnee sugar",
-    "semne respiratorii",
-    "urgenta",
-    "tuse"
-  ],
-  "relatedArticles": [
-    46,
-    57,
-    61
-  ],
+  "tags": ["respiratie rapida bebelus", "tahipnee sugar", "semne respiratorii", "urgenta", "tuse"],
+  "relatedArticles": [46, 57, 61],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Respira mai repede dupa plans si apoi revine",

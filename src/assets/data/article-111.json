@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/febra-fara-alte-simptome-la-sugar-de-ce-varsta-conteaza-enorm.jpg",
-  "tags": [
-    "febra fara simptome",
-    "sugar",
-    "varsta febra",
-    "urgenta",
-    "pediatru"
-  ],
-  "relatedArticles": [
-    11,
-    64,
-    102
-  ],
+  "tags": ["febra fara simptome", "sugar", "varsta febra", "urgenta", "pediatru"],
+  "relatedArticles": [11, 64, 102],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Febra la un copil mai mare, altfel destul de bine",
@@ -58,11 +44,7 @@
             "Pragul de evaluare este mai jos",
             "Discuta cu medicul in aceeasi zi sau imediat"
           ],
-          [
-            "Febra cu mese slabe si copil mai moale",
-            "Context mai ingrijorator",
-            "Evaluare rapida"
-          ],
+          ["Febra cu mese slabe si copil mai moale", "Context mai ingrijorator", "Evaluare rapida"],
           [
             "Febra cu letargie, respiratie grea sau deshidratare",
             "Semn de alarma",

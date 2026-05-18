@@ -130,10 +130,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "**Cale:** Intramusculară",
-        "**Notă:** Continuarea schemei de protecție"
-      ]
+      "items": ["**Cale:** Intramusculară", "**Notă:** Continuarea schemei de protecție"]
     },
     {
       "type": "heading",
@@ -300,9 +297,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "**Notă:** Doza pentru adolescenți și adulți (concentrație diferită)"
-      ]
+      "items": ["**Notă:** Doza pentru adolescenți și adulți (concentrație diferită)"]
     },
     {
       "type": "divider"
@@ -631,8 +626,5 @@
     "actualizat 2026"
   ],
   "premiumFeature": null,
-  "relatedArticles": [
-    1,
-    5
-  ]
+  "relatedArticles": [1, 5]
 }

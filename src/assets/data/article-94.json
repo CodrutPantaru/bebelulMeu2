@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/febra-la-dentitie-mit-sau-realitate-si-ce-semne-nu-pui-pe-seama-dintilor.jpg",
-  "tags": [
-    "febra dentitie",
-    "dintii bebelusului",
-    "temperatura",
-    "mituri",
-    "semne de alarma"
-  ],
-  "relatedArticles": [
-    11,
-    13,
-    93
-  ],
+  "tags": ["febra dentitie", "dintii bebelusului", "temperatura", "mituri", "semne de alarma"],
+  "relatedArticles": [11, 13, 93],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Gingii sensibile, salivatie, agitatie",

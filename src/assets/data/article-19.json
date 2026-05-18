@@ -5,17 +5,8 @@
   "excerpt": "Ce reactii post-vaccinare sunt asteptate, cum monitorizezi in primele 48 ore si ce semne necesita evaluare urgenta.",
   "category": "Imunizare & Vaccinuri",
   "readTime": "8 min",
-  "tags": [
-    "vaccin",
-    "reactii adverse",
-    "febra postvaccinala",
-    "pediatru",
-    "imunizare"
-  ],
-  "relatedArticles": [
-    2,
-    11
-  ],
+  "tags": ["vaccin", "reactii adverse", "febra postvaccinala", "pediatru", "imunizare"],
+  "relatedArticles": [2, 11],
   "content": [
     {
       "type": "heading",
@@ -55,27 +46,11 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Semn",
-          "Interpretare posibila",
-          "Actiune"
-        ],
+        "headers": ["Semn", "Interpretare posibila", "Actiune"],
         "rows": [
-          [
-            "Plans inconsolabil prelungit",
-            "Reactie importanta la durere",
-            "Contact medic"
-          ],
-          [
-            "Febra inalta persistenta",
-            "Necesita evaluare",
-            "Consult in aceeasi zi"
-          ],
-          [
-            "Dificultate respiratorie, edem facial",
-            "Reactie alergica severa",
-            "Urgenta 112"
-          ]
+          ["Plans inconsolabil prelungit", "Reactie importanta la durere", "Contact medic"],
+          ["Febra inalta persistenta", "Necesita evaluare", "Consult in aceeasi zi"],
+          ["Dificultate respiratorie, edem facial", "Reactie alergica severa", "Urgenta 112"]
         ]
       }
     },

@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/transpiratia-la-bebelusi-in-timpul-somnului-cand-este-obisnuita.jpg",
-  "tags": [
-    "transpiratie bebelus",
-    "somn sugar",
-    "camera bebelus",
-    "supraincalzire",
-    "confort"
-  ],
-  "relatedArticles": [
-    4,
-    37,
-    35
-  ],
+  "tags": ["transpiratie bebelus", "somn sugar", "camera bebelus", "supraincalzire", "confort"],
+  "relatedArticles": [4, 37, 35],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Ceafa usor umeda dupa somn intr-o camera calda",

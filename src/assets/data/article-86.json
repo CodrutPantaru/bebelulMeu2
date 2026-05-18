@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/greva-suptului-la-san-cand-bebelusul-refuza-brusc-alaptarea.jpg",
-  "tags": [
-    "greva suptului",
-    "refuz san",
-    "alaptare",
-    "bebelus nu mai suge",
-    "hranire"
-  ],
-  "relatedArticles": [
-    6,
-    30,
-    100
-  ],
+  "tags": ["greva suptului", "refuz san", "alaptare", "bebelus nu mai suge", "hranire"],
+  "relatedArticles": [6, 30, 100],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Refuz temporar in anumite momente ale zilei",

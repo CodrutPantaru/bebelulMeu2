@@ -5,17 +5,8 @@
   "excerpt": "Masuri concrete de childproofing pentru fiecare etapa, de la nou-nascut la primii pasi, cu prioritati clare.",
   "category": "Sanatate & Confort",
   "readTime": "10 min",
-  "tags": [
-    "siguranta",
-    "childproofing",
-    "accidente domestice",
-    "primii pasi",
-    "preventie"
-  ],
-  "relatedArticles": [
-    4,
-    15
-  ],
+  "tags": ["siguranta", "childproofing", "accidente domestice", "primii pasi", "preventie"],
+  "relatedArticles": [4, 15],
   "content": [
     {
       "type": "heading",
@@ -64,27 +55,11 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Zona",
-          "Risc principal",
-          "Masura imediata"
-        ],
+        "headers": ["Zona", "Risc principal", "Masura imediata"],
         "rows": [
-          [
-            "Bucatarie",
-            "Arsuri, ingestii accidentale",
-            "Fara acces nesupravegheat"
-          ],
-          [
-            "Baie",
-            "Inec, intoxicatii",
-            "Nu lasa copilul singur nici cateva secunde"
-          ],
-          [
-            "Dormitor/living",
-            "Cadere, strangulare",
-            "Elimina cabluri si obiecte instabile"
-          ]
+          ["Bucatarie", "Arsuri, ingestii accidentale", "Fara acces nesupravegheat"],
+          ["Baie", "Inec, intoxicatii", "Nu lasa copilul singur nici cateva secunde"],
+          ["Dormitor/living", "Cadere, strangulare", "Elimina cabluri si obiecte instabile"]
         ]
       }
     },

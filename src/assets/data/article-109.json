@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/regurgitatie-pe-nas-la-bebelus-de-ce-se-intampla-si-cand-nu-mai-pare-doar-neplacuta.jpg",
-  "tags": [
-    "regurgitatie pe nas",
-    "lapte pe nas",
-    "reflux",
-    "bebelus",
-    "hranire"
-  ],
-  "relatedArticles": [
-    21,
-    58,
-    77
-  ],
+  "tags": ["regurgitatie pe nas", "lapte pe nas", "reflux", "bebelus", "hranire"],
+  "relatedArticles": [21, 58, 77],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Episod izolat, copilul isi revine si continua bine",

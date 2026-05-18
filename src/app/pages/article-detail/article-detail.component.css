@@ -522,6 +522,7 @@
 :host-context(.dark) .article-content h1,
 :host-context(.dark) .article-content h2,
 :host-context(.dark) .article-content h3,
+:host-context(.dark) .article-title,
 :host-context(.dark) .faq-title,
 :host-context(.dark) .references-title,
 :host-context(.dark) .faq-item h3,
@@ -575,7 +576,8 @@
 }
 
 :host-context(.dark) .answer-summary-label,
-:host-context(.dark) .review-label {
+:host-context(.dark) .review-label,
+:host-context(.dark) .article-meta-top {
   color: #7dd3fc;
 }
 

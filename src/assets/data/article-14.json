@@ -5,17 +5,8 @@
   "excerpt": "Model practic de organizare a meselor in diversificare, cu exemple de portii si progresul texturilor pe luni.",
   "category": "Nutritie & Alimentatie",
   "readTime": "10 min",
-  "tags": [
-    "diversificare",
-    "program mese",
-    "portii",
-    "baby led weaning",
-    "nutritie"
-  ],
-  "relatedArticles": [
-    3,
-    6
-  ],
+  "tags": ["diversificare", "program mese", "portii", "baby led weaning", "nutritie"],
+  "relatedArticles": [3, 6],
   "content": [
     {
       "type": "heading",
@@ -34,27 +25,11 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Varsta",
-          "Mese solide",
-          "Textura recomandata"
-        ],
+        "headers": ["Varsta", "Mese solide", "Textura recomandata"],
         "rows": [
-          [
-            "6-7 luni",
-            "1-2/zi",
-            "Piure fin sau bucati moi mari"
-          ],
-          [
-            "8-9 luni",
-            "2-3/zi",
-            "Piure grunjos + finger foods moi"
-          ],
-          [
-            "10-12 luni",
-            "3 mese + 1-2 gustari",
-            "Bucati mici, mestecabile"
-          ]
+          ["6-7 luni", "1-2/zi", "Piure fin sau bucati moi mari"],
+          ["8-9 luni", "2-3/zi", "Piure grunjos + finger foods moi"],
+          ["10-12 luni", "3 mese + 1-2 gustari", "Bucati mici, mestecabile"]
         ]
       }
     },

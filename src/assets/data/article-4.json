@@ -22,31 +22,11 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Vârstă",
-          "Ore Totale",
-          "Noapte",
-          "Ziua (Somnuri de zi)"
-        ],
+        "headers": ["Vârstă", "Ore Totale", "Noapte", "Ziua (Somnuri de zi)"],
         "rows": [
-          [
-            "0-3 luni",
-            "14-17h",
-            "8-10h",
-            "6-7h (3-5 reprize)"
-          ],
-          [
-            "4-11 luni",
-            "12-15h",
-            "10-12h",
-            "2-4h (2-3 reprize)"
-          ],
-          [
-            "1-2 ani",
-            "11-14h",
-            "11-12h",
-            "1-3h (1-2 reprize)"
-          ]
+          ["0-3 luni", "14-17h", "8-10h", "6-7h (3-5 reprize)"],
+          ["4-11 luni", "12-15h", "10-12h", "2-4h (2-3 reprize)"],
+          ["1-2 ani", "11-14h", "11-12h", "1-3h (1-2 reprize)"]
         ]
       }
     },
@@ -209,10 +189,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "Ora și durata",
-        "Tendința pe săptămână"
-      ]
+      "items": ["Ora și durata", "Tendința pe săptămână"]
     },
     {
       "type": "heading",
@@ -222,10 +199,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "Somn versus colici/hrănire",
-        "Identifică tipare comportamentale"
-      ]
+      "items": ["Somn versus colici/hrănire", "Identifică tipare comportamentale"]
     },
     {
       "type": "divider"
@@ -288,8 +262,5 @@
     "actualizat 2026"
   ],
   "premiumFeature": null,
-  "relatedArticles": [
-    5,
-    1
-  ]
+  "relatedArticles": [5, 1]
 }

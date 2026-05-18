@@ -15,11 +15,7 @@
     "nou-nascut",
     "semne de alarma"
   ],
-  "relatedArticles": [
-    39,
-    67,
-    111
-  ],
+  "relatedArticles": [39, 67, 111],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Usoara coloratie galbena in primele zile, copilul mananca bine",
@@ -58,16 +50,8 @@
             "Merita reevaluare",
             "Discuta cu medicul"
           ],
-          [
-            "Somnolenta mare si mese slabe",
-            "Context ingrijorator",
-            "Evaluare rapida"
-          ],
-          [
-            "Nou-nascut galben, greu de trezit si deshidratat",
-            "Semn de alarma",
-            "Urgenta medicala"
-          ]
+          ["Somnolenta mare si mese slabe", "Context ingrijorator", "Evaluare rapida"],
+          ["Nou-nascut galben, greu de trezit si deshidratat", "Semn de alarma", "Urgenta medicala"]
         ]
       }
     },

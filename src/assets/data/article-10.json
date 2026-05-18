@@ -71,27 +71,11 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Tip Plafon",
-          "Valoare Brută (Decizie)",
-          "Valoare Netă Estimată (În mână)"
-        ],
+        "headers": ["Tip Plafon", "Valoare Brută (Decizie)", "Valoare Netă Estimată (În mână)"],
         "rows": [
-          [
-            "Plafon Minim",
-            "1.651 RON",
-            "~1.486 RON"
-          ],
-          [
-            "Calcul Standard",
-            "85% din media veniturilor",
-            "Brut minus 10%"
-          ],
-          [
-            "Plafon Maxim",
-            "8.500 RON",
-            "7.650 RON"
-          ]
+          ["Plafon Minim", "1.651 RON", "~1.486 RON"],
+          ["Calcul Standard", "85% din media veniturilor", "Brut minus 10%"],
+          ["Plafon Maxim", "8.500 RON", "7.650 RON"]
         ]
       }
     },

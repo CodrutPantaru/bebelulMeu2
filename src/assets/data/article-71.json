@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/muscaturile-de-insecte-la-bebelusi-ce-este-normal-si-cand-zona-nu-mai-arata-bine.jpg",
-  "tags": [
-    "muscaturi insecte bebelus",
-    "tantari bebelus",
-    "umflare",
-    "piele",
-    "semne de alarma"
-  ],
-  "relatedArticles": [
-    69,
-    70,
-    20
-  ],
+  "tags": ["muscaturi insecte bebelus", "tantari bebelus", "umflare", "piele", "semne de alarma"],
+  "relatedArticles": [69, 70, 20],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Punct rosu cu umflare mica si copilul e bine",

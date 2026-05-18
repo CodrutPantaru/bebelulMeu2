@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/candidoza-orala-la-bebelusi-aftele-din-gura-si-impactul-asupra-meselor.jpg",
-  "tags": [
-    "candidoza orala bebelus",
-    "afte gura bebelus",
-    "thrush",
-    "durere la supt",
-    "mancare"
-  ],
-  "relatedArticles": [
-    73,
-    43,
-    48
-  ],
+  "tags": ["candidoza orala bebelus", "afte gura bebelus", "thrush", "durere la supt", "mancare"],
+  "relatedArticles": [73, 43, 48],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Placi albe pe obraji si gingii, copilul inca mananca",

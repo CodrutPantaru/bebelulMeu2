@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/puseurile-de-crestere-la-bebelusi-cum-le-recunosti.jpg",
-  "tags": [
-    "puseu crestere",
-    "mese dese",
-    "somn bebelus",
-    "dezvoltare",
-    "alaptare"
-  ],
-  "relatedArticles": [
-    1,
-    6,
-    30
-  ],
+  "tags": ["puseu crestere", "mese dese", "somn bebelus", "dezvoltare", "alaptare"],
+  "relatedArticles": [1, 6, 30],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Cateva zile cu mese mai dese si mai multa nevoie de contact",

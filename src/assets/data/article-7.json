@@ -104,10 +104,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "Cu degetul curat, aplică o presiune ușoară",
-        "Masează timp de 2-3 minute"
-      ]
+      "items": ["Cu degetul curat, aplică o presiune ușoară", "Masează timp de 2-3 minute"]
     },
     {
       "type": "paragraph",
@@ -168,9 +165,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "Șterge gingiile zilnic cu un tifon umed și curat"
-      ]
+      "items": ["Șterge gingiile zilnic cu un tifon umed și curat"]
     },
     {
       "type": "heading",
@@ -280,8 +275,5 @@
     "actualizat 2026"
   ],
   "premiumFeature": null,
-  "relatedArticles": [
-    5,
-    1
-  ]
+  "relatedArticles": [5, 1]
 }

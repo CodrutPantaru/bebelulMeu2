@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/intoleranta-la-lactoza-sau-aplv-cum-nu-le-confunzi-la-bebelusi.jpg",
-  "tags": [
-    "intoleranta la lactoza",
-    "aplv",
-    "lapte bebelus",
-    "digestie",
-    "alergie"
-  ],
-  "relatedArticles": [
-    53,
-    52,
-    66
-  ],
+  "tags": ["intoleranta la lactoza", "aplv", "lapte bebelus", "digestie", "alergie"],
+  "relatedArticles": [53, 52, 66],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Disconfort digestiv vag fara pattern clar",

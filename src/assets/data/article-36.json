@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/drumuri-cu-masina-alaturi-de-bebelus-pauze-pozitionare-organizare.jpg",
-  "tags": [
-    "bebelus masina",
-    "scaun auto",
-    "calatorie sugar",
-    "siguranta auto",
-    "pauze drum"
-  ],
-  "relatedArticles": [
-    20,
-    35,
-    38
-  ],
+  "tags": ["bebelus masina", "scaun auto", "calatorie sugar", "siguranta auto", "pauze drum"],
+  "relatedArticles": [20, 35, 38],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Drum scurt sau moderat, copil bine pozitionat si ham corect ajustat",

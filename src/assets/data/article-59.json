@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/bebelus-ragusit-sau-cu-voce-schimbata-cauze-frecvente-si-ce-urmaresti.jpg",
-  "tags": [
-    "bebelus ragusit",
-    "voce schimbata",
-    "plans intens",
-    "raceala sugar",
-    "pediatru"
-  ],
-  "relatedArticles": [
-    22,
-    46,
-    57
-  ],
+  "tags": ["bebelus ragusit", "voce schimbata", "plans intens", "raceala sugar", "pediatru"],
+  "relatedArticles": [22, 46, 57],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Voce usor schimbata dupa plans intens, fara alte simptome",
@@ -58,11 +44,7 @@
             "Poate fi legata de inflamarea laringelui",
             "Monitorizeaza respiratia si aportul"
           ],
-          [
-            "Sub 3 luni cu raguseala nou aparuta",
-            "Merita atentie medicala",
-            "Discuta cu medicul"
-          ],
+          ["Sub 3 luni cu raguseala nou aparuta", "Merita atentie medicala", "Discuta cu medicul"],
           [
             "Raguseala cu respiratie dificila, drooling sau inghitire grea",
             "Semne de alarma",

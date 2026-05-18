@@ -15,11 +15,7 @@
     "scaun cu mucus",
     "evaluare pediatru"
   ],
-  "relatedArticles": [
-    23,
-    45,
-    51
-  ],
+  "relatedArticles": [23, 45, 51],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Mucus izolat, copilul mananca si este vioi",

@@ -15,11 +15,7 @@
     "refuz alimentar",
     "scutece ude"
   ],
-  "relatedArticles": [
-    18,
-    46,
-    51
-  ],
+  "relatedArticles": [18, 46, 51],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Mese mai scurte 1-2 zile, copilul bea totusi si uda scutece",

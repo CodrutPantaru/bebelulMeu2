@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/bebelusul-isi-arcueste-spatele-ce-poate-insemna-si-cand-merita-evaluare.jpg",
-  "tags": [
-    "arcuire spate bebelus",
-    "reflux",
-    "plans",
-    "disconfort",
-    "sugar"
-  ],
-  "relatedArticles": [
-    21,
-    47,
-    78
-  ],
+  "tags": ["arcuire spate bebelus", "reflux", "plans", "disconfort", "sugar"],
+  "relatedArticles": [21, 47, 78],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Arcuire doar in plans intens si copilul se linisteste apoi",

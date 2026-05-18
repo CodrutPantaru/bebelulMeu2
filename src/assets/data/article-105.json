@@ -15,11 +15,7 @@
     "baietel nou-nascut",
     "pediatru"
   ],
-  "relatedArticles": [
-    39,
-    40,
-    76
-  ],
+  "relatedArticles": [39, 40, 76],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Umflatura moale, nedureroasa, copilul altfel bine",

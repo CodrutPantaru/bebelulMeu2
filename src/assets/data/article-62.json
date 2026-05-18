@@ -15,11 +15,7 @@
     "urgenta respiratorie",
     "inspiratie"
   ],
-  "relatedArticles": [
-    46,
-    57,
-    61
-  ],
+  "relatedArticles": [46, 57, 61],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Sunet usor doar cand plange tare",

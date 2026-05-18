@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/suzeta-la-bebelus-avantaje-limite-cum-eviti-dependenta.jpg",
-  "tags": [
-    "suzeta bebelus",
-    "calmare sugar",
-    "somn bebelus",
-    "obiceiuri",
-    "parinti"
-  ],
-  "relatedArticles": [
-    24,
-    25,
-    30
-  ],
+  "tags": ["suzeta bebelus", "calmare sugar", "somn bebelus", "obiceiuri", "parinti"],
+  "relatedArticles": [24, 25, 30],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Suzeta calmeaza tranzitoriu si copilul continua sa manance si sa doarma rezonabil",

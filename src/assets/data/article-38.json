@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/bagajul-de-maternitate-lista-scurta-utila-si-realista.jpg",
-  "tags": [
-    "bagaj maternitate",
-    "lista maternitate",
-    "nastere",
-    "nou-nascut",
-    "organizare parinti"
-  ],
-  "relatedArticles": [
-    35,
-    36,
-    39
-  ],
+  "tags": ["bagaj maternitate", "lista maternitate", "nastere", "nou-nascut", "organizare parinti"],
+  "relatedArticles": [35, 36, 39],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Bagaj simplu, cu documente si strictul necesar grupate clar",

@@ -5,17 +5,8 @@
   "excerpt": "Ce inseamna febra la 0-3 luni, 3-6 luni si peste 6 luni, cand monitorizezi acasa si cand mergi urgent la medic.",
   "category": "Sanatate & Dezvoltare",
   "readTime": "9 min",
-  "tags": [
-    "febra",
-    "temperatura",
-    "urgent pediatru",
-    "paracetamol",
-    "monitorizare"
-  ],
-  "relatedArticles": [
-    5,
-    8
-  ],
+  "tags": ["febra", "temperatura", "urgent pediatru", "paracetamol", "monitorizare"],
+  "relatedArticles": [5, 8],
   "content": [
     {
       "type": "heading",
@@ -34,22 +25,14 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Varsta",
-          "Prag febra",
-          "Recomandare de baza"
-        ],
+        "headers": ["Varsta", "Prag febra", "Recomandare de baza"],
         "rows": [
           [
             "0-3 luni",
             ">= 38.0?C rectal",
             "Contact medical in aceeasi zi, frecvent evaluare urgenta"
           ],
-          [
-            "3-6 luni",
-            ">= 38.0?C",
-            "Monitorizare stricta, consult daca apar simptome asociate"
-          ],
+          ["3-6 luni", ">= 38.0?C", "Monitorizare stricta, consult daca apar simptome asociate"],
           [
             "Peste 6 luni",
             ">= 38.0?C",

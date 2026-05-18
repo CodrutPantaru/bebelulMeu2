@@ -231,49 +231,14 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Vârsta",
-          "Greutate (kg)",
-          "Lungime (cm)",
-          "Perimetru cranian (cm)"
-        ],
+        "headers": ["Vârsta", "Greutate (kg)", "Lungime (cm)", "Perimetru cranian (cm)"],
         "rows": [
-          [
-            "Naștere",
-            "3.5",
-            "50",
-            "35"
-          ],
-          [
-            "1 lună",
-            "4.5",
-            "54.5",
-            "36.5"
-          ],
-          [
-            "3 luni",
-            "6.0",
-            "60",
-            "39"
-          ],
-          [
-            "6 luni",
-            "7.2",
-            "65",
-            "42"
-          ],
-          [
-            "9 luni",
-            "8.8",
-            "70",
-            "43.5"
-          ],
-          [
-            "12 luni",
-            "10",
-            "75",
-            "45"
-          ]
+          ["Naștere", "3.5", "50", "35"],
+          ["1 lună", "4.5", "54.5", "36.5"],
+          ["3 luni", "6.0", "60", "39"],
+          ["6 luni", "7.2", "65", "42"],
+          ["9 luni", "8.8", "70", "43.5"],
+          ["12 luni", "10", "75", "45"]
         ]
       }
     },
@@ -328,11 +293,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "Nu stă în șezut singur",
-        "Nu explorează obiecte",
-        "Nu gângurește"
-      ]
+      "items": ["Nu stă în șezut singur", "Nu explorează obiecte", "Nu gângurește"]
     },
     {
       "type": "heading",
@@ -557,8 +518,5 @@
     "actualizat 2026"
   ],
   "premiumFeature": "measurements",
-  "relatedArticles": [
-    2,
-    3
-  ]
+  "relatedArticles": [2, 3]
 }

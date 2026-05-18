@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/hernia-ombilicala-la-bebelusi-cand-doar-o-urmaresti-si-cand-te-ingrijorezi.jpg",
-  "tags": [
-    "hernie ombilicala bebelus",
-    "buric iesit",
-    "umbilic sugar",
-    "pediatru",
-    "umflatura"
-  ],
-  "relatedArticles": [
-    75,
-    39,
-    40
-  ],
+  "tags": ["hernie ombilicala bebelus", "buric iesit", "umbilic sugar", "pediatru", "umflatura"],
+  "relatedArticles": [75, 39, 40],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Umflatura moale la buric, mai vizibila la plans",

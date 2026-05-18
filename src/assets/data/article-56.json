@@ -15,11 +15,7 @@
     "pediatru",
     "infectie ureche"
   ],
-  "relatedArticles": [
-    22,
-    46,
-    55
-  ],
+  "relatedArticles": [22, 46, 55],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Copil iritabil dupa o raceala, dar fara febra si mananca acceptabil",

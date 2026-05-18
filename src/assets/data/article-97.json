@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/bebelusul-sforaie-cand-este-nasul-infundat-si-cand-merita-alt-tip-de-evaluare.jpg",
-  "tags": [
-    "sforait bebelus",
-    "somn zgomotos",
-    "congestie",
-    "pauze respiratorii",
-    "somn"
-  ],
-  "relatedArticles": [
-    22,
-    41,
-    95
-  ],
+  "tags": ["sforait bebelus", "somn zgomotos", "congestie", "pauze respiratorii", "somn"],
+  "relatedArticles": [22, 41, 95],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Sforait doar in raceala sau congestie",

@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/ser-fiziologic-si-aspirator-nazal-la-bebelusi-cum-le-folosesti-fara-exces.jpg",
-  "tags": [
-    "ser fiziologic bebelus",
-    "aspirator nazal",
-    "nas infundat",
-    "congestie",
-    "sugar"
-  ],
-  "relatedArticles": [
-    22,
-    61,
-    46
-  ],
+  "tags": ["ser fiziologic bebelus", "aspirator nazal", "nas infundat", "congestie", "sugar"],
+  "relatedArticles": [22, 61, 46],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Congestie usoara, copilul mananca aproape normal",

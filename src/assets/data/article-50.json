@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/bebelusul-se-trezeste-la-5-dimineata-cauze-frecvente-si-ajustari.jpg",
-  "tags": [
-    "trezire devreme bebelus",
-    "ora 5 dimineata",
-    "somn copil",
-    "rutina somn",
-    "program zi"
-  ],
-  "relatedArticles": [
-    4,
-    24,
-    26
-  ],
+  "tags": ["trezire devreme bebelus", "ora 5 dimineata", "somn copil", "rutina somn", "program zi"],
+  "relatedArticles": [4, 24, 26],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Se trezeste devreme, dar restul zilei mananca bine si este vioi",

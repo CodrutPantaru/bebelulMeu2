@@ -165,10 +165,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "Cruste gălbui/grase pe scalp",
-        "NU provoacă durere sau mâncărime copilului"
-      ]
+      "items": ["Cruste gălbui/grase pe scalp", "NU provoacă durere sau mâncărime copilului"]
     },
     {
       "type": "heading",
@@ -336,8 +333,5 @@
     "actualizat 2026"
   ],
   "premiumFeature": null,
-  "relatedArticles": [
-    8,
-    7
-  ]
+  "relatedArticles": [8, 7]
 }

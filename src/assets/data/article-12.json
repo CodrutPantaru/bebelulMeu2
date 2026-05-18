@@ -5,17 +5,8 @@
   "excerpt": "Cum diferentiezi tranzitul normal de constipatie, ce poti ajusta acasa si cand e necesar controlul pediatric.",
   "category": "Sanatate & Digestie",
   "readTime": "8 min",
-  "tags": [
-    "constipatie",
-    "scaun bebelus",
-    "digestie",
-    "hidratare",
-    "pediatrie"
-  ],
-  "relatedArticles": [
-    8,
-    3
-  ],
+  "tags": ["constipatie", "scaun bebelus", "digestie", "hidratare", "pediatrie"],
+  "relatedArticles": [8, 3],
   "content": [
     {
       "type": "heading",
@@ -74,27 +65,11 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Semn",
-          "Risc posibil",
-          "Actiune recomandata"
-        ],
+        "headers": ["Semn", "Risc posibil", "Actiune recomandata"],
         "rows": [
-          [
-            "Scaun dur cu durere",
-            "Constipatie functionala",
-            "Ajustari dieta + monitorizare"
-          ],
-          [
-            "Varsaturi bilioase",
-            "Urgenta abdominala",
-            "Prezentare imediata la spital"
-          ],
-          [
-            "Sange recurent",
-            "Fisura sau alta cauza organica",
-            "Consult pediatric"
-          ]
+          ["Scaun dur cu durere", "Constipatie functionala", "Ajustari dieta + monitorizare"],
+          ["Varsaturi bilioase", "Urgenta abdominala", "Prezentare imediata la spital"],
+          ["Sange recurent", "Fisura sau alta cauza organica", "Consult pediatric"]
         ]
       }
     },

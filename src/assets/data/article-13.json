@@ -5,16 +5,8 @@
   "excerpt": "Cand apar dintii de lapte, ce simptome sunt normale si ce metode de calmare sunt considerate sigure.",
   "category": "Sanatate & Confort",
   "readTime": "8 min",
-  "tags": [
-    "dentitie",
-    "eruptie dentara",
-    "durere gingii",
-    "igiena orala"
-  ],
-  "relatedArticles": [
-    7,
-    4
-  ],
+  "tags": ["dentitie", "eruptie dentara", "durere gingii", "igiena orala"],
+  "relatedArticles": [7, 4],
   "content": [
     {
       "type": "heading",
@@ -73,27 +65,11 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Metoda",
-          "Utilitate",
-          "Observatie"
-        ],
+        "headers": ["Metoda", "Utilitate", "Observatie"],
         "rows": [
-          [
-            "Inel de dentitie",
-            "Calmare locala",
-            "Se foloseste curat, la temperatura sigura"
-          ],
-          [
-            "Masaj gingival",
-            "Reduce disconfortul",
-            "Sesiuni scurte, blande"
-          ],
-          [
-            "Geluri locale",
-            "Beneficiu limitat",
-            "Evita produse fara recomandare medicala"
-          ]
+          ["Inel de dentitie", "Calmare locala", "Se foloseste curat, la temperatura sigura"],
+          ["Masaj gingival", "Reduce disconfortul", "Sesiuni scurte, blande"],
+          ["Geluri locale", "Beneficiu limitat", "Evita produse fara recomandare medicala"]
         ]
       }
     },

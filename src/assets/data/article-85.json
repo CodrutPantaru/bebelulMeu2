@@ -15,11 +15,7 @@
     "neurologic",
     "parinti"
   ],
-  "relatedArticles": [
-    65,
-    78,
-    106
-  ],
+  "relatedArticles": [65, 78, 106],
   "content": [
     {
       "type": "heading",
@@ -42,27 +38,15 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Tremurat scurt la plans sau frig",
             "Poate fi normal la nou-nascut",
             "Monitorizeaza contextul"
           ],
-          [
-            "Se opreste cand copilul se calmeaza",
-            "Sustine caracterul benign",
-            "Observa in timp"
-          ],
-          [
-            "Apare si in repaus sau foarte des",
-            "Merita clarificat",
-            "Discuta cu medicul"
-          ],
+          ["Se opreste cand copilul se calmeaza", "Sustine caracterul benign", "Observa in timp"],
+          ["Apare si in repaus sau foarte des", "Merita clarificat", "Discuta cu medicul"],
           [
             "Vine cu rigiditate, lipsa de reactie sau aspect de convulsie",
             "Semn de alarma",

@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/eritem-fesier-bebelusi-ce-ajuta-repede-cum-previi-recidivele.jpg",
-  "tags": [
-    "eritem fesier",
-    "iritatie scutec",
-    "piele bebelus",
-    "crema bariera",
-    "ingrijire"
-  ],
-  "relatedArticles": [
-    9,
-    17,
-    23
-  ],
+  "tags": ["eritem fesier", "iritatie scutec", "piele bebelus", "crema bariera", "ingrijire"],
+  "relatedArticles": [9, 17, 23],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Roseata usoara in zonele expuse la scutec, fara leziuni adanci",

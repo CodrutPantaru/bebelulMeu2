@@ -56,11 +56,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "Tract digestiv imatur",
-        "Spasme intestinale",
-        "Gaze excesive"
-      ]
+      "items": ["Tract digestiv imatur", "Spasme intestinale", "Gaze excesive"]
     },
     {
       "type": "heading",
@@ -265,8 +261,5 @@
     "actualizat 2026"
   ],
   "premiumFeature": null,
-  "relatedArticles": [
-    4,
-    6
-  ]
+  "relatedArticles": [4, 6]
 }

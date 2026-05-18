@@ -15,11 +15,7 @@
     "alaptare",
     "scaun moale"
   ],
-  "relatedArticles": [
-    12,
-    45,
-    66
-  ],
+  "relatedArticles": [12, 45, 66],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Scaun rar, dar moale si copilul este bine",

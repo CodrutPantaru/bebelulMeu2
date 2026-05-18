@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/cristale-de-urat-in-scutec-pata-portocalie-la-nou-nascut-si-cand-te-ingrijorezi.jpg",
-  "tags": [
-    "cristale de urat",
-    "pata portocalie scutec",
-    "nou-nascut",
-    "hidratare",
-    "urina"
-  ],
-  "relatedArticles": [
-    18,
-    64,
-    102
-  ],
+  "tags": ["cristale de urat", "pata portocalie scutec", "nou-nascut", "hidratare", "urina"],
+  "relatedArticles": [18, 64, 102],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Pata portocalie izolata in primele zile, copilul mananca bine",
@@ -63,11 +49,7 @@
             "Creste ingrijorarea pentru hidratare insuficienta",
             "Evaluare rapida"
           ],
-          [
-            "Deshidratare clara sau stare sever alterata",
-            "Semn de alarma",
-            "Urgenta medicala"
-          ]
+          ["Deshidratare clara sau stare sever alterata", "Semn de alarma", "Urgenta medicala"]
         ]
       }
     },

@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/bebelusul-se-ineaca-la-san-sau-biberon-cand-este-tehnica-si-cand-devine-semn-de-evaluat.jpg",
-  "tags": [
-    "se ineaca la san",
-    "se ineaca la biberon",
-    "flux lapte",
-    "hranire",
-    "sugar"
-  ],
-  "relatedArticles": [
-    43,
-    87,
-    88
-  ],
+  "tags": ["se ineaca la san", "se ineaca la biberon", "flux lapte", "hranire", "sugar"],
+  "relatedArticles": [43, 87, 88],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Episod rar, copilul isi revine repede si continua masa",

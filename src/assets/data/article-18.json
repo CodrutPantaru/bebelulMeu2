@@ -5,17 +5,8 @@
   "excerpt": "Checklist practic pentru primele semne de deshidratare, conduita acasa si criterii de prezentare la urgenta.",
   "category": "Sanatate & Digestie",
   "readTime": "8 min",
-  "tags": [
-    "deshidratare",
-    "diaree",
-    "varsaturi",
-    "reechilibrare",
-    "urgenta"
-  ],
-  "relatedArticles": [
-    16,
-    12
-  ],
+  "tags": ["deshidratare", "diaree", "varsaturi", "reechilibrare", "urgenta"],
+  "relatedArticles": [16, 12],
   "content": [
     {
       "type": "heading",
@@ -59,27 +50,11 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Nivel",
-          "Semne dominante",
-          "Conduita"
-        ],
+        "headers": ["Nivel", "Semne dominante", "Conduita"],
         "rows": [
-          [
-            "Usor",
-            "Sete, gura uscata",
-            "Hidratare orala la domiciliu"
-          ],
-          [
-            "Moderat",
-            "Diureza redusa, somnolenta",
-            "Consult pediatric in aceeasi zi"
-          ],
-          [
-            "Sever",
-            "Letargie, extremitati reci, perfuzie capilara lenta",
-            "Urgenta imediata"
-          ]
+          ["Usor", "Sete, gura uscata", "Hidratare orala la domiciliu"],
+          ["Moderat", "Diureza redusa, somnolenta", "Consult pediatric in aceeasi zi"],
+          ["Sever", "Letargie, extremitati reci, perfuzie capilara lenta", "Urgenta imediata"]
         ]
       }
     },

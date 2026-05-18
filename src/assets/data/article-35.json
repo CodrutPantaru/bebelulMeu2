@@ -15,11 +15,7 @@
     "iarna vara bebelus",
     "parinti"
   ],
-  "relatedArticles": [
-    16,
-    20,
-    37
-  ],
+  "relatedArticles": [16, 20, 37],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Plimbare scurta, vreme blanda, copilul sta bine si se hraneste normal",

@@ -98,4 +98,31 @@ export const RESOURCE_TOPICS: ResourceTopic[] = [
     keywords: ['nou nascut', 'icter', 'cordon', 'fontanela', 'canal lacrimal', 'primele saptamani'],
     focusTerms: ['nou nascut semne alarma', 'icter bebe', 'cordon ombilical'],
   },
+  {
+    slug: 'siguranta-si-ingrijire',
+    title: 'Siguranta si ingrijire',
+    description:
+      'Ghiduri despre siguranta acasa, transport, baie, somn in deplasare, obiecte mici, medicamente si rutine de ingrijire fara exces.',
+    shortAnswer:
+      'Siguranta inseamna mediu pregatit din timp, rutine simple si eliminarea riscurilor inainte ca bebelusul sa ajunga la ele.',
+    keywords: ['siguranta & ingrijire', 'siguranta bebelus', 'preventie acasa'],
+    focusTerms: ['siguranta bebelus', 'ingrijire bebelus', 'preventie acasa'],
+    matchScope: 'metadata',
+  },
+  {
+    slug: 'dezvoltare-si-monitorizare',
+    title: 'Dezvoltare si monitorizare',
+    description:
+      'Articole despre achizitii, motricitate, comunicare timpurie, varsta corectata, jurnal de dezvoltare si semne care merita evaluate.',
+    shortAnswer:
+      'Dezvoltarea se urmareste prin progres in timp si prin discutii la controale, nu prin comparatii rigide intre copii.',
+    keywords: [
+      'dezvoltare & monitorizare',
+      'dezvoltare bebelus',
+      'achizitii bebelus',
+      'milestones',
+    ],
+    focusTerms: ['dezvoltare bebelus', 'achizitii bebelus', 'milestones'],
+    matchScope: 'metadata',
+  },
 ];

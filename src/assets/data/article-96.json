@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/somnul-in-scoica-sau-scaun-auto-cand-este-acceptabil-si-cand-nu-mai-este-loc-de-somn.jpg",
-  "tags": [
-    "somn in scoica",
-    "scaun auto",
-    "somn sigur",
-    "sugar",
-    "transport"
-  ],
-  "relatedArticles": [
-    36,
-    95,
-    20
-  ],
+  "tags": ["somn in scoica", "scaun auto", "somn sigur", "sugar", "transport"],
+  "relatedArticles": [36, 95, 20],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Adoarme in timpul drumului",

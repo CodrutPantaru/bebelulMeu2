@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/ferestre-de-veghe-pe-varste-0-12-luni-cum-le-folosesti.jpg",
-  "tags": [
-    "ferestre de veghe",
-    "somn bebelus",
-    "program somn",
-    "oboseala sugar",
-    "rutina zilnica"
-  ],
-  "relatedArticles": [
-    4,
-    24,
-    25
-  ],
+  "tags": ["ferestre de veghe", "somn bebelus", "program somn", "oboseala sugar", "rutina zilnica"],
+  "relatedArticles": [4, 24, 25],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Copilul adoarme mai usor cand folosesti intervale orientative si semnele lui reale",

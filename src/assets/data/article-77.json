@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/sughitul-la-bebelusi-cand-este-o-parte-normala-din-zi-si-cand-merita-alt-context.jpg",
-  "tags": [
-    "sughit bebelus",
-    "hranire",
-    "digestie sugar",
-    "regurgitatie",
-    "normal"
-  ],
-  "relatedArticles": [
-    21,
-    47,
-    58
-  ],
+  "tags": ["sughit bebelus", "hranire", "digestie sugar", "regurgitatie", "normal"],
+  "relatedArticles": [21, 47, 58],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Sughit scurt dupa masa, copilul ramane bine",

@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/refuzul-sanului-la-bebelus-cand-este-o-faza-si-cand-devine-problema-de-hidratare.jpg",
-  "tags": [
-    "refuz san",
-    "alaptare",
-    "hidratare sugar",
-    "greva suptului",
-    "mase"
-  ],
-  "relatedArticles": [
-    6,
-    86,
-    88
-  ],
+  "tags": ["refuz san", "alaptare", "hidratare sugar", "greva suptului", "mase"],
+  "relatedArticles": [6, 86, 88],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Refuza unele mese, dar accepta altele si are scutece ude bune",
@@ -63,11 +49,7 @@
             "Hidratarea devine problema",
             "Discuta cu pediatrul in aceeasi zi"
           ],
-          [
-            "Copilul nu mananca aproape deloc si este letargic",
-            "Semn de alarma",
-            "Evaluare rapida"
-          ]
+          ["Copilul nu mananca aproape deloc si este letargic", "Semn de alarma", "Evaluare rapida"]
         ]
       }
     },

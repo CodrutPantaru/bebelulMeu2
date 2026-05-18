@@ -41,23 +41,11 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Vârstă / Tip hrană",
-          "Frecvență Normală"
-        ],
+        "headers": ["Vârstă / Tip hrană", "Frecvență Normală"],
         "rows": [
-          [
-            "0-3 luni (alăptat exclusiv)",
-            "De la 5x/zi până la 1x/7-10 zile!"
-          ],
-          [
-            "0-3 luni (formulă)",
-            "1-4x/zi"
-          ],
-          [
-            "6+ luni (diversificare)",
-            "2x/zi până la 1x/3 zile"
-          ]
+          ["0-3 luni (alăptat exclusiv)", "De la 5x/zi până la 1x/7-10 zile!"],
+          ["0-3 luni (formulă)", "1-4x/zi"],
+          ["6+ luni (diversificare)", "2x/zi până la 1x/3 zile"]
         ]
       }
     },
@@ -78,10 +66,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "Deshidratarea mamei",
-        "Dieta mamei săracă în fibre (discutabil)"
-      ]
+      "items": ["Deshidratarea mamei", "Dieta mamei săracă în fibre (discutabil)"]
     },
     {
       "type": "heading",
@@ -152,10 +137,7 @@
     {
       "type": "list",
       "ordered": false,
-      "items": [
-        "Apa caldă relaxează mușchii abdominali și sfincterul",
-        "10-15 minute"
-      ]
+      "items": ["Apa caldă relaxează mușchii abdominali și sfincterul", "10-15 minute"]
     },
     {
       "type": "paragraph",
@@ -341,8 +323,5 @@
     "actualizat 2026"
   ],
   "premiumFeature": null,
-  "relatedArticles": [
-    3,
-    5
-  ]
+  "relatedArticles": [3, 5]
 }

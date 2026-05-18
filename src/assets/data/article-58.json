@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/varsaturi-la-bebelusi-diferenta-dintre-regurgitatie-voma-si-semnal-de-alarma.jpg",
-  "tags": [
-    "varsaturi bebelusi",
-    "regurgitatie",
-    "voma sugar",
-    "digestie",
-    "semne de alarma"
-  ],
-  "relatedArticles": [
-    21,
-    46,
-    51
-  ],
+  "tags": ["varsaturi bebelusi", "regurgitatie", "voma sugar", "digestie", "semne de alarma"],
+  "relatedArticles": [21, 46, 51],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Cateva guri de lapte dupa masa, copilul ramane bine",

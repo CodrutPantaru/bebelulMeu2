@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/reflux-bebelusi-cand-este-normal-cand-evaluare.jpg",
-  "tags": [
-    "reflux bebelusi",
-    "regurgitatii",
-    "varsaturi sugar",
-    "hranire",
-    "digestie"
-  ],
-  "relatedArticles": [
-    5,
-    12,
-    14
-  ],
+  "tags": ["reflux bebelusi", "regurgitatii", "varsaturi sugar", "hranire", "digestie"],
+  "relatedArticles": [5, 12, 14],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Cateva regurgitatii dupa masa, copilul ramane linistit si ia in greutate",

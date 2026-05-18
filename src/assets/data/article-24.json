@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/rutina-seara-nou-nascut-pasi-simpli-final-zi-mai-linistit.jpg",
-  "tags": [
-    "rutina seara nou-nascut",
-    "somn bebelus",
-    "bebelus seara",
-    "ritual somn",
-    "parinti"
-  ],
-  "relatedArticles": [
-    4,
-    25,
-    26
-  ],
+  "tags": ["rutina seara nou-nascut", "somn bebelus", "bebelus seara", "ritual somn", "parinti"],
+  "relatedArticles": [4, 25, 26],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Seara agitata, dar copilul mananca, uda scutece si se linisteste cu ajutor",

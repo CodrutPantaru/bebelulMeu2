@@ -15,11 +15,7 @@
     "dezvoltare",
     "plagiocefalie"
   ],
-  "relatedArticles": [
-    83,
-    35,
-    39
-  ],
+  "relatedArticles": [83, 35, 39],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Preferinta usoara pentru o parte, dar poate fi mobilizat",

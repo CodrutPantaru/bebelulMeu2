@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/scaun-negru-la-bebelus-cand-poate-fi-normal-si-cand-cere-evaluare-rapida.jpg",
-  "tags": [
-    "scaun negru bebelus",
-    "mecniu",
-    "scaun inchis",
-    "digestie",
-    "semne de alarma"
-  ],
-  "relatedArticles": [
-    23,
-    66,
-    102
-  ],
+  "tags": ["scaun negru bebelus", "mecniu", "scaun inchis", "digestie", "semne de alarma"],
+  "relatedArticles": [23, 66, 102],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Mecniu in primele zile de viata",

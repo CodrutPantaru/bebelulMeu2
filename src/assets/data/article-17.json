@@ -5,17 +5,8 @@
   "excerpt": "Strategie practica pentru piele atopica: baie, emolient, triggeri frecventi si semne care cer reevaluare medicala.",
   "category": "Sanatate & Piele",
   "readTime": "9 min",
-  "tags": [
-    "dermatita atopica",
-    "eczema",
-    "piele uscata",
-    "emolient",
-    "triggeri"
-  ],
-  "relatedArticles": [
-    9,
-    16
-  ],
+  "tags": ["dermatita atopica", "eczema", "piele uscata", "emolient", "triggeri"],
+  "relatedArticles": [9, 16],
   "content": [
     {
       "type": "heading",
@@ -59,11 +50,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Ce faci",
-          "Cand ceri ajutor"
-        ],
+        "headers": ["Situatie", "Ce faci", "Cand ceri ajutor"],
         "rows": [
           [
             "Piele uscata fara leziuni active",
@@ -75,11 +62,7 @@
             "Intensifica ingrijirea",
             "Consult pediatric pentru schema terapeutica"
           ],
-          [
-            "Leziuni cu cruste galbene",
-            "Suspiciune suprainfectie",
-            "Consult rapid"
-          ]
+          ["Leziuni cu cruste galbene", "Suspiciune suprainfectie", "Consult rapid"]
         ]
       }
     },

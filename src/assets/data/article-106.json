@@ -15,11 +15,7 @@
     "semne de alarma",
     "mase"
   ],
-  "relatedArticles": [
-    18,
-    65,
-    102
-  ],
+  "relatedArticles": [18, 65, 102],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Doarme mult dupa o zi agitata, dar se trezeste bine pentru mese",

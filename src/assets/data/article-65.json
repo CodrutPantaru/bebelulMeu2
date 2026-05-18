@@ -15,11 +15,7 @@
     "hidratare",
     "semne de alarma"
   ],
-  "relatedArticles": [
-    18,
-    64,
-    106
-  ],
+  "relatedArticles": [18, 64, 106],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Usoara pulsatie sau schimbare la plans",

@@ -15,11 +15,7 @@
     "hidratare sugar",
     "semne de alarma"
   ],
-  "relatedArticles": [
-    18,
-    23,
-    46
-  ],
+  "relatedArticles": [18, 23, 46],
   "content": [
     {
       "type": "heading",
@@ -42,11 +38,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Cateva scaune mai moi, copilul bea bine si uda scutece normal",

@@ -1,0 +1,169 @@
+{
+  "id": 308,
+  "title": "Joaca pe podea: spatiu sigur pentru achizitii",
+  "slug": "joaca-pe-podea-spatiu-sigur-pentru-achizitii",
+  "excerpt": "Joaca pe podea poate fi interpretat corect doar in contextul varstei, starii generale, hidratarii si evolutiei pe cateva ore sau zile.",
+  "category": "Dezvoltare & Monitorizare",
+  "readTime": "7-10 min",
+  "publishedDate": "2026-05-18",
+  "author": "Echipa Editoriala Bebelul Meu",
+  "tags": [
+    "dezvoltare bebelus",
+    "achizitii bebelus",
+    "milestones",
+    "dezvoltare monitorizare",
+    "joaca pe podea"
+  ],
+  "relatedArticles": [5, 17, 91],
+  "answerSummary": "Dezvoltarea se urmareste prin progres in timp si prin discutii la controale, nu prin comparatii rigide intre copii.",
+  "review": {
+    "lastReviewed": "2026-05-18",
+    "reviewedBy": "Echipa editoriala Bebelul Meu",
+    "methodology": "Sinteza educationala bazata pe surse institutionale pediatrice si de sanatate publica; continutul nu inlocuieste evaluarea medicala."
+  },
+  "references": [
+    {
+      "label": "CDC - Developmental Milestones",
+      "url": "https://www.cdc.gov/act-early/milestones/index.html",
+      "publisher": "CDC"
+    },
+    {
+      "label": "CDC - Learn the Signs. Act Early.",
+      "url": "https://www.cdc.gov/act-early/index.html",
+      "publisher": "CDC"
+    },
+    {
+      "label": "HealthyChildren.org - Baby",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/default.aspx",
+      "publisher": "American Academy of Pediatrics"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Este mereu motiv de urgenta cand apare joaca pe podea?",
+      "answer": "Nu intotdeauna. Conteaza varsta, starea generala, respiratia, hidratarea, alimentatia si daca simptomul se agraveaza sau se repeta."
+    },
+    {
+      "question": "Ce notez ca sa ajut pediatrul?",
+      "answer": "Noteaza ora aparitiei, durata, mesele, scutecele ude, temperatura daca exista, simptomele asociate si ce s-a schimbat fata de obiceiul copilului."
+    },
+    {
+      "question": "Cand nu mai astept acasa?",
+      "answer": "Nu astepta daca apar respiratie grea, copil greu de trezit, deshidratare, varsaturi neobisnuite, sange, febra la sugar mic sau stare generala clar alterata."
+    }
+  ],
+  "content": [
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "De ce contextul conteaza"
+    },
+    {
+      "type": "paragraph",
+      "content": "Cand observi joaca pe podea, primul impuls este sa cauti o explicatie rapida. La bebelusi, acelasi semn poate avea sensuri diferite in functie de varsta, mese, somn, hidratare si starea generala."
+    },
+    {
+      "type": "paragraph",
+      "content": "Un episod izolat, la un copil vioi si bine hidratat, se interpreteaza diferit fata de un simptom care se repeta, se agraveaza sau vine impreuna cu respiratie modificata, refuz alimentar ori somnolenta neobisnuita."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cum separi o variatie de un semn de alarma"
+    },
+    {
+      "type": "table",
+      "table": {
+        "headers": ["Situatie", "Ce poate insemna", "Pas util"],
+        "rows": [
+          [
+            "Copilul ramane vioi, mananca si uda scutece",
+            "Poate fi o variatie de rutina",
+            "Monitorizezi fara schimbari bruste"
+          ],
+          [
+            "Simptomul se repeta, dar starea generala este buna",
+            "Merita notat pentru urmatorul control",
+            "Urmaresti pattern-ul 24-48 de ore"
+          ],
+          [
+            "Apar mese slabe, disconfort important sau somn neobisnuit",
+            "Poate cere discutie medicala",
+            "Suni pediatrul in aceeasi zi"
+          ],
+          [
+            "Respiratie grea, deshidratare, sange, letargie sau schimbare brusca",
+            "Semn de alarma",
+            "Ceri evaluare rapida"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Ce monitorizezi acasa"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Ce abilitati apar, se consolideaza sau dispar fata de luna anterioara.",
+        "Cum foloseste copilul privirea, sunetele, mainile, postura si miscarea.",
+        "Daca exista prematuritate sau context medical care cere varsta corectata.",
+        "Cum raspunde la interactiune, joaca si rutina zilnica.",
+        "Orice regres, stagnare sau diferenta clara intre parti ale corpului."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Ce poti face fara sa fortezi lucrurile"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Ofera timp de joaca pe podea, supravegheat si adaptat varstei.",
+        "Repeta activitati simple, fara presiune si fara a forta pozitii.",
+        "Noteaza achizitiile si intrebarile pentru consultul pediatric.",
+        "Cere evaluare cand exista ingrijorare persistenta, nu astepta doar comparand cu alti copii."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cand suni pediatrul in aceeasi zi"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Apare regres: copilul pierde o abilitate pe care o folosea clar.",
+        "Exista asimetrie persistenta, rigiditate, moliciune marcata sau lipsa de reactie.",
+        "Nu raspunde la sunete, privire sau interactiune asa cum o facea inainte.",
+        "Alimentatia, somnul sau starea generala se schimba impreuna cu dezvoltarea.",
+        "Parintele are ingrijorari repetate la mai multe activitati zilnice."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cand mergi la urgenta"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Regres brusc impreuna cu somnolenta, convulsii sau stare alterata.",
+        "Slabiciune evidenta pe o parte, pierdere de tonus sau reactie neobisnuita dupa lovitura.",
+        "Copilul este greu de trezit sau nu interactioneaza ca de obicei.",
+        "Orice schimbare neurologica brusca sau episod care sperie familia."
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": "Acest articol este educational. Pentru joaca pe podea, decizia corecta se bazeaza pe copilul real din fata ta: varsta, respiratie, hidratare, alimentatie, energie si evolutie in timp."
+    }
+  ]
+}

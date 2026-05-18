@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/plan-de-urgenta-pentru-parinti-in-primul-an-ce-tii-la-indemana.jpg",
-  "tags": [
-    "urgenta bebelus",
-    "plan familie",
-    "numere urgente",
-    "siguranta",
-    "primul an"
-  ],
-  "relatedArticles": [
-    11,
-    18,
-    20
-  ],
+  "tags": ["urgenta bebelus", "plan familie", "numere urgente", "siguranta", "primul an"],
+  "relatedArticles": [11, 18, 20],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Adultii casei stiu numarul de urgenta, adresa exacta si unde sunt datele importante",

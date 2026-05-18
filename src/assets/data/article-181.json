@@ -1,0 +1,169 @@
+{
+  "id": 181,
+  "title": "Somn intrerupt de dentitie: ce nu pui automat pe seama dintilor",
+  "slug": "somn-intrerupt-de-dentitie-ce-nu-pui-automat-pe-seama-dintilor",
+  "excerpt": "Somn intrerupt de dentitie poate fi interpretat corect doar in contextul varstei, starii generale, hidratarii si evolutiei pe cateva ore sau zile.",
+  "category": "Somn & Rutina",
+  "readTime": "7-10 min",
+  "publishedDate": "2026-05-18",
+  "author": "Echipa Editoriala Bebelul Meu",
+  "tags": [
+    "somn bebelus",
+    "rutina bebelus",
+    "treziri nocturne",
+    "somn rutina",
+    "somn intrerupt de dentitie"
+  ],
+  "relatedArticles": [25, 42, 98],
+  "answerSummary": "Somnul se interpreteaza in contextul varstei, meselor, ferestrelor de veghe, mediului de somn si sigurantei, nu dupa o noapte izolata.",
+  "review": {
+    "lastReviewed": "2026-05-18",
+    "reviewedBy": "Echipa editoriala Bebelul Meu",
+    "methodology": "Sinteza educationala bazata pe surse institutionale pediatrice si de sanatate publica; continutul nu inlocuieste evaluarea medicala."
+  },
+  "references": [
+    {
+      "label": "MedlinePlus - Children's Health",
+      "url": "https://medlineplus.gov/childrenshealth.html",
+      "publisher": "U.S. National Library of Medicine"
+    },
+    {
+      "label": "HealthyChildren.org - Baby",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/default.aspx",
+      "publisher": "American Academy of Pediatrics"
+    },
+    {
+      "label": "NHS - Your baby",
+      "url": "https://www.nhs.uk/baby/",
+      "publisher": "NHS"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Este mereu motiv de urgenta cand apare somn intrerupt de dentitie?",
+      "answer": "Nu intotdeauna. Conteaza varsta, starea generala, respiratia, hidratarea, alimentatia si daca simptomul se agraveaza sau se repeta."
+    },
+    {
+      "question": "Ce notez ca sa ajut pediatrul?",
+      "answer": "Noteaza ora aparitiei, durata, mesele, scutecele ude, temperatura daca exista, simptomele asociate si ce s-a schimbat fata de obiceiul copilului."
+    },
+    {
+      "question": "Cand nu mai astept acasa?",
+      "answer": "Nu astepta daca apar respiratie grea, copil greu de trezit, deshidratare, varsaturi neobisnuite, sange, febra la sugar mic sau stare generala clar alterata."
+    }
+  ],
+  "content": [
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "De ce contextul conteaza"
+    },
+    {
+      "type": "paragraph",
+      "content": "Cand observi somn intrerupt de dentitie, primul impuls este sa cauti o explicatie rapida. La bebelusi, acelasi semn poate avea sensuri diferite in functie de varsta, mese, somn, hidratare si starea generala."
+    },
+    {
+      "type": "paragraph",
+      "content": "Un episod izolat, la un copil vioi si bine hidratat, se interpreteaza diferit fata de un simptom care se repeta, se agraveaza sau vine impreuna cu respiratie modificata, refuz alimentar ori somnolenta neobisnuita."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cum separi o variatie de un semn de alarma"
+    },
+    {
+      "type": "table",
+      "table": {
+        "headers": ["Situatie", "Ce poate insemna", "Pas util"],
+        "rows": [
+          [
+            "Copilul ramane vioi, mananca si uda scutece",
+            "Poate fi o variatie de rutina",
+            "Monitorizezi fara schimbari bruste"
+          ],
+          [
+            "Simptomul se repeta, dar starea generala este buna",
+            "Merita notat pentru urmatorul control",
+            "Urmaresti pattern-ul 24-48 de ore"
+          ],
+          [
+            "Apar mese slabe, disconfort important sau somn neobisnuit",
+            "Poate cere discutie medicala",
+            "Suni pediatrul in aceeasi zi"
+          ],
+          [
+            "Respiratie grea, deshidratare, sange, letargie sau schimbare brusca",
+            "Semn de alarma",
+            "Ceri evaluare rapida"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Ce monitorizezi acasa"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Orele de culcare, trezirile si durata somnurilor de zi.",
+        "Ferestrele de veghe si semnele de oboseala sau suprastimulare.",
+        "Mesele dinainte de somn si eventualul disconfort dupa ele.",
+        "Mediul de somn: temperatura, lumina, zgomot si suprafata sigura.",
+        "Simptome asociate: febra, tuse, nas infundat, eruptii sau durere."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Ce poti face fara sa fortezi lucrurile"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Pastreaza o rutina scurta si repetabila, usor de reluat si dupa zile atipice.",
+        "Ajusteaza cate un element o data, ca sa vezi ce ajuta cu adevarat.",
+        "Respecta regulile de somn sigur chiar daca bebelusul pare sa doarma mai bine altfel.",
+        "Evita sa interpretezi orice trezire ca problema medicala daca starea generala este buna."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cand suni pediatrul in aceeasi zi"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Somnul se schimba brusc impreuna cu febra, tuse, respiratie grea sau alimentatie slaba.",
+        "Bebelusul este greu de trezit sau mult mai somnolent decat de obicei.",
+        "Trezirile se asociaza cu plans de durere sau refuz repetat al meselor.",
+        "Exista stagnare in greutate ori semne de deshidratare.",
+        "Parintele nu mai poate mentine conditii de somn sigur din cauza epuizarii."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "Cand mergi la urgenta"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Respiratie dificila, culoare schimbata sau copil greu de trezit.",
+        "Somnolenta marcata impreuna cu febra sau refuz alimentar.",
+        "Cadere, lovitura sau episod neobisnuit urmat de somn profund greu de intrerupt.",
+        "Orice situatie in care siguranta somnului nu poate fi pastrata."
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": "Acest articol este educational. Pentru somn intrerupt de dentitie, decizia corecta se bazeaza pe copilul real din fata ta: varsta, respiratie, hidratare, alimentatie, energie si evolutie in timp."
+    }
+  ]
+}

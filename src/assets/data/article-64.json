@@ -8,18 +8,8 @@
   "publishedDate": "2026-04-17",
   "author": "Echipa Editoriala Bebelul Meu",
   "imageUrl": "/assets/articles/infectia-urinara-la-bebelusi-semne-mai-putin-evidente.jpg",
-  "tags": [
-    "infectie urinara bebelus",
-    "uti sugar",
-    "febra fara focar",
-    "urina",
-    "pediatru"
-  ],
-  "relatedArticles": [
-    11,
-    18,
-    111
-  ],
+  "tags": ["infectie urinara bebelus", "uti sugar", "febra fara focar", "urina", "pediatru"],
+  "relatedArticles": [11, 18, 111],
   "content": [
     {
       "type": "heading",
@@ -42,11 +32,7 @@
     {
       "type": "table",
       "table": {
-        "headers": [
-          "Situatie",
-          "Cum o interpretezi",
-          "Actiune utila"
-        ],
+        "headers": ["Situatie", "Cum o interpretezi", "Actiune utila"],
         "rows": [
           [
             "Urina cu miros diferit, dar copilul este bine si fara febra",
