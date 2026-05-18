@@ -3,105 +3,259 @@
   backRoute="/"
   [title]="'settings.title' | translate"
   [subtitle]="'settings.subtitle' | translate"
-  icon="👤">
+  icon="👤"
+>
 </app-header>
 
-  <div class="page-content-wrapper">
+<div class="page-content-wrapper">
+  <div
+    [ngClass]="
+      isDarkMode
+        ? 'bg-gradient-to-br from-slate-950 via-blue-950/20 to-purple-950/20'
+        : 'bg-gradient-to-br from-slate-50 via-blue-50/20 to-purple-50/20'
+    "
+    class="min-h-screen pb-20 font-sans relative overflow-hidden"
+  >
+    <!-- Decorative Background Elements -->
+    <div
+      [ngClass]="
+        isDarkMode ? 'from-blue-900/10 to-purple-900/10' : 'from-blue-200/15 to-purple-200/15'
+      "
+      class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br rounded-full blur-3xl -z-10"
+    ></div>
+    <div
+      [ngClass]="isDarkMode ? 'from-cyan-900/10 to-blue-900/10' : 'from-cyan-200/15 to-blue-200/15'"
+      class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr rounded-full blur-3xl -z-10"
+    ></div>
 
-<div [ngClass]="isDarkMode ? 'bg-gradient-to-br from-slate-950 via-blue-950/20 to-purple-950/20' : 'bg-gradient-to-br from-slate-50 via-blue-50/20 to-purple-50/20'" class="min-h-screen pb-20 font-sans relative overflow-hidden">
-  <!-- Decorative Background Elements -->
-  <div [ngClass]="isDarkMode ? 'from-blue-900/10 to-purple-900/10' : 'from-blue-200/15 to-purple-200/15'" class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br rounded-full blur-3xl -z-10"></div>
-  <div [ngClass]="isDarkMode ? 'from-cyan-900/10 to-blue-900/10' : 'from-cyan-200/15 to-blue-200/15'" class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr rounded-full blur-3xl -z-10"></div>
-  
-  <div class="max-w-2xl mx-auto px-6 py-8 space-y-6 relative z-10">
-
-    <!-- Account Section (only on premium platform) -->
-    @if (!isAdSupported) {
-      <div [ngClass]="isDarkMode ? 'bg-slate-900/95 border-slate-800/50 shadow-slate-900/50 hover:shadow-slate-900/70' : 'bg-white/95 border-slate-100/50 shadow-slate-900/10 hover:shadow-slate-900/20'" class="backdrop-blur-xl rounded-3xl shadow-2xl border p-8 transition-all">
-        <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-2xl font-black mb-6 flex items-center gap-3">
+    <div class="max-w-2xl mx-auto px-6 py-8 space-y-6 relative z-10">
+      <!-- Account Section (only on premium platform) -->
+      @if (!isAdSupported) {
+      <div
+        [ngClass]="
+          isDarkMode
+            ? 'bg-slate-900/95 border-slate-800/50 shadow-slate-900/50 hover:shadow-slate-900/70'
+            : 'bg-white/95 border-slate-100/50 shadow-slate-900/10 hover:shadow-slate-900/20'
+        "
+        class="backdrop-blur-xl rounded-3xl shadow-2xl border p-8 transition-all"
+      >
+        <h2
+          [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'"
+          class="text-2xl font-black mb-6 flex items-center gap-3"
+        >
           <span class="text-3xl">👤</span>
           <span>{{ 'settings.yourAccount' | translate }}</span>
         </h2>
 
         @if (user()) {
-          <div class="space-y-4">
-            <div [ngClass]="isDarkMode ? 'from-blue-900/40 via-blue-900/20 to-blue-900/40 border-blue-800/40' : 'from-blue-50/60 via-blue-100/40 to-blue-50/60 border-blue-200/60'" class="flex items-center justify-between p-4 bg-gradient-to-br rounded-2xl border shadow-sm hover:shadow-md transition-all">
-              <div class="flex-1 min-w-0">
-                <p [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-600'" class="text-xs font-black uppercase tracking-widest">{{ 'settings.email' | translate }}</p>
-                <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-lg font-black mt-1 truncate" [title]="user()?.email">
-                  {{ (user()?.email?.length || 0) > 36 ? (user()?.email | slice:0:36) + '…' : (user()?.email || '—') }}
-                </p>
-              </div>
+        <div class="space-y-4">
+          <div
+            [ngClass]="
+              isDarkMode
+                ? 'from-blue-900/40 via-blue-900/20 to-blue-900/40 border-blue-800/40'
+                : 'from-blue-50/60 via-blue-100/40 to-blue-50/60 border-blue-200/60'
+            "
+            class="flex items-center justify-between p-4 bg-gradient-to-br rounded-2xl border shadow-sm hover:shadow-md transition-all"
+          >
+            <div class="flex-1 min-w-0">
+              <p
+                [ngClass]="isDarkMode ? 'text-blue-400' : 'text-blue-600'"
+                class="text-xs font-black uppercase tracking-widest"
+              >
+                {{ 'settings.email' | translate }}
+              </p>
+              <p
+                [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'"
+                class="text-lg font-black mt-1 truncate"
+                [title]="user()?.email"
+              >
+                {{
+                  (user()?.email?.length || 0) > 36
+                    ? (user()?.email | slice : 0 : 36) + '…'
+                    : user()?.email || '—'
+                }}
+              </p>
             </div>
-
-            <div [ngClass]="isDarkMode ? 'from-purple-900/40 via-purple-900/20 to-purple-900/40 border-purple-800/40' : 'from-purple-50/60 via-purple-100/40 to-purple-50/60 border-purple-200/60'" class="flex items-center justify-between p-4 bg-gradient-to-br rounded-2xl border shadow-sm hover:shadow-md transition-all">
-              <div>
-                <p [ngClass]="isDarkMode ? 'text-purple-400' : 'text-purple-600'" class="text-xs font-black uppercase tracking-widest">{{ 'settings.accountType' | translate }}</p>
-                <p [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-lg font-black mt-1">{{ accessLabel() }}</p>
-                @if (isTrialActive()) {
-                  <p [ngClass]="isDarkMode ? 'text-purple-400' : 'text-purple-600'" class="text-xs mt-1">{{ 'settings.trialDaysRemaining' | translate: { days: trialDaysLeft() } }}</p>
-                }
-              </div>
-            </div>
-
-            @if (hasPaidPlan() && !isTrialActive()) {
-              <button (click)="openPortal()"
-                      class="w-full py-4 bg-gradient-to-r from-purple-500 via-purple-600 to-indigo-600 hover:from-purple-600 hover:via-purple-700 hover:to-indigo-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg">
-                💳 {{ 'settings.manageSubscription' | translate }}
-              </button>
-            } @else {
-              <a routerLink="/upgrade"
-                 class="block w-full py-4 bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg text-center">
-                ⭐ {{ 'settings.upgradeToPro' | translate }}
-              </a>
-            }
-
-            <button (click)="logout()"
-                    class="w-full py-4 bg-gradient-to-r from-red-500 via-red-600 to-rose-600 hover:from-red-600 hover:via-red-700 hover:to-rose-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg">
-              🚪 {{ 'settings.logout' | translate }}
-            </button>
           </div>
+
+          <div
+            [ngClass]="
+              isDarkMode
+                ? 'from-purple-900/40 via-purple-900/20 to-purple-900/40 border-purple-800/40'
+                : 'from-purple-50/60 via-purple-100/40 to-purple-50/60 border-purple-200/60'
+            "
+            class="flex items-center justify-between p-4 bg-gradient-to-br rounded-2xl border shadow-sm hover:shadow-md transition-all"
+          >
+            <div>
+              <p
+                [ngClass]="isDarkMode ? 'text-purple-400' : 'text-purple-600'"
+                class="text-xs font-black uppercase tracking-widest"
+              >
+                {{ 'settings.accountType' | translate }}
+              </p>
+              <p
+                [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'"
+                class="text-lg font-black mt-1"
+              >
+                {{ accessLabel() }}
+              </p>
+              @if (isTrialActive()) {
+              <p
+                [ngClass]="isDarkMode ? 'text-purple-400' : 'text-purple-600'"
+                class="text-xs mt-1"
+              >
+                {{ 'settings.trialDaysRemaining' | translate : { days: trialDaysLeft() } }}
+              </p>
+              }
+            </div>
+          </div>
+
+          @if (hasPaidPlan() && !isTrialActive()) {
+          <button
+            (click)="openPortal()"
+            class="w-full py-4 bg-gradient-to-r from-purple-500 via-purple-600 to-indigo-600 hover:from-purple-600 hover:via-purple-700 hover:to-indigo-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg"
+          >
+            💳 {{ 'settings.manageSubscription' | translate }}
+          </button>
+          } @else {
+          <a
+            routerLink="/upgrade"
+            class="block w-full py-4 bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg text-center"
+          >
+            ⭐ {{ 'settings.upgradeToPro' | translate }}
+          </a>
+          }
+
+          <button
+            (click)="logout()"
+            class="w-full py-4 bg-gradient-to-r from-red-500 via-red-600 to-rose-600 hover:from-red-600 hover:via-red-700 hover:to-rose-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg"
+          >
+            🚪 {{ 'settings.logout' | translate }}
+          </button>
+        </div>
         } @else {
-          <div class="text-center py-12">
-            <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="font-black mb-6 text-lg">{{ 'settings.notAuthenticated' | translate }}</p>
-            <a routerLink="/login" class="inline-block px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-2xl font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
-              🔐 {{ 'settings.login' | translate }}
-            </a>
-          </div>
+        <div class="text-center py-12">
+          <p
+            [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'"
+            class="font-black mb-6 text-lg"
+          >
+            {{ 'settings.notAuthenticated' | translate }}
+          </p>
+          <a
+            routerLink="/login"
+            class="inline-block px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-2xl font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+          >
+            🔐 {{ 'settings.login' | translate }}
+          </a>
+        </div>
         }
       </div>
-    }
+      }
     </div>
 
     <!-- About Section -->
-    <div [ngClass]="isDarkMode ? 'bg-slate-900/95 border-slate-800/50 shadow-slate-900/50 hover:shadow-slate-900/70' : 'bg-white/95 border-slate-100/50 shadow-slate-900/10 hover:shadow-slate-900/20'" class="backdrop-blur-xl rounded-3xl shadow-2xl border p-8 transition-all">
-      <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-2xl font-black mb-6 flex items-center gap-3">
+    <div
+      [ngClass]="
+        isDarkMode
+          ? 'bg-slate-900/95 border-slate-800/50 shadow-slate-900/50 hover:shadow-slate-900/70'
+          : 'bg-white/95 border-slate-100/50 shadow-slate-900/10 hover:shadow-slate-900/20'
+      "
+      class="backdrop-blur-xl rounded-3xl shadow-2xl border p-8 transition-all"
+    >
+      <h2
+        [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'"
+        class="text-2xl font-black mb-6 flex items-center gap-3"
+      >
         <span class="text-3xl">ℹ️</span>
         <span>{{ 'settings.about' | translate }}</span>
       </h2>
 
       <div class="space-y-3">
-        <div [ngClass]="isDarkMode ? 'from-slate-800 to-slate-800/60 border-slate-700/60 hover:bg-slate-800' : 'from-slate-50/60 to-slate-100/60 border-slate-200/60 hover:bg-slate-100/60'" class="flex justify-between items-center p-4 bg-gradient-to-br rounded-2xl border shadow-sm hover:shadow-md transition-all">
-          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="text-sm font-black uppercase tracking-wide">{{ 'settings.version' | translate }}</span>
-          <span [ngClass]="isDarkMode ? 'text-blue-400 bg-blue-900/40' : 'text-blue-600 bg-blue-50/70'" class="text-sm font-black px-3 py-1 rounded-lg">v{{ appVersion }}</span>
-        </div>
-        
-        <!-- Platform Info -->
-        <div [ngClass]="isDarkMode ? 'from-green-900/40 to-emerald-900/40 border-green-800/40 hover:bg-emerald-900/50' : 'from-green-50/60 to-emerald-100/60 border-green-200/60 hover:bg-emerald-100/60'" class="flex justify-between items-center p-4 bg-gradient-to-br rounded-2xl border shadow-sm hover:shadow-md transition-all">
-          <span [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'" class="text-sm font-black uppercase tracking-wide">{{ 'settings.platform' | translate }}</span>
-          <span [ngClass]="isDarkMode ? 'text-green-400 bg-green-900/40' : 'text-green-600 bg-green-50/70'" class="text-sm font-black px-3 py-1 rounded-lg">{{ appInfo.getPlatformLabel() }}</span>
+        <div
+          [ngClass]="
+            isDarkMode
+              ? 'from-slate-800 to-slate-800/60 border-slate-700/60 hover:bg-slate-800'
+              : 'from-slate-50/60 to-slate-100/60 border-slate-200/60 hover:bg-slate-100/60'
+          "
+          class="flex justify-between items-center p-4 bg-gradient-to-br rounded-2xl border shadow-sm hover:shadow-md transition-all"
+        >
+          <span
+            [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'"
+            class="text-sm font-black uppercase tracking-wide"
+            >{{ 'settings.version' | translate }}</span
+          >
+          <span
+            [ngClass]="isDarkMode ? 'text-blue-400 bg-blue-900/40' : 'text-blue-600 bg-blue-50/70'"
+            class="text-sm font-black px-3 py-1 rounded-lg"
+            >v{{ appVersion }}</span
+          >
         </div>
 
-        <a routerLink="/resources" [ngClass]="isDarkMode ? 'from-indigo-900/30 to-purple-900/30 border-indigo-800/40 hover:from-indigo-900/50 hover:to-purple-900/50 text-slate-200' : 'from-indigo-50/60 to-purple-100/60 border-indigo-200/60 hover:from-indigo-100/60 hover:to-purple-100 text-slate-800'" class="block p-4 bg-gradient-to-br rounded-2xl border font-black transition-all shadow-sm hover:shadow-md">
+        <!-- Platform Info -->
+        <div
+          [ngClass]="
+            isDarkMode
+              ? 'from-green-900/40 to-emerald-900/40 border-green-800/40 hover:bg-emerald-900/50'
+              : 'from-green-50/60 to-emerald-100/60 border-green-200/60 hover:bg-emerald-100/60'
+          "
+          class="flex justify-between items-center p-4 bg-gradient-to-br rounded-2xl border shadow-sm hover:shadow-md transition-all"
+        >
+          <span
+            [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-700'"
+            class="text-sm font-black uppercase tracking-wide"
+            >{{ 'settings.platform' | translate }}</span
+          >
+          <span
+            [ngClass]="
+              isDarkMode ? 'text-green-400 bg-green-900/40' : 'text-green-600 bg-green-50/70'
+            "
+            class="text-sm font-black px-3 py-1 rounded-lg"
+            >{{ appInfo.getPlatformLabel() }}</span
+          >
+        </div>
+
+        <a
+          href="/resources/"
+          [ngClass]="
+            isDarkMode
+              ? 'from-indigo-900/30 to-purple-900/30 border-indigo-800/40 hover:from-indigo-900/50 hover:to-purple-900/50 text-slate-200'
+              : 'from-indigo-50/60 to-purple-100/60 border-indigo-200/60 hover:from-indigo-100/60 hover:to-purple-100 text-slate-800'
+          "
+          class="block p-4 bg-gradient-to-br rounded-2xl border font-black transition-all shadow-sm hover:shadow-md"
+        >
           {{ 'settings.resourcesArticles' | translate }}
         </a>
-        <button (click)="goToChangelog()" [ngClass]="isDarkMode ? 'from-blue-900/30 to-blue-900/20 border-blue-800/40 hover:from-blue-900/50 hover:to-blue-800/50 text-slate-200' : 'from-blue-50/60 to-blue-100/60 border-blue-200/60 hover:from-blue-100/60 hover:to-blue-100 text-slate-800'" class="w-full text-left p-4 bg-gradient-to-br rounded-2xl border font-black transition-all shadow-sm hover:shadow-md">
+        <button
+          (click)="goToChangelog()"
+          [ngClass]="
+            isDarkMode
+              ? 'from-blue-900/30 to-blue-900/20 border-blue-800/40 hover:from-blue-900/50 hover:to-blue-800/50 text-slate-200'
+              : 'from-blue-50/60 to-blue-100/60 border-blue-200/60 hover:from-blue-100/60 hover:to-blue-100 text-slate-800'
+          "
+          class="w-full text-left p-4 bg-gradient-to-br rounded-2xl border font-black transition-all shadow-sm hover:shadow-md"
+        >
           {{ 'settings.changelog' | translate }}
         </button>
-        <a routerLink="/privacy" [ngClass]="isDarkMode ? 'from-slate-800/50 to-slate-900/30 border-slate-700/40 hover:from-slate-800 hover:to-slate-900/50 text-slate-200' : 'from-slate-50/60 to-slate-100/60 border-slate-200/60 hover:from-slate-100/60 hover:to-slate-100 text-slate-800'" class="block p-4 bg-gradient-to-br rounded-2xl border font-black transition-all shadow-sm hover:shadow-md">
+        <a
+          routerLink="/privacy"
+          [ngClass]="
+            isDarkMode
+              ? 'from-slate-800/50 to-slate-900/30 border-slate-700/40 hover:from-slate-800 hover:to-slate-900/50 text-slate-200'
+              : 'from-slate-50/60 to-slate-100/60 border-slate-200/60 hover:from-slate-100/60 hover:to-slate-100 text-slate-800'
+          "
+          class="block p-4 bg-gradient-to-br rounded-2xl border font-black transition-all shadow-sm hover:shadow-md"
+        >
           {{ 'settings.privacyPolicy' | translate }}
         </a>
-        <a routerLink="/terms" [ngClass]="isDarkMode ? 'from-slate-800/50 to-slate-900/30 border-slate-700/40 hover:from-slate-800 hover:to-slate-900/50 text-slate-200' : 'from-slate-50/60 to-slate-100/60 border-slate-200/60 hover:from-slate-100/60 hover:to-slate-100 text-slate-800'" class="block p-4 bg-gradient-to-br rounded-2xl border font-black transition-all shadow-sm hover:shadow-md">
+        <a
+          routerLink="/terms"
+          [ngClass]="
+            isDarkMode
+              ? 'from-slate-800/50 to-slate-900/30 border-slate-700/40 hover:from-slate-800 hover:to-slate-900/50 text-slate-200'
+              : 'from-slate-50/60 to-slate-100/60 border-slate-200/60 hover:from-slate-100/60 hover:to-slate-100 text-slate-800'
+          "
+          class="block p-4 bg-gradient-to-br rounded-2xl border font-black transition-all shadow-sm hover:shadow-md"
+        >
           {{ 'settings.termsOfService' | translate }}
         </a>
       </div>
@@ -109,67 +263,106 @@
 
     <!-- Danger Zone Section (only if user is logged in and premium) -->
     @if (user() && !isAdSupported) {
-      <div [ngClass]="isDarkMode ? 'bg-slate-900/95 border-red-900/40 shadow-slate-900/50 hover:shadow-slate-900/70' : 'bg-white/95 border-red-200/50 shadow-slate-900/10 hover:shadow-slate-900/20'" class="backdrop-blur-xl rounded-3xl shadow-2xl border p-8 transition-all">
-        <h2 [ngClass]="isDarkMode ? 'text-red-400' : 'text-red-600'" class="text-2xl font-black mb-2 flex items-center gap-3">
-          <span class="text-3xl">⚠️</span>
-          <span>{{ 'settings.deleteAccount' | translate }}</span>
-        </h2>
-        <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-sm font-medium mb-6 ml-12 leading-relaxed">
-          {{ 'settings.deleteAccountDescription' | translate }}
-        </p>
+    <div
+      [ngClass]="
+        isDarkMode
+          ? 'bg-slate-900/95 border-red-900/40 shadow-slate-900/50 hover:shadow-slate-900/70'
+          : 'bg-white/95 border-red-200/50 shadow-slate-900/10 hover:shadow-slate-900/20'
+      "
+      class="backdrop-blur-xl rounded-3xl shadow-2xl border p-8 transition-all"
+    >
+      <h2
+        [ngClass]="isDarkMode ? 'text-red-400' : 'text-red-600'"
+        class="text-2xl font-black mb-2 flex items-center gap-3"
+      >
+        <span class="text-3xl">⚠️</span>
+        <span>{{ 'settings.deleteAccount' | translate }}</span>
+      </h2>
+      <p
+        [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'"
+        class="text-sm font-medium mb-6 ml-12 leading-relaxed"
+      >
+        {{ 'settings.deleteAccountDescription' | translate }}
+      </p>
 
-        <button (click)="openDeleteConfirm()"
-                class="w-full py-4 bg-gradient-to-r from-red-500 via-red-600 to-rose-600 hover:from-red-600 hover:via-red-700 hover:to-rose-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg">
-          {{ 'settings.deleteAccountButton' | translate }}
-        </button>
-      </div>
+      <button
+        (click)="openDeleteConfirm()"
+        class="w-full py-4 bg-gradient-to-r from-red-500 via-red-600 to-rose-600 hover:from-red-600 hover:via-red-700 hover:to-rose-700 text-white rounded-2xl font-black shadow-xl hover:shadow-2xl transition-all active:scale-95 hover:-translate-y-1 text-lg"
+      >
+        {{ 'settings.deleteAccountButton' | translate }}
+      </button>
+    </div>
     }
-
   </div>
 </div>
 
 <!-- Delete Confirmation Modal (only for non ad-supported) -->
 @if (showDeleteConfirm() && !isAdSupported) {
-  <div [ngClass]="isDarkMode ? 'bg-black/50' : 'bg-black/50'" class="fixed inset-0 flex items-center justify-center z-50 p-4">
-    <div [ngClass]="isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'" class="rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4 border">
-      <h3 [ngClass]="isDarkMode ? 'text-red-400' : 'text-red-600'" class="text-xl font-black flex items-center gap-2">
-        <span class="text-2xl">⚠️</span>
-        {{ 'settings.confirmDelete' | translate }}
-      </h3>
+<div
+  [ngClass]="isDarkMode ? 'bg-black/50' : 'bg-black/50'"
+  class="fixed inset-0 flex items-center justify-center z-50 p-4"
+>
+  <div
+    [ngClass]="isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'"
+    class="rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4 border"
+  >
+    <h3
+      [ngClass]="isDarkMode ? 'text-red-400' : 'text-red-600'"
+      class="text-xl font-black flex items-center gap-2"
+    >
+      <span class="text-2xl">⚠️</span>
+      {{ 'settings.confirmDelete' | translate }}
+    </h3>
 
-      <p [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-700'" class="font-bold">
-        {{ 'settings.confirmDeleteMessage' | translate }}
-      </p>
+    <p [ngClass]="isDarkMode ? 'text-slate-200' : 'text-slate-700'" class="font-bold">
+      {{ 'settings.confirmDeleteMessage' | translate }}
+    </p>
 
-      <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-sm">
-        {{ 'settings.deleteAccountWarning' | translate }}
-      </p>
+    <p [ngClass]="isDarkMode ? 'text-slate-400' : 'text-slate-600'" class="text-sm">
+      {{ 'settings.deleteAccountWarning' | translate }}
+    </p>
 
-      @if (deleteError()) {
-        <div [ngClass]="isDarkMode ? 'bg-red-900/30 border-red-800 text-red-300' : 'bg-red-100 border-red-300 text-red-700'" class="p-3 border rounded-lg text-sm font-bold">
-          {{ deleteError() }}
-        </div>
-      }
+    @if (deleteError()) {
+    <div
+      [ngClass]="
+        isDarkMode
+          ? 'bg-red-900/30 border-red-800 text-red-300'
+          : 'bg-red-100 border-red-300 text-red-700'
+      "
+      class="p-3 border rounded-lg text-sm font-bold"
+    >
+      {{ deleteError() }}
+    </div>
+    }
 
-      <div class="flex gap-3 pt-4">
-        <button (click)="cancelDelete()"
-                [disabled]="isDeleting()"
-                [ngClass]="isDarkMode ? 'bg-slate-800 hover:bg-slate-700 disabled:bg-slate-900 text-slate-300' : 'bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 text-slate-700'"
-                class="flex-1 py-3 rounded-xl font-black transition-all">
-          {{ 'common.cancel' | translate }}
-        </button>
-        <button (click)="confirmDelete()"
-                [disabled]="isDeleting()"
-                class="flex-1 py-3 bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 disabled:from-red-400 disabled:to-rose-500 text-white rounded-xl font-black transition-all active:scale-95">
-          {{ isDeleting() ? ('settings.deleting' | translate) : ('settings.deletePermanent' | translate) }}
-        </button>
-      </div>
+    <div class="flex gap-3 pt-4">
+      <button
+        (click)="cancelDelete()"
+        [disabled]="isDeleting()"
+        [ngClass]="
+          isDarkMode
+            ? 'bg-slate-800 hover:bg-slate-700 disabled:bg-slate-900 text-slate-300'
+            : 'bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 text-slate-700'
+        "
+        class="flex-1 py-3 rounded-xl font-black transition-all"
+      >
+        {{ 'common.cancel' | translate }}
+      </button>
+      <button
+        (click)="confirmDelete()"
+        [disabled]="isDeleting()"
+        class="flex-1 py-3 bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 disabled:from-red-400 disabled:to-rose-500 text-white rounded-xl font-black transition-all active:scale-95"
+      >
+        {{
+          isDeleting()
+            ? ('settings.deleting' | translate)
+            : ('settings.deletePermanent' | translate)
+        }}
+      </button>
     </div>
   </div>
+</div>
 }
 
-<app-page-footer
-  backRoute="/"
-  [backLabel]="'common.back' | translate"
-  [showAdd]="false">
+<app-page-footer backRoute="/" [backLabel]="'common.back' | translate" [showAdd]="false">
 </app-page-footer>

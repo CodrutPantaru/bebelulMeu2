@@ -51,7 +51,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
       const article = this.articleService.getArticleBySlug(slug);
 
       if (!article) {
-        this.router.navigate(['/resources']);
+        this.router.navigateByUrl('/resources/');
         return;
       }
 
@@ -79,11 +79,8 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
     });
   }
 
-  openArticle(slug: string) {
-    const article = this.article();
-    if (!article) return;
-    this.router.navigate(['/resources', slug]);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  articleUrl(slug: string): string {
+    return `/resources/${slug}/`;
   }
 
   navigateToFeature(feature: string) {

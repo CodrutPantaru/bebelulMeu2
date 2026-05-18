@@ -40,7 +40,7 @@
 
         <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
           @for (topic of topicHubs(); track topic.slug) {
-          <a class="topic-hub-card" [routerLink]="['/resources/topic', topic.slug]">
+          <a class="topic-hub-card" [href]="topicUrl(topic.slug)">
             <div class="flex items-center justify-between gap-3">
               <h3 class="text-lg font-black text-slate-900">{{ topic.title }}</h3>
               <span class="text-xs font-black text-sky-700 bg-sky-100 rounded-full px-3 py-1">{{
@@ -66,7 +66,7 @@
           <p class="text-slate-600 mt-2 text-sm leading-6">
             Fiecare articol poate afisa data ultimei revizuiri si surse institutionale.
           </p>
-          <a routerLink="/politica-editoriala" class="trust-link">Vezi politica editoriala</a>
+          <a href="/politica-editoriala/" class="trust-link">Vezi politica editoriala</a>
         </div>
         <div class="trust-card">
           <h3 class="text-lg font-black text-slate-900">Limita importanta</h3>
@@ -97,9 +97,9 @@
       } @else {
       <div class="grid md:grid-cols-2 gap-6">
         @for (article of articles(); track article.id) {
-        <div
+        <a
           class="resource-article-card group relative overflow-hidden bg-white rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all cursor-pointer"
-          (click)="openArticle(article.slug)"
+          [href]="articleUrl(article.slug)"
         >
           <!-- Card Background Gradient -->
           <div
@@ -160,7 +160,7 @@
               {{ 'resources.readMore' | translate }} →
             </div>
           </div>
-        </div>
+        </a>
         }
       </div>
       }

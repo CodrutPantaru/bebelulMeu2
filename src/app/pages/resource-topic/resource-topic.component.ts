@@ -70,4 +70,8 @@ export class ResourceTopicComponent {
       );
     });
   }
+
+  articleUrl(slug: string): string {
+    return `/resources/${slug}/`;
+  }
 }

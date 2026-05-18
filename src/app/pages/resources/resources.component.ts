@@ -1,6 +1,6 @@
 import { Component, inject, computed, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ArticleService } from '../../services/article.service';
 import { SeoService } from '../../services/seo.service';
@@ -17,7 +17,6 @@ import { PageFooterComponent } from '../../components/page-footer/page-footer.co
 })
 export class ResourcesComponent {
   articleService = inject(ArticleService); // Made public for template access
-  private router = inject(Router);
   private seo = inject(SeoService);
   private translate = inject(TranslateService);
 
@@ -80,8 +79,12 @@ export class ResourcesComponent {
     this.searchQuery.set(input.value);
   }
 
-  openArticle(slug: string) {
-    this.router.navigate(['/resources', slug]);
+  articleUrl(slug: string): string {
+    return `/resources/${slug}/`;
+  }
+
+  topicUrl(slug: string): string {
+    return `/resources/topic/${slug}/`;
   }
 
   getPremiumBadgeText(premiumFeature: string): string {

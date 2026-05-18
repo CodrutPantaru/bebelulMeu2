@@ -182,7 +182,7 @@ export const routes: Routes = [
         (m) => m.ArticleDetailComponent
       ),
   },
-  { path: 'h/:topic', redirectTo: 'resources/topic/:topic', pathMatch: 'full' },
+  { path: 'h/:topic', redirectTo: 'resources/topic/:topic/', pathMatch: 'full' },
 
   // Free tracking tools
   {

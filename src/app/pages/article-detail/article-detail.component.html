@@ -252,9 +252,9 @@
         </h2>
         <div class="grid md:grid-cols-2 gap-6">
           @for (related of relatedArticles(); track related.id) {
-          <div
+          <a
             class="related-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer hover:shadow-2xl hover:-translate-y-1 transition-all"
-            (click)="openArticle(related.slug)"
+            [href]="articleUrl(related.slug)"
           >
             <div class="p-6">
               <div class="flex items-center gap-2 mb-3">
@@ -269,7 +269,7 @@
                 {{ related.excerpt }}
               </p>
             </div>
-          </div>
+          </a>
           }
         </div>
       </div>

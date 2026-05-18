@@ -1988,7 +1988,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   navigateToRefluxResources() {
-    this.router.navigate(['/resources/topic/reflux-la-bebelusi']);
+    this.router.navigateByUrl('/resources/topic/reflux-la-bebelusi/');
   }
 
   navigateToDiversificare() {

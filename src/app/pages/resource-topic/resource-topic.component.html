@@ -40,7 +40,7 @@
         <div class="trust-card">
           <h2>Surse</h2>
           <p>Legam continutul de surse pediatrice si institutionale.</p>
-          <a routerLink="/politica-editoriala">Vezi politica editoriala</a>
+          <a href="/politica-editoriala/">Vezi politica editoriala</a>
         </div>
         <div class="trust-card">
           <h2>Limita importanta</h2>
@@ -57,7 +57,7 @@
 
         <div class="articles-grid">
           @for (article of articles(); track article.id) {
-          <a class="article-card" [routerLink]="['/resources', article.slug]">
+          <a class="article-card" [href]="articleUrl(article.slug)">
             <p class="meta">{{ article.category }} • {{ article.readTime }}</p>
             <h3>{{ article.title }}</h3>
             <p>{{ article.answerSummary || article.excerpt }}</p>
