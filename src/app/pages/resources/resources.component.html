@@ -3,74 +3,85 @@
   backRoute="/"
   [title]="'resources.title' | translate"
   [subtitle]="'resources.subtitle' | translate"
-  icon="📚">
+  icon="📚"
+>
 </app-header>
 
-  <div class="page-content-wrapper">
-
-<div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 min-h-screen pb-24">
-  <div class="max-w-5xl mx-auto px-6 pt-20">
-
-    <!-- Search Bar -->
-    <div class="mb-8">
-      <div class="relative">
-        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl">🔍</span>
-        <input
-          type="text"
-          [placeholder]="'resources.searchPlaceholder' | translate"
-          class="w-full pl-12 pr-4 py-3.5 rounded-2xl text-slate-900 text-sm font-medium shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white placeholder:text-slate-400"
-          [value]="searchQuery()"
-          (input)="onSearch($event)"
-        />
-      </div>
-    </div>
-
-    <section class="mb-10 bg-white rounded-3xl shadow-xl p-6 md:p-8">
-      <div class="mb-5">
-        <p class="text-xs font-black tracking-widest text-sky-700 uppercase">Topic hubs</p>
-        <h2 class="text-2xl font-black text-slate-900 mt-2">Clustere usor de citat si usor de parcurs</h2>
-        <p class="text-slate-600 mt-3 max-w-3xl">
-          Am grupat articolele pe intrebari mari ale parintilor: respiratie, febra, hranire, somn, digestie, piele si primele saptamani.
-        </p>
+<div class="page-content-wrapper">
+  <div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 min-h-screen pb-24">
+    <div class="max-w-5xl mx-auto px-6 pt-20">
+      <!-- Search Bar -->
+      <div class="mb-8">
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl">🔍</span>
+          <input
+            type="text"
+            [placeholder]="'resources.searchPlaceholder' | translate"
+            class="w-full pl-12 pr-4 py-3.5 rounded-2xl text-slate-900 text-sm font-medium shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white placeholder:text-slate-400"
+            [value]="searchQuery()"
+            (input)="onSearch($event)"
+          />
+        </div>
       </div>
 
-      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
-        @for (topic of topicHubs(); track topic.slug) {
-          <a
-            class="topic-hub-card"
-            [routerLink]="['/h', topic.slug]">
+      <section class="mb-10 bg-white rounded-3xl shadow-xl p-6 md:p-8">
+        <div class="mb-5">
+          <p class="text-xs font-black tracking-widest text-sky-700 uppercase">Topic hubs</p>
+          <h2 class="text-2xl font-black text-slate-900 mt-2">
+            Clustere usor de citat si usor de parcurs
+          </h2>
+          <p class="text-slate-600 mt-3 max-w-3xl">
+            Am grupat articolele pe intrebari mari ale parintilor: respiratie, febra, hranire, somn,
+            digestie, piele si primele saptamani.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+          @for (topic of topicHubs(); track topic.slug) {
+          <a class="topic-hub-card" [routerLink]="['/resources/topic', topic.slug]">
             <div class="flex items-center justify-between gap-3">
               <h3 class="text-lg font-black text-slate-900">{{ topic.title }}</h3>
-              <span class="text-xs font-black text-sky-700 bg-sky-100 rounded-full px-3 py-1">{{ topic.count }}</span>
+              <span class="text-xs font-black text-sky-700 bg-sky-100 rounded-full px-3 py-1">{{
+                topic.count
+              }}</span>
             </div>
             <p class="text-slate-600 mt-3 text-sm leading-6">{{ topic.shortAnswer }}</p>
           </a>
-        }
-      </div>
-    </section>
+          }
+        </div>
+      </section>
 
-    <section class="mb-10 grid md:grid-cols-3 gap-4">
-      <div class="trust-card">
-        <h3 class="text-lg font-black text-slate-900">Cum sunt scrise</h3>
-        <p class="text-slate-600 mt-2 text-sm leading-6">Format direct: ce inseamna, ce urmaresti acasa, cand suni medicul, cand mergi la urgenta.</p>
-      </div>
-      <div class="trust-card">
-        <h3 class="text-lg font-black text-slate-900">Surse si revizuire</h3>
-        <p class="text-slate-600 mt-2 text-sm leading-6">Fiecare articol poate afisa data ultimei revizuiri si surse institutionale.</p>
-        <a routerLink="/politica-editoriala" class="trust-link">Vezi politica editoriala</a>
-      </div>
-      <div class="trust-card">
-        <h3 class="text-lg font-black text-slate-900">Limita importanta</h3>
-        <p class="text-slate-600 mt-2 text-sm leading-6">Continut educational, nu diagnostic individual.</p>
-        <a routerLink="/medical-disclaimer" class="trust-link">Vezi disclaimerul medical</a>
-      </div>
-    </section>
+      <section class="mb-10 grid md:grid-cols-3 gap-4">
+        <div class="trust-card">
+          <h3 class="text-lg font-black text-slate-900">Cum sunt scrise</h3>
+          <p class="text-slate-600 mt-2 text-sm leading-6">
+            Format direct: ce inseamna, ce urmaresti acasa, cand suni medicul, cand mergi la
+            urgenta.
+          </p>
+        </div>
+        <div class="trust-card">
+          <h3 class="text-lg font-black text-slate-900">Surse si revizuire</h3>
+          <p class="text-slate-600 mt-2 text-sm leading-6">
+            Fiecare articol poate afisa data ultimei revizuiri si surse institutionale.
+          </p>
+          <a routerLink="/politica-editoriala" class="trust-link">Vezi politica editoriala</a>
+        </div>
+        <div class="trust-card">
+          <h3 class="text-lg font-black text-slate-900">Limita importanta</h3>
+          <p class="text-slate-600 mt-2 text-sm leading-6">
+            Continut educational, nu diagnostic individual.
+          </p>
+          <a routerLink="/medical-disclaimer" class="trust-link">Vezi disclaimerul medical</a>
+        </div>
+      </section>
 
-    <!-- Articles Grid -->
-    @if (articles().length === 0) {
+      <!-- Articles Grid -->
+      @if (articles().length === 0) {
       <div class="bg-white rounded-3xl shadow-xl p-12 text-center">
         <div class="text-6xl mb-4">🔍</div>
-        <h3 class="text-2xl font-black text-slate-900 mb-2">{{ 'resources.noArticlesFound' | translate }}</h3>
+        <h3 class="text-2xl font-black text-slate-900 mb-2">
+          {{ 'resources.noArticlesFound' | translate }}
+        </h3>
         <p class="text-slate-600 mb-6 max-w-sm mx-auto">
           {{ 'resources.tryDifferentSearch' | translate }}
         </p>
@@ -81,72 +92,75 @@
           {{ 'resources.seeAllArticles' | translate }}
         </button>
       </div>
-    } @else {
+      } @else {
       <div class="grid md:grid-cols-2 gap-6">
         @for (article of articles(); track article.id) {
+        <div
+          class="group relative overflow-hidden bg-white rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all cursor-pointer"
+          (click)="openArticle(article.slug)"
+        >
+          <!-- Card Background Gradient -->
           <div
-            class="group relative overflow-hidden bg-white rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all cursor-pointer"
-            (click)="openArticle(article.slug)"
-          >
-            <!-- Card Background Gradient -->
-            <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/5 via-transparent to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            
-            <div class="relative p-6 md:p-7 space-y-4">
-              <!-- Category Badge & Meta -->
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-3 py-1 text-xs font-black bg-indigo-100 text-indigo-700 rounded-full">
-                  {{ article.category }}
-                </span>
-                <span class="text-slate-400">•</span>
-                <span class="text-xs text-slate-500 font-semibold">{{ article.readTime }}</span>
-              </div>
+            class="absolute inset-0 bg-gradient-to-br from-indigo-600/5 via-transparent to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity"
+          ></div>
 
-              <!-- Title -->
-              <div>
-                <h3 class="text-xl font-black text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-2 leading-tight">
-                  {{ article.title }}
-                </h3>
-              </div>
+          <div class="relative p-6 md:p-7 space-y-4">
+            <!-- Category Badge & Meta -->
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-3 py-1 text-xs font-black bg-indigo-100 text-indigo-700 rounded-full">
+                {{ article.category }}
+              </span>
+              <span class="text-slate-400">•</span>
+              <span class="text-xs text-slate-500 font-semibold">{{ article.readTime }}</span>
+            </div>
 
-              <!-- Excerpt -->
-              <p class="text-sm text-slate-600 line-clamp-2">
-                {{ article.excerpt }}
-              </p>
+            <!-- Title -->
+            <div>
+              <h3
+                class="text-xl font-black text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-2 leading-tight"
+              >
+                {{ article.title }}
+              </h3>
+            </div>
 
-              <!-- Author -->
-              <div class="flex items-center gap-2 text-xs text-slate-500 pt-2">
-                <span>👤</span>
-                <span class="font-semibold">{{ article.author }}</span>
-              </div>
+            <!-- Excerpt -->
+            <p class="text-sm text-slate-600 line-clamp-2">
+              {{ article.excerpt }}
+            </p>
 
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5 pt-2">
-                @for (tag of article.tags.slice(0, 3); track tag) {
-                  <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg">
-                    #{{ tag }}
-                  </span>
-                }
-                @if (article.tags.length > 3) {
-                  <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg">
-                    +{{ article.tags.length - 3 }}
-                  </span>
-                }
-              </div>
+            <!-- Author -->
+            <div class="flex items-center gap-2 text-xs text-slate-500 pt-2">
+              <span>👤</span>
+              <span class="font-semibold">{{ article.author }}</span>
+            </div>
 
-              <!-- CTA -->
-              <div class="pt-4 flex items-center gap-2 text-indigo-600 font-bold text-sm group-hover:text-indigo-700">
-                {{ 'resources.readMore' | translate }} →
-              </div>
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              @for (tag of article.tags.slice(0, 3); track tag) {
+              <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg">
+                #{{ tag }}
+              </span>
+              } @if (article.tags.length > 3) {
+              <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg">
+                +{{ article.tags.length - 3 }}
+              </span>
+              }
+            </div>
+
+            <!-- CTA -->
+            <div
+              class="pt-4 flex items-center gap-2 text-indigo-600 font-bold text-sm group-hover:text-indigo-700"
+            >
+              {{ 'resources.readMore' | translate }} →
             </div>
           </div>
+        </div>
         }
       </div>
-    }
+      }
+    </div>
   </div>
-</div>
 
-<app-page-footer
-  backRoute="/"
-  [backLabel]="'common.back' | translate"
-  [showAdd]="false">
-</app-page-footer>
+  <app-page-footer backRoute="/" [backLabel]="'common.back' | translate" [showAdd]="false">
+  </app-page-footer>
+</div>

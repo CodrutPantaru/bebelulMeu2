@@ -1,0 +1,12 @@
+/h/:topic /resources/topic/:topic 301
+/h/:topic/ /resources/topic/:topic 301
+/resources/topic/:topic/ /resources/topic/:topic 301
+/resources/:slug/ /resources/:slug 301
+/resources/ /resources 301
+/politica-editoriala/ /politica-editoriala 301
+/medical-disclaimer/ /medical-disclaimer 301
+/about/ /about 301
+/contact/ /contact 301
+/privacy/ /privacy 301
+/terms/ /terms 301
+/changelog/ /changelog 301

@@ -1987,6 +1987,10 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.router.navigate(['/temperature']);
   }
 
+  navigateToRefluxResources() {
+    this.router.navigate(['/resources/topic/reflux-la-bebelusi']);
+  }
+
   navigateToDiversificare() {
     const childId = this.selectedChildIdOrActive();
     if (!childId) return;

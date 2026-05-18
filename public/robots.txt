@@ -1,24 +1,8 @@
 User-agent: *
-Disallow: /login
-Disallow: /forgot-password
-Disallow: /reset-password
-Disallow: /upgrade
-Disallow: /settings
-Disallow: /config
-Disallow: /data-backup
-Disallow: /reports
-Disallow: /timeline
-Disallow: /measurements
-Disallow: /temperature
-Disallow: /diaper-history
-Disallow: /sleeping
-Disallow: /meds
-Disallow: /diapers
-Disallow: /formula
-Disallow: /diversificare
-Disallow: /feeding
-Disallow: /teething
-Disallow: /development
-Disallow: /treatments
+Allow: /
+Allow: /assets/
+Allow: /resources/
+Allow: /sitemap.xml
+Disallow:
 
 Sitemap: https://bebelulmeu.ro/sitemap.xml

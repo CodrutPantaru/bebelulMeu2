@@ -11,57 +11,98 @@ const PUBLIC_SITEMAP = path.join(PROJECT_ROOT, 'public', 'sitemap.xml');
 const DIST_SITEMAP = path.join(OUTPUT_ROOT, 'sitemap.xml');
 const BASE_URL = 'https://bebelulmeu.ro';
 const DEFAULT_IMAGE = `${BASE_URL}/assets/icons/pwaIcons/maskable_icon_x512.png`;
-const BUILD_DATE = '2026-04-17';
+const BUILD_DATE = '2026-05-18';
 
 const RESOURCE_TOPICS = [
   {
     slug: 'respiratie-si-febra',
     title: 'Respiratie si febra la bebelusi',
-    description: 'Ghiduri clare despre febra, respiratie dificila, wheezing, bronsiolita si semne de alarma care cer evaluare rapida.',
-    shortAnswer: 'Cand un bebelus respira greu sau are febra, cele mai utile repere sunt starea generala, alimentatia, hidratarea si semnele de efort respirator.',
-    keywords: ['febra', 'respiratie', 'tuse', 'nas infundat', 'bronsiolita', 'wheezing', 'stridor', 'urgenta'],
-    focusTerms: ['febra bebelus', 'respiratie dificila bebe', 'cand mergi la urgenta']
+    description:
+      'Ghiduri clare despre febra, respiratie dificila, wheezing, bronsiolita si semne de alarma care cer evaluare rapida.',
+    shortAnswer:
+      'Cand un bebelus respira greu sau are febra, cele mai utile repere sunt starea generala, alimentatia, hidratarea si semnele de efort respirator.',
+    keywords: [
+      'febra',
+      'respiratie',
+      'tuse',
+      'nas infundat',
+      'bronsiolita',
+      'wheezing',
+      'stridor',
+      'urgenta',
+    ],
+    focusTerms: ['febra bebelus', 'respiratie dificila bebe', 'cand mergi la urgenta'],
   },
   {
     slug: 'hranire-si-diversificare',
     title: 'Hranire si diversificare',
-    description: 'Articole despre alaptare, formula, refuz alimentar, diversificare, mese pe varste si semne ca bebelusul primeste suficient.',
-    shortAnswer: 'Pentru hranire conteaza mai mult ritmul copilului, hidratarea si cresterea in timp decat o masa izolata sau o zi mai slaba.',
+    description:
+      'Articole despre alaptare, formula, refuz alimentar, diversificare, mese pe varste si semne ca bebelusul primeste suficient.',
+    shortAnswer:
+      'Pentru hranire conteaza mai mult ritmul copilului, hidratarea si cresterea in timp decat o masa izolata sau o zi mai slaba.',
     keywords: ['alaptare', 'formula', 'diversificare', 'mancare', 'lapte', 'solid', 'blw', 'mese'],
-    focusTerms: ['diversificare 6 luni', 'refuz mancare bebelus', 'bebelus nu mananca']
+    focusTerms: ['diversificare 6 luni', 'refuz mancare bebelus', 'bebelus nu mananca'],
   },
   {
     slug: 'somn-si-rutina',
     title: 'Somn si rutina',
-    description: 'Resurse despre treziri dese, tranzitii de somn, rutina de seara, somn in siguranta si pattern-uri normale pe varste.',
-    shortAnswer: 'Somnul se interpreteaza mai bine in contextul intregii zile: varsta, numarul de somnuri, orele de veghe si mediul de somn.',
+    description:
+      'Resurse despre treziri dese, tranzitii de somn, rutina de seara, somn in siguranta si pattern-uri normale pe varste.',
+    shortAnswer:
+      'Somnul se interpreteaza mai bine in contextul intregii zile: varsta, numarul de somnuri, orele de veghe si mediul de somn.',
     keywords: ['somn', 'treziri', 'patut', 'rutina', 'adormire', 'somn de zi', 'somn noapte'],
-    focusTerms: ['bebelus se trezeste des', 'program somn bebe', 'somn siguranta']
+    focusTerms: ['bebelus se trezeste des', 'program somn bebe', 'somn siguranta'],
   },
   {
     slug: 'digestie-si-scaun',
     title: 'Digestie si scaun',
-    description: 'Ghiduri despre reflux, varsaturi, constipatie, diaree, mucus sau sange in scaun si ce urmaresti acasa.',
-    shortAnswer: 'La digestie conteaza evolutia in timp, hidratarea, confortul copilului si prezenta semnelor de alarma, nu doar aspectul unui scaun izolat.',
-    keywords: ['scaun', 'diaree', 'constipatie', 'reflux', 'varsaturi', 'mucus', 'sange', 'burtica'],
-    focusTerms: ['scaun bebelus', 'diaree bebe', 'reflux sugar']
+    description:
+      'Ghiduri despre reflux, varsaturi, constipatie, diaree, mucus sau sange in scaun si ce urmaresti acasa.',
+    shortAnswer:
+      'La digestie conteaza evolutia in timp, hidratarea, confortul copilului si prezenta semnelor de alarma, nu doar aspectul unui scaun izolat.',
+    keywords: [
+      'scaun',
+      'diaree',
+      'constipatie',
+      'reflux',
+      'varsaturi',
+      'mucus',
+      'sange',
+      'burtica',
+    ],
+    focusTerms: ['scaun bebelus', 'diaree bebe', 'reflux sugar'],
+  },
+  {
+    slug: 'reflux-la-bebelusi',
+    title: 'Reflux la bebelusi',
+    description:
+      'Zona dedicata refluxului la sugari: regurgitatie, reflux silentios, ragaieli, mese mai mici, semne de alarma si ce notezi pentru pediatru.',
+    shortAnswer:
+      'Refluxul este frecvent la sugari, dar devine relevant medical cand afecteaza mesele, cresterea, hidratarea, respiratia sau confortul copilului.',
+    keywords: ['reflux', 'regurgitatie', 'reflux gastroesofagian', 'silentios'],
+    focusTerms: ['reflux bebelusi', 'reflux silentios bebelus', 'regurgitatie sugar'],
+    matchScope: 'metadata',
   },
   {
     slug: 'piele-si-eruptii',
     title: 'Piele si eruptii',
-    description: 'Articole despre eruptii, dermatita seboreica, urticarie, piele uscata, iritatii si ingrijirea blajina a pielii.',
-    shortAnswer: 'Pentru piele trebuie separat ce este frecvent si autolimitat de eruptiile insotite de febra, umflare, afectare generala sau disconfort sever.',
+    description:
+      'Articole despre eruptii, dermatita seboreica, urticarie, piele uscata, iritatii si ingrijirea blajina a pielii.',
+    shortAnswer:
+      'Pentru piele trebuie separat ce este frecvent si autolimitat de eruptiile insotite de febra, umflare, afectare generala sau disconfort sever.',
     keywords: ['piele', 'eruptie', 'cruste de lapte', 'urticarie', 'dermatita', 'rash', 'iritatie'],
-    focusTerms: ['eruptie bebelus', 'cruste de lapte', 'urticarie copil']
+    focusTerms: ['eruptie bebelus', 'cruste de lapte', 'urticarie copil'],
   },
   {
     slug: 'nou-nascut-si-primele-saptamani',
     title: 'Nou-nascut si primele saptamani',
-    description: 'Intrebari frecvente despre icter, cordon ombilical, somnolenta, canal lacrimal, hernie ombilicala si semne normale de adaptare.',
-    shortAnswer: 'La nou-nascut, multe schimbari sunt normale, dar alimentatia slaba, letargia, deshidratarea si respiratia anormala trebuie evaluate rapid.',
+    description:
+      'Intrebari frecvente despre icter, cordon ombilical, somnolenta, canal lacrimal, hernie ombilicala si semne normale de adaptare.',
+    shortAnswer:
+      'La nou-nascut, multe schimbari sunt normale, dar alimentatia slaba, letargia, deshidratarea si respiratia anormala trebuie evaluate rapid.',
     keywords: ['nou nascut', 'icter', 'cordon', 'fontanela', 'canal lacrimal', 'primele saptamani'],
-    focusTerms: ['nou nascut semne alarma', 'icter bebe', 'cordon ombilical']
-  }
+    focusTerms: ['nou nascut semne alarma', 'icter bebe', 'cordon ombilical'],
+  },
 ];
 
 const INDEXABLE_PAGES = [
@@ -70,10 +111,7 @@ const INDEXABLE_PAGES = [
   { path: '/politica-editoriala', priority: '0.70', changefreq: 'monthly', lastmod: BUILD_DATE },
   { path: '/about', priority: '0.60', changefreq: 'monthly', lastmod: BUILD_DATE },
   { path: '/contact', priority: '0.60', changefreq: 'monthly', lastmod: BUILD_DATE },
-  { path: '/privacy', priority: '0.40', changefreq: 'yearly', lastmod: BUILD_DATE },
-  { path: '/terms', priority: '0.40', changefreq: 'yearly', lastmod: BUILD_DATE },
   { path: '/medical-disclaimer', priority: '0.30', changefreq: 'yearly', lastmod: BUILD_DATE },
-  { path: '/changelog', priority: '0.30', changefreq: 'monthly', lastmod: BUILD_DATE }
 ];
 
 main();
@@ -81,7 +119,6 @@ main();
 function main() {
   ensureDir(RESOURCES_DIR);
   ensureDir(path.join(OUTPUT_ROOT, 'resources'));
-  ensureDir(path.join(OUTPUT_ROOT, 'h'));
 
   const articles = loadArticles().map((article) => enrichArticle(article));
 
@@ -102,7 +139,9 @@ function loadArticles() {
   return fs
     .readdirSync(ARTICLES_DIR)
     .filter((file) => /^article-\d+\.json$/.test(file))
-    .sort((left, right) => Number(left.match(/\d+/)?.[0] || 0) - Number(right.match(/\d+/)?.[0] || 0))
+    .sort(
+      (left, right) => Number(left.match(/\d+/)?.[0] || 0) - Number(right.match(/\d+/)?.[0] || 0)
+    )
     .map((file) => JSON.parse(fs.readFileSync(path.join(ARTICLES_DIR, file), 'utf8')));
 }
 
@@ -113,10 +152,13 @@ function enrichArticle(article) {
     review: article.review || {
       lastReviewed: article.publishedDate || BUILD_DATE,
       reviewedBy: 'Echipa editoriala Bebelul Meu',
-      methodology: 'Sinteza educationala bazata pe surse pediatrice si institutionale'
+      methodology: 'Sinteza educationala bazata pe surse pediatrice si institutionale',
     },
     faq: Array.isArray(article.faq) && article.faq.length ? article.faq : buildDerivedFaq(article),
-    references: Array.isArray(article.references) && article.references.length ? article.references : buildDefaultReferences(article)
+    references:
+      Array.isArray(article.references) && article.references.length
+        ? article.references
+        : buildDefaultReferences(article),
   };
 }
 
@@ -124,7 +166,7 @@ function generateResourcesHub(articles) {
   const topicCards = RESOURCE_TOPICS.map((topic) => {
     const count = articles.filter((article) => matchesTopic(article, topic)).length;
     return `
-        <a class="topic-card" href="/resources/topic/${topic.slug}/">
+        <a class="topic-card" href="/resources/topic/${topic.slug}">
         <div class="topic-head">
           <h2>${escapeHtml(topic.title)}</h2>
           <span>${count}</span>
@@ -139,11 +181,11 @@ function generateResourcesHub(articles) {
       (article) => `
         <article class="card">
           <p class="meta">${escapeHtml(article.category || 'Resurse')}</p>
-          <h2><a href="/resources/${article.slug}/">${escapeHtml(article.title)}</a></h2>
+          <h2><a href="/resources/${article.slug}">${escapeHtml(article.title)}</a></h2>
           <p>${escapeHtml(article.answerSummary || article.excerpt || '')}</p>
           <div class="footer">
             <span>${escapeHtml(article.readTime || '')}</span>
-            <a href="/resources/${article.slug}/">Citeste articolul</a>
+            <a href="/resources/${article.slug}">Citeste articolul</a>
           </div>
         </article>
       `
@@ -156,7 +198,8 @@ function generateResourcesHub(articles) {
       '@type': 'CollectionPage',
       name: 'Resurse pentru parinti - Bebelul Meu',
       url: `${BASE_URL}/resources`,
-      description: 'Articole utile despre bebelusi, dezvoltare, vaccinare, somn, alimentatie si ingrijire.'
+      description:
+        'Articole utile despre bebelusi, dezvoltare, vaccinare, somn, alimentatie si ingrijire.',
     },
     {
       '@context': 'https://schema.org',
@@ -165,15 +208,16 @@ function generateResourcesHub(articles) {
         '@type': 'ListItem',
         position: index + 1,
         url: `${BASE_URL}/resources/topic/${topic.slug}`,
-        name: topic.title
-      }))
-    }
+        name: topic.title,
+      })),
+    },
   ];
 
   const html = buildDocument({
     title: 'Resurse pentru parinti - Bebelul Meu',
-    description: 'Articole utile despre bebelusi, dezvoltare, vaccinare, somn, alimentatie si ingrijire.',
-      canonicalUrl: `${BASE_URL}/resources`,
+    description:
+      'Articole utile despre bebelusi, dezvoltare, vaccinare, somn, alimentatie si ingrijire.',
+    canonicalUrl: `${BASE_URL}/resources`,
     imageUrl: DEFAULT_IMAGE,
     type: 'website',
     body: `
@@ -190,7 +234,7 @@ function generateResourcesHub(articles) {
           <article class="trust-card">
             <h2>Politica editoriala</h2>
             <p>Explicam cum alegem sursele si cum revizuim articolele.</p>
-            <a href="/politica-editoriala/">Vezi metodologia</a>
+            <a href="/politica-editoriala">Vezi metodologia</a>
           </article>
           <article class="trust-card">
             <h2>Disclaimer medical</h2>
@@ -203,7 +247,7 @@ function generateResourcesHub(articles) {
         </section>
       </main>
     `,
-    structuredData
+    structuredData,
   });
 
   fs.writeFileSync(path.join(RESOURCES_DIR, 'index.html'), html, 'utf8');
@@ -220,7 +264,7 @@ function generateTopicPages(articles) {
         (article) => `
           <article class="card">
             <p class="meta">${escapeHtml(article.category || 'Resurse')}</p>
-            <h2><a href="/resources/${article.slug}/">${escapeHtml(article.title)}</a></h2>
+            <h2><a href="/resources/${article.slug}">${escapeHtml(article.title)}</a></h2>
             <p>${escapeHtml(article.answerSummary || article.excerpt || '')}</p>
           </article>
         `
@@ -233,7 +277,7 @@ function generateTopicPages(articles) {
         '@type': 'CollectionPage',
         name: topic.title,
         url: `${BASE_URL}/resources/topic/${topic.slug}`,
-        description: topic.description
+        description: topic.description,
       },
       {
         '@context': 'https://schema.org',
@@ -242,9 +286,9 @@ function generateTopicPages(articles) {
           '@type': 'ListItem',
           position: index + 1,
           url: `${BASE_URL}/resources/${article.slug}`,
-          name: article.title
-        }))
-      }
+          name: article.title,
+        })),
+      },
     ];
 
     const html = buildDocument({
@@ -258,7 +302,7 @@ function generateTopicPages(articles) {
           <nav class="breadcrumbs">
             <a href="/">Acasa</a>
             <span>/</span>
-          <a href="/resources/">Resurse</a>
+          <a href="/resources">Resurse</a>
             <span>/</span>
             <span>${escapeHtml(topic.title)}</span>
           </nav>
@@ -272,14 +316,16 @@ function generateTopicPages(articles) {
             <p>${escapeHtml(topic.shortAnswer)}</p>
           </section>
           <section class="chip-row">
-            ${topic.focusTerms.map((term) => `<span class="chip">${escapeHtml(term)}</span>`).join('')}
+            ${topic.focusTerms
+              .map((term) => `<span class="chip">${escapeHtml(term)}</span>`)
+              .join('')}
           </section>
           <section class="grid">
             ${cards}
           </section>
         </main>
       `,
-      structuredData
+      structuredData,
     });
 
     fs.writeFileSync(path.join(topicDir, 'index.html'), html, 'utf8');
@@ -296,7 +342,8 @@ function generateEditorialPolicyPage() {
 
   const html = buildDocument({
     title: 'Politica editoriala - Bebelul Meu',
-    description: 'Cum sunt scrise, revizuite si actualizate articolele medicale si educationale din Bebelul Meu.',
+    description:
+      'Cum sunt scrise, revizuite si actualizate articolele medicale si educationale din Bebelul Meu.',
     canonicalUrl: `${BASE_URL}/politica-editoriala`,
     imageUrl: DEFAULT_IMAGE,
     type: 'article',
@@ -335,8 +382,8 @@ function generateEditorialPolicyPage() {
       '@type': 'AboutPage',
       name: 'Politica editoriala - Bebelul Meu',
       url: `${BASE_URL}/politica-editoriala`,
-      description: 'Metodologia editoriala pentru continutul educational Bebelul Meu.'
-    }
+      description: 'Metodologia editoriala pentru continutul educational Bebelul Meu.',
+    },
   });
 
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
@@ -353,9 +400,10 @@ function generateArticlePages(articles) {
 
     const articleUrl = `${BASE_URL}/resources/${article.slug}`;
     const articleHtml = renderContentBlocks(article.content || []);
-    const imageUrl = article.imageUrl && article.imageUrl.startsWith('http')
-      ? article.imageUrl
-      : article.imageUrl
+    const imageUrl =
+      article.imageUrl && article.imageUrl.startsWith('http')
+        ? article.imageUrl
+        : article.imageUrl
         ? `${BASE_URL}${article.imageUrl}`
         : DEFAULT_IMAGE;
 
@@ -373,9 +421,9 @@ function generateArticlePages(articles) {
         publisher: {
           '@type': 'Organization',
           name: 'Bebelul Meu',
-          logo: { '@type': 'ImageObject', url: DEFAULT_IMAGE }
+          logo: { '@type': 'ImageObject', url: DEFAULT_IMAGE },
         },
-        keywords: Array.isArray(article.tags) ? article.tags.join(', ') : ''
+        keywords: Array.isArray(article.tags) ? article.tags.join(', ') : '',
       },
       {
         '@context': 'https://schema.org',
@@ -383,9 +431,9 @@ function generateArticlePages(articles) {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Acasa', item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Resurse', item: `${BASE_URL}/resources` },
-          { '@type': 'ListItem', position: 3, name: article.title, item: articleUrl }
-        ]
-      }
+          { '@type': 'ListItem', position: 3, name: article.title, item: articleUrl },
+        ],
+      },
     ];
 
     if (article.faq?.length) {
@@ -395,8 +443,8 @@ function generateArticlePages(articles) {
         mainEntity: article.faq.map((item) => ({
           '@type': 'Question',
           name: item.question,
-          acceptedAnswer: { '@type': 'Answer', text: item.answer }
-        }))
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
       });
     }
 
@@ -412,7 +460,7 @@ function generateArticlePages(articles) {
           <nav class="breadcrumbs">
             <a href="/">Acasa</a>
             <span>/</span>
-            <a href="/resources/">Resurse</a>
+            <a href="/resources">Resurse</a>
             <span>/</span>
             <span>${escapeHtml(article.title)}</span>
           </nav>
@@ -432,9 +480,13 @@ function generateArticlePages(articles) {
               <p>${escapeHtml(article.answerSummary || article.excerpt || '')}</p>
             </section>
             <section class="review-box">
-              <div><strong>Ultima revizuire:</strong> ${escapeHtml(article.review.lastReviewed)}</div>
+              <div><strong>Ultima revizuire:</strong> ${escapeHtml(
+                article.review.lastReviewed
+              )}</div>
               <div><strong>Revizuit de:</strong> ${escapeHtml(article.review.reviewedBy)}</div>
-              <div><strong>Metodologie:</strong> ${escapeHtml(article.review.methodology || '')}</div>
+              <div><strong>Metodologie:</strong> ${escapeHtml(
+                article.review.methodology || ''
+              )}</div>
             </section>
             <div class="content">
               ${articleHtml}
@@ -449,7 +501,7 @@ function generateArticlePages(articles) {
           </section>
         </main>
       `,
-      structuredData
+      structuredData,
     });
 
     fs.writeFileSync(path.join(articleDir, 'index.html'), html, 'utf8');
@@ -465,14 +517,14 @@ function generateSitemap(articles) {
     path: `/resources/topic/${topic.slug}`,
     priority: '0.75',
     changefreq: 'weekly',
-    lastmod: BUILD_DATE
+    lastmod: BUILD_DATE,
   }));
 
   const articleEntries = articles.map((article) => ({
     path: `/resources/${article.slug}`,
     priority: '0.85',
     changefreq: 'monthly',
-    lastmod: article.review?.lastReviewed || article.publishedDate || BUILD_DATE
+    lastmod: article.review?.lastReviewed || article.publishedDate || BUILD_DATE,
   }));
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -503,7 +555,7 @@ function buildDerivedFaq(article) {
     ['ce monitorizezi acasa', 'Ce urmaresti acasa?'],
     ['ce poti face pana vorbesti cu medicul', 'Ce poti face pana vorbesti cu medicul?'],
     ['cand suni pediatrul in aceeasi zi', 'Cand suni pediatrul in aceeasi zi?'],
-    ['cand mergi la urgenta', 'Cand mergi la urgenta?']
+    ['cand mergi la urgenta', 'Cand mergi la urgenta?'],
   ];
 
   for (const [headingNeedle, question] of sectionMap) {
@@ -516,7 +568,7 @@ function buildDerivedFaq(article) {
   if (!faq.length) {
     faq.push({
       question: `Ce este important de retinut despre ${String(article.title || '').toLowerCase()}?`,
-      answer: article.excerpt || article.title || ''
+      answer: article.excerpt || article.title || '',
     });
   }
 
@@ -561,43 +613,58 @@ function buildDefaultReferences(article) {
     {
       label: 'HealthyChildren.org - American Academy of Pediatrics',
       url: 'https://www.healthychildren.org/English/ages-stages/baby/Pages/default.aspx',
-      publisher: 'American Academy of Pediatrics'
+      publisher: 'American Academy of Pediatrics',
     },
     {
-      label: 'MedlinePlus - Children\'s Health',
+      label: "MedlinePlus - Children's Health",
       url: 'https://medlineplus.gov/childrenshealth.html',
-      publisher: 'U.S. National Library of Medicine'
-    }
+      publisher: 'U.S. National Library of Medicine',
+    },
   ];
 
-  if (haystack.includes('diversific') || haystack.includes('formula') || haystack.includes('lapte') || haystack.includes('manc')) {
+  if (
+    haystack.includes('diversific') ||
+    haystack.includes('formula') ||
+    haystack.includes('lapte') ||
+    haystack.includes('manc')
+  ) {
     references.push(
       {
         label: 'CDC - Infant and Toddler Nutrition',
         url: 'https://www.cdc.gov/infant-toddler-nutrition/index.html',
-        publisher: 'CDC'
+        publisher: 'CDC',
       },
       {
         label: 'WHO - Infant and young child feeding',
         url: 'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding',
-        publisher: 'WHO'
+        publisher: 'WHO',
       }
     );
   }
 
-  if (haystack.includes('somn') || haystack.includes('respirat') || haystack.includes('febra') || haystack.includes('tuse')) {
+  if (
+    haystack.includes('somn') ||
+    haystack.includes('respirat') ||
+    haystack.includes('febra') ||
+    haystack.includes('tuse')
+  ) {
     references.push({
       label: 'NHS - Baby health',
       url: 'https://www.nhs.uk/baby/',
-      publisher: 'NHS'
+      publisher: 'NHS',
     });
   }
 
-  if (haystack.includes('crest') || haystack.includes('greutate') || haystack.includes('inaltime') || haystack.includes('lungime')) {
+  if (
+    haystack.includes('crest') ||
+    haystack.includes('greutate') ||
+    haystack.includes('inaltime') ||
+    haystack.includes('lungime')
+  ) {
     references.push({
       label: 'WHO - Child growth',
       url: 'https://www.who.int/health-topics/child-growth',
-      publisher: 'WHO'
+      publisher: 'WHO',
     });
   }
 
@@ -605,39 +672,48 @@ function buildDefaultReferences(article) {
 }
 
 function matchesTopic(article, topic) {
-  const haystack = normalize([
-    article.title,
-    article.excerpt,
-    article.category,
-    ...(article.tags || []),
-    extractTextFromBlocks(article.content || [])
-  ].join(' '));
+  const searchableFields =
+    topic.matchScope === 'metadata'
+      ? [article.title, article.excerpt, article.category, ...(article.tags || [])]
+      : [
+          article.title,
+          article.excerpt,
+          article.category,
+          ...(article.tags || []),
+          extractTextFromBlocks(article.content || []),
+        ];
+
+  const haystack = normalize(searchableFields.join(' '));
 
   return topic.keywords.some((keyword) => haystack.includes(normalize(keyword)));
 }
 
 function extractTextFromBlocks(blocks) {
-  return blocks.map((block) => {
-    if (!block || typeof block !== 'object') {
+  return blocks
+    .map((block) => {
+      if (!block || typeof block !== 'object') {
+        return '';
+      }
+
+      if (['heading', 'paragraph', 'blockquote'].includes(block.type)) {
+        return block.content || '';
+      }
+
+      if (block.type === 'list') {
+        return Array.isArray(block.items) ? block.items.join(' ') : '';
+      }
+
+      if (block.type === 'table') {
+        const headers = Array.isArray(block.table?.headers) ? block.table.headers.join(' ') : '';
+        const rows = Array.isArray(block.table?.rows)
+          ? block.table.rows.map((row) => row.join(' ')).join(' ')
+          : '';
+        return `${headers} ${rows}`.trim();
+      }
+
       return '';
-    }
-
-    if (['heading', 'paragraph', 'blockquote'].includes(block.type)) {
-      return block.content || '';
-    }
-
-    if (block.type === 'list') {
-      return Array.isArray(block.items) ? block.items.join(' ') : '';
-    }
-
-    if (block.type === 'table') {
-      const headers = Array.isArray(block.table?.headers) ? block.table.headers.join(' ') : '';
-      const rows = Array.isArray(block.table?.rows) ? block.table.rows.map((row) => row.join(' ')).join(' ') : '';
-      return `${headers} ${rows}`.trim();
-    }
-
-    return '';
-  }).join(' ');
+    })
+    .join(' ');
 }
 
 function normalize(value) {
@@ -655,12 +731,16 @@ function renderFaq(faq) {
   return `
     <section class="quick-box">
       <h2>Intrebari rapide</h2>
-      ${faq.map((item) => `
+      ${faq
+        .map(
+          (item) => `
         <article class="faq-item">
           <h3>${escapeHtml(item.question)}</h3>
           <p>${escapeHtml(item.answer)}</p>
         </article>
-      `).join('')}
+      `
+        )
+        .join('')}
     </section>
   `;
 }
@@ -674,19 +754,36 @@ function renderReferences(references) {
     <section class="quick-box">
       <h2>Surse utile</h2>
       <ul>
-        ${references.map((reference) => `
+        ${references
+          .map(
+            (reference) => `
           <li>
-            <a href="${escapeHtml(reference.url)}">${escapeHtml(reference.label)}</a>${reference.publisher ? ` - ${escapeHtml(reference.publisher)}` : ''}
+            <a href="${escapeHtml(reference.url)}">${escapeHtml(reference.label)}</a>${
+              reference.publisher ? ` - ${escapeHtml(reference.publisher)}` : ''
+            }
           </li>
-        `).join('')}
+        `
+          )
+          .join('')}
       </ul>
     </section>
   `;
 }
 
-function buildDocument({ title, description, canonicalUrl, imageUrl, keywords = '', type, body, structuredData }) {
+function buildDocument({
+  title,
+  description,
+  canonicalUrl,
+  imageUrl,
+  keywords = '',
+  type,
+  body,
+  structuredData,
+}) {
   const serializedStructuredData = Array.isArray(structuredData)
-    ? structuredData.map((item) => `<script type="application/ld+json">${JSON.stringify(item)}</script>`).join('\n')
+    ? structuredData
+        .map((item) => `<script type="application/ld+json">${JSON.stringify(item)}</script>`)
+        .join('\n')
     : `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`;
 
   return `<!doctype html>
@@ -934,11 +1031,15 @@ function renderContentBlocks(blocks) {
         }
         case 'table': {
           const headers = Array.isArray(block.table?.headers)
-            ? `<thead><tr>${block.table.headers.map((cell) => `<th>${escapeHtml(cell)}</th>`).join('')}</tr></thead>`
+            ? `<thead><tr>${block.table.headers
+                .map((cell) => `<th>${escapeHtml(cell)}</th>`)
+                .join('')}</tr></thead>`
             : '';
           const rows = Array.isArray(block.table?.rows)
             ? `<tbody>${block.table.rows
-                .map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`)
+                .map(
+                  (row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`
+                )
                 .join('')}</tbody>`
             : '';
           return `<table>${headers}${rows}</table>`;

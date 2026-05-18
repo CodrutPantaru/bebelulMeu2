@@ -2,91 +2,79 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bebelulmeu.ro/</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://bebelulmeu.ro/resources</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://bebelulmeu.ro/politica-editoriala</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://bebelulmeu.ro/about</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://bebelulmeu.ro/contact</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://bebelulmeu.ro/privacy</loc>
-    <lastmod>2026-04-17</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.40</priority>
-  </url>
-  <url>
-    <loc>https://bebelulmeu.ro/terms</loc>
-    <lastmod>2026-04-17</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.40</priority>
-  </url>
-  <url>
     <loc>https://bebelulmeu.ro/medical-disclaimer</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.30</priority>
-  </url>
-  <url>
-    <loc>https://bebelulmeu.ro/changelog</loc>
-    <lastmod>2026-04-17</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.30</priority>
   </url>
   <url>
     <loc>https://bebelulmeu.ro/resources/topic/respiratie-si-febra</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://bebelulmeu.ro/resources/topic/hranire-si-diversificare</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://bebelulmeu.ro/resources/topic/somn-si-rutina</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://bebelulmeu.ro/resources/topic/digestie-si-scaun</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://bebelulmeu.ro/resources/topic/reflux-la-bebelusi</loc>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://bebelulmeu.ro/resources/topic/piele-si-eruptii</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://bebelulmeu.ro/resources/topic/nou-nascut-si-primele-saptamani</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -747,6 +735,24 @@
   <url>
     <loc>https://bebelulmeu.ro/resources/febra-fara-alte-simptome-la-sugar-de-ce-varsta-conteaza-enorm</loc>
     <lastmod>2026-04-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://bebelulmeu.ro/resources/reflux-la-bebelusi-regurgitatie-normala-sau-motiv-de-evaluare</loc>
+    <lastmod>2026-05-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://bebelulmeu.ro/resources/reflux-silentios-la-bebelusi-semne-posibile-si-ce-merita-notat</loc>
+    <lastmod>2026-05-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://bebelulmeu.ro/resources/bebelus-cu-reflux-dupa-masa-ragaieli-pozitionare-si-mese-mai-mici</loc>
+    <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>

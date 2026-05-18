@@ -111,6 +111,9 @@ import { ARTICLE_108_DATA } from './article-108.data';
 import { ARTICLE_109_DATA } from './article-109.data';
 import { ARTICLE_110_DATA } from './article-110.data';
 import { ARTICLE_111_DATA } from './article-111.data';
+import { ARTICLE_112_DATA } from './article-112.data';
+import { ARTICLE_113_DATA } from './article-113.data';
+import { ARTICLE_114_DATA } from './article-114.data';
 
 export const ALL_ARTICLES: Article[] = [
   ARTICLE_1_DATA,
@@ -223,12 +226,15 @@ export const ALL_ARTICLES: Article[] = [
   ARTICLE_109_DATA,
   ARTICLE_110_DATA,
   ARTICLE_111_DATA,
+  ARTICLE_112_DATA,
+  ARTICLE_113_DATA,
+  ARTICLE_114_DATA,
 ];
 
 export function getArticleById(id: number): Article | undefined {
-  return ALL_ARTICLES.find(a => a.id === id);
+  return ALL_ARTICLES.find((a) => a.id === id);
 }
 
 export function getArticleBySlug(slug: string): Article | undefined {
-  return ALL_ARTICLES.find(a => a.slug === slug);
+  return ALL_ARTICLES.find((a) => a.slug === slug);
 }

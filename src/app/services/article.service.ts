@@ -105,15 +105,18 @@ export class ArticleService {
   }
 
   private matchesTopic(article: Article, topic: ResourceTopic): boolean {
-    const haystack = this.normalizeForSearch(
-      [
-        article.title,
-        article.excerpt,
-        article.category,
-        article.tags.join(' '),
-        this.extractTextFromBlocks(article.content),
-      ].join(' ')
-    );
+    const searchableFields =
+      topic.matchScope === 'metadata'
+        ? [article.title, article.excerpt, article.category, article.tags.join(' ')]
+        : [
+            article.title,
+            article.excerpt,
+            article.category,
+            article.tags.join(' '),
+            this.extractTextFromBlocks(article.content),
+          ];
+
+    const haystack = this.normalizeForSearch(searchableFields.join(' '));
 
     return topic.keywords.some((keyword) => haystack.includes(this.normalizeForSearch(keyword)));
   }
