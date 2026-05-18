@@ -13,7 +13,7 @@ import { ResourceTopic } from '../../data/resource-topics.data';
   standalone: true,
   imports: [CommonModule, RouterModule, Header, PageFooterComponent],
   templateUrl: './resource-topic.component.html',
-  styleUrl: './resource-topic.component.css'
+  styleUrl: './resource-topic.component.css',
 })
 export class ResourceTopicComponent {
   private route = inject(ActivatedRoute);
@@ -35,13 +35,13 @@ export class ResourceTopicComponent {
         return;
       }
 
-      const url = `/resources/topic/${topic.slug}`;
+      const url = `/resources/topic/${topic.slug}/`;
       this.seo.updateMetaTags({
         title: `${topic.title} - Bebelul Meu`,
         description: topic.description,
         keywords: topic.focusTerms.join(', '),
         type: 'website',
-        url
+        url,
       });
 
       this.seo.addStructuredData(
@@ -50,7 +50,7 @@ export class ResourceTopicComponent {
           '@type': 'CollectionPage',
           name: topic.title,
           url: `https://bebelulmeu.ro${url}`,
-          description: topic.description
+          description: topic.description,
         },
         'resource-topic'
       );
@@ -62,9 +62,9 @@ export class ResourceTopicComponent {
           itemListElement: articles.slice(0, 20).map((article, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            url: `https://bebelulmeu.ro/resources/${article.slug}`,
-            name: article.title
-          }))
+            url: `https://bebelulmeu.ro/resources/${article.slug}/`,
+            name: article.title,
+          })),
         },
         'resource-topic-list'
       );

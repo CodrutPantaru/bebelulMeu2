@@ -134,8 +134,8 @@ const RESOURCE_TOPICS = [
 
 const INDEXABLE_PAGES = [
   { path: '/', priority: '1.0', changefreq: 'weekly', lastmod: BUILD_DATE },
-  { path: '/resources', priority: '0.95', changefreq: 'weekly', lastmod: BUILD_DATE },
-  { path: '/politica-editoriala', priority: '0.70', changefreq: 'monthly', lastmod: BUILD_DATE },
+  { path: '/resources/', priority: '0.95', changefreq: 'weekly', lastmod: BUILD_DATE },
+  { path: '/politica-editoriala/', priority: '0.70', changefreq: 'monthly', lastmod: BUILD_DATE },
   { path: '/about', priority: '0.60', changefreq: 'monthly', lastmod: BUILD_DATE },
   { path: '/contact', priority: '0.60', changefreq: 'monthly', lastmod: BUILD_DATE },
   { path: '/medical-disclaimer', priority: '0.30', changefreq: 'yearly', lastmod: BUILD_DATE },
@@ -193,7 +193,7 @@ function generateResourcesHub(articles) {
   const topicCards = RESOURCE_TOPICS.map((topic) => {
     const count = articles.filter((article) => matchesTopic(article, topic)).length;
     return `
-        <a class="topic-card" href="/resources/topic/${topic.slug}">
+        <a class="topic-card" href="/resources/topic/${topic.slug}/">
         <div class="topic-head">
           <h2>${escapeHtml(topic.title)}</h2>
           <span>${count}</span>
@@ -208,11 +208,11 @@ function generateResourcesHub(articles) {
       (article) => `
         <article class="card">
           <p class="meta">${escapeHtml(article.category || 'Resurse')}</p>
-          <h2><a href="/resources/${article.slug}">${escapeHtml(article.title)}</a></h2>
+          <h2><a href="/resources/${article.slug}/">${escapeHtml(article.title)}</a></h2>
           <p>${escapeHtml(article.answerSummary || article.excerpt || '')}</p>
           <div class="footer">
             <span>${escapeHtml(article.readTime || '')}</span>
-            <a href="/resources/${article.slug}">Citeste articolul</a>
+            <a href="/resources/${article.slug}/">Citeste articolul</a>
           </div>
         </article>
       `
@@ -224,7 +224,7 @@ function generateResourcesHub(articles) {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'Resurse pentru parinti - Bebelul Meu',
-      url: `${BASE_URL}/resources`,
+      url: `${BASE_URL}/resources/`,
       description:
         'Articole utile despre bebelusi, dezvoltare, vaccinare, somn, alimentatie si ingrijire.',
     },
@@ -234,7 +234,7 @@ function generateResourcesHub(articles) {
       itemListElement: RESOURCE_TOPICS.map((topic, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        url: `${BASE_URL}/resources/topic/${topic.slug}`,
+        url: `${BASE_URL}/resources/topic/${topic.slug}/`,
         name: topic.title,
       })),
     },
@@ -244,7 +244,7 @@ function generateResourcesHub(articles) {
     title: 'Resurse pentru parinti - Bebelul Meu',
     description:
       'Articole utile despre bebelusi, dezvoltare, vaccinare, somn, alimentatie si ingrijire.',
-    canonicalUrl: `${BASE_URL}/resources`,
+    canonicalUrl: `${BASE_URL}/resources/`,
     imageUrl: DEFAULT_IMAGE,
     type: 'website',
     body: `
@@ -261,7 +261,7 @@ function generateResourcesHub(articles) {
           <article class="trust-card">
             <h2>Politica editoriala</h2>
             <p>Explicam cum alegem sursele si cum revizuim articolele.</p>
-            <a href="/politica-editoriala">Vezi metodologia</a>
+            <a href="/politica-editoriala/">Vezi metodologia</a>
           </article>
           <article class="trust-card">
             <h2>Disclaimer medical</h2>
@@ -291,7 +291,7 @@ function generateTopicPages(articles) {
         (article) => `
           <article class="card">
             <p class="meta">${escapeHtml(article.category || 'Resurse')}</p>
-            <h2><a href="/resources/${article.slug}">${escapeHtml(article.title)}</a></h2>
+            <h2><a href="/resources/${article.slug}/">${escapeHtml(article.title)}</a></h2>
             <p>${escapeHtml(article.answerSummary || article.excerpt || '')}</p>
           </article>
         `
@@ -303,7 +303,7 @@ function generateTopicPages(articles) {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: topic.title,
-        url: `${BASE_URL}/resources/topic/${topic.slug}`,
+        url: `${BASE_URL}/resources/topic/${topic.slug}/`,
         description: topic.description,
       },
       {
@@ -312,7 +312,7 @@ function generateTopicPages(articles) {
         itemListElement: topicArticles.map((article, index) => ({
           '@type': 'ListItem',
           position: index + 1,
-          url: `${BASE_URL}/resources/${article.slug}`,
+          url: `${BASE_URL}/resources/${article.slug}/`,
           name: article.title,
         })),
       },
@@ -321,7 +321,7 @@ function generateTopicPages(articles) {
     const html = buildDocument({
       title: `${topic.title} - Bebelul Meu`,
       description: topic.description,
-      canonicalUrl: `${BASE_URL}/resources/topic/${topic.slug}`,
+      canonicalUrl: `${BASE_URL}/resources/topic/${topic.slug}/`,
       imageUrl: DEFAULT_IMAGE,
       type: 'website',
       body: `
@@ -329,7 +329,7 @@ function generateTopicPages(articles) {
           <nav class="breadcrumbs">
             <a href="/">Acasa</a>
             <span>/</span>
-          <a href="/resources">Resurse</a>
+          <a href="/resources/">Resurse</a>
             <span>/</span>
             <span>${escapeHtml(topic.title)}</span>
           </nav>
@@ -371,7 +371,7 @@ function generateEditorialPolicyPage() {
     title: 'Politica editoriala - Bebelul Meu',
     description:
       'Cum sunt scrise, revizuite si actualizate articolele medicale si educationale din Bebelul Meu.',
-    canonicalUrl: `${BASE_URL}/politica-editoriala`,
+    canonicalUrl: `${BASE_URL}/politica-editoriala/`,
     imageUrl: DEFAULT_IMAGE,
     type: 'article',
     body: `
@@ -408,7 +408,7 @@ function generateEditorialPolicyPage() {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
       name: 'Politica editoriala - Bebelul Meu',
-      url: `${BASE_URL}/politica-editoriala`,
+      url: `${BASE_URL}/politica-editoriala/`,
       description: 'Metodologia editoriala pentru continutul educational Bebelul Meu.',
     },
   });
@@ -425,7 +425,7 @@ function generateArticlePages(articles) {
     const articleDir = path.join(RESOURCES_DIR, article.slug);
     ensureDir(articleDir);
 
-    const articleUrl = `${BASE_URL}/resources/${article.slug}`;
+    const articleUrl = `${BASE_URL}/resources/${article.slug}/`;
     const articleHtml = renderContentBlocks(article.content || []);
     const imageUrl =
       article.imageUrl && article.imageUrl.startsWith('http')
@@ -457,7 +457,7 @@ function generateArticlePages(articles) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Acasa', item: `${BASE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Resurse', item: `${BASE_URL}/resources` },
+          { '@type': 'ListItem', position: 2, name: 'Resurse', item: `${BASE_URL}/resources/` },
           { '@type': 'ListItem', position: 3, name: article.title, item: articleUrl },
         ],
       },
@@ -487,7 +487,7 @@ function generateArticlePages(articles) {
           <nav class="breadcrumbs">
             <a href="/">Acasa</a>
             <span>/</span>
-            <a href="/resources">Resurse</a>
+            <a href="/resources/">Resurse</a>
             <span>/</span>
             <span>${escapeHtml(article.title)}</span>
           </nav>
@@ -541,14 +541,14 @@ function generateArticlePages(articles) {
 
 function generateSitemap(articles) {
   const topicEntries = RESOURCE_TOPICS.map((topic) => ({
-    path: `/resources/topic/${topic.slug}`,
+    path: `/resources/topic/${topic.slug}/`,
     priority: '0.75',
     changefreq: 'weekly',
     lastmod: BUILD_DATE,
   }));
 
   const articleEntries = articles.map((article) => ({
-    path: `/resources/${article.slug}`,
+    path: `/resources/${article.slug}/`,
     priority: '0.85',
     changefreq: 'monthly',
     lastmod: article.review?.lastReviewed || article.publishedDate || BUILD_DATE,

@@ -10,7 +10,7 @@ import { SeoService } from '../../services/seo.service';
   standalone: true,
   imports: [CommonModule, RouterModule, Header, PageFooterComponent],
   templateUrl: './editorial-policy.component.html',
-  styleUrl: './editorial-policy.component.css'
+  styleUrl: './editorial-policy.component.css',
 })
 export class EditorialPolicyComponent {
   private seo = inject(SeoService);
@@ -18,10 +18,11 @@ export class EditorialPolicyComponent {
   constructor() {
     this.seo.updateMetaTags({
       title: 'Politica editoriala - Bebelul Meu',
-      description: 'Cum sunt scrise, revizuite si actualizate articolele medicale si educationale din Bebelul Meu.',
+      description:
+        'Cum sunt scrise, revizuite si actualizate articolele medicale si educationale din Bebelul Meu.',
       keywords: 'politica editoriala, surse medicale, bebelul meu, articole medicale',
       type: 'article',
-      url: '/politica-editoriala'
+      url: '/politica-editoriala/',
     });
 
     this.seo.addStructuredData(
@@ -29,8 +30,9 @@ export class EditorialPolicyComponent {
         '@context': 'https://schema.org',
         '@type': 'AboutPage',
         name: 'Politica editoriala - Bebelul Meu',
-        url: 'https://bebelulmeu.ro/politica-editoriala',
-        description: 'Metodologia editoriala si criteriile de actualizare pentru continutul educational din Bebelul Meu.'
+        url: 'https://bebelulmeu.ro/politica-editoriala/',
+        description:
+          'Metodologia editoriala si criteriile de actualizare pentru continutul educational din Bebelul Meu.',
       },
       'editorial-policy'
     );

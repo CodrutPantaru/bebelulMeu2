@@ -1,4 +1,12 @@
-import { Component, OnInit, OnDestroy, inject, signal, AfterViewInit, ElementRef } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  inject,
+  signal,
+  AfterViewInit,
+  ElementRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
@@ -21,7 +29,7 @@ interface TableOfContentsItem {
   standalone: true,
   imports: [CommonModule, RouterModule, Header, PageFooterComponent, TranslateModule],
   templateUrl: './article-detail.component.html',
-  styleUrl: './article-detail.component.css'
+  styleUrl: './article-detail.component.css',
 })
 export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy {
   private route = inject(ActivatedRoute);
@@ -38,7 +46,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   showTOC = signal(false);
 
   ngOnInit() {
-    this.route.params.pipe(takeUntil(this.destroy$)).subscribe(params => {
+    this.route.params.pipe(takeUntil(this.destroy$)).subscribe((params) => {
       const slug = params['slug'];
       const article = this.articleService.getArticleBySlug(slug);
 
@@ -54,7 +62,6 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
       // Re-run scroll animations now that the DOM has the content blocks
       queueMicrotask(() => this.setupScrollAnimations());
 
-
       // SEO with article-specific meta tags
       this.seo.updateMetaTags({
         title: `${article.title} - Bebelul Meu`,
@@ -63,7 +70,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
         author: article.author,
         type: 'article',
         image: article.imageUrl,
-        url: `https://bebelulmeu.ro/resources/${article.slug}`
+        url: `https://bebelulmeu.ro/resources/${article.slug}/`,
       });
 
       // Add article-specific meta tags
@@ -90,18 +97,18 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
 
   navigateToUpgrade(feature: string) {
     this.router.navigate(['/upgrade'], {
-      queryParams: { feature }
+      queryParams: { feature },
     });
   }
 
   getFeatureRoute(premiumFeature: string): string | null {
     const routes: Record<string, string> = {
-      'measurements': '/measurements',
-      'diversificare': '/diversificare',
-      'feeding': '/feeding',
-      'teething': '/teething',
-      'development': '/development',
-      'treatments': '/treatments'
+      measurements: '/measurements',
+      diversificare: '/diversificare',
+      feeding: '/feeding',
+      teething: '/teething',
+      development: '/development',
+      treatments: '/treatments',
     };
     return routes[premiumFeature] || null;
   }
@@ -112,7 +119,9 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
 
     const url = window.location.href;
     const title = article.title;
-    const text = `${article.excerpt}\n\n📱 ${this.t.instant('article.share.readOnApp')} - ${this.t.instant('article.share.brandTagline')}`;
+    const text = `${article.excerpt}\n\n📱 ${this.t.instant(
+      'article.share.readOnApp'
+    )} - ${this.t.instant('article.share.brandTagline')}`;
     const logoUrl = '/assets/icons/appIcon-192.png'; // Logo aplicației
 
     // Setează meta tags pentru share (Open Graph)
@@ -121,34 +130,43 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
       description: article.excerpt,
       image: logoUrl,
       url: url,
-      type: 'article'
+      type: 'article',
     });
 
     if (navigator.share) {
-      navigator.share({ 
-        title, 
-        text,
-        url,
-        // Nota: Imaginea se va lua automat din meta tags (og:image) de social media platforms
-      }).catch(() => {
-        this.shareViaClipboard(article);
-      });
+      navigator
+        .share({
+          title,
+          text,
+          url,
+          // Nota: Imaginea se va lua automat din meta tags (og:image) de social media platforms
+        })
+        .catch(() => {
+          this.shareViaClipboard(article);
+        });
     } else {
       this.shareViaClipboard(article);
     }
   }
 
   private shareViaClipboard(article: Article) {
-    const shareText = `📚 ${article.title}\n\n${article.excerpt}\n\n👉 ${this.t.instant('article.share.readOnApp')}:\n${window.location.href}`;
+    const shareText = `📚 ${article.title}\n\n${article.excerpt}\n\n👉 ${this.t.instant(
+      'article.share.readOnApp'
+    )}:\n${window.location.href}`;
 
-    navigator.clipboard.writeText(shareText).then(() => {
-      alert(`${this.t.instant('article.copiedToClipboard')}\n\n${this.t.instant('article.shareNote')}`);
-    }).catch(() => {
-      // Fallback - copy only URL
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        alert(this.t.instant('article.linkCopied'));
+    navigator.clipboard
+      .writeText(shareText)
+      .then(() => {
+        alert(
+          `${this.t.instant('article.copiedToClipboard')}\n\n${this.t.instant('article.shareNote')}`
+        );
+      })
+      .catch(() => {
+        // Fallback - copy only URL
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          alert(this.t.instant('article.linkCopied'));
+        });
       });
-    });
   }
 
   getPremiumBadgeText(premiumFeature: string): string {
@@ -162,7 +180,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
 
   applyInlineFormatting(text: string | undefined): string {
     if (!text) return '';
-    
+
     let formatted = text;
     // Links [text](url)
     formatted = formatted.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank">$1</a>');
@@ -174,25 +192,30 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
     formatted = formatted.replace(/_([^_]+)_/g, '<em>$1</em>');
     // Code `text`
     formatted = formatted.replace(/`([^`]+)`/g, '<code>$1</code>');
-    
+
     return formatted;
   }
 
   private extractTableOfContents(blocks: ContentBlock[]): TableOfContentsItem[] {
     const toc: TableOfContentsItem[] = [];
-    
+
     blocks.forEach((block, index) => {
       // Only include h2 and h3 headings (2 levels)
-      if (block.type === 'heading' && block.level && block.content && (block.level === 2 || block.level === 3)) {
+      if (
+        block.type === 'heading' &&
+        block.level &&
+        block.content &&
+        (block.level === 2 || block.level === 3)
+      ) {
         const id = `heading-${index}-${this.slugify(block.content)}`;
         toc.push({
           id,
           title: block.content,
-          level: block.level
+          level: block.level,
         });
       }
     });
-    
+
     return toc;
   }
 
@@ -237,7 +260,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
       },
       {
         threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        rootMargin: '0px 0px -50px 0px',
       }
     );
 
@@ -251,7 +274,7 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
    */
   private addArticleMetaTags(article: Article): void {
     const metaService = this.elementRef.nativeElement.ownerDocument.head;
-    
+
     // Remove existing article meta tags if any
     const existingTags = metaService.querySelectorAll('meta[property^="article:"]');
     existingTags.forEach((tag: Element) => tag.remove());
@@ -260,21 +283,21 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
     const metaTags = [
       { property: 'article:published_time', content: article.publishedDate },
       { property: 'article:author', content: article.author },
-      { property: 'article:section', content: article.category }
+      { property: 'article:section', content: article.category },
     ];
 
     // Add article tags
     if (article.tags && article.tags.length > 0) {
-      article.tags.forEach(tag => {
+      article.tags.forEach((tag) => {
         metaTags.push({
           property: 'article:tag',
-          content: tag
+          content: tag,
         });
       });
     }
 
     // Insert meta tags into document head
-    metaTags.forEach(tagData => {
+    metaTags.forEach((tagData) => {
       const meta = this.elementRef.nativeElement.ownerDocument.createElement('meta');
       meta.setAttribute('property', tagData.property);
       meta.setAttribute('content', tagData.content);
@@ -283,10 +306,12 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   private addArticleStructuredData(article: Article): void {
-const articleUrl = `https://bebelulmeu.ro/resources/${article.slug}`;
+    const articleUrl = `https://bebelulmeu.ro/resources/${article.slug}/`;
     const imageUrl = article.imageUrl?.startsWith('http')
       ? article.imageUrl
-      : `https://bebelulmeu.ro${article.imageUrl || '/assets/icons/pwaIcons/maskable_icon_x512.png'}`;
+      : `https://bebelulmeu.ro${
+          article.imageUrl || '/assets/icons/pwaIcons/maskable_icon_x512.png'
+        }`;
 
     this.seo.addStructuredData(
       {
@@ -296,7 +321,7 @@ const articleUrl = `https://bebelulmeu.ro/resources/${article.slug}`;
         description: article.answerSummary || article.excerpt,
         author: {
           '@type': 'Person',
-          name: article.author
+          name: article.author,
         },
         datePublished: article.publishedDate,
         dateModified: article.publishedDate,
@@ -307,9 +332,9 @@ const articleUrl = `https://bebelulmeu.ro/resources/${article.slug}`;
           name: 'Bebelul Meu',
           logo: {
             '@type': 'ImageObject',
-            url: 'https://bebelulmeu.ro/assets/icons/pwaIcons/maskable_icon_x512.png'
-          }
-        }
+            url: 'https://bebelulmeu.ro/assets/icons/pwaIcons/maskable_icon_x512.png',
+          },
+        },
       },
       'article-page'
     );
@@ -323,21 +348,21 @@ const articleUrl = `https://bebelulmeu.ro/resources/${article.slug}`;
             '@type': 'ListItem',
             position: 1,
             name: 'Acasa',
-            item: 'https://bebelulmeu.ro/'
+            item: 'https://bebelulmeu.ro/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Resurse',
-            item: 'https://bebelulmeu.ro/resources'
+            item: 'https://bebelulmeu.ro/resources/',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: article.title,
-            item: articleUrl
-          }
-        ]
+            item: articleUrl,
+          },
+        ],
       },
       'article-breadcrumbs'
     );
@@ -352,9 +377,9 @@ const articleUrl = `https://bebelulmeu.ro/resources/${article.slug}`;
             name: item.question,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: item.answer
-            }
-          }))
+              text: item.answer,
+            },
+          })),
         },
         'article-faq'
       );
@@ -366,4 +391,3 @@ const articleUrl = `https://bebelulmeu.ro/resources/${article.slug}`;
     this.destroy$.complete();
   }
 }
-

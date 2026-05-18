@@ -13,7 +13,7 @@ import { PageFooterComponent } from '../../components/page-footer/page-footer.co
   standalone: true,
   imports: [CommonModule, RouterModule, TranslateModule, Header, PageFooterComponent],
   templateUrl: './resources.component.html',
-  styleUrl: './resources.component.css'
+  styleUrl: './resources.component.css',
 })
 export class ResourcesComponent {
   articleService = inject(ArticleService); // Made public for template access
@@ -43,15 +43,16 @@ export class ResourcesComponent {
       description: this.translate.instant('resources.seo.description'),
       keywords: this.translate.instant('resources.seo.keywords'),
       author: this.translate.instant('resources.seo.author'),
-      type: 'website'
+      type: 'website',
+      url: '/resources/',
     });
     this.seo.addStructuredData(
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: this.translate.instant('resources.seo.title'),
-        url: 'https://bebelulmeu.ro/resources',
-        description: this.translate.instant('resources.seo.description')
+        url: 'https://bebelulmeu.ro/resources/',
+        description: this.translate.instant('resources.seo.description'),
       },
       'resources-page'
     );
@@ -65,14 +66,13 @@ export class ResourcesComponent {
           itemListElement: articles.map((article, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            url: `https://bebelulmeu.ro/resources/${article.slug}`,
-            name: article.title
-          }))
+            url: `https://bebelulmeu.ro/resources/${article.slug}/`,
+            name: article.title,
+          })),
         },
         'resources-list'
       );
     });
-
   }
 
   onSearch(event: Event) {
@@ -86,14 +86,13 @@ export class ResourcesComponent {
 
   getPremiumBadgeText(premiumFeature: string): string {
     const features: Record<string, string> = {
-      'measurements': this.translate.instant('resources.premiumFeatures.measurements'),
-      'diversificare': this.translate.instant('resources.premiumFeatures.diversificare'),
-      'feeding': this.translate.instant('resources.premiumFeatures.feeding'),
-      'teething': this.translate.instant('resources.premiumFeatures.teething'),
-      'development': this.translate.instant('resources.premiumFeatures.development'),
-      'treatments': this.translate.instant('resources.premiumFeatures.treatments')
+      measurements: this.translate.instant('resources.premiumFeatures.measurements'),
+      diversificare: this.translate.instant('resources.premiumFeatures.diversificare'),
+      feeding: this.translate.instant('resources.premiumFeatures.feeding'),
+      teething: this.translate.instant('resources.premiumFeatures.teething'),
+      development: this.translate.instant('resources.premiumFeatures.development'),
+      treatments: this.translate.instant('resources.premiumFeatures.treatments'),
     };
     return features[premiumFeature] || this.translate.instant('resources.premiumFeatures.default');
   }
-
 }
