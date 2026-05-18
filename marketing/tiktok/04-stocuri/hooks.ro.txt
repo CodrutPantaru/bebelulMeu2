@@ -1,0 +1,3 @@
+1. Ai verificat câte scutece mai sunt?
+2. Când scutecele sunt pe terminate, vrei să știi înainte.
+3. Un reminder vizual pentru stocurile care chiar contează.

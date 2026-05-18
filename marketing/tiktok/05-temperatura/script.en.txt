@@ -1,0 +1,7 @@
+Voice-over:
+"37.4 in the morning. 38.2 at night. Did it go down after that?
+When you log temperature with time and notes, the trend is clearer.
+Useful when you need calm and context."
+
+On-screen text:
+"Temperature: readings, time, notes."

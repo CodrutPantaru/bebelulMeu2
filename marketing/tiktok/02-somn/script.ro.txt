@@ -1,0 +1,7 @@
+Voice-over:
+"A dormit bine sau doar mi s-a părut?
+În loc să ghicești, notezi episoadele de somn și vezi totalul pe zi.
+Nu pentru perfecțiune. Pentru claritate."
+
+Text pe ecran:
+"Somn: total, episoade, istoric."

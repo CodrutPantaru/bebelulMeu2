@@ -100,6 +100,7 @@
     "resetZoom": "Reset Zoom",
     "pro": "PRO",
     "logoAlt": "Logo Bebelul Meu",
+    "skipToContent": "Sari la conținut",
     "sleepStatusAlt": "Stare somn",
     "weightAlt": "Greutate",
     "units": {
@@ -951,7 +952,7 @@
       "high": "Limită superioară (P85-P97)",
       "severely-high": "Peste normal (peste P97)"
     },
-    "lastMeasurement": "Ultima ăsurare",
+    "lastMeasurement": "Ultima măsurare",
     "total": "Total",
     "measurementsCount": "măsurători",
     "reset": "Reset",
@@ -2647,11 +2648,11 @@
       }
     },
     "testData": {
-      "confirmDelete": "?tergi copilul de test ?i toate datele?",
-      "generated": "? Date demo generate!",
-      "enabled": "â Modul demo activat. ReÃ®ncarcă pagina.",
-      "disabled": "? Modul demo dezactivat",
-      "deleted": "â Date demo Èterse"
+      "confirmDelete": "Ștergi copilul de test și toate datele?",
+      "generated": "Date demo generate!",
+      "enabled": "Modul demo activat. Reîncarcă pagina.",
+      "disabled": "Modul demo dezactivat",
+      "deleted": "Date demo șterse"
     },
     "settings": "Setări"
   },

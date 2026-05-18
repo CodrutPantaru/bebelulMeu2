@@ -1,9 +1,30 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal, computed, OnInit, OnDestroy, DOCUMENT, ViewChildren, QueryList } from '@angular/core';
+import {
+  Component,
+  inject,
+  signal,
+  computed,
+  OnInit,
+  OnDestroy,
+  DOCUMENT,
+  ViewChildren,
+  QueryList,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BaseChartDirective } from 'ng2-charts';
-import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
+import {
+  Chart,
+  ChartOptions,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend,
+  LineController,
+} from 'chart.js';
 import zoomPlugin from 'chartjs-plugin-zoom';
 import { Header } from '../../components/header/header';
 
@@ -17,13 +38,25 @@ import { ToastService } from '../../services/toast.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';
-import { HistoryListComponent, HistoryListConfig } from '../../components/shared/history-list/history-list.component';
+import {
+  HistoryListComponent,
+  HistoryListConfig,
+} from '../../components/shared/history-list/history-list.component';
 @Component({
   selector: 'app-temperature',
   standalone: true,
-  imports: [CommonModule, FormsModule, Header, TranslatePipe, HistoryListComponent, PageFooterComponent, ModalLayoutComponent, BaseChartDirective],
+  imports: [
+    CommonModule,
+    FormsModule,
+    Header,
+    TranslatePipe,
+    HistoryListComponent,
+    PageFooterComponent,
+    ModalLayoutComponent,
+    BaseChartDirective,
+  ],
   templateUrl: './temperature.component.html',
-  styleUrls: ['./temperature.component.css']
+  styleUrls: ['./temperature.component.css'],
 })
 export class TemperatureComponent implements OnInit, OnDestroy {
   @ViewChildren(BaseChartDirective) charts?: QueryList<BaseChartDirective>;
@@ -82,26 +115,26 @@ export class TemperatureComponent implements OnInit, OnDestroy {
     title: 'temperature.history',
     emptyIcon: '🌡️',
     emptyMessage: 'temperature.noRecords',
-    emptySubtitle: 'temperature.addFirst'
+    emptySubtitle: 'temperature.addFirst',
   };
 
   // Chart data (full history)
   chartData = computed(() => {
     const temps = this.temperatures();
-    return [...temps].reverse().map(t => t.value);
+    return [...temps].reverse().map((t) => t.value);
   });
 
   chartLabels = computed(() => {
     const temps = this.temperatures();
-    return [...temps].reverse().map(t => {
+    return [...temps].reverse().map((t) => {
       const date = new Date(t.date);
-      const dateStr = date.toLocaleDateString(this.translate.currentLang || 'ro', { 
-        month: 'short', 
-        day: 'numeric' 
+      const dateStr = date.toLocaleDateString(this.translate.currentLang || 'ro', {
+        month: 'short',
+        day: 'numeric',
       });
       const timeStr = date.toLocaleTimeString(this.translate.currentLang || 'ro', {
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
       });
       return `${dateStr} ${timeStr}`;
     });
@@ -114,7 +147,7 @@ export class TemperatureComponent implements OnInit, OnDestroy {
       borderColor: 'rgb(239, 68, 68)',
       backgroundColor: 'rgba(239, 68, 68, 0.1)',
       tension: 0.4,
-      fill: true
+      fill: true,
     },
     {
       data: new Array(this.chartData().length).fill(37),
@@ -122,7 +155,7 @@ export class TemperatureComponent implements OnInit, OnDestroy {
       borderColor: 'rgb(16, 185, 129)',
       borderDash: [5, 5],
       pointRadius: 0,
-      tension: 0
+      tension: 0,
     },
     {
       data: new Array(this.chartData().length).fill(38),
@@ -130,8 +163,8 @@ export class TemperatureComponent implements OnInit, OnDestroy {
       borderColor: 'rgb(251, 146, 60)',
       borderDash: [5, 5],
       pointRadius: 0,
-      tension: 0
-    }
+      tension: 0,
+    },
   ]);
 
   chartOptions: ChartOptions<'line'> = {
@@ -140,30 +173,30 @@ export class TemperatureComponent implements OnInit, OnDestroy {
     plugins: {
       legend: {
         display: true,
-        position: 'bottom'
+        position: 'bottom',
       },
       tooltip: {
         callbacks: {
           label: (context) => {
             const value = context.parsed.y?.toFixed(1) ?? '0';
             return `${context.dataset.label}: ${value}°C`;
-          }
-        }
+          },
+        },
       },
       zoom: {
         zoom: {
           wheel: { enabled: true },
           pinch: { enabled: true },
-          mode: 'x'
+          mode: 'x',
         },
         pan: {
           enabled: true,
-          mode: 'x'
+          mode: 'x',
         },
         limits: {
-          x: { min: 0 }
-        }
-      }
+          x: { min: 0 },
+        },
+      },
     },
     scales: {
       y: {
@@ -171,19 +204,19 @@ export class TemperatureComponent implements OnInit, OnDestroy {
         min: 35,
         max: 42,
         ticks: {
-          callback: (value) => `${value}°C`
+          callback: (value) => `${value}°C`,
         },
         title: {
           display: true,
-          text: this.translate.instant('temperature.chart.yAxisLabel')
-        }
+          text: this.translate.instant('temperature.chart.yAxisLabel'),
+        },
       },
       x: {
         title: {
-          display: false
-        }
-      }
-    }
+          display: false,
+        },
+      },
+    },
   };
 
   constructor() {
@@ -204,7 +237,7 @@ export class TemperatureComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     setTimeout(() => window.scrollTo(0, 0), 500);
     // SeupdateHistoryTitle();
-    
+
     // Subscribe to language changes
     this.translate.onLangChange
       .pipe(takeUntil(this.destroy$))
@@ -231,13 +264,13 @@ export class TemperatureComponent implements OnInit, OnDestroy {
   getBarPosition(): number {
     const temp = this.inputTemperature();
     const unit = this.selectedUnit();
-    
+
     // Convert to Celsius for calculation
     const celsiusValue = this.temperatureService.convertTemperature(temp, unit, 'C');
-    
+
     // Clamp between min and max
     const clamped = Math.max(this.minTemp, Math.min(this.maxTemp, celsiusValue));
-    
+
     // Calculate percentage (inverted because bar goes from top to bottom)
     const percentage = ((clamped - this.minTemp) / (this.maxTemp - this.minTemp)) * 100;
     return percentage;
@@ -292,12 +325,16 @@ export class TemperatureComponent implements OnInit, OnDestroy {
     const rect = bar.getBoundingClientRect();
     const y = clientY - rect.top;
     const percentage = Math.max(0, Math.min(100, (y / rect.height) * 100));
-    
+
     // Convert percentage to temperature in Celsius (inverted)
     const celsiusValue = this.minTemp + ((100 - percentage) / 100) * (this.maxTemp - this.minTemp);
-    
+
     // Convert to selected unit
-    const unitValue = this.temperatureService.convertTemperature(celsiusValue, 'C', this.selectedUnit());
+    const unitValue = this.temperatureService.convertTemperature(
+      celsiusValue,
+      'C',
+      this.selectedUnit()
+    );
     this.inputTemperature.set(Number(unitValue.toFixed(1)));
   }
 
@@ -313,7 +350,7 @@ export class TemperatureComponent implements OnInit, OnDestroy {
   }
 
   incrementTemperature(delta: number): void {
-    this.inputTemperature.update(val => Number((val + delta).toFixed(1)));
+    this.inputTemperature.update((val) => Number((val + delta).toFixed(1)));
   }
 
   saveTemperature(): void {
@@ -337,11 +374,11 @@ export class TemperatureComponent implements OnInit, OnDestroy {
       value: celsiusValue,
       unit: this.selectedUnit(),
       date: dateTime,
-      notes: this.notes() || undefined
+      notes: this.notes() || undefined,
     });
 
     this.toast.success(this.translate.instant('temperature.saved'));
-    
+
     // Reset form
     this.inputTemperature.set(37.0);
     this.selectedDate.set(new Date().toISOString().split('T')[0]);
@@ -349,11 +386,18 @@ export class TemperatureComponent implements OnInit, OnDestroy {
     this.notes.set('');
   }
 
-  deleteTemperature(id: string): void {
-    if (confirm(this.translate.instant('temperature.confirmDelete'))) {
-      this.temperatureService.deleteTemperature(id);
-      this.toast.success(this.translate.instant('temperature.deleted'));
-    }
+  async deleteTemperature(id: string): Promise<void> {
+    const confirmed = await this.modal.openConfirm(
+      this.translate.instant('common.confirm'),
+      this.translate.instant('temperature.confirmDelete'),
+      this.translate.instant('common.delete'),
+      this.translate.instant('common.cancel')
+    );
+
+    if (!confirmed) return;
+
+    this.temperatureService.deleteTemperature(id);
+    this.toast.success(this.translate.instant('temperature.deleted'));
   }
 
   onHistoryEdit(temp: Temperature): void {
@@ -361,22 +405,25 @@ export class TemperatureComponent implements OnInit, OnDestroy {
   }
 
   onHistoryDelete(id: string): void {
-    this.deleteTemperature(id);
-
+    void this.deleteTemperature(id);
   }
 
   startEdit(temp: Temperature): void {
-    const displayValue = this.temperatureService.convertTemperature(temp.value, 'C', this.selectedUnit());
+    const displayValue = this.temperatureService.convertTemperature(
+      temp.value,
+      'C',
+      this.selectedUnit()
+    );
     this.editingId.set(temp.id);
     this.editValue.set(displayValue);
-    
+
     // Extract date and time in local timezone to avoid UTC shift
     const year = temp.date.getFullYear();
     const month = String(temp.date.getMonth() + 1).padStart(2, '0');
     const day = String(temp.date.getDate()).padStart(2, '0');
     const hours = String(temp.date.getHours()).padStart(2, '0');
     const minutes = String(temp.date.getMinutes()).padStart(2, '0');
-    
+
     this.editDate.set(`${year}-${month}-${day}`);
     this.editTime.set(`${hours}:${minutes}`);
     this.editNotes.set(temp.notes || '');
@@ -398,7 +445,7 @@ export class TemperatureComponent implements OnInit, OnDestroy {
       value: celsiusValue,
       unit: this.selectedUnit(),
       date: dateTime,
-      notes: this.editNotes() || undefined
+      notes: this.editNotes() || undefined,
     });
 
     this.toast.success(this.translate.instant('temperature.updated'));
@@ -427,7 +474,7 @@ export class TemperatureComponent implements OnInit, OnDestroy {
       month: 'short',
       day: 'numeric',
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
     });
   }
 
@@ -477,6 +524,6 @@ export class TemperatureComponent implements OnInit, OnDestroy {
   }
 
   resetChartZoom(): void {
-    this.charts?.forEach(chart => chart.chart?.resetZoom());
+    this.charts?.forEach((chart) => chart.chart?.resetZoom());
   }
 }

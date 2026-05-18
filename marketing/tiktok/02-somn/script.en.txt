@@ -1,0 +1,7 @@
+Voice-over:
+"Did the baby sleep well, or does it just feel that way?
+Instead of guessing, log the sleep sessions and see the daily total.
+Not for perfection. For clarity."
+
+On-screen text:
+"Sleep: total, sessions, history."

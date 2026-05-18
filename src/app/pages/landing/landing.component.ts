@@ -1,70 +1,86 @@
-import { CommonModule, DOCUMENT } from "@angular/common";
-import { Component, inject, signal, computed, OnInit, OnDestroy, HostListener, effect, Renderer2 } from "@angular/core";
-import { FormsModule } from "@angular/forms";
-import { Router, RouterModule, ActivatedRoute, NavigationEnd } from "@angular/router";
-import { Location } from "@angular/common";
-import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
-import { trigger, transition, style, animate } from "@angular/animations";
-import { StorageService } from "../../services/storage.service";
-import { SupabaseService } from "../../services/supabase.service";
-import { Child } from "../../models/child.model";
-import { UsefulNumber } from "../../models/useful-number.model";
-import { DiversificareService } from "../../services/diversificare.service";
-import { MedicineService } from "../../services/medicine.service";
-import { MeasurementService } from "../../services/measurement.service";
-import { DiaperService } from "../../services/diaper.service";
-import { FormulaService } from "../../services/formula.service";
-import { FeedingService } from "../../services/feeding.service";
-import { SleepService } from "../../services/sleep.service";
-import { DevelopmentService } from "../../services/development.service";
-import { TreatmentService } from "../../services/treatment.service";
-import { AuthService } from "../../services/auth.service";
-import { ToastService } from "../../services/toast.service";
-import { ModalService } from "../../services/modal.service";
-import { DemoDataService } from "../../services/demo-data.service";
-import { PushNotificationService } from "../../services/push-notification.service";
-import { TimerNotificationService } from "../../services/timer-notification.service";
-import { buildAffiliateLink } from "../../config/affiliate.config";
-import { filter, Subject, takeUntil } from "rxjs";
-import { SelectOnFocusDirective } from "../../directives/select-on-focus.directive";
-import { TranslatePipe, TranslateService } from "@ngx-translate/core";
-import { I18nService } from "../../services/i18n.service";
-import { PlatformConfigService } from "../../services/platform-config.service";
-import { SeoService } from "../../services/seo.service";
-import { Header } from "../../components/header/header";
-import { ModalLayoutComponent } from "../../components/shared/modal-layout/modal-layout.component";
-import { ToolButtonComponent, ToolButtonConfig } from "../../components/shared/tool-button/tool-button.component";
-import { AffiliateService } from "../../services/affiliate.service";
-import { UsefulNumbersService } from "../../services/useful-numbers.service";
-import { DarkModeService } from "../../services/dark-mode.service";
-import { LandingEmptyContentComponent } from "./landing-empty-content.component";
-import { LandingBottomNavComponent } from "./landing-bottom-nav.component";
-import { CountryLanguageCode, CountryLanguageSelectorComponent } from "../../components/country-language-selector/country-language-selector.component";
-import { LandingQuickFeedingActionComponent } from "./quick-actions/quick-feeding-action.component";
-import { LandingQuickDiaperActionComponent } from "./quick-actions/quick-diaper-action.component";
-import { LandingDoseActionComponent } from "./quick-actions/dose-action.component";
+import { CommonModule, DOCUMENT } from '@angular/common';
+import {
+  Component,
+  inject,
+  signal,
+  computed,
+  OnInit,
+  OnDestroy,
+  HostListener,
+  effect,
+  Renderer2,
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { Location } from '@angular/common';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { trigger, transition, style, animate } from '@angular/animations';
+import { StorageService } from '../../services/storage.service';
+import { SupabaseService } from '../../services/supabase.service';
+import { Child } from '../../models/child.model';
+import { UsefulNumber } from '../../models/useful-number.model';
+import { DiversificareService } from '../../services/diversificare.service';
+import { MedicineService } from '../../services/medicine.service';
+import { MeasurementService } from '../../services/measurement.service';
+import { DiaperService } from '../../services/diaper.service';
+import { FormulaService } from '../../services/formula.service';
+import { FeedingService } from '../../services/feeding.service';
+import { SleepService } from '../../services/sleep.service';
+import { DevelopmentService } from '../../services/development.service';
+import { TreatmentService } from '../../services/treatment.service';
+import { AuthService } from '../../services/auth.service';
+import { ToastService } from '../../services/toast.service';
+import { ModalService } from '../../services/modal.service';
+import { DemoDataService } from '../../services/demo-data.service';
+import { PushNotificationService } from '../../services/push-notification.service';
+import { TimerNotificationService } from '../../services/timer-notification.service';
+import { buildAffiliateLink } from '../../config/affiliate.config';
+import { filter, Subject, takeUntil } from 'rxjs';
+import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { I18nService } from '../../services/i18n.service';
+import { PlatformConfigService } from '../../services/platform-config.service';
+import { SeoService } from '../../services/seo.service';
+import { Header } from '../../components/header/header';
+import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';
+import {
+  ToolButtonComponent,
+  ToolButtonConfig,
+} from '../../components/shared/tool-button/tool-button.component';
+import { AffiliateService } from '../../services/affiliate.service';
+import { UsefulNumbersService } from '../../services/useful-numbers.service';
+import { DarkModeService } from '../../services/dark-mode.service';
+import { LandingEmptyContentComponent } from './landing-empty-content.component';
+import { LandingBottomNavComponent } from './landing-bottom-nav.component';
+import {
+  CountryLanguageCode,
+  CountryLanguageSelectorComponent,
+} from '../../components/country-language-selector/country-language-selector.component';
+import { LandingQuickFeedingActionComponent } from './quick-actions/quick-feeding-action.component';
+import { LandingQuickDiaperActionComponent } from './quick-actions/quick-diaper-action.component';
+import { LandingDoseActionComponent } from './quick-actions/dose-action.component';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
   imports: [
-    CommonModule, 
-    FormsModule, 
-    RouterModule, 
-    Header, 
-    ModalLayoutComponent, 
-    ToolButtonComponent, 
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    Header,
+    ModalLayoutComponent,
+    ToolButtonComponent,
     TranslatePipe,
     LandingEmptyContentComponent,
     LandingBottomNavComponent,
     CountryLanguageSelectorComponent,
     LandingQuickFeedingActionComponent,
     LandingQuickDiaperActionComponent,
-    LandingDoseActionComponent
+    LandingDoseActionComponent,
   ],
   templateUrl: './landing.html',
   styleUrls: ['./landing.css'],
-  animations: []
+  animations: [],
 })
 export class LandingComponent implements OnInit, OnDestroy {
   private storage = inject(StorageService);
@@ -120,7 +136,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   editChildCountry: CountryLanguageCode = 'ro';
   showChildDrawer = signal(false);
   selectedChildId = signal<string | null>(null);
-  
+
   // Manage body overflow based on drawer state
   private overflowEffect = effect(() => {
     if (this.showChildDrawer()) {
@@ -135,11 +151,11 @@ export class LandingComponent implements OnInit, OnDestroy {
     const children = this.storage.children();
     const activeChild = this.storage.activeChildId();
     const currentSelection = this.selectedChildId();
-    
+
     // Only auto-select if nothing is selected yet and we have children
     if (!currentSelection && children.length > 0) {
-      const activeChildExists = activeChild && children.some(c => c.id === activeChild);
-      
+      const activeChildExists = activeChild && children.some((c) => c.id === activeChild);
+
       if (activeChildExists) {
         this.selectedChildId.set(activeChild);
       } else {
@@ -162,18 +178,23 @@ export class LandingComponent implements OnInit, OnDestroy {
   childForQuickDiaper = signal<string | null>(null);
   showQuickFeedingModal = signal(false);
   childForQuickFeeding = signal<string | null>(null);
-  
+
   // Quick actions state (used in saveQuick* methods)
   quickDiaperType = signal<'wet' | 'poop' | 'dry'>('wet');
   quickDiaperNote = signal('normal');
   consumeDiaperFromStock = signal(true);
-  
-  quickFeedingForm = signal({ type: 'breastmilk' as 'breastmilk' | 'pumped' | 'formula', portions: 1, pumpedVolume: 90, consumedMl: null as number | null });
+
+  quickFeedingForm = signal({
+    type: 'breastmilk' as 'breastmilk' | 'pumped' | 'formula',
+    portions: 1,
+    pumpedVolume: 90,
+    consumedMl: null as number | null,
+  });
   consumeFormulaFromStock = signal(true);
   breastSide = signal<'left' | 'right' | 'both'>('left');
   leftBreastDuration = signal(0);
   rightBreastDuration = signal(0);
-  
+
   consumeMedicineFromStock = signal(true);
   breastfeedingStartTime = signal<number | null>(null);
   breastfeedingElapsed = signal(0);
@@ -185,27 +206,25 @@ export class LandingComponent implements OnInit, OnDestroy {
   breastfeedingTimerId: string | null = null;
   breastfeedingVolumeMode = signal<'time' | 'age' | 'blend' | 'custom'>('blend');
   usefulNumbers = signal<UsefulNumber[]>([]);
-  
+
   // AdBlock detection
   hasAdBlock = signal<boolean | null>(null);
   showAdBlockModal = signal(false);
-  
+
   // Tool buttons management
   draggedButtonId = signal<string | null>(null);
   isEditingToolButtons = signal(false);
   disabledToolButtons = signal<string[]>([]);
-  
+
   // Computed signal for disabled buttons with their full config
   disabledToolButtonsWithConfig = computed(() => {
     const disabled = this.disabledToolButtons();
     const buttons = this.toolButtons();
     return disabled
-      .map(id => buttons.find(b => b.id === id))
+      .map((id) => buttons.find((b) => b.id === id))
       .filter((b): b is ToolButtonConfig => b !== undefined);
   });
 
-
-  
   // Drawer drag state
   private dragStartY = 0;
   private isDragging = false;
@@ -217,9 +236,11 @@ export class LandingComponent implements OnInit, OnDestroy {
   affiliateLinks = {
     diapers: buildAffiliateLink('scutece copii'),
     formula: buildAffiliateLink('lapte praf bebelusi'),
-    antiInflammatory: buildAffiliateLink('antiinflamatoare copii')
+    antiInflammatory: buildAffiliateLink('antiinflamatoare copii'),
   };
-  private selectedChildIdOrActive = computed(() => this.selectedChildId() ?? this.storage.activeChildId());
+  private selectedChildIdOrActive = computed(
+    () => this.selectedChildId() ?? this.storage.activeChildId()
+  );
   selectedChild = computed(() => {
     const id = this.selectedChildIdOrActive();
     return id ? this.storage.getChild(id) ?? null : null;
@@ -229,8 +250,9 @@ export class LandingComponent implements OnInit, OnDestroy {
   lastFeeding = computed(() => {
     const child = this.selectedChild();
     if (!child) return null;
-    const feedings = this.feedingService.allFeedings()
-      .filter(f => f.childId === child.id)
+    const feedings = this.feedingService
+      .allFeedings()
+      .filter((f) => f.childId === child.id)
       .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
     return feedings.length > 0 ? feedings[0] : null;
   });
@@ -238,23 +260,30 @@ export class LandingComponent implements OnInit, OnDestroy {
   lastDiaperChange = computed(() => {
     const child = this.selectedChild();
     if (!child) return null;
-    const changes = this.diaperService.allDiaperChanges().filter(d => d.childId === child.id);
+    const changes = this.diaperService.allDiaperChanges().filter((d) => d.childId === child.id);
     if (changes.length === 0) return null;
-    return changes.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())[0];
+    return changes.sort(
+      (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+    )[0];
   });
 
   lastSleep = computed(() => {
     const child = this.selectedChild();
     if (!child) return null;
-    const sleeps = this.sleepService.getAllSleep()
-      .filter(s => s.childId === child.id)
-      .sort((a, b) => (new Date(b.endTime).getTime() || new Date(b.startTime).getTime()) - (new Date(a.endTime).getTime() || new Date(a.startTime).getTime()));
+    const sleeps = this.sleepService
+      .getAllSleep()
+      .filter((s) => s.childId === child.id)
+      .sort(
+        (a, b) =>
+          (new Date(b.endTime).getTime() || new Date(b.startTime).getTime()) -
+          (new Date(a.endTime).getTime() || new Date(a.startTime).getTime())
+      );
     return sleeps.length > 0 ? sleeps[0] : null;
   });
 
   // UI animation state
   animateSelectedChild = signal(false);
-  
+
   // Track which children are sleeping (can be multiple)
   sleepingChildId = signal<string[]>([]);
 
@@ -265,7 +294,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   medsExpiringSoon = computed(() =>
     this.medicineService
       .getAll()()
-      .some(m => m.status !== 'expired' && this.medicineService.expiresInDays(m) <= 3)
+      .some((m) => m.status !== 'expired' && this.medicineService.expiresInDays(m) <= 3)
   );
 
   notificationPermissionGranted = computed(() => {
@@ -277,20 +306,30 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   diapersLowSoon = computed(() => {
     const list = this.diaperService.allDiapers();
-    return list.some(d => d.stockCount === 0 || (d.stockCount > 0 && this.diaperService.calculateDaysUntilRestock(d.stockCount, d.avgDailyUsage) <= 7));
+    return list.some(
+      (d) =>
+        d.stockCount === 0 ||
+        (d.stockCount > 0 &&
+          this.diaperService.calculateDaysUntilRestock(d.stockCount, d.avgDailyUsage) <= 7)
+    );
   });
 
   formulaLowSoon = computed(() => {
     const list = this.formulaService.allFormula();
-    return list.some(f => {
+    return list.some((f) => {
       const hasPackageInfo = (f.packageGrams || 0) > 0 && (f.doseMl || 0) > 0;
       if (!hasPackageInfo) return false;
 
-      const totalPortions = Math.floor(((f.numberOfPackages || 1) * (f.packageGrams || 0)) / (f.doseMl || 1));
+      const totalPortions = Math.floor(
+        ((f.numberOfPackages || 1) * (f.packageGrams || 0)) / (f.doseMl || 1)
+      );
       const remainingPortions = Math.max(0, totalPortions - (f.consumedPortions || 0));
       if (remainingPortions <= 0) return true; // already out
 
-      const avgDaily = this.formulaService.calculateAveragePortionsPerDayFromFeedings(this.feedingService, f.id);
+      const avgDaily = this.formulaService.calculateAveragePortionsPerDayFromFeedings(
+        this.feedingService,
+        f.id
+      );
       if (!avgDaily || avgDaily <= 0) return false;
 
       const days = Math.ceil(remainingPortions / avgDaily);
@@ -301,19 +340,15 @@ export class LandingComponent implements OnInit, OnDestroy {
   availableDiapers = computed(() => {
     const childId = this.childForDiaperAssign();
     if (!childId) return [];
-    
+
     const all = this.diaperService.allDiapers();
     // Show diapers that have stock and don't already have this child assigned
-    return all.filter(d => {
+    return all.filter((d) => {
       const hasStock = d.stockCount > 0;
       const notAssignedToThisChild = !d.usedBy || !d.usedBy.includes(childId);
       return hasStock && notAssignedToThisChild;
     });
   });
-
-
-
-
 
   isDemo = false;
 
@@ -326,7 +361,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<path d="M317.418,48.457c-8.281-8.281-21.703-8.281-29.984,0s-8.281,21.703,0,29.984l9.141,9.125L137.559,246.582 c-18.766,18.734-28.156,43.391-28.156,67.922c0,14.141,3.141,28.344,9.375,41.391l-27.719,27.719 c-2.594,2.578-4.625,5.531-6.047,8.734c-1.391,3.172-2.219,6.609-2.219,10.172c0,2.5,0.406,5.094,1.359,7.578 c0.813,2.172,2.094,4.266,3.719,6.125l-87.875,87.844H31.73l72-71.984c1.844,1.609,3.938,2.891,6.109,3.703 c2.5,0.953,5.094,1.359,7.563,1.359c3.594,0,7-0.828,10.203-2.219c3.188-1.422,6.125-3.453,8.734-6.047l27.719-27.703 c13.031,6.234,27.234,9.391,41.375,9.391c24.547,0,49.203-9.422,67.922-28.156l159.016-159.031l9.125,9.125 c8.281,8.281,21.703,8.281,29.984,0s8.281-21.719,0-29.969L317.418,48.457z M120.449,413.02c-0.656,0.656-1.375,1.125-1.953,1.375 c-0.219,0.109-0.422,0.141-0.594,0.203l-12.547-12.578c0.047-0.141,0.094-0.359,0.188-0.578c0.25-0.578,0.703-1.297,1.375-1.938 l24.172-24.188c2,2.453,4.125,4.813,6.391,7.063v0.031c0.125,0.094,0.25,0.203,0.359,0.344l0.063,0.031 c2.156,2.141,4.391,4.172,6.719,6.063L120.449,413.02z M257.496,366.52c-14.422,14.391-33.172,21.547-52.063,21.578 c-18.859-0.031-37.609-7.156-52.016-21.531c-7.203-7.188-12.594-15.484-16.188-24.344c-3.594-8.844-5.391-18.25-5.391-27.719 c0.031-18.875,7.188-37.641,21.578-52.063l159.016-159l104.063,104.063L257.496,366.52z"/>',
         color: 'blue',
         isPro: false,
-        action: () => this.selectChildAndNavigate()
+        action: () => this.selectChildAndNavigate(),
       },
       {
         id: 'measurements',
@@ -334,7 +369,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H40a8,8,0,0,0-8,8v64H24a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/>',
         color: 'purple',
         isPro: false,
-        action: () => this.navigateToMeasurements()
+        action: () => this.navigateToMeasurements(),
       },
       {
         id: 'temperature',
@@ -342,7 +377,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<path d="M14,4777 C12.346,4777 11,4775.654 11,4774 C11,4772.698 11.839,4771.599 13,4771.184 L13,4769.101 L13,4769 L15,4769 L15,4769.101 L15,4771.184 C16.161,4771.599 17,4772.698 17,4774 C17,4775.654 15.654,4777 14,4777 L14,4777 Z M13,4767 L15,4767 L15,4765 L13,4765 L13,4767 Z M13,4763 L15,4763 L15,4761 L13,4761 L13,4763 Z M17,4770.023 L17,4759 L11,4759 L11,4770.023 C9.792,4770.935 9,4772.37 9,4774 C9,4776.761 11.239,4779 14,4779 C16.761,4779 19,4776.761 19,4774 C19,4772.37 18.208,4770.935 17,4770.023 L17,4770.023 Z"/>',
         color: 'red',
         isPro: false,
-        action: () => this.navigateToTemperature()
+        action: () => this.navigateToTemperature(),
       },
       {
         id: 'feeding',
@@ -350,7 +385,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<path d="M50.74,9l-2.41,2.41c-2.8-1.59-5.95-1.71-8.13-.22l-.07-.07a3,3,0,0,0-4.24,0,3,3,0,0,0-.76,1.32,3,3,0,0,0-2.78.8L9,36.6a3,3,0,0,0,0,4.24L23.16,55h0a3,3,0,0,0,4.24,0L50.74,31.65A3,3,0,0,0,51.21,28a2.86,2.86,0,0,0,.94-.64,3,3,0,0,0,.54-3.47c1.6-2.18,1.5-5.4-.12-8.26L55,13.26A3,3,0,0,0,50.74,9Zm-1.42,5.66c2.39,2.39,3.18,5.6,2,7.67l-9.7-9.7C43.72,11.5,46.93,12.29,49.32,14.68Zm-12-2.13a1,1,0,0,1,1.42,0l12,12a1,1,0,0,1,0,1.41,1,1,0,0,1-1.42,0l-12-12a1,1,0,0,1,0-1.42ZM26,53.57a1,1,0,0,1-1.41,0h0L10.43,39.42a1,1,0,0,1,0-1.41l17-17L43,36.6,41.55,38l-5.66-5.66a1,1,0,0,0-1.41,1.42l5.65,5.65L37.3,42.25l-3.53-3.53a1,1,0,0,0-1.42,0,1,1,0,0,0,0,1.41l3.54,3.54L33.06,46.5L27.4,40.84A1,1,0,0,0,26,42.25l5.66,5.66-2.83,2.83L25.28,47.2a1,1,0,0,0-1.41,0,1,1,0,0,0,0,1.42l3.53,3.53ZM49.32,30.23l-5,4.95L28.82,19.63l5-4.95a1,1,0,0,1,1.41,0l.71.7,12,12,1.41,1.42A1,1,0,0,1,49.32,30.23Zm4.25-18.38L51.45,14,50,12.55l2.12-2.12a1,1,0,0,1,1.42,1.42Z"/>',
         color: 'emerald',
         isPro: true,
-        action: () => this.navigateToFeeding()
+        action: () => this.navigateToFeeding(),
       },
       {
         id: 'diversificare',
@@ -358,7 +393,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<path d="M283.356,252.949l-27.357-20.07l-27.352-20.071c-10.318-7.574-29.321-15.282-49.585-7.073 c-17.292,7.113-31.157,15.415-42.412,24.332l55.71,40.889c4.949,3.627,6.018,10.58,2.384,15.529 c-3.633,4.95-10.586,6.018-15.536,2.385l-59.136-43.394c-25.274,27.732-31.725,58.021-39.586,76.282 c-3.233,7.514-7.013,18.461-10.92,30.87l33.956,24.92c4.95,3.633,6.018,10.593,2.385,15.542 c-3.627,4.942-10.586,6.011-15.536,2.384l-27.605-20.258c-8.395,29.014-16.317,60.004-19.703,74.605 c-7.861,33.823,3.82,46.647,14.006,54.121c10.193,7.48,25.915,14.774,55.83-2.866c22.408-13.218,87.896-54.254,110.946-74.104 c1.95-1.683,4.114-3.407,6.418-5.19l-56.605-41.538c-4.943-3.633-6.011-10.593-2.384-15.542c3.633-4.943,10.586-6.011,15.536-2.385 l61.707,45.291c23.698-19.443,51.288-49.371,56.445-109.476C306.719,276.339,293.668,260.523,283.356,252.949z"/><path d="M451.207,132.699c-39.447-0.08-115.955,55.824-140.975,72.755c-21.954,20.024-27.665,6.859-16.238-4.822 c15.796-16.143,29.716-36.902,93.153-70.357c31.826-16.778,42.318-24.426,32.293-35.012c-10.032-10.586-37.596,2.732-30.396-6.172 c7.194-8.916,18.014-41.624,7.728-49.178c-10.28-7.547-38.238,12.583-44.576,22.127c-6.345,9.544-1.91-20.751-15.014-27.143 c-13.098-6.399-17.252,5.917-23.724,41.303c-12.884,70.544-28.512,90.054-39.172,109.971c-7.714,14.4-21.987,12.89-9.471-14.053 c8.657-28.941,39.033-118.687,27.124-156.304c-11.902-37.61-46.994,0.808-38.719,22.916c-25.193-23.95-33.656,16.297-12.296,59.07 c5.183,10.386,15.341,53.646-9.725,101.274l31.705,23.262l31.706,23.27c37.91-38.198,82.232-41.484,93.687-39.654 c47.201,7.541,83.067-12.583,52.664-29.441C464.532,177.769,490.653,132.779,451.207,132.699z"/>',
         color: 'amber',
         isPro: true,
-        action: () => this.navigateToDiversificare()
+        action: () => this.navigateToDiversificare(),
       },
       {
         id: 'teething',
@@ -366,7 +401,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<path d="M9.19807 4.45825C8.55418 4.22291 7.94427 4 7 4C5 4 4 6 4 8.5C4 10.0985 4.40885 11.0838 4.83441 12.1093C5.0744 12.6877 5.31971 13.2788 5.5 14C5.649 14.596 5.7092 15.4584 5.77321 16.3755C5.92401 18.536 6.096 21 7.5 21C8.39898 21 8.79286 19.5857 9.22652 18.0286C9.75765 16.1214 10.3485 14 12 14C13.6515 14 14.2423 16.1214 14.7735 18.0286C15.2071 19.5857 15.601 21 16.5 21C17.904 21 18.076 18.536 18.2268 16.3755C18.2908 15.4584 18.351 14.596 18.5 14C18.6803 13.2788 18.9256 12.6877 19.1656 12.1093C19.5912 11.0838 20 10.0985 20 8.5C20 6 19 4 17 4C16.0557 4 15.4458 4.22291 14.8019 4.45825C14.082 4.72136 13.3197 5 12 5C10.6803 5 9.91796 4.72136 9.19807 4.45825Z"/>',
         color: 'teal',
         isPro: true,
-        action: () => this.navigateToTeething()
+        action: () => this.navigateToTeething(),
       },
       {
         id: 'sleep',
@@ -374,7 +409,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<g id="sleep"><circle cx="59" cy="48" r="1"/><circle cx="9" cy="7" r="1"/><path d="M6.7,15.4561a1,1,0,0,0-1.4141,0l-.7668.7669-.7669-.7669a1,1,0,1,0-1.414,1.414l.7669.7671-.7669.7671a1,1,0,1,0,1.414,1.4141l.7669-.767.7668.767A1,1,0,1,0,6.7,18.4043l-.767-.7671L6.7,16.87A1,1,0,0,0,6.7,15.4561Z"/><path d="M17,10a3,3,0,1,0-3-3A3.0033,3.0033,0,0,0,17,10Zm0-4a1,1,0,1,1-1,1A1.0013,1.0013,0,0,1,17,6Z"/><path d="M32,11A24,24,0,1,0,56,35,24.0275,24.0275,0,0,0,32,11Zm0,46A22,22,0,1,1,54,35,22.0248,22.0248,0,0,1,32,57Z"/><path d="M28.0449,28.43a1,1,0,0,0,.9029.57H33a1,1,0,0,0,0-2H31.0454l2.7315-3.3706A1,1,0,0,0,33,22H29a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,28.0449,28.43Z"/><path d="M41,21H39.0454l2.7315-3.3706A1,1,0,0,0,41,16H37a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,36.9478,23H41a1,1,0,0,0,0-2Z"/><path d="M46.0449,13.43a1,1,0,0,0,.9029.57H51a1,1,0,0,0,0-2H49.0454l2.7315-3.3706A1,1,0,0,0,51,7H47a1,1,0,0,0,0,2h1.9023l-2.7314,3.3706A1,1,0,0,0,46.0449,13.43Z"/><path d="M27.9556,36.6094a1,1,0,0,0-1.9112-.5889,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,0,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12Z"/><path d="M41.2944,35.3594a.9974.9974,0,0,0-1.25.6611,1.1075,1.1075,0,0,1-2.1015.042,1,1,0,1,0-1.8858.667,3.1076,3.1076,0,0,0,5.8985-.12A1,1,0,0,0,41.2944,35.3594Z"/><path d="M32,45c-2.89,0-6,.939-6,3s3.11,3,6,3,6-.939,6-3S34.89,45,32,45Z"/></g>',
         color: 'yellow',
         isPro: false,
-        action: () => this.navigateToSleeping()
+        action: () => this.navigateToSleeping(),
       },
       {
         id: 'treatments',
@@ -382,7 +417,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<path d="M48.648,15.387H35.026V1.925C35.026,0.862,34.159,0,33.083,0H17.512c-1.074,0-1.941,0.862-1.941,1.925v13.461H1.948 C0.873,15.387,0,16.245,0,17.307v15.385c0,1.062,0.873,1.916,1.947,1.916h13.623v13.463c0,1.06,0.867,1.923,1.941,1.923h15.571 c1.075,0,1.941-0.863,1.941-1.923V34.608h13.622c1.075,0,1.948-0.854,1.948-1.916V17.307C50.596,16.245,49.723,15.387,48.648,15.387 z"/>',
         color: 'rose',
         isPro: true,
-        action: () => this.navigateToTreatments()
+        action: () => this.navigateToTreatments(),
       },
       {
         id: 'development',
@@ -390,7 +425,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,200a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-8.56A32,32,0,0,1,168,200a32,32,0,0,1,0-64,8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Z"/>',
         color: 'pink',
         isPro: true,
-        action: () => this.navigateToDevelopment()
+        action: () => this.navigateToDevelopment(),
       },
       {
         id: 'reports',
@@ -398,7 +433,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<path d="M240,104h-8.34L208,32.37a8,8,0,0,0-15.24,1.26L169.76,104H152V48a8,8,0,0,0-16,0v56H112V32a8,8,0,0,0-16,0V104H78.24L63.24,33.63a8,8,0,0,0-15.24-1.26L24.34,104H16a8,8,0,0,0,0,16h6.86l-8.06,88.62A16,16,0,0,0,30.72,216h194.56a16,16,0,0,0,15.92-18.4l-8.06-88.62H240a8,8,0,0,0,0-16ZM82.35,136H173.65l4.8,56H77.55ZM73.52,104H182.48l11.52,32H62Z"/>',
         color: 'slate',
         isPro: true,
-        action: () => this.navigateToReports()
+        action: () => this.navigateToReports(),
       },
       {
         id: 'diapers',
@@ -406,8 +441,8 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '<path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/><path d="M220,180c0,8-6,12-12,12H180c-6,0-12-4-12-12v-4c0-4,2-8,6-10l12-6c2-1,4-1,6,0l12,6c4,2,6,6,6,10v4Z" opacity="0.9"/><ellipse cx="196" cy="170" rx="18" ry="8" opacity="0.7"/>',
         color: 'emerald',
         isPro: false,
-        action: () => this.navigateToDiaperHistory()
-      }
+        action: () => this.navigateToDiaperHistory(),
+      },
     ];
 
     // Sort buttons based on user access
@@ -416,9 +451,9 @@ export class LandingComponent implements OnInit, OnDestroy {
       return allButtons;
     } else {
       // Free/Guest users: Vaccinari, somn, istoric scutece, then PRO buttons, then delete
-      const freeButtons = allButtons.filter(b => !b.isPro && b.id !== 'delete');
-      const proButtons = allButtons.filter(b => b.isPro);
-      const deleteButton = allButtons.filter(b => b.id === 'delete');
+      const freeButtons = allButtons.filter((b) => !b.isPro && b.id !== 'delete');
+      const proButtons = allButtons.filter((b) => b.isPro);
+      const deleteButton = allButtons.filter((b) => b.id === 'delete');
       return [...freeButtons, ...proButtons, ...deleteButton];
     }
   });
@@ -432,11 +467,13 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   private notifyIfHalfBoxOrLess(lotId: string) {
-    const lot = this.formulaService.allFormula().find(f => f.id === lotId);
+    const lot = this.formulaService.allFormula().find((f) => f.id === lotId);
     if (!lot) return;
 
     const perBoxPortions = Math.floor((lot.packageGrams || 0) / (lot.doseMl || 1));
-    const totalPortions = Math.floor(((lot.numberOfPackages || 1) * (lot.packageGrams || 0)) / (lot.doseMl || 1));
+    const totalPortions = Math.floor(
+      ((lot.numberOfPackages || 1) * (lot.packageGrams || 0)) / (lot.doseMl || 1)
+    );
     const remainingPortions = Math.max(0, totalPortions - (lot.consumedPortions || 0));
 
     if (perBoxPortions > 0 && remainingPortions <= Math.ceil(perBoxPortions / 2)) {
@@ -456,12 +493,12 @@ export class LandingComponent implements OnInit, OnDestroy {
     const nowTime = now || this.currentTime();
     const past = new Date(timestamp);
     const diffMs = nowTime.getTime() - past.getTime();
-    
+
     // If the feeding is in the future or less than 1 minute ago, show "now"
     if (diffMs < 60000) {
       return 'now';
     }
-    
+
     const totalSeconds = Math.floor(diffMs / 1000);
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -483,8 +520,6 @@ export class LandingComponent implements OnInit, OnDestroy {
     const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
     return local.toISOString().slice(0, 19);
   }
-
-
 
   openDiaperAssignModal(childId: string, event?: Event) {
     event?.stopPropagation();
@@ -511,7 +546,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   assignDiaperToChild(diaperId: string) {
     const childId = this.childForDiaperAssign();
     if (!childId) return;
-    
+
     this.diaperService.addChildToDiaper(diaperId, childId);
     this.toast.success(this.translate.instant('toasts.success.diaperBatchAssigned'));
     this.closeDiaperAssignModal();
@@ -520,19 +555,19 @@ export class LandingComponent implements OnInit, OnDestroy {
   getDefaultPortions(childId: string): number {
     const child = this.storage.getChild(childId);
     if (!child) return 3;
-    
+
     const birth = new Date(child.birthDate);
     const now = new Date();
     const ageMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
-    
+
     // Age-based default portions (scoops of 5g powder) per feeding
     // Standard ratio: ~30ml water per 1 scoop (5g)
-    if (ageMonths < 1) return 2;      // 0-1 month: ~60ml → 2 scoops
-    if (ageMonths < 2) return 3;      // 1-2 months: ~90ml → 3 scoops
-    if (ageMonths < 4) return 4;      // 2-4 months: ~120ml → 4 scoops
-    if (ageMonths < 6) return 5;      // 4-6 months: ~150ml → 5 scoops
-    if (ageMonths < 12) return 5;     // 6-12 months: ~150-180ml → 5 scoops (starting solids)
-    return 4;                         // 12+ months: ~120-150ml → 4 scoops (mostly solids)
+    if (ageMonths < 1) return 2; // 0-1 month: ~60ml → 2 scoops
+    if (ageMonths < 2) return 3; // 1-2 months: ~90ml → 3 scoops
+    if (ageMonths < 4) return 4; // 2-4 months: ~120ml → 4 scoops
+    if (ageMonths < 6) return 5; // 4-6 months: ~150ml → 5 scoops
+    if (ageMonths < 12) return 5; // 6-12 months: ~150-180ml → 5 scoops (starting solids)
+    return 4; // 12+ months: ~120-150ml → 4 scoops (mostly solids)
   }
 
   openQuickFeedingModal(childId: string, event?: Event) {
@@ -540,14 +575,19 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.childForQuickFeeding.set(childId);
     const defaultPortions = this.getDefaultPortions(childId);
     const defaultType = this.storage.getDefaultFeedingType();
-    this.quickFeedingForm.set({ type: defaultType, portions: defaultPortions, pumpedVolume: 90, consumedMl: null });
+    this.quickFeedingForm.set({
+      type: defaultType,
+      portions: defaultPortions,
+      pumpedVolume: 90,
+      consumedMl: null,
+    });
     this.showQuickFeedingModal.set(true);
   }
 
   closeQuickFeedingModal() {
     this.showQuickFeedingModal.set(false);
     this.childForQuickFeeding.set(null);
-    
+
     // Full reset when closing modal
     this.breastfeedingStartTime.set(null);
     this.breastfeedingElapsed.set(0);
@@ -590,11 +630,18 @@ export class LandingComponent implements OnInit, OnDestroy {
         // Show notification at configured interval (fallback if push fails)
         const notificationInterval = this.breastfeedingNotificationInterval() * 60; // Convert to seconds
         if (elapsed === notificationInterval) {
-          this.toast.info(this.translate.instant('toasts.info.timerRunning', { interval: this.breastfeedingNotificationInterval(), duration: this.getBreastfeedingDuration() }), 5000);
+          this.toast.info(
+            this.translate.instant('toasts.info.timerRunning', {
+              interval: this.breastfeedingNotificationInterval(),
+              duration: this.getBreastfeedingDuration(),
+            }),
+            5000
+          );
         }
 
         // Auto-stop at 3 hours (safety limit)
-        if (elapsed >= 10800) { // 3 * 60 * 60 seconds
+        if (elapsed >= 10800) {
+          // 3 * 60 * 60 seconds
           this.toast.warning(this.translate.instant('toasts.warning.timerAutoStopped'), 5000);
           this.stopBreastfeedingTimer();
         }
@@ -604,17 +651,17 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   switchBreastSide(side: 'left' | 'right' | 'both') {
     const currentElapsed = this.breastfeedingElapsed();
-    
+
     // Save duration for current side
     if (this.breastSide() === 'left') {
       this.leftBreastDuration.set(currentElapsed);
     } else if (this.breastSide() === 'right') {
       this.rightBreastDuration.set(currentElapsed);
     }
-    
+
     // Switch to new side
     this.breastSide.set(side);
-    
+
     // Reset timer for new side
     this.breastfeedingStartTime.set(Date.now());
     this.breastfeedingElapsed.set(0);
@@ -631,31 +678,31 @@ export class LandingComponent implements OnInit, OnDestroy {
 
     // Delete timer from database
     this.deleteTimerFromDatabase();
-    
+
     // Save duration for current side
     const currentElapsed = this.breastfeedingElapsed();
     if (this.breastSide() === 'left') {
-      this.leftBreastDuration.update(d => d + currentElapsed);
+      this.leftBreastDuration.update((d) => d + currentElapsed);
     } else if (this.breastSide() === 'right') {
-      this.rightBreastDuration.update(d => d + currentElapsed);
+      this.rightBreastDuration.update((d) => d + currentElapsed);
     } else if (this.breastSide() === 'both') {
       // For 'both', split time between left and right
-      this.leftBreastDuration.update(d => d + Math.floor(currentElapsed / 2));
-      this.rightBreastDuration.update(d => d + Math.floor(currentElapsed / 2));
+      this.leftBreastDuration.update((d) => d + Math.floor(currentElapsed / 2));
+      this.rightBreastDuration.update((d) => d + Math.floor(currentElapsed / 2));
     }
-    
+
     // Calculate total duration and volume
     const totalDuration = this.leftBreastDuration() + this.rightBreastDuration();
-    
+
     // Calculate volume based on total duration
     const totalMinutes = Math.floor(totalDuration / 60);
     const firstTenMinutes = Math.min(totalMinutes, 10);
     const additionalMinutes = Math.max(0, totalMinutes - 10);
-    const totalVolume = (firstTenMinutes * 22) + (additionalMinutes * 10);
-    
+    const totalVolume = firstTenMinutes * 22 + additionalMinutes * 10;
+
     // Save feeding immediately
     this.saveBreastfeedingToFeeding(totalDuration, totalVolume);
-    
+
     // Reset all breastfeeding state
     this.breastfeedingStartTime.set(null);
     this.breastfeedingElapsed.set(0);
@@ -674,10 +721,10 @@ export class LandingComponent implements OnInit, OnDestroy {
       clearInterval(this.breastfeedingTimer);
       this.breastfeedingTimer = null;
     }
-    
+
     // Delete timer from database without saving
     this.deleteTimerFromDatabase();
-    
+
     // Clear all state
     this.breastfeedingStartTime.set(null);
     this.breastfeedingElapsed.set(0);
@@ -698,27 +745,36 @@ export class LandingComponent implements OnInit, OnDestroy {
     const rightMins = Math.floor(this.rightBreastDuration() / 60);
     const leftSecs = this.leftBreastDuration() % 60;
     const rightSecs = this.rightBreastDuration() % 60;
-    
+
     let breastInfo = '';
     if (leftMins > 0 || leftSecs > 0) {
-      breastInfo += `${this.translate.instant('landing.leftBreast')}: ${leftMins}:${leftSecs.toString().padStart(2, '0')}`;
+      breastInfo += `${this.translate.instant('landing.leftBreast')}: ${leftMins}:${leftSecs
+        .toString()
+        .padStart(2, '0')}`;
     }
     if (rightMins > 0 || rightSecs > 0) {
       if (breastInfo) breastInfo += ' | ';
-      breastInfo += `${this.translate.instant('landing.rightBreast')}: ${rightMins}:${rightSecs.toString().padStart(2, '0')}`;
+      breastInfo += `${this.translate.instant('landing.rightBreast')}: ${rightMins}:${rightSecs
+        .toString()
+        .padStart(2, '0')}`;
     }
-    
-    const notes = this.translate.instant('landing.breastfeedingNote', { info: breastInfo, volume: volumeMl });
+
+    const notes = this.translate.instant('landing.breastfeedingNote', {
+      info: breastInfo,
+      volume: volumeMl,
+    });
 
     this.feedingService.addFeeding({
       childId,
       volumeMl,
       type: 'breastmilk',
       timestamp: new Date().toISOString(),
-      notes
+      notes,
     });
 
-    this.toast.success(this.translate.instant('toasts.success.breastfeedingSaved', { volume: volumeMl }));
+    this.toast.success(
+      this.translate.instant('toasts.success.breastfeedingSaved', { volume: volumeMl })
+    );
   }
 
   async saveTimerToDatabase() {
@@ -729,7 +785,9 @@ export class LandingComponent implements OnInit, OnDestroy {
     }
 
     try {
-      const { data: { user } } = await this.supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await this.supabase.auth.getUser();
       if (!user) {
         this.toast.warning(this.translate.instant('toasts.warning.loginForNotifications'), 4000);
         return;
@@ -740,7 +798,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         .insert({
           user_id: user.id,
           subscription: subscription.toJSON(),
-          notification_interval_minutes: this.breastfeedingNotificationInterval()
+          notification_interval_minutes: this.breastfeedingNotificationInterval(),
         })
         .select()
         .single();
@@ -782,7 +840,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       rightDuration: this.rightBreastDuration(),
       currentSide: this.breastSide(),
       childId: this.childForQuickFeeding(),
-      lastNotificationTime: Date.now()
+      lastNotificationTime: Date.now(),
     };
     localStorage.setItem('breastfeedingState', JSON.stringify(state));
   }
@@ -804,11 +862,17 @@ export class LandingComponent implements OnInit, OnDestroy {
 
       // Check if notification interval was passed while app was closed
       const notificationInterval = this.breastfeedingNotificationInterval() * 60; // Convert to seconds
-      const totalElapsed = (state.currentSide === 'left' ? state.leftDuration : state.rightDuration) + elapsedSeconds;
-      
+      const totalElapsed =
+        (state.currentSide === 'left' ? state.leftDuration : state.rightDuration) + elapsedSeconds;
+
       if (totalElapsed >= notificationInterval && state.lastNotificationTime < state.startTime) {
         // Show notification for missed interval
-        this.toast.info(this.translate.instant('toasts.info.timerExceeded', { interval: this.breastfeedingNotificationInterval() }), 5000);
+        this.toast.info(
+          this.translate.instant('toasts.info.timerExceeded', {
+            interval: this.breastfeedingNotificationInterval(),
+          }),
+          5000
+        );
       }
 
       // Update durations based on which side was active
@@ -828,7 +892,12 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.startBreastfeedingTimer();
 
       // Show notification
-      this.toast.info(this.translate.instant('toasts.info.timerReactivated', { duration: this.getBreastfeedingDuration() }), 5000);
+      this.toast.info(
+        this.translate.instant('toasts.info.timerReactivated', {
+          duration: this.getBreastfeedingDuration(),
+        }),
+        5000
+      );
     } catch (e) {
       localStorage.removeItem('breastfeedingState');
     }
@@ -845,7 +914,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.feedingService.refresh();
       this.sleepService.refresh();
       this.diaperService.refreshAllDiaperChanges();
-      
+
       // Verify breastfeeding timer still running
       if (this.isBreastfeedingActive()) {
         // Timer is already running, no need to do anything
@@ -875,32 +944,32 @@ export class LandingComponent implements OnInit, OnDestroy {
   calculateBreastmilkVolume(): number {
     const mode = this.breastfeedingVolumeMode();
     const side = this.breastSide();
-    
+
     if (mode === 'custom') {
       const saved = parseInt(localStorage.getItem('customBreastfeedingVolume') || '0', 10);
       if (!isNaN(saved) && saved > 0) return saved;
       // fall through to age-based fallback if not set
     }
-    
+
     // Get flow rates from localStorage (default 22 ml/min)
     const leftFlow = parseInt(localStorage.getItem('leftBreastFlowRate') || '22', 10);
     const rightFlow = parseInt(localStorage.getItem('rightBreastFlowRate') || '22', 10);
-    
+
     let timeBasedVolume = 0;
-    
+
     if (side === 'both') {
       // Calculate for each breast separately
       const leftMinutes = Math.floor(this.leftBreastDuration() / 60);
       const rightMinutes = Math.floor(this.rightBreastDuration() / 60);
-      
+
       const leftFirstTen = Math.min(leftMinutes, 10);
       const leftAdditional = Math.max(0, leftMinutes - 10);
-      const leftVolume = (leftFirstTen * leftFlow) + (leftAdditional * 10);
-      
+      const leftVolume = leftFirstTen * leftFlow + leftAdditional * 10;
+
       const rightFirstTen = Math.min(rightMinutes, 10);
       const rightAdditional = Math.max(0, rightMinutes - 10);
-      const rightVolume = (rightFirstTen * rightFlow) + (rightAdditional * 10);
-      
+      const rightVolume = rightFirstTen * rightFlow + rightAdditional * 10;
+
       timeBasedVolume = leftVolume + rightVolume;
     } else {
       // Single breast
@@ -908,7 +977,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       const flowRate = side === 'left' ? leftFlow : rightFlow;
       const firstTenMinutes = Math.min(totalMinutes, 10);
       const additionalMinutes = Math.max(0, totalMinutes - 10);
-      timeBasedVolume = (firstTenMinutes * flowRate) + (additionalMinutes * 10);
+      timeBasedVolume = firstTenMinutes * flowRate + additionalMinutes * 10;
     }
 
     // Mode: time-only
@@ -919,14 +988,16 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Get child age-based volume
     const childId = this.childForQuickFeeding();
     let expectedVolume = 90; // default
-    
+
     if (childId) {
       const child = this.storage.getChild(childId);
       if (child) {
         const birth = new Date(child.birthDate);
         const now = new Date();
-        const ageMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
-        
+        const ageMonths = Math.floor(
+          (now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30)
+        );
+
         if (ageMonths < 1) expectedVolume = 60;
         else if (ageMonths < 2) expectedVolume = 90;
         else if (ageMonths < 4) expectedVolume = 120;
@@ -942,15 +1013,22 @@ export class LandingComponent implements OnInit, OnDestroy {
     }
 
     // Mode: blend (default)
-    const totalMinutes = side === 'both' 
-      ? Math.floor((this.leftBreastDuration() + this.rightBreastDuration()) / 60)
-      : Math.floor(this.breastfeedingElapsed() / 60);
+    const totalMinutes =
+      side === 'both'
+        ? Math.floor((this.leftBreastDuration() + this.rightBreastDuration()) / 60)
+        : Math.floor(this.breastfeedingElapsed() / 60);
     if (totalMinutes === 0) return expectedVolume;
     const maxReasonable = Math.round(expectedVolume * 1.5);
     return Math.min(timeBasedVolume, maxReasonable);
   }
 
-  saveQuickFeeding(event: { childId: string; type: 'breastmilk' | 'pumped' | 'formula'; volumeMl: number; notes: string; consumeFromStock: boolean }) {
+  saveQuickFeeding(event: {
+    childId: string;
+    type: 'breastmilk' | 'pumped' | 'formula';
+    volumeMl: number;
+    notes: string;
+    consumeFromStock: boolean;
+  }) {
     const childId = event.childId;
     if (!childId) return;
 
@@ -960,13 +1038,14 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.feedingService.addFeeding({
       childId,
       volumeMl: event.volumeMl,
-      preparedVolumeMl: event.type === 'formula' ? this.quickFeedingForm().portions * 30 : undefined,
+      preparedVolumeMl:
+        event.type === 'formula' ? this.quickFeedingForm().portions * 30 : undefined,
       preparedPortions: event.type === 'formula' ? this.quickFeedingForm().portions : undefined,
       type: event.type,
       // Use local time (no UTC shift) so timer resets correctly for formula/pumped/mixt
       timestamp: this.getLocalIsoSeconds(),
       notes: event.notes,
-      formulaLotId: event.type === 'formula' && activeFormula ? activeFormula.id : undefined
+      formulaLotId: event.type === 'formula' && activeFormula ? activeFormula.id : undefined,
     });
 
     // Consume scoops from formula lot stock if applicable
@@ -977,7 +1056,9 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.notifyIfHalfBoxOrLess(activeFormula.id);
     }
 
-    this.toast.success(this.translate.instant('toasts.success.feedingSaved', { volume: event.volumeMl }));
+    this.toast.success(
+      this.translate.instant('toasts.success.feedingSaved', { volume: event.volumeMl })
+    );
     this.closeQuickFeedingModal();
   }
 
@@ -990,24 +1071,26 @@ export class LandingComponent implements OnInit, OnDestroy {
   unassignFormulaFromChild() {
     const childId = this.childForQuickFeeding();
     if (!childId) return;
-    
+
     const currentFormula = this.formulaService.getActiveFormulaByChild(childId)();
     if (currentFormula) {
       // Remove this child from the formula's usedBy array
-      this.formulaService.formulaSignal.update(list => list.map(item => {
-        if (item.id === currentFormula.id) {
-          const remaining = (item.usedBy || []).filter(cid => cid !== childId);
-          return { ...item, usedBy: remaining, lastModified: new Date().toISOString() };
-        }
-        return item;
-      }));
+      this.formulaService.formulaSignal.update((list) =>
+        list.map((item) => {
+          if (item.id === currentFormula.id) {
+            const remaining = (item.usedBy || []).filter((cid) => cid !== childId);
+            return { ...item, usedBy: remaining, lastModified: new Date().toISOString() };
+          }
+          return item;
+        })
+      );
     }
   }
 
   assignFormulaToChild(formulaId: string) {
     const childId = this.childForQuickFeeding();
     if (!childId) return;
-    
+
     this.formulaService.addChildToFormula(formulaId, childId);
     this.toast.success(this.translate.instant('toasts.success.formulaBatchAssigned'));
     this.closeQuickFeedingModal();
@@ -1024,7 +1107,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Replace current URL without query params
     const cleanUrl = window.location.pathname;
     history.replaceState(null, '', cleanUrl);
-    
+
     // Push a new state to act as a barrier
     history.pushState(null, '', cleanUrl);
   }
@@ -1033,7 +1116,8 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Update page title dynamically based on platform and language
     this.seoService.updateMetaTags({
       title: `${this.platformConfig.brandName} - aplicatie pentru monitorizarea bebelusului`,
-      description: 'Monitorizeaza dezvoltarea copilului: alaptare, biberoane, scutece, medicamente cu notificari automate, masuratori, grafice de crestere. Date offline, sincronizare Google Drive, suport multipli copii.',
+      description:
+        'Monitorizeaza dezvoltarea copilului: alaptare, biberoane, scutece, medicamente cu notificari automate, masuratori, grafice de crestere. Date offline, sincronizare Google Drive, suport multipli copii.',
       /*
         ? 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
         : 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
@@ -1047,8 +1131,11 @@ export class LandingComponent implements OnInit, OnDestroy {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
         name: this.platformConfig.brandName,
-        url: this.platformConfig.isAdSupportedPlatform ? 'https://miobebe.com/' : 'https://bebelulmeu.ro/',
-        description: 'Aplicatie pentru urmarirea meselor, somnului, scutecelor si dezvoltarii bebelusului.'
+        url: this.platformConfig.isAdSupportedPlatform
+          ? 'https://miobebe.com/'
+          : 'https://bebelulmeu.ro/',
+        description:
+          'Aplicatie pentru urmarirea meselor, somnului, scutecelor si dezvoltarii bebelusului.',
       },
       'landing-webpage'
     );
@@ -1065,32 +1152,33 @@ export class LandingComponent implements OnInit, OnDestroy {
 
     // Clear navigation history - replace all previous entries with landing
     this.clearNavigationHistory();
-    
+
     // Load all data from localStorage first
     this.feedingService.refresh();
     this.sleepService.refresh();
     this.diaperService.refreshAllDiaperChanges();
-    
+
     // Ensure child selection with a small delay for Android compatibility
     this.ensureChildSelection();
-    
+
     // Also verify after a short delay in case storage takes time to load
     setTimeout(() => {
       this.ensureChildSelection();
     }, 100);
-    
+
     // Listen for navigation to landing page to refresh data when returning from other pages
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd),
-      filter((event: any) => event.urlAfterRedirects === '/' || event.url === '/'),
-      takeUntil(this.destroy$)
-    ).subscribe(() => {
-      // Refresh data when landing page is navigated to
-      this.feedingService.refresh();
-      this.sleepService.refresh();
-      this.diaperService.refreshAllDiaperChanges();
-    });
-    
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        filter((event: any) => event.urlAfterRedirects === '/' || event.url === '/'),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(() => {
+        // Refresh data when landing page is navigated to
+        this.feedingService.refresh();
+        this.sleepService.refresh();
+        this.diaperService.refreshAllDiaperChanges();
+      });
 
     // Check notification permission status at startup
     this.checkNotificationPermission();
@@ -1136,11 +1224,9 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.loadUsefulNumbers();
 
     // Listen for language changes to update useful numbers
-    this.translate.onLangChange
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(() => {
-        this.loadUsefulNumbers();
-      });
+    this.translate.onLangChange.pipe(takeUntil(this.destroy$)).subscribe(() => {
+      this.loadUsefulNumbers();
+    });
 
     // AdBlock modal temporarily disabled
     localStorage.setItem('adblockChecked', 'true');
@@ -1152,22 +1238,22 @@ export class LandingComponent implements OnInit, OnDestroy {
   private loadUsefulNumbers(): void {
     // Get default numbers for current language
     const defaultNumbers = this.usefulNumbersService.getDefaultNumbers();
-    
+
     // Get custom numbers from storage
-    const customNumbers = this.storage.getUsefulNumbers().filter(n => n.isCustom);
-    
+    const customNumbers = this.storage.getUsefulNumbers().filter((n) => n.isCustom);
+
     // Merge: custom numbers first (to preserve user edits), then defaults for missing
     const merged: UsefulNumber[] = [
       ...customNumbers,
-      ...defaultNumbers.filter(d => !customNumbers.some(c => c.id === d.id))
+      ...defaultNumbers.filter((d) => !customNumbers.some((c) => c.id === d.id)),
     ];
-    
+
     this.usefulNumbers.set(merged);
   }
 
   private detectAdBlockAndBlock(): void {
     this.detectAdBlock();
-    
+
     // Wait for detection to complete, then block if detected
     const checkInterval = setInterval(() => {
       if (this.hasAdBlock() !== null) {
@@ -1202,7 +1288,10 @@ export class LandingComponent implements OnInit, OnDestroy {
 
     // Test if element was hidden or removed by AdBlock
     setTimeout(() => {
-      if (!document.getElementById(baitElement.id) || window.getComputedStyle(baitElement).display === 'none') {
+      if (
+        !document.getElementById(baitElement.id) ||
+        window.getComputedStyle(baitElement).display === 'none'
+      ) {
         this.hasAdBlock.set(true);
         console.warn('AdBlock detected - bait element was hidden/removed');
       } else {
@@ -1240,12 +1329,12 @@ export class LandingComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
-    
+
     // Clean up event listeners
     if (this.visibilityChangeListener) {
       document.removeEventListener('visibilitychange', this.visibilityChangeListener);
     }
-    
+
     // Clean up intervals
     if (this.clockInterval) {
       clearInterval(this.clockInterval);
@@ -1253,7 +1342,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (this.medicationNotificationCheckInterval) {
       clearInterval(this.medicationNotificationCheckInterval);
     }
-    
+
     setTimeout(() => {
       document.body.style.overflow = 'auto';
     }, 100);
@@ -1278,13 +1367,18 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   toggleChildSleeping(childId: string, event: Event) {
     event.stopPropagation(); // Prevent triggering selectChild when clicking sleep button
-    
+
     // Synchronize with sleep tracking - use service as single source of truth
     if (this.sleepService.isTrackingSleep(childId)) {
       // If tracking, stop it
       const entry = this.sleepService.stopSleepTracking(childId);
       if (entry) {
-        this.toast.success(this.translate.instant('toasts.success.sleepRecorded', { hours: Math.floor(entry.duration / 60), minutes: entry.duration % 60 }));
+        this.toast.success(
+          this.translate.instant('toasts.success.sleepRecorded', {
+            hours: Math.floor(entry.duration / 60),
+            minutes: entry.duration % 60,
+          })
+        );
       }
     } else {
       // If not tracking, start it
@@ -1300,25 +1394,25 @@ export class LandingComponent implements OnInit, OnDestroy {
   getSleepDuration(childId: string): string {
     const tracking = this.getActiveSleepTracking(childId);
     if (!tracking || !tracking.startTime) return '0m';
-    
+
     try {
       // Accept both ISO timestamps and legacy HH:MM values stored before the fix
       const startTime = tracking.startTime.includes('T')
         ? new Date(tracking.startTime)
         : new Date(`${new Date().toISOString().split('T')[0]}T${tracking.startTime}:00`);
       const now = this.currentTime(); // Use currentTime() signal to trigger updates
-      
+
       if (isNaN(startTime.getTime()) || isNaN(now.getTime())) {
         return '0m';
       }
-      
+
       const durationMs = now.getTime() - startTime.getTime();
       const totalMinutes = Math.floor(durationMs / 1000 / 60);
 
       if (totalMinutes < 0) {
         return '0m';
       }
-      
+
       if (totalMinutes < 60) {
         return `${totalMinutes}m`;
       } else {
@@ -1339,10 +1433,10 @@ export class LandingComponent implements OnInit, OnDestroy {
 
     const children = this.storage.children();
     const activeChild = this.storage.activeChildId();
-    
+
     // Verify that activeChild still exists in children list
-    const activeChildExists = activeChild && children.some(c => c.id === activeChild);
-    
+    const activeChildExists = activeChild && children.some((c) => c.id === activeChild);
+
     if (activeChildExists) {
       this.selectedChildId.set(activeChild);
     } else if (children.length > 0) {
@@ -1354,7 +1448,13 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   // Use the active diaper lot for the child and decrement stock by 1
-  useActiveDiaper(event: { childId: string; type: 'wet' | 'poop' | 'dry'; notes: string; diaperIds: string[]; consumeFromStock: boolean }) {
+  useActiveDiaper(event: {
+    childId: string;
+    type: 'wet' | 'poop' | 'dry';
+    notes: string;
+    diaperIds: string[];
+    consumeFromStock: boolean;
+  }) {
     const childId = event.childId;
     if (!childId) return;
 
@@ -1362,7 +1462,13 @@ export class LandingComponent implements OnInit, OnDestroy {
     const activeDiaper = this.diaperService.getActiveDiaperByChild(childId)();
 
     // Log the change regardless of stock consumption
-    this.diaperService.logDiaperChange(childId, activeDiaper?.id, event.consumeFromStock, event.type, event.notes);
+    this.diaperService.logDiaperChange(
+      childId,
+      activeDiaper?.id,
+      event.consumeFromStock,
+      event.type,
+      event.notes
+    );
 
     // If user doesn't want to consume from stock, just log and close
     if (!event.consumeFromStock) {
@@ -1370,14 +1476,14 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.closeQuickDiaperModal();
       return;
     }
-    
+
     // Check if there's an active diaper
     if (!activeDiaper) {
       this.toast.warning(this.translate.instant('toasts.warning.noDiaperBatch'));
       this.closeQuickDiaperModal();
       return;
     }
-    
+
     // Check if stock is already at 0
     if (activeDiaper.stockCount <= 0) {
       const link = this.buildAffiliateLink(activeDiaper);
@@ -1386,18 +1492,20 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.closeQuickDiaperModal();
       return;
     }
-    
+
     // Decrement the stock
     const res = this.diaperService.decrementActiveDiaper(childId, 1);
     if (res) {
       const remainingStock = res.stockCount;
-      
+
       if (remainingStock === 0) {
         const link = this.buildAffiliateLink(activeDiaper);
         this.diaperWarningLink.set(link);
         this.showDiaperWarningModal.set(true);
       } else if (remainingStock <= 20) {
-        this.toast.warning(this.translate.instant('toasts.warning.lowDiaperStock', { count: remainingStock }));
+        this.toast.warning(
+          this.translate.instant('toasts.warning.lowDiaperStock', { count: remainingStock })
+        );
       } else {
         this.toast.success(this.translate.instant('toasts.success.diaperStockDecreased'));
       }
@@ -1411,7 +1519,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Clear the localStorage check so we can re-detect
     localStorage.removeItem('adblockChecked');
     this.detectAdBlock();
-    
+
     // Wait for new detection
     const checkInterval = setInterval(() => {
       if (this.hasAdBlock() !== null) {
@@ -1452,24 +1560,26 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   private buildAffiliateLink(diaper: any): string {
     const brandLabels: Record<string, string> = {
-      'pampers': 'Pampers',
+      pampers: 'Pampers',
       'pampers-premium': 'Pampers Premium Care',
-      'huggies': 'Huggies',
-      'libero': 'Libero',
-      'lillydoo': 'Lillydoo',
-      'other': 'scutece'
+      huggies: 'Huggies',
+      libero: 'Libero',
+      lillydoo: 'Lillydoo',
+      other: 'scutece',
     };
-    
+
     const brandLabel = brandLabels[diaper.brand] || 'scutece';
     const child = this.storage.getActiveChild();
     let numericSize = '';
-    
+
     if (child) {
       const weights = this.measurementService.getMeasurementsByType(child.id, 'weight')();
       if (weights.length > 0) {
-        const sorted = [...weights].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+        const sorted = [...weights].sort(
+          (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+        );
         const weightKg = sorted[0].value;
-        
+
         // Simple size estimation based on weight
         if (weightKg <= 5) numericSize = '1';
         else if (weightKg <= 8) numericSize = '2';
@@ -1479,7 +1589,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         else numericSize = '6';
       }
     }
-    
+
     const baseTerm = this.platformConfig.hasAds ? 'diapers' : 'scutece';
     const query = `${baseTerm} ${brandLabel} ${numericSize}`.trim();
     const locale = this.affiliateService.getAffiliateLocale();
@@ -1524,7 +1634,11 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!child) return '';
     const birth = new Date(child.birthDate);
     const recommendedStart = new Date(birth.getTime() + 4 * 30 * 24 * 60 * 60 * 1000);
-    return recommendedStart.toLocaleDateString(this.translate.currentLang ||'ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
+    return recommendedStart.toLocaleDateString(this.translate.currentLang || 'ro-RO', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
   }
 
   getChildAge(child: Child): string {
@@ -1535,7 +1649,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     const months = ageMonths % 12;
     const yearLabel = this.translate.instant('common.years');
     const monthLabel = this.translate.instant('common.months');
-    
+
     if (years > 0) {
       return months > 0 ? `${years}${yearLabel} ${months}${monthLabel}` : `${years}${yearLabel}`;
     }
@@ -1550,7 +1664,7 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   formatMeasurement(measurement: any, type: 'weight' | 'height' | 'headCircumference'): string {
     if (!measurement) return '-';
-    
+
     if (type === 'weight') {
       // Convert grams to kg (1 kg = 1000 g)
       const kg = measurement.value / 1000;
@@ -1571,7 +1685,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         sex: this.babySex,
         country: this.babyCountry,
         createdAt: new Date().toISOString(),
-        lastModified: new Date().toISOString()
+        lastModified: new Date().toISOString(),
       };
       this.storage.addChild(child);
       this.storage.setActiveChild(child.id);
@@ -1599,23 +1713,23 @@ export class LandingComponent implements OnInit, OnDestroy {
     const child = this.childPendingDelete();
     if (!child) return;
     this.storage.deleteChild(child.id);
-    
+
     // Delete all related data
     this.sleepService.deleteByChild(child.id);
     this.developmentService.deleteByChild(child.id);
     this.treatmentService.deleteByChild(child.id);
-    
+
     if (this.selectedChildId() === child.id) {
       this.selectedChildId.set(null);
     }
     this.modal.closeDeleteChild();
-    
+
     // Close edit modal if it's open
     this.modal.closeEditChild();
     this.childEditingName.set(null);
     this.editChildNameValue = '';
     this.editChildBirthDate = '';
-    
+
     this.showChildDrawer.set(false);
     this.childPendingDelete.set(null);
 
@@ -1653,12 +1767,12 @@ export class LandingComponent implements OnInit, OnDestroy {
   startDrag(event: MouseEvent | TouchEvent) {
     this.isDragging = true;
     this.dragStartY = event instanceof MouseEvent ? event.clientY : event.touches[0].clientY;
-    
+
     const onMove = (e: MouseEvent | TouchEvent) => {
       if (!this.isDragging) return;
       const currentY = e instanceof MouseEvent ? e.clientY : e.touches[0].clientY;
       const deltaY = currentY - this.dragStartY;
-      
+
       // Only allow dragging down
       if (deltaY > 0) {
         const drawer = document.querySelector('.child-drawer') as HTMLElement;
@@ -1667,14 +1781,15 @@ export class LandingComponent implements OnInit, OnDestroy {
         }
       }
     };
-    
+
     const onEnd = (e: MouseEvent | TouchEvent) => {
       if (!this.isDragging) return;
       this.isDragging = false;
-      
-      const currentY = e instanceof MouseEvent ? e.clientY : (e as TouchEvent).changedTouches[0].clientY;
+
+      const currentY =
+        e instanceof MouseEvent ? e.clientY : (e as TouchEvent).changedTouches[0].clientY;
       const deltaY = currentY - this.dragStartY;
-      
+
       const drawer = document.querySelector('.child-drawer') as HTMLElement;
       if (drawer) {
         // If dragged down more than 100px, close the drawer
@@ -1684,13 +1799,13 @@ export class LandingComponent implements OnInit, OnDestroy {
         // Reset transform
         drawer.style.transform = '';
       }
-      
+
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseup', onEnd);
       document.removeEventListener('touchmove', onMove);
       document.removeEventListener('touchend', onEnd);
     };
-    
+
     document.addEventListener('mousemove', onMove);
     document.addEventListener('mouseup', onEnd);
     document.addEventListener('touchmove', onMove);
@@ -1738,7 +1853,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!this.isEditingToolButtons()) return;
     event.preventDefault();
     event.stopPropagation();
-    
+
     this.draggedButtonId.set(null);
   }
 
@@ -1749,10 +1864,10 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (event.dataTransfer) {
       event.dataTransfer.dropEffect = 'move';
     }
-    
+
     const draggedId = this.draggedButtonId();
     if (!draggedId) return;
-    
+
     const disabled = this.disabledToolButtons();
     if (!disabled.includes(draggedId)) {
       this.disabledToolButtons.set([...disabled, draggedId]);
@@ -1791,7 +1906,7 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   restoreToolButton(buttonId: string) {
     const disabled = this.disabledToolButtons();
-    const filtered = disabled.filter(id => id !== buttonId);
+    const filtered = disabled.filter((id) => id !== buttonId);
     this.disabledToolButtons.set(filtered);
     localStorage.setItem('disabledToolButtons', JSON.stringify(filtered));
   }
@@ -1824,7 +1939,11 @@ export class LandingComponent implements OnInit, OnDestroy {
    * Helper method to check if guest user is trying to access a pro feature
    * If yes, shows the pro guest modal; otherwise navigates normally
    */
-  private checkProAccessAndNavigate(isPro: boolean, featureName: string, navigateFn: () => void): void {
+  private checkProAccessAndNavigate(
+    isPro: boolean,
+    featureName: string,
+    navigateFn: () => void
+  ): void {
     if (!this.platformConfig.hasUpgradeFeatures) {
       navigateFn();
       return;
@@ -1843,12 +1962,8 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Guest user trying to access pro feature - show modal
     const trialDaysLeft = this.auth.trialDaysLeft();
     const hasUsedTrial = this.auth.hasUsedTrial();
-    
-    this.modal.openProGuestModal(
-      featureName,
-      trialDaysLeft,
-      hasUsedTrial
-    );
+
+    this.modal.openProGuestModal(featureName, trialDaysLeft, hasUsedTrial);
   }
 
   selectChildAndNavigate() {
@@ -1935,7 +2050,12 @@ export class LandingComponent implements OnInit, OnDestroy {
       // Stop tracking
       const entry = this.sleepService.stopSleepTracking(childId);
       if (entry) {
-        this.toast.success(this.translate.instant('toasts.success.sleepRecorded', { hours: Math.floor(entry.duration / 60), minutes: entry.duration % 60 }));
+        this.toast.success(
+          this.translate.instant('toasts.success.sleepRecorded', {
+            hours: Math.floor(entry.duration / 60),
+            minutes: entry.duration % 60,
+          })
+        );
         // Refresh sleep data to show updated lastSleep
         this.sleepService.refresh();
       }
@@ -2049,7 +2169,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         title: this.newNumberTitle,
         number: this.newNumberPhone,
         category: this.newNumberCategory,
-        colorClass: this.newNumberColor
+        colorClass: this.newNumberColor,
       });
     } else {
       this.storage.addUsefulNumber({
@@ -2057,7 +2177,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         number: this.newNumberPhone,
         category: this.newNumberCategory,
         colorClass: this.newNumberColor,
-        isCustom: true
+        isCustom: true,
       });
     }
 
@@ -2065,46 +2185,60 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.resetNumberForm();
   }
 
-  deleteNumber(id: string) {
-    if (confirm(this.translate.instant('landing.confirmDeleteNumber'))) {
-      this.storage.deleteUsefulNumber(id);
-      this.usefulNumbers.set(this.storage.getUsefulNumbers());
-    }
+  async deleteNumber(id: string): Promise<void> {
+    const confirmed = await this.modal.openConfirm(
+      this.translate.instant('common.confirm'),
+      this.translate.instant('landing.confirmDeleteNumber'),
+      this.translate.instant('common.delete'),
+      this.translate.instant('common.cancel')
+    );
+
+    if (!confirmed) return;
+
+    this.storage.deleteUsefulNumber(id);
+    this.usefulNumbers.set(this.storage.getUsefulNumbers());
   }
 
-  resetToDefaults() {
-    if (confirm(this.translate.instant('landing.confirmResetNumbers'))) {
-      this.storage.resetUsefulNumbers();
-      this.usefulNumbers.set(this.storage.getUsefulNumbers());
-    }
+  async resetToDefaults(): Promise<void> {
+    const confirmed = await this.modal.openConfirm(
+      this.translate.instant('common.confirm'),
+      this.translate.instant('landing.confirmResetNumbers'),
+      this.translate.instant('landing.resetToDefaults'),
+      this.translate.instant('common.cancel')
+    );
+
+    if (!confirmed) return;
+
+    this.storage.resetUsefulNumbers();
+    this.usefulNumbers.set(this.storage.getUsefulNumbers());
   }
 
   getColorClasses(colorClass: string): string {
     const lightColors: { [key: string]: string } = {
-      'red': 'from-red-50 to-red-100/50 border-red-200 text-red-600 text-red-700',
-      'purple': 'from-purple-50 to-purple-100/50 border-purple-200 text-purple-600 text-purple-700',
-      'blue': 'from-blue-50 to-blue-100/50 border-blue-200 text-blue-600 text-blue-700',
-      'amber': 'from-amber-50 to-amber-100/50 border-amber-200 text-amber-600 text-amber-700',
-      'green': 'from-green-50 to-green-100/50 border-green-200 text-green-600 text-green-700',
-      'pink': 'from-pink-50 to-pink-100/50 border-pink-200 text-pink-600 text-pink-700'
+      red: 'from-red-50 to-red-100/50 border-red-200 text-red-600 text-red-700',
+      purple: 'from-purple-50 to-purple-100/50 border-purple-200 text-purple-600 text-purple-700',
+      blue: 'from-blue-50 to-blue-100/50 border-blue-200 text-blue-600 text-blue-700',
+      amber: 'from-amber-50 to-amber-100/50 border-amber-200 text-amber-600 text-amber-700',
+      green: 'from-green-50 to-green-100/50 border-green-200 text-green-600 text-green-700',
+      pink: 'from-pink-50 to-pink-100/50 border-pink-200 text-pink-600 text-pink-700',
     };
-    
+
     const darkColors: { [key: string]: string } = {
-      'red': 'from-red-900 to-red-800 border-red-700 text-red-600 text-red-700',
-      'purple': 'from-purple-900 to-purple-800 border-purple-700 text-purple-600 text-purple-700',
-      'blue': 'from-blue-900 to-blue-800 border-blue-700 text-blue-600 text-blue-700',
-      'amber': 'from-amber-900 to-amber-800 border-amber-700 text-amber-600 text-amber-700',
-      'green': 'from-green-900 to-green-800 border-green-700 text-green-600 text-green-700',
-      'pink': 'from-pink-900 to-pink-800 border-pink-700 text-pink-600 text-pink-700'
+      red: 'from-red-900 to-red-800 border-red-700 text-red-600 text-red-700',
+      purple: 'from-purple-900 to-purple-800 border-purple-700 text-purple-600 text-purple-700',
+      blue: 'from-blue-900 to-blue-800 border-blue-700 text-blue-600 text-blue-700',
+      amber: 'from-amber-900 to-amber-800 border-amber-700 text-amber-600 text-amber-700',
+      green: 'from-green-900 to-green-800 border-green-700 text-green-600 text-green-700',
+      pink: 'from-pink-900 to-pink-800 border-pink-700 text-pink-600 text-pink-700',
     };
-    
+
     const colors = this.isDarkMode ? darkColors : lightColors;
     return colors[colorClass] || colors['blue'];
   }
 
   moveNumberUp(id: string) {
     const numbers = this.usefulNumbers();
-    const index = numbers.findIndex(n => n.id === id);
+    const index = numbers.findIndex((n) => n.id === id);
     if (index > 0) {
       const newNumbers = [...numbers];
       [newNumbers[index - 1], newNumbers[index]] = [newNumbers[index], newNumbers[index - 1]];
@@ -2115,7 +2249,7 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   moveNumberDown(id: string) {
     const numbers = this.usefulNumbers();
-    const index = numbers.findIndex(n => n.id === id);
+    const index = numbers.findIndex((n) => n.id === id);
     if (index < numbers.length - 1) {
       const newNumbers = [...numbers];
       [newNumbers[index], newNumbers[index + 1]] = [newNumbers[index + 1], newNumbers[index]];
@@ -2125,7 +2259,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   getNumberIndex(id: string): number {
-    return this.usefulNumbers().findIndex(n => n.id === id);
+    return this.usefulNumbers().findIndex((n) => n.id === id);
   }
 
   // Edit Child Name
@@ -2153,27 +2287,34 @@ export class LandingComponent implements OnInit, OnDestroy {
 
       // Check measurements
       const measurements = this.measurementService.getAllMeasurements()();
-      const childMeasurements = measurements.filter(m => m.childId === child.id);
-      const invalidMeasurements = childMeasurements.filter(m => {
+      const childMeasurements = measurements.filter((m) => m.childId === child.id);
+      const invalidMeasurements = childMeasurements.filter((m) => {
         const recordDate = typeof m.date === 'string' ? new Date(m.date) : m.date;
         return recordDate.getTime() < newBirthDateTime;
       });
       if (invalidMeasurements.length > 0) {
-        invalidRecords.push(this.translate.instant('landing.recordType.measurements', { count: invalidMeasurements.length }));
+        invalidRecords.push(
+          this.translate.instant('landing.recordType.measurements', {
+            count: invalidMeasurements.length,
+          })
+        );
       }
 
       // Check feedings
       const feedings = this.feedingService.getFeedingsByChild(child.id)();
-      const invalidFeedings = feedings.filter(f => {
+      const invalidFeedings = feedings.filter((f) => {
         const recordDate = new Date(f.timestamp);
         return recordDate.getTime() < newBirthDateTime;
       });
       if (invalidFeedings.length > 0) {
-        invalidRecords.push(this.translate.instant('landing.recordType.feedings', { count: invalidFeedings.length }));
+        invalidRecords.push(
+          this.translate.instant('landing.recordType.feedings', { count: invalidFeedings.length })
+        );
       }
 
       // Check diapers - look at diaper changes (timestamp field)
-      const diaperChanges = this.diaperService.allDiaperChanges()
+      const diaperChanges = this.diaperService
+        .allDiaperChanges()
         .filter((d: { childId: string; timestamp: string }) => d.childId === child.id);
       const invalidDiaperChanges = diaperChanges.filter((d: { timestamp: string }) => {
         const recordDate = new Date(d.timestamp);
@@ -2197,10 +2338,16 @@ export class LandingComponent implements OnInit, OnDestroy {
       // If there are invalid records, show error and don't save
       if (invalidRecords.length > 0) {
         const recordsList = invalidRecords.join(', ');
-        const formattedDate = new Date(newBirthDate).toLocaleDateString(this.translate.currentLang, { day: '2-digit', month: 'long', year: 'numeric' });
+        const formattedDate = new Date(newBirthDate).toLocaleDateString(
+          this.translate.currentLang,
+          { day: '2-digit', month: 'long', year: 'numeric' }
+        );
         this.modal.openError(
           this.translate.instant('landing.cannotChangeBirthDate'),
-          this.translate.instant('landing.invalidRecordsMessage', { records: recordsList, date: formattedDate })
+          this.translate.instant('landing.invalidRecordsMessage', {
+            records: recordsList,
+            date: formattedDate,
+          })
         );
         return;
       }
@@ -2210,7 +2357,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       ...child,
       name: this.editChildNameValue.trim(),
       birthDate: newBirthDate,
-      country: this.editChildCountry
+      country: this.editChildCountry,
     });
 
     this.modal.closeEditChild();
@@ -2236,7 +2383,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '/icons/icon-192x192.png',
         badge: '/icons/icon-192x192.png',
         tag: 'breastfeeding-timer',
-        requireInteraction: false
+        requireInteraction: false,
       });
     }
   }
@@ -2244,7 +2391,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   // Request notification permission
   requestNotificationPermission() {
     if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission().then(permission => {
+      Notification.requestPermission().then((permission) => {
         if (permission === 'granted') {
           this.toast.success(this.translate.instant('toasts.success.notificationsEnabled'), 3000);
         }
@@ -2263,7 +2410,10 @@ export class LandingComponent implements OnInit, OnDestroy {
   updateNotificationInterval(minutes: number) {
     this.breastfeedingNotificationInterval.set(minutes);
     localStorage.setItem('breastfeedingNotificationInterval', minutes.toString());
-    this.toast.success(this.translate.instant('toasts.success.notificationInterval', { minutes: minutes }), 3000);
+    this.toast.success(
+      this.translate.instant('toasts.success.notificationInterval', { minutes: minutes }),
+      3000
+    );
   }
 
   // Medication dose tracking
@@ -2278,8 +2428,8 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   getNextMedicationDose(childId: string) {
     const treatments = this.treatmentService.getTreatmentsByChild(childId)();
-    const activeTreatments = treatments.filter(t => t.status === 'active');
-    
+    const activeTreatments = treatments.filter((t) => t.status === 'active');
+
     if (activeTreatments.length === 0) return null;
 
     let nextDose: { treatment: any; nextDoseTime: Date } | null = null;
@@ -2293,7 +2443,9 @@ export class LandingComponent implements OnInit, OnDestroy {
 
     if (!nextDose) return null;
 
-    const medicine = this.medicineService.getAll()().find(m => m.name === nextDose.treatment.medicineName);
+    const medicine = this.medicineService
+      .getAll()()
+      .find((m) => m.name === nextDose.treatment.medicineName);
     const medicineUnit = medicine?.unit || 'doze';
 
     return {
@@ -2302,26 +2454,27 @@ export class LandingComponent implements OnInit, OnDestroy {
       condition: nextDose.treatment.condition,
       medicineUnit: medicineUnit,
       nextDoseTime: nextDose.nextDoseTime,
-      treatment: nextDose.treatment
+      treatment: nextDose.treatment,
     };
   }
 
   calculateNextDoseTime(treatment: any): Date | null {
     const doses = this.treatmentService.getDosesByTreatment(treatment.id)();
-    const lastDose = doses.length > 0 
-      ? doses.sort((a, b) => new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime())[0]
-      : null;
+    const lastDose =
+      doses.length > 0
+        ? doses.sort((a, b) => new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime())[0]
+        : null;
 
     // If no doses taken yet, the next dose is the start date
     if (!lastDose) {
       const startDate = new Date(treatment.startDate);
       const now = new Date();
-      
+
       // If start date is in the future, that's when the first dose should be
       if (startDate.getTime() > now.getTime()) {
         return startDate;
       }
-      
+
       // If start date is in the past, calculate based on frequency from start date
     }
 
@@ -2391,18 +2544,20 @@ export class LandingComponent implements OnInit, OnDestroy {
     event.stopPropagation();
     const child = this.children.find((c: Child) => c.id === childId);
     const doseInfo = this.getNextMedicationDose(childId);
-    
+
     if (child && doseInfo) {
       // Get medicine unit
-      const medicine = this.medicineService.getAll()().find(m => m.name === doseInfo.treatment.medicineName);
+      const medicine = this.medicineService
+        .getAll()()
+        .find((m) => m.name === doseInfo.treatment.medicineName);
       const unit = medicine?.unit || '';
-      
+
       this.selectedDoseInfo.set({
         childId: child.id,
         childName: child.name,
         treatment: doseInfo.treatment,
         nextDoseTime: doseInfo.nextDoseTime,
-        medicineUnit: unit
+        medicineUnit: unit,
       });
     }
   }
@@ -2424,7 +2579,10 @@ export class LandingComponent implements OnInit, OnDestroy {
 
     // Check medicine availability and expiration before recording dose (only if consuming from stock)
     if (info.treatment.medicineId && this.consumeMedicineFromStock()) {
-      medicineToUpdate = this.medicineService.getAll()().find(m => m.id === info.treatment.medicineId) || null;
+      medicineToUpdate =
+        this.medicineService
+          .getAll()()
+          .find((m) => m.id === info.treatment.medicineId) || null;
 
       if (medicineToUpdate) {
         dosageNumber = parseFloat(info.treatment.dosage) || 1;
@@ -2459,7 +2617,9 @@ export class LandingComponent implements OnInit, OnDestroy {
 
     // If we didn't pre-validate (e.g., user chose not to consume from stock), still ensure medicine is not expired
     if (info.treatment.medicineId && (!medicineToUpdate || !this.consumeMedicineFromStock())) {
-      const medicine = this.medicineService.getAll()().find(m => m.id === info.treatment.medicineId);
+      const medicine = this.medicineService
+        .getAll()()
+        .find((m) => m.id === info.treatment.medicineId);
       if (medicine) {
         let medicineOpenedAt = medicine.openedAt;
 
@@ -2485,12 +2645,14 @@ export class LandingComponent implements OnInit, OnDestroy {
       takenAt: doseDateTime,
       dosage: info.treatment.dosage,
       notes: '',
-      skipped: false
+      skipped: false,
     });
 
     // Update medicine stock by medicineId (only if consuming from own stock and we found the medicine)
     if (this.consumeMedicineFromStock() && medicineToUpdate) {
-      this.medicineService.updateMedicine(medicineToUpdate.id, { quantity: Math.max(0, medicineToUpdate.quantity - dosageNumber) });
+      this.medicineService.updateMedicine(medicineToUpdate.id, {
+        quantity: Math.max(0, medicineToUpdate.quantity - dosageNumber),
+      });
     }
 
     this.toast.success(this.translate.instant('toasts.success.doseAdministered'));
@@ -2514,8 +2676,8 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!this.medicationNotificationsEnabled()) return;
 
     const children = this.children;
-    
-    children.forEach(child => {
+
+    children.forEach((child) => {
       const nextDose = this.getNextMedicationDose(child.id);
       if (!nextDose) return;
 
@@ -2537,16 +2699,19 @@ export class LandingComponent implements OnInit, OnDestroy {
         icon: '/icons/icon-192x192.png',
         badge: '/icons/icon-192x192.png',
         tag: `medication-${doseInfo.treatment.id}`,
-        requireInteraction: true
+        requireInteraction: true,
       });
     }
   }
 
   requestMedicationNotificationPermission() {
     if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission().then(permission => {
+      Notification.requestPermission().then((permission) => {
         if (permission === 'granted') {
-          this.toast.success(this.translate.instant('toasts.success.medNotificationsEnabled'), 3000);
+          this.toast.success(
+            this.translate.instant('toasts.success.medNotificationsEnabled'),
+            3000
+          );
           this.startMedicationNotificationCheck();
         }
       });
@@ -2556,39 +2721,49 @@ export class LandingComponent implements OnInit, OnDestroy {
   setMedicationNotificationBefore(minutes: number) {
     this.medicationNotificationMinutesBefore.set(minutes);
     localStorage.setItem('medicationNotificationMinutesBefore', minutes.toString());
-    this.toast.success(this.translate.instant('toasts.success.medNotificationsBefore', { minutes: minutes }), 3000);
+    this.toast.success(
+      this.translate.instant('toasts.success.medNotificationsBefore', { minutes: minutes }),
+      3000
+    );
   }
 
   getUnitIconSVGForDose(unit: string): SafeHtml {
     const svgs: { [key: string]: string } = {
-      'ml': `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto; color: #7e22ce;"><defs><linearGradient id="liquidGradient2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#7e22ce;stop-opacity:0.3" /><stop offset="100%" style="stop-color:#7e22ce;stop-opacity:1" /></linearGradient></defs><path d="M7 2h10c0.55 0 1 0.45 1 1v3c0 0.55-0.45 1-1 1H8c-0.55 0-1-0.45-1-1V3c0-0.55 0.45-1 1-1Z" fill="#7e22ce" opacity="0.4"/><path d="M8 6c-0.55 0-1 0.45-1 1v10c0 1.66 1.34 3 3 3h4c1.66 0 3-1.34 3-3V7c0-0.55-0.45-1-1-1H8Z" fill="url(#liquidGradient2)"/><path d="M10 10h4M10 13h4" stroke="#7e22ce" stroke-width="0.8" opacity="0.5"/></svg>`,
-      'comprimate': `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><rect x="3" y="3" width="18" height="18" rx="2.5" ry="2.5" fill="none" stroke="#7e22ce" stroke-width="1.2"/><circle cx="8" cy="8" r="1.8" fill="#7e22ce"/><circle cx="12" cy="8" r="1.8" fill="#7e22ce"/><circle cx="16" cy="8" r="1.8" fill="#7e22ce"/><circle cx="8" cy="12" r="1.8" fill="#7e22ce"/><circle cx="12" cy="12" r="1.8" fill="#7e22ce"/><circle cx="16" cy="12" r="1.8" fill="#7e22ce"/><circle cx="8" cy="16" r="1.8" fill="#7e22ce"/><circle cx="12" cy="16" r="1.8" fill="#7e22ce"/><circle cx="16" cy="16" r="1.8" fill="#7e22ce"/></svg>`,
-      'capsule': `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><defs><linearGradient id="capsuleGradient2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#7e22ce;stop-opacity:0.6" /><stop offset="50%" style="stop-color:#7e22ce;stop-opacity:1" /><stop offset="100%" style="stop-color:#7e22ce;stop-opacity:0.6" /></linearGradient></defs><path d="M5 11c0-1.66 1.34-3 3-3h8c1.66 0 3 1.34 3 3s-1.34 3-3 3H8c-1.66 0-3-1.34-3-3Z" fill="url(#capsuleGradient2)"/><ellipse cx="8" cy="11" rx="1.5" ry="2.5" fill="#7e22ce" opacity="0.3"/></svg>`,
-      'plicuri': `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><g transform="translate(12, 12) rotate(-25) translate(-12, -12)"><rect x="4" y="7" width="16" height="10" rx="1" ry="1" fill="#7e22ce" opacity="0.8"/><path d="M4 7l8 5 8-5" stroke="#7e22ce" stroke-width="1" fill="none" stroke-linecap="round"/></g></svg>`,
-      'doze': `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><defs><linearGradient id="spoonGradient2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#7e22ce;stop-opacity:0.5" /><stop offset="100%" style="stop-color:#7e22ce;stop-opacity:1" /></linearGradient></defs><path d="M6 9c0-1.5 1.34-2.7 3-2.7 1.66 0 3 1.2 3 2.7s-1.34 2.7-3 2.7c-1.66 0-3-1.2-3-2.7Z" fill="url(#spoonGradient2)"/><path d="M9 12v7c0 0.55-0.45 1-1 1s-1-0.45-1-1v-7h2Z" fill="#7e22ce" opacity="0.6"/><circle cx="9" cy="8.5" r="0.6" fill="#7e22ce" opacity="0.4"/></svg>`
+      ml: `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto; color: #7e22ce;"><defs><linearGradient id="liquidGradient2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#7e22ce;stop-opacity:0.3" /><stop offset="100%" style="stop-color:#7e22ce;stop-opacity:1" /></linearGradient></defs><path d="M7 2h10c0.55 0 1 0.45 1 1v3c0 0.55-0.45 1-1 1H8c-0.55 0-1-0.45-1-1V3c0-0.55 0.45-1 1-1Z" fill="#7e22ce" opacity="0.4"/><path d="M8 6c-0.55 0-1 0.45-1 1v10c0 1.66 1.34 3 3 3h4c1.66 0 3-1.34 3-3V7c0-0.55-0.45-1-1-1H8Z" fill="url(#liquidGradient2)"/><path d="M10 10h4M10 13h4" stroke="#7e22ce" stroke-width="0.8" opacity="0.5"/></svg>`,
+      comprimate: `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><rect x="3" y="3" width="18" height="18" rx="2.5" ry="2.5" fill="none" stroke="#7e22ce" stroke-width="1.2"/><circle cx="8" cy="8" r="1.8" fill="#7e22ce"/><circle cx="12" cy="8" r="1.8" fill="#7e22ce"/><circle cx="16" cy="8" r="1.8" fill="#7e22ce"/><circle cx="8" cy="12" r="1.8" fill="#7e22ce"/><circle cx="12" cy="12" r="1.8" fill="#7e22ce"/><circle cx="16" cy="12" r="1.8" fill="#7e22ce"/><circle cx="8" cy="16" r="1.8" fill="#7e22ce"/><circle cx="12" cy="16" r="1.8" fill="#7e22ce"/><circle cx="16" cy="16" r="1.8" fill="#7e22ce"/></svg>`,
+      capsule: `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><defs><linearGradient id="capsuleGradient2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#7e22ce;stop-opacity:0.6" /><stop offset="50%" style="stop-color:#7e22ce;stop-opacity:1" /><stop offset="100%" style="stop-color:#7e22ce;stop-opacity:0.6" /></linearGradient></defs><path d="M5 11c0-1.66 1.34-3 3-3h8c1.66 0 3 1.34 3 3s-1.34 3-3 3H8c-1.66 0-3-1.34-3-3Z" fill="url(#capsuleGradient2)"/><ellipse cx="8" cy="11" rx="1.5" ry="2.5" fill="#7e22ce" opacity="0.3"/></svg>`,
+      plicuri: `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><g transform="translate(12, 12) rotate(-25) translate(-12, -12)"><rect x="4" y="7" width="16" height="10" rx="1" ry="1" fill="#7e22ce" opacity="0.8"/><path d="M4 7l8 5 8-5" stroke="#7e22ce" stroke-width="1" fill="none" stroke-linecap="round"/></g></svg>`,
+      doze: `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><defs><linearGradient id="spoonGradient2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#7e22ce;stop-opacity:0.5" /><stop offset="100%" style="stop-color:#7e22ce;stop-opacity:1" /></linearGradient></defs><path d="M6 9c0-1.5 1.34-2.7 3-2.7 1.66 0 3 1.2 3 2.7s-1.34 2.7-3 2.7c-1.66 0-3-1.2-3-2.7Z" fill="url(#spoonGradient2)"/><path d="M9 12v7c0 0.55-0.45 1-1 1s-1-0.45-1-1v-7h2Z" fill="#7e22ce" opacity="0.6"/><circle cx="9" cy="8.5" r="0.6" fill="#7e22ce" opacity="0.4"/></svg>`,
     };
-    const svg = svgs[unit] || `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><circle cx="7" cy="8" r="3" fill="#7e22ce"/><path d="M17 8c0-1.66-1.34-3-3-3-1.65 0-3 1.34-3 3 0 1.66 1.35 3 3 3 1.66 0 3-1.34 3-3zM10 12H5c-2.76 0-5 2.24-5 5v7h20v-7c0-2.76-2.24-5-5-5h-5z" fill="#7e22ce"/>`;
+    const svg =
+      svgs[unit] ||
+      `<svg viewBox="0 0 24 24" width="24" height="24" style="margin: 0 auto;"><circle cx="7" cy="8" r="3" fill="#7e22ce"/><path d="M17 8c0-1.66-1.34-3-3-3-1.65 0-3 1.34-3 3 0 1.66 1.35 3 3 3 1.66 0 3-1.34 3-3zM10 12H5c-2.76 0-5 2.24-5 5v7h20v-7c0-2.76-2.24-5-5-5h-5z" fill="#7e22ce"/>`;
     return this.sanitizer.bypassSecurityTrustHtml(svg);
   }
 
   isFeedingOverdue(childId: string): boolean {
     const lastFeed = this.lastFeeding();
     if (!lastFeed) return false;
-    const diffHours = (this.currentTime().getTime() - new Date(lastFeed.timestamp).getTime()) / (1000 * 60 * 60);
+    const diffHours =
+      (this.currentTime().getTime() - new Date(lastFeed.timestamp).getTime()) / (1000 * 60 * 60);
     return diffHours > 4; // 4 hours recommended
   }
 
   isDiaperOverdue(childId: string): boolean {
     const lastDiaper = this.lastDiaperChange();
     if (!lastDiaper) return false;
-    const diffHours = (this.currentTime().getTime() - new Date(lastDiaper.timestamp).getTime()) / (1000 * 60 * 60);
+    const diffHours =
+      (this.currentTime().getTime() - new Date(lastDiaper.timestamp).getTime()) / (1000 * 60 * 60);
     return diffHours > 3; // 3 hours recommended
   }
 
   isSleepOverdue(childId: string): boolean {
     const lastSleep = this.lastSleep();
     if (!lastSleep) return false;
-    const diffHours = (this.currentTime().getTime() - new Date(lastSleep.date + 'T' + lastSleep.endTime).getTime()) / (1000 * 60 * 60);
+    const diffHours =
+      (this.currentTime().getTime() -
+        new Date(lastSleep.date + 'T' + lastSleep.endTime).getTime()) /
+      (1000 * 60 * 60);
     return diffHours > 4; // 4 hours since last wakeup
   }
 }

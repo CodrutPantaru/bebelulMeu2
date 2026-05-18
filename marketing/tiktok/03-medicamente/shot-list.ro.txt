@@ -1,0 +1,4 @@
+0-2s: Arată cardul medicamentului.
+2-5s: Zoom pe "doze rămase" și "expiră".
+5-8s: Arată zona "folosit în tratamente".
+8-12s: Text final: "Nu sfat medical. Doar ordine în informații."

@@ -1,0 +1,4 @@
+0-2s: Arată pagina Scutece.
+2-5s: Zoom pe "38 scutece rămase".
+5-8s: Zoom pe "zile rămase".
+8-12s: Text final: "Află mai devreme, nu prea târziu."

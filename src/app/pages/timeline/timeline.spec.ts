@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TimelineComponent } from './timeline.component';
+import { testAppProviders } from '../../testing/test-providers';
 
 describe('TimelineComponent', () => {
   let component: TimelineComponent;
@@ -8,11 +9,11 @@ describe('TimelineComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TimelineComponent]
-    })
-    .compileComponents();
+      imports: [TimelineComponent],
+      providers: [...testAppProviders],
+    }).compileComponents();
 
-  fixture = TestBed.createComponent(TimelineComponent);
+    fixture = TestBed.createComponent(TimelineComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

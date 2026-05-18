@@ -1,198 +1,230 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ro">
-<head>
-  <meta charset="utf-8">
-  <title id="page-title">bebelulmeu - Monitorizare Dezvoltare Bebe</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#3b82f6">
-  <meta name="background-color" content="#ffffff">
-  <meta name="description" content="Track your baby's vaccination schedule, feeding, sleep, growth and more. Automatic sync with Google Drive.">
-  <meta name="keywords" content="baby tracker, vaccination schedule, feeding tracker, sleep tracker, baby development, PWA">
-  <meta name="msvalidate.01" content="25E4F95D34660BAD568C6428A90D28F8">
-  
-  <!-- PWA Meta Tags - dynamically updated by script below -->
-  <link id="manifest-link" rel="manifest" href="manifest-ro.webmanifest">
-  <meta name="theme-color" content="#3b82f6">
-  
-  <!-- Initialize environment variables early -->
-  <script>
-    window.__env__ = window.__env__ || {};
-    // AD_SUPPORTED will be set to 'true' or 'false' via build-time replacement
-    // For now, default to false for premium builds
-    if (typeof window.__env__.AD_SUPPORTED === 'undefined') {
-      window.__env__.AD_SUPPORTED = false;
-    }
-    
-    // Cloudflare Country Detection for SEO
-    // The cf-ipcountry cookie is automatically set by Cloudflare
-    // No additional configuration needed here - it will be read by CloudflareCountryService
-  </script>
-  
-  <script>
-    // Detect language and platform (ad-supported flag) and load appropriate manifest
-    (function() {
-      const rawLang = localStorage.getItem('app-language') || navigator.language || 'ro';
-      const normalizedLang = rawLang.split('-')[0].toLowerCase();
-      const validLangs = ['ro', 'en', 'it', 'es', 'pt', 'pl', 'de', 'fr', 'nl'];
-      const selectedLang = validLangs.includes(normalizedLang) ? normalizedLang : 'ro';
-      const manifestLink = document.getElementById('manifest-link');
-      manifestLink.href = 'manifest-' + selectedLang + '.webmanifest';
-      
-      // Determine if this is an ad-supported build via environment flag
-      const isAdSupported = window.__env__.AD_SUPPORTED === 'true' || window.__env__.AD_SUPPORTED === true || false;
-      const cacheBuster = new Date().getTime(); // Force cache busting
+  <head>
+    <meta charset="utf-8" />
+    <title id="page-title">Bebelul Meu - Monitorizare dezvoltare copil</title>
+    <base href="/" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="background-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Track your baby's vaccination schedule, feeding, sleep, growth and more. Automatic sync with Google Drive."
+    />
+    <meta
+      name="keywords"
+      content="baby tracker, vaccination schedule, feeding tracker, sleep tracker, baby development, PWA"
+    />
+    <meta name="msvalidate.01" content="25E4F95D34660BAD568C6428A90D28F8" />
 
-      // Create favicon links dynamically
-      const head = document.head;
-      const iconSizes = [
-        { size: '48x48', prefix: '48' },
-        { size: '72x72', prefix: '72' },
-        { size: '192x192', prefix: '192' },
-        { size: '512x512', prefix: '512' }
-      ];
-      iconSizes.forEach(({ size, prefix }) => {
-        const link = document.createElement('link');
-        link.rel = 'icon';
-        link.type = 'image/png';
-        link.sizes = size;
-        link.href = isAdSupported
-          ? `/assets/mioBebe/icon-${size}.png?v=${cacheBuster}`
-          : `/assets/icons/pwaIcons/maskable_icon_x${prefix}.png?v=${cacheBuster}`;
-        head.appendChild(link);
-      });
+    <!-- PWA Meta Tags - dynamically updated by script below -->
+    <link id="manifest-link" rel="manifest" href="manifest-ro.webmanifest" />
+    <meta name="theme-color" content="#3b82f6" />
 
-      // Add shortcut icon
-      const shortcutLink = document.createElement('link');
-      shortcutLink.rel = 'shortcut icon';
-      shortcutLink.href = isAdSupported 
-        ? '/assets/mioBebe/icon-48x48.png?v=' + cacheBuster
-        : '/assets/icons/pwaIcons/maskable_icon_x48.png?v=' + cacheBuster;
-      head.appendChild(shortcutLink);
-      
-      // Update Apple Touch Icons
-      const appleTouchIcons = [
-        { id: 'apple-180', size: 180 },
-        { id: 'apple-167', size: 167 },
-        { id: 'apple-152', size: 152 },
-        { id: 'apple-120', size: 120 }
-      ];
-      appleTouchIcons.forEach(({ id, size }) => {
-        const elem = document.getElementById(id);
-        if (elem) {
+    <!-- Initialize environment variables early -->
+    <script>
+      window.__env__ = window.__env__ || {};
+      // AD_SUPPORTED will be set to 'true' or 'false' via build-time replacement
+      // For now, default to false for premium builds
+      if (typeof window.__env__.AD_SUPPORTED === 'undefined') {
+        window.__env__.AD_SUPPORTED = false;
+      }
+
+      // Cloudflare Country Detection for SEO
+      // The cf-ipcountry cookie is automatically set by Cloudflare
+      // No additional configuration needed here - it will be read by CloudflareCountryService
+    </script>
+
+    <script>
+      // Detect language and platform (ad-supported flag) and load appropriate manifest
+      (function () {
+        const rawLang = localStorage.getItem('app-language') || navigator.language || 'ro';
+        const normalizedLang = rawLang.split('-')[0].toLowerCase();
+        const validLangs = ['ro', 'en', 'it', 'es', 'pt', 'pl', 'de', 'fr', 'nl'];
+        const selectedLang = validLangs.includes(normalizedLang) ? normalizedLang : 'ro';
+        const manifestLink = document.getElementById('manifest-link');
+        manifestLink.href = 'manifest-' + selectedLang + '.webmanifest';
+
+        // Determine if this is an ad-supported build via environment flag
+        const isAdSupported =
+          window.__env__.AD_SUPPORTED === 'true' || window.__env__.AD_SUPPORTED === true || false;
+        const cacheBuster = new Date().getTime(); // Force cache busting
+
+        // Create favicon links dynamically
+        const head = document.head;
+        const iconSizes = [
+          { size: '48x48', prefix: '48' },
+          { size: '72x72', prefix: '72' },
+          { size: '192x192', prefix: '192' },
+          { size: '512x512', prefix: '512' },
+        ];
+        iconSizes.forEach(({ size, prefix }) => {
+          const link = document.createElement('link');
+          link.rel = 'icon';
+          link.type = 'image/png';
+          link.sizes = size;
+          link.href = isAdSupported
+            ? `/assets/mioBebe/icon-${size}.png?v=${cacheBuster}`
+            : `/assets/icons/pwaIcons/maskable_icon_x${prefix}.png?v=${cacheBuster}`;
+          head.appendChild(link);
+        });
+
+        // Add shortcut icon
+        const shortcutLink = document.createElement('link');
+        shortcutLink.rel = 'shortcut icon';
+        shortcutLink.href = isAdSupported
+          ? '/assets/mioBebe/icon-48x48.png?v=' + cacheBuster
+          : '/assets/icons/pwaIcons/maskable_icon_x48.png?v=' + cacheBuster;
+        head.appendChild(shortcutLink);
+
+        // Update Apple Touch Icons
+        const appleTouchIcons = [
+          { id: 'apple-180', size: 180 },
+          { id: 'apple-167', size: 167 },
+          { id: 'apple-152', size: 152 },
+          { id: 'apple-120', size: 120 },
+        ];
+        appleTouchIcons.forEach(({ id, size }) => {
+          const elem = document.getElementById(id);
+          if (elem) {
+            if (isAdSupported) {
+              elem.href = `/assets/mioBebe/icon-${size}x${size}.png?v=${cacheBuster}`;
+            } else {
+              elem.href = `/assets/icons/pwaIcons/maskable_icon_x${size}.png?v=${cacheBuster}`;
+            }
+          }
+        });
+
+        // Update Apple Splash Screens
+        const appleSplashes = [
+          { id: 'apple-splash-2048', size: '2048x2732' },
+          { id: 'apple-splash-1668', size: '1668x2224' },
+          { id: 'apple-splash-1536', size: '1536x2048' },
+          { id: 'apple-splash-1125', size: '1125x2436' },
+        ];
+        appleSplashes.forEach(({ id, size }) => {
+          const elem = document.getElementById(id);
+          if (elem) {
+            if (isAdSupported) {
+              elem.href = `/assets/mioBebe/splash/splash-${size}.png?v=${cacheBuster}`;
+            } else {
+              elem.removeAttribute('href');
+            }
+          }
+        });
+
+        // Update Microsoft Tile Image
+        const msTileImage = document.getElementById('ms-tile-image');
+        if (msTileImage) {
           if (isAdSupported) {
-            elem.href = `/assets/mioBebe/icon-${size}x${size}.png?v=${cacheBuster}`;
+            msTileImage.content = `/assets/mioBebe/icon-192x192.png?v=${cacheBuster}`;
           } else {
-            elem.href = `/assets/icons/pwaIcons/maskable_icon_x${size}.png?v=${cacheBuster}`;
+            msTileImage.content = `/assets/icons/pwaIcons/maskable_icon_x192.png?v=${cacheBuster}`;
           }
         }
-      });
-      
-      // Update Apple Splash Screens
-      const appleSplashes = [
-        { id: 'apple-splash-2048', size: '2048x2732' },
-        { id: 'apple-splash-1668', size: '1668x2224' },
-        { id: 'apple-splash-1536', size: '1536x2048' },
-        { id: 'apple-splash-1125', size: '1125x2436' }
-      ];
-      appleSplashes.forEach(({ id, size }) => {
-        const elem = document.getElementById(id);
-        if (elem) {
-          if (isAdSupported) {
-            elem.href = `/assets/mioBebe/splash/splash-${size}.png?v=${cacheBuster}`;
-          } else {
-            elem.removeAttribute('href');
-          }
-        }
-      });
-      
-      // Update Microsoft Tile Image
-      const msTileImage = document.getElementById('ms-tile-image');
-      if (msTileImage) {
-        if (isAdSupported) {
-          msTileImage.content = `/assets/mioBebe/icon-192x192.png?v=${cacheBuster}`;
-        } else {
-          msTileImage.content = `/assets/icons/pwaIcons/maskable_icon_x192.png?v=${cacheBuster}`;
-        }
-      }
-      
-      // Update page title based on language and platform
-      const titles = {
-        ro: {
-          ads: 'miobebe - Monitorizare Dezvoltare Bebe',
-          premium: 'bebelulmeu - Monitorizare Dezvoltare Bebe'
-        },
-        en: {
-          ads: 'miobebe - Baby Development Monitoring',
-          premium: 'bebelulmeu - Baby Development Monitoring'
-        },
-        it: {
-          ads: 'miobebe - Monitoraggio dello Sviluppo del Bambino',
-          premium: 'bebelulmeu - Monitoraggio dello Sviluppo del Bambino'
-        },
-        es: {
-          ads: 'miobebe - Seguimiento del Desarrollo del Bebé',
-          premium: 'bebelulmeu - Seguimiento del Desarrollo del Bebé'
-        },
-        pt: {
-          ads: 'miobebe - Acompanhamento do Desenvolvimento do Bebê',
-          premium: 'bebelulmeu - Acompanhamento do Desenvolvimento do Bebê'
-        },
-        pl: {
-          ads: 'miobebe - Monitorowanie Rozwoju Dziecka',
-          premium: 'bebelulmeu - Monitorowanie Rozwoju Dziecka'
-        },
-        de: {
-          ads: 'miobebe - Überwachung der Kindesentwicklung',
-          premium: 'bebelulmeu - Überwachung der Kindesentwicklung'
-        },
-        fr: {
-          ads: 'miobebe - Suivi du Développement du Bébé',
-          premium: 'bebelulmeu - Suivi du Développement du Bébé'
-        },
-        nl: {
-          ads: 'miobebe - Monitoring van de Babyontwikkeling',
-          premium: 'bebelulmeu - Monitoring van de Babyontwikkeling'
-        }
-      };
-      const platform = isAdSupported ? 'ads' : 'premium';
-      const titleElement = document.getElementById('page-title');
-      const selectedTitle = titles[selectedLang]?.[platform] || titles['ro'][platform];
-      if (titleElement) {
-        titleElement.textContent = selectedTitle;
-        document.title = selectedTitle;
-      }
-      document.documentElement.lang = selectedLang;
-    })();
-  </script>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="bebelulmeu">
-  <link id="apple-180" rel="apple-touch-icon" sizes="180x180" href="">
-  <link id="apple-167" rel="apple-touch-icon" sizes="167x167" href="">
-  <link id="apple-152" rel="apple-touch-icon" sizes="152x152" href="">
-  <link id="apple-120" rel="apple-touch-icon" sizes="120x120" href="">
-  <link id="apple-splash-2048" rel="apple-touch-startup-image" href="" media="(device-width: 1024px) and (device-height: 1366px)">
-  <link id="apple-splash-1668" rel="apple-touch-startup-image" href="" media="(device-width: 834px) and (device-height: 1112px)">
-  <link id="apple-splash-1536" rel="apple-touch-startup-image" href="" media="(device-width: 768px) and (device-height: 1024px)">
-  <link id="apple-splash-1125" rel="apple-touch-startup-image" href="" media="(device-width: 375px) and (device-height: 812px)">
 
-  
-  <!-- Microsoft Tiles -->
-  <meta name="msapplication-TileColor" content="#3b82f6">
-  <meta id="ms-tile-image" name="msapplication-TileImage" content="">
-  
-  <!-- Google AdSense - Required for site verification -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750823075008793"
-     crossorigin="anonymous"></script>
-     <style>
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&display=swap');
-</style>
-</head>
-<body>
-  <app-root></app-root>
-  <noscript>Please enable JavaScript to use this application.</noscript>
-  <!-- Google Identity Services: provides `google.accounts` used by GoogleDriveService -->
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-</body>
+        // Update page title based on language and platform
+        const titles = {
+          ro: {
+            ads: 'Mio Bebe - Monitorizare dezvoltare bebe',
+            premium: 'Bebelul Meu - Monitorizare dezvoltare copil',
+          },
+          en: {
+            ads: 'Mio Bebe - Baby development monitoring',
+            premium: 'Bebelul Meu - Child development monitoring',
+          },
+          it: {
+            ads: 'Mio Bebe - Monitoraggio dello sviluppo del bambino',
+            premium: 'Bebelul Meu - Monitoraggio dello sviluppo del bambino',
+          },
+          es: {
+            ads: 'Mio Bebe - Seguimiento del desarrollo del bebé',
+            premium: 'Bebelul Meu - Seguimiento del desarrollo infantil',
+          },
+          pt: {
+            ads: 'Mio Bebe - Monitorização do desenvolvimento do bebé',
+            premium: 'Bebelul Meu - Monitorização do desenvolvimento infantil',
+          },
+          pl: {
+            ads: 'Mio Bebe - Monitorowanie rozwoju dziecka',
+            premium: 'Bebelul Meu - Monitorowanie rozwoju dziecka',
+          },
+          de: {
+            ads: 'Mio Bebe - Überwachung der Babyentwicklung',
+            premium: 'Bebelul Meu - Überwachung der Kindesentwicklung',
+          },
+          fr: {
+            ads: 'Mio Bebe - Suivi du développement du bébé',
+            premium: 'Bebelul Meu - Suivi du développement de l’enfant',
+          },
+          nl: {
+            ads: "Mio Bebe - Ontwikkelingsmonitoring voor baby's",
+            premium: 'Bebelul Meu - Ontwikkelingsmonitoring voor kinderen',
+          },
+        };
+        const platform = isAdSupported ? 'ads' : 'premium';
+        const titleElement = document.getElementById('page-title');
+        const selectedTitle = titles[selectedLang]?.[platform] || titles['ro'][platform];
+        if (titleElement) {
+          titleElement.textContent = selectedTitle;
+          document.title = selectedTitle;
+        }
+        document.documentElement.lang = selectedLang;
+      })();
+    </script>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Bebelul Meu" />
+    <link id="apple-180" rel="apple-touch-icon" sizes="180x180" href="" />
+    <link id="apple-167" rel="apple-touch-icon" sizes="167x167" href="" />
+    <link id="apple-152" rel="apple-touch-icon" sizes="152x152" href="" />
+    <link id="apple-120" rel="apple-touch-icon" sizes="120x120" href="" />
+    <link
+      id="apple-splash-2048"
+      rel="apple-touch-startup-image"
+      href=""
+      media="(device-width: 1024px) and (device-height: 1366px)"
+    />
+    <link
+      id="apple-splash-1668"
+      rel="apple-touch-startup-image"
+      href=""
+      media="(device-width: 834px) and (device-height: 1112px)"
+    />
+    <link
+      id="apple-splash-1536"
+      rel="apple-touch-startup-image"
+      href=""
+      media="(device-width: 768px) and (device-height: 1024px)"
+    />
+    <link
+      id="apple-splash-1125"
+      rel="apple-touch-startup-image"
+      href=""
+      media="(device-width: 375px) and (device-height: 812px)"
+    />
+
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileColor" content="#3b82f6" />
+    <meta id="ms-tile-image" name="msapplication-TileImage" content="" />
+
+    <!-- Google AdSense - Required for site verification -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750823075008793"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&display=swap');
+    </style>
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>Please enable JavaScript to use this application.</noscript>
+    <!-- Google Identity Services: provides `google.accounts` used by GoogleDriveService -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </body>
 </html>

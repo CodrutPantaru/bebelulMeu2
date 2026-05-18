@@ -1,0 +1,4 @@
+0-2s: Show the Diapers page.
+2-5s: Zoom on "38 diapers left".
+5-8s: Zoom on "days left".
+8-12s: Final text: "Know earlier, not too late."

@@ -1,6 +1,6 @@
 /* Main container adjustments when header/footer are present */
 main {
-  min-height: 100vh;
+  min-height: 100dvh;
   transition: padding 0.3s ease;
 }
 

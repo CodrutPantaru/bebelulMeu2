@@ -1,0 +1,5 @@
+When your child has a temperature, you want the timeline to be clear: what the reading was, when it happened, and whether it went up or down.
+
+In Bebelul Meu you can save temperature readings with notes, so the history is easier to follow and easier to share when talking to a doctor.
+
+It does not replace medical care. It helps keep the timeline organized.

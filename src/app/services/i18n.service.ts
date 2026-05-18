@@ -1,19 +1,23 @@
 import { Injectable, signal, inject } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslationObject } from '@ngx-translate/core';
 import { PlatformConfigService } from './platform-config.service';
 import { CloudflareCountryService } from './cloudflare-country.service';
+import { BrandTextService } from './brand-text.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class I18nService {
   private translate = inject(TranslateService);
   private platformConfig = inject(PlatformConfigService);
   private cloudflareCountry = inject(CloudflareCountryService);
-  
+  private brandText = inject(BrandTextService);
+
   private initialLanguage = (() => {
     // Force Romanian for search engine bots (especially for AdSense verification)
-    const isBot = /bot|google|adsbot|mediapartners|bing|slurp|duckduckgo/i.test(navigator.userAgent);
+    const isBot = /bot|google|adsbot|mediapartners|bing|slurp|duckduckgo/i.test(
+      navigator.userAgent
+    );
     if (isBot) {
       return 'ro';
     }
@@ -29,13 +33,15 @@ export class I18nService {
     // Detect browser language on first visit
     const browserLang = navigator.language.split('-')[0].toLowerCase();
     const availableLanguages = ['ro', 'en', 'it', 'fr', 'es', 'de', 'nl', 'pl', 'pt'];
-    return availableLanguages.includes(browserLang) ? browserLang : navigator.language.split('-')[0].toLowerCase();
+    return availableLanguages.includes(browserLang)
+      ? browserLang
+      : navigator.language.split('-')[0].toLowerCase();
   })();
 
   currentLanguage = signal<string>(this.initialLanguage);
   availableLanguages = ['ro', 'en', 'it', 'fr', 'es', 'de', 'nl', 'pl', 'pt'];
   private initialized = false;
-  
+
   private readonly LANGUAGE_KEY = 'app-language';
 
   constructor() {
@@ -52,7 +58,9 @@ export class I18nService {
 
   private initializeLanguage(): void {
     // Force Romanian for search engine bots
-    const isBot = /bot|google|adsbot|mediapartners|bing|slurp|duckduckgo/i.test(navigator.userAgent);
+    const isBot = /bot|google|adsbot|mediapartners|bing|slurp|duckduckgo/i.test(
+      navigator.userAgent
+    );
     if (isBot) {
       this.setLanguage('ro');
       return;
@@ -105,7 +113,13 @@ export class I18nService {
 
     this.translate.addLangs(this.availableLanguages);
     this.translate.setDefaultLang(language);
-    this.translate.use(language);
+    this.translate.use(language).subscribe((translations) => {
+      this.translate.setTranslation(
+        language,
+        this.brandText.transform(translations) as TranslationObject,
+        true
+      );
+    });
     this.currentLanguage.set(language);
     try {
       localStorage.setItem(this.LANGUAGE_KEY, language);
@@ -123,22 +137,51 @@ export class I18nService {
       if (manifestLink) {
         // Use specific manifest for known languages; fallback to generic
         const knownManifests = new Set(['ro', 'en', 'it']);
-        manifestLink.href = knownManifests.has(language) ? `manifest-${language}.webmanifest` : 'manifest.webmanifest';
-        
+        manifestLink.href = knownManifests.has(language)
+          ? `manifest-${language}.webmanifest`
+          : 'manifest.webmanifest';
+
         // Update page title with localized + platform-aware titles
         const isAdSupported = this.platformConfig.isAdSupportedPlatform;
         const titles: Record<string, Record<string, string>> = {
-          ro: { ads: 'miobebe - Monitorizare Dezvoltare Bebe', premium: 'bebelulmeu - Monitorizare Dezvoltare Bebe' },
-          en: { ads: 'miobebe - Baby Development Monitoring', premium: 'bebelulmeu - Baby Development Monitoring' },
-          it: { ads: 'miobebe - Monitoraggio dello Sviluppo del Bambino', premium: 'bebelulmeu - Monitoraggio dello Sviluppo del Bambino' },
-          fr: { ads: 'miobebe - Suivi du développement du bébé', premium: 'bebelulmeu - Suivi du développement du bébé' },
-          es: { ads: 'miobebe - Seguimiento del desarrollo del bebé', premium: 'bebelulmeu - Seguimiento del desarrollo del bebé' },
-          de: { ads: 'miobebe - Überwachung der Kindesentwicklung', premium: 'bebelulmeu - Überwachung der Kindesentwicklung' },
-          nl: { ads: 'miobebe - Ontwikkelingsmonitoring voor baby\'s', premium: 'bebelulmeu - Ontwikkelingsmonitoring voor baby\'s' },
-          pl: { ads: 'miobebe - Monitorowanie rozwoju dziecka', premium: 'bebelulmeu - Monitorowanie rozwoju dziecka' },
-          pt: { ads: 'miobebe - Monitorização do desenvolvimento do bebé', premium: 'bebelulmeu - Monitorização do desenvolvimento do bebé' }
+          ro: {
+            ads: 'Mio Bebe - Monitorizare dezvoltare bebe',
+            premium: 'Bebelul Meu - Monitorizare dezvoltare copil',
+          },
+          en: {
+            ads: 'Mio Bebe - Baby development monitoring',
+            premium: 'Bebelul Meu - Child development monitoring',
+          },
+          it: {
+            ads: 'Mio Bebe - Monitoraggio dello sviluppo del bambino',
+            premium: 'Bebelul Meu - Monitoraggio dello sviluppo del bambino',
+          },
+          fr: {
+            ads: 'Mio Bebe - Suivi du développement du bébé',
+            premium: 'Bebelul Meu - Suivi du développement de l’enfant',
+          },
+          es: {
+            ads: 'Mio Bebe - Seguimiento del desarrollo del bebé',
+            premium: 'Bebelul Meu - Seguimiento del desarrollo infantil',
+          },
+          de: {
+            ads: 'Mio Bebe - Überwachung der Babyentwicklung',
+            premium: 'Bebelul Meu - Überwachung der Kindesentwicklung',
+          },
+          nl: {
+            ads: "Mio Bebe - Ontwikkelingsmonitoring voor baby's",
+            premium: 'Bebelul Meu - Ontwikkelingsmonitoring voor kinderen',
+          },
+          pl: {
+            ads: 'Mio Bebe - Monitorowanie rozwoju dziecka',
+            premium: 'Bebelul Meu - Monitorowanie rozwoju dziecka',
+          },
+          pt: {
+            ads: 'Mio Bebe - Monitorização do desenvolvimento do bebé',
+            premium: 'Bebelul Meu - Monitorização do desenvolvimento infantil',
+          },
         };
-        
+
         const platform = isAdSupported ? 'ads' : 'premium';
         const localizedTitle = titles[language]?.[platform] || titles['ro'][platform];
         if (localizedTitle) {
@@ -165,7 +208,7 @@ export class I18nService {
       de: 'de-DE',
       nl: 'nl-NL',
       pl: 'pl-PL',
-      pt: 'pt-PT'
+      pt: 'pt-PT',
     };
     const lang = this.currentLanguage();
     return map[lang] || 'ro-RO';

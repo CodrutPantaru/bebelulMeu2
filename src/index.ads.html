@@ -1,89 +1,133 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ro">
-<head>
-  <meta charset="utf-8">
-  <title id="page-title">Mio Bebe - Monitorizare Dezvoltare Bebe</title>
-  <base href="/">
-  <link rel="canonical" href="https://miobebe.com/" />
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  
-  <meta name="theme-color" content="#3b82f6">
-  <meta name="description" content="Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători și grafice de creștere. Sincronizare securizată cu Google Drive.">
-  <meta name="keywords" content="baby tracker, monitorizare bebelusi, grafice crestere, calendar vaccinare, alaptare, somn bebelusi, PWA">
-  
-  <link id="manifest-link" rel="manifest" href="manifest-ro.webmanifest">
-  <link rel="preload" as="image" href="/assets/mioBebe/icon-192x192.png" fetchpriority="high">
-  
-  <script>
-    window.__env__ = window.__env__ || {};
-    window.__env__.AD_SUPPORTED = true;
-  </script>
-  
-  <script>
-    (function() {
-      const isBot = /bot|google|adsbot|lighthouse|mediapartners|bing|slurp|duckduckgo/i.test(navigator.userAgent);
-      const rawLang = isBot ? 'ro' : (localStorage.getItem('app-language') || navigator.language || 'ro');
-      const normalizedLang = rawLang.split('-')[0].toLowerCase();
-      const validLangs = ['ro', 'en', 'it', 'es', 'pt', 'pl', 'de', 'fr', 'nl'];
-      const selectedLang = validLangs.includes(normalizedLang) ? normalizedLang : 'ro';
-      
-      document.documentElement.lang = selectedLang;
+  <head>
+    <meta charset="utf-8" />
+    <title id="page-title">Mio Bebe - Monitorizare dezvoltare bebe</title>
+    <base href="/" />
+    <link rel="canonical" href="https://miobebe.com/" />
 
-      const manifestLink = document.getElementById('manifest-link');
-      if (manifestLink) manifestLink.href = 'manifest-' + selectedLang + '.webmanifest';
-      
-      const isAdSupported = window.__env__.AD_SUPPORTED === true;
-      const cacheBuster = new Date().getTime();
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
 
-      const head = document.head;
-      const iconSizes = [48, 72, 192, 512];
-      iconSizes.forEach(size => {
-        const link = document.createElement('link');
-        link.rel = 'icon';
-        link.type = 'image/png';
-        link.sizes = size + 'x' + size;
-        link.href = isAdSupported
-          ? '/assets/mioBebe/icon-' + size + 'x' + size + '.png?v=' + cacheBuster
-          : '/assets/icons/pwaIcons/maskable_icon_x' + size + '.png?v=' + cacheBuster;
-        head.appendChild(link);
-      });
+    <meta name="theme-color" content="#3b82f6" />
+    <meta
+      name="description"
+      content="Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători și grafice de creștere. Sincronizare securizată cu Google Drive."
+    />
+    <meta
+      name="keywords"
+      content="baby tracker, monitorizare bebelusi, grafice crestere, calendar vaccinare, alaptare, somn bebelusi, PWA"
+    />
 
-      const titles = {
-        ro: 'Mio Bebe - Monitorizare Dezvoltare Bebe',
-        en: 'Mio Bebe - Baby Development Monitoring'
-      };
+    <link id="manifest-link" rel="manifest" href="manifest-ro.webmanifest" />
+    <link rel="preload" as="image" href="/assets/mioBebe/icon-192x192.png" fetchpriority="high" />
 
-      const titleElement = document.getElementById('page-title');
-      const selectedTitle = titles[selectedLang] || titles['ro'];
-      if (titleElement) {
-        titleElement.textContent = selectedTitle;
-        document.title = selectedTitle;
-      }
-    })();
-  </script>
+    <script>
+      window.__env__ = window.__env__ || {};
+      window.__env__.AD_SUPPORTED = true;
+    </script>
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/mioBebe/icon-192x192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <style>
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&display=swap');
-</style>
-</head>
+    <script>
+      (function () {
+        const isBot = /bot|google|adsbot|lighthouse|mediapartners|bing|slurp|duckduckgo/i.test(
+          navigator.userAgent
+        );
+        const rawLang = isBot
+          ? 'ro'
+          : localStorage.getItem('app-language') || navigator.language || 'ro';
+        const normalizedLang = rawLang.split('-')[0].toLowerCase();
+        const validLangs = ['ro', 'en', 'it', 'es', 'pt', 'pl', 'de', 'fr', 'nl'];
+        const selectedLang = validLangs.includes(normalizedLang) ? normalizedLang : 'ro';
 
-<body>
-<app-root>
-  <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; font-family: sans-serif;">
-    <h1 style="color: #3b82f6; font-size: 24px; margin-bottom: 10px;">Mio Bebe</h1>
-    <p style="color: #64748b; font-size: 16px;">Monitorizare Dezvoltare Bebe</p>
-    <div style="margin-top: 20px; width: 40px; height: 40px; border: 3px solid #f3f3f3; border-top: 3px solid #3b82f6; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        document.documentElement.lang = selectedLang;
+
+        const manifestLink = document.getElementById('manifest-link');
+        if (manifestLink) manifestLink.href = 'manifest-' + selectedLang + '.webmanifest';
+
+        const isAdSupported = window.__env__.AD_SUPPORTED === true;
+        const cacheBuster = new Date().getTime();
+
+        const head = document.head;
+        const iconSizes = [48, 72, 192, 512];
+        iconSizes.forEach((size) => {
+          const link = document.createElement('link');
+          link.rel = 'icon';
+          link.type = 'image/png';
+          link.sizes = size + 'x' + size;
+          link.href = isAdSupported
+            ? '/assets/mioBebe/icon-' + size + 'x' + size + '.png?v=' + cacheBuster
+            : '/assets/icons/pwaIcons/maskable_icon_x' + size + '.png?v=' + cacheBuster;
+          head.appendChild(link);
+        });
+
+        const titles = {
+          ro: 'Mio Bebe - Monitorizare dezvoltare bebe',
+          en: 'Mio Bebe - Baby development monitoring',
+        };
+
+        const titleElement = document.getElementById('page-title');
+        const selectedTitle = titles[selectedLang] || titles['ro'];
+        if (titleElement) {
+          titleElement.textContent = selectedTitle;
+          document.title = selectedTitle;
+        }
+      })();
+    </script>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/mioBebe/icon-192x192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <style>
-      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&display=swap');
     </style>
-  </div>
-</app-root>
-  
-  <noscript>Te rugăm să activezi JavaScript pentru a utiliza aplicația Mio Bebe.</noscript>
-  
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750823075008793" crossorigin="anonymous"></script>
-</body>
+  </head>
+
+  <body>
+    <app-root>
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 100vh;
+          text-align: center;
+          font-family: sans-serif;
+        "
+      >
+        <h1 style="color: #3b82f6; font-size: 24px; margin-bottom: 10px">Mio Bebe</h1>
+        <p style="color: #64748b; font-size: 16px">Monitorizare dezvoltare bebe</p>
+        <div
+          style="
+            margin-top: 20px;
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+          "
+        ></div>
+        <style>
+          @keyframes spin {
+            0% {
+              transform: rotate(0deg);
+            }
+            100% {
+              transform: rotate(360deg);
+            }
+          }
+        </style>
+      </div>
+    </app-root>
+
+    <noscript>Te rugăm să activezi JavaScript pentru a utiliza aplicația Mio Bebe.</noscript>
+
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750823075008793"
+      crossorigin="anonymous"
+    ></script>
+  </body>
 </html>

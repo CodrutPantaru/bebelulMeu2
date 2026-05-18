@@ -1,0 +1,7 @@
+Voice-over:
+"Câte scutece mai sunt? Ajung până la final de săptămână?
+În loc să calculezi pe fugă, vezi stocul și ritmul de consum.
+Un detaliu mic, dar foarte util."
+
+Text pe ecran:
+"Stocuri: scutece și lapte praf."

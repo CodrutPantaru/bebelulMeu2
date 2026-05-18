@@ -1,56 +1,112 @@
-<div [class]="'fixed inset-0 bg-black/60 backdrop-blur-md flex items-start md:items-center justify-center p-4 overflow-y-auto overscroll-contain ' + getZIndex()">
-  <div data-modal-root [ngClass]="isDarkMode ? 'modal-dark' : 'modal-light'" [class]="'rounded-3xl shadow-2xl w-full max-h-[90vh] overflow-hidden animate-in zoom-in duration-300 my-auto ' + maxWidth()">
-    
+<div
+  (click)="onBackdropClick($event)"
+  [class]="
+    'fixed inset-0 bg-black/60 backdrop-blur-md flex items-start md:items-center justify-center p-4 overflow-y-auto overscroll-contain ' +
+    getZIndex()
+  "
+>
+  <div
+    data-modal-root
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="title()"
+    [ngClass]="isDarkMode ? 'modal-dark' : 'modal-light'"
+    [class]="
+      'rounded-3xl shadow-2xl w-full max-h-[90vh] overflow-hidden animate-in zoom-in duration-300 my-auto ' +
+      maxWidth()
+    "
+  >
     <!-- Header -->
-    <div [ngClass]="isDarkMode ? 'modal-header-dark' : 'modal-header-light'" class="flex items-center justify-between px-5 pt-4 pb-3 border-b transition-colors duration-300">
-      <h2 [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'" class="text-lg font-black flex items-center gap-2 transition-colors duration-300">
+    <div
+      [ngClass]="isDarkMode ? 'modal-header-dark' : 'modal-header-light'"
+      class="flex items-center justify-between px-5 pt-4 pb-3 border-b transition-colors duration-300"
+    >
+      <h2
+        [ngClass]="isDarkMode ? 'text-slate-100' : 'text-slate-900'"
+        class="text-lg font-black flex items-center gap-2 transition-colors duration-300"
+      >
         @if (icon()) {
-          <span class="text-lg">{{ icon() }}</span>
+        <span class="text-lg">{{ icon() }}</span>
         }
         {{ title() }}
       </h2>
-      <button (click)="onClose()"
-              [disabled]="isCloseDisabled()"
-              [ngClass]="isDarkMode
-                ? 'bg-slate-700 hover:bg-slate-600 text-slate-300 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed'
-                : 'bg-white hover:bg-slate-200 text-slate-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed'"
-              class="w-7 h-7 rounded-full flex items-center justify-center transition-all hover:rotate-90 duration-300 shadow-sm hover:shadow text-xs">
+      <button
+        (click)="onClose()"
+        type="button"
+        [disabled]="isCloseDisabled()"
+        [attr.aria-label]="closeLabel()"
+        [ngClass]="
+          isDarkMode
+            ? 'bg-slate-700 hover:bg-slate-600 text-slate-300 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed'
+            : 'bg-white hover:bg-slate-200 text-slate-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed'
+        "
+        class="w-7 h-7 rounded-full flex items-center justify-center transition-all hover:rotate-90 duration-300 shadow-sm hover:shadow text-xs"
+      >
         ✕
       </button>
     </div>
 
     <!-- Content -->
-    <div data-modal-scroll [ngClass]="isDarkMode ? 'bg-slate-800' : 'bg-white'" [class]="'modal-content px-8 ' + contentPaddingTop() + ' pb-6 overflow-y-auto transition-colors duration-300'">
+    <div
+      data-modal-scroll
+      [ngClass]="isDarkMode ? 'bg-slate-800' : 'bg-white'"
+      [class]="
+        'modal-content px-8 ' +
+        contentPaddingTop() +
+        ' pb-6 overflow-y-auto transition-colors duration-300'
+      "
+    >
       <ng-content select="[content]"></ng-content>
     </div>
 
     <!-- Footer -->
     @if (showFooter()) {
-      <div [ngClass]="isDarkMode ? 'modal-footer-dark' : 'modal-footer-light'" class="px-8 py-3 border-t-2 transition-colors duration-300 shadow-inner">
-        <div class="flex gap-3">
-          @if (showSaveButton()) {
-            <button (click)="onClose()"
-                    [disabled]="isLoading()"
-                    [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 disabled:bg-slate-800 text-slate-300' : 'bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 text-slate-700'"
-                    class="flex-1 py-3 rounded-xl font-black transition-all active:scale-95 disabled:cursor-not-allowed">
-              {{ closeLabel() }}
-            </button>
-            <button (click)="onSave()"
-                    [disabled]="isLoading() || isSaveDisabled()"
-                    [ngClass]="saveButtonClass"
-                    class="flex-1 py-3 text-white rounded-xl font-black shadow-lg transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
-              {{ isLoading() ? '⏳ ' : '' }}{{ saveLabel() }}
-            </button>
-          } @else {
-            <button (click)="onClose()"
-                    [disabled]="isLoading() || isCloseDisabled()"
-                    [ngClass]="isDarkMode ? 'bg-slate-700 hover:bg-slate-600 disabled:bg-slate-800 text-slate-300 disabled:cursor-not-allowed' : 'bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 disabled:cursor-not-allowed text-slate-700'"
-                    class="flex-1 py-3 rounded-xl font-black transition-all active:scale-95">
-              {{ closeLabel() }}
-            </button>
-          }
-        </div>
+    <div
+      [ngClass]="isDarkMode ? 'modal-footer-dark' : 'modal-footer-light'"
+      class="px-8 py-3 border-t-2 transition-colors duration-300 shadow-inner"
+    >
+      <div class="flex gap-3">
+        @if (showSaveButton()) {
+        <button
+          (click)="onClose()"
+          type="button"
+          [disabled]="isLoading()"
+          [ngClass]="
+            isDarkMode
+              ? 'bg-slate-700 hover:bg-slate-600 disabled:bg-slate-800 text-slate-300'
+              : 'bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 text-slate-700'
+          "
+          class="flex-1 py-3 rounded-xl font-black transition-all active:scale-95 disabled:cursor-not-allowed"
+        >
+          {{ closeLabel() }}
+        </button>
+        <button
+          (click)="onSave()"
+          type="button"
+          [disabled]="isLoading() || isSaveDisabled()"
+          [ngClass]="saveButtonClass"
+          class="flex-1 py-3 text-white rounded-xl font-black shadow-lg transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {{ isLoading() ? '⏳ ' : '' }}{{ saveLabel() }}
+        </button>
+        } @else {
+        <button
+          (click)="onClose()"
+          type="button"
+          [disabled]="isLoading() || isCloseDisabled()"
+          [ngClass]="
+            isDarkMode
+              ? 'bg-slate-700 hover:bg-slate-600 disabled:bg-slate-800 text-slate-300 disabled:cursor-not-allowed'
+              : 'bg-slate-200 hover:bg-slate-300 disabled:bg-slate-100 disabled:cursor-not-allowed text-slate-700'
+          "
+          class="flex-1 py-3 rounded-xl font-black transition-all active:scale-95"
+        >
+          {{ closeLabel() }}
+        </button>
+        }
       </div>
+    </div>
     }
   </div>
 </div>

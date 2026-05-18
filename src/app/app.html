@@ -1,9 +1,9 @@
-<!-- No global header -->
+<a class="skip-link" href="#app-content">{{ 'common.skipToContent' | translate }}</a>
 
 <app-welcome-modal></app-welcome-modal>
 
-<main class="flex flex-col overflow-auto">
-  <div class="flex-1 overflow-auto">
+<main id="app-content" class="app-shell flex flex-col overflow-auto" tabindex="-1">
+  <div class="app-router-shell flex-1 overflow-auto">
     <router-outlet></router-outlet>
   </div>
 </main>
@@ -17,7 +17,6 @@
 <!-- Pro Guest Modal -->
 <app-pro-guest-modal></app-pro-guest-modal>
 
-
 <!-- Sync Choice Modal (common layout) -->
 <app-modal-layout
   *ngIf="modal.modalState().syncMode"
@@ -27,32 +26,66 @@
   [saveLabel]="''"
   [showFooter]="false"
   [maxWidth]="'max-w-2xl'"
-  (close)="applySyncChoice('local')">
+  (close)="applySyncChoice('local')"
+>
   <div content class="space-y-3">
     <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-lg shadow-inner">☁️</div>
+        <div
+          class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-lg shadow-inner"
+        >
+          ☁️
+        </div>
         <div class="flex-1 text-sm text-slate-700">
           {{ 'app.syncChoice.chooseHow' | translate }}
           <div *ngIf="driveSummary() as summary" class="flex flex-wrap gap-2 mt-2 text-[13px]">
-            <span class="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 font-semibold">{{ 'app.syncChoice.local' | translate }}: {{ summary.local.lastUpdated ? (summary.local.lastUpdated | date:'short') : '—' }}</span>
-            <span class="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 font-semibold">{{ 'app.syncChoice.drive' | translate }}: {{ summary.drive.lastUpdated ? (summary.drive.lastUpdated | date:'short') : '—' }}</span>
-            <span *ngIf="syncFetchInProgress()" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-semibold">{{ 'common.loading' | translate }}</span>
-            <span *ngIf="syncFetchError()" class="px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 font-semibold">{{ syncFetchError() }}</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 font-semibold"
+              >{{ 'app.syncChoice.local' | translate }}:
+              {{
+                summary.local.lastUpdated ? (summary.local.lastUpdated | date : 'short') : '—'
+              }}</span
+            >
+            <span class="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 font-semibold"
+              >{{ 'app.syncChoice.drive' | translate }}:
+              {{
+                summary.drive.lastUpdated ? (summary.drive.lastUpdated | date : 'short') : '—'
+              }}</span
+            >
+            <span
+              *ngIf="syncFetchInProgress()"
+              class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-semibold"
+              >{{ 'common.loading' | translate }}</span
+            >
+            <span
+              *ngIf="syncFetchError()"
+              class="px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 font-semibold"
+              >{{ syncFetchError() }}</span
+            >
           </div>
         </div>
       </div>
     </div>
 
-    <button (click)="applySyncChoice('drive')"
-            [disabled]="syncFetchInProgress()"
-            class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition flex items-start gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
-      <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-lg shadow-inner">⬇️</div>
+    <button
+      (click)="applySyncChoice('drive')"
+      [disabled]="syncFetchInProgress()"
+      class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition flex items-start gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
+    >
+      <div
+        class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-lg shadow-inner"
+      >
+        ⬇️
+      </div>
       <div class="flex-1">
         <div class="font-black text-slate-900 flex items-center gap-2">
           <span>{{ 'app.syncChoice.importFromDrive' | translate }}</span>
-          <span *ngIf="syncFetchInProgress()" class="inline-flex items-center gap-1 text-[13px] text-blue-600">
-            <span class="h-4 w-4 border-2 border-blue-300 border-t-blue-600 rounded-full animate-spin"></span>
+          <span
+            *ngIf="syncFetchInProgress()"
+            class="inline-flex items-center gap-1 text-[13px] text-blue-600"
+          >
+            <span
+              class="h-4 w-4 border-2 border-blue-300 border-t-blue-600 rounded-full animate-spin"
+            ></span>
             {{ 'common.loading' | translate }}
           </span>
         </div>
@@ -60,23 +93,41 @@
       </div>
     </button>
 
-    <button (click)="confirmLocalOverwrite()" class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition flex items-start gap-3">
-      <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-lg shadow-inner">📦</div>
+    <button
+      (click)="confirmLocalOverwrite()"
+      class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition flex items-start gap-3"
+    >
+      <div
+        class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-lg shadow-inner"
+      >
+        📦
+      </div>
       <div class="flex-1">
         <div class="font-black text-slate-900">{{ 'app.syncChoice.keepDevice' | translate }}</div>
         <p class="text-sm text-slate-600 mt-1">{{ 'app.syncChoice.keepDeviceDesc' | translate }}</p>
       </div>
     </button>
 
-    <button (click)="applySyncChoice('merge')"
-            [disabled]="syncFetchInProgress()"
-            class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition flex items-start gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
-      <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shadow-inner">🔀</div>
+    <button
+      (click)="applySyncChoice('merge')"
+      [disabled]="syncFetchInProgress()"
+      class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition flex items-start gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
+    >
+      <div
+        class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shadow-inner"
+      >
+        🔀
+      </div>
       <div class="flex-1">
         <div class="font-black text-slate-900 flex items-center gap-2">
           <span>{{ 'app.syncChoice.mergeAndKeep' | translate }}</span>
-          <span *ngIf="syncFetchInProgress()" class="inline-flex items-center gap-1 text-[13px] text-emerald-700">
-            <span class="h-4 w-4 border-2 border-emerald-200 border-t-emerald-600 rounded-full animate-spin"></span>
+          <span
+            *ngIf="syncFetchInProgress()"
+            class="inline-flex items-center gap-1 text-[13px] text-emerald-700"
+          >
+            <span
+              class="h-4 w-4 border-2 border-emerald-200 border-t-emerald-600 rounded-full animate-spin"
+            ></span>
             {{ 'common.loading' | translate }}
           </span>
         </div>
@@ -96,7 +147,8 @@
   [saveLabel]="'app.syncConfirm.confirm' | translate"
   [isSaveDisabled]="false"
   (close)="cancelLocalOverwrite()"
-  (save)="proceedWithLocalOverwrite()">
+  (save)="proceedWithLocalOverwrite()"
+>
   <div content class="space-y-4">
     <div class="rounded-xl bg-orange-50 border border-orange-200 p-4">
       <div class="flex items-start gap-3">
@@ -107,22 +159,30 @@
         </div>
       </div>
     </div>
-    
+
     <p class="text-slate-700 text-sm font-semibold">{{ 'app.syncConfirm.sure' | translate }}</p>
   </div>
 </app-modal-layout>
 
 <!-- Pro Success Modal -->
-<div *ngIf="modal.modalState().proSuccess" class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999]">
+<div
+  *ngIf="modal.modalState().proSuccess"
+  class="modal-overlay fixed inset-0 bg-black/40 flex items-center justify-center z-[9999]"
+>
   <div class="modal bg-white rounded-2xl shadow-xl w-full max-w-md p-8 text-center">
-    <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+    <div
+      class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4"
+    >
       <span class="text-4xl">🎉</span>
     </div>
     <h3 class="font-bold text-2xl mb-2 text-slate-800">{{ 'app.proSuccess.title' | translate }}</h3>
     <p class="text-slate-600 mb-6">
       {{ 'app.proSuccess.desc' | translate }}
     </p>
-    <button (click)="modal.closeProSuccess()" class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl font-bold transition shadow-lg">
+    <button
+      (click)="modal.closeProSuccess()"
+      class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl font-bold transition shadow-lg"
+    >
       {{ 'app.proSuccess.button' | translate }}
     </button>
   </div>

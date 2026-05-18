@@ -36,7 +36,7 @@ interface WebManifest {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ManifestService {
   private platformConfig = inject(PlatformConfigService);
@@ -49,10 +49,10 @@ export class ManifestService {
   getManifest(): WebManifest {
     const lang = this.translate.currentLang || 'ro';
     const isAdSupported = this.platformConfig.isAdSupportedPlatform;
-    
+
     const baseIcons = this.getIconsForPlatform(isAdSupported);
     const baseScreenshots = this.getScreenshotsForPlatform(isAdSupported);
-    
+
     return {
       name: this.getAppName(isAdSupported, lang),
       short_name: this.getShortName(isAdSupported),
@@ -68,7 +68,7 @@ export class ManifestService {
       lang: lang,
       dir: 'ltr',
       icons: baseIcons,
-      screenshots: baseScreenshots
+      screenshots: baseScreenshots,
     };
   }
 
@@ -76,99 +76,56 @@ export class ManifestService {
    * Get app name based on platform and language
    */
   private getAppName(isAdSupported: boolean, lang: string): string {
-    const descriptions: Record<string, Record<string, string>> = {
-      ro: {
-        'true': 'miobebe - Monitorizare Dezvoltare Bebe',
-        'false': 'bebelulmeu - Monitorizare Dezvoltare Bebe'
-      },
-      en: {
-        'true': 'miobebe - Baby Development Monitoring',
-        'false': 'bebelulmeu - Baby Development Monitoring'
-      },
-      it: {
-        'true': 'miobebe - Monitoraggio dello Sviluppo del Bambino',
-        'false': 'bebelulmeu - Monitoraggio dello Sviluppo del Bambino'
-      },
-      es: {
-        'true': 'miobebe - Monitoreo del Desarrollo del Bebé',
-        'false': 'bebelulmeu - Monitoreo del Desarrollo del Bebé'
-      },
-      pt: {
-        'true': 'miobebe - Monitoramento do Desenvolvimento do Bebé',
-        'false': 'bebelulmeu - Monitoramento do Desenvolvimento do Bebé'
-      },
-      pl: {
-        'true': 'miobebe - Monitorowanie Rozwoju Dziecka',
-        'false': 'bebelulmeu - Monitorowanie Rozwoju Dziecka'
-      },
-      de: {
-        'true': 'miobebe - Babys Entwicklung Verfolgen',
-        'false': 'bebelulmeu - Babys Entwicklung Verfolgen'
-      },
-      fr: {
-        'true': 'miobebe - Suivi du Développement du Bébé',
-        'false': 'bebelulmeu - Suivi du Développement du Bébé'
-      },
-      nl: {
-        'true': 'miobebe - Babyo ntwikkeling Monitoren',
-        'false': 'bebelulmeu - Babyo ntwikkeling Monitoren'
-      }
+    const brand = isAdSupported ? 'Mio Bebe' : 'Bebelul Meu';
+    const subtitles: Record<string, string> = {
+      ro: isAdSupported ? 'Monitorizare dezvoltare bebe' : 'Monitorizare dezvoltare copil',
+      en: isAdSupported ? 'Baby development monitoring' : 'Child development monitoring',
+      it: 'Monitoraggio dello sviluppo del bambino',
+      es: isAdSupported
+        ? 'Seguimiento del desarrollo del bebé'
+        : 'Seguimiento del desarrollo infantil',
+      pt: isAdSupported
+        ? 'Monitorização do desenvolvimento do bebé'
+        : 'Monitorização do desenvolvimento infantil',
+      pl: 'Monitorowanie rozwoju dziecka',
+      de: isAdSupported ? 'Überwachung der Babyentwicklung' : 'Überwachung der Kindesentwicklung',
+      fr: isAdSupported ? 'Suivi du développement du bébé' : 'Suivi du développement de l’enfant',
+      nl: isAdSupported
+        ? "Ontwikkelingsmonitoring voor baby's"
+        : 'Ontwikkelingsmonitoring voor kinderen',
     };
 
-    return descriptions[lang]?.[String(isAdSupported)] || descriptions['ro'][String(isAdSupported)];
+    return `${brand} - ${subtitles[lang] || subtitles['ro']}`;
   }
 
   /**
    * Get short app name based on platform
    */
   private getShortName(isAdSupported: boolean): string {
-    return isAdSupported ? 'miobebe' : 'bebelulmeu';
+    return isAdSupported ? 'Mio Bebe' : 'Bebelul Meu';
   }
 
   /**
    * Get description based on platform and language
    */
   private getDescription(isAdSupported: boolean, lang: string): string {
-    const descriptions: Record<string, Record<string, string>> = {
-      ro: {
-        'true': 'Monitorizează dezvoltarea bebelușului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.',
-        'false': 'Monitorizează dezvoltarea copilului: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători, grafice de creștere. Date offline, sincronizare Google Drive, suport multipli copii.'
-      },
-      en: {
-        'true': 'Track your baby\'s development: feeding, bottles, diapers, medications with automatic reminders, measurements, growth charts. Offline data, Google Drive sync, multi-child support.',
-        'false': 'Track your child\'s development: feeding, bottles, diapers, medications with automatic reminders, measurements, growth charts. Offline data, Google Drive sync, multi-child support.'
-      },
-      it: {
-        'true': 'Monitora lo sviluppo del tuo bambino: allattamento, biberon, pannolini, medicinali con promemoria automatici, misurazioni, grafici di crescita. Dati offline, sincronizzazione Google Drive, supporto multi-bambino.',
-        'false': 'Monitora lo sviluppo del tuo bambino: allattamento, biberon, pannolini, medicinali con promemoria automatici, misurazioni, grafici di crescita. Dati offline, sincronizzazione Google Drive, supporto multi-bambino.'
-      },
-      es: {
-        'true': 'Monitorea el desarrollo de tu bebé: lactancia, biberones, pañales, medicamentos con recordatorios automáticos, medidas, gráficos de crecimiento. Datos sin conexión, sincronización con Google Drive, soporte para varios niños.',
-        'false': 'Monitorea el desarrollo de tu bebé: lactancia, biberones, pañales, medicamentos con recordatorios automáticos, medidas, gráficos de crecimiento. Datos sin conexión, sincronización con Google Drive, soporte para varios niños.'
-      },
-      pt: {
-        'true': 'Acompanhe o desenvolvimento do seu bebé: amamentação, biberões, fraldas, medicamentos com lembretes automáticos, medições, gráficos de crescimento. Dados offline, sincronização com Google Drive, suporte a vários filhos.',
-        'false': 'Acompanhe o desenvolvimento do seu bebé: amamentação, biberões, fraldas, medicamentos com lembretes automáticos, medições, gráficos de crescimento. Dados offline, sincronização com Google Drive, suporte a vários filhos.'
-      },
-      pl: {
-        'true': 'Śledź rozwój swojego dziecka: karmienie piersią, butelki, pieluszki, leki z automatycznymi przypomnieniami, pomiary, wykresy wzrostu. Dane offline, synchronizacja z Google Drive, obsługa wielu dzieci.',
-        'false': 'Śledź rozwój swojego dziecka: karmienie piersią, butelki, pieluszki, leki z automatycznymi przypomnieniami, pomiary, wykresy wzrostu. Dane offline, synchronizacja z Google Drive, obsługa wielu dzieci.'
-      },
-      de: {
-        'true': 'Verfolgen Sie die Entwicklung Ihres Babys: Stillen, Flaschen, Windeln, Medikamente mit automatischen Erinnerungen, Messungen, Wachstumskurven. Offline-Daten, Google Drive-Synchronisierung, Unterstützung für mehrere Kinder.',
-        'false': 'Verfolgen Sie die Entwicklung Ihres Babys: Stillen, Flaschen, Windeln, Medikamente mit automatischen Erinnerungen, Messungen, Wachstumskurven. Offline-Daten, Google Drive-Synchronisierung, Unterstützung für mehrere Kinder.'
-      },
-      fr: {
-        'true': 'Suivez le développement de votre bébé: allaitement, biberons, couches, médicaments avec rappels automatiques, mesures, courbes de croissance. Données hors ligne, synchronisation Google Drive, support multi-enfant.',
-        'false': 'Suivez le développement de votre bébé: allaitement, biberons, couches, médicaments avec rappels automatiques, mesures, courbes de croissance. Données hors ligne, synchronisation Google Drive, support multi-enfant.'
-      },
-      nl: {
-        'true': 'Volg de ontwikkeling van uw baby: borstvoeding, zuigflessen, luiers, medicijnen met automatische herinneringen, metingen, groeigrafics. Offline-gegevens, Google Drive-synchronisatie, ondersteuning voor meerdere kinderen.',
-        'false': 'Volg de ontwikkeling van uw baby: borstvoeding, zuigflessen, luiers, medicijnen met automatische herinneringen, metingen, groeigrafics. Offline-gegevens, Google Drive-synchronisatie, ondersteuning voor meerdere kinderen.'
-      }
+    const descriptions: Record<string, string> = {
+      ro: `Monitorizează dezvoltarea ${
+        isAdSupported ? 'bebelușului' : 'copilului'
+      }: alăptare, biberoane, scutece, medicamente cu notificări automate, măsurători și grafice de creștere. Date offline, sincronizare Google Drive și suport pentru mai mulți copii.`,
+      en: `Track your ${
+        isAdSupported ? "baby's" : "child's"
+      } development: feeding, bottles, diapers, medication reminders, measurements and growth charts. Offline data, Google Drive sync and multi-child support.`,
+      it: 'Monitora lo sviluppo del bambino: allattamento, biberon, pannolini, medicinali con promemoria, misurazioni e grafici di crescita. Dati offline, sincronizzazione Google Drive e supporto multi-bambino.',
+      es: 'Monitorea el desarrollo infantil: lactancia, biberones, pañales, medicamentos con recordatorios, medidas y gráficos de crecimiento. Datos sin conexión, sincronización con Google Drive y soporte para varios niños.',
+      pt: 'Acompanhe o desenvolvimento infantil: amamentação, biberões, fraldas, medicamentos com lembretes, medições e gráficos de crescimento. Dados offline, sincronização com Google Drive e suporte a vários filhos.',
+      pl: 'Śledź rozwój dziecka: karmienie, butelki, pieluszki, leki z przypomnieniami, pomiary i wykresy wzrostu. Dane offline, synchronizacja z Google Drive i obsługa wielu dzieci.',
+      de: 'Verfolgen Sie die Entwicklung Ihres Kindes: Stillen, Flaschen, Windeln, Medikamente mit Erinnerungen, Messungen und Wachstumskurven. Offline-Daten, Google Drive-Synchronisierung und Unterstützung für mehrere Kinder.',
+      fr: 'Suivez le développement de l’enfant: allaitement, biberons, couches, médicaments avec rappels, mesures et courbes de croissance. Données hors ligne, synchronisation Google Drive et support multi-enfant.',
+      nl: 'Volg de ontwikkeling van uw kind: voeding, flessen, luiers, medicatieherinneringen, metingen en groeigrafieken. Offline gegevens, Google Drive-synchronisatie en ondersteuning voor meerdere kinderen.',
     };
 
-    return descriptions[lang]?.[String(isAdSupported)] || descriptions['ro'][String(isAdSupported)];
+    return descriptions[lang] || descriptions['ro'];
   }
 
   /**
@@ -176,16 +133,16 @@ export class ManifestService {
    */
   private getIconsForPlatform(isAdSupported: boolean): ManifestIcon[] {
     const sizes = ['48x48', '72x72', '96x96', '128x128', '192x192', '384x384', '512x512'];
-    
+
     // Build icon array based on platform
-    const icons = sizes.map(size => {
+    const icons = sizes.map((size) => {
       if (isAdSupported) {
         // Mio Bebe - use mioBebe folder
         return {
           src: `/assets/mioBebe/icon-${size}.png`,
           sizes: size,
           type: 'image/png',
-          purpose: 'any'
+          purpose: 'any',
         };
       } else {
         // Bebelul Meu - use pwaIcons folder with maskable_ prefix
@@ -193,7 +150,7 @@ export class ManifestService {
           src: `/assets/icons/pwaIcons/maskable_icon_${size.split('x')[0]}.png`,
           sizes: size,
           type: 'image/png',
-          purpose: 'any'
+          purpose: 'any',
         };
       }
     });
@@ -205,13 +162,13 @@ export class ManifestService {
           src: '/assets/mioBebe/icon-192x192.png',
           sizes: '192x192',
           type: 'image/png',
-          purpose: 'maskable'
+          purpose: 'maskable',
         },
         {
           src: '/assets/mioBebe/icon-512x512.png',
           sizes: '512x512',
           type: 'image/png',
-          purpose: 'maskable'
+          purpose: 'maskable',
         }
       );
     } else {
@@ -220,13 +177,13 @@ export class ManifestService {
           src: '/assets/icons/pwaIcons/maskable_icon_x192.png',
           sizes: '192x192',
           type: 'image/png',
-          purpose: 'maskable'
+          purpose: 'maskable',
         },
         {
           src: '/assets/icons/pwaIcons/maskable_icon_x512.png',
           sizes: '512x512',
           type: 'image/png',
-          purpose: 'maskable'
+          purpose: 'maskable',
         }
       );
     }
@@ -238,7 +195,7 @@ export class ManifestService {
    * Get screenshots based on platform
    */
   private getScreenshotsForPlatform(isAdSupported: boolean): ManifestScreenshot[] {
-    const screenshotSrc = isAdSupported 
+    const screenshotSrc = isAdSupported
       ? '/assets/mioBebe/miobebe.png'
       : '/assets/icons/pwaIcons/logo bebelul meu.jpg';
 
@@ -247,14 +204,14 @@ export class ManifestService {
         src: screenshotSrc,
         sizes: '1280x720',
         type: 'image/jpeg',
-        form_factor: 'wide'
+        form_factor: 'wide',
       },
       {
         src: screenshotSrc,
         sizes: '750x1334',
         type: 'image/jpeg',
-        form_factor: 'narrow'
-      }
+        form_factor: 'narrow',
+      },
     ];
   }
 
@@ -274,7 +231,7 @@ export class ManifestService {
     // Generate manifest and create a data URL with proper UTF-8 encoding
     const manifest = this.getManifest();
     const manifestJson = JSON.stringify(manifest);
-    
+
     // Use proper UTF-8 encoding for international characters
     const utf8Encoded = btoa(unescape(encodeURIComponent(manifestJson)));
     const dataUrl = 'data:application/json;base64,' + utf8Encoded;

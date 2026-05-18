@@ -1,22 +1,33 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { Article, ArticleCategory, ArticleFaqItem, ArticleReference, ArticleReviewInfo, ContentBlock } from '../models/article.model';
+import {
+  Article,
+  ArticleCategory,
+  ArticleFaqItem,
+  ArticleReference,
+  ArticleReviewInfo,
+  ContentBlock,
+} from '../models/article.model';
 import { ALL_ARTICLES } from '../data/articles';
 import { RESOURCE_TOPICS, ResourceTopic } from '../data/resource-topics.data';
+import { BrandTextService } from './brand-text.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ArticleService {
-  private articles = signal<Article[]>(ALL_ARTICLES.map((article) => this.enrichArticle(article)));
+  private brandText = inject(BrandTextService);
   private translate = inject(TranslateService);
+  private articles = signal<Article[]>(
+    ALL_ARTICLES.map((article) => this.enrichArticle(this.brandText.transform(article)))
+  );
 
   allArticles = computed(() => this.articles());
 
   topicHubs = computed(() =>
     RESOURCE_TOPICS.map((topic) => ({
       ...topic,
-      count: this.getArticlesForTopic(topic.slug).length
+      count: this.getArticlesForTopic(topic.slug).length,
     }))
   );
 
@@ -43,7 +54,9 @@ export class ArticleService {
   }
 
   getArticlesByCategory(categoryId: string): Article[] {
-    return this.articles().filter((article) => this.getCategoryKey(article.category) === categoryId);
+    return this.articles().filter(
+      (article) => this.getCategoryKey(article.category) === categoryId
+    );
   }
 
   getTopicBySlug(slug: string): ResourceTopic | undefined {
@@ -92,13 +105,15 @@ export class ArticleService {
   }
 
   private matchesTopic(article: Article, topic: ResourceTopic): boolean {
-    const haystack = this.normalizeForSearch([
-      article.title,
-      article.excerpt,
-      article.category,
-      article.tags.join(' '),
-      this.extractTextFromBlocks(article.content)
-    ].join(' '));
+    const haystack = this.normalizeForSearch(
+      [
+        article.title,
+        article.excerpt,
+        article.category,
+        article.tags.join(' '),
+        this.extractTextFromBlocks(article.content),
+      ].join(' ')
+    );
 
     return topic.keywords.some((keyword) => haystack.includes(this.normalizeForSearch(keyword)));
   }
@@ -107,14 +122,16 @@ export class ArticleService {
     const review = article.review || this.buildReviewInfo(article);
     const answerSummary = article.answerSummary || article.excerpt;
     const faq = article.faq?.length ? article.faq : this.buildDerivedFaq(article);
-    const references = article.references?.length ? article.references : this.buildDefaultReferences(article);
+    const references = article.references?.length
+      ? article.references
+      : this.buildDefaultReferences(article);
 
     return {
       ...article,
       answerSummary,
       faq,
       references,
-      review
+      review,
     };
   }
 
@@ -122,7 +139,8 @@ export class ArticleService {
     return {
       lastReviewed: article.publishedDate,
       reviewedBy: 'Echipa editoriala Bebelul Meu',
-      methodology: 'Sinteza educationala bazata pe surse institutionale pediatrice si de sanatate publica'
+      methodology:
+        'Sinteza educationala bazata pe surse institutionale pediatrice si de sanatate publica',
     };
   }
 
@@ -130,9 +148,15 @@ export class ArticleService {
     const faq: ArticleFaqItem[] = [];
     const sectionMap = [
       { heading: 'ce monitorizezi acasa', question: 'Ce urmaresti acasa?' },
-      { heading: 'ce poti face pana vorbesti cu medicul', question: 'Ce poti face pana vorbesti cu medicul?' },
-      { heading: 'cand suni pediatrul in aceeasi zi', question: 'Cand suni pediatrul in aceeasi zi?' },
-      { heading: 'cand mergi la urgenta', question: 'Cand mergi la urgenta?' }
+      {
+        heading: 'ce poti face pana vorbesti cu medicul',
+        question: 'Ce poti face pana vorbesti cu medicul?',
+      },
+      {
+        heading: 'cand suni pediatrul in aceeasi zi',
+        question: 'Cand suni pediatrul in aceeasi zi?',
+      },
+      { heading: 'cand mergi la urgenta', question: 'Cand mergi la urgenta?' },
     ];
 
     for (const section of sectionMap) {
@@ -140,7 +164,7 @@ export class ArticleService {
       if (answer) {
         faq.push({
           question: section.question,
-          answer
+          answer,
         });
       }
     }
@@ -148,7 +172,7 @@ export class ArticleService {
     if (!faq.length) {
       faq.push({
         question: `Ce este important de retinut despre ${article.title.toLowerCase()}?`,
-        answer: article.excerpt
+        answer: article.excerpt,
       });
     }
 
@@ -175,53 +199,66 @@ export class ArticleService {
   }
 
   private buildDefaultReferences(article: Article): ArticleReference[] {
-    const haystack = this.normalizeForSearch([
-      article.title,
-      article.excerpt,
-      article.tags.join(' ')
-    ].join(' '));
+    const haystack = this.normalizeForSearch(
+      [article.title, article.excerpt, article.tags.join(' ')].join(' ')
+    );
 
     const references: ArticleReference[] = [
       {
         label: 'HealthyChildren.org - American Academy of Pediatrics',
         url: 'https://www.healthychildren.org/English/ages-stages/baby/Pages/default.aspx',
-        publisher: 'American Academy of Pediatrics'
+        publisher: 'American Academy of Pediatrics',
       },
       {
-        label: 'MedlinePlus - Children\'s Health',
+        label: "MedlinePlus - Children's Health",
         url: 'https://medlineplus.gov/childrenshealth.html',
-        publisher: 'U.S. National Library of Medicine'
-      }
+        publisher: 'U.S. National Library of Medicine',
+      },
     ];
 
-    if (haystack.includes('diversific') || haystack.includes('formula') || haystack.includes('lapte') || haystack.includes('manc')) {
+    if (
+      haystack.includes('diversific') ||
+      haystack.includes('formula') ||
+      haystack.includes('lapte') ||
+      haystack.includes('manc')
+    ) {
       references.push(
         {
           label: 'CDC - Infant and Toddler Nutrition',
           url: 'https://www.cdc.gov/infant-toddler-nutrition/index.html',
-          publisher: 'CDC'
+          publisher: 'CDC',
         },
         {
           label: 'WHO - Infant and young child feeding',
           url: 'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding',
-          publisher: 'WHO'
+          publisher: 'WHO',
         }
       );
     }
 
-    if (haystack.includes('somn') || haystack.includes('respirat') || haystack.includes('febra') || haystack.includes('tuse')) {
+    if (
+      haystack.includes('somn') ||
+      haystack.includes('respirat') ||
+      haystack.includes('febra') ||
+      haystack.includes('tuse')
+    ) {
       references.push({
         label: 'NHS - Baby health',
         url: 'https://www.nhs.uk/baby/',
-        publisher: 'NHS'
+        publisher: 'NHS',
       });
     }
 
-    if (haystack.includes('crest') || haystack.includes('greutate') || haystack.includes('inaltime') || haystack.includes('lungime')) {
+    if (
+      haystack.includes('crest') ||
+      haystack.includes('greutate') ||
+      haystack.includes('inaltime') ||
+      haystack.includes('lungime')
+    ) {
       references.push({
         label: 'WHO - Child growth standards',
         url: 'https://www.who.int/health-topics/child-growth',
-        publisher: 'WHO'
+        publisher: 'WHO',
       });
     }
 
@@ -231,85 +268,113 @@ export class ArticleService {
   private extractTextFromBlocks(blocks: ContentBlock[]): string {
     if (!Array.isArray(blocks)) return '';
 
-    return blocks.map((block) => {
-      switch (block.type) {
-        case 'heading':
-        case 'paragraph':
-        case 'blockquote':
-          return block.content || '';
-        case 'list':
-          return (block.items || []).join(' ');
-        case 'table':
-          if (!block.table) return '';
-          return `${(block.table.headers || []).join(' ')} ${(block.table.rows || []).map((row: string[]) => row.join(' ')).join(' ')}`.trim();
-        default:
-          return '';
-      }
-    }).join(' ');
+    return blocks
+      .map((block) => {
+        switch (block.type) {
+          case 'heading':
+          case 'paragraph':
+          case 'blockquote':
+            return block.content || '';
+          case 'list':
+            return (block.items || []).join(' ');
+          case 'table':
+            if (!block.table) return '';
+            return `${(block.table.headers || []).join(' ')} ${(block.table.rows || [])
+              .map((row: string[]) => row.join(' '))
+              .join(' ')}`.trim();
+          default:
+            return '';
+        }
+      })
+      .join(' ');
   }
 
   private getCategoryKey(category: string): string {
     const normalized = this.normalizeForSearch(category);
 
     if (normalized.includes('vaccin') || normalized.includes('imuniz')) return 'vaccines';
-    if (normalized.includes('somn') || normalized.includes('rutina') || normalized.includes('rutine')) return 'sleep';
+    if (
+      normalized.includes('somn') ||
+      normalized.includes('rutina') ||
+      normalized.includes('rutine')
+    )
+      return 'sleep';
     if (normalized.includes('piele') || normalized.includes('erupt')) return 'skin';
     if (normalized.includes('digest') || normalized.includes('scaun')) return 'digestion';
-    if (normalized.includes('nutrit') || normalized.includes('aliment') || normalized.includes('hran')) return 'nutrition';
-    if (normalized.includes('siguranta') || normalized.includes('ingrijire') || normalized.includes('practic') || normalized.includes('finante')) return 'practical';
+    if (
+      normalized.includes('nutrit') ||
+      normalized.includes('aliment') ||
+      normalized.includes('hran')
+    )
+      return 'nutrition';
+    if (
+      normalized.includes('siguranta') ||
+      normalized.includes('ingrijire') ||
+      normalized.includes('practic') ||
+      normalized.includes('finante')
+    )
+      return 'practical';
     return 'health';
   }
 
   private buildCategory(categoryKey: string): ArticleCategory {
     const translatedName = this.translate.instant(`articles.categories.${categoryKey}.name`);
-    const translatedDescription = this.translate.instant(`articles.categories.${categoryKey}.description`);
+    const translatedDescription = this.translate.instant(
+      `articles.categories.${categoryKey}.description`
+    );
 
     const fallbackMap: Record<string, { name: string; description: string; icon: string }> = {
       health: {
         name: 'Sanatate si dezvoltare',
         description: 'Articole despre simptome frecvente, dezvoltare si semne care cer evaluare.',
-        icon: '🏥'
+        icon: '🏥',
       },
       vaccines: {
         name: 'Vaccin si imunizare',
         description: 'Informatii utile despre imunizare si intrebari frecvente ale parintilor.',
-        icon: '💉'
+        icon: '💉',
       },
       nutrition: {
         name: 'Nutritie si hranire',
         description: 'Alaptare, formula, diversificare si mesele bebelusului.',
-        icon: '🍼'
+        icon: '🍼',
       },
       sleep: {
         name: 'Somn si rutina',
         description: 'Somn, treziri dese, program si rutina zilnica.',
-        icon: '😴'
+        icon: '😴',
       },
       skin: {
         name: 'Piele si eruptii',
         description: 'Iritatii, eruptii si ingrijirea pielii sensibile.',
-        icon: '🔴'
+        icon: '🔴',
       },
       digestion: {
         name: 'Digestie si scaun',
         description: 'Reflux, varsaturi, constipatie, diaree si scaun.',
-        icon: '💩'
+        icon: '💩',
       },
       practical: {
         name: 'Practic pentru parinti',
         description: 'Siguranta, organizare si ghiduri utile pentru familie.',
-        icon: '🧰'
-      }
+        icon: '🧰',
+      },
     };
 
     const fallback = fallbackMap[categoryKey] || fallbackMap['health'];
 
     return {
       id: categoryKey,
-      name: translatedName !== `articles.categories.${categoryKey}.name` ? translatedName : fallback.name,
-      description: translatedDescription !== `articles.categories.${categoryKey}.description` ? translatedDescription : fallback.description,
+      name:
+        translatedName !== `articles.categories.${categoryKey}.name`
+          ? translatedName
+          : fallback.name,
+      description:
+        translatedDescription !== `articles.categories.${categoryKey}.description`
+          ? translatedDescription
+          : fallback.description,
       icon: fallback.icon,
-      count: 1
+      count: 1,
     };
   }
 }

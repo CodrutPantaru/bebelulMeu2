@@ -1,0 +1,1 @@
+Screenshot cu pagina de temperatură din Bebelul Meu, cu selector de temperatură, grafic și istoric al înregistrărilor.

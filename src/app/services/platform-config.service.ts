@@ -7,17 +7,17 @@ import { CloudflareCountryService } from './cloudflare-country.service';
  * Keeps platform-specific branding while runtime features stay identical.
  */
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class PlatformConfigService {
   private readonly adSupportedBrand: boolean;
   private cloudflareCountry = inject(CloudflareCountryService);
-  
+
   constructor() {
     this.adSupportedBrand = environment.features?.adSupported ?? false;
     this.initializeCountryDetection();
   }
-  
+
   /**
    * Warm up geo info once so language/SEO helpers can read it later.
    */
@@ -64,6 +64,13 @@ export class PlatformConfigService {
    * Public brand name shown in UI/SEO.
    */
   get brandName(): string {
+    return this.isAdSupportedPlatform ? 'Mio Bebe' : 'Bebelul Meu';
+  }
+
+  /**
+   * Compact technical brand id for asset paths, manifest ids and storage keys.
+   */
+  get brandSlug(): string {
     return this.isAdSupportedPlatform ? 'miobebe' : 'bebelulmeu';
   }
 }

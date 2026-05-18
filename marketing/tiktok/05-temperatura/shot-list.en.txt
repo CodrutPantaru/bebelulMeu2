@@ -1,0 +1,4 @@
+0-2s: Show the temperature selector.
+2-5s: Zoom on the current value/status.
+5-8s: Show history/chart area.
+8-12s: Final text: "History beats memory."

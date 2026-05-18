@@ -1,4 +1,15 @@
-import { Component, OnInit, inject, signal, computed, ViewChildren, QueryList, HostListener, AfterViewInit, OnDestroy } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  inject,
+  signal,
+  computed,
+  ViewChildren,
+  QueryList,
+  HostListener,
+  AfterViewInit,
+  OnDestroy,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,22 +25,53 @@ import { PageFooterComponent } from '../../components/page-footer/page-footer.co
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';
 import { BaseChartDirective } from 'ng2-charts';
 import { AuthService } from '../../services/auth.service';
-import { Chart, ChartOptions, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController } from 'chart.js';
+import {
+  Chart,
+  ChartOptions,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend,
+  LineController,
+} from 'chart.js';
 import zoomPlugin from 'chartjs-plugin-zoom';
 import { HistoryListComponent } from '../../components/shared/history-list/history-list.component';
 
-Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController, zoomPlugin);
+Chart.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend,
+  LineController,
+  zoomPlugin
+);
 
 @Component({
   selector: 'app-sleeping',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslateModule, Header, PageFooterComponent, ModalLayoutComponent, HistoryListComponent, BaseChartDirective],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    TranslateModule,
+    Header,
+    PageFooterComponent,
+    ModalLayoutComponent,
+    HistoryListComponent,
+    BaseChartDirective,
+  ],
   templateUrl: './sleeping.component.html',
-  styleUrl: './sleeping.component.css'
+  styleUrl: './sleeping.component.css',
 })
 export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChildren(BaseChartDirective) charts?: QueryList<BaseChartDirective>;
-  
+
   private document = inject(DOCUMENT);
   private storage = inject(StorageService);
   private sleepService = inject(SleepService);
@@ -63,7 +105,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     startTime: '20:00',
     endTime: '08:00',
     quality: 'good',
-    notes: ''
+    notes: '',
   });
 
   isSleepFormValid = computed(() => {
@@ -85,39 +127,39 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   allSleepSummary = computed(() => {
     const child = this.activeChild();
     if (!child) return [];
-    
+
     const birthDate = new Date(child.birthDate);
     birthDate.setHours(0, 0, 0, 0);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const future = new Date(today);
     future.setDate(future.getDate() + 30); // 30 days projection
-    
+
     const entries = this.sleepService.getSleepByChild(child.id)();
     const summary: { date: string; totalHours: number }[] = [];
-    
+
     // Generate all dates from birth to future (today + 30 days)
     for (let d = new Date(birthDate); d <= future; d.setDate(d.getDate() + 1)) {
       const dateStr = d.toISOString().split('T')[0];
-      const dayEntries = entries.filter(e => e.date === dateStr);
+      const dayEntries = entries.filter((e) => e.date === dateStr);
       const totalMinutes = dayEntries.reduce((sum, e) => sum + (e.duration || 0), 0);
-      
+
       summary.push({
         date: dateStr,
-        totalHours: Math.round((totalMinutes / 60) * 10) / 10
+        totalHours: Math.round((totalMinutes / 60) * 10) / 10,
       });
     }
-    
+
     return summary;
   });
 
   chartLabels = computed(() => {
     const data = this.allSleepSummary();
-    return data.map(day => {
+    return data.map((day) => {
       const date = new Date(day.date);
-      return date.toLocaleDateString(this.translate.currentLang || 'ro-RO', { 
-        month: 'short', 
-        day: '2-digit' 
+      return date.toLocaleDateString(this.translate.currentLang || 'ro-RO', {
+        month: 'short',
+        day: '2-digit',
       });
     });
   });
@@ -127,15 +169,16 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     const recommended = this.recommendedSleep();
     const minHours = recommended?.min || 11;
     const maxHours = recommended?.max || 17;
-    
+
     // Calculate average sleep (without future days for trend calculation)
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const historicalData = summary.filter(s => new Date(s.date) <= today);
-    const avgSleep = historicalData.length > 0 
-      ? historicalData.reduce((sum, day) => sum + day.totalHours, 0) / historicalData.length
-      : minHours;
-    
+    const historicalData = summary.filter((s) => new Date(s.date) <= today);
+    const avgSleep =
+      historicalData.length > 0
+        ? historicalData.reduce((sum, day) => sum + day.totalHours, 0) / historicalData.length
+        : minHours;
+
     // Create projection for future days
     const projectionStartIdx = historicalData.length;
     const projectionData = summary.map((_, idx) => {
@@ -146,7 +189,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     return [
       {
         label: this.translate.instant('sleeping.hoursSlept'),
-        data: summary.map(day => day.totalHours),
+        data: summary.map((day) => day.totalHours),
         borderColor: 'rgba(59, 130, 246, 1)',
         backgroundColor: 'rgba(59, 130, 246, 0.1)',
         borderWidth: 3,
@@ -164,7 +207,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
         fill: false,
         tension: 0,
         pointRadius: 0,
-        type: 'line'
+        type: 'line',
       },
       {
         label: this.translate.instant('sleeping.minRecommended'),
@@ -175,7 +218,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
         fill: false,
         tension: 0,
         pointRadius: 0,
-        type: 'line'
+        type: 'line',
       },
       {
         label: this.translate.instant('sleeping.projection'),
@@ -186,8 +229,8 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
         fill: false,
         tension: 0.4,
         pointRadius: 0,
-        type: 'line'
-      }
+        type: 'line',
+      },
     ] as any;
   });
 
@@ -205,12 +248,12 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
           position: 'bottom',
           labels: {
             color: textColor,
-            font: { 
-              weight: 'bold', 
-              size: window.innerWidth < 768 ? 11 : 12 
+            font: {
+              weight: 'bold',
+              size: window.innerWidth < 768 ? 11 : 12,
             },
-            padding: window.innerWidth < 768 ? 8 : 15
-          }
+            padding: window.innerWidth < 768 ? 8 : 15,
+          },
         },
         tooltip: {
           bodyFont: { size: window.innerWidth < 768 ? 13 : 12 },
@@ -218,7 +261,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
           padding: window.innerWidth < 768 ? 12 : 10,
           backgroundColor: this.isDarkTheme ? 'rgba(15, 23, 42, 0.9)' : undefined,
           titleColor: textColor,
-          bodyColor: textColor
+          bodyColor: textColor,
         },
         zoom: {
           zoom: {
@@ -226,7 +269,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
               enabled: true,
             },
             pinch: {
-              enabled: true
+              enabled: true,
             },
             mode: 'x',
           },
@@ -235,9 +278,9 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
             mode: 'x',
           },
           limits: {
-            x: {min: 0},
+            x: { min: 0 },
           },
-        }
+        },
       },
       scales: {
         y: {
@@ -245,27 +288,27 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
           max: 18,
           title: {
             display: true,
-            text: 'Ore de somn',
+            text: this.translate.instant('sleeping.hoursSlept'),
             color: textColor,
-            font: { size: 12, weight: 'bold' }
+            font: { size: 12, weight: 'bold' },
           },
-          ticks: { 
-            color: tickColor, 
+          ticks: {
+            color: tickColor,
             font: { size: window.innerWidth < 768 ? 12 : 11 },
-            padding: window.innerWidth < 768 ? 8 : 5
+            padding: window.innerWidth < 768 ? 8 : 5,
           },
-          grid: { color: gridColor }
+          grid: { color: gridColor },
         },
         x: {
-          ticks: { 
-            color: tickColor, 
+          ticks: {
+            color: tickColor,
             font: { size: window.innerWidth < 768 ? 11 : 11 },
             maxRotation: window.innerWidth < 768 ? 45 : 0,
-            minRotation: window.innerWidth < 768 ? 45 : 0
+            minRotation: window.innerWidth < 768 ? 45 : 0,
           },
-          grid: { color: gridColor }
-        }
-      }
+          grid: { color: gridColor },
+        },
+      },
     };
   }
 
@@ -290,7 +333,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
       startTime: '20:00',
       endTime: '08:00',
       quality: 'good',
-      notes: ''
+      notes: '',
     });
     this.modal.openAddSleep();
   }
@@ -313,7 +356,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
       startTime: currentForm.startTime,
       endTime: currentForm.endTime,
       quality: currentForm.quality,
-      notes: currentForm.notes
+      notes: currentForm.notes,
     });
 
     this.closeModal();
@@ -326,7 +369,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
       startTime: entry.startTime,
       endTime: entry.endTime,
       quality: (entry.quality || 'good') as 'excellent' | 'good' | 'fair' | 'poor',
-      notes: entry.notes || ''
+      notes: entry.notes || '',
     });
     this.modal.openAddSleep();
   }
@@ -341,7 +384,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
       startTime: currentForm.startTime,
       endTime: currentForm.endTime,
       quality: currentForm.quality,
-      notes: currentForm.notes
+      notes: currentForm.notes,
     });
 
     this.closeModal();
@@ -373,7 +416,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   resetChartZoom(): void {
     if (this.charts) {
-      this.charts.forEach(chart => {
+      this.charts.forEach((chart) => {
         if (chart.chart) {
           chart.chart.resetZoom();
         }
@@ -452,26 +495,26 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private updateChart(): void {
     if (this.charts) {
-      this.charts.forEach(chart => {
+      this.charts.forEach((chart) => {
         if (chart.chart) {
           // Force container resize detection
           const canvas = chart.chart.canvas;
           const parent = canvas?.parentElement;
-          
+
           if (parent) {
             // Temporarily set width to auto to force reflow
             const originalWidth = parent.style.width;
             parent.style.width = '';
-            
+
             // Force browser reflow
             void parent.offsetWidth;
-            
+
             // Restore original width
             if (originalWidth) {
               parent.style.width = originalWidth;
             }
           }
-          
+
           // Now resize the chart
           chart.chart.resize();
           chart.chart.update('resize'); // Use 'resize' mode for proper dimension updates

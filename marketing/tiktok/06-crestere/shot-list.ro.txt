@@ -1,0 +1,4 @@
+0-2s: Arată pagina Măsurători.
+2-5s: Comută vizual între Înălțime, Greutate, Circumferință cap.
+5-8s: Zoom pe istoricul recent.
+8-12s: Text final: "Vezi evoluția, nu doar valoarea."

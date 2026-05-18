@@ -1,21 +1,10 @@
 ﻿import { CommonModule } from '@angular/common';
-import { Component, inject, Input, signal, HostListener, ElementRef, effect } from '@angular/core';
+import { Component, inject, Input, signal, HostListener, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { StorageService } from '../../services/storage.service';
 import { PwaService } from '../../services/pwa.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { I18nService } from '../../services/i18n.service';
-import { MeasurementService } from '../../services/measurement.service';
-import { MedicineService } from '../../services/medicine.service';
-import { DiaperService } from '../../services/diaper.service';
-import { DiversificareService } from '../../services/diversificare.service';
-import { TeethingService } from '../../services/teething.service';
-import { FeedingService } from '../../services/feeding.service';
-import { FormulaService } from '../../services/formula.service';
-import { SleepService } from '../../services/sleep.service';
-import { DevelopmentService } from '../../services/development.service';
-import { TreatmentService } from '../../services/treatment.service';
 import { AuthService } from '../../services/auth.service';
 import { StripeService } from '../../services/stripe.service';
 import { ToastService } from '../../services/toast.service';
@@ -38,21 +27,9 @@ export class Header {
   @Input() logoSrc: string = '';
   @Input() showBack: boolean = false;
   @Input() backRoute: string = '/';
-  @Input() bgGradient: string = 'from-blue-50 to-slate-50';
   @Input() breastfeedingDuration: string = '';
   @Input() isBreastfeedingActive: boolean = false;
 
-  storage = inject(StorageService);
-  measurementService = inject(MeasurementService);
-  medicineService = inject(MedicineService);
-  diaperService = inject(DiaperService);
-  diversificareService = inject(DiversificareService);
-  teethingService = inject(TeethingService);
-  feedingService = inject(FeedingService);
-  formulaService = inject(FormulaService);
-  sleepService = inject(SleepService);
-  developmentService = inject(DevelopmentService);
-  treatmentService = inject(TreatmentService);
   pwa = inject(PwaService);
   auth = inject(AuthService);
   testData = inject(TestDataService);
@@ -67,8 +44,6 @@ export class Header {
   private translate = inject(TranslateService);
   menuOpen = signal(false);
   private ignoreNextClick = false;
-  private usesDefaultTitle: boolean = true;
-  private usesDefaultSubtitle: boolean = true;
 
   get isDarkMode(): boolean {
     return this.darkModeService.getDarkMode();
@@ -100,15 +75,15 @@ export class Header {
 
   constructor() {
     // Set logo based on platform
-    this.logoSrc = this.platformConfig.isAdSupportedPlatform 
+    this.logoSrc = this.platformConfig.isAdSupportedPlatform
       ? 'assets/mioBebe/icon-192x192.png'
       : 'assets/icons/logo.jpg';
 
     // Effect removed - sync modal in AppComponent handles Drive connection flow
-    
+
     // Detect iOS and PWA mode
     this.detectIOSAndPWA();
-    
+
     // Check notification permission at startup
     this.checkNotificationStatus();
 
@@ -121,7 +96,7 @@ export class Header {
       // Deconectare de la Supabase
       await this.auth.signOut();
       // Ensure logout is complete before navigating
-      await new Promise(resolve => setTimeout(resolve, 300));
+      await new Promise((resolve) => setTimeout(resolve, 300));
       this.router.navigate(['/login'], { replaceUrl: true });
     } catch (err) {
       // Error handled silently
@@ -140,24 +115,27 @@ export class Header {
       this.router.navigate(['/upgrade'], { queryParams: { from: 'manage' } });
       return;
     }
-    
+
     // Doar utilizatorii Pro cu subscripÈ›ie pot accesa portalul Stripe
     // (lifetime nu are nevoie, free/trial trebuie sÄƒ facÄƒ upgrade)
     if (!this.auth.isPro() || this.auth.planStatus() === 'lifetime') {
       return;
     }
-    
+
     try {
       await this.stripe.openCustomerPortal();
     } catch (err) {
-      this.modal.openError(this.translate.instant('modals.errors.paymentError'), this.translate.instant('modals.errors.portalOpenError'));
+      this.modal.openError(
+        this.translate.instant('modals.errors.paymentError'),
+        this.translate.instant('modals.errors.portalOpenError')
+      );
     } finally {
       this.menuOpen.set(false);
     }
   }
 
   toggleMenu() {
-    this.menuOpen.update(v => !v);
+    this.menuOpen.update((v) => !v);
   }
 
   closeMenu() {
@@ -186,11 +164,12 @@ export class Header {
   private detectIOSAndPWA() {
     const userAgent = window.navigator.userAgent.toLowerCase();
     const isIOSDevice = /iphone|ipad|ipod/.test(userAgent);
-    const isInStandaloneMode = ('standalone' in window.navigator) && (window.navigator as any).standalone;
-    
+    const isInStandaloneMode =
+      'standalone' in window.navigator && (window.navigator as any).standalone;
+
     this.isIOS.set(isIOSDevice);
     this.isPWA.set(isInStandaloneMode || window.matchMedia('(display-mode: standalone)').matches);
-    
+
     // Show iOS install banner if on iOS Safari and not in PWA mode
     const dismissed = localStorage.getItem('iosInstallBannerDismissed');
     if (isIOSDevice && !this.isPWA() && !dismissed) {
@@ -228,10 +207,13 @@ export class Header {
         this.showFeedback(this.translate.instant('toasts.success.notificationsEnabled'), 'success');
         this.showNotificationBanner.set(false);
       } else if (Notification.permission === 'default') {
-        Notification.requestPermission().then(permission => {
+        Notification.requestPermission().then((permission) => {
           this.notificationPermission.set(permission);
           if (permission === 'granted') {
-            this.showFeedback(this.translate.instant('toasts.success.notificationsEnabled'), 'success');
+            this.showFeedback(
+              this.translate.instant('toasts.success.notificationsEnabled'),
+              'success'
+            );
             this.showNotificationBanner.set(false);
             // Also save to localStorage so banner doesn't reappear
             localStorage.setItem('notificationBannerDismissed', 'true');
@@ -260,26 +242,33 @@ export class Header {
   // Test Data Methods
   generateTestData() {
     this.testData.generateTestData();
-    this.toast.show('✅ Test data generated!', 'success');
+    this.toast.show(this.translate.instant('alerts.testDataGenerated'), 'success');
     this.closeMenu();
   }
 
   enableTestDataMode() {
     this.testData.enableTestData();
-    this.toast.show('🧪 Test data mode enabled. Refresh page.', 'info');
+    this.toast.show(this.translate.instant('alerts.testModeEnabled'), 'info');
     this.closeMenu();
   }
 
   disableTestDataMode() {
     this.testData.disableTestData();
-    this.toast.show('❌ Test data mode disabled', 'info');
+    this.toast.show(this.translate.instant('alerts.testModeDisabled'), 'info');
     this.closeMenu();
   }
 
-  clearTestData() {
-    if (confirm('❌ Delete test child and all data?')) {
+  async clearTestData() {
+    const confirmed = await this.modal.openConfirm(
+      this.translate.instant('common.confirm'),
+      this.translate.instant('alerts.deleteTestData'),
+      this.translate.instant('common.delete'),
+      this.translate.instant('common.cancel')
+    );
+
+    if (confirmed) {
       this.testData.clearTestData();
-      this.toast.show('🗑️ Test data deleted', 'success');
+      this.toast.show(this.translate.instant('alerts.testDataDeleted'), 'success');
       this.closeMenu();
     }
   }
@@ -322,9 +311,8 @@ export class Header {
       de: '🇩🇪',
       nl: '🇳🇱',
       pl: '🇵🇱',
-      pt: '🇵🇹'
+      pt: '🇵🇹',
     };
     return map[lang] || '🌐';
   }
 }
-
