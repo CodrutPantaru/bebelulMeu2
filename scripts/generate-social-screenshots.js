@@ -8,18 +8,62 @@ const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const baseUrl = process.env.MARKETING_BASE_URL || 'http://127.0.0.1:4300';
 const port = Number(new URL(baseUrl).port || 4300);
+const customOutputRoot = Boolean(process.env.MARKETING_SCREENSHOT_OUTPUT_ROOT);
+const outputRoot = customOutputRoot
+  ? path.resolve(root, process.env.MARKETING_SCREENSHOT_OUTPUT_ROOT)
+  : path.join(root, 'marketing', 'twitter');
+const requestedLanguages = (process.env.MARKETING_SCREENSHOT_LANGS || 'ro,en')
+  .split(',')
+  .map((lang) => lang.trim())
+  .filter(Boolean);
+const screenshotSeed =
+  process.env.MARKETING_SCREENSHOT_SEED === undefined
+    ? null
+    : Number.parseInt(process.env.MARKETING_SCREENSHOT_SEED, 10);
+const requestedChildProfile = process.env.MARKETING_SCREENSHOT_CHILD_PROFILE || 'auto';
+const requestedTargetKeys = (process.env.MARKETING_SCREENSHOT_TARGET_KEYS || '')
+  .split(',')
+  .map((key) => key.trim())
+  .filter(Boolean);
 const childId = 'promo-child-maria';
 const marketingUserId = 'marketing-pro-user';
 const supabaseAuthStorageKey = 'sb-onpmkgcrxyfkwpkdqxep-auth-token';
+const resolvedChildProfiles = {};
 
-const targets = [
-  { route: '/', file: '01-overview' },
-  { route: '/sleeping', file: '02-somn' },
-  { route: '/meds', file: '03-medicamente' },
-  { route: '/diapers', file: '04-stocuri' },
-  { route: '/temperature', file: '05-temperatura' },
-  { route: '/measurements', file: '06-crestere' },
+const allTargets = [
+  { key: 'overview', route: '/', file: '01-overview' },
+  { key: 'feeding', route: '/feeding', file: '07-hranire' },
+  { key: 'formula', route: '/formula', file: '08-formula' },
+  { key: 'sleep', route: '/sleeping', file: '02-somn' },
+  { key: 'medicine', route: '/meds', file: '03-medicamente' },
+  { key: 'treatments', route: '/treatments', file: '18-tratamente' },
+  { key: 'diapers', route: '/diapers', file: '04-stocuri' },
+  { key: 'temperature', route: '/temperature', file: '05-temperatura' },
+  { key: 'growth', route: '/measurements', file: '06-crestere' },
+  { key: 'feeding-quick', route: '/', file: '09-hranire-rapida', action: 'quick-feeding', allowModal: true },
+  { key: 'feeding-add', route: '/feeding', file: '10-hranire-adauga', action: 'page-add', allowModal: true },
+  { key: 'sleep-add', route: '/sleeping', file: '11-somn-adauga', action: 'page-add', allowModal: true },
+  { key: 'diapers-quick', route: '/', file: '12-scutece-rapid', action: 'quick-diaper', allowModal: true },
+  { key: 'diapers-add', route: '/diapers', file: '13-scutece-adauga', action: 'page-add', allowModal: true },
+  { key: 'temperature-add', route: '/temperature', file: '14-temperatura-adauga', action: 'page-add', allowModal: true },
+  { key: 'medicine-add', route: '/meds', file: '15-medicament-adauga', action: 'page-add', allowModal: true },
+  { key: 'formula-add', route: '/formula', file: '16-lapte-praf-adauga', action: 'page-add', allowModal: true },
+  { key: 'growth-add', route: '/measurements', file: '17-crestere-adauga', action: 'page-add', allowModal: true },
+  { key: 'treatments-add', route: '/treatments', file: '19-tratamente-adauga', action: 'page-add', allowModal: true },
+  { key: 'dose-quick', route: '/', file: '20-doza-rapida', action: 'quick-dose', allowModal: true },
 ];
+const targets =
+  requestedTargetKeys.length > 0
+    ? allTargets.filter((target) => requestedTargetKeys.includes(target.key))
+    : allTargets;
+
+if (requestedTargetKeys.length > 0 && targets.length !== requestedTargetKeys.length) {
+  const known = allTargets.map((target) => target.key).join(', ');
+  const unknown = requestedTargetKeys
+    .filter((key) => !allTargets.some((target) => target.key === key))
+    .join(', ');
+  throw new Error(`Unknown MARKETING_SCREENSHOT_TARGET_KEYS: ${unknown}. Known keys: ${known}`);
+}
 
 const romanianMarkers = [
   'Adaugă',
@@ -130,6 +174,105 @@ function buildMarketingSession() {
       updated_at: isoNow,
     },
   };
+}
+
+function normalizeText(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+async function clickElementContaining(page, needles, preferredSelector = 'button,[role="button"],a') {
+  const clicked = await page.evaluate(
+    ({ needles, preferredSelector }) => {
+      const normalize = (value) =>
+        String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+      const normalizedNeedles = needles.map(normalize);
+      const candidates = Array.from(document.querySelectorAll(preferredSelector)).filter((element) => {
+        const rect = element.getBoundingClientRect();
+        const style = window.getComputedStyle(element);
+        return rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none';
+      });
+      const target = candidates.find((element) => {
+        const text = normalize(`${element.textContent || ''} ${element.getAttribute('aria-label') || ''}`);
+        return normalizedNeedles.some((needle) => text.includes(needle));
+      });
+      if (!target) return false;
+      target.scrollIntoView({ block: 'center', inline: 'center' });
+      target.click();
+      return true;
+    },
+    { needles, preferredSelector }
+  );
+
+  if (clicked) {
+    await page.waitForTimeout(700);
+  }
+  return clicked;
+}
+
+async function clickPageFooterAdd(page) {
+  const clicked = await page.evaluate(() => {
+    const buttons = Array.from(document.querySelectorAll('app-page-footer button')).filter((element) => {
+      const rect = element.getBoundingClientRect();
+      const style = window.getComputedStyle(element);
+      return rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none';
+    });
+    const addButton = buttons[buttons.length - 1];
+    if (!addButton) return false;
+    addButton.scrollIntoView({ block: 'center', inline: 'center' });
+    addButton.click();
+    return true;
+  });
+
+  if (clicked) {
+    await page.waitForTimeout(700);
+  }
+  return clicked;
+}
+
+async function waitForModalOrChange(page) {
+  await page
+    .waitForFunction(
+      () =>
+        Boolean(
+          document.querySelector('app-modal-layout') ||
+            document.querySelector('[role="dialog"]') ||
+            document.querySelector('.fixed.inset-0')
+        ),
+      { timeout: 2500 }
+    )
+    .catch(() => {});
+  await page.evaluate(() => document.fonts?.ready);
+  await page.waitForTimeout(300);
+}
+
+async function prepareTarget(page, target) {
+  if (!target.action) return true;
+
+  let clicked = false;
+  if (target.action === 'page-add') {
+    clicked = await clickPageFooterAdd(page);
+  } else if (target.action === 'quick-feeding') {
+    clicked = await clickElementContaining(page, ['hrana', 'hranire', 'feed']);
+  } else if (target.action === 'quick-diaper') {
+    clicked = await clickElementContaining(page, ['scutec', 'diaper']);
+  } else if (target.action === 'quick-dose') {
+    clicked = await clickElementContaining(page, ['doza noua', 'doza', 'dose']);
+  }
+
+  if (clicked) {
+    await waitForModalOrChange(page);
+  }
+  return clicked;
 }
 
 function buildSecureAuthSeed() {
@@ -279,13 +422,93 @@ function sleepEntry(id, day, startTime, endTime, quality, notes) {
   };
 }
 
+function createSeededRandom(seed) {
+  let state = seed >>> 0;
+  if (state === 0) state = 0x9e3779b9;
+  return () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+}
+
+function pick(rng, values) {
+  return values[Math.floor(rng() * values.length)];
+}
+
+function intBetween(rng, min, max) {
+  return min + Math.floor(rng() * (max - min + 1));
+}
+
+function varyNumber(rng, value, spread, min, max) {
+  if (!rng) return value;
+  const next = value + intBetween(rng, -spread, spread);
+  return Math.max(min, Math.min(max, next));
+}
+
+function varyDecimal(rng, value, spread, min, max) {
+  if (!rng) return value;
+  const next = value + (rng() * 2 - 1) * spread;
+  return Number(Math.max(min, Math.min(max, next)).toFixed(1));
+}
+
+function shiftTime(time, minutes) {
+  const [hour, minute] = time.split(':').map(Number);
+  const total = (hour * 60 + minute + minutes + 24 * 60) % (24 * 60);
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+}
+
+function clockTime(value) {
+  const date = new Date(value);
+  return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+}
+
+function normalizeChildProfile(value) {
+  const profile = String(value || 'auto').trim().toLowerCase();
+  if (['boy', 'male', 'baiat'].includes(profile)) return 'boy';
+  if (['girl', 'female', 'fata'].includes(profile)) return 'girl';
+  return 'auto';
+}
+
+function resolveChildProfile(lang, rng) {
+  const requested = normalizeChildProfile(requestedChildProfile);
+  const resolved = requested === 'auto' ? (rng && rng() < 0.5 ? 'boy' : 'girl') : requested;
+  const names = {
+    ro: {
+      boy: ['Matei', 'David', 'Luca', 'Noah', 'Andrei', 'Teodor'],
+      girl: ['Maria', 'Sofia', 'Ana', 'Mara', 'Eva', 'Ilinca'],
+    },
+    en: {
+      boy: ['Matei', 'David', 'Luca', 'Noah', 'Leo', 'Theo'],
+      girl: ['Emma', 'Sofia', 'Mia', 'Mara', 'Eva', 'Ana'],
+    },
+  };
+  const languageNames = names[lang] || names.ro;
+  const name = rng ? pick(rng, languageNames[resolved]) : languageNames[resolved][0];
+
+  return {
+    requested,
+    resolved,
+    name,
+    sex: resolved === 'boy' ? 'male' : 'female',
+  };
+}
+
 function buildSeed(lang) {
   const isEnglish = lang === 'en';
+  const rng = Number.isFinite(screenshotSeed)
+    ? createSeededRandom(screenshotSeed + (isEnglish ? 7919 : 0))
+    : null;
+  const profileRng = Number.isFinite(screenshotSeed)
+    ? createSeededRandom((screenshotSeed ^ 0x6d2b79f5) >>> 0)
+    : null;
+  const childProfile = resolveChildProfile(lang, profileRng);
+  resolvedChildProfiles[lang] = childProfile;
+  const babyAgeMonths = rng ? intBetween(rng, 6, 13) : 8;
   const child = {
     id: childId,
-    name: 'Maria',
-    birthDate: monthsAgo(8),
-    sex: 'female',
+    name: childProfile.name,
+    birthDate: monthsAgo(babyAgeMonths),
+    sex: childProfile.sex,
     country: isEnglish ? 'en' : 'ro',
     createdAt: iso(-240),
     lastModified: iso(0),
@@ -352,6 +575,14 @@ function buildSeed(lang) {
     ),
   ];
 
+  if (rng) {
+    sleepEntries.forEach((entry) => {
+      entry.startTime = shiftTime(entry.startTime, intBetween(rng, -18, 18));
+      entry.endTime = shiftTime(entry.endTime, intBetween(rng, -18, 18));
+      entry.duration = duration(entry.startTime, entry.endTime);
+    });
+  }
+
   const feedings = [
     ['07:15', 170],
     ['10:00', 145],
@@ -370,6 +601,16 @@ function buildSeed(lang) {
     source: 'bottle',
     notes: index === 0 ? (isEnglish ? 'First feed of the day' : 'Prima masa a zilei') : '',
   }));
+
+  if (rng) {
+    feedings.forEach((feeding) => {
+      const volume = varyNumber(rng, feeding.volumeMl, 28, 90, 260);
+      feeding.volumeMl = volume;
+      feeding.preparedVolumeMl = volume;
+      feeding.preparedPortions = Math.ceil(volume / 30);
+      feeding.timestamp = iso(0, shiftTime(clockTime(feeding.timestamp), intBetween(rng, -14, 14)));
+    });
+  }
 
   const measurements = [
     ['m-w-0', 'weight', 3300, -230, 0, isEnglish ? 'At birth' : 'La nastere'],
@@ -391,6 +632,21 @@ function buildSeed(lang) {
     notes,
   }));
 
+  if (rng) {
+    measurements.forEach((measurement) => {
+      if (measurement.type === 'weight') {
+        measurement.value = varyNumber(rng, measurement.value, measurement.value > 5000 ? 360 : 90, 2900, 11000);
+      } else if (measurement.type === 'height') {
+        measurement.value = varyNumber(rng, measurement.value, 2, 48, 80);
+      } else if (measurement.type === 'headCircumference') {
+        measurement.value = varyDecimal(rng, measurement.value, 0.8, 39, 48);
+      }
+      if (measurement.id.endsWith('-8')) {
+        measurement.ageInMonths = babyAgeMonths;
+      }
+    });
+  }
+
   const temperatures = [
     ['temp-1', 36.8, -3, '08:00', isEnglish ? 'Morning' : 'Dimineata'],
     ['temp-2', 37.4, -2, '19:30', isEnglish ? 'After vaccine' : 'Dupa vaccin'],
@@ -404,6 +660,13 @@ function buildSeed(lang) {
     date: iso(day, time),
     notes,
   }));
+
+  if (rng) {
+    temperatures.forEach((entry) => {
+      entry.value = varyDecimal(rng, entry.value, 0.35, 36.4, 38.6);
+      entry.date = iso(0, shiftTime(clockTime(entry.date), intBetween(rng, -16, 16)));
+    });
+  }
 
   const medicines = [
     {
@@ -438,6 +701,13 @@ function buildSeed(lang) {
     },
   ];
 
+  if (rng) {
+    medicines.forEach((medicine) => {
+      medicine.quantity = varyNumber(rng, medicine.quantity, 9, 8, medicine.initialQuantity);
+      medicine.price = varyNumber(rng, medicine.price, 5, 14, 90);
+    });
+  }
+
   const diapers = [
     {
       id: 'diaper-premium-active',
@@ -469,6 +739,14 @@ function buildSeed(lang) {
     },
   ];
 
+  if (rng) {
+    diapers.forEach((diaper) => {
+      diaper.stockCount = varyNumber(rng, diaper.stockCount, 13, 8, diaper.initialStock);
+      diaper.avgDailyUsage = varyNumber(rng, diaper.avgDailyUsage, 1, 4, 8);
+      diaper.price = varyNumber(rng, diaper.price, 8, 55, 110);
+    });
+  }
+
   const diaperChanges = Array.from({ length: 8 }, (_, index) => ({
     id: `diaper-change-${index + 1}`,
     childId,
@@ -497,6 +775,15 @@ function buildSeed(lang) {
       usedBy: [childId],
     },
   ];
+
+  if (rng) {
+    formula.forEach((item) => {
+      item.doseMl = varyNumber(rng, item.doseMl, 20, 120, 240);
+      item.stockCount = varyNumber(rng, item.stockCount, 10, 12, 60);
+      item.consumedPortions = varyNumber(rng, item.consumedPortions, 6, 6, 38);
+      item.avgDailyUsage = varyNumber(rng, item.avgDailyUsage, 1, 4, 8);
+    });
+  }
 
   const treatments = [
     {
@@ -579,7 +866,7 @@ async function captureLanguage(lang) {
   const failures = [];
 
   for (const target of targets) {
-    const dir = path.join(root, 'marketing', 'twitter', target.file);
+    const dir = path.join(outputRoot, target.file);
     fs.mkdirSync(dir, { recursive: true });
     const output = path.join(dir, `screenshot.${lang}.png`);
 
@@ -587,6 +874,7 @@ async function captureLanguage(lang) {
     await page.evaluate(() => document.fonts?.ready);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.locator('body').waitFor({ state: 'visible', timeout: 10000 });
+    const actionReady = await prepareTarget(page, target);
     await page
       .waitForFunction(
         (markers) => {
@@ -619,7 +907,10 @@ async function captureLanguage(lang) {
     if (check.textLength < 30) failures.push(`${lang} ${target.route}: page text is too short`);
     if (check.overflow)
       failures.push(`${lang} ${target.route}: overflow ${check.width} > ${check.viewport}`);
-    if (check.hasModal) failures.push(`${lang} ${target.route}: modal is visible`);
+    if (target.action && !actionReady) {
+      failures.push(`${lang} ${target.key}: could not prepare ${target.action}`);
+    }
+    if (check.hasModal && !target.allowModal) failures.push(`${lang} ${target.route}: modal is visible`);
     if (check.lockedPremiumMarkers.length > 0) {
       failures.push(
         `${lang} ${target.route}: locked/pro markers visible: ${check.lockedPremiumMarkers.join(
@@ -647,14 +938,46 @@ async function captureLanguage(lang) {
   return failures;
 }
 
+function writeManifest() {
+  if (!customOutputRoot) return;
+
+  const manifest = {
+    seed: Number.isFinite(screenshotSeed) ? screenshotSeed : null,
+    baseUrl,
+    languages: requestedLanguages,
+    childProfile: {
+      requested: requestedChildProfile,
+      resolvedByLanguage: resolvedChildProfiles,
+    },
+    targets: {},
+  };
+
+  for (const target of targets) {
+    manifest.targets[target.key] = {
+      route: target.route,
+      file: target.file,
+    };
+    for (const lang of requestedLanguages) {
+      const output = path.join(outputRoot, target.file, `screenshot.${lang}.png`);
+      if (fs.existsSync(output)) {
+        manifest.targets[target.key][lang] = path.relative(root, output).replace(/\\/g, '/');
+      }
+    }
+  }
+
+  fs.mkdirSync(outputRoot, { recursive: true });
+  fs.writeFileSync(path.join(outputRoot, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+}
+
 (async () => {
   const server = await ensureServer();
   const failures = [];
 
   try {
-    for (const lang of ['ro', 'en']) {
+    for (const lang of requestedLanguages) {
       failures.push(...(await captureLanguage(lang)));
     }
+    writeManifest();
   } finally {
     stopServer(server);
   }
