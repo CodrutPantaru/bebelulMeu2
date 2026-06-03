@@ -67,3 +67,6 @@ ios/Podfile.lock
 
 
 marketing/
+!marketing/
+marketing/*
+!marketing/README.md

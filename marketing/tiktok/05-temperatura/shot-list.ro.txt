@@ -1,4 +1,0 @@
-0-2s: Arată selectorul de temperatură.
-2-5s: Zoom pe statusul "Normal" sau valoarea curentă.
-5-8s: Arată zona de istoric/grafic.
-8-12s: Text final: "Istoricul e mai bun decât memoria."

@@ -1,7 +1,0 @@
-Voice-over:
-"Nu ai nevoie de încă un lucru care să te streseze.
-Ai nevoie de un loc simplu unde să vezi ce s-a întâmplat azi: mese, somn, scutece, temperatură, medicamente și creștere.
-Bebelul Meu păstrează contextul într-un singur loc."
-
-Text pe ecran:
-"Mai puține notițe pierdute. Mai mult context."

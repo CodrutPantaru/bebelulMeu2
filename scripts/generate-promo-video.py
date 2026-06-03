@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from urllib.request import Request, urlopen
 
 import cv2
 import numpy as np
@@ -25,7 +26,8 @@ DEFAULT_WIDTH = 1080
 DEFAULT_HEIGHT = 1920
 DEFAULT_FPS = 24
 DEFAULT_TRANSITION = 0.32
-AUDIO_MANIFEST = ROOT / "marketing" / "tiktok" / "audio" / "manifest.json"
+AUDIO_MANIFEST = ROOT / "marketing-assets" / "audio" / "manifest.json"
+AUDIO_DOWNLOAD_MIN_BYTES = 25_000
 FRESH_SCREENSHOT_TARGETS = {
     "overview": "01-overview",
     "feeding": "07-hranire",
@@ -113,6 +115,49 @@ def load_audio_manifest_tracks(moods: list[str] | None = None) -> list[dict[str,
     return tracks
 
 
+def audio_track_exists(track: dict[str, Any]) -> bool:
+    if not track.get("path"):
+        return False
+    path = Path(str(track["path"]))
+    return path.exists() and path.stat().st_size > AUDIO_DOWNLOAD_MIN_BYTES
+
+
+def download_audio_track(track: dict[str, Any]) -> bool:
+    if audio_track_exists(track) or not track.get("url") or not track.get("path"):
+        return audio_track_exists(track)
+
+    output = Path(str(track["path"]))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    title = track.get("title") or output.name
+    print(f"Downloading real background music: {title} -> {output.name}", flush=True)
+    request = Request(str(track["url"]), headers={"User-Agent": "bebelulmeu-marketing-audio/1.0"})
+    with urlopen(request, timeout=60) as response:
+        data = response.read()
+    if len(data) < AUDIO_DOWNLOAD_MIN_BYTES:
+        raise RuntimeError(f"Downloaded audio looks too small: {track['url']}")
+    output.write_bytes(data)
+    return True
+
+
+def ensure_audio_tracks(tracks: list[dict[str, Any]]) -> None:
+    for track in tracks:
+        download_audio_track(track)
+
+
+def best_audio_tracks(tracks: list[dict[str, Any]], moods: list[str]) -> list[dict[str, Any]]:
+    available = [track for track in tracks if audio_track_exists(track)]
+    wanted = {mood.lower() for mood in moods}
+    if not wanted:
+        return available
+
+    scored: list[tuple[int, dict[str, Any]]] = []
+    for track in available:
+        track_moods = {str(mood).lower() for mood in track.get("moods", [])}
+        scored.append((len(wanted.intersection(track_moods)), track))
+    best = max((score for score, _ in scored), default=0)
+    return [track for score, track in scored if score == best]
+
+
 def select_audio(config: dict[str, Any], rng: random.Random) -> None:
     audio = config.get("audio")
     if not isinstance(audio, dict) or not audio.get("enabled", False):
@@ -132,12 +177,15 @@ def select_audio(config: dict[str, Any], rng: random.Random) -> None:
         selected = copy.deepcopy(audio)
         selected["path"] = str(resolve_path(audio["path"]))
     else:
-        available = [track for track in tracks if track.get("path") and Path(track["path"]).exists()]
+        if audio.get("downloadMissing", True):
+            ensure_audio_tracks(tracks)
+        available = best_audio_tracks(tracks, moods)
         if not available:
-            print("No local TikTok audio tracks found; exporting video without audio.", flush=True)
+            print("No marketing audio tracks found; exporting video without audio.", flush=True)
             audio["enabled"] = False
             return
-        selected = copy.deepcopy(rng.choice(available))
+        else:
+            selected = copy.deepcopy(rng.choice(available))
 
     audio_path = Path(str(selected["path"]))
     if not audio_path.exists():
@@ -149,7 +197,7 @@ def select_audio(config: dict[str, Any], rng: random.Random) -> None:
     track_duration = float(selected.get("durationSeconds") or audio.get("durationSeconds") or 0)
     max_start = max(0.0, track_duration - video_duration - 1.0)
     start = 0.0
-    if audio.get("randomStart", True) and max_start > 0.5:
+    if selected.get("randomStart", audio.get("randomStart", True)) and max_start > 0.5:
         start = round(rng.uniform(0.0, min(max_start, 45.0)), 2)
 
     selected_audio = {
@@ -162,6 +210,7 @@ def select_audio(config: dict[str, Any], rng: random.Random) -> None:
         "licenseUrl": selected.get("licenseUrl"),
         "volume": float(selected.get("volume", audio.get("volume", 0.16))),
         "start": start,
+        "durationSeconds": track_duration or None,
     }
     config["_selectedAudio"] = selected_audio
     config["audio"] = {
@@ -507,18 +556,19 @@ def draw_chart(ctx: RenderContext, base: Image.Image, box: tuple[int, int, int, 
     draw.text((gx1 + 300, y2 - 48), "date copil", font=ctx.font("semibold", 24), fill=ctx.colors["blue"], anchor="lm")
 
 
-def render_phone_frame(
+def render_phone_image(
     ctx: RenderContext,
     base: Image.Image,
-    image_path: Path,
+    source: Image.Image,
     box: tuple[int, int, int, int],
     crop_y: float,
     radius: int = 52,
     rotation: float = 0.0,
+    fit_mode: str = "cover",
 ) -> None:
     if abs(rotation) > 0.01:
         layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
-        render_phone_frame(ctx, layer, image_path, box, crop_y, radius, 0.0)
+        render_phone_image(ctx, layer, source, box, crop_y, radius, 0.0, fit_mode)
         cx = (box[0] + box[2]) // 2
         cy = (box[1] + box[3]) // 2
         rotated = layer.rotate(
@@ -536,8 +586,26 @@ def render_phone_frame(
     draw = ImageDraw.Draw(base)
     draw.rounded_rectangle((x1, y1, x2, y2), radius=radius, fill=(12, 22, 41, 255))
     draw.rounded_rectangle((x1 + 12, y1 + 12, x2 - 12, y2 - 12), radius=radius - 15, fill=(255, 255, 255, 255))
-    shot = cover(load_rgba(image_path), (w - 34, h - 34), y_bias=crop_y, zoom=1.0)
+    content_size = (w - 34, h - 34)
+    if fit_mode == "contain":
+        shot = Image.new("RGBA", content_size, (255, 255, 255, 255))
+        contained = contain(source, content_size)
+        paste(shot, contained, ((content_size[0] - contained.width) // 2, (content_size[1] - contained.height) // 2))
+    else:
+        shot = cover(source, content_size, y_bias=crop_y, zoom=1.0)
     paste(base, rounded(shot, radius - 18), (x1 + 17, y1 + 17))
+
+
+def render_phone_frame(
+    ctx: RenderContext,
+    base: Image.Image,
+    image_path: Path,
+    box: tuple[int, int, int, int],
+    crop_y: float,
+    radius: int = 52,
+    rotation: float = 0.0,
+) -> None:
+    render_phone_image(ctx, base, load_rgba(image_path), box, crop_y, radius, rotation)
 
 
 def scene_title(ctx: RenderContext, scene: dict[str, Any]) -> Image.Image:
@@ -716,6 +784,418 @@ def scene_screenshot(ctx: RenderContext, scene: dict[str, Any]) -> Image.Image:
     if footer:
         draw_pill(bg, (ctx.width // 2, int(scene.get("footerY", 1710))), footer, ctx.font("semibold", 40), (255, 255, 255, 245), accent[:3] + (110,), accent)
     return bg
+
+
+def is_dynamic_scene(scene: dict[str, Any]) -> bool:
+    return scene.get("type") in {"live-demo", "playwright-demo"}
+
+
+def lerp(a: float, b: float, t: float) -> float:
+    return a + (b - a) * t
+
+
+def clamp(value: float, lower: float = 0.0, upper: float = 1.0) -> float:
+    return max(lower, min(upper, value))
+
+
+def interval_progress(value: float, start: float, end: float) -> float:
+    if end <= start:
+        return 1.0 if value >= end else 0.0
+    return clamp((value - start) / (end - start))
+
+
+def fade_window(value: float, start: float, end: float, fade: float = 0.08) -> float:
+    if value < start or value > end:
+        return 0.0
+    return min(interval_progress(value, start, start + fade), 1.0 - interval_progress(value, end - fade, end))
+
+
+def resolve_demo_point(box: tuple[int, int, int, int], point: list[float] | tuple[float, float] | None) -> tuple[int, int]:
+    x1, y1, x2, y2 = box
+    if not point:
+        return ((x1 + x2) // 2, (y1 + y2) // 2)
+    px, py = float(point[0]), float(point[1])
+    if 0.0 <= px <= 1.0 and 0.0 <= py <= 1.0:
+        return (int(lerp(x1, x2, px)), int(lerp(y1, y2, py)))
+    return (int(px), int(py))
+
+
+def demo_action_weight(action: dict[str, Any]) -> float:
+    if action.get("weight") is not None:
+        return max(0.1, float(action["weight"]))
+    kind = action.get("kind", "tap")
+    return {
+        "tap": 0.95,
+        "form": 1.25,
+        "scroll": 1.1,
+        "wait": 0.85,
+        "pause": 0.85,
+    }.get(kind, 1.0)
+
+
+def demo_action_spans(actions: list[dict[str, Any]]) -> list[tuple[float, float]]:
+    if not actions:
+        return [(0.0, 1.0)]
+    weights = [demo_action_weight(action) for action in actions]
+    total = max(0.1, sum(weights))
+    spans: list[tuple[float, float]] = []
+    cursor = 0.0
+    for weight in weights:
+        next_cursor = cursor + weight / total
+        spans.append((cursor, min(1.0, next_cursor)))
+        cursor = next_cursor
+    if spans:
+        spans[-1] = (spans[-1][0], 1.0)
+    return spans
+
+
+def render_live_demo_base(ctx: RenderContext, scene: dict[str, Any]) -> Image.Image:
+    accent = ctx.colors.get(scene.get("accent", "accent"), ctx.accent)
+    bg = soft_background(ctx, accent, warm=scene.get("warm", False))
+    draw = ImageDraw.Draw(bg)
+
+    logo = brand_logo(ctx, int(scene.get("logoSize", 84)))
+    if logo:
+        paste(bg, logo, (72, int(scene.get("logoY", 78))))
+    brand = scene.get("brandLabel", ctx.brand.get("name"))
+    if brand:
+        draw_text(draw, (180, int(scene.get("brandY", 132))), brand, ctx.font("bold", int(scene.get("brandSize", 34))), ctx.ink, anchor="lm")
+
+    headline = scene.get("headline", "")
+    if headline:
+        lines = headline if isinstance(headline, list) else wrap_text(draw, headline, ctx.font("bold", int(scene.get("headlineSize", 62))), ctx.width - 150)
+        draw_multiline(draw, (ctx.width // 2, int(scene.get("headlineY", 205))), lines, ctx.font("bold", int(scene.get("headlineSize", 62))), ctx.ink, gap=10)
+    sub = scene.get("subheadline")
+    if sub:
+        lines = sub if isinstance(sub, list) else wrap_text(draw, sub, ctx.font("regular", int(scene.get("subheadlineSize", 36))), ctx.width - 170)
+        draw_multiline(draw, (ctx.width // 2, int(scene.get("subheadlineY", 310))), lines, ctx.font("regular", int(scene.get("subheadlineSize", 36))), ctx.muted, gap=8)
+    return bg
+
+
+def prepare_live_demo_cache(ctx: RenderContext, scene: dict[str, Any]) -> dict[str, Any]:
+    shots = []
+    for shot in scene.get("screenshots", []):
+        shots.append(load_rgba(resolve_path(shot["path"])))
+    return {
+        "base": render_live_demo_base(ctx, scene),
+        "shots": shots,
+        "actionSpans": demo_action_spans(scene.get("actions", [])),
+    }
+
+
+def load_video_frames(path: Path, target_frames: int | None = None) -> list[Image.Image]:
+    cap = cv2.VideoCapture(str(path))
+    if not cap.isOpened():
+        raise RuntimeError(f"Could not open video recording: {path}")
+
+    frames: list[Image.Image] = []
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    if target_frames and total_frames > target_frames:
+        positions = np.linspace(0, max(0, total_frames - 1), target_frames)
+        for position in positions:
+            cap.set(cv2.CAP_PROP_POS_FRAMES, int(position))
+            ok, frame = cap.read()
+            if not ok:
+                continue
+            rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            frames.append(Image.fromarray(rgb).convert("RGBA"))
+    else:
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            frames.append(Image.fromarray(rgb).convert("RGBA"))
+    cap.release()
+    if not frames:
+        raise RuntimeError(f"Video recording has no readable frames: {path}")
+    return frames
+
+
+def video_duration_seconds(path: Path) -> float:
+    cap = cv2.VideoCapture(str(path))
+    if not cap.isOpened():
+        raise RuntimeError(f"Could not open video recording: {path}")
+    fps = float(cap.get(cv2.CAP_PROP_FPS) or DEFAULT_FPS)
+    frame_count = float(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    cap.release()
+    if fps <= 0 or frame_count <= 0:
+        raise RuntimeError(f"Could not read video duration: {path}")
+    return frame_count / fps
+
+
+def prepare_playwright_demo_cache(ctx: RenderContext, scene: dict[str, Any]) -> dict[str, Any]:
+    duration = max(0.1, float(scene.get("duration", 4.5)))
+    target_frames = max(1, int(duration * ctx.fps) + 1)
+    return {
+        "base": render_live_demo_base(ctx, scene),
+        "frames": load_video_frames(resolve_path(scene["path"]), target_frames=target_frames),
+    }
+
+
+def prepare_scene_cache(ctx: RenderContext, scene: dict[str, Any]) -> dict[str, Any] | None:
+    if scene.get("type") == "live-demo":
+        return prepare_live_demo_cache(ctx, scene)
+    if scene.get("type") == "playwright-demo":
+        return prepare_playwright_demo_cache(ctx, scene)
+    return None
+
+
+def draw_touch_indicator(
+    base: Image.Image,
+    center: tuple[int, int],
+    accent: tuple[int, int, int, int],
+    progress: float,
+    active: bool,
+    opacity: float = 1.0,
+    pressed: bool = False,
+) -> None:
+    opacity = clamp(opacity)
+    if opacity <= 0.0:
+        return
+    x, y = center
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    if active:
+        pulse = ease(progress)
+        radius = int(36 + 54 * pulse)
+        alpha = int(120 * (1.0 - pulse) * opacity)
+        draw.ellipse((x - radius, y - radius, x + radius, y + radius), outline=accent[:3] + (alpha,), width=8)
+
+    outer = 28 if pressed else 32
+    inner = 11 if pressed else 12
+    draw.ellipse(
+        (x - outer, y - outer, x + outer, y + outer),
+        fill=(255, 255, 255, int(235 * opacity)),
+        outline=accent[:3] + (int(205 * opacity),),
+        width=5,
+    )
+    draw.ellipse((x - inner, y - inner, x + inner, y + inner), fill=accent[:3] + (int(215 * opacity),))
+    base.alpha_composite(layer.filter(ImageFilter.GaussianBlur(0.2)))
+
+
+def draw_action_bar(
+    ctx: RenderContext,
+    base: Image.Image,
+    scene: dict[str, Any],
+    action: dict[str, Any],
+    action_index: int,
+    action_count: int,
+    local_t: float,
+) -> None:
+    accent = ctx.colors.get(action.get("color", scene.get("accent", "accent")), ctx.accent)
+    draw = ImageDraw.Draw(base)
+    style = str(scene.get("actionBarStyle", "subtitle"))
+    if style == "hidden":
+        return
+    box = tuple(scene.get("actionBox", [102, 1642, 978, 1808]))
+    x1, y1, x2, y2 = box
+
+    if style == "subtitle":
+        sx1 = int(scene.get("subtitleBoxX1", x1 + 20))
+        sy1 = int(scene.get("subtitleBoxY1", y1 + 24))
+        sx2 = int(scene.get("subtitleBoxX2", x2 - 20))
+        sy2 = int(scene.get("subtitleBoxY2", min(y2, y1 + 130)))
+        add_shadow(base, (sx1, sy1, sx2, sy2), 22, 11, 26)
+        draw.rounded_rectangle((sx1, sy1, sx2, sy2), radius=28, fill=(255, 255, 255, 240), outline=accent[:3] + (72,), width=3)
+
+        label = str(action.get("label", "Actiune in aplicatie"))
+        step_label = str(action.get("stepLabel") or f"{action_index + 1}/{action_count}")
+        tag_w = 88
+        draw.rounded_rectangle((sx1 + 26, sy1 + 26, sx1 + 26 + tag_w, sy1 + 74), radius=18, fill=accent[:3] + (32,), outline=accent[:3] + (110,), width=2)
+        tag_font = fit_font(ctx, step_label, "bold", tag_w - 16, 24, 18)
+        draw_text(draw, (sx1 + 26 + tag_w // 2, sy1 + 50), step_label, tag_font, accent)
+
+        label_font = fit_font(ctx, label, "semibold", sx2 - sx1 - tag_w - 92, int(scene.get("actionLabelSize", 34)), 24)
+        draw_text(draw, (sx1 + tag_w + 48, sy1 + 52), label, label_font, ctx.ink, anchor="lm")
+        return
+
+    add_shadow(base, (x1, y1, x2, y2), 34, 18, 42)
+    draw.rounded_rectangle((x1, y1, x2, y2), radius=34, fill=(255, 255, 255, 248), outline=accent[:3] + (100,), width=4)
+
+    label = str(action.get("label", "Actiune in aplicatie"))
+    label_font = fit_font(ctx, label, "bold", x2 - x1 - 170, int(scene.get("actionLabelSize", 39)), 26)
+    draw_text(draw, (x1 + 42, y1 + 56), label, label_font, ctx.ink, anchor="lm")
+
+    step_label = str(action.get("stepLabel") or f"Pas {action_index + 1}/{action_count}")
+    tag_font = fit_font(ctx, step_label, "bold", 118, 24, 18)
+    draw.rounded_rectangle((x2 - 140, y1 + 28, x2 - 38, y1 + 76), radius=18, fill=accent[:3] + (32,), outline=accent[:3] + (120,), width=2)
+    draw_text(draw, (x2 - 89, y1 + 52), step_label, tag_font, accent)
+
+    bar_x1, bar_y1, bar_x2, bar_y2 = x1 + 42, y2 - 47, x2 - 42, y2 - 29
+    draw.rounded_rectangle((bar_x1, bar_y1, bar_x2, bar_y2), radius=9, fill=(226, 232, 240, 255))
+    fill_w = int((bar_x2 - bar_x1) * max(0.0, min(1.0, local_t)))
+    draw.rounded_rectangle((bar_x1, bar_y1, bar_x1 + fill_w, bar_y2), radius=9, fill=accent)
+
+    dot_y = y2 - 76
+    for index in range(action_count):
+        cx = x1 + 44 + index * 34
+        fill = accent if index <= action_index else (203, 213, 225, 255)
+        draw.ellipse((cx - 7, dot_y - 7, cx + 7, dot_y + 7), fill=fill)
+
+
+def scene_live_demo_frame(
+    ctx: RenderContext,
+    scene: dict[str, Any],
+    local_t: float,
+    cache: dict[str, Any] | None = None,
+) -> Image.Image:
+    local_t = max(0.0, min(1.0, local_t))
+    cache = cache or prepare_live_demo_cache(ctx, scene)
+    bg = cache["base"].copy()
+    draw = ImageDraw.Draw(bg)
+    accent = ctx.colors.get(scene.get("accent", "accent"), ctx.accent)
+
+    phone_box = tuple(scene.get("box", [140, 365, 940, 1612]))
+    content_box = (phone_box[0] + 17, phone_box[1] + 17, phone_box[2] - 17, phone_box[3] - 17)
+    shots = cache.get("shots", [])
+    shot_specs = scene.get("screenshots", [])
+    actions = scene.get("actions", []) or [{"label": scene.get("footer", "Demo in aplicatie"), "kind": "tap", "point": [0.72, 0.58]}]
+    action_count = max(1, len(actions))
+    action_spans = cache.get("actionSpans")
+    if not action_spans or len(action_spans) != action_count:
+        action_spans = demo_action_spans(actions)
+    action_index = action_count - 1
+    for index, (start, end) in enumerate(action_spans):
+        if start <= local_t < end or index == action_count - 1:
+            action_index = index
+            break
+    action = actions[action_index]
+    action_start, action_end = action_spans[action_index]
+    action_progress = interval_progress(local_t, action_start, action_end)
+    kind = action.get("kind", "tap")
+
+    screen_index = int(action.get("screen", min(action_index, max(0, len(shots) - 1))))
+    default_switch = 0.72 if kind == "tap" else 1.0
+    switch_at = float(action.get("switchAt", default_switch))
+    if action_progress >= switch_at:
+        screen_index = int(action.get("resultScreen", min(screen_index + 1, max(0, len(shots) - 1))))
+    screen_index = max(0, min(screen_index, max(0, len(shots) - 1)))
+
+    if shots:
+        shot = shot_specs[screen_index] if screen_index < len(shot_specs) else {}
+        crop_y = float(shot.get("cropY", 0.26))
+        if kind == "scroll":
+            scroll_start = float(action.get("pressStart", 0.18))
+            scroll_end = float(action.get("pressEnd", 0.78))
+            scroll_t = ease(interval_progress(action_progress, scroll_start, scroll_end))
+            crop_y += float(action.get("scroll", 0.08)) * scroll_t
+            crop_y = clamp(crop_y, 0.05, 0.92)
+        render_phone_image(
+            ctx,
+            bg,
+            shots[screen_index],
+            phone_box,
+            crop_y,
+            int(scene.get("radius", shot.get("radius", 58))),
+            float(scene.get("rotation", 0.0)),
+        )
+    else:
+        draw_generated_phone(ctx, bg, phone_box, scene.get("variant", "routine"))
+
+    target = resolve_demo_point(content_box, action.get("point"))
+    pos = target
+    if kind == "scroll":
+        press_start = float(action.get("pressStart", 0.18))
+        press_end = float(action.get("pressEnd", 0.78))
+        scroll_amount = float(action.get("scroll", 0.08))
+        if scroll_amount >= 0:
+            start = (target[0], target[1] + 92)
+            end = (target[0], target[1] - 92)
+        else:
+            start = (target[0], target[1] - 92)
+            end = (target[0], target[1] + 92)
+        drag_t = ease(interval_progress(action_progress, press_start, press_end))
+        pos = (int(lerp(start[0], end[0], drag_t)), int(lerp(start[1], end[1], drag_t)))
+        opacity = fade_window(action_progress, press_start, press_end, 0.1)
+        if opacity > 0:
+            draw.line((start[0], start[1], end[0], end[1]), fill=accent[:3] + (int(125 * opacity),), width=8)
+            draw_touch_indicator(bg, pos, accent, drag_t, False, opacity=opacity, pressed=True)
+    elif action.get("showMovePointer", False):
+        previous_point = actions[action_index - 1].get("point") if action_index > 0 else scene.get("startPoint", [0.86, 0.86])
+        start = resolve_demo_point(content_box, action.get("from") or previous_point)
+        move_progress = ease(interval_progress(action_progress, 0.08, 0.48))
+        pos = (int(lerp(start[0], target[0], move_progress)), int(lerp(start[1], target[1], move_progress)))
+
+    show_pointer = bool(action.get("showPointer", kind not in {"wait", "pause", "form"}))
+    if show_pointer and kind != "scroll":
+        press_start = float(action.get("pressStart", 0.46))
+        press_end = float(action.get("pressEnd", 0.78))
+        opacity = fade_window(action_progress, press_start, press_end, 0.08)
+        pulse_progress = interval_progress(action_progress, press_start, press_end)
+        pressed = press_start + 0.06 <= action_progress <= min(press_end, press_start + 0.2)
+        draw_touch_indicator(bg, pos, accent, pulse_progress, opacity > 0, opacity=opacity, pressed=pressed)
+    draw_action_bar(ctx, bg, scene, action, action_index, action_count, local_t)
+
+    footer = scene.get("footer")
+    if footer:
+        draw_pill(bg, (ctx.width // 2, int(scene.get("footerY", 1848))), footer, ctx.font("semibold", int(scene.get("footerSize", 34))), (255, 255, 255, 245), accent[:3] + (110,), accent, pad_x=28, pad_y=12)
+    return bg
+
+
+def scene_playwright_demo_frame(
+    ctx: RenderContext,
+    scene: dict[str, Any],
+    local_t: float,
+    cache: dict[str, Any] | None = None,
+) -> Image.Image:
+    local_t = clamp(local_t)
+    cache = cache or prepare_playwright_demo_cache(ctx, scene)
+    bg = cache["base"].copy()
+    accent = ctx.colors.get(scene.get("accent", "accent"), ctx.accent)
+
+    frames = cache.get("frames", [])
+    if frames:
+        frame_index = min(len(frames) - 1, int(local_t * len(frames)))
+        frame = frames[frame_index]
+        render_phone_image(
+            ctx,
+            bg,
+            frame,
+            tuple(scene.get("box", [244, 365, 836, 1612])),
+            float(scene.get("cropY", 0.5)),
+            int(scene.get("radius", 58)),
+            float(scene.get("rotation", 0.0)),
+            str(scene.get("fitMode", "contain")),
+        )
+    else:
+        draw_generated_phone(ctx, bg, tuple(scene.get("box", [244, 365, 836, 1612])), scene.get("variant", "routine"))
+
+    footer = scene.get("footer")
+    if footer:
+        draw_pill(bg, (ctx.width // 2, int(scene.get("footerY", 1848))), footer, ctx.font("semibold", int(scene.get("footerSize", 34))), (255, 255, 255, 245), accent[:3] + (110,), accent, pad_x=28, pad_y=12)
+    return bg
+
+
+def scene_live_demo(ctx: RenderContext, scene: dict[str, Any]) -> Image.Image:
+    return scene_live_demo_frame(ctx, scene, float(scene.get("previewAt", 0.56)))
+
+
+def scene_playwright_demo(ctx: RenderContext, scene: dict[str, Any]) -> Image.Image:
+    return scene_playwright_demo_frame(ctx, scene, float(scene.get("previewAt", 0.56)))
+
+
+def render_scene_preview(ctx: RenderContext, scene: dict[str, Any], cache: dict[str, Any] | None = None) -> Image.Image:
+    if scene.get("type") == "live-demo":
+        return scene_live_demo_frame(ctx, scene, float(scene.get("previewAt", 0.56)), cache)
+    if scene.get("type") == "playwright-demo":
+        return scene_playwright_demo_frame(ctx, scene, float(scene.get("previewAt", 0.56)), cache)
+    return render_scene(ctx, scene)
+
+
+def render_scene_frame(
+    ctx: RenderContext,
+    scene: dict[str, Any],
+    preview: Image.Image,
+    local_t: float,
+    cache: dict[str, Any] | None = None,
+) -> Image.Image:
+    local_t = max(0.0, min(1.0, local_t))
+    if scene.get("type") == "live-demo":
+        return scene_live_demo_frame(ctx, scene, local_t, cache)
+    if scene.get("type") == "playwright-demo":
+        return scene_playwright_demo_frame(ctx, scene, local_t, cache)
+    return zoomed(ctx, preview, local_t, float(scene.get("motion", 0.018)))
 
 
 def feature_card(ctx: RenderContext, base: Image.Image, x: int, y: int, title: str, body: str, icon: str, color: tuple[int, int, int, int]) -> None:
@@ -919,6 +1399,8 @@ def scene_cta(ctx: RenderContext, scene: dict[str, Any]) -> Image.Image:
 SCENE_RENDERERS = {
     "title": scene_title,
     "screenshot": scene_screenshot,
+    "live-demo": scene_live_demo,
+    "playwright-demo": scene_playwright_demo,
     "cards": scene_cards,
     "timeline": scene_timeline,
     "compare": scene_compare,
@@ -1026,16 +1508,26 @@ def zoomed(ctx: RenderContext, scene: Image.Image, local_t: float, strength: flo
     return resized.crop((x, y, x + ctx.width, y + ctx.height))
 
 
-def frame_at(ctx: RenderContext, t: float, specs: list[dict[str, Any]], images: list[Image.Image], starts: list[float], ends: list[float]) -> Image.Image:
+def frame_at(
+    ctx: RenderContext,
+    t: float,
+    specs: list[dict[str, Any]],
+    images: list[Image.Image],
+    starts: list[float],
+    ends: list[float],
+    caches: list[dict[str, Any] | None],
+) -> Image.Image:
     index = 0
     for i, (start, end) in enumerate(zip(starts, ends)):
         if start <= t < end or i == len(images) - 1:
             index = i
             break
-    current = zoomed(ctx, images[index], (t - starts[index]) / max(0.001, ends[index] - starts[index]), float(specs[index].get("motion", 0.018)))
+    local_t = (t - starts[index]) / max(0.001, ends[index] - starts[index])
+    current = render_scene_frame(ctx, specs[index], images[index], local_t, caches[index])
     if index < len(images) - 1 and ends[index] - t < ctx.transition:
         amount = ease((ctx.transition - (ends[index] - t)) / ctx.transition)
-        incoming = zoomed(ctx, images[index + 1], (t - starts[index + 1]) / max(0.001, ends[index + 1] - starts[index + 1]), float(specs[index + 1].get("motion", 0.018)))
+        incoming_t = (t - starts[index + 1]) / max(0.001, ends[index + 1] - starts[index + 1])
+        incoming = render_scene_frame(ctx, specs[index + 1], images[index + 1], incoming_t, caches[index + 1])
         current = Image.blend(current, incoming, amount)
     return current.convert("RGB")
 
@@ -1065,6 +1557,8 @@ def write_text_assets(config: dict[str, Any], out_dir: Path) -> None:
         metadata["audio"] = config["_selectedAudio"]
     if config.get("_freshScreenshots"):
         metadata["freshScreenshots"] = config["_freshScreenshots"]
+    if config.get("_freshRecordings"):
+        metadata["freshRecordings"] = config["_freshRecordings"]
     (out_dir / "run-metadata.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
@@ -1073,7 +1567,8 @@ def encode_video(ctx: RenderContext, config: dict[str, Any], out_dir: Path, keep
     scenes = config["scenes"]
     rendered_dir = out_dir / "generated-scenes"
     rendered_dir.mkdir(parents=True, exist_ok=True)
-    rendered = [render_scene(ctx, scene) for scene in scenes]
+    scene_caches = [prepare_scene_cache(ctx, scene) for scene in scenes]
+    rendered = [render_scene_preview(ctx, scene, cache) for scene, cache in zip(scenes, scene_caches)]
     for i, (scene, image) in enumerate(zip(scenes, rendered), start=1):
         name = scene.get("name") or scene.get("type", "scene")
         image.convert("RGB").save(rendered_dir / f"{i:02d}-{name}.jpg", quality=94)
@@ -1095,7 +1590,7 @@ def encode_video(ctx: RenderContext, config: dict[str, Any], out_dir: Path, keep
     if not writer.isOpened():
         raise RuntimeError("Could not open OpenCV video writer.")
     for frame_no in range(int(cursor * ctx.fps)):
-        frame = frame_at(ctx, frame_no / ctx.fps, scenes, rendered, starts, ends)
+        frame = frame_at(ctx, frame_no / ctx.fps, scenes, rendered, starts, ends, scene_caches)
         writer.write(cv2.cvtColor(np.array(frame), cv2.COLOR_RGB2BGR))
     writer.release()
 
@@ -1220,6 +1715,22 @@ def fresh_keys_for_config(config: dict[str, Any]) -> list[str]:
     return sorted(keys)
 
 
+def fresh_recording_keys_for_config(config: dict[str, Any]) -> list[str]:
+    keys: set[str] = set()
+    settings = config.get("freshRecordings")
+    if isinstance(settings, dict):
+        configured = settings.get("keys") or settings.get("targetKeys")
+        if isinstance(configured, str):
+            keys.update(key.strip() for key in configured.split(",") if key.strip())
+        elif isinstance(configured, list):
+            keys.update(str(key).strip() for key in configured if str(key).strip())
+    for scene in config.get("scenes", []):
+        key = scene.get("freshRecordingKey")
+        if key:
+            keys.add(str(key))
+    return sorted(keys)
+
+
 def capture_fresh_screenshots(config: dict[str, Any], out_dir: Path, seed: int) -> tuple[dict[str, Path], dict[str, Any]]:
     settings = config.get("freshScreenshots")
     if settings is True:
@@ -1270,6 +1781,55 @@ def capture_fresh_screenshots(config: dict[str, Any], out_dir: Path, seed: int) 
     return {key: path for key, path in mapping.items() if path.exists()}, capture_info
 
 
+def capture_fresh_recordings(config: dict[str, Any], out_dir: Path, seed: int) -> tuple[dict[str, Path], dict[str, Any]]:
+    settings = config.get("freshRecordings")
+    if settings is True:
+        settings = {}
+    if not isinstance(settings, dict) or not settings.get("enabled", False):
+        return {}, {}
+
+    target_keys = fresh_recording_keys_for_config(config)
+    if not target_keys:
+        return {}, {"targetKeys": []}
+
+    script = ROOT / "scripts" / "generate-social-screenshots.js"
+    if not script.exists():
+        raise FileNotFoundError(f"Recording script not found: {script}")
+
+    lang = str(settings.get("lang", config_lang(config)))
+    recording_root = out_dir / str(settings.get("dir", "fresh-recordings"))
+    recording_root.mkdir(parents=True, exist_ok=True)
+
+    env = os.environ.copy()
+    env["MARKETING_RECORDING_OUTPUT_ROOT"] = str(recording_root)
+    env["MARKETING_RECORDING_KEYS"] = ",".join(target_keys)
+    env["MARKETING_SCREENSHOT_LANGS"] = lang
+    env["MARKETING_SCREENSHOT_SEED"] = str(seed)
+    env["MARKETING_SCREENSHOT_CHILD_PROFILE"] = str(settings.get("childProfile", "auto"))
+    if settings.get("baseUrl"):
+        env["MARKETING_BASE_URL"] = str(settings["baseUrl"])
+
+    print(f"Recording Playwright demos in {relative_to_root(recording_root)}", flush=True)
+    subprocess.run(["node", str(script)], cwd=ROOT, env=env, check=True)
+
+    mapping: dict[str, Path] = {}
+    capture_info: dict[str, Any] = {
+        "targetKeys": target_keys,
+        "childProfile": str(settings.get("childProfile", "auto")),
+    }
+    manifest_path = recording_root / "manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        capture_info["manifest"] = relative_to_root(manifest_path)
+        if manifest.get("childProfile"):
+            capture_info["childProfile"] = manifest["childProfile"]
+        for key, item in manifest.get("recordings", {}).items():
+            if isinstance(item, dict) and item.get(lang):
+                mapping[key] = resolve_path(item[lang])
+
+    return {key: path for key, path in mapping.items() if path.exists()}, capture_info
+
+
 def apply_fresh_screenshots(config: dict[str, Any], fresh_paths: dict[str, Path]) -> list[dict[str, str]]:
     replacements: list[dict[str, str]] = []
     for scene in config.get("scenes", []):
@@ -1289,6 +1849,57 @@ def apply_fresh_screenshots(config: dict[str, Any], fresh_paths: dict[str, Path]
                 }
             )
     return replacements
+
+
+def apply_fresh_recordings(config: dict[str, Any], recording_paths: dict[str, Path]) -> list[dict[str, str]]:
+    replacements: list[dict[str, str]] = []
+    for scene in config.get("scenes", []):
+        key = scene.get("freshRecordingKey")
+        if not key:
+            continue
+        if key not in recording_paths:
+            available = ", ".join(sorted(recording_paths)) or "none"
+            raise ValueError(f"Fresh recording key {key!r} was not captured. Available keys: {available}")
+        scene["path"] = str(recording_paths[key])
+        replacements.append(
+            {
+                "scene": str(scene.get("name", "")),
+                "key": str(key),
+                "path": relative_to_root(recording_paths[key]),
+            }
+        )
+    return replacements
+
+
+def sync_playwright_demo_durations(config: dict[str, Any]) -> list[dict[str, str | float]]:
+    synced: list[dict[str, str | float]] = []
+    for scene in config.get("scenes", []):
+        if scene.get("type") != "playwright-demo" or not scene.get("syncDurationToRecording"):
+            continue
+        path = scene.get("path")
+        if not path:
+            continue
+        duration = video_duration_seconds(resolve_path(str(path)))
+        playback_rate = max(0.1, float(scene.get("playbackRate", 1.0)))
+        padding = max(0.0, float(scene.get("recordingDurationPadding", 0.35)))
+        scene_duration = (duration / playback_rate) + padding
+        min_duration = float(scene.get("minDuration", 0.0) or 0.0)
+        max_duration = float(scene.get("maxDuration", 0.0) or 0.0)
+        if min_duration > 0:
+            scene_duration = max(scene_duration, min_duration)
+        if max_duration > 0:
+            scene_duration = min(scene_duration, max_duration)
+        scene["duration"] = round(scene_duration, 2)
+        synced.append(
+            {
+                "scene": str(scene.get("name", "")),
+                "path": relative_to_root(resolve_path(str(path))),
+                "recordingSeconds": round(duration, 2),
+                "sceneSeconds": scene["duration"],
+                "playbackRate": playback_rate,
+            }
+        )
+    return synced
 
 
 def main() -> None:
@@ -1340,6 +1951,21 @@ def main() -> None:
             "used": replacements,
         }
 
+    recording_paths, recording_info = capture_fresh_recordings(config, out_dir, seed)
+    if recording_paths:
+        replacements = apply_fresh_recordings(config, recording_paths)
+        synced_durations = sync_playwright_demo_durations(config)
+        config["_freshRecordings"] = {
+            "capture": recording_info,
+            "captured": {key: relative_to_root(path) for key, path in sorted(recording_paths.items())},
+            "used": replacements,
+            "syncedDurations": synced_durations,
+        }
+    else:
+        synced_durations = sync_playwright_demo_durations(config)
+        if synced_durations:
+            config["_syncedRecordingDurations"] = synced_durations
+
     select_audio(config, rng)
 
     ctx = RenderContext(
@@ -1358,8 +1984,9 @@ def main() -> None:
     if args.scenes_only:
         rendered_dir = out_dir / "generated-scenes"
         rendered_dir.mkdir(parents=True, exist_ok=True)
-        for i, scene in enumerate(config["scenes"], start=1):
-            image = render_scene(ctx, scene)
+        scene_caches = [prepare_scene_cache(ctx, scene) for scene in config["scenes"]]
+        for i, (scene, cache) in enumerate(zip(config["scenes"], scene_caches), start=1):
+            image = render_scene_preview(ctx, scene, cache)
             name = scene.get("name") or scene.get("type", "scene")
             image.convert("RGB").save(rendered_dir / f"{i:02d}-{name}.jpg", quality=94)
         print(rendered_dir)

@@ -8,7 +8,7 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIO_DIR = ROOT / "marketing" / "tiktok" / "audio"
+AUDIO_DIR = ROOT / "marketing-assets" / "audio"
 MANIFEST_PATH = AUDIO_DIR / "manifest.json"
 
 
@@ -39,7 +39,7 @@ def main() -> None:
         download(track["url"], output)
         downloaded += 1
 
-    print(f"TikTok audio ready: {downloaded} downloaded, {skipped} already present.")
+    print(f"Marketing audio ready: {downloaded} downloaded, {skipped} already present.")
 
 
 if __name__ == "__main__":

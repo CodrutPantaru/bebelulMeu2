@@ -1,4 +1,0 @@
-0-2s: Deschide pagina Somn.
-2-5s: Arată cardul cu totalul de azi.
-5-8s: Pan către progres/istoric.
-8-12s: Text final: "Când ești obosit, contextul contează."

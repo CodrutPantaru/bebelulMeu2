@@ -1,4 +1,0 @@
-0-2s: Show the dashboard with the child profile.
-2-5s: Zoom into quick cards: feeding, diaper, sleep.
-5-8s: Short scroll toward the tools section.
-8-12s: End with the app name and "One place for the daily routine."

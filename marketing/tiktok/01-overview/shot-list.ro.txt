@@ -1,4 +1,0 @@
-0-2s: Arată dashboardul cu profilul copilului.
-2-5s: Zoom pe cardurile rapide: hrană, scutec, somn.
-5-8s: Scroll scurt către Instrumente.
-8-12s: Încheie cu logo/numele aplicației și textul "Un loc pentru rutina zilnică."

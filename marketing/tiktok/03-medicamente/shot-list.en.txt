@@ -1,4 +1,0 @@
-0-2s: Show the medication card.
-2-5s: Zoom on "doses left" and "expires".
-5-8s: Show the treatment usage section.
-8-12s: Final text: "Not medical advice. Just organized context."

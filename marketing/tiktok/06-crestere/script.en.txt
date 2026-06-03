@@ -1,7 +1,0 @@
-Voice-over:
-"What was the measurement last month? What about the last checkup?
-Weight, height and head circumference stay in one simple history.
-Useful at appointments and reassuring in between."
-
-On-screen text:
-"Growth: simple history by category."

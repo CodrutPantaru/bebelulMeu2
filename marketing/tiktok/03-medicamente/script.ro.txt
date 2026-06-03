@@ -1,7 +1,0 @@
-Voice-over:
-"Când ai deschis medicamentul? Cât mai este? Când expiră?
-Sunt detalii mici, dar contează.
-Bebelul Meu le pune într-un singur loc, ca tu să verifici rapid când ai nevoie."
-
-Text pe ecran:
-"Medicamente: stoc, valabilitate, dozaj."

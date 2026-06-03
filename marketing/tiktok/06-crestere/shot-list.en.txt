@@ -1,4 +1,0 @@
-0-2s: Show the Measurements page.
-2-5s: Visually switch between Height, Weight, Head circumference.
-5-8s: Zoom on recent history.
-8-12s: Final text: "See the trend, not just the number."

@@ -1,1 +1,0 @@
-When fever shows up, you should not have to rebuild the timeline from memory. Log temperature, time and notes, then see the trend clearly by day.

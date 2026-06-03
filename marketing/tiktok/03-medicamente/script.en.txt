@@ -1,7 +1,0 @@
-Voice-over:
-"When did you open it? How much is left? When does it expire?
-Small details, but they matter.
-Bebelul Meu keeps them in one place so you can check quickly when needed."
-
-On-screen text:
-"Medication: stock, validity, dose."

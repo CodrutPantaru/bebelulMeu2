@@ -1,7 +1,0 @@
-Voice-over:
-"37,4 dimineața. 38,2 seara. A scăzut după aceea?
-Când notezi temperatura cu ora și observațiile, vezi evoluția mai clar.
-Exact când ai nevoie de calm și context."
-
-Text pe ecran:
-"Temperatură: valori, ore, notițe."

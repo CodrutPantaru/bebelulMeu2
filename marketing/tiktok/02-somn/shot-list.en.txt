@@ -1,4 +1,0 @@
-0-2s: Open the Sleep page.
-2-5s: Show today's total sleep card.
-5-8s: Pan toward progress/history.
-8-12s: Final text: "When you are tired, context matters."

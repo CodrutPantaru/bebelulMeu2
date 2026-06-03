@@ -1,0 +1,87 @@
+{
+  "source": "Mixkit",
+  "license": "Mixkit Stock Music Free License",
+  "licenseUrl": "https://mixkit.co/license/#musicFree",
+  "tracks": [
+    {
+      "id": "mixkit-a-baby-story-530",
+      "title": "A Baby Story",
+      "artist": "Diego Nava",
+      "file": "mixkit-a-baby-story-530.mp3",
+      "url": "https://assets.mixkit.co/music/530/530.mp3",
+      "pageUrl": "https://mixkit.co/free-stock-music/tag/family/",
+      "durationSeconds": 94,
+      "moods": ["family", "friendly", "positive", "warm", "demo", "feature", "light", "clean", "modern", "feeding", "formula", "diapers", "medicine", "treatments", "facebook", "instagram", "tiktok"]
+    },
+    {
+      "id": "mixkit-serene-view-443",
+      "title": "Serene View",
+      "artist": "Arulo",
+      "file": "mixkit-serene-view-443.mp3",
+      "url": "https://assets.mixkit.co/music/443/443.mp3",
+      "pageUrl": "https://mixkit.co/free-stock-music/mood/calm/",
+      "durationSeconds": 114,
+      "moods": ["calm", "soft", "sleep", "growth", "temperature", "clean", "warm", "facebook", "instagram", "tiktok"]
+    },
+    {
+      "id": "mixkit-dreaming-big-31",
+      "title": "Dreaming Big",
+      "artist": "Ahjay Stelino",
+      "file": "mixkit-dreaming-big-31.mp3",
+      "url": "https://assets.mixkit.co/music/31/31.mp3",
+      "pageUrl": "https://mixkit.co/free-stock-music/tag/family/",
+      "durationSeconds": 110,
+      "moods": ["family", "positive", "uplifting", "warm", "demo", "growth", "facebook", "instagram", "tiktok"]
+    },
+    {
+      "id": "mixkit-driving-ambition-32",
+      "title": "Driving Ambition",
+      "artist": "Ahjay Stelino",
+      "file": "mixkit-driving-ambition-32.mp3",
+      "url": "https://assets.mixkit.co/music/32/32.mp3",
+      "pageUrl": "https://mixkit.co/free-stock-music/mood/uplifting/",
+      "durationSeconds": 102,
+      "moods": ["positive", "uplifting", "modern", "feature", "campaign", "facebook", "instagram", "tiktok"]
+    },
+    {
+      "id": "mixkit-what-about-action-474",
+      "title": "What About Action?",
+      "artist": "Diego Nava",
+      "file": "mixkit-what-about-action-474.mp3",
+      "url": "https://assets.mixkit.co/music/474/474.mp3",
+      "pageUrl": "https://mixkit.co/free-stock-music/mood/positive/",
+      "durationSeconds": 117,
+      "moods": ["positive", "modern", "feature", "demo", "medicine", "treatments", "facebook", "instagram", "tiktok"]
+    },
+    {
+      "id": "mixkit-relax-beat-292",
+      "title": "Relax Beat",
+      "artist": "Arulo",
+      "file": "mixkit-relax-beat-292.mp3",
+      "url": "https://assets.mixkit.co/music/292/292.mp3",
+      "pageUrl": "https://mixkit.co/free-stock-music/mood/calm/",
+      "durationSeconds": 108,
+      "moods": ["calm", "soft", "clean", "warm", "sleep", "temperature", "facebook", "instagram", "tiktok"]
+    },
+    {
+      "id": "mixkit-a-happy-child-532",
+      "title": "A Happy Child",
+      "artist": "Diego Nava",
+      "file": "mixkit-a-happy-child-532.mp3",
+      "url": "https://assets.mixkit.co/music/532/532.mp3",
+      "pageUrl": "https://mixkit.co/free-stock-music/mood/warm/",
+      "durationSeconds": 112,
+      "moods": ["family", "friendly", "positive", "warm", "light", "feeding", "formula", "diapers", "facebook", "instagram", "tiktok"]
+    },
+    {
+      "id": "mixkit-close-your-eyes-now-1022",
+      "title": "Close Your Eyes Now",
+      "artist": "Michael Ramir C.",
+      "file": "mixkit-close-your-eyes-now-1022.mp3",
+      "url": "https://assets.mixkit.co/music/1022/1022.mp3",
+      "pageUrl": "https://mixkit.co/free-stock-music/tag/lullabies/",
+      "durationSeconds": 92,
+      "moods": ["lullaby", "calm", "soft", "sleep", "family", "warm", "facebook", "instagram", "tiktok"]
+    }
+  ]
+}
