@@ -226,18 +226,40 @@
 
         <!-- App CTA - Primary -->
         <div
-          class="mt-12 p-8 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl text-center"
+          class="mt-12 p-8 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl text-center article-conversion-cta"
         >
           <div class="text-5xl mb-4">📱</div>
           <h3 class="text-2xl font-black text-white mb-3">
+            @if (art.premiumFeature) {
+            {{
+              'articleDetail.cta.featureTitle'
+                | translate : { feature: getPremiumBadgeText(art.premiumFeature) }
+            }}
+            } @else {
             {{ 'articleDetail.cta.title' | translate }}
+            }
           </h3>
           <p class="text-indigo-100 mb-6 max-w-2xl mx-auto">
+            @if (art.premiumFeature) {
+            {{ 'articleDetail.cta.featureDesc' | translate }}
+            } @else {
             {{ 'articleDetail.cta.desc' | translate }}
+            }
           </p>
+          @if (showTrialCta()) {
+          <a
+            routerLink="/upgrade"
+            [queryParams]="getArticleCtaQueryParams(art)"
+            (click)="trackArticleCtaClick('trial')"
+            class="article-cta-primary"
+          >
+            {{ 'articleDetail.cta.startTrial' | translate }}
+          </a>
+          }
           <a
             routerLink="/"
-            class="inline-block px-10 py-5 bg-white text-indigo-600 font-black text-lg rounded-xl hover:shadow-2xl hover:scale-105 transition-all shadow-xl"
+            (click)="trackArticleCtaClick('open_app')"
+            class="article-cta-secondary"
           >
             {{ 'articleDetail.cta.openApp' | translate }} →
           </a>
@@ -255,6 +277,7 @@
           <a
             class="related-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer hover:shadow-2xl hover:-translate-y-1 transition-all"
             [href]="articleUrl(related.slug)"
+            (click)="trackRelatedArticleClick(related)"
           >
             <div class="p-6">
               <div class="flex items-center gap-2 mb-3">

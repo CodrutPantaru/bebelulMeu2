@@ -633,7 +633,7 @@
     "actions": {
       "upgradeToPro": "Buy PRO",
       "startFreeTrial": "Start free trial (10 days)",
-      "upgradeAsGuest": "Continue without account",
+      "upgradeAsGuest": "Create account for trial",
       "login": "Already have account? Login",
       "close": "Close"
     },
@@ -1919,6 +1919,9 @@
     "cta": {
       "title": "Try Mio Bebe App",
       "desc": "Track your baby's development with complete features for measurements, solid food and more!",
+      "featureTitle": "Turn this guide into action with {{feature}}",
+      "featureDesc": "Save your baby's data, track progress and return to important details when you need them.",
+      "startTrial": "Start 10-day free trial",
       "openApp": "Open app"
     }
   },

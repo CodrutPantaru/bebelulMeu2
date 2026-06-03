@@ -44,6 +44,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ManifestService } from './services/manifest.service';
 import { EnvConfig } from './config/env.config';
 import { SeoService } from './services/seo.service';
+import { AnalyticsService } from './services/analytics.service';
 
 @Component({
   selector: 'app-root',
@@ -77,6 +78,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
   protected auth = inject(AuthService);
   private seo = inject(SeoService);
+  private analytics = inject(AnalyticsService);
   private routerSub: Subscription | null = null;
 
   // Navigation state
@@ -624,6 +626,12 @@ export class AppComponent implements OnInit, OnDestroy {
   private async checkUpgradeStatus() {
     const params = new URLSearchParams(window.location.search);
     if (params.has('upgraded')) {
+      this.analytics.trackEvent({
+        category: 'Conversion Funnel',
+        action: 'checkout_return',
+        metadata: { upgraded: params.get('upgraded') },
+      });
+
       // Remove the query param
       this.router.navigate([], { 
         queryParams: { upgraded: null },
@@ -645,7 +653,10 @@ export class AppComponent implements OnInit, OnDestroy {
 
       // Show success modal if Pro
       if (isPro) {
+        this.analytics.trackConversion('upgrade_success', undefined, { retries });
         this.modal.openProSuccess();
+      } else {
+        this.analytics.trackError('upgrade_confirmation_timeout', { retries });
       }
     }
   }

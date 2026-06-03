@@ -633,7 +633,7 @@
     "actions": {
       "upgradeToPro": "Cumpără PRO",
       "startFreeTrial": "Pornește perioada de probă (10 zile)",
-      "upgradeAsGuest": "Continuă fără cont",
+      "upgradeAsGuest": "Creează cont pentru trial",
       "login": "Ai deja cont? Conectează-te",
       "close": "Anulează"
     },
@@ -1919,6 +1919,9 @@
     "cta": {
       "title": "Încearcă aplicația Mio Bebe",
       "desc": "Monitorizează dezvoltarea bebelușului tău cu funcții complete de măsurători, diversificare și multe altele!",
+      "featureTitle": "Transformă ghidul în acțiune cu {{feature}}",
+      "featureDesc": "Salvează datele copilului, urmărește progresul și revino la informațiile importante când ai nevoie.",
+      "startTrial": "Încearcă gratuit 10 zile",
       "openApp": "Deschide aplicația"
     }
   },

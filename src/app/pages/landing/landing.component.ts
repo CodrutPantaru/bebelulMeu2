@@ -41,6 +41,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { I18nService } from '../../services/i18n.service';
 import { PlatformConfigService } from '../../services/platform-config.service';
 import { SeoService } from '../../services/seo.service';
+import { AnalyticsService } from '../../services/analytics.service';
 import { Header } from '../../components/header/header';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';
 import {
@@ -117,6 +118,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   usefulNumbersService = inject(UsefulNumbersService);
   private sanitizer = inject(DomSanitizer);
   private seoService = inject(SeoService);
+  private analytics = inject(AnalyticsService);
   Math = Math;
 
   get isDarkMode(): boolean {
@@ -1935,6 +1937,15 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.draggedButtonId.set(null);
   }
 
+  goToUpgradeFromLanding(): void {
+    this.analytics.trackConversion('landing_upgrade_click', undefined, {
+      source: 'landing',
+      isLoggedIn: !!this.auth.user(),
+      hasProAccess: this.auth.hasProAccess(),
+    });
+    this.router.navigate(['/upgrade'], { queryParams: { from: '/landing', source: 'landing' } });
+  }
+
   /**
    * Helper method to check if guest user is trying to access a pro feature
    * If yes, shows the pro guest modal; otherwise navigates normally
@@ -1963,6 +1974,12 @@ export class LandingComponent implements OnInit, OnDestroy {
     const trialDaysLeft = this.auth.trialDaysLeft();
     const hasUsedTrial = this.auth.hasUsedTrial();
 
+    this.analytics.trackConversion('pro_feature_intent', undefined, {
+      source: 'landing_tools',
+      feature: featureName,
+      trialDaysLeft,
+      hasUsedTrial,
+    });
     this.modal.openProGuestModal(featureName, trialDaysLeft, hasUsedTrial);
   }
 

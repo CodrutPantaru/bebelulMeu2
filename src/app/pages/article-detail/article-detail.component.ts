@@ -12,6 +12,8 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { ArticleService } from '../../services/article.service';
 import { SeoService } from '../../services/seo.service';
+import { AnalyticsService } from '../../services/analytics.service';
+import { PlatformConfigService } from '../../services/platform-config.service';
 import { Article, ContentBlock } from '../../models/article.model';
 import { Header } from '../../components/header/header';
 
@@ -36,6 +38,8 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   private router = inject(Router);
   private articleService = inject(ArticleService);
   private seo = inject(SeoService);
+  private analytics = inject(AnalyticsService);
+  private platformConfig = inject(PlatformConfigService);
   private elementRef = inject(ElementRef);
   private t = inject(TranslateService);
   private destroy$ = new Subject<void>();
@@ -93,8 +97,9 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   navigateToUpgrade(feature: string) {
+    this.trackArticleCtaClick('feature_upgrade');
     this.router.navigate(['/upgrade'], {
-      queryParams: { feature },
+      queryParams: { feature, source: 'article_feature' },
     });
   }
 
@@ -113,6 +118,13 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
   shareArticle() {
     const article = this.article();
     if (!article) return;
+
+    this.analytics.trackEvent({
+      category: 'Content',
+      action: 'article_share_click',
+      label: article.slug,
+      metadata: this.articleAnalyticsMetadata(article),
+    });
 
     const url = window.location.href;
     const title = article.title;
@@ -173,6 +185,52 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
       return translated;
     }
     return this.t.instant('article.badge.default');
+  }
+
+  showTrialCta(): boolean {
+    return this.platformConfig.hasUpgradeFeatures;
+  }
+
+  getArticleCtaQueryParams(article: Article): Record<string, string> {
+    const params: Record<string, string> = {
+      source: 'seo_article',
+      from: `/resources/${article.slug}/`,
+      trial: '1',
+    };
+
+    if (article.premiumFeature) {
+      params['feature'] = article.premiumFeature;
+    }
+
+    return params;
+  }
+
+  trackArticleCtaClick(action: 'trial' | 'open_app' | 'feature_upgrade'): void {
+    const article = this.article();
+    if (!article) return;
+
+    this.analytics.trackConversion(`article_${action}_click`, undefined, {
+      ...this.articleAnalyticsMetadata(article),
+      source: 'seo_article',
+      path: window.location.pathname,
+    });
+  }
+
+  trackRelatedArticleClick(related: Article): void {
+    const article = this.article();
+
+    this.analytics.trackEvent({
+      category: 'Content',
+      action: 'related_article_click',
+      label: related.slug,
+      metadata: {
+        sourceArticleId: article?.id,
+        sourceArticleSlug: article?.slug,
+        targetArticleId: related.id,
+        targetArticleSlug: related.slug,
+        targetCategory: related.category,
+      },
+    });
   }
 
   applyInlineFormatting(text: string | undefined): string {
@@ -381,6 +439,15 @@ export class ArticleDetailComponent implements OnInit, AfterViewInit, OnDestroy 
         'article-faq'
       );
     }
+  }
+
+  private articleAnalyticsMetadata(article: Article): Record<string, string | number | undefined> {
+    return {
+      articleId: article.id,
+      articleSlug: article.slug,
+      category: article.category,
+      premiumFeature: article.premiumFeature,
+    };
   }
 
   ngOnDestroy() {

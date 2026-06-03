@@ -97,11 +97,12 @@ export class AnalyticsService {
     });
   }
 
-  trackConversion(type: string, value?: number): void {
+  trackConversion(type: string, value?: number, metadata?: Record<string, any>): void {
     this.trackEvent({
       category: 'Conversion',
       action: type,
       value,
+      metadata,
     });
   }
 

@@ -5,6 +5,7 @@ import { ModalService } from '../../services/modal.service';
 import { AuthService } from '../../services/auth.service';
 import { ModalLayoutComponent } from '../shared/modal-layout/modal-layout.component';
 import { Router } from '@angular/router';
+import { AnalyticsService } from '../../services/analytics.service';
 
 @Component({
   selector: 'app-pro-guest-modal',
@@ -74,7 +75,7 @@ import { Router } from '@angular/router';
 
             <!-- Continue as Guest Button (only for guests without active trial) -->
             <button 
-              *ngIf="!hasUsedTrial && trialDaysLeft === null"
+              *ngIf="!isLoggedIn && !hasUsedTrial && trialDaysLeft === null"
               (click)="upgradeAsGuest()"
               class="w-full py-3 px-4 rounded-lg font-bold text-white bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 transition-all">
               {{ 'proGuestModal.actions.upgradeAsGuest' | translate }}
@@ -124,6 +125,7 @@ export class ProGuestModalComponent {
   private router = inject(Router);
   private translate = inject(TranslateService);
   private document = inject(DOCUMENT);
+  private analytics = inject(AnalyticsService);
 
   isLoading = false;
   
@@ -143,17 +145,33 @@ export class ProGuestModalComponent {
     return !!this.auth.user();
   }
 
-  close() {
+  close(trackClose = true) {
+    if (trackClose) {
+      this.analytics.trackEvent({
+        category: 'Conversion Funnel',
+        action: 'pro_guest_modal_close',
+        metadata: this.getAnalyticsMetadata(),
+      });
+    }
     this.modalService.closeProGuestModal();
   }
 
   async startTrial() {
     try {
       this.isLoading = true;
+      this.analytics.trackConversion('pro_guest_trial_start_attempt', undefined, this.getAnalyticsMetadata());
       await this.auth.startTrial(10);
-      this.close();
+      this.analytics.trackConversion('trial_started', undefined, {
+        ...this.getAnalyticsMetadata(),
+        source: 'pro_guest_modal',
+      });
+      this.close(false);
       // Optionally show a success message or toast
     } catch (error) {
+      this.analytics.trackError('pro_guest_trial_start_failed', {
+        ...this.getAnalyticsMetadata(),
+        error: error instanceof Error ? error.message : String(error),
+      });
       console.error('Failed to start trial:', error);
       // Handle error - show toast or error message
     } finally {
@@ -162,20 +180,67 @@ export class ProGuestModalComponent {
   }
 
   upgradeAsGuest() {
-    // For guests, simply dismiss the modal; no navigation
-    this.close();
+    this.analytics.trackConversion('pro_guest_create_account_click', undefined, this.getAnalyticsMetadata());
+    this.close(false);
+    this.router.navigate(['/login'], {
+      queryParams: {
+        redirectTo: this.getUpgradeRedirect(),
+        trial: '1',
+        source: 'pro_guest_modal',
+      },
+    });
   }
 
   upgradeToPro() {
     // User who already used trial or wants to upgrade
-    this.close();
-    this.router.navigate(['/upgrade']);
+    this.analytics.trackConversion('pro_guest_upgrade_click', undefined, this.getAnalyticsMetadata());
+    this.close(false);
+    this.router.navigate(['/upgrade'], {
+      queryParams: {
+        source: 'pro_guest_modal',
+        feature: this.modalService.proGuestFeatureName() || undefined,
+      },
+    });
   }
 
   goToLogin() {
     // Already have account - go to login
-    this.close();
-    this.router.navigate(['/login']);
+    this.analytics.trackEvent({
+      category: 'Conversion Funnel',
+      action: 'pro_guest_login_click',
+      metadata: this.getAnalyticsMetadata(),
+    });
+    this.close(false);
+    this.router.navigate(['/login'], {
+      queryParams: {
+        redirectTo: this.getUpgradeRedirect(),
+        source: 'pro_guest_modal',
+      },
+    });
+  }
+
+  private getUpgradeRedirect(): string {
+    const feature = this.modalService.proGuestFeatureName();
+    const params = new URLSearchParams({
+      source: 'pro_guest_modal',
+      trial: '1',
+    });
+
+    if (feature) {
+      params.set('feature', feature);
+    }
+
+    return `/upgrade?${params.toString()}`;
+  }
+
+  private getAnalyticsMetadata(): Record<string, any> {
+    return {
+      source: 'pro_guest_modal',
+      feature: this.modalService.proGuestFeatureName() || undefined,
+      trialDaysLeft: this.trialDaysLeft,
+      hasUsedTrial: this.hasUsedTrial,
+      isLoggedIn: this.isLoggedIn,
+    };
   }
 }
 

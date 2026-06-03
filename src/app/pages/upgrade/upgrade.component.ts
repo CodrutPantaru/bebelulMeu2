@@ -6,6 +6,7 @@ import { StripeService } from '../../services/stripe.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 import { ModalService } from '../../services/modal.service';
+import { AnalyticsService } from '../../services/analytics.service';
 import { environment } from '../../../environments/environment';
 import { Header } from '../../components/header/header';
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
@@ -26,6 +27,7 @@ export class UpgradeComponent implements OnInit {
   private countdownTimer: any = null;
   private toast = inject(ToastService);
   private translate = inject(TranslateService);
+  private analytics = inject(AnalyticsService);
 
   getPlans() {
     return [
@@ -106,6 +108,12 @@ export class UpgradeComponent implements OnInit {
   }
 
   async ngOnInit() {
+    this.analytics.trackEvent({
+      category: 'Conversion Funnel',
+      action: 'upgrade_view',
+      metadata: this.getFunnelMetadata(),
+    });
+
     try {
       if (this.auth.session()) {
         await this.auth.refreshSession();
@@ -121,42 +129,68 @@ export class UpgradeComponent implements OnInit {
 
   async startTrial() {
     if (!this.auth.user()) {
-      this.router.navigate(['/login'], { queryParams: { redirectTo: '/upgrade', trial: '1' }, replaceUrl: true });
+      this.analytics.trackConversion('trial_login_required', undefined, this.getFunnelMetadata());
+      this.router.navigate(['/login'], {
+        queryParams: { redirectTo: this.router.url || '/upgrade', trial: '1' },
+        replaceUrl: true
+      });
       return;
     }
 
     if (this.auth.isTrialActive()) {
+      this.analytics.trackEvent({
+        category: 'Conversion Funnel',
+        action: 'trial_already_active',
+        metadata: this.getFunnelMetadata(),
+      });
       return;
     }
     // Prevent starting trial again if user already used it
     if (this.auth.hasUsedTrial()) {
       this.trialError = this.translate.instant('upgrade.errors.alreadyUsedTrial');
+      this.analytics.trackEvent({
+        category: 'Conversion Funnel',
+        action: 'trial_already_used',
+        metadata: this.getFunnelMetadata(),
+      });
       return;
     }
 
     this.trialError = '';
     this.startingTrial = true;
+    this.analytics.trackConversion('trial_start_attempt', undefined, this.getFunnelMetadata());
 
     try {
       await this.auth.startTrial(10);
+      this.analytics.trackConversion('trial_started', undefined, this.getFunnelMetadata());
     } catch (error) {
       this.trialError = error instanceof Error ? error.message : this.translate.instant('upgrade.errors.cannotStartTrial');
+      this.analytics.trackError('trial_start_failed', {
+        ...this.getFunnelMetadata(),
+        error: this.trialError,
+      });
     } finally {
       this.startingTrial = false;
     }
   }
 
   async startCheckout(priceId: string, planId: string, planName: string, mode: 'subscription' | 'payment' = 'subscription') {
+    const plan = this.plans.find((item) => item.id === planId);
+    const metadata = this.getFunnelMetadata({ planId, planName, billingMode: mode });
+
     if (!this.auth.user()) {
+      this.analytics.trackConversion('checkout_login_required', plan?.price, metadata);
       this.router.navigate(['/login'], { 
         queryParams: { 
           plan: planName, 
-          redirectTo: `/upgrade?plan=${planId}` 
+          redirectTo: this.getUpgradeRedirectWithPlan(planId)
         },
         replaceUrl: true
       });
       return;
     }
+
+    this.analytics.trackConversion('begin_checkout', plan?.price, metadata);
     
     // Dacă utilizatorul este în trial (nivel aplicație), pornim checkout cu trial_end
     if (this.auth.isTrialActive()) {
@@ -172,6 +206,10 @@ export class UpgradeComponent implements OnInit {
           { trialEnd: mode === 'subscription' ? trialEndUnix : undefined }
         );
       } catch (error) {
+        this.analytics.trackError('checkout_start_failed', {
+          ...metadata,
+          error: error instanceof Error ? error.message : String(error),
+        });
         this.modal.openError(this.translate.instant('modals.errors.paymentError'), this.translate.instant('modals.errors.paymentInitError'));
       } finally {
         this.isLoading = false;
@@ -191,6 +229,7 @@ export class UpgradeComponent implements OnInit {
         if (result?.unchanged) {
           this.toast.info(this.translate.instant('toasts.success.planActive'));
         } else {
+          this.analytics.trackConversion('plan_change_scheduled', plan?.price, metadata);
           const scheduledMsg = result?.reused
             ? 'Schimbarea de plan era deja programată; am actualizat programarea pentru finalul perioadei curente.'
             : 'Planul va fi schimbat la finalul perioadei curente.';
@@ -198,6 +237,10 @@ export class UpgradeComponent implements OnInit {
           this.toast.success(withDate);
         }
       } catch (_err) {
+        this.analytics.trackError('plan_change_failed', {
+          ...metadata,
+          error: _err instanceof Error ? _err.message : String(_err),
+        });
         this.modal.openError(this.translate.instant('modals.errors.planError'), this.translate.instant('modals.errors.planChangeError'));
       } finally {
         this.isLoading = false;
@@ -218,6 +261,10 @@ export class UpgradeComponent implements OnInit {
         { trialEnd: mode === 'subscription' ? trialEndUnix : undefined }
       );
     } catch (error) {
+      this.analytics.trackError('checkout_start_failed', {
+        ...metadata,
+        error: error instanceof Error ? error.message : String(error),
+      });
       this.modal.openError(this.translate.instant('modals.errors.paymentError'), this.translate.instant('modals.errors.paymentInitError'));
     } finally {
       // Resetăm butoanele chiar dacă fereastra Stripe este închisă fără plată
@@ -271,5 +318,29 @@ export class UpgradeComponent implements OnInit {
       clearInterval(this.countdownTimer);
       this.countdownTimer = null;
     }
+  }
+
+  private getFunnelMetadata(extra: Record<string, any> = {}): Record<string, any> {
+    const query = this.route.snapshot.queryParamMap;
+
+    return {
+      source: query.get('source') || 'upgrade',
+      from: query.get('from') || this.from || undefined,
+      feature: query.get('feature') || undefined,
+      requestedTrial: query.get('trial') || undefined,
+      requestedPlan: query.get('plan') || undefined,
+      ...extra,
+    };
+  }
+
+  private getUpgradeRedirectWithPlan(planId: string): string {
+    const currentUrl = this.router.url || '/upgrade';
+
+    if (currentUrl.includes('plan=')) {
+      return currentUrl;
+    }
+
+    const separator = currentUrl.includes('?') ? '&' : '?';
+    return `${currentUrl}${separator}plan=${encodeURIComponent(planId)}`;
   }
 }

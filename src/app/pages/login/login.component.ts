@@ -8,6 +8,7 @@ import { ModalService } from '../../services/modal.service';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { TermsComponent } from '../terms/terms.component';
 import { PrivacyComponent } from '../privacy/privacy.component';
 import { StorageService } from '../../services/storage.service';
+import { AnalyticsService } from '../../services/analytics.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { DOCUMENT } from '@angular/common';
 
@@ -23,6 +24,7 @@ export class LoginComponent {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private storage = inject(StorageService);
+  private analytics = inject(AnalyticsService);
   modal = inject(ModalService);
   private translate = inject(TranslateService);
   private renderer = inject(Renderer2);
@@ -44,6 +46,14 @@ export class LoginComponent {
 
   constructor() {
     this.selectedPlan = this.route.snapshot.queryParamMap.get('plan');
+    if (this.route.snapshot.queryParamMap.get('trial') === '1') {
+      this.mode = 'register';
+    }
+    this.analytics.trackEvent({
+      category: 'Conversion Funnel',
+      action: 'auth_view',
+      metadata: this.getAuthFunnelMetadata(),
+    });
     // Load dark mode preference from localStorage
     const savedDarkMode = localStorage.getItem('darkMode');
     this.isDarkMode = savedDarkMode === 'true';
@@ -252,14 +262,25 @@ export class LoginComponent {
     }
     
     this.loading$.next(true);
+    this.analytics.trackEvent({
+      category: 'Conversion Funnel',
+      action: `${this.mode}_attempt`,
+      metadata: this.getAuthFunnelMetadata(),
+    });
     try {
       if (this.mode === 'login') {
         await this.auth.signIn(this.email, this.password);
         if (!this.auth.user()) {
           this.error = this.translate.instant('login.authFailed');
+          this.analytics.trackError('login_failed', {
+            ...this.getAuthFunnelMetadata(),
+            error: this.error,
+          });
           this.showToast(this.error, 'error');
           return;
         }
+
+        this.analytics.trackConversion('login_success', undefined, this.getAuthFunnelMetadata());
 
         // Check for guest data and offer to merge (App modal layout)
         if (this.hasGuestData()) {
@@ -302,13 +323,19 @@ export class LoginComponent {
         return;
       }
       
+      const signupMetadata = this.getAuthFunnelMetadata({ authMode: 'register' });
       this.mode = 'login';
       this.password = '';
       this.error = '';
+      this.analytics.trackConversion('sign_up', undefined, signupMetadata);
       this.showToast(this.translate.instant('login.accountCreated'), 'success');
       return;
     } catch (e: any) {
       this.error = this.mapAuthError(e);
+      this.analytics.trackError(`${this.mode}_failed`, {
+        ...this.getAuthFunnelMetadata(),
+        error: this.error,
+      });
       this.showToast(this.error, 'error');
     } finally {
       this.loading$.next(false);
@@ -316,11 +343,21 @@ export class LoginComponent {
   }
 
   toggleMode() {
+    this.analytics.trackEvent({
+      category: 'Conversion Funnel',
+      action: this.mode === 'login' ? 'switch_to_register' : 'switch_to_login',
+      metadata: this.getAuthFunnelMetadata(),
+    });
     this.mode = this.mode === 'login' ? 'register' : 'login';
     this.error = '';
   }
 
   continueAsGuest() {
+    this.analytics.trackEvent({
+      category: 'Conversion Funnel',
+      action: 'continue_as_guest',
+      metadata: this.getAuthFunnelMetadata(),
+    });
     // Navigate to home as guest (no authentication required)
     this.router.navigateByUrl('/', { replaceUrl: true });
   }
@@ -331,5 +368,18 @@ export class LoginComponent {
 
   openPrivacy() {
     this.modal.openPrivacy();
+  }
+
+  private getAuthFunnelMetadata(extra: Record<string, any> = {}): Record<string, any> {
+    const query = this.route.snapshot.queryParamMap;
+
+    return {
+      authMode: this.mode,
+      selectedPlan: query.get('plan') || undefined,
+      requestedTrial: query.get('trial') || undefined,
+      redirectTo: query.get('redirectTo') || undefined,
+      source: query.get('source') || undefined,
+      ...extra,
+    };
   }
 }
