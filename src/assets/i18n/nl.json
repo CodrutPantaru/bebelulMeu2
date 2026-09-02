@@ -2069,14 +2069,14 @@
   "development": {
     "header": {
       "title": "Psychomotorische Ontwikkeling",
-      "subtitle": "Voortgang per leeftijdscategorie"
+      "subtitle": "Richtlijnen per leeftijdscategorie"
     },
     "title": "Ontwikkeling",
     "noNotesAdded": "Nog geen notities toegevoegd...",
     "addPersonalNotes": "Voeg hier je eigen observaties toe...",
-    "progressButton": "Bekijk voortgang",
+    "progressButton": "Bekijk mijlpalenoverzicht",
     "selectAgeRange": "Kies leeftijdscategorie",
-    "milestonesTitle": "Ontwikkelingsmijlpalen",
+    "milestonesTitle": "Indicatieve ontwikkelingsmijlpalen",
     "noMilestones": "Geen mijlpalen in deze categorie.",
     "months": "maanden",
     "description": "Omschrijving",
@@ -2086,6 +2086,10 @@
     "recommendedProductsTitle": "🛍️ Aanbevolen producten",
     "noProducts": "Geen aanbevolen producten voor de categorie {{range}}.",
     "seeOffer": "Bekijk aanbod",
+    "guidance": {
+      "title": "Richtlijnen, geen beoordeling",
+      "body": "Deze lijst omvat niet alle aspecten van de ontwikkeling en kan niet bepalen of een kind zich normaal ontwikkelt. Elk kind ontwikkelt zich in een eigen tempo. Merk je verlies van vaardigheden, iets ongewoons of maak je je zorgen, bespreek dit dan met de kinderarts of een specialist in de ontwikkeling van kinderen."
+    },
     "ageRanges": {
       "0_3": "0-3 maanden",
       "4_8": "4-8 maanden",
@@ -2102,14 +2106,15 @@
       "social-cognitive": "Sociaal-cognitief"
     },
     "progressModal": {
-      "title": "Ontwikkelingsvoortgang",
-      "overallTitle": "Totale voortgang",
+      "title": "Mijlpalenoverzicht",
+      "overallTitle": "Persoonlijke observaties",
       "completed": "Voltooid",
       "currentAge": "Huidige leeftijd",
       "selectedRange": "Geselecteerde categorie",
-      "rangeProgress": "Voortgang categorie",
-      "completedCount": "Voltooid",
-      "remaining": "Resterend"
+      "rangeProgress": "Overzicht per categorie",
+      "completedCount": "Genoteerde mijlpalen",
+      "remaining": "Beschikbare mijlpalen",
+      "notedOfAvailable": "{{noted}} van {{available}} mijlpalen genoteerd"
     }
   },
   "chart": {

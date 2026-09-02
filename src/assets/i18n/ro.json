@@ -2072,14 +2072,14 @@
   "development": {
     "header": {
       "title": "Dezvoltare Psihomotorie",
-      "subtitle": "Progres pe intervale de vârstă"
+      "subtitle": "Observații orientative pe intervale de vârstă"
     },
     "title": "Dezvoltare",
     "noNotesAdded": "Nicio notiță adăugată încă...",
     "addPersonalNotes": "Adaugă observațiile tale aici...",
-    "progressButton": "Vezi progresul",
+    "progressButton": "Vezi evidența reperelor",
     "selectAgeRange": "Alege intervalul de vârstă",
-    "milestonesTitle": "Repere de dezvoltare (Milestones)",
+    "milestonesTitle": "Repere orientative de dezvoltare",
     "noMilestones": "Nu sunt repere în acest interval de vârstă.",
     "months": "luni",
     "description": "Descriere",
@@ -2089,6 +2089,10 @@
     "recommendedProductsTitle": "🛍️ Produse recomandate",
     "noProducts": "Nu sunt produse recomandate pentru intervalul {{range}}.",
     "seeOffer": "Vezi oferta",
+    "guidance": {
+      "title": "Repere orientative, nu evaluare",
+      "body": "Lista nu acoperă toate aspectele dezvoltării și nu poate stabili dacă un copil se dezvoltă normal. Fiecare copil are propriul ritm. Dacă observi pierderea unei abilități, ceva neobișnuit sau ai orice îngrijorare, discută cu pediatrul ori cu un specialist în dezvoltare."
+    },
     "ageRanges": {
       "0_3": "0-3 luni",
       "4_8": "4-8 luni",
@@ -2105,14 +2109,15 @@
       "social-cognitive": "Social-cognitivă"
     },
     "progressModal": {
-      "title": "Progres dezvoltare",
-      "overallTitle": "Progres total",
+      "title": "Evidența reperelor",
+      "overallTitle": "Monitorizare personală",
       "completed": "Finalizat",
       "currentAge": "Vârsta actuală",
       "selectedRange": "Interval selectat",
-      "rangeProgress": "Progres interval",
-      "completedCount": "Finalizate",
-      "remaining": "Rămase"
+      "rangeProgress": "Evidență pe interval",
+      "completedCount": "Repere notate",
+      "remaining": "Repere disponibile",
+      "notedOfAvailable": "{{noted}} din {{available}} repere notate"
     }
   },
   "chart": {

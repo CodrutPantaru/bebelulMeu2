@@ -2069,14 +2069,14 @@
   "development": {
     "header": {
       "title": "Psychomotricité",
-      "subtitle": "Progrès par âge"
+      "subtitle": "Repères indicatifs par âge"
     },
     "title": "Développement",
     "noNotesAdded": "Aucune note...",
     "addPersonalNotes": "Vos observations ici...",
-    "progressButton": "Voir progrès",
+    "progressButton": "Voir le suivi des repères",
     "selectAgeRange": "Choisir l'âge",
-    "milestonesTitle": "Étapes clés (Milestones)",
+    "milestonesTitle": "Repères indicatifs du développement",
     "noMilestones": "Rien pour cet âge.",
     "months": "mois",
     "description": "Description",
@@ -2086,6 +2086,10 @@
     "recommendedProductsTitle": "🛍️ Recommandations Amazon",
     "noProducts": "Rien pour {{range}}.",
     "seeOffer": "Voir l'offre",
+    "guidance": {
+      "title": "Des repères, pas une évaluation",
+      "body": "Cette liste ne couvre pas tous les aspects du développement et ne permet pas de déterminer si un enfant se développe normalement. Chaque enfant évolue à son propre rythme. Si vous remarquez la perte d'une capacité, quelque chose d'inhabituel ou si vous avez une inquiétude, parlez-en au pédiatre ou à un spécialiste du développement de l'enfant."
+    },
     "ageRanges": {
       "0_3": "0-3 mois",
       "4_8": "4-8 mois",
@@ -2102,14 +2106,15 @@
       "social-cognitive": "Socio-cognitif"
     },
     "progressModal": {
-      "title": "Progrès",
-      "overallTitle": "Total",
+      "title": "Suivi des repères",
+      "overallTitle": "Suivi personnel",
       "completed": "Fini",
       "currentAge": "Âge actuel",
       "selectedRange": "Intervalle choisi",
-      "rangeProgress": "Progrès intervalle",
-      "completedCount": "Réalisés",
-      "remaining": "Restants"
+      "rangeProgress": "Suivi de l'intervalle",
+      "completedCount": "Repères notés",
+      "remaining": "Repères disponibles",
+      "notedOfAvailable": "{{noted}} repères notés sur {{available}}"
     }
   },
   "chart": {

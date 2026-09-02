@@ -2069,14 +2069,14 @@
   "development": {
     "header": {
       "title": "Desarrollo Psicomotriz",
-      "subtitle": "Progreso por edad"
+      "subtitle": "Orientaciones por edad"
     },
     "title": "Desarrollo",
     "noNotesAdded": "Sin notas aún...",
     "addPersonalNotes": "Tus observaciones aquí...",
-    "progressButton": "Ver progreso",
+    "progressButton": "Ver registro de hitos",
     "selectAgeRange": "Elige edad",
-    "milestonesTitle": "Hitos del desarrollo",
+    "milestonesTitle": "Hitos orientativos del desarrollo",
     "noMilestones": "Sin hitos en este rango.",
     "months": "meses",
     "description": "Descripción",
@@ -2086,6 +2086,10 @@
     "recommendedProductsTitle": "🛍️ Productos recomendados",
     "noProducts": "Sin productos para {{range}}.",
     "seeOffer": "Ver oferta",
+    "guidance": {
+      "title": "Orientación, no una evaluación",
+      "body": "Esta lista no abarca todos los aspectos del desarrollo y no permite determinar si un niño se está desarrollando con normalidad. Cada niño tiene su propio ritmo. Si observas pérdida de habilidades, algo inusual o tienes cualquier preocupación, consulta con el pediatra o con un especialista en desarrollo infantil."
+    },
     "ageRanges": {
       "0_3": "0-3 meses",
       "4_8": "4-8 meses",
@@ -2102,14 +2106,15 @@
       "social-cognitive": "Socio-cognitiva"
     },
     "progressModal": {
-      "title": "Progreso desarrollo",
-      "overallTitle": "Total",
+      "title": "Registro de hitos",
+      "overallTitle": "Seguimiento personal",
       "completed": "Completado",
       "currentAge": "Edad actual",
       "selectedRange": "Rango elegido",
-      "rangeProgress": "Progreso rango",
-      "completedCount": "Hechos",
-      "remaining": "Faltan"
+      "rangeProgress": "Registro del intervalo",
+      "completedCount": "Hitos anotados",
+      "remaining": "Hitos disponibles",
+      "notedOfAvailable": "{{noted}} de {{available}} hitos anotados"
     }
   },
   "chart": {

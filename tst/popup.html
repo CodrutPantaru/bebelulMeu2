@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job Autopilot</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Job Autopilot</h1>
+        <p>Profil local, autofill asistat, aplicatii urmarite.</p>
+      </div>
+      <span class="status-pill" id="saveState">Local</span>
+    </header>
+
+    <nav class="tabs" aria-label="Sectiuni">
+      <button class="tab is-active" type="button" data-tab="run">Aplicare</button>
+      <button class="tab" type="button" data-tab="profile">Profil</button>
+      <button class="tab" type="button" data-tab="jobs">Tracker</button>
+    </nav>
+
+    <main>
+      <section class="panel is-active" id="tab-run">
+        <div class="action-grid">
+          <button class="primary" type="button" id="autofillPage">Completeaza pagina</button>
+          <button type="button" id="highlightMatches">Arata potrivirile</button>
+          <button type="button" id="copyCoverLetter">Copiaza cover letter</button>
+          <button type="button" id="saveCurrentJob">Salveaza jobul</button>
+        </div>
+
+        <div class="result-box" id="resultBox" aria-live="polite">
+          Deschide o pagina de aplicare, completeaza profilul si apasa autofill.
+        </div>
+
+        <div class="note">
+          Extensia completeaza campuri, dar nu apasa submit si nu ocoleste login, CAPTCHA sau verificari.
+        </div>
+      </section>
+
+      <section class="panel" id="tab-profile">
+        <form id="profileForm" class="profile-form">
+          <div class="grid two">
+            <label>
+              Prenume
+              <input name="firstName" autocomplete="given-name">
+            </label>
+            <label>
+              Nume
+              <input name="lastName" autocomplete="family-name">
+            </label>
+          </div>
+
+          <label>
+            Nume complet
+            <input name="fullName" autocomplete="name">
+          </label>
+
+          <div class="grid two">
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email">
+            </label>
+            <label>
+              Telefon
+              <input name="phone" type="tel" autocomplete="tel">
+            </label>
+          </div>
+
+          <label>
+            Locatie
+            <input name="location" autocomplete="address-level2" placeholder="Bucuresti, Romania">
+          </label>
+
+          <div class="grid two">
+            <label>
+              LinkedIn
+              <input name="linkedin" type="url" placeholder="https://linkedin.com/in/...">
+            </label>
+            <label>
+              GitHub
+              <input name="github" type="url" placeholder="https://github.com/...">
+            </label>
+          </div>
+
+          <label>
+            Portofoliu / website
+            <input name="portfolio" type="url" placeholder="https://...">
+          </label>
+
+          <div class="grid two">
+            <label>
+              Companie curenta
+              <input name="currentCompany" placeholder="Acme">
+            </label>
+            <label>
+              Titlu curent
+              <input name="currentTitle" placeholder="Frontend Developer">
+            </label>
+          </div>
+
+          <div class="grid two">
+            <label>
+              Ani experienta
+              <input name="yearsExperience" inputmode="numeric" placeholder="5">
+            </label>
+            <label>
+              Preferinta remote
+              <input name="remotePreference" placeholder="Remote / Hybrid / On-site">
+            </label>
+          </div>
+
+          <div class="grid two">
+            <label>
+              Salariu dorit
+              <input name="desiredSalary" placeholder="negociabil">
+            </label>
+            <label>
+              Preaviz
+              <input name="noticePeriod" placeholder="30 zile">
+            </label>
+          </div>
+
+          <label>
+            Autorizatie de munca
+            <input name="workAuthorization" placeholder="Authorized to work in the EU">
+          </label>
+
+          <label>
+            Rezumat CV
+            <textarea name="resumeSummary" rows="4" placeholder="2-4 fraze pe care le refolosesti la intrebari scurte."></textarea>
+          </label>
+
+          <label>
+            Cover letter standard
+            <textarea name="coverLetter" rows="6" placeholder="Varianta generica pe care o ajustezi inainte de trimitere."></textarea>
+          </label>
+
+          <label>
+            Raspunsuri custom
+            <textarea name="customAnswers" rows="5" placeholder="Cate o regula pe linie:&#10;sponsorship = No&#10;relocation = Yes&#10;work authorization = Authorized to work in the EU"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="primary" type="submit">Salveaza profilul</button>
+            <button type="button" id="exportData">Export JSON</button>
+            <label class="file-button">
+              Import JSON
+              <input id="importData" type="file" accept="application/json">
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="tab-jobs">
+        <div class="tracker-head">
+          <h2>Aplicatii salvate</h2>
+          <button type="button" id="clearCompleted">Sterge trimise</button>
+        </div>
+        <div id="jobsList" class="jobs-list"></div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

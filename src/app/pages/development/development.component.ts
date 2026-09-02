@@ -39,6 +39,7 @@ const AGE_RANGES: AgeRange[] = [
   styleUrl: './development.component.css'
 })
 export class DevelopmentComponent implements OnInit {
+  private readonly guidanceDismissedKey = 'development_guidance_dismissed_v1';
   private document = inject(DOCUMENT);
   private storage = inject(StorageService);
   private developmentService = inject(DevelopmentService);
@@ -64,6 +65,7 @@ export class DevelopmentComponent implements OnInit {
   expandedMilestoneId = signal<string | null>(null);
   editingNotesId = signal<string | null>(null);
   editingNotesValue = signal<string>('');
+  showDevelopmentGuidance = signal(true);
 
   ageRanges = AGE_RANGES;
   products = DEVELOPMENT_PRODUCTS;
@@ -118,6 +120,11 @@ export class DevelopmentComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    const localStorage = this.document.defaultView?.localStorage;
+    this.showDevelopmentGuidance.set(
+      localStorage?.getItem(this.guidanceDismissedKey) !== 'true'
+    );
+
     const child = this.activeChild();
     if (!child) {
       this.router.navigate(['/'], { replaceUrl: true });
@@ -135,6 +142,11 @@ export class DevelopmentComponent implements OnInit {
     if (currentRange) {
       this.selectedAgeRange.set(currentRange);
     }
+  }
+
+  dismissDevelopmentGuidance(): void {
+    this.showDevelopmentGuidance.set(false);
+    this.document.defaultView?.localStorage.setItem(this.guidanceDismissedKey, 'true');
   }
 
   toggleMilestone(milestoneId: string): void {

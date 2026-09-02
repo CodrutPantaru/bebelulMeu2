@@ -2069,14 +2069,14 @@
   "development": {
     "header": {
       "title": "Desenvolvimento Psicomotor",
-      "subtitle": "Progresso por intervalos de idade"
+      "subtitle": "Orientações por intervalos de idade"
     },
     "title": "Desenvolvimento",
     "noNotesAdded": "Nenhuma nota adicionada ainda...",
     "addPersonalNotes": "Adicione as suas observações aqui...",
-    "progressButton": "Ver progresso",
+    "progressButton": "Ver registo de marcos",
     "selectAgeRange": "Escolha o intervalo de idade",
-    "milestonesTitle": "Marcos de Desenvolvimento",
+    "milestonesTitle": "Marcos indicativos do desenvolvimento",
     "noMilestones": "Não existem marcos neste intervalo de idade.",
     "months": "meses",
     "description": "Descrição",
@@ -2086,6 +2086,10 @@
     "recommendedProductsTitle": "🛍️ Produtos recomendados",
     "noProducts": "Não existem produtos recomendados para o intervalo {{range}}.",
     "seeOffer": "Ver oferta",
+    "guidance": {
+      "title": "Orientações, não uma avaliação",
+      "body": "Esta lista não abrange todos os aspetos do desenvolvimento e não permite determinar se uma criança se está a desenvolver normalmente. Cada criança tem o seu próprio ritmo. Se notar perda de capacidades, algo invulgar ou tiver qualquer preocupação, fale com o pediatra ou com um especialista em desenvolvimento infantil."
+    },
     "ageRanges": {
       "0_3": "0-3 meses",
       "4_8": "4-8 meses",
@@ -2102,14 +2106,15 @@
       "social-cognitive": "Social-cognitiva"
     },
     "progressModal": {
-      "title": "Progresso do desenvolvimento",
-      "overallTitle": "Progresso total",
+      "title": "Registo de marcos",
+      "overallTitle": "Acompanhamento pessoal",
       "completed": "Concluído",
       "currentAge": "Idade atual",
       "selectedRange": "Intervalo selecionado",
-      "rangeProgress": "Progresso do intervalo",
-      "completedCount": "Concluídos",
-      "remaining": "Restantes"
+      "rangeProgress": "Registo do intervalo",
+      "completedCount": "Marcos registados",
+      "remaining": "Marcos disponíveis",
+      "notedOfAvailable": "{{noted}} de {{available}} marcos registados"
     }
   },
   "chart": {

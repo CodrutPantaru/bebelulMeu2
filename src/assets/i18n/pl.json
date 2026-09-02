@@ -2069,14 +2069,14 @@
   "development": {
     "header": {
       "title": "Rozwój psychomotoryczny",
-      "subtitle": "Postępy w przedziałach wiekowych"
+      "subtitle": "Orientacyjne wskazówki według wieku"
     },
     "title": "Rozwój",
     "noNotesAdded": "Nie dodano jeszcze notatek...",
     "addPersonalNotes": "Dodaj swoje obserwacje tutaj...",
-    "progressButton": "Zobacz postęp",
+    "progressButton": "Zobacz zapis kamieni milowych",
     "selectAgeRange": "Wybierz przedział wiekowy",
-    "milestonesTitle": "Kluczowe etapy rozwoju",
+    "milestonesTitle": "Orientacyjne kamienie milowe rozwoju",
     "noMilestones": "Brak etapów w tym przedziale wiekowym.",
     "months": "miesięcy",
     "description": "Opis",
@@ -2086,6 +2086,10 @@
     "recommendedProductsTitle": "🛍️ Polecane produkty",
     "noProducts": "Brak polecanych produktów dla przedziału {{range}}.",
     "seeOffer": "Zobacz ofertę",
+    "guidance": {
+      "title": "Wskazówki, nie ocena",
+      "body": "Ta lista nie obejmuje wszystkich aspektów rozwoju i nie pozwala stwierdzić, czy dziecko rozwija się prawidłowo. Każde dziecko rozwija się we własnym tempie. Jeśli zauważysz utratę umiejętności, coś nietypowego lub masz jakiekolwiek obawy, skonsultuj się z pediatrą albo specjalistą rozwoju dziecka."
+    },
     "ageRanges": {
       "0_3": "0-3 mies.",
       "4_8": "4-8 mies.",
@@ -2102,14 +2106,15 @@
       "social-cognitive": "Społeczno-poznawczy"
     },
     "progressModal": {
-      "title": "Postęp rozwoju",
-      "overallTitle": "Postęp całkowity",
+      "title": "Zapis kamieni milowych",
+      "overallTitle": "Osobiste obserwacje",
       "completed": "Zakończone",
       "currentAge": "Obecny wiek",
       "selectedRange": "Wybrany przedział",
-      "rangeProgress": "Postęp przedziału",
-      "completedCount": "Wykonane",
-      "remaining": "Pozostało"
+      "rangeProgress": "Zapis dla przedziału",
+      "completedCount": "Zanotowane kamienie milowe",
+      "remaining": "Dostępne kamienie milowe",
+      "notedOfAvailable": "Zanotowano {{noted}} z {{available}} kamieni milowych"
     }
   },
   "chart": {

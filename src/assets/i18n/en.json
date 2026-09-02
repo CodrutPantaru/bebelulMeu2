@@ -2072,14 +2072,14 @@
   "development": {
     "header": {
       "title": "Psychomotor Development",
-      "subtitle": "Progress by age intervals"
+      "subtitle": "Guidance by age interval"
     },
     "title": "Development",
     "noNotesAdded": "No notes added yet...",
     "addPersonalNotes": "Add your observations here...",
-    "progressButton": "See progress",
+    "progressButton": "View milestone log",
     "selectAgeRange": "Choose age interval",
-    "milestonesTitle": "Development Milestones",
+    "milestonesTitle": "Development guidance",
     "noMilestones": "No milestones in this age interval.",
     "months": "months",
     "description": "Description",
@@ -2089,6 +2089,10 @@
     "recommendedProductsTitle": "🛍️ Recommended products",
     "noProducts": "No recommended products for {{range}} range.",
     "seeOffer": "See offer",
+    "guidance": {
+      "title": "Guidance, not an assessment",
+      "body": "This list does not cover every aspect of development and cannot determine whether a child is developing normally. Every child develops at their own pace. If you notice a loss of skills, something unusual, or have any concern, speak with your pediatrician or a child development specialist."
+    },
     "ageRanges": {
       "0_3": "0-3 months",
       "4_8": "4-8 months",
@@ -2105,14 +2109,15 @@
       "social-cognitive": "Social-cognitive"
     },
     "progressModal": {
-      "title": "Development progress",
-      "overallTitle": "Total progress",
+      "title": "Milestone log",
+      "overallTitle": "Personal tracking",
       "completed": "Completed",
       "currentAge": "Current age",
       "selectedRange": "Selected interval",
-      "rangeProgress": "Interval progress",
-      "completedCount": "Completed",
-      "remaining": "Remaining"
+      "rangeProgress": "Interval log",
+      "completedCount": "Milestones noted",
+      "remaining": "Milestones available",
+      "notedOfAvailable": "{{noted}} of {{available}} milestones noted"
     }
   },
   "chart": {

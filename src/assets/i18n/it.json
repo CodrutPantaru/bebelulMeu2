@@ -2069,14 +2069,14 @@
   "development": {
     "header": {
       "title": "Sviluppo Psicomotorio",
-      "subtitle": "Progressi per fasce d'età"
+      "subtitle": "Indicazioni per fasce d'età"
     },
     "title": "Sviluppo",
     "noNotesAdded": "Nessuna nota ancora aggiunta...",
     "addPersonalNotes": "Aggiungi qui le tue osservazioni...",
-    "progressButton": "Vedi i progressi",
+    "progressButton": "Vedi il registro delle tappe",
     "selectAgeRange": "Scegli la fascia d'età",
-    "milestonesTitle": "Tappe di sviluppo (Milestones)",
+    "milestonesTitle": "Tappe indicative dello sviluppo",
     "noMilestones": "Non ci sono tappe in questa fascia d'età.",
     "months": "mesi",
     "description": "Descrizione",
@@ -2086,6 +2086,10 @@
     "recommendedProductsTitle": "🛍️ Prodotti raccomandati",
     "noProducts": "Non ci sono prodotti raccomandati per la fascia {{range}}.",
     "seeOffer": "Vedi offerta",
+    "guidance": {
+      "title": "Indicazioni, non una valutazione",
+      "body": "Questo elenco non copre tutti gli aspetti dello sviluppo e non può stabilire se un bambino si sta sviluppando normalmente. Ogni bambino ha i propri tempi. Se noti la perdita di un'abilità, qualcosa di insolito o hai dubbi, parlane con il pediatra o con uno specialista dello sviluppo infantile."
+    },
     "ageRanges": {
       "0_3": "0-3 mesi",
       "4_8": "4-8 mesi",
@@ -2102,14 +2106,15 @@
       "social-cognitive": "Sociale-cognitiva"
     },
     "progressModal": {
-      "title": "Progresso sviluppo",
-      "overallTitle": "Progresso totale",
+      "title": "Registro delle tappe",
+      "overallTitle": "Monitoraggio personale",
       "completed": "Completato",
       "currentAge": "Età attuale",
       "selectedRange": "Fascia selezionata",
-      "rangeProgress": "Progresso fascia",
-      "completedCount": "Completati",
-      "remaining": "Rimanenti"
+      "rangeProgress": "Registro della fascia",
+      "completedCount": "Tappe annotate",
+      "remaining": "Tappe disponibili",
+      "notedOfAvailable": "{{noted}} tappe annotate su {{available}}"
     }
   },
   "chart": {

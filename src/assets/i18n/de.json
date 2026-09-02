@@ -2069,14 +2069,14 @@
   "development": {
     "header": {
       "title": "Psychomotorische Entwicklung",
-      "subtitle": "Fortschritt nach Altersgruppen"
+      "subtitle": "Orientierung nach Altersgruppen"
     },
     "title": "Entwicklung",
     "noNotesAdded": "Noch keine Notizen hinzugefügt...",
     "addPersonalNotes": "Fügen Sie hier Ihre Beobachtungen hinzu...",
-    "progressButton": "Fortschritt ansehen",
+    "progressButton": "Meilensteinübersicht",
     "selectAgeRange": "Altersgruppe wählen",
-    "milestonesTitle": "Entwicklungsschritte (Milestones)",
+    "milestonesTitle": "Orientierende Entwicklungsschritte",
     "noMilestones": "Keine Schritte in dieser Altersgruppe.",
     "months": "Monate",
     "description": "Beschreibung",
@@ -2086,6 +2086,10 @@
     "recommendedProductsTitle": "🛍️ Empfohlene Produkte",
     "noProducts": "Keine Produkte für die Gruppe {{range}} empfohlen.",
     "seeOffer": "Angebot ansehen",
+    "guidance": {
+      "title": "Orientierung, keine Beurteilung",
+      "body": "Diese Liste deckt nicht alle Aspekte der Entwicklung ab und kann nicht feststellen, ob sich ein Kind normal entwickelt. Jedes Kind hat sein eigenes Tempo. Wenn Fähigkeiten verloren gehen, Ihnen etwas ungewöhnlich erscheint oder Sie sich Sorgen machen, wenden Sie sich an Ihre Kinderärztin, Ihren Kinderarzt oder eine Fachperson für kindliche Entwicklung."
+    },
     "ageRanges": {
       "0_3": "0-3 Monate",
       "4_8": "4-8 Monate",
@@ -2102,14 +2106,15 @@
       "social-cognitive": "Sozial-kognitiv"
     },
     "progressModal": {
-      "title": "Entwicklungsfortschritt",
-      "overallTitle": "Gesamtfortschritt",
+      "title": "Meilensteinübersicht",
+      "overallTitle": "Persönliche Beobachtung",
       "completed": "Abgeschlossen",
       "currentAge": "Aktuelles Alter",
       "selectedRange": "Gewählte Gruppe",
-      "rangeProgress": "Gruppenfortschritt",
-      "completedCount": "Abgeschlossen",
-      "remaining": "Verbleibend"
+      "rangeProgress": "Übersicht der Altersgruppe",
+      "completedCount": "Notierte Meilensteine",
+      "remaining": "Verfügbare Meilensteine",
+      "notedOfAvailable": "{{noted}} von {{available}} Meilensteinen notiert"
     }
   },
   "chart": {
