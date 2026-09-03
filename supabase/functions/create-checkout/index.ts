@@ -31,6 +31,19 @@ const stripe = stripeSecret
   ? new Stripe(stripeSecret, { apiVersion: "2023-10-16" })
   : null;
 
+type AffiliatePartner = {
+  id: string;
+  code: string;
+  commission_rate: number;
+  stripe_promotion_code_id: string | null;
+};
+
+const normalizeAffiliateCode = (value: unknown): string | null => {
+  if (typeof value !== "string") return null;
+  const code = value.trim().toUpperCase();
+  return /^[A-Z0-9_-]{2,64}$/.test(code) ? code : null;
+};
+
 serve(async (req) => {
   const corsHeaders = buildCorsHeaders(req.headers.get("origin"));
 
@@ -129,7 +142,7 @@ serve(async (req) => {
     return new Response("Method not allowed", { status: 405, headers: corsHeaders });
   }
 
-  let body: { priceId?: string; quantity?: number; successUrl?: string; cancelUrl?: string; mode?: string; trialEnd?: number; stripeCustomerId?: string };
+  let body: { priceId?: string; quantity?: number; successUrl?: string; cancelUrl?: string; mode?: string; trialEnd?: number; stripeCustomerId?: string; affiliateCode?: string };
   try {
     body = await req.json();
   } catch (_err) {
@@ -145,24 +158,54 @@ serve(async (req) => {
   const successUrl = body.successUrl || "https://example.com/success";
   const cancelUrl = body.cancelUrl || "https://example.com/cancel";
   const trialEnd = body.trialEnd;
+  const affiliateCode = normalizeAffiliateCode(body.affiliateCode);
 
   if (!priceId) return new Response("Missing priceId", { status: 400, headers: corsHeaders });
   if (!supabaseUid) return new Response("Missing supabaseUid", { status: 400, headers: corsHeaders });
 
   try {
+    const adminClient = createClient(projectUrl!, serviceRoleKey!);
+    let affiliatePartner: AffiliatePartner | null = null;
+
+    if (affiliateCode) {
+      const { data, error } = await adminClient
+        .from("affiliate_partners")
+        .select("id, code, commission_rate, stripe_promotion_code_id")
+        .ilike("code", affiliateCode)
+        .eq("active", true)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Affiliate validation failed (non-blocking):", error.message);
+      } else if (data) {
+        affiliatePartner = data as AffiliatePartner;
+      }
+    }
+
+    const checkoutMetadata: Record<string, string> = { supabase_uid: supabaseUid };
+    if (affiliatePartner) {
+      checkoutMetadata.affiliate_partner_id = affiliatePartner.id;
+      checkoutMetadata.affiliate_code = affiliatePartner.code;
+    }
+
     const sessionParams: any = {
       mode: mode as 'subscription' | 'payment',
       line_items: [{ price: priceId, quantity }],
       success_url: successUrl,
       cancel_url: cancelUrl,
-      metadata: { supabase_uid: supabaseUid },
-      allow_promotion_codes: true,
+      metadata: checkoutMetadata,
     };
+
+    if (affiliatePartner?.stripe_promotion_code_id) {
+      sessionParams.discounts = [{ promotion_code: affiliatePartner.stripe_promotion_code_id }];
+    } else {
+      sessionParams.allow_promotion_codes = true;
+    }
 
     // Add subscription_data only for subscription mode
     if (mode === 'subscription') {
       sessionParams.subscription_data = {
-        metadata: { supabase_uid: supabaseUid },
+        metadata: checkoutMetadata,
       };
 
       // If the client passes a trial end timestamp, defer billing until then

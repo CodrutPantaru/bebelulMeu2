@@ -2,12 +2,14 @@ import { Injectable, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { SupabaseService } from './supabase.service';
 import { AuthService } from './auth.service';
+import { AffiliateAttributionService } from './affiliate-attribution.service';
 
 @Injectable({ providedIn: 'root' })
 export class StripeService {
   private supabase = inject(SupabaseService).getClient();
   private auth = inject(AuthService);
   private translate = inject(TranslateService);
+  private affiliateAttribution = inject(AffiliateAttributionService);
 
   async startCheckout(
     priceId: string,
@@ -29,6 +31,7 @@ export class StripeService {
         successUrl: successUrl || `${window.location.origin}/?upgraded=1`,
         cancelUrl: cancelUrl || window.location.href,
         trialEnd: options?.trialEnd,
+        affiliateCode: this.affiliateAttribution.getAttribution()?.code,
       },
     });
 

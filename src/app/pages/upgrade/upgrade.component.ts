@@ -10,6 +10,7 @@ import { AnalyticsService } from '../../services/analytics.service';
 import { environment } from '../../../environments/environment';
 import { Header } from '../../components/header/header';
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
+import { AffiliateAttributionService } from '../../services/affiliate-attribution.service';
 
 @Component({
   selector: 'app-upgrade',
@@ -28,6 +29,7 @@ export class UpgradeComponent implements OnInit {
   private toast = inject(ToastService);
   private translate = inject(TranslateService);
   private analytics = inject(AnalyticsService);
+  private affiliateAttribution = inject(AffiliateAttributionService);
 
   getPlans() {
     return [
@@ -329,6 +331,7 @@ export class UpgradeComponent implements OnInit {
       feature: query.get('feature') || undefined,
       requestedTrial: query.get('trial') || undefined,
       requestedPlan: query.get('plan') || undefined,
+      affiliateCode: this.affiliateAttribution.getAttribution()?.code || undefined,
       ...extra,
     };
   }

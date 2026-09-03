@@ -45,6 +45,7 @@ import { ManifestService } from './services/manifest.service';
 import { EnvConfig } from './config/env.config';
 import { SeoService } from './services/seo.service';
 import { AnalyticsService } from './services/analytics.service';
+import { AffiliateAttributionService } from './services/affiliate-attribution.service';
 
 @Component({
   selector: 'app-root',
@@ -79,6 +80,7 @@ export class AppComponent implements OnInit, OnDestroy {
   protected auth = inject(AuthService);
   private seo = inject(SeoService);
   private analytics = inject(AnalyticsService);
+  private affiliateAttribution = inject(AffiliateAttributionService);
   private routerSub: Subscription | null = null;
 
   // Navigation state
@@ -155,6 +157,16 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnInit() {
     // Sync environment to window for early scripts (index.html)
     EnvConfig.syncToWindow();
+
+    const attribution = this.affiliateAttribution.captureFromCurrentUrl();
+    if (attribution) {
+      this.analytics.trackEvent({
+        category: 'Affiliate',
+        action: 'affiliate_visit',
+        label: attribution.code,
+        metadata: { landingPath: attribution.landingPath },
+      });
+    }
 
     // Initialize Capacitor for mobile platforms
     this.capacitor.initializeApp();

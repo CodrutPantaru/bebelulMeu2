@@ -47,6 +47,142 @@ function getUserId(event: Stripe.Event): string | null {
   }
 }
 
+type AffiliateMetadata = {
+  affiliate_partner_id?: string;
+  affiliate_code?: string;
+  supabase_uid?: string;
+};
+
+async function recordAffiliateConversion(event: Stripe.Event): Promise<void> {
+  let metadata: AffiliateMetadata = {};
+  let userId: string | null = null;
+  let grossAmount = 0;
+  let currency = "ron";
+  let sessionId: string | null = null;
+  let invoiceId: string | null = null;
+  let subscriptionId: string | null = null;
+  let paymentIntentId: string | null = null;
+  let conversionType: "one_time_payment" | "subscription_payment" | null = null;
+
+  if (event.type === "checkout.session.completed") {
+    const session = event.data.object as Stripe.Checkout.Session;
+    if (session.mode !== "payment") return;
+
+    metadata = (session.metadata || {}) as AffiliateMetadata;
+    userId = metadata.supabase_uid || null;
+    grossAmount = session.amount_total || 0;
+    currency = session.currency || currency;
+    sessionId = session.id;
+    paymentIntentId = typeof session.payment_intent === "string" ? session.payment_intent : null;
+    conversionType = "one_time_payment";
+  } else if (event.type === "invoice.paid") {
+    const invoice = event.data.object as Stripe.Invoice;
+    if (!invoice.subscription) return;
+
+    const subscription = await stripe.subscriptions.retrieve(invoice.subscription as string);
+    metadata = (subscription.metadata || {}) as AffiliateMetadata;
+    userId = metadata.supabase_uid || null;
+    grossAmount = invoice.amount_paid || 0;
+    currency = invoice.currency || currency;
+    invoiceId = invoice.id;
+    subscriptionId = subscription.id;
+    paymentIntentId = typeof (invoice as any).payment_intent === "string"
+      ? (invoice as any).payment_intent
+      : null;
+    conversionType = "subscription_payment";
+  } else {
+    return;
+  }
+
+  if (!conversionType || !metadata.affiliate_partner_id || !metadata.affiliate_code || grossAmount <= 0) {
+    return;
+  }
+
+  const { data: partner, error: partnerError } = await supabase
+    .from("affiliate_partners")
+    .select("id, code, commission_rate, active")
+    .eq("id", metadata.affiliate_partner_id)
+    .eq("active", true)
+    .maybeSingle();
+
+  if (partnerError) throw partnerError;
+  if (!partner || partner.code.toUpperCase() !== metadata.affiliate_code.toUpperCase()) return;
+
+  const commissionRate = Number(partner.commission_rate || 0);
+  const commissionAmount = Math.round(grossAmount * commissionRate / 100);
+  const occurredAt = new Date(event.created * 1000).toISOString();
+
+  const { error } = await supabase.from("affiliate_conversions").upsert({
+    partner_id: partner.id,
+    affiliate_code: partner.code,
+    user_id: userId,
+    stripe_event_id: event.id,
+    stripe_session_id: sessionId,
+    stripe_invoice_id: invoiceId,
+    stripe_subscription_id: subscriptionId,
+    stripe_payment_intent_id: paymentIntentId,
+    conversion_type: conversionType,
+    gross_amount: grossAmount,
+    currency,
+    commission_rate: commissionRate,
+    commission_amount: commissionAmount,
+    status: "confirmed",
+    occurred_at: occurredAt,
+  }, { onConflict: "stripe_event_id", ignoreDuplicates: true });
+
+  if (error) throw error;
+}
+
+async function reconcileAffiliateConversion(event: Stripe.Event): Promise<void> {
+  let paymentIntentId: string | null = null;
+  let refundedAmount = 0;
+  let paymentAmount = 0;
+  let status: "partially_refunded" | "refunded" | "disputed" | null = null;
+
+  if (event.type === "charge.refunded") {
+    const charge = event.data.object as Stripe.Charge;
+    paymentIntentId = typeof charge.payment_intent === "string" ? charge.payment_intent : null;
+    refundedAmount = charge.amount_refunded || 0;
+    paymentAmount = charge.amount || 0;
+    status = refundedAmount >= paymentAmount ? "refunded" : "partially_refunded";
+  } else if (event.type === "charge.dispute.created") {
+    const dispute = event.data.object as Stripe.Dispute;
+    const chargeId = typeof dispute.charge === "string" ? dispute.charge : dispute.charge?.id;
+    if (!chargeId) return;
+    const charge = await stripe.charges.retrieve(chargeId);
+    paymentIntentId = typeof charge.payment_intent === "string" ? charge.payment_intent : null;
+    status = "disputed";
+  } else {
+    return;
+  }
+
+  if (!paymentIntentId || !status) return;
+
+  const { data: conversion, error: findError } = await supabase
+    .from("affiliate_conversions")
+    .select("id, gross_amount, commission_amount")
+    .eq("stripe_payment_intent_id", paymentIntentId)
+    .maybeSingle();
+
+  if (findError) throw findError;
+  if (!conversion) return;
+
+  const commissionRefundedAmount = paymentAmount > 0
+    ? Math.round(Number(conversion.commission_amount) * refundedAmount / paymentAmount)
+    : 0;
+
+  const { error: updateError } = await supabase
+    .from("affiliate_conversions")
+    .update({
+      status,
+      refunded_amount: refundedAmount,
+      commission_refunded_amount: commissionRefundedAmount,
+    })
+    .eq("id", conversion.id);
+
+  if (updateError) throw updateError;
+}
+
 serve(async (req) => {
   const sig = req.headers.get("stripe-signature");
   const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
@@ -66,11 +202,11 @@ serve(async (req) => {
 
   const userId = getUserId(stripeEvent);
   console.log("User ID from metadata:", userId);
-  if (!userId) return new Response("No user id in metadata", { status: 200 });
 
   try {
     switch (stripeEvent.type) {
       case "checkout.session.completed": {
+        if (!userId) break;
         console.log("Setting plan to PRO for user:", userId);
         const session = stripeEvent.data.object as Stripe.Checkout.Session;
         
@@ -87,6 +223,7 @@ serve(async (req) => {
         break;
       }
       case "customer.subscription.updated": {
+        if (!userId) break;
         const sub = stripeEvent.data.object as Stripe.Subscription;
         const isActive = ["active", "trialing", "past_due", "unpaid"].includes(sub.status);
         console.log("Subscription updated, status:", sub.status, "isActive:", isActive);
@@ -94,6 +231,7 @@ serve(async (req) => {
         break;
       }
       case "customer.subscription.deleted": {
+        if (!userId) break;
         console.log("Subscription deleted for user:", userId);
         const sub = stripeEvent.data.object as Stripe.Subscription;
         await setPlan(userId, "free", "canceled", sub.customer as string);
@@ -102,9 +240,12 @@ serve(async (req) => {
       default:
         break;
     }
+
+    await recordAffiliateConversion(stripeEvent);
+    await reconcileAffiliateConversion(stripeEvent);
   } catch (err) {
-    console.error("Plan update failed", err);
-    return new Response(JSON.stringify({ error: "Plan update failed", details: String(err) }), { status: 500 });
+    console.error("Stripe webhook processing failed", err);
+    return new Response(JSON.stringify({ error: "Webhook processing failed", details: String(err) }), { status: 500 });
   }
 
   return new Response("ok", { status: 200 });
