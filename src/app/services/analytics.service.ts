@@ -388,8 +388,8 @@ export class AnalyticsService {
 
   private ensureGtagQueue(): void {
     window.dataLayer = window.dataLayer ?? [];
-    window.gtag = window.gtag ?? function (...args: unknown[]) {
-      window.dataLayer?.push(args);
+    window.gtag = window.gtag ?? function () {
+      window.dataLayer?.push(arguments);
     };
   }
 
