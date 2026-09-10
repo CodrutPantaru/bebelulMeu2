@@ -232,13 +232,16 @@ export class AnalyticsService {
         return;
       }
 
+      // Queue the standard Google tag commands before loading the provider.
+      // This matches Google's snippet while keeping the provider blocked until consent.
+      this.configureGoogleTag();
+
       const script = existing ?? this.document.createElement('script');
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(this.measurementId)}`;
       script.dataset['bebelulAnalytics'] = 'true';
       script.addEventListener('load', () => {
         script.dataset['loaded'] = 'true';
-        this.configureGoogleTag();
         resolve();
       }, { once: true });
       script.addEventListener('error', () => {
