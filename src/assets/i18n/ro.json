@@ -1152,7 +1152,14 @@
     "deleting": "⏳ Se șterge...",
     "deletePermanent": "🗑️ Șterge Permanent",
     "deleteAccountError": "A apărut o eroare la ștergerea contului.",
-    "chooseLanguage": "Alege limba"
+    "chooseLanguage": "Alege limba",
+    "privacyPreferences": "Confidențialitate și statistici",
+    "analyticsDescription": "Alege dacă ne permiți să colectăm statistici despre utilizarea aplicației.",
+    "analyticsToggle": "Permite statisticile de utilizare",
+    "analyticsEnabled": "Statisticile sunt permise",
+    "analyticsDisabled": "Statisticile sunt dezactivate",
+    "analyticsDataNote": "Nu trimitem numele copilului, date medicale, măsurători sau conținutul introdus în aplicație.",
+    "analyticsLearnMore": "Detalii în Politica de confidențialitate"
   },
   "treatments": {
     "title": "Tratamente",
@@ -2130,7 +2137,7 @@
     "subtitle": "Protecția datelor tale",
     "close": "Închide",
     "lastUpdated": "Ultima actualizare",
-    "lastUpdatedDate": "5 ianuarie 2026",
+    "lastUpdatedDate": "10 septembrie 2026",
     "introduction": "Introducere",
     "introText": "Mio Bebe nu colectează și nu stochează pe serverele noastre date despre copii. Procesăm doar adresa ta de email pentru autentificare. Datele despre copii rămân pe dispozitivul tău și, opțional, în folderul privat din contul tău Google Drive; nu păstrăm copii pe serverele noastre.",
     "dataCollection": "1. Ce date colectăm",
@@ -2177,9 +2184,25 @@
     "cookiesFunctionalDesc": "Folosim un cookie denumit \"user_country\" setat de Cloudflare Workers pentru a detecta țara ta și a afișa conținutul în limba corespunzătoare și produsele din magazinul Amazon local. Acest cookie nu te identifică personal și este utilizat exclusiv pentru localizare și preferințe. De asemenea, salvăm în localStorage consimțământul tău pentru cookie-uri și setările de localizare.",
     "cookiesAmazonTitle": "Cookie-uri de tracking Amazon (afiliere)",
     "cookiesAmazonDesc": "Link-urile noastre de afiliat Amazon pot seta cookie-uri cu o durată de până la 24 de ore pentru a atribui achizițiile eligibile. Nu primim date personale de la Amazon; primim doar rapoarte agregate despre conversii și venituri.",
+    "analyticsTitle": "Statistici opționale de utilizare",
+    "analyticsDesc": "Cu acordul tău, folosim Google Analytics 4 pentru a înțelege ce ecrane și funcții sunt utilizate și pentru a îmbunătăți aplicația. Temeiul juridic este consimțământul tău.",
+    "analyticsCollected": "Putem transmite momentul accesării, durata activă a sesiunii și a funcțiilor, ruta ecranului, denumirea evenimentului și informații tehnice generale despre dispozitiv și browser.",
+    "analyticsExcluded": "Nu transmitem identificatorul contului, adresa de email, numele copilului, date medicale, măsurători, temperaturi sau alte informații introduse despre copil.",
+    "analyticsProvider": "Furnizor: Google Ireland Limited. Pot exista transferuri internaționale conform garanțiilor descrise de Google.",
+    "analyticsRetention": "Datele la nivel de utilizator și eveniment sunt păstrate maximum 2 luni în proprietatea noastră Google Analytics.",
+    "analyticsConsent": "Google Analytics nu este încărcat înainte de acceptare. Poți refuza sau retrage acordul oricând din Setări, fără să pierzi funcționalități.",
     "localizationTitle": "Localizare prin Cloudflare (bazată pe IP)",
     "localizationDesc": "Țara este detectată la nivel de edge prin Cloudflare (pe baza IP-ului) și setăm cookie-ul \"user_country\". Nu stocăm identitatea ta și nu asociem IP-ul cu contul tău. Nu folosim aceste informații pentru profilare sau publicitate comportamentală.",
     "contactEmail": "Email: bebelulmeu.ro@gmail.com"
+  },
+  "analyticsConsent": {
+    "kicker": "Confidențialitate",
+    "title": "Ajută-ne să îmbunătățim Bebelul Meu",
+    "description": "Cu acordul tău, colectăm când este accesată aplicația, timpul activ, ecranele vizitate și funcțiile folosite. Nu trimitem datele personale sau medicale ale copilului.",
+    "necessaryNote": "Stocarea strict necesară pentru funcționarea aplicației rămâne activă. Alegerea ta nu limitează accesul la aplicație.",
+    "privacyLink": "Citește Politica de confidențialitate",
+    "reject": "Doar necesare",
+    "accept": "Permite statistici"
   },
   "modal": {
     "close": "Închide"

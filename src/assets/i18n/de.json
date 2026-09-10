@@ -1152,7 +1152,14 @@
     "deleting": "⏳ Wird gelöscht...",
     "deletePermanent": "🗑️ Dauerhaft löschen",
     "deleteAccountError": "Fehler beim Löschen des Kontos.",
-    "chooseLanguage": "Sprache wählen"
+    "chooseLanguage": "Sprache wählen",
+    "privacyPreferences": "Datenschutz und Statistik",
+    "analyticsDescription": "Legen Sie fest, ob wir Nutzungsstatistiken erfassen dürfen.",
+    "analyticsToggle": "Nutzungsstatistik erlauben",
+    "analyticsEnabled": "Statistik ist aktiviert",
+    "analyticsDisabled": "Statistik ist deaktiviert",
+    "analyticsDataNote": "Wir senden keine Namen von Kindern, Gesundheitsdaten, Messwerte oder eingegebene Inhalte.",
+    "analyticsLearnMore": "Mehr in der Datenschutzerklärung"
   },
   "treatments": {
     "title": "Behandlungen",
@@ -2127,7 +2134,7 @@
     "subtitle": "Schutz Ihrer Daten",
     "close": "Schließen",
     "lastUpdated": "Zuletzt aktualisiert",
-    "lastUpdatedDate": "5. Januar 2026",
+    "lastUpdatedDate": "10. September 2026",
     "introduction": "Einleitung",
     "introText": "Mio Bebe erhebt und speichert keine Kinderdaten auf unseren Servern. Wir verarbeiten nur Ihre E-Mail zur Authentifizierung. Kinderdaten bleiben auf Ihrem Gerät und optional in Ihrem privaten Google Drive.",
     "dataCollection": "1. Welche Daten wir erheben",
@@ -2174,9 +2181,25 @@
     "cookiesFunctionalDesc": "Wir verwenden ein von Cloudflare Workers gesetztes Cookie „user_country“, um Ihr Land zu erkennen und die richtige Sprache sowie den lokalen Amazon‑Shop anzuzeigen. Dieses Cookie identifiziert Sie nicht persönlich und dient ausschließlich der Lokalisierung und den Präferenzen. Außerdem speichern wir Ihre Einwilligung zu Cookies und Lokalisierung im localStorage.",
     "cookiesAmazonTitle": "Amazon-Tracking-Cookies (Affiliate)",
     "cookiesAmazonDesc": "Unsere Amazon‑Affiliate‑Links können Cookies bis zu 24 Stunden setzen, um qualifizierende Käufe zuzuordnen. Wir erhalten keine personenbezogenen Daten von Amazon; nur aggregierte Berichte zu Conversions/Umsätzen.",
+    "analyticsTitle": "Optionale Nutzungsstatistik",
+    "analyticsDesc": "Mit Ihrer Einwilligung verwenden wir Google Analytics 4, um genutzte Ansichten und Funktionen zu verstehen und die App zu verbessern.",
+    "analyticsCollected": "Übermittelt werden können Zugriffszeit, aktive Sitzungs- und Funktionsdauer, Seitenpfad, Ereignisname und allgemeine technische Angaben zu Gerät und Browser.",
+    "analyticsExcluded": "Wir übermitteln keine Konto-ID, E-Mail-Adresse, Namen von Kindern, Gesundheitsdaten, Messwerte oder andere eingegebene Kinderdaten.",
+    "analyticsProvider": "Anbieter: Google Ireland Limited. Internationale Übermittlungen können unter den von Google beschriebenen Garantien erfolgen.",
+    "analyticsRetention": "Nutzer- und Ereignisdaten werden in unserer Google-Analytics-Property höchstens 2 Monate gespeichert.",
+    "analyticsConsent": "Google Analytics wird vor Ihrer Zustimmung nicht geladen. Sie können jederzeit in den Einstellungen ablehnen oder widerrufen.",
     "localizationTitle": "Lokalisierung über Cloudflare (IP-basiert)",
     "localizationDesc": "Das Land wird am Edge durch Cloudflare anhand der IP erkannt und wir setzen das Cookie „user_country“. Wir speichern keine Identität und ordnen die IP nicht Ihrem Konto zu; keine Nutzung für Profiling oder verhaltensbasierte Werbung.",
     "contactEmail": "E-Mail: bebelulmeu.ro@gmail.com"
+  },
+  "analyticsConsent": {
+    "kicker": "Datenschutz",
+    "title": "Helfen Sie uns, Bebelul Meu zu verbessern",
+    "description": "Mit Ihrer Zustimmung erfassen wir Zugriffszeit, aktive Nutzungsdauer, besuchte Ansichten und genutzte Funktionen. Persönliche oder medizinische Daten des Kindes werden nicht gesendet.",
+    "necessaryNote": "Technisch notwendige Speicherung bleibt aktiv. Ihre Wahl schränkt die App nicht ein.",
+    "privacyLink": "Datenschutzerklärung lesen",
+    "reject": "Nur notwendige",
+    "accept": "Statistik erlauben"
   },
   "modal": {
     "close": "Schließen"

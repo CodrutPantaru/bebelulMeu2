@@ -24,6 +24,7 @@ import { ModalLayoutComponent } from './components/shared/modal-layout/modal-lay
 import { FreeTrialWelcomeComponent } from './components/free-trial-welcome/free-trial-welcome.component';
 import { ProGuestModalComponent } from './components/pro-guest-modal/pro-guest-modal.component';
 import { WelcomeModalComponent } from './components/welcome-modal/welcome-modal.component';
+import { PrivacyConsentComponent } from './components/privacy-consent/privacy-consent.component';
 import { Header } from './components/header/header';
 import { PageFooterComponent } from './components/page-footer/page-footer.component';
 import { Child } from './models/child.model';
@@ -49,7 +50,7 @@ import { AffiliateAttributionService } from './services/affiliate-attribution.se
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent, ProGuestModalComponent, WelcomeModalComponent, TranslateModule],
+  imports: [RouterOutlet, CommonModule, FormsModule, ToastContainerComponent, ModalLayoutComponent, FreeTrialWelcomeComponent, ProGuestModalComponent, WelcomeModalComponent, PrivacyConsentComponent, TranslateModule],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })

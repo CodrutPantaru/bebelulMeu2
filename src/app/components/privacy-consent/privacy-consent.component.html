@@ -1,0 +1,26 @@
+@if (consent.needsDecision()) {
+  <section
+    class="consent-panel"
+    role="dialog"
+    aria-modal="false"
+  aria-labelledby="analytics-consent-title"
+  aria-describedby="analytics-consent-description"
+  >
+    <div class="consent-copy">
+      <p class="consent-kicker">{{ 'analyticsConsent.kicker' | translate }}</p>
+      <h2 id="analytics-consent-title">{{ 'analyticsConsent.title' | translate }}</h2>
+      <p id="analytics-consent-description">{{ 'analyticsConsent.description' | translate }}</p>
+      <p class="consent-note">{{ 'analyticsConsent.necessaryNote' | translate }}</p>
+      <a routerLink="/privacy">{{ 'analyticsConsent.privacyLink' | translate }}</a>
+    </div>
+
+    <div class="consent-actions">
+      <button type="button" class="consent-button secondary" (click)="consent.rejectAnalytics()">
+        {{ 'analyticsConsent.reject' | translate }}
+      </button>
+      <button type="button" class="consent-button primary" (click)="consent.acceptAnalytics()">
+        {{ 'analyticsConsent.accept' | translate }}
+      </button>
+    </div>
+  </section>
+}

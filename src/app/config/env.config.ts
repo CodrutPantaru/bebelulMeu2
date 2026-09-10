@@ -17,7 +17,8 @@ export class EnvConfig {
 
     // Runtime override via injected window.__env__
     if (typeof window !== 'undefined' && (window as any).__env__) {
-      return (window as any).__env__[key] || fallback;
+      const value = (window as any).__env__[key];
+      return value === undefined || value === null || value === '' ? fallback : String(value);
     }
     return fallback;
   }
@@ -87,6 +88,10 @@ export class EnvConfig {
   // Feature Flags
   static get enableAnalytics(): boolean {
     return this.getBoolean('ENABLE_ANALYTICS', false);
+  }
+
+  static get gaMeasurementId(): string {
+    return this.get('GA_MEASUREMENT_ID', '');
   }
 
   static get enableErrorTracking(): boolean {

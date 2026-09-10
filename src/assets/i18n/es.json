@@ -1152,7 +1152,14 @@
     "deleting": "⏳ Borrando...",
     "deletePermanent": "🗑️ Borrar permanentemente",
     "deleteAccountError": "Error al borrar la cuenta.",
-    "chooseLanguage": "Elige idioma"
+    "chooseLanguage": "Elige idioma",
+    "privacyPreferences": "Privacidad y estadísticas",
+    "analyticsDescription": "Elige si nos permites recopilar estadísticas de uso.",
+    "analyticsToggle": "Permitir estadísticas de uso",
+    "analyticsEnabled": "Las estadísticas están activadas",
+    "analyticsDisabled": "Las estadísticas están desactivadas",
+    "analyticsDataNote": "No enviamos nombres de niños, datos de salud, medidas ni contenido introducido en la aplicación.",
+    "analyticsLearnMore": "Más información en la Política de privacidad"
   },
   "treatments": {
     "title": "Tratamientos",
@@ -2127,7 +2134,7 @@
     "subtitle": "Protección de datos",
     "close": "Cerrar",
     "lastUpdated": "Última actualización",
-    "lastUpdatedDate": "5 de enero de 2026",
+    "lastUpdatedDate": "10 de septiembre de 2026",
     "introduction": "Intro",
     "introText": "No guardamos datos de niños en servidores. Solo tu email para entrar. Los datos del bebé están en tu móvil o tu Drive.",
     "dataCollection": "1. Qué recogemos",
@@ -2174,9 +2181,25 @@
     "cookiesFunctionalDesc": "Usamos una cookie \"user_country\" establecida por Cloudflare Workers para detectar tu país y mostrar el idioma correcto y la tienda local de Amazon. Esta cookie no te identifica personalmente y se usa solo para localización y preferencias. También guardamos en localStorage tu consentimiento para cookies y los ajustes de localización.",
     "cookiesAmazonTitle": "Cookies de seguimiento de Amazon (afiliados)",
     "cookiesAmazonDesc": "Nuestros enlaces de afiliado de Amazon pueden establecer cookies de hasta 24 horas para atribuir compras elegibles. No recibimos datos personales de Amazon; solo informes agregados de conversiones/ingresos.",
+    "analyticsTitle": "Estadísticas de uso opcionales",
+    "analyticsDesc": "Con tu consentimiento usamos Google Analytics 4 para conocer las pantallas y funciones utilizadas y mejorar la aplicación.",
+    "analyticsCollected": "Podemos enviar la hora de acceso, la duración activa de la sesión y de las funciones, la ruta de la pantalla, el nombre del evento e información técnica general del dispositivo y navegador.",
+    "analyticsExcluded": "No enviamos identificadores de cuenta, correo electrónico, nombres de niños, datos de salud, medidas ni otros datos introducidos sobre el niño.",
+    "analyticsProvider": "Proveedor: Google Ireland Limited. Pueden existir transferencias internacionales con las garantías descritas por Google.",
+    "analyticsRetention": "Los datos de usuario y eventos se conservan un máximo de 2 meses en nuestra propiedad de Google Analytics.",
+    "analyticsConsent": "Google Analytics no se carga antes de aceptar. Puedes rechazar o retirar el consentimiento en Ajustes sin perder funciones.",
     "localizationTitle": "Localización vía Cloudflare (basada en IP)",
     "localizationDesc": "El país se detecta en el edge por Cloudflare (basado en IP) y establecemos la cookie \"user_country\". No almacenamos tu identidad ni asociamos la IP con tu cuenta; no usamos esto para perfiles ni publicidad comportamental.",
     "contactEmail": "Correo electrónico: bebelulmeu.ro@gmail.com"
+  },
+  "analyticsConsent": {
+    "kicker": "Privacidad",
+    "title": "Ayúdanos a mejorar Bebelul Meu",
+    "description": "Con tu consentimiento recopilamos cuándo se accede a la aplicación, el tiempo activo, las pantallas visitadas y las funciones utilizadas. No enviamos datos personales ni médicos del niño.",
+    "necessaryNote": "El almacenamiento estrictamente necesario permanece activo. Tu elección no limita la aplicación.",
+    "privacyLink": "Leer la Política de privacidad",
+    "reject": "Solo necesarias",
+    "accept": "Permitir estadísticas"
   },
   "modal": {
     "close": "Cerrar"

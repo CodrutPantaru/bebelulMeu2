@@ -13,6 +13,7 @@ import { PageFooterComponent } from '../../components/page-footer/page-footer.co
 import { APP_VERSION } from '../../version';
 import { ModalService } from '../../services/modal.service';
 import { PlatformConfigService } from '../../services/platform-config.service';
+import { ConsentService } from '../../services/consent.service';
 
 @Component({
   selector: 'app-settings',
@@ -31,6 +32,7 @@ export class SettingsComponent {
   private translate = inject(TranslateService);
   private document = inject(DOCUMENT);
   private platformConfig = inject(PlatformConfigService);
+  protected consent = inject(ConsentService);
 
   isAdSupported = this.platformConfig.hasAds;
 
@@ -70,6 +72,10 @@ export class SettingsComponent {
 
   goToChangelog(): void {
     this.router.navigate(['/changelog']);
+  }
+
+  setAnalyticsConsent(allowed: boolean): void {
+    this.consent.setAnalyticsAllowed(allowed);
   }
 
 

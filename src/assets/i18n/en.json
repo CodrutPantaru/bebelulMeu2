@@ -1152,7 +1152,14 @@
     "deleting": "⏳ Deleting...",
     "deletePermanent": "🗑️ Delete Permanently",
     "deleteAccountError": "Error deleting account.",
-    "chooseLanguage": "Choose language"
+    "chooseLanguage": "Choose language",
+    "privacyPreferences": "Privacy and analytics",
+    "analyticsDescription": "Choose whether you allow us to collect usage statistics.",
+    "analyticsToggle": "Allow usage analytics",
+    "analyticsEnabled": "Analytics are enabled",
+    "analyticsDisabled": "Analytics are disabled",
+    "analyticsDataNote": "We do not send child names, health data, measurements, or content entered in the app.",
+    "analyticsLearnMore": "Read the Privacy Policy"
   },
   "treatments": {
     "title": "Treatments",
@@ -2130,7 +2137,7 @@
     "subtitle": "Protecting your data",
     "close": "Close",
     "lastUpdated": "Last updated",
-    "lastUpdatedDate": "January 5, 2026",
+    "lastUpdatedDate": "September 10, 2026",
     "introduction": "Introduction",
     "introText": "Mio Bebe does not collect or store child data on our servers. We only process your email for authentication. Child data stays on your device and, optionally, in your private Google Drive folder.",
     "dataCollection": "1. What data we collect",
@@ -2177,9 +2184,25 @@
     "cookiesFunctionalDesc": "We use a \"user_country\" cookie set by Cloudflare Workers to detect your country and show the right language and local Amazon store. This cookie does not identify you personally and is used only for localization and preferences. We also store your consent for cookies and localization in localStorage.",
     "cookiesAmazonTitle": "Amazon tracking cookies (affiliate)",
     "cookiesAmazonDesc": "Our Amazon affiliate links may set cookies for up to 24 hours to attribute qualifying purchases. We do not receive your personal data from Amazon; only aggregated conversion/revenue reports.",
+    "analyticsTitle": "Optional usage analytics",
+    "analyticsDesc": "With your consent, we use Google Analytics 4 to understand which screens and features are used and improve the app. The legal basis is your consent.",
+    "analyticsCollected": "We may send the access time, active session and feature duration, screen route, event name, and general technical information about the device and browser.",
+    "analyticsExcluded": "We do not send account identifiers, email addresses, child names, health data, measurements, temperatures, or other information entered about a child.",
+    "analyticsProvider": "Provider: Google Ireland Limited. International transfers may occur under the safeguards described by Google.",
+    "analyticsRetention": "User-level and event-level data is retained for a maximum of 2 months in our Google Analytics property.",
+    "analyticsConsent": "Google Analytics is not loaded before acceptance. You can refuse or withdraw consent at any time in Settings without losing functionality.",
     "localizationTitle": "Localization via Cloudflare (IP-based)",
     "localizationDesc": "Country is detected at the edge by Cloudflare (based on IP) and we set the \"user_country\" cookie. We do not store your identity or associate the IP with your account, and we do not use this for profiling or behavioral advertising.",
     "contactEmail": "Email: bebelulmeu.ro@gmail.com"
+  },
+  "analyticsConsent": {
+    "kicker": "Privacy",
+    "title": "Help us improve Bebelul Meu",
+    "description": "With your consent, we collect when the app is accessed, active time, screens visited, and features used. We do not send the child's personal or health data.",
+    "necessaryNote": "Storage strictly necessary for the app remains active. Your choice does not limit access to the app.",
+    "privacyLink": "Read the Privacy Policy",
+    "reject": "Necessary only",
+    "accept": "Allow analytics"
   },
   "modal": {
     "close": "Close"

@@ -18,8 +18,11 @@ export const environment = {
     getPriceId: (period: 'monthly' | 'quarterly' | 'biannual' | 'annual' | 'lifetime') => EnvConfig.getStripePriceId(period),
   },
   googleClientId: EnvConfig.googleClientId,
+  analytics: {
+    measurementId: EnvConfig.get('GA_MEASUREMENT_ID', 'G-2H2QD3MGNL'),
+  },
   features: {
-    enableAnalytics: EnvConfig.enableAnalytics,
+    enableAnalytics: EnvConfig.getBoolean('ENABLE_ANALYTICS', true),
     enableErrorTracking: EnvConfig.enableErrorTracking,
     adSupported: EnvConfig.adSupported,
   },

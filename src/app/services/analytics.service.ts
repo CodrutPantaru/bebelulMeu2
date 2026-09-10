@@ -1,109 +1,171 @@
-import { Injectable, inject } from '@angular/core';
-import { Router, NavigationEnd } from '@angular/router';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { DestroyRef, Injectable, PLATFORM_ID, effect, inject } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
+import { ConsentService } from './consent.service';
 
-interface AnalyticsEvent {
+export interface AnalyticsEvent {
   category: string;
   action: string;
   label?: string;
   value?: number;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
+}
+
+type Gtag = (command: string, target: unknown, parameters?: Record<string, unknown>) => void;
+
+interface FeatureVisit {
+  key: string;
+  path: string;
+  activeSince: number | null;
+  engagedMs: number;
+}
+
+const FEATURE_BY_ROUTE: Readonly<Record<string, string>> = {
+  timeline: 'timeline',
+  measurements: 'growth',
+  temperature: 'temperature',
+  'diaper-history': 'diaper_history',
+  diapers: 'diapers',
+  sleeping: 'sleep',
+  meds: 'medicine',
+  formula: 'formula',
+  reports: 'reports',
+  diversificare: 'diversification',
+  feeding: 'feeding',
+  teething: 'teething',
+  development: 'development',
+  treatments: 'treatments',
+  resources: 'articles',
+  'data-backup': 'backup',
+};
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: Gtag;
+  }
 }
 
 @Injectable({ providedIn: 'root' })
 export class AnalyticsService {
-  private router = inject(Router);
-  private enabled = environment.features.enableAnalytics && environment.production;
-  private sessionId = this.generateSessionId();
+  private readonly router = inject(Router);
+  private readonly consent = inject(ConsentService);
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly measurementId = environment.analytics.measurementId.trim();
+  private readonly configured =
+    environment.features.enableAnalytics && /^G-[A-Z0-9]+$/i.test(this.measurementId);
+  private readonly allowedMetadataKeys = new Set([
+    'affiliateCode', 'articleCategory', 'articleId', 'articleSlug', 'authMode',
+    'billingMode', 'durationSeconds', 'engagedSeconds', 'entryPath', 'exitReason',
+    'feature', 'featureKey', 'from', 'hasProAccess', 'hasUsedTrial', 'isLoggedIn',
+    'landingPath', 'language', 'path', 'planId', 'planName', 'platform', 'redirectTo',
+    'requestedPlan', 'requestedTrial', 'retries', 'selectedPlan', 'source',
+    'sourceArticleCategory', 'sourceArticleId', 'sourceArticleSlug',
+    'targetArticleCategory', 'targetArticleId', 'targetArticleSlug', 'trialDaysLeft',
+    'upgraded',
+  ]);
+
+  private providerReady = false;
+  private scriptPromise: Promise<void> | null = null;
+  private lastTrackedPath: string | null = null;
+  private sessionStartedAt: number | null = null;
+  private sessionActiveSince: number | null = null;
+  private sessionEngagedMs = 0;
+  private currentFeature: FeatureVisit | null = null;
+
+  private readonly handleVisibilityChange = (): void => {
+    if (!this.providerReady) return;
+
+    if (this.document.visibilityState === 'hidden') {
+      this.pauseActiveTimers();
+      return;
+    }
+
+    const now = Date.now();
+    this.sessionActiveSince ??= now;
+    if (this.currentFeature) this.currentFeature.activeSince ??= now;
+  };
+
+  private readonly handlePageHide = (): void => this.finishSession('page_hide');
+  private readonly handlePageShow = (): void => {
+    if (!this.providerReady || this.sessionStartedAt !== null) return;
+    this.startSession();
+    this.handleNavigation(this.router.url || '/');
+  };
 
   constructor() {
-    this.initializeRouteTracking();
-  }
+    if (this.canUseBrowser() && this.configured) {
+      this.initializeConsentDefaults();
+    }
 
-  private initializeRouteTracking(): void {
-    // Auto-track page views on route changes
     this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event: NavigationEnd) => {
-        this.trackPageView(event.urlAfterRedirects);
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event) => this.handleNavigation(event.urlAfterRedirects));
+
+    if (this.canUseBrowser()) {
+      this.document.addEventListener('visibilitychange', this.handleVisibilityChange);
+      window.addEventListener('pagehide', this.handlePageHide);
+      window.addEventListener('pageshow', this.handlePageShow);
+      this.destroyRef.onDestroy(() => {
+        this.document.removeEventListener('visibilitychange', this.handleVisibilityChange);
+        window.removeEventListener('pagehide', this.handlePageHide);
+        window.removeEventListener('pageshow', this.handlePageShow);
       });
+    }
+
+    effect(() => {
+      const allowed = this.consent.analyticsAllowed();
+      if (!this.configured || !this.canUseBrowser()) return;
+      if (allowed) void this.enableProvider();
+      else this.disableProvider();
+    });
   }
 
   trackPageView(pagePath: string): void {
-    if (!this.enabled) {
-      return;
-    }
-
-    // Google Analytics 4 (gtag.js)
-    if (typeof (window as any).gtag === 'function') {
-      (window as any).gtag('event', 'page_view', {
-        page_path: pagePath,
-        page_title: document.title,
-      });
-    }
-
-    // Plausible Analytics
-    if (typeof (window as any).plausible === 'function') {
-      (window as any).plausible('pageview');
-    }
+    if (!this.canTrack()) return;
+    const path = this.sanitizePath(pagePath);
+    window.gtag?.('event', 'page_view', {
+      page_path: path,
+      page_title: this.document.title.slice(0, 100),
+    });
+    this.lastTrackedPath = path;
   }
 
   trackEvent(event: AnalyticsEvent): void {
-    if (!this.enabled) {
-      return;
-    }
+    if (!this.canTrack()) return;
+    const action = this.normalizeName(event.action);
+    if (!action) return;
 
-    // Google Analytics 4
-    if (typeof (window as any).gtag === 'function') {
-      (window as any).gtag('event', event.action, {
-        event_category: event.category,
-        event_label: event.label,
-        value: event.value,
-        ...event.metadata,
-      });
+    const parameters: Record<string, unknown> = {
+      event_category: this.sanitizeText(event.category),
+      ...this.sanitizeMetadata(event.metadata),
+    };
+    const label = this.sanitizeToken(event.label);
+    if (label) parameters['event_label'] = label;
+    if (typeof event.value === 'number' && Number.isFinite(event.value)) {
+      parameters['value'] = event.value;
     }
-
-    // Plausible Analytics
-    if (typeof (window as any).plausible === 'function') {
-      (window as any).plausible(event.action, {
-        props: {
-          category: event.category,
-          label: event.label,
-          ...event.metadata,
-        },
-      });
-    }
+    window.gtag?.('event', action, parameters);
   }
 
-  trackUserAction(action: string, label?: string, metadata?: Record<string, any>): void {
-    this.trackEvent({
-      category: 'User Action',
-      action,
-      label,
-      metadata,
-    });
+  trackUserAction(action: string, label?: string, metadata?: Record<string, unknown>): void {
+    this.trackEvent({ category: 'User Action', action, label, metadata });
   }
 
-  trackError(error: string, metadata?: Record<string, any>): void {
+  trackError(errorCode: string, metadata?: Record<string, unknown>): void {
     this.trackEvent({
       category: 'Error',
-      action: error,
-      metadata: {
-        ...metadata,
-        sessionId: this.sessionId,
-        timestamp: new Date().toISOString(),
-      },
+      action: 'app_error',
+      metadata: { ...metadata, source: this.normalizeName(errorCode) },
     });
   }
 
-  trackConversion(type: string, value?: number, metadata?: Record<string, any>): void {
-    this.trackEvent({
-      category: 'Conversion',
-      action: type,
-      value,
-      metadata,
-    });
+  trackConversion(type: string, value?: number, metadata?: Record<string, unknown>): void {
+    this.trackEvent({ category: 'Conversion', action: type, value, metadata });
   }
 
   trackTiming(category: string, variable: string, time: number): void {
@@ -111,11 +173,286 @@ export class AnalyticsService {
       category: 'Timing',
       action: variable,
       value: time,
-      metadata: { timingCategory: category },
+      metadata: { source: category },
     });
   }
 
-  private generateSessionId(): string {
-    return `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+  private initializeConsentDefaults(): void {
+    this.ensureGtagQueue();
+    window.gtag?.('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500,
+    });
+  }
+
+  private async enableProvider(): Promise<void> {
+    this.ensureGtagQueue();
+    window.gtag?.('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+
+    try {
+      await this.loadGoogleTag();
+      if (!this.consent.analyticsAllowed()) return;
+      this.providerReady = true;
+      this.startSession();
+      this.handleNavigation(this.router.url || '/');
+    } catch {
+      this.providerReady = false;
+    }
+  }
+
+  private disableProvider(): void {
+    this.providerReady = false;
+    this.resetUsageTracking();
+    window.gtag?.('consent', 'update', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+    this.clearAnalyticsCookies();
+  }
+
+  private loadGoogleTag(): Promise<void> {
+    if (this.scriptPromise) return this.scriptPromise;
+
+    this.scriptPromise = new Promise<void>((resolve, reject) => {
+      this.ensureGtagQueue();
+      const existing = this.document.querySelector<HTMLScriptElement>('script[data-bebelul-analytics]');
+      if (existing?.dataset['loaded'] === 'true') {
+        this.configureGoogleTag();
+        resolve();
+        return;
+      }
+
+      const script = existing ?? this.document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(this.measurementId)}`;
+      script.dataset['bebelulAnalytics'] = 'true';
+      script.addEventListener('load', () => {
+        script.dataset['loaded'] = 'true';
+        this.configureGoogleTag();
+        resolve();
+      }, { once: true });
+      script.addEventListener('error', () => {
+        this.scriptPromise = null;
+        reject(new Error('Analytics provider could not be loaded.'));
+      }, { once: true });
+      if (!existing) this.document.head.appendChild(script);
+    });
+    return this.scriptPromise;
+  }
+
+  private configureGoogleTag(): void {
+    window.gtag?.('js', new Date());
+    window.gtag?.('config', this.measurementId, {
+      send_page_view: false,
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+  }
+
+  private handleNavigation(pagePath: string): void {
+    if (!this.canTrack()) return;
+
+    const path = this.sanitizePath(pagePath);
+    this.finishFeature('navigation');
+    if (this.lastTrackedPath !== path) this.trackPageView(path);
+    this.startFeature(path);
+  }
+
+  private startSession(): void {
+    if (!this.canTrack() || this.sessionStartedAt !== null) return;
+
+    const now = Date.now();
+    this.sessionStartedAt = now;
+    this.sessionActiveSince = this.document.visibilityState === 'hidden' ? null : now;
+    this.sessionEngagedMs = 0;
+    this.trackEvent({
+      category: 'App Lifecycle',
+      action: 'app_open',
+      metadata: {
+        entryPath: this.sanitizePath(this.router.url || '/'),
+        language: this.document.documentElement.lang || 'unknown',
+      },
+    });
+  }
+
+  private finishSession(exitReason: string): void {
+    if (!this.canTrack() || this.sessionStartedAt === null) return;
+
+    const now = Date.now();
+    this.pauseActiveTimers(now);
+    this.finishFeature(exitReason, now);
+
+    window.gtag?.('event', 'app_session_end', {
+      event_category: 'App Lifecycle',
+      duration_seconds: this.secondsBetween(this.sessionStartedAt, now),
+      engaged_seconds: this.millisecondsToSeconds(this.sessionEngagedMs),
+      exit_reason: exitReason,
+      transport_type: 'beacon',
+    });
+
+    this.sessionStartedAt = null;
+    this.sessionActiveSince = null;
+    this.sessionEngagedMs = 0;
+    this.lastTrackedPath = null;
+  }
+
+  private startFeature(path: string): void {
+    const featureKey = this.featureForPath(path);
+    if (!featureKey) return;
+
+    const now = Date.now();
+    this.currentFeature = {
+      key: featureKey,
+      path,
+      activeSince: this.document.visibilityState === 'hidden' ? null : now,
+      engagedMs: 0,
+    };
+    this.trackEvent({
+      category: 'Feature Usage',
+      action: 'feature_view',
+      label: featureKey,
+      metadata: { featureKey, path },
+    });
+  }
+
+  private finishFeature(exitReason: string, now = Date.now()): void {
+    if (!this.currentFeature) return;
+
+    this.accumulateFeatureTime(now);
+    const durationSeconds = this.millisecondsToSeconds(this.currentFeature.engagedMs);
+    if (durationSeconds > 0 && this.canTrack()) {
+      this.trackEvent({
+        category: 'Feature Usage',
+        action: 'feature_engagement',
+        label: this.currentFeature.key,
+        value: durationSeconds,
+        metadata: {
+          featureKey: this.currentFeature.key,
+          path: this.currentFeature.path,
+          durationSeconds,
+          exitReason,
+        },
+      });
+    }
+    this.currentFeature = null;
+  }
+
+  private pauseActiveTimers(now = Date.now()): void {
+    if (this.sessionActiveSince !== null) {
+      this.sessionEngagedMs += Math.max(0, now - this.sessionActiveSince);
+      this.sessionActiveSince = null;
+    }
+    this.accumulateFeatureTime(now);
+  }
+
+  private accumulateFeatureTime(now: number): void {
+    if (!this.currentFeature || this.currentFeature.activeSince === null) return;
+    this.currentFeature.engagedMs += Math.max(0, now - this.currentFeature.activeSince);
+    this.currentFeature.activeSince = null;
+  }
+
+  private featureForPath(path: string): string | null {
+    const firstSegment = path.split('/').filter(Boolean)[0];
+    return firstSegment ? FEATURE_BY_ROUTE[firstSegment] ?? null : null;
+  }
+
+  private millisecondsToSeconds(milliseconds: number): number {
+    return Math.max(0, Math.round(milliseconds / 1000));
+  }
+
+  private secondsBetween(start: number, end: number): number {
+    return this.millisecondsToSeconds(Math.max(0, end - start));
+  }
+
+  private resetUsageTracking(): void {
+    this.sessionStartedAt = null;
+    this.sessionActiveSince = null;
+    this.sessionEngagedMs = 0;
+    this.currentFeature = null;
+    this.lastTrackedPath = null;
+  }
+
+  private ensureGtagQueue(): void {
+    window.dataLayer = window.dataLayer ?? [];
+    window.gtag = window.gtag ?? function (...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+  }
+
+  private canTrack(): boolean {
+    return this.configured && this.providerReady && this.canUseBrowser() && this.consent.analyticsAllowed();
+  }
+
+  private canUseBrowser(): boolean {
+    return isPlatformBrowser(this.platformId);
+  }
+
+  private sanitizeMetadata(metadata?: Record<string, unknown>): Record<string, unknown> {
+    if (!metadata) return {};
+    return Object.entries(metadata).reduce<Record<string, unknown>>((result, [key, value]) => {
+      if (!this.allowedMetadataKeys.has(key)) return result;
+      const sanitized = this.sanitizeValue(value);
+      if (sanitized !== undefined) result[this.toSnakeCase(key)] = sanitized;
+      return result;
+    }, {});
+  }
+
+  private sanitizeValue(value: unknown): string | number | boolean | undefined {
+    if (typeof value === 'boolean') return value;
+    if (typeof value === 'number' && Number.isFinite(value)) return value;
+    if (typeof value === 'string') return this.sanitizeText(value);
+    return undefined;
+  }
+
+  private sanitizePath(path: string): string {
+    const clean = path.split('?')[0].split('#')[0];
+    return clean.startsWith('/') ? clean.slice(0, 120) : `/${clean.slice(0, 119)}`;
+  }
+
+  private sanitizeToken(value?: string): string | undefined {
+    if (!value) return undefined;
+    const clean = value.trim().slice(0, 80);
+    return /^[a-zA-Z0-9_./-]+$/.test(clean) ? clean : undefined;
+  }
+
+  private sanitizeText(value: string): string {
+    return value.trim().replace(/[\r\n\t]+/g, ' ').slice(0, 80);
+  }
+
+  private normalizeName(value: string): string {
+    return value.trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40);
+  }
+
+  private toSnakeCase(value: string): string {
+    return value.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`).slice(0, 40);
+  }
+
+  private clearAnalyticsCookies(): void {
+    const hostParts = this.document.location.hostname.split('.');
+    const domains = ['', this.document.location.hostname];
+    if (hostParts.length >= 2) domains.push(`.${hostParts.slice(-2).join('.')}`);
+
+    const names = this.document.cookie.split(';')
+      .map((cookie) => cookie.split('=')[0]?.trim())
+      .filter((name): name is string => !!name &&
+        (name === '_ga' || name === '_gid' || name === '_gat' || name.startsWith('_ga_')));
+
+    for (const name of names) {
+      for (const domain of domains) {
+        const domainPart = domain ? `;domain=${domain}` : '';
+        this.document.cookie = `${name}=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT;SameSite=Lax${domainPart}`;
+      }
+    }
   }
 }

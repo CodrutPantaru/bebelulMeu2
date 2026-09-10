@@ -1152,7 +1152,14 @@
     "deleting": "⏳ Excluindo...",
     "deletePermanent": "🗑️ Excluir Permanentemente",
     "deleteAccountError": "Ocorreu um erro ao excluir a conta.",
-    "chooseLanguage": "Escolher idioma"
+    "chooseLanguage": "Escolher idioma",
+    "privacyPreferences": "Privacidade e estatísticas",
+    "analyticsDescription": "Escolha se nos permite recolher estatísticas de utilização.",
+    "analyticsToggle": "Permitir estatísticas de utilização",
+    "analyticsEnabled": "As estatísticas estão ativas",
+    "analyticsDisabled": "As estatísticas estão desativadas",
+    "analyticsDataNote": "Não enviamos nomes de crianças, dados de saúde, medições ou conteúdo introduzido na aplicação.",
+    "analyticsLearnMore": "Mais informações na Política de Privacidade"
   },
   "treatments": {
     "title": "Tratamentos",
@@ -2127,7 +2134,7 @@
     "subtitle": "Proteção dos seus dados",
     "close": "Fechar",
     "lastUpdated": "Última atualização",
-    "lastUpdatedDate": "5 de janeiro de 2026",
+    "lastUpdatedDate": "10 de setembro de 2026",
     "introduction": "Introdução",
     "introText": "O Mio Bebe não recolhe nem armazena nos nossos servidores dados sobre crianças. Processamos apenas o seu e-mail para autenticação. Os dados das crianças permanecem no seu dispositivo e, opcionalmente, na pasta privada da sua conta Google Drive.",
     "dataCollection": "1. Que dados recolhemos",
@@ -2174,9 +2181,25 @@
     "cookiesFunctionalDesc": "Usamos o cookie \"user_country\" definido pelo Cloudflare Workers para detectar seu país e mostrar o idioma correto e a loja local da Amazon. Esse cookie não o identifica pessoalmente e é usado apenas para localização e preferências. Também salvamos no localStorage seu consentimento de cookies e as configurações de localização.",
     "cookiesAmazonTitle": "Cookies de rastreamento da Amazon (afiliados)",
     "cookiesAmazonDesc": "Nossos links de afiliado da Amazon podem definir cookies temporários (normalmente até 24 horas) para atribuir compras qualificadas. Não recebemos seus dados pessoais da Amazon; apenas relatórios agregados de conversões/receitas.",
+    "analyticsTitle": "Estatísticas de utilização opcionais",
+    "analyticsDesc": "Com o seu consentimento, usamos o Google Analytics 4 para perceber que ecrãs e funções são usados e melhorar a aplicação.",
+    "analyticsCollected": "Podemos enviar a hora de acesso, a duração ativa da sessão e das funções, o caminho do ecrã, o nome do evento e informações técnicas gerais do dispositivo e navegador.",
+    "analyticsExcluded": "Não enviamos ID da conta, e-mail, nomes de crianças, dados de saúde, medições ou outros dados introduzidos sobre a criança.",
+    "analyticsProvider": "Fornecedor: Google Ireland Limited. Podem ocorrer transferências internacionais segundo as garantias descritas pela Google.",
+    "analyticsRetention": "Os dados de utilizador e eventos são mantidos por um máximo de 2 meses na nossa propriedade Google Analytics.",
+    "analyticsConsent": "O Google Analytics não é carregado antes da aceitação. Pode recusar ou retirar o consentimento nas Definições sem perder funcionalidades.",
     "localizationTitle": "Localização via Cloudflare (com base em IP)",
     "localizationDesc": "O país é detectado na borda pela Cloudflare (com base no IP) e definimos o cookie \"user_country\". Não armazenamos sua identidade nem associamos o IP à sua conta; não usamos isso para perfis nem publicidade comportamental.",
     "contactEmail": "E-mail: bebelulmeu.ro@gmail.com"
+  },
+  "analyticsConsent": {
+    "kicker": "Privacidade",
+    "title": "Ajude-nos a melhorar o Bebelul Meu",
+    "description": "Com o seu consentimento, recolhemos a hora de acesso à aplicação, o tempo ativo, os ecrãs visitados e as funções usadas. Não enviamos dados pessoais ou médicos da criança.",
+    "necessaryNote": "O armazenamento estritamente necessário permanece ativo. A sua escolha não limita a aplicação.",
+    "privacyLink": "Ler a Política de Privacidade",
+    "reject": "Apenas necessários",
+    "accept": "Permitir estatísticas"
   },
   "modal": {
     "close": "Fechar"

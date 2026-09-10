@@ -1,0 +1,130 @@
+:host {
+  position: relative;
+  z-index: 10020;
+}
+
+.consent-panel {
+  position: fixed;
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: end;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #e8edf5;
+  background: #0b1729;
+  border: 1px solid #29405f;
+  border-radius: 8px;
+  box-shadow: 0 24px 64px rgba(2, 10, 24, 0.34);
+}
+
+.consent-copy {
+  min-width: 0;
+}
+
+.consent-kicker {
+  margin: 0 0 6px;
+  color: #4fd1c5;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+p {
+  margin: 10px 0 0;
+  color: #c7d2e2;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.consent-note {
+  color: #9eb0c8;
+  font-size: 13px;
+}
+
+a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #7de2d9;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consent-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.consent-button {
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.consent-button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.consent-button.secondary {
+  color: #e8edf5;
+  background: transparent;
+  border-color: #58708f;
+}
+
+.consent-button.primary {
+  color: #061725;
+  background: #2dd4bf;
+  border-color: #2dd4bf;
+}
+
+.consent-button:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 700px) {
+  .consent-panel {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .consent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .consent-button {
+    width: 100%;
+    padding: 0 12px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 390px) {
+  .consent-actions {
+    grid-template-columns: 1fr;
+  }
+}

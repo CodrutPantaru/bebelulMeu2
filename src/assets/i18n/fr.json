@@ -1152,7 +1152,14 @@
     "deleting": "⏳ Suppression...",
     "deletePermanent": "🗑️ Supprimer",
     "deleteAccountError": "Erreur de suppression.",
-    "chooseLanguage": "Choisir la langue"
+    "chooseLanguage": "Choisir la langue",
+    "privacyPreferences": "Confidentialité et statistiques",
+    "analyticsDescription": "Choisissez si vous nous autorisez à collecter des statistiques d’utilisation.",
+    "analyticsToggle": "Autoriser les statistiques d’utilisation",
+    "analyticsEnabled": "Les statistiques sont activées",
+    "analyticsDisabled": "Les statistiques sont désactivées",
+    "analyticsDataNote": "Nous n’envoyons ni nom d’enfant, ni donnée de santé, ni mesure, ni contenu saisi dans l’application.",
+    "analyticsLearnMore": "En savoir plus dans la Politique de confidentialité"
   },
   "treatments": {
     "title": "Traitements",
@@ -2127,7 +2134,7 @@
     "subtitle": "Protection de vos données",
     "close": "Fermer",
     "lastUpdated": "Mis à jour",
-    "lastUpdatedDate": "5 janvier 2026",
+    "lastUpdatedDate": "10 septembre 2026",
     "introduction": "Intro",
     "introText": "Mio Bebe ne stocke pas les données enfants sur serveur. Seul votre e-mail est traité. Les données restent sur l'appareil ou votre Drive privé.",
     "dataCollection": "1. Données collectées",
@@ -2174,9 +2181,25 @@
     "cookiesFunctionalDesc": "Nous utilisons un cookie \"user_country\" défini par Cloudflare Workers pour détecter votre pays et afficher la bonne langue et la boutique Amazon locale. Ce cookie ne vous identifie pas personnellement et sert uniquement à la localisation et aux préférences. Nous enregistrons aussi dans le localStorage votre consentement aux cookies et aux réglages de localisation.",
     "cookiesAmazonTitle": "Cookies de suivi Amazon (affiliation)",
     "cookiesAmazonDesc": "Nos liens d’affiliation Amazon peuvent définir des cookies jusqu’à 24 h afin d’attribuer les achats éligibles. Nous ne recevons pas vos données personnelles d’Amazon ; uniquement des rapports agrégés sur conversions/recettes.",
+    "analyticsTitle": "Statistiques d’utilisation facultatives",
+    "analyticsDesc": "Avec votre consentement, nous utilisons Google Analytics 4 pour comprendre les écrans et fonctions utilisés et améliorer l’application.",
+    "analyticsCollected": "Nous pouvons transmettre l’heure d’accès, la durée active de la session et des fonctions, le chemin de l’écran, le nom de l’événement et des informations techniques générales sur l’appareil et le navigateur.",
+    "analyticsExcluded": "Nous ne transmettons aucun identifiant de compte, e-mail, nom d’enfant, donnée de santé, mesure ou autre donnée saisie sur l’enfant.",
+    "analyticsProvider": "Fournisseur : Google Ireland Limited. Des transferts internationaux peuvent avoir lieu selon les garanties décrites par Google.",
+    "analyticsRetention": "Les données utilisateur et événement sont conservées au maximum 2 mois dans notre propriété Google Analytics.",
+    "analyticsConsent": "Google Analytics n’est pas chargé avant votre accord. Vous pouvez refuser ou retirer votre consentement dans les Paramètres sans perdre de fonctions.",
     "localizationTitle": "Localisation via Cloudflare (basée sur l’IP)",
     "localizationDesc": "Le pays est détecté à l’edge par Cloudflare (sur la base de l’IP) et nous définissons le cookie \"user_country\". Nous ne stockons pas votre identité ni n’associons l’IP à votre compte ; aucune utilisation pour profilage ou publicité comportementale.",
     "contactEmail": "Courriel : bebelulmeu.ro@gmail.com"
+  },
+  "analyticsConsent": {
+    "kicker": "Confidentialité",
+    "title": "Aidez-nous à améliorer Bebelul Meu",
+    "description": "Avec votre accord, nous collectons l’heure d’accès à l’application, le temps actif, les écrans visités et les fonctions utilisées. Aucune donnée personnelle ou médicale de l’enfant n’est envoyée.",
+    "necessaryNote": "Le stockage strictement nécessaire reste actif. Votre choix ne limite pas l’application.",
+    "privacyLink": "Lire la Politique de confidentialité",
+    "reject": "Nécessaires uniquement",
+    "accept": "Autoriser les statistiques"
   },
   "modal": {
     "close": "Fermer"
