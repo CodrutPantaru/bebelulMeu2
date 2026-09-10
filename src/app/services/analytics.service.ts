@@ -13,7 +13,10 @@ export interface AnalyticsEvent {
   metadata?: Record<string, unknown>;
 }
 
-type Gtag = (command: string, target: unknown, parameters?: Record<string, unknown>) => void;
+type GtagArguments =
+  | [command: string, target: unknown]
+  | [command: string, target: unknown, parameters: Record<string, unknown>];
+type Gtag = (...args: GtagArguments) => void;
 
 interface FeatureVisit {
   key: string;
@@ -388,7 +391,7 @@ export class AnalyticsService {
 
   private ensureGtagQueue(): void {
     window.dataLayer = window.dataLayer ?? [];
-    window.gtag = window.gtag ?? function () {
+    window.gtag = window.gtag ?? function (..._args: GtagArguments) {
       window.dataLayer?.push(arguments);
     };
   }
@@ -400,7 +403,16 @@ export class AnalyticsService {
   ): void {
     this.ensureGtagQueue();
     const gtag = window.gtag;
-    if (gtag) gtag(command, target, parameters);
+    if (!gtag) return;
+
+    // `gtag('js', new Date())` must contain exactly two arguments. Passing an
+    // explicit third `undefined` prevents the Google tag from starting.
+    if (parameters === undefined) {
+      gtag(command, target);
+      return;
+    }
+
+    gtag(command, target, parameters);
   }
 
   private canTrack(): boolean {

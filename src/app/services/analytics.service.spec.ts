@@ -48,6 +48,8 @@ describe('AnalyticsService consent gate', () => {
   });
 
   it('loads Google Analytics only after acceptance', () => {
+    const gtag = vi.fn();
+    window.gtag = gtag;
     TestBed.inject(AnalyticsService);
     const consent = TestBed.inject(ConsentService);
 
@@ -57,6 +59,9 @@ describe('AnalyticsService consent gate', () => {
     const script = document.querySelector<HTMLScriptElement>('script[data-bebelul-analytics]');
     expect(script).not.toBeNull();
     expect(script?.src).toContain('G-TEST123');
+
+    const jsCall = gtag.mock.calls.find(([command]) => command === 'js');
+    expect(jsCall).toEqual(['js', expect.any(Date)]);
   });
 
   it('keeps Google Analytics unloaded after rejection', () => {
