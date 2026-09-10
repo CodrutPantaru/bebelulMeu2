@@ -128,7 +128,7 @@ export class AnalyticsService {
   trackPageView(pagePath: string): void {
     if (!this.canTrack()) return;
     const path = this.sanitizePath(pagePath);
-    window.gtag?.('event', 'page_view', {
+    this.emitGtag('event', 'page_view', {
       page_path: path,
       page_title: this.document.title.slice(0, 100),
     });
@@ -149,7 +149,7 @@ export class AnalyticsService {
     if (typeof event.value === 'number' && Number.isFinite(event.value)) {
       parameters['value'] = event.value;
     }
-    window.gtag?.('event', action, parameters);
+    this.emitGtag('event', action, parameters);
   }
 
   trackUserAction(action: string, label?: string, metadata?: Record<string, unknown>): void {
@@ -179,7 +179,7 @@ export class AnalyticsService {
 
   private initializeConsentDefaults(): void {
     this.ensureGtagQueue();
-    window.gtag?.('consent', 'default', {
+    this.emitGtag('consent', 'default', {
       analytics_storage: 'denied',
       ad_storage: 'denied',
       ad_user_data: 'denied',
@@ -190,7 +190,7 @@ export class AnalyticsService {
 
   private async enableProvider(): Promise<void> {
     this.ensureGtagQueue();
-    window.gtag?.('consent', 'update', {
+    this.emitGtag('consent', 'update', {
       analytics_storage: 'granted',
       ad_storage: 'denied',
       ad_user_data: 'denied',
@@ -211,7 +211,7 @@ export class AnalyticsService {
   private disableProvider(): void {
     this.providerReady = false;
     this.resetUsageTracking();
-    window.gtag?.('consent', 'update', {
+    this.emitGtag('consent', 'update', {
       analytics_storage: 'denied',
       ad_storage: 'denied',
       ad_user_data: 'denied',
@@ -254,8 +254,8 @@ export class AnalyticsService {
   }
 
   private configureGoogleTag(): void {
-    window.gtag?.('js', new Date());
-    window.gtag?.('config', this.measurementId, {
+    this.emitGtag('js', new Date());
+    this.emitGtag('config', this.measurementId, {
       send_page_view: false,
       anonymize_ip: true,
       allow_google_signals: false,
@@ -296,7 +296,7 @@ export class AnalyticsService {
     this.pauseActiveTimers(now);
     this.finishFeature(exitReason, now);
 
-    window.gtag?.('event', 'app_session_end', {
+    this.emitGtag('event', 'app_session_end', {
       event_category: 'App Lifecycle',
       duration_seconds: this.secondsBetween(this.sessionStartedAt, now),
       engaged_seconds: this.millisecondsToSeconds(this.sessionEngagedMs),
@@ -391,6 +391,16 @@ export class AnalyticsService {
     window.gtag = window.gtag ?? function (...args: unknown[]) {
       window.dataLayer?.push(args);
     };
+  }
+
+  private emitGtag(
+    command: string,
+    target: unknown,
+    parameters?: Record<string, unknown>,
+  ): void {
+    this.ensureGtagQueue();
+    const gtag = window.gtag;
+    if (gtag) gtag(command, target, parameters);
   }
 
   private canTrack(): boolean {
