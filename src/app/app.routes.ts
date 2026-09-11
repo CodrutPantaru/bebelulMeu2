@@ -217,6 +217,12 @@ export const routes: Routes = [
       import('./pages/sleeping/sleeping.component').then((m) => m.SleepingComponent),
     data: { seo: { title: 'Somn - Bebelul Meu', noindex: true } },
   },
+  {
+    path: 'care/:section',
+    loadComponent: () =>
+      import('./pages/care-hub/care-hub.component').then((m) => m.CareHubComponent),
+    data: { seo: { title: 'Coordonarea ingrijirii - Bebelul Meu', noindex: true } },
+  },
 
   // Inventory/Info pages
   {

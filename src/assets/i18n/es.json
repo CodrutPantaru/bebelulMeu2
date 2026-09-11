@@ -128,6 +128,9 @@
     "development": "Desarrollo",
     "reports": "Informes",
     "diaperHistory": "Historial de pañales",
+    "family": "Mi familia",
+    "handoff": "Resumen del turno",
+    "pediatric": "Visita pediátrica",
     "deleteChild": "Eliminar perfil"
   },
   "auth": {
@@ -2887,6 +2890,16 @@
     "totalDay": "Total day",
     "pageOf": "Page {{current}} of {{total}}",
     "missingSectionsNotice": "Sections {{sections}} have no recorded data for the report period ({{period}})."
+  },
+  "care": {
+    "subtitle": "Simple coordination for everyday care", "navigation": "Care coordination sections", "forChild": "For", "localDataNote": "Local data included in your Google Drive backup", "notRecorded": "Not recorded", "onePerLine": "Write one item per line.", "share": "Share",
+    "tabs": { "family": "My family", "handoff": "Shift summary", "pediatric": "Pediatric visit" },
+    "roles": { "mother": "Mother", "father": "Father", "partner": "Partner", "grandmother": "Grandmother", "grandfather": "Grandfather", "nanny": "Nanny", "other": "Other" },
+    "messages": { "memberSaved": "Family member saved.", "memberDeleted": "Family member deleted.", "caregiverChanged": "The caregiver on duty was updated.", "invalidInterval": "Choose a valid interval with the start before the end.", "handoffSaved": "Shift handoff saved.", "visitSaved": "Visit saved.", "visitCompleted": "Visit marked as completed.", "copied": "Summary copied.", "copyFailed": "The summary could not be shared or copied." },
+    "family": { "eyebrow": "Care team", "title": "Who cares for your child", "description": "Add close caregivers and mark who is currently on duty. Profiles do not send invitations or automatically grant data access.", "add": "Add member", "addFirst": "Add first person", "edit": "Edit member", "name": "Name", "role": "Role", "phone": "Phone", "notes": "Notes", "onDuty": "Currently on duty", "onDutyShort": "On duty", "setOnDuty": "Set on duty", "emptyTitle": "Add your care team", "emptyText": "Start with the people who care for your child most often.", "localNote": "This profile is for local organization only and will be included in your Drive backup.", "deleteTitle": "Delete member?", "deleteMessage": "{{name}} will be removed from your family list." },
+    "handoff": { "eyebrow": "Clear handoff", "title": "Shift summary", "description": "Automatically review what happened in a time range, add important details, and share the summary with the next caregiver.", "quickRange": "Quick range", "fromTime": "From", "toTime": "To", "fromPerson": "Handing over", "toPerson": "Taking over", "unassigned": "Not selected", "lastEvents": "Latest activities", "priorities": "Next steps / priorities", "prioritiesPlaceholder": "Next dose at 18:00\nPrepare another bottle", "note": "Note for the next shift", "notePlaceholder": "Mood, preferences, or other useful details", "save": "Save handoff", "history": "Saved handoffs", "shareTitle": "Shift summary", "shareHeading": "Care summary for {{child}}", "deleteTitle": "Delete summary?", "deleteMessage": "This saved handoff will be removed." },
+    "summary": { "feedings": "Feedings", "sleep": "Sleep", "sessions": "sessions", "diapers": "Diapers", "doses": "Doses", "temperature": "Latest temperature", "lastFeeding": "Last feeding", "lastSleep": "Last wake-up", "lastDiaper": "Last diaper", "lastDose": "Last dose" },
+    "pediatric": { "eyebrow": "Prepared appointment", "title": "Pediatric visit", "description": "Prepare questions, symptoms, and a seven-day summary, then keep the recommendations you receive.", "add": "Schedule visit", "edit": "Edit visit", "date": "Date and time", "status": "Status", "doctor": "Doctor", "doctorMissing": "Doctor not specified", "clinic": "Office / clinic", "reason": "Reason for visit", "symptoms": "Symptoms and observations", "questions": "Questions for the doctor", "questionsPlaceholder": "Is weight gain appropriate?\nWhat should we monitor until the next checkup?", "questionsCount": "prepared questions", "preparationNotes": "Other appointment notes", "planned": "Planned visits", "completed": "Completed visits", "plannedBadge": "Planned", "completedBadge": "Completed", "past": "Date has passed", "markCompleted": "Complete visit", "emptyPlannedTitle": "No planned visits", "emptyPlannedText": "Add the next checkup and prepare your questions in advance.", "afterVisit": "After the visit", "outcome": "Outcome", "recommendations": "Doctor's recommendations", "nextVisit": "Next checkup", "noOutcome": "No outcome was added.", "lastSevenDays": "Last 7 days", "latestWeight": "Latest weight", "latestHeight": "Latest height", "latestHead": "Latest head circumference", "activeTreatments": "Active treatments", "shareTitle": "Pediatric visit brief", "shareHeading": "Visit brief for {{child}}", "deleteTitle": "Delete visit?", "deleteMessage": "The appointment and its notes will be deleted.", "disclaimer": "This brief organizes data entered in the app. It does not diagnose conditions or replace a medical assessment. Contact medical services in an emergency." }
   },
   "welcomeHero": {
     "defaultTitle": "Hola! Bienvenido a MioBebe.",

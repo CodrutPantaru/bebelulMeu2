@@ -25,6 +25,7 @@ import { DevelopmentService } from './development.service';
 import { TreatmentService } from './treatment.service';
 import { UserScopedStorageService } from './user-scoped-storage.service';
 import { I18nService } from './i18n.service';
+import { CareCoordinationService } from './care-coordination.service';
 
 export interface StorageData {
   children: Child[];
@@ -47,6 +48,7 @@ export class StorageService {
   private treatmentService = inject(TreatmentService);
   private scopedStorage = inject(UserScopedStorageService);
   private i18nService = inject(I18nService);
+  private careCoordinationService = inject(CareCoordinationService);
 
   // Folosim semnale pentru a monitoriza copiii și copilul activ
   children = signal<Child[]>(this.loadChildren());
@@ -336,6 +338,7 @@ export class StorageService {
   }
 
   exportAllDataForDrive(): any {
+    const careData = this.careCoordinationService.exportData();
     return {
       children: this.children(),
       activeChildId: this.activeChildId(),
@@ -354,6 +357,7 @@ export class StorageService {
       temperatures: this.temperatureService.getAllTemperatures()(),
       developments: this.developmentService.exportData(),
       vaccineDoneMap: this.vaccineDoneMap(),
+      ...careData,
       exportedAt: new Date().toISOString()
     };
   }
@@ -473,6 +477,15 @@ export class StorageService {
       // Load vaccine records
       if (data.vaccineDoneMap && typeof data.vaccineDoneMap === 'object') {
         this.saveVaccineDoneMap(data.vaccineDoneMap);
+      }
+
+      if (data.familyMembers || data.shiftHandoffs || data.pediatricVisits) {
+        this.careCoordinationService.setFromDrive({
+          familyMembers: data.familyMembers,
+          activeCaregiverId: data.activeCaregiverId,
+          shiftHandoffs: data.shiftHandoffs,
+          pediatricVisits: data.pediatricVisits,
+        });
       }
 
       const driveSummary = {
@@ -704,6 +717,19 @@ export class StorageService {
           console.error('Error loading vaccine records from Drive:', err);
           throw err;
         }
+      }
+
+      if (data.familyMembers || data.shiftHandoffs || data.pediatricVisits) {
+        this.careCoordinationService.setFromDrive({
+          familyMembers: data.familyMembers,
+          activeCaregiverId: data.activeCaregiverId,
+          shiftHandoffs: Array.isArray(data.shiftHandoffs)
+            ? data.shiftHandoffs.filter((handoff: any) => selectedChildIds.includes(handoff.childId))
+            : undefined,
+          pediatricVisits: Array.isArray(data.pediatricVisits)
+            ? data.pediatricVisits.filter((visit: any) => selectedChildIds.includes(visit.childId))
+            : undefined,
+        });
       }
     } catch (err) {
       console.error('Error processing Drive data:', err);

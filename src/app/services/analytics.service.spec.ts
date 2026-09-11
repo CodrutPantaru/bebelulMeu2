@@ -25,6 +25,7 @@ describe('AnalyticsService consent gate', () => {
         provideRouter([
           { path: 'feeding', component: AnalyticsTestPage },
           { path: 'sleeping', component: AnalyticsTestPage },
+          { path: 'care/:section', component: AnalyticsTestPage },
         ]),
       ],
     });
@@ -130,6 +131,14 @@ describe('AnalyticsService consent gate', () => {
       'event',
       'feature_engagement',
       expect.objectContaining({ feature_key: 'feeding', duration_seconds: 4 }),
+    );
+
+    now.mockReturnValue(7_000);
+    await router.navigateByUrl('/care/pediatric');
+    expect(gtag).toHaveBeenCalledWith(
+      'event',
+      'feature_view',
+      expect.objectContaining({ feature_key: 'pediatric_visit' }),
     );
   });
 

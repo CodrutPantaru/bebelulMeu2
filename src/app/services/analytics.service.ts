@@ -24,7 +24,12 @@ export type CoreAnalyticsAction =
   | 'dose_logged'
   | 'report_exported'
   | 'drive_backup_uploaded'
-  | 'drive_backup_restored';
+  | 'drive_backup_restored'
+  | 'family_member_saved'
+  | 'shift_handoff_saved'
+  | 'pediatric_visit_saved'
+  | 'pediatric_visit_completed'
+  | 'care_summary_shared';
 
 export type CoreAnalyticsFeature =
   | 'feeding'
@@ -34,7 +39,10 @@ export type CoreAnalyticsFeature =
   | 'growth'
   | 'treatments'
   | 'reports'
-  | 'backup';
+  | 'backup'
+  | 'family'
+  | 'shift_summary'
+  | 'pediatric_visit';
 
 type GtagArguments =
   | [command: string, target: unknown]
@@ -65,6 +73,9 @@ const FEATURE_BY_ROUTE: Readonly<Record<string, string>> = {
   treatments: 'treatments',
   resources: 'articles',
   'data-backup': 'backup',
+  'care/family': 'family',
+  'care/handoff': 'shift_summary',
+  'care/pediatric': 'pediatric_visit',
 };
 
 declare global {
@@ -400,8 +411,11 @@ export class AnalyticsService {
   }
 
   private featureForPath(path: string): string | null {
-    const firstSegment = path.split('/').filter(Boolean)[0];
-    return firstSegment ? FEATURE_BY_ROUTE[firstSegment] ?? null : null;
+    const segments = path.split('/').filter(Boolean);
+    if (segments.length === 0) return null;
+
+    const nestedRoute = segments.slice(0, 2).join('/');
+    return FEATURE_BY_ROUTE[nestedRoute] ?? FEATURE_BY_ROUTE[segments[0]] ?? null;
   }
 
   private millisecondsToSeconds(milliseconds: number): number {

@@ -438,6 +438,30 @@ export class LandingComponent implements OnInit, OnDestroy {
         action: () => this.navigateToReports(),
       },
       {
+        id: 'family',
+        title: 'toolButton.family',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        color: 'teal',
+        isPro: false,
+        action: () => this.navigateToCare('family'),
+      },
+      {
+        id: 'handoff',
+        title: 'toolButton.handoff',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M7 7h11l-3-3M17 17H6l3 3M18 7l-3 3M6 17l3-3"/></svg>',
+        color: 'amber',
+        isPro: false,
+        action: () => this.navigateToCare('handoff'),
+      },
+      {
+        id: 'pediatric',
+        title: 'toolButton.pediatric',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 2v20M2 12h20"/></svg>',
+        color: 'rose',
+        isPro: false,
+        action: () => this.navigateToCare('pediatric'),
+      },
+      {
         id: 'diapers',
         title: 'toolButton.diaperHistory',
         icon: '<path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/><path d="M220,180c0,8-6,12-12,12H180c-6,0-12-4-12-12v-4c0-4,2-8,6-10l12-6c2-1,4-1,6,0l12,6c4,2,6,6,6,10v4Z" opacity="0.9"/><ellipse cx="196" cy="170" rx="18" ry="8" opacity="0.7"/>',
@@ -2111,6 +2135,13 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.storage.setActiveChild(childId);
       this.router.navigate(['/reports']);
     });
+  }
+
+  navigateToCare(section: 'family' | 'handoff' | 'pediatric') {
+    const childId = this.selectedChildIdOrActive();
+    if (!childId) return;
+    this.storage.setActiveChild(childId);
+    this.router.navigate(['/care', section]);
   }
 
   navigateToExport() {

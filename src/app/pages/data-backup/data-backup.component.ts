@@ -302,6 +302,8 @@ export class DataBackupComponent {
       payload.vaccineDoneMap = {};
       payload.diaperChanges = [];
       payload.temperatures = [];
+      payload.shiftHandoffs = [];
+      payload.pediatricVisits = [];
       
       // Process children selected from both (merge)
       for (const childId of mergeIds) {
@@ -320,6 +322,8 @@ export class DataBackupComponent {
         payload.diapers.push(...this.mergeArrays(localData.diapers, driveData?.diapers, childId));
         payload.temperatures.push(...this.mergeArrays(localData.temperatures, driveData?.temperatures, childId));
         payload.diaperChanges.push(...this.mergeArrays(localData.diaperChanges, driveData?.diaperChanges, childId));
+        payload.shiftHandoffs.push(...this.mergeArrays(localData.shiftHandoffs || [], driveData?.shiftHandoffs, childId));
+        payload.pediatricVisits.push(...this.mergeArrays(localData.pediatricVisits || [], driveData?.pediatricVisits, childId));
         
         if (localData.vaccineDoneMap[childId]) payload.vaccineDoneMap[childId] = localData.vaccineDoneMap[childId];
         else if (driveData?.vaccineDoneMap?.[childId]) payload.vaccineDoneMap[childId] = driveData.vaccineDoneMap[childId];
@@ -341,6 +345,8 @@ export class DataBackupComponent {
         payload.diapers.push(...localData.diapers.filter((d: any) => d.childId === childId));
         payload.temperatures.push(...localData.temperatures.filter((t: any) => t.childId === childId));
         payload.diaperChanges.push(...localData.diaperChanges.filter((dc: any) => dc.childId === childId));
+        payload.shiftHandoffs.push(...(localData.shiftHandoffs || []).filter((handoff: any) => handoff.childId === childId));
+        payload.pediatricVisits.push(...(localData.pediatricVisits || []).filter((visit: any) => visit.childId === childId));
         
         if (localData.vaccineDoneMap[childId]) payload.vaccineDoneMap[childId] = localData.vaccineDoneMap[childId];
       }
@@ -362,6 +368,8 @@ export class DataBackupComponent {
           if (driveData.diapers) payload.diapers.push(...driveData.diapers.filter((d: any) => d.childId === childId));
           if (driveData.temperatures) payload.temperatures.push(...driveData.temperatures.filter((t: any) => t.childId === childId));
           if (driveData.diaperChanges) payload.diaperChanges.push(...driveData.diaperChanges.filter((dc: any) => dc.childId === childId));
+          if (driveData.shiftHandoffs) payload.shiftHandoffs.push(...driveData.shiftHandoffs.filter((handoff: any) => handoff.childId === childId));
+          if (driveData.pediatricVisits) payload.pediatricVisits.push(...driveData.pediatricVisits.filter((visit: any) => visit.childId === childId));
           
           if (driveData.vaccineDoneMap?.[childId]) payload.vaccineDoneMap[childId] = driveData.vaccineDoneMap[childId];
         }
@@ -371,6 +379,8 @@ export class DataBackupComponent {
       payload.medicines = localData.medicines;
       payload.foods = localData.foods;
       payload.formulas = localData.formulas;
+      payload.familyMembers = this.mergeById(localData.familyMembers || [], driveData?.familyMembers || []);
+      payload.activeCaregiverId = localData.activeCaregiverId || driveData?.activeCaregiverId || null;
       
       await this.drive.syncToDrive(payload);
       this.analytics.trackCoreAction('drive_backup_uploaded', 'backup');
@@ -443,8 +453,8 @@ export class DataBackupComponent {
         map.set(item.id, item);
       } else {
         // Keep most recent (compare timestamps if available)
-        const localTime = new Date(item.timestamp || item.date || 0).getTime();
-        const driveTime = new Date(existing.timestamp || existing.date || 0).getTime();
+        const localTime = this.itemTimestamp(item);
+        const driveTime = this.itemTimestamp(existing);
         if (localTime >= driveTime) {
           map.set(item.id, item);
         }
@@ -452,6 +462,26 @@ export class DataBackupComponent {
     }
     
     return Array.from(map.values());
+  }
+
+  private mergeById(localArray: any[], driveArray: any[]): any[] {
+    const merged = new Map<string, any>();
+    for (const item of [...driveArray, ...localArray]) {
+      if (item?.id) merged.set(item.id, item);
+    }
+    return Array.from(merged.values());
+  }
+
+  private itemTimestamp(item: any): number {
+    return new Date(
+      item.updatedAt ||
+      item.lastModified ||
+      item.createdAt ||
+      item.scheduledAt ||
+      item.timestamp ||
+      item.date ||
+      0,
+    ).getTime();
   }
 
   goBack(): void {

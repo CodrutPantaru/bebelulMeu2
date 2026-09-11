@@ -12,7 +12,15 @@
       [ngClass]="isDarkMode ? 'back-button-dark' : 'back-button-light'"
       class="flex flex-col items-center justify-center gap-0.5 px-3 md:px-4 py-2 rounded-xl font-black shadow-lg transition-all active:scale-95 uppercase tracking-wide"
     >
-      <span class="text-base">←</span>
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m7-7-7 7 7 7" />
+      </svg>
       <span class="text-[11px] md:text-xs">{{ backLabel | translate }}</span>
     </button>
 
@@ -48,7 +56,19 @@
             <span class="icon-svg" [innerHTML]="addIconSvg"></span>
           </ng-container>
           <ng-template #textIcon>
-            <span class="text-lg">{{ addIcon }}</span>
+            @if (addIcon === '+') {
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14" />
+              </svg>
+            } @else {
+              <span class="text-lg">{{ addIcon }}</span>
+            }
           </ng-template>
         </ng-template>
       </ng-container>

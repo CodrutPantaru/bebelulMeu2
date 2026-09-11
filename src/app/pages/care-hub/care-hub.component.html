@@ -1,0 +1,383 @@
+<app-header
+  [showBack]="true"
+  backRoute="/"
+  [title]="headerTitleKey() | translate"
+  [subtitle]="'care.subtitle' | translate"
+  icon="👥"
+></app-header>
+
+<main class="care-page">
+  <div class="care-shell">
+    <nav class="care-tabs" [attr.aria-label]="'care.navigation' | translate">
+      <button type="button" [class.active]="section() === 'family'" (click)="openSection('family')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>{{ 'care.tabs.family' | translate }}</span>
+      </button>
+      <button type="button" [class.active]="section() === 'handoff'" (click)="openSection('handoff')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3M18 7l-3 3M6 17l3-3"/></svg>
+        <span>{{ 'care.tabs.handoff' | translate }}</span>
+      </button>
+      <button type="button" [class.active]="section() === 'pediatric'" (click)="openSection('pediatric')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg>
+        <span>{{ 'care.tabs.pediatric' | translate }}</span>
+      </button>
+    </nav>
+
+    <div class="child-context">
+      <div class="child-mark">{{ activeChild()?.name?.charAt(0)?.toUpperCase() }}</div>
+      <div>
+        <span>{{ 'care.forChild' | translate }}</span>
+        <strong>{{ activeChild()?.name }}</strong>
+      </div>
+      <p>{{ 'care.localDataNote' | translate }}</p>
+    </div>
+
+    @if (section() === 'family') {
+      <section class="view-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">{{ 'care.family.eyebrow' | translate }}</p>
+            <h1>{{ 'care.family.title' | translate }}</h1>
+            <p>{{ 'care.family.description' | translate }}</p>
+          </div>
+          <button type="button" class="primary-action" (click)="openAddMember()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            {{ 'care.family.add' | translate }}
+          </button>
+        </div>
+
+        <div class="duty-band">
+          <div class="status-dot"></div>
+          <div>
+            <span>{{ 'care.family.onDuty' | translate }}</span>
+            <strong>{{ memberName(activeCaregiverId() || undefined) }}</strong>
+          </div>
+          @if (familyMembers().length) {
+            <select [ngModel]="activeCaregiverId() || ''" (ngModelChange)="setActiveCaregiver($event)">
+              <option value="">{{ 'care.handoff.unassigned' | translate }}</option>
+              @for (member of familyMembers(); track member.id) {
+                <option [value]="member.id">{{ member.name }}</option>
+              }
+            </select>
+          }
+        </div>
+
+        <div class="member-list">
+          @for (member of familyMembers(); track member.id) {
+            <article class="member-card" [class.on-duty]="activeCaregiverId() === member.id">
+              <div class="avatar">{{ memberInitials(member.name) }}</div>
+              <div class="member-info">
+                <div class="member-title-row">
+                  <h2>{{ member.name }}</h2>
+                  @if (activeCaregiverId() === member.id) {
+                    <span class="status-label">{{ 'care.family.onDutyShort' | translate }}</span>
+                  }
+                </div>
+                <p class="role">{{ roleLabel(member.role) }}</p>
+                @if (member.phone) {
+                  <a [href]="'tel:' + member.phone">{{ member.phone }}</a>
+                }
+                @if (member.notes) {
+                  <p class="notes">{{ member.notes }}</p>
+                }
+              </div>
+              <div class="icon-actions">
+                @if (activeCaregiverId() !== member.id) {
+                  <button type="button" (click)="setActiveCaregiver(member.id)" [title]="'care.family.setOnDuty' | translate">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 12 2 2 4-4M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/></svg>
+                  </button>
+                }
+                <button type="button" (click)="openEditMember(member)" [title]="'common.edit' | translate">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+                </button>
+                <button type="button" class="danger" (click)="deleteMember(member)" [title]="'common.delete' | translate">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v6M14 11v6"/></svg>
+                </button>
+              </div>
+            </article>
+          } @empty {
+            <div class="empty-state">
+              <div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M16 11h6"/></svg></div>
+              <h2>{{ 'care.family.emptyTitle' | translate }}</h2>
+              <p>{{ 'care.family.emptyText' | translate }}</p>
+              <button type="button" class="primary-action" (click)="openAddMember()">{{ 'care.family.addFirst' | translate }}</button>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    @if (section() === 'handoff') {
+      <section class="view-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">{{ 'care.handoff.eyebrow' | translate }}</p>
+            <h1>{{ 'care.handoff.title' | translate }}</h1>
+            <p>{{ 'care.handoff.description' | translate }}</p>
+          </div>
+        </div>
+
+        <div class="range-band">
+          <div class="preset-row" role="group" [attr.aria-label]="'care.handoff.quickRange' | translate">
+            @for (hours of [4, 8, 12, 24]; track hours) {
+              <button type="button" (click)="setPresetHours(hours)">{{ hours }}h</button>
+            }
+          </div>
+          <div class="field-grid two-columns">
+            <label>
+              <span>{{ 'care.handoff.fromTime' | translate }}</span>
+              <input type="datetime-local" [ngModel]="handoffFrom()" (ngModelChange)="handoffFrom.set($event)" />
+            </label>
+            <label>
+              <span>{{ 'care.handoff.toTime' | translate }}</span>
+              <input type="datetime-local" [ngModel]="handoffTo()" (ngModelChange)="handoffTo.set($event)" />
+            </label>
+          </div>
+        </div>
+
+        @if (currentSummary(); as summary) {
+          <div class="summary-grid">
+            <article class="summary-tile teal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8v4H8zM7 6h10l2 4v12H5V10zM9 13h6M12 10v6"/></svg>
+              <strong>{{ summary.feedingCount }}</strong>
+              <span>{{ 'care.summary.feedings' | translate }}</span>
+              <small>{{ summary.totalMilkMl }} ml</small>
+            </article>
+            <article class="summary-tile blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+              <strong>{{ formatDuration(summary.sleepMinutes) }}</strong>
+              <span>{{ 'care.summary.sleep' | translate }}</span>
+              <small>{{ summary.sleepCount }} {{ 'care.summary.sessions' | translate }}</small>
+            </article>
+            <article class="summary-tile amber">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>
+              <strong>{{ summary.diaperCount }}</strong>
+              <span>{{ 'care.summary.diapers' | translate }}</span>
+              <small>{{ summary.wetDiaperCount }} / {{ summary.stoolDiaperCount }}</small>
+            </article>
+            <article class="summary-tile coral">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg>
+              <strong>{{ summary.doseCount }}</strong>
+              <span>{{ 'care.summary.doses' | translate }}</span>
+              <small>{{ summary.latestTemperatureC !== undefined ? (summary.latestTemperatureC | number:'1.1-1') + ' °C' : ('care.notRecorded' | translate) }}</small>
+            </article>
+          </div>
+
+          <div class="last-events">
+            <h2>{{ 'care.handoff.lastEvents' | translate }}</h2>
+            <dl>
+              <div><dt>{{ 'care.summary.lastFeeding' | translate }}</dt><dd>{{ formatDateTime(summary.lastFeedingAt) }}</dd></div>
+              <div><dt>{{ 'care.summary.lastSleep' | translate }}</dt><dd>{{ formatDateTime(summary.lastSleepEndedAt) }}</dd></div>
+              <div><dt>{{ 'care.summary.lastDiaper' | translate }}</dt><dd>{{ formatDateTime(summary.lastDiaperAt) }}</dd></div>
+              <div><dt>{{ 'care.summary.lastDose' | translate }}</dt><dd>{{ formatDateTime(summary.lastDoseAt) }}</dd></div>
+            </dl>
+          </div>
+        } @else {
+          <div class="inline-alert error">{{ 'care.messages.invalidInterval' | translate }}</div>
+        }
+
+        <div class="handoff-form">
+          <div class="field-grid two-columns">
+            <label>
+              <span>{{ 'care.handoff.fromPerson' | translate }}</span>
+              <select [ngModel]="handoffFromMemberId()" (ngModelChange)="handoffFromMemberId.set($event)">
+                <option value="">{{ 'care.handoff.unassigned' | translate }}</option>
+                @for (member of familyMembers(); track member.id) { <option [value]="member.id">{{ member.name }}</option> }
+              </select>
+            </label>
+            <label>
+              <span>{{ 'care.handoff.toPerson' | translate }}</span>
+              <select [ngModel]="handoffToMemberId()" (ngModelChange)="handoffToMemberId.set($event)">
+                <option value="">{{ 'care.handoff.unassigned' | translate }}</option>
+                @for (member of familyMembers(); track member.id) { <option [value]="member.id">{{ member.name }}</option> }
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>{{ 'care.handoff.priorities' | translate }}</span>
+            <textarea rows="3" [ngModel]="handoffPriorities()" (ngModelChange)="handoffPriorities.set($event)" [placeholder]="'care.handoff.prioritiesPlaceholder' | translate"></textarea>
+            <small>{{ 'care.onePerLine' | translate }}</small>
+          </label>
+          <label>
+            <span>{{ 'care.handoff.note' | translate }}</span>
+            <textarea rows="3" [ngModel]="handoffNote()" (ngModelChange)="handoffNote.set($event)" [placeholder]="'care.handoff.notePlaceholder' | translate"></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="button" class="secondary-action" [disabled]="!currentSummary()" (click)="shareCurrentHandoff()">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8h16v-8M12 16V3M7 8l5-5 5 5"/></svg>
+              {{ 'care.share' | translate }}
+            </button>
+            <button type="button" class="primary-action" [disabled]="!currentSummary()" (click)="saveHandoff()">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              {{ 'care.handoff.save' | translate }}
+            </button>
+          </div>
+        </div>
+
+        @if (childHandoffs().length) {
+          <div class="history-section">
+            <h2>{{ 'care.handoff.history' | translate }}</h2>
+            @for (handoff of childHandoffs(); track handoff.id) {
+              <article class="history-row">
+                <div class="history-date"><strong>{{ handoff.createdAt | date:'dd' }}</strong><span>{{ handoff.createdAt | date:'MMM' }}</span></div>
+                <div class="history-main">
+                  <h3>{{ memberName(handoff.fromMemberId) }} → {{ memberName(handoff.toMemberId) }}</h3>
+                  <p>{{ formatDateTime(handoff.summary.from) }} – {{ formatDateTime(handoff.summary.to) }}</p>
+                  <div class="mini-metrics">
+                    <span>{{ handoff.summary.feedingCount }} {{ 'care.summary.feedings' | translate }}</span>
+                    <span>{{ formatDuration(handoff.summary.sleepMinutes) }}</span>
+                    <span>{{ handoff.summary.diaperCount }} {{ 'care.summary.diapers' | translate }}</span>
+                  </div>
+                  @if (handoff.priorities.length) {
+                    <ul>@for (priority of handoff.priorities; track priority) { <li>{{ priority }}</li> }</ul>
+                  }
+                </div>
+                <div class="icon-actions">
+                  <button type="button" (click)="shareSavedHandoff(handoff)" [title]="'care.share' | translate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8h16v-8M12 16V3M7 8l5-5 5 5"/></svg></button>
+                  <button type="button" class="danger" (click)="deleteHandoff(handoff)" [title]="'common.delete' | translate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6"/></svg></button>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    @if (section() === 'pediatric') {
+      <section class="view-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">{{ 'care.pediatric.eyebrow' | translate }}</p>
+            <h1>{{ 'care.pediatric.title' | translate }}</h1>
+            <p>{{ 'care.pediatric.description' | translate }}</p>
+          </div>
+          <button type="button" class="primary-action" (click)="openAddVisit()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            {{ 'care.pediatric.add' | translate }}
+          </button>
+        </div>
+
+        @if (pediatricSnapshot(); as snapshot) {
+          <div class="clinical-strip">
+            <div><span>{{ 'care.pediatric.lastSevenDays' | translate }}</span><strong>{{ snapshot.summary.feedingCount }} {{ 'care.summary.feedings' | translate }}</strong></div>
+            <div><span>{{ 'care.summary.sleep' | translate }}</span><strong>{{ formatDuration(snapshot.summary.sleepMinutes) }}</strong></div>
+            <div><span>{{ 'care.pediatric.latestWeight' | translate }}</span><strong>{{ snapshot.latestWeightGrams ? ((snapshot.latestWeightGrams / 1000) | number:'1.2-2') + ' kg' : ('care.notRecorded' | translate) }}</strong></div>
+            <div><span>{{ 'care.summary.temperature' | translate }}</span><strong>{{ snapshot.summary.latestTemperatureC !== undefined ? (snapshot.summary.latestTemperatureC | number:'1.1-1') + ' °C' : ('care.notRecorded' | translate) }}</strong></div>
+          </div>
+        }
+
+        <div class="visit-section">
+          <h2>{{ 'care.pediatric.planned' | translate }}</h2>
+          <div class="visit-list">
+            @for (visit of plannedVisits(); track visit.id) {
+              <article class="visit-card" [class.overdue]="isVisitPast(visit)">
+                <div class="visit-date"><strong>{{ visit.scheduledAt | date:'dd' }}</strong><span>{{ visit.scheduledAt | date:'MMM' }}</span><small>{{ visit.scheduledAt | date:'HH:mm' }}</small></div>
+                <div class="visit-main">
+                  <div class="visit-title-row"><h3>{{ visit.reason }}</h3><span>{{ isVisitPast(visit) ? ('care.pediatric.past' | translate) : ('care.pediatric.plannedBadge' | translate) }}</span></div>
+                  <p>{{ visit.doctorName || ('care.pediatric.doctorMissing' | translate) }}<ng-container *ngIf="visit.clinic"> · {{ visit.clinic }}</ng-container></p>
+                  @if (visit.questions.length) { <small>{{ visit.questions.length }} {{ 'care.pediatric.questionsCount' | translate }}</small> }
+                </div>
+                <div class="visit-actions">
+                  <button type="button" (click)="shareVisit(visit)">{{ 'care.share' | translate }}</button>
+                  <button type="button" (click)="openEditVisit(visit)">{{ 'common.edit' | translate }}</button>
+                  <button type="button" class="complete" (click)="completeVisit(visit)">{{ 'care.pediatric.markCompleted' | translate }}</button>
+                  <button type="button" class="danger-text" (click)="deleteVisit(visit)">{{ 'common.delete' | translate }}</button>
+                </div>
+              </article>
+            } @empty {
+              <div class="empty-state compact"><h3>{{ 'care.pediatric.emptyPlannedTitle' | translate }}</h3><p>{{ 'care.pediatric.emptyPlannedText' | translate }}</p></div>
+            }
+          </div>
+        </div>
+
+        @if (completedVisits().length) {
+          <div class="visit-section completed-visits">
+            <h2>{{ 'care.pediatric.completed' | translate }}</h2>
+            @for (visit of completedVisits(); track visit.id) {
+              <article class="history-row">
+                <div class="history-date"><strong>{{ visit.scheduledAt | date:'dd' }}</strong><span>{{ visit.scheduledAt | date:'MMM' }}</span></div>
+                <div class="history-main"><h3>{{ visit.reason }}</h3><p>{{ visit.recommendations || visit.outcome || ('care.pediatric.noOutcome' | translate) }}</p></div>
+                <div class="icon-actions">
+                  <button type="button" (click)="shareVisit(visit)" [title]="'care.share' | translate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8h16v-8M12 16V3M7 8l5-5 5 5"/></svg></button>
+                  <button type="button" (click)="openEditVisit(visit)" [title]="'common.edit' | translate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button>
+                </div>
+              </article>
+            }
+          </div>
+        }
+
+        <div class="medical-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/></svg>
+          <p>{{ 'care.pediatric.disclaimer' | translate }}</p>
+        </div>
+      </section>
+    }
+  </div>
+</main>
+
+<app-page-footer
+  backRoute="/"
+  [backLabel]="'common.back' | translate"
+  [addLabel]="footerActionLabelKey() | translate"
+  buttonColor="emerald"
+  [addDisabled]="footerActionDisabled()"
+  [hidden]="memberModalOpen() || visitModalOpen()"
+  (add)="footerAction()"
+></app-page-footer>
+
+@if (memberModalOpen()) {
+  <app-modal-layout
+    [title]="(editingMemberId() ? 'care.family.edit' : 'care.family.add') | translate"
+    icon="👤"
+    theme="blue"
+    [closeLabel]="'common.cancel' | translate"
+    [saveLabel]="'common.save' | translate"
+    [isSaveDisabled]="!memberForm.name.trim()"
+    (close)="closeMemberModal()"
+    (save)="saveMember()"
+  >
+    <div content class="modal-fields">
+      <label><span>{{ 'care.family.name' | translate }} *</span><input type="text" [(ngModel)]="memberForm.name" maxlength="60" /></label>
+      <label><span>{{ 'care.family.role' | translate }}</span><select [(ngModel)]="memberForm.role">@for (role of roles; track role) { <option [value]="role">{{ roleLabel(role) }}</option> }</select></label>
+      <label><span>{{ 'care.family.phone' | translate }}</span><input type="tel" [(ngModel)]="memberForm.phone" maxlength="30" /></label>
+      <label><span>{{ 'care.family.notes' | translate }}</span><textarea rows="3" [(ngModel)]="memberForm.notes" maxlength="300"></textarea></label>
+      <p class="modal-note">{{ 'care.family.localNote' | translate }}</p>
+    </div>
+  </app-modal-layout>
+}
+
+@if (visitModalOpen()) {
+  <app-modal-layout
+    [title]="(editingVisitId() ? 'care.pediatric.edit' : 'care.pediatric.add') | translate"
+    icon="🩺"
+    theme="green"
+    [closeLabel]="'common.cancel' | translate"
+    [saveLabel]="'common.save' | translate"
+    [isSaveDisabled]="!visitForm.reason.trim() || !visitForm.scheduledAt"
+    (close)="closeVisitModal()"
+    (save)="saveVisit()"
+  >
+    <div content class="modal-fields">
+      <div class="field-grid two-columns">
+        <label><span>{{ 'care.pediatric.date' | translate }} *</span><input type="datetime-local" [(ngModel)]="visitForm.scheduledAt" /></label>
+        <label><span>{{ 'care.pediatric.status' | translate }}</span><select [(ngModel)]="visitForm.status"><option value="planned">{{ 'care.pediatric.plannedBadge' | translate }}</option><option value="completed">{{ 'care.pediatric.completedBadge' | translate }}</option></select></label>
+      </div>
+      <div class="field-grid two-columns">
+        <label><span>{{ 'care.pediatric.doctor' | translate }}</span><input type="text" [(ngModel)]="visitForm.doctorName" maxlength="80" /></label>
+        <label><span>{{ 'care.pediatric.clinic' | translate }}</span><input type="text" [(ngModel)]="visitForm.clinic" maxlength="100" /></label>
+      </div>
+      <label><span>{{ 'care.pediatric.reason' | translate }} *</span><input type="text" [(ngModel)]="visitForm.reason" maxlength="150" /></label>
+      <label><span>{{ 'care.pediatric.symptoms' | translate }}</span><textarea rows="3" [(ngModel)]="visitForm.symptoms" maxlength="1000"></textarea></label>
+      <label><span>{{ 'care.pediatric.questions' | translate }}</span><textarea rows="4" [(ngModel)]="visitForm.questions" [placeholder]="'care.pediatric.questionsPlaceholder' | translate"></textarea><small>{{ 'care.onePerLine' | translate }}</small></label>
+      <label><span>{{ 'care.pediatric.preparationNotes' | translate }}</span><textarea rows="3" [(ngModel)]="visitForm.preparationNotes" maxlength="1000"></textarea></label>
+      @if (editingVisitId() || visitForm.status === 'completed') {
+        <div class="post-visit-fields">
+          <h3>{{ 'care.pediatric.afterVisit' | translate }}</h3>
+          <label><span>{{ 'care.pediatric.outcome' | translate }}</span><textarea rows="3" [(ngModel)]="visitForm.outcome" maxlength="1000"></textarea></label>
+          <label><span>{{ 'care.pediatric.recommendations' | translate }}</span><textarea rows="3" [(ngModel)]="visitForm.recommendations" maxlength="1000"></textarea></label>
+          <label><span>{{ 'care.pediatric.nextVisit' | translate }}</span><input type="datetime-local" [(ngModel)]="visitForm.nextVisitAt" /></label>
+        </div>
+      }
+    </div>
+  </app-modal-layout>
+}

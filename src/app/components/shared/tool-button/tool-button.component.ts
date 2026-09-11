@@ -165,8 +165,20 @@ export class ToolButtonComponent {
         : 'fill="currentColor"';
       
       svgContent = `<svg viewBox="${viewBox}" ${strokeAttrs} class="w-6 h-6 ${this.getIconColorClass()}">${svgContent}</svg>`;
+    } else {
+      svgContent = this.addIconColorClass(svgContent);
     }
     return this.sanitizer.bypassSecurityTrustHtml(svgContent);
+  }
+
+  private addIconColorClass(svgContent: string): string {
+    const colorClass = this.getIconColorClass();
+    return svgContent.replace(/<svg(\s[^>]*)?>/, (tag) => {
+      if (/class\s*=\s*"[^"]*"/.test(tag)) {
+        return tag.replace(/class\s*=\s*"([^"]*)"/, `class="$1 ${colorClass}"`);
+      }
+      return tag.replace('<svg', `<svg class="${colorClass}"`);
+    });
   }
 
   getIconColorClass(): string {
