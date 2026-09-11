@@ -13,6 +13,29 @@ export interface AnalyticsEvent {
   metadata?: Record<string, unknown>;
 }
 
+export type CoreAnalyticsAction =
+  | 'feeding_logged'
+  | 'sleep_tracking_started'
+  | 'sleep_logged'
+  | 'diaper_logged'
+  | 'temperature_logged'
+  | 'measurement_logged'
+  | 'treatment_created'
+  | 'dose_logged'
+  | 'report_exported'
+  | 'drive_backup_uploaded'
+  | 'drive_backup_restored';
+
+export type CoreAnalyticsFeature =
+  | 'feeding'
+  | 'sleep'
+  | 'diaper_history'
+  | 'temperature'
+  | 'growth'
+  | 'treatments'
+  | 'reports'
+  | 'backup';
+
 type GtagArguments =
   | [command: string, target: unknown]
   | [command: string, target: unknown, parameters: Record<string, unknown>];
@@ -157,6 +180,14 @@ export class AnalyticsService {
 
   trackUserAction(action: string, label?: string, metadata?: Record<string, unknown>): void {
     this.trackEvent({ category: 'User Action', action, label, metadata });
+  }
+
+  trackCoreAction(action: CoreAnalyticsAction, feature: CoreAnalyticsFeature): void {
+    this.trackEvent({
+      category: 'Core Action',
+      action,
+      metadata: { feature },
+    });
   }
 
   trackError(errorCode: string, metadata?: Record<string, unknown>): void {

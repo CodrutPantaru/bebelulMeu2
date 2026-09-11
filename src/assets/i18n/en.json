@@ -2469,8 +2469,8 @@
             "body": "The application analyzes automatically sleep and feeding patterns, providing useful insights for improving the family's daily routines."
           },
           "sync": {
-            "title": "Synchronization for Parents",
-            "body": "Are the data updated? in real time between the devices of both parents, ensuring perfect communication? in the care of the baby."
+            "title": "Google Drive backup",
+            "body": "Back up your data manually to your own Google Drive account and restore it on another device whenever you need it."
           },
           "offline": {
             "title": "Offline operation",

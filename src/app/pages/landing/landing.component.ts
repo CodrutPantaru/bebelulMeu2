@@ -773,6 +773,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       timestamp: new Date().toISOString(),
       notes,
     });
+    this.analytics.trackCoreAction('feeding_logged', 'feeding');
 
     this.toast.success(
       this.translate.instant('toasts.success.breastfeedingSaved', { volume: volumeMl })
@@ -1049,6 +1050,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       notes: event.notes,
       formulaLotId: event.type === 'formula' && activeFormula ? activeFormula.id : undefined,
     });
+    this.analytics.trackCoreAction('feeding_logged', 'feeding');
 
     // Consume scoops from formula lot stock if applicable
     // stockCount is in scoops (măsuri/linguriți), so we consume the exact number used
@@ -1375,6 +1377,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       // If tracking, stop it
       const entry = this.sleepService.stopSleepTracking(childId);
       if (entry) {
+        this.analytics.trackCoreAction('sleep_logged', 'sleep');
         this.toast.success(
           this.translate.instant('toasts.success.sleepRecorded', {
             hours: Math.floor(entry.duration / 60),
@@ -1385,6 +1388,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     } else {
       // If not tracking, start it
       this.sleepService.startSleepTracking(childId);
+      this.analytics.trackCoreAction('sleep_tracking_started', 'sleep');
     }
   }
 
@@ -1471,6 +1475,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       event.type,
       event.notes
     );
+    this.analytics.trackCoreAction('diaper_logged', 'diaper_history');
 
     // If user doesn't want to consume from stock, just log and close
     if (!event.consumeFromStock) {
@@ -2071,6 +2076,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       // Stop tracking
       const entry = this.sleepService.stopSleepTracking(childId);
       if (entry) {
+        this.analytics.trackCoreAction('sleep_logged', 'sleep');
         this.toast.success(
           this.translate.instant('toasts.success.sleepRecorded', {
             hours: Math.floor(entry.duration / 60),
@@ -2083,6 +2089,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     } else {
       // Start tracking
       this.sleepService.startSleepTracking(childId);
+      this.analytics.trackCoreAction('sleep_tracking_started', 'sleep');
     }
   }
 
@@ -2676,6 +2683,7 @@ export class LandingComponent implements OnInit, OnDestroy {
       });
     }
 
+    this.analytics.trackCoreAction('dose_logged', 'treatments');
     this.toast.success(this.translate.instant('toasts.success.doseAdministered'));
     this.closeDoseModal();
   }

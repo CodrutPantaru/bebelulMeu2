@@ -30,6 +30,7 @@ import {
 } from '../../models/report-types';
 import { Measurement } from '../../models/measurement.model';
 import { computeSummary, filterByDateRange } from '../../utils/report-utils';
+import { AnalyticsService } from '../../services/analytics.service';
 
 @Component({
   selector: 'app-reports',
@@ -53,6 +54,7 @@ export class ReportsComponent implements OnInit {
   private renderer = inject(Renderer2);
   private translate = inject(TranslateService);
   private document = inject(DOCUMENT);
+  private analytics = inject(AnalyticsService);
   isDarkMode = false;
 
   // Date range
@@ -435,6 +437,7 @@ export class ReportsComponent implements OnInit {
         this.allFormulaStocks(),
         this.allMedicineStocks()
       );
+      this.analytics.trackCoreAction('report_exported', 'reports');
     } catch (error) {
       console.error('Error generating PDF:', error);
       alert(this.translate.instant('reports.pdfError'));

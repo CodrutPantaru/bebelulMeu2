@@ -19,6 +19,7 @@ import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal
 import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 import { NumberInputDirective } from '../../directives/number-input.directive';
 import { HistoryListComponent } from '../../components/shared/history-list/history-list.component';
+import { AnalyticsService } from '../../services/analytics.service';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController, zoomPlugin);
 
@@ -40,6 +41,7 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
   private router = inject(Router);
   modal = inject(ModalService);
   private document = inject(DOCUMENT);
+  private analytics = inject(AnalyticsService);
   protected readonly Math = Math;
 
   get isDarkMode(): boolean {
@@ -591,6 +593,8 @@ export class FeedingComponent implements OnInit, AfterViewInit, OnDestroy {
       if (form.type === 'formula') {
         this.autoDecrementFormulaStock(portions, form.formulaLotId);
       }
+
+      this.analytics.trackCoreAction('feeding_logged', 'feeding');
     }
 
     this.resetForm();

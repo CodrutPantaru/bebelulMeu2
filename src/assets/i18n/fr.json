@@ -2466,8 +2466,8 @@
             "body": "L'application analyse automatiquement les habitudes de sommeil et d'alimentation, fournissant ainsi des informations utiles pour améliorer les routines quotidiennes de la famille."
           },
           "sync": {
-            "title": "Synchronisation pour les parents",
-            "body": "Les données sont-elles mises à jour ? en temps réel entre les appareils des deux parents, assurant une communication parfaite ? aux soins du bébé."
+            "title": "Sauvegarde Google Drive",
+            "body": "Sauvegardez manuellement vos données dans votre propre compte Google Drive et restaurez-les sur un autre appareil lorsque vous en avez besoin."
           },
           "offline": {
             "title": "Fonctionnement hors ligne",

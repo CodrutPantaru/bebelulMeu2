@@ -39,6 +39,7 @@ import {
 } from 'chart.js';
 import zoomPlugin from 'chartjs-plugin-zoom';
 import { HistoryListComponent } from '../../components/shared/history-list/history-list.component';
+import { AnalyticsService } from '../../services/analytics.service';
 
 Chart.register(
   CategoryScale,
@@ -79,6 +80,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   modal = inject(ModalService);
   private translate = inject(TranslateService);
   auth = inject(AuthService);
+  private analytics = inject(AnalyticsService);
 
   activeChild = computed(() => this.storage.getActiveChild());
   sleepEntries = computed(() => {
@@ -358,6 +360,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
       quality: currentForm.quality,
       notes: currentForm.notes,
     });
+    this.analytics.trackCoreAction('sleep_logged', 'sleep');
 
     this.closeModal();
   }

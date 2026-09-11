@@ -9,6 +9,7 @@ import { ModalService } from '../../services/modal.service';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { Header } from '../../components/header/header';
 
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
+import { AnalyticsService } from '../../services/analytics.service';
 
 @Component({
   selector: 'app-data-backup',
@@ -25,6 +26,7 @@ export class DataBackupComponent {
   modal = inject(ModalService);
   private translate = inject(TranslateService);
   private document = inject(DOCUMENT);
+  private analytics = inject(AnalyticsService);
 
   uploadState = signal<'idle' | 'running' | 'success' | 'error'>('idle');
   downloadState = signal<'idle' | 'running' | 'success' | 'error'>('idle');
@@ -371,6 +373,7 @@ export class DataBackupComponent {
       payload.formulas = localData.formulas;
       
       await this.drive.syncToDrive(payload);
+      this.analytics.trackCoreAction('drive_backup_uploaded', 'backup');
       this.uploadState.set('success');
       this.lastMessage.set(this.translate.instant('backup.messages.uploaded'));
       this.toast.success(this.translate.instant('toasts.success.backupUploaded'));
@@ -404,6 +407,7 @@ export class DataBackupComponent {
       // Use only children selected from Drive in the modal
       const selectedIds = Array.from(this.selectedFromDrive());
       await this.storage.loadFromDriveFiltered(selectedIds);
+      this.analytics.trackCoreAction('drive_backup_restored', 'backup');
       this.downloadState.set('success');
       this.lastMessage.set(this.translate.instant('backup.messages.downloaded'));
       this.toast.success(this.translate.instant('toasts.success.dataDownloaded'));

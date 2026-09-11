@@ -21,6 +21,7 @@ import { Header } from '../../components/header/header';
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { AnalyticsService } from '../../services/analytics.service';
 
 // Register required Chart.js components once for this standalone component
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, LineController, zoomPlugin);
@@ -46,6 +47,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
   private toastService = inject(ToastService);
   auth = inject(AuthService);
   private document = inject(DOCUMENT);
+  private analytics = inject(AnalyticsService);
 
   Math=Math;
 
@@ -489,6 +491,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
             childId: child.id,
             ...measurementData
           });
+          this.analytics.trackCoreAction('measurement_logged', 'growth');
         }
 
         // Show success message with percentile info
@@ -522,6 +525,7 @@ export class MeasurementsComponent implements OnInit, AfterViewInit, OnDestroy {
             childId: child.id,
             ...measurementData
           });
+          this.analytics.trackCoreAction('measurement_logged', 'growth');
         }
 
         this.resetForm();

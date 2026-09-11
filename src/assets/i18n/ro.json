@@ -2469,8 +2469,8 @@
             "body": "Aplicația analizează automat tiparele de somn și hrănire, oferind perspective utile pentru îmbunătățirea rutinelor zilnice ale familiei."
           },
           "sync": {
-            "title": "Sincronizare pentru Părinți",
-            "body": "Datele se actualizează în timp real între dispozitivele ambilor părinți, asigurând o comunicare perfectă în îngrijirea bebelușului."
+            "title": "Backup în Google Drive",
+            "body": "Salvează manual datele în propriul cont Google Drive și restaurează-le pe alt dispozitiv atunci când ai nevoie."
           },
           "offline": {
             "title": "Funcționare Offline",

@@ -2466,8 +2466,8 @@
             "body": "L'applicazione analizza automaticamente i ritmi del sonno e dell'alimentazione, fornendo spunti utili per migliorare la routine quotidiana della famiglia."
           },
           "sync": {
-            "title": "Sincronizzazione per i genitori",
-            "body": "I dati sono aggiornati? in tempo reale tra i dispositivi di entrambi i genitori, garantendo una comunicazione perfetta? nella cura del bambino."
+            "title": "Backup su Google Drive",
+            "body": "Salva manualmente i dati nel tuo account Google Drive e ripristinali su un altro dispositivo quando ne hai bisogno."
           },
           "offline": {
             "title": "Operazione offline",

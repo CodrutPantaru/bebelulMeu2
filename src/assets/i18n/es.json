@@ -2466,8 +2466,8 @@
             "body": "La aplicación analiza automáticamente los patrones de sueño y alimentación, proporcionando información útil para mejorar las rutinas diarias de la familia."
           },
           "sync": {
-            "title": "Sincronización para padres",
-            "body": "¿Están actualizados los datos? en tiempo real entre los dispositivos de ambos padres, asegurando una perfecta comunicación? en el cuidado del bebé."
+            "title": "Copia de seguridad en Google Drive",
+            "body": "Guarda manualmente tus datos en tu propia cuenta de Google Drive y restáuralos en otro dispositivo cuando lo necesites."
           },
           "offline": {
             "title": "Operación sin conexión",

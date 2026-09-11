@@ -2466,8 +2466,8 @@
             "body": "Aplikacja automatycznie analizuje wzorce snu i karmienia, dostarczając przydatnych informacji pozwalających usprawnić codzienną rutynę rodziny."
           },
           "sync": {
-            "title": "Synchronizacja dla rodziców",
-            "body": "Czy dane są aktualizowane? w czasie rzeczywistym pomiędzy urządzeniami obojga rodziców, zapewniając doskonałą komunikację? w opiece nad dzieckiem."
+            "title": "Kopia zapasowa w Google Drive",
+            "body": "Ręcznie zapisuj dane na własnym koncie Google Drive i przywracaj je na innym urządzeniu, gdy tego potrzebujesz."
           },
           "offline": {
             "title": "Działanie offline",

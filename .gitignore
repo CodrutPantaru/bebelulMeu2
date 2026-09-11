@@ -70,3 +70,4 @@ marketing/
 !marketing/
 marketing/*
 !marketing/README.md
+outputs/

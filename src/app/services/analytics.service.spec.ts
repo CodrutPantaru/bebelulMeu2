@@ -132,4 +132,25 @@ describe('AnalyticsService consent gate', () => {
       expect.objectContaining({ feature_key: 'feeding', duration_seconds: 4 }),
     );
   });
+
+  it('tracks completed core actions without sensitive metadata', async () => {
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    const analytics = TestBed.inject(AnalyticsService);
+    const consent = TestBed.inject(ConsentService);
+
+    consent.acceptAnalytics();
+    TestBed.flushEffects();
+    document.querySelector<HTMLScriptElement>('script[data-bebelul-analytics]')
+      ?.dispatchEvent(new Event('load'));
+    await Promise.resolve();
+
+    analytics.trackCoreAction('feeding_logged', 'feeding');
+
+    expect(gtag).toHaveBeenCalledWith(
+      'event',
+      'feeding_logged',
+      expect.objectContaining({ event_category: 'Core Action', feature: 'feeding' }),
+    );
+  });
 });

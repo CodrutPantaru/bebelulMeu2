@@ -42,6 +42,7 @@ import {
   HistoryListComponent,
   HistoryListConfig,
 } from '../../components/shared/history-list/history-list.component';
+import { AnalyticsService } from '../../services/analytics.service';
 @Component({
   selector: 'app-temperature',
   standalone: true,
@@ -68,6 +69,7 @@ export class TemperatureComponent implements OnInit, OnDestroy {
   modal = inject(ModalService);
   private destroy$ = new Subject<void>();
   private document = inject(DOCUMENT);
+  private analytics = inject(AnalyticsService);
 
   get isDarkMode(): boolean {
     return this.document.documentElement.classList.contains('dark');
@@ -376,6 +378,7 @@ export class TemperatureComponent implements OnInit, OnDestroy {
       date: dateTime,
       notes: this.notes() || undefined,
     });
+    this.analytics.trackCoreAction('temperature_logged', 'temperature');
 
     this.toast.success(this.translate.instant('temperature.saved'));
 

@@ -16,6 +16,7 @@ import { PageFooterComponent } from '../../components/page-footer/page-footer.co
 import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { SelectOnFocusDirective } from '../../directives/select-on-focus.directive';
 import { NumberInputDirective } from '../../directives/number-input.directive';
 import { Header } from '../../components/header/header';
+import { AnalyticsService } from '../../services/analytics.service';
 
 type TreatmentFormState = {
   condition: string;
@@ -52,6 +53,7 @@ export class TreatmentsComponent {
   private timerNotification = inject(TimerNotificationService);
   private sanitizer = inject(DomSanitizer);
   private translate = inject(TranslateService);
+  private analytics = inject(AnalyticsService);
 
   get isDarkMode(): boolean {
     return this.document.documentElement.classList.contains('dark');
@@ -453,6 +455,7 @@ export class TreatmentsComponent {
         notes: form.notes,
         status: 'active'
       });
+      this.analytics.trackCoreAction('treatment_created', 'treatments');
       this.toast.success(this.translate.instant('toasts.success.treatmentAdded'));
     }
 
@@ -587,6 +590,7 @@ export class TreatmentsComponent {
     }
 
     this.toast.success(form.skipped ? this.translate.instant('toasts.success.doseSkipped') : this.translate.instant('toasts.success.doseRecorded'));
+    this.analytics.trackCoreAction('dose_logged', 'treatments');
     this.closeDoseModal();
   }
 
