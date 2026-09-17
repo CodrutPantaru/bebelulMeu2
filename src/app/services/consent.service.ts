@@ -2,7 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 
 export interface ConsentPreferences {
-  version: 1;
+  version: 2;
   necessary: true;
   analytics: boolean;
   updatedAt: string;
@@ -11,7 +11,7 @@ export interface ConsentPreferences {
 @Injectable({ providedIn: 'root' })
 export class ConsentService {
   private readonly platformId = inject(PLATFORM_ID);
-  private readonly storageKey = 'bebelul-meu:privacy-consent:v1';
+  private readonly storageKey = 'bebelul-meu:privacy-consent:v2';
   private readonly state = signal<ConsentPreferences | null>(this.readStoredPreferences());
 
   readonly preferences = this.state.asReadonly();
@@ -20,7 +20,7 @@ export class ConsentService {
 
   acceptAnalytics(): void {
     this.save({
-      version: 1,
+      version: 2,
       necessary: true,
       analytics: true,
       updatedAt: new Date().toISOString(),
@@ -29,7 +29,7 @@ export class ConsentService {
 
   rejectAnalytics(): void {
     this.save({
-      version: 1,
+      version: 2,
       necessary: true,
       analytics: false,
       updatedAt: new Date().toISOString(),
@@ -71,12 +71,12 @@ export class ConsentService {
       }
 
       const parsed = JSON.parse(raw) as Partial<ConsentPreferences>;
-      if (parsed.version !== 1 || typeof parsed.analytics !== 'boolean') {
+      if (parsed.version !== 2 || typeof parsed.analytics !== 'boolean') {
         return null;
       }
 
       return {
-        version: 1,
+        version: 2,
         necessary: true,
         analytics: parsed.analytics,
         updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date(0).toISOString(),

@@ -23,8 +23,9 @@ For the GA4 property:
 - verify consent in Google Tag Assistant before release.
 
 The client allowlists analytics metadata and removes query strings from page paths. Child names,
-health information, measurements, temperatures, free-form errors, account IDs, and email addresses
-are not accepted as analytics parameters.
+health information, measurements, temperatures, free-form errors, and email addresses are not
+accepted as analytics parameters. With renewed consent (v2), the authenticated Supabase UUID is
+sent as GA4 User ID. This ID can be matched to an account internally; never send email or names.
 
 ## Usage reports
 
@@ -37,8 +38,11 @@ The app sends these consent-gated events:
 | `page_view` | Screen traffic | `page_path`, `page_title` |
 | `feature_view` | Feature popularity | `feature_key`, `path` |
 | `feature_engagement` | Active time in a feature | `feature_key`, `duration_seconds` |
+| `account_access` | Authenticated account visit | `account_type`, `access_source`, `entry_path`; GA4 User ID is set separately |
 
-In GA4 Admin, create event-scoped custom dimensions for `feature_key` and `exit_reason`, plus
+In GA4 Admin, create event-scoped custom dimensions for `feature_key`, `exit_reason`,
+`account_type`, and `access_source`; create a user-scoped custom dimension for the
+`account_type` user property. Do not register `user_id` as a custom dimension. Add
 event-scoped custom metrics for `duration_seconds` and `engaged_seconds` using seconds as the unit.
 Then use Explore > Free form:
 
@@ -48,4 +52,8 @@ Then use Explore > Free form:
 - `app_session_end` with `duration_seconds` and `engaged_seconds` shows visit length and active time.
 
 Hidden-tab time is excluded from active-time measurements. GA4 timestamps every event on receipt;
-the app does not send a separate user identifier or a locally stored visit history.
+the app does not store a separate local visit history. GA4 User ID is available only for
+consenting authenticated visitors; anonymous visits remain unattributed to an account. GA4
+automatically provides coarse geography, device, and traffic acquisition dimensions. The
+`access_source` event parameter records a known UTM source, external referrer hostname, or
+`direct`; it is not a precise physical location.

@@ -3,6 +3,7 @@ import { DestroyRef, Injectable, PLATFORM_ID, effect, inject } from '@angular/co
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
+import { AuthService } from './auth.service';
 import { ConsentService } from './consent.service';
 
 export interface AnalyticsEvent {
@@ -89,6 +90,7 @@ declare global {
 export class AnalyticsService {
   private readonly router = inject(Router);
   private readonly consent = inject(ConsentService);
+  private readonly auth = inject(AuthService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
@@ -113,6 +115,11 @@ export class AnalyticsService {
   private sessionActiveSince: number | null = null;
   private sessionEngagedMs = 0;
   private currentFeature: FeatureVisit | null = null;
+  private lastAccessUserId: string | null = null;
+  private currentAnalyticsUserId: string | null = null;
+  private currentAnalyticsAccountType: string | null = null;
+  private readonly accountIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  private readonly accessSource = this.resolveAccessSource();
 
   private readonly handleVisibilityChange = (): void => {
     if (!this.providerReady) return;
@@ -159,6 +166,12 @@ export class AnalyticsService {
       if (!this.configured || !this.canUseBrowser()) return;
       if (allowed) void this.enableProvider();
       else this.disableProvider();
+    });
+
+    effect(() => {
+      const userId = this.auth.user()?.id ?? null;
+      const accountType = this.auth.accessLabel().toLowerCase();
+      if (this.canTrack()) this.syncAccountIdentity(userId, accountType);
     });
   }
 
@@ -246,6 +259,7 @@ export class AnalyticsService {
       await this.loadGoogleTag();
       if (!this.consent.analyticsAllowed()) return;
       this.providerReady = true;
+      this.syncAccountIdentity(this.auth.user()?.id ?? null, this.auth.accessLabel().toLowerCase());
       this.startSession();
       this.handleNavigation(this.router.url || '/');
     } catch {
@@ -254,7 +268,12 @@ export class AnalyticsService {
   }
 
   private disableProvider(): void {
+    if (this.providerReady && this.currentAnalyticsUserId) {
+      this.emitGtag('set', { user_id: null, user_properties: { account_type: null } });
+    }
     this.providerReady = false;
+    this.currentAnalyticsUserId = null;
+    this.currentAnalyticsAccountType = null;
     this.resetUsageTracking();
     this.emitGtag('consent', 'update', {
       analytics_storage: 'denied',
@@ -320,6 +339,7 @@ export class AnalyticsService {
   private startSession(): void {
     if (!this.canTrack() || this.sessionStartedAt !== null) return;
 
+    this.syncAccountIdentity(this.auth.user()?.id ?? null, this.auth.accessLabel().toLowerCase());
     const now = Date.now();
     this.sessionStartedAt = now;
     this.sessionActiveSince = this.document.visibilityState === 'hidden' ? null : now;
@@ -332,6 +352,7 @@ export class AnalyticsService {
         language: this.document.documentElement.lang || 'unknown',
       },
     });
+    this.trackAccountAccess();
   }
 
   private finishSession(exitReason: string): void {
@@ -353,6 +374,7 @@ export class AnalyticsService {
     this.sessionActiveSince = null;
     this.sessionEngagedMs = 0;
     this.lastTrackedPath = null;
+    this.lastAccessUserId = null;
   }
 
   private startFeature(path: string): void {
@@ -432,6 +454,53 @@ export class AnalyticsService {
     this.sessionEngagedMs = 0;
     this.currentFeature = null;
     this.lastTrackedPath = null;
+    this.lastAccessUserId = null;
+  }
+
+  private syncAccountIdentity(userId: string | null, accountType: string): void {
+    if (!this.canTrack()) return;
+    const validUserId = userId && this.accountIdPattern.test(userId) ? userId : null;
+    if (validUserId !== this.currentAnalyticsUserId ||
+        (validUserId && accountType !== this.currentAnalyticsAccountType)) {
+      this.emitGtag('set', {
+        user_id: validUserId,
+        user_properties: { account_type: validUserId ? accountType : null },
+      });
+      this.currentAnalyticsUserId = validUserId;
+      this.currentAnalyticsAccountType = validUserId ? accountType : null;
+    }
+    if (!validUserId) {
+      this.lastAccessUserId = null;
+      return;
+    }
+    if (this.sessionStartedAt !== null) this.trackAccountAccess(validUserId, accountType);
+  }
+
+  private trackAccountAccess(userId = this.auth.user()?.id ?? null, accountType = this.auth.accessLabel().toLowerCase()): void {
+    if (!this.canTrack() || !userId || userId === this.lastAccessUserId) return;
+    if (!this.accountIdPattern.test(userId)) return;
+    this.lastAccessUserId = userId;
+    this.emitGtag('event', 'account_access', {
+      account_type: accountType,
+      access_source: this.accessSource,
+      entry_path: this.sanitizePath(this.router.url || '/'),
+    });
+  }
+
+  private resolveAccessSource(): string {
+    if (!this.canUseBrowser()) return 'direct';
+    const campaign = new URLSearchParams(this.document.location.search).get('utm_source')?.toLowerCase();
+    const knownSources = ['tiktok', 'instagram', 'facebook', 'google', 'youtube', 'email', 'newsletter'];
+    if (campaign && knownSources.includes(campaign)) return campaign;
+    try {
+      const referrer = new URL(this.document.referrer);
+      if (referrer.origin !== this.document.location.origin) {
+        return referrer.hostname.replace(/^www\./, '').slice(0, 80);
+      }
+    } catch {
+      // A missing or invalid referrer is a direct visit.
+    }
+    return campaign ? 'campaign' : 'direct';
   }
 
   private ensureGtagQueue(): void {

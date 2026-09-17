@@ -34,9 +34,9 @@ test.describe('analytics consent', () => {
     expect(analyticsRequests).toEqual([]);
 
     const stored = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem('bebelul-meu:privacy-consent:v1') ?? '{}'),
+      JSON.parse(localStorage.getItem('bebelul-meu:privacy-consent:v2') ?? '{}'),
     );
-    expect(stored).toMatchObject({ version: 1, necessary: true, analytics: false });
+    expect(stored).toMatchObject({ version: 2, necessary: true, analytics: false });
 
     await page.reload();
     await expect(dialog).toBeHidden();
