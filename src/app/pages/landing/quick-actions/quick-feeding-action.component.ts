@@ -1,7 +1,7 @@
 ﻿import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { QuickFeedingModalComponent } from '../modals/quick-feeding-modal.component';
+import { QuickFeedingModalComponent, type QuickFeedingEvent } from '../modals/quick-feeding-modal.component';
 
 @Component({
   selector: 'app-landing-quick-feeding-action',
@@ -50,5 +50,5 @@ export class LandingQuickFeedingActionComponent {
 
   @Output() openRequested = new EventEmitter<Event>();
   @Output() closeRequested = new EventEmitter<void>();
-  @Output() feedSubmitted = new EventEmitter<{ childId: string; type: 'breastmilk' | 'pumped' | 'formula'; volumeMl: number; notes: string; consumeFromStock: boolean }>();
+  @Output() feedSubmitted = new EventEmitter<QuickFeedingEvent>();
 }

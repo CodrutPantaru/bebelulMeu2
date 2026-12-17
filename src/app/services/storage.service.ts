@@ -1,15 +1,6 @@
 import { Injectable, signal, inject, effect } from '@angular/core';
 import { Child } from '../models/child.model';
-import { Measurement } from '../models/measurement.model';
-import { Medicine } from '../models/medicine.model';
-import { Diaper } from '../models/diaper.model';
-import { FoodItem, ChildDiversificare } from '../models/diversificare.model';
-import { ChildTooth } from '../models/tooth.model';
-import { FeedingEntry } from '../models/feeding.model';
-import { FormulaStock } from '../models/formula.model';
-import { SleepEntry } from '../models/sleep.model';
-import { ChildMilestone } from '../models/development.model';
-import { Treatment, TreatmentDose } from '../models/treatment.model';
+import { prepareDriveRestore, type Backup } from './drive-restore';
 import { UsefulNumber, DEFAULT_USEFUL_NUMBERS_RO, DEFAULT_USEFUL_NUMBERS_EN, DEFAULT_USEFUL_NUMBERS_IT, DEFAULT_USEFUL_NUMBERS_FR, DEFAULT_USEFUL_NUMBERS_ES, DEFAULT_USEFUL_NUMBERS_DE, DEFAULT_USEFUL_NUMBERS_NL, DEFAULT_USEFUL_NUMBERS_PL, DEFAULT_USEFUL_NUMBERS_PT } from '../models/useful-number.model';
 import { GoogleDriveService } from './google-drive.service';
 import { MeasurementService } from './measurement.service';
@@ -26,6 +17,7 @@ import { TreatmentService } from './treatment.service';
 import { UserScopedStorageService } from './user-scoped-storage.service';
 import { I18nService } from './i18n.service';
 import { CareCoordinationService } from './care-coordination.service';
+import { ParentCareService } from './parent-care.service';
 
 export interface StorageData {
   children: Child[];
@@ -49,6 +41,7 @@ export class StorageService {
   private scopedStorage = inject(UserScopedStorageService);
   private i18nService = inject(I18nService);
   private careCoordinationService = inject(CareCoordinationService);
+  private parentCareService = inject(ParentCareService);
 
   // Folosim semnale pentru a monitoriza copiii și copilul activ
   children = signal<Child[]>(this.loadChildren());
@@ -337,7 +330,7 @@ export class StorageService {
     this.saveUsefulNumbers(this.getDefaultNumbersByLanguage());
   }
 
-  exportAllDataForDrive(): any {
+  exportAllDataForDrive() {
     const careData = this.careCoordinationService.exportData();
     return {
       children: this.children(),
@@ -358,382 +351,99 @@ export class StorageService {
       developments: this.developmentService.exportData(),
       vaccineDoneMap: this.vaccineDoneMap(),
       ...careData,
+      parentCare: this.parentCareService.data(),
       exportedAt: new Date().toISOString()
     };
   }
 
-  async loadDriveDataOnly(): Promise<any | null> {
-    try {
-      const data = await this.googleDrive.loadFromDrive(true);
-      return data;
-    } catch (err) {
-      console.error('Error loading Drive data:', err);
-      throw err;  // Re-throw to let the global error handler catch it
-    }
+  loadDriveDataOnly(): Promise<Partial<Backup> | null> {
+    return this.googleDrive.loadFromDrive(true);
   }
 
   async loadFromDrive(): Promise<void> {
-    try {
-      const localSummary = {
-        children: this.children().length,
-        measurements: this.measurementService.getAllMeasurements()().length,
-        medicines: this.medicineService.getAll()().length,
-        treatments: this.treatmentService.allTreatments().length,
-        treatmentDoses: this.treatmentService.allDoses().length,
-        diapers: this.diaperService.allDiapers().length,
-        foods: this.diversificareService.getFoods()().length,
-        childDiversificare: this.diversificareService.getChildDiversificare()().length,
-        childTeeth: this.teethingService.exportData().length,
-        feedings: this.feedingService.exportData().length,
-        formulas: this.formulaService.exportData().length,
-        sleeps: this.sleepService.exportData().length,
-        temperatures: this.temperatureService.getAllTemperatures()().length,
-        diaperChanges: this.diaperService.getAllDiaperChanges()().length,
-        developments: this.developmentService.exportData().length,
-        vaccines: Object.keys(this.getVaccineDoneMap()).length
-      };
-
-      const data = await this.googleDrive.loadFromDrive(true);
-      if (!data) {
-        return;
-      }
-
-      // Load children and activeChildId
-      if (data.children && Array.isArray(data.children)) {
-        this.saveChildren(data.children);
-      }
-      if (data.activeChildId) {
-        this.setActiveChild(data.activeChildId);
-      }
-
-      // Load measurements
-      if (data.measurements && Array.isArray(data.measurements)) {
-        this.measurementService.setMeasurementsFromDrive(data.measurements);
-      }
-
-      // Load medicines
-      if (data.medicines && Array.isArray(data.medicines)) {
-        this.medicineService.setMedicinesFromDrive(data.medicines);
-      }
-
-      if (data.treatments && Array.isArray(data.treatments)) {
-        this.treatmentService.setTreatmentsFromDrive(data.treatments);
-      }
-
-      if (data.treatmentDoses && Array.isArray(data.treatmentDoses)) {
-        this.treatmentService.setDosesFromDrive(data.treatmentDoses);
-      }
-
-      // Load diapers
-      if (data.diapers && Array.isArray(data.diapers)) {
-        this.diaperService.setDiapersFromDrive(data.diapers);
-      }
-
-      // Load diaper changes
-      if (data.diaperChanges && Array.isArray(data.diaperChanges)) {
-        this.diaperService.setDiaperChangesFromDrive(data.diaperChanges);
-      }
-
-      // Load diversificare foods
-      if (data.foods && Array.isArray(data.foods)) {
-        this.diversificareService.setFoodsFromDrive(data.foods);
-      }
-
-      // Load diversificare child records
-      if (data.childDiversificare && Array.isArray(data.childDiversificare)) {
-        this.diversificareService.setChildDiversificareFromDrive(data.childDiversificare);
-      }
-
-      // Load teething
-      if (data.childTeeth && Array.isArray(data.childTeeth)) {
-        this.teethingService.importData(data.childTeeth);
-      }
-
-      // Load feedings
-      if (data.feedings && Array.isArray(data.feedings)) {
-        this.feedingService.setFeedingsFromDrive(data.feedings);
-      }
-
-      // Load formulas
-      if (data.formulas && Array.isArray(data.formulas)) {
-        this.formulaService.setFormulaFromDrive(data.formulas);
-      }
-
-      // Load sleeps
-      if (data.sleeps && Array.isArray(data.sleeps)) {
-        this.sleepService.setFromDrive(data.sleeps);
-      }
-
-      // Load temperatures
-      if (data.temperatures && Array.isArray(data.temperatures)) {
-        this.temperatureService.setTemperaturesFromDrive(data.temperatures);
-      }
-
-      // Load developments
-      if (data.developments && Array.isArray(data.developments)) {
-        this.developmentService.importData(data.developments);
-      }
-
-      // Load vaccine records
-      if (data.vaccineDoneMap && typeof data.vaccineDoneMap === 'object') {
-        this.saveVaccineDoneMap(data.vaccineDoneMap);
-      }
-
-      if (data.familyMembers || data.shiftHandoffs || data.pediatricVisits) {
-        this.careCoordinationService.setFromDrive({
-          familyMembers: data.familyMembers,
-          activeCaregiverId: data.activeCaregiverId,
-          shiftHandoffs: data.shiftHandoffs,
-          pediatricVisits: data.pediatricVisits,
-        });
-      }
-
-      const driveSummary = {
-        children: (data.children || []).length,
-        measurements: (data.measurements || []).length,
-        medicines: (data.medicines || []).length,
-        treatments: (data.treatments || []).length,
-        treatmentDoses: (data.treatmentDoses || []).length,
-        diapers: (data.diapers || []).length,
-        foods: (data.foods || []).length,
-        childDiversificare: (data.childDiversificare || []).length,
-        childTeeth: (data.childTeeth || []).length,
-        feedings: (data.feedings || []).length,
-        formulas: (data.formulas || []).length,
-        sleeps: (data.sleeps || []).length,
-        temperatures: (data.temperatures || []).length,
-        diaperChanges: (data.diaperChanges || []).length,
-        developments: (data.developments || []).length,
-        vaccines: data.vaccineDoneMap ? Object.keys(data.vaccineDoneMap).length : 0
-      };
-
-      window.dispatchEvent(new CustomEvent('driveDataSummary', { detail: { local: localSummary, drive: driveSummary } }));
-    } catch (err) {
-      // Failed to load from Drive
-    }
+    await this.restoreFromDrive();
   }
 
   async loadFromDriveFiltered(selectedChildIds: string[]): Promise<void> {
-    let data: any;
-    try {
-      data = await this.googleDrive.loadFromDrive(true);
-      if (!data) {
-        return;
-      }
-    } catch (err) {
-      console.error('Error loading data from Drive:', err);
-      throw err;
+    if (!selectedChildIds.length) throw new Error('EMPTY_DRIVE_SELECTION');
+    await this.restoreFromDrive(selectedChildIds);
+  }
+
+  private async restoreFromDrive(selection?: string[]): Promise<void> {
+    const scope = this.scopedStorage.scope();
+    const data = await this.googleDrive.loadFromDrive(true);
+    if (scope !== this.scopedStorage.scope()) throw new Error('AUTH_EXPIRED');
+    if (!data) throw new Error('MISSING_DRIVE_BACKUP');
+
+    const before = this.exportAllDataForDrive();
+    const next = prepareDriveRestore(before, data, selection);
+    this.applyRestore(before, next);
+
+    if (!selection) {
+      const counts = (backup: Partial<Backup>) => ({
+        ...Object.fromEntries(Object.entries(backup)
+          .flatMap(([key, rows]) => Array.isArray(rows) ? [[key, rows.length]] : [])),
+        vaccines: Object.keys(backup.vaccineDoneMap ?? {}).length,
+      });
+      window.dispatchEvent(new CustomEvent('driveDataSummary', {
+        detail: { local: counts(before), drive: counts(data) },
+      }));
     }
+  }
+
+  private applyRestore(before: Backup, next: Backup): void {
+    const undo: Array<() => void> = [];
+    // Some services persist immediately, others only in a deferred Angular effect.
+    // Flush the latter inside the restore so a quota failure cannot report success.
+    const change = <K extends keyof Backup>(
+      key: K, apply: (rows: Backup[K]) => void, deferredKey?: string,
+    ) => {
+      if (before[key] === next[key]) return;
+      undo.push(() => {
+        // A setter may fail either before or after updating its signal.
+        if (this.exportAllDataForDrive()[key] !== before[key]) apply(before[key]);
+      });
+      apply(next[key]);
+      if (deferredKey) {
+        const previous = this.scopedStorage.getItem(deferredKey);
+        const value = JSON.stringify(this.exportAllDataForDrive()[key]);
+        this.scopedStorage.setItem(deferredKey, value);
+        undo.push(() => previous === null
+          ? this.scopedStorage.removeItem(deferredKey)
+          : this.scopedStorage.setItem(deferredKey, previous));
+      }
+    };
 
     try {
-      // Filter children
-      const filteredChildren = (data.children || []).filter((c: any) => selectedChildIds.includes(c.id));
-      
-      // Load filtered children
-      if (filteredChildren.length > 0) {
-        // Merge with existing children (keep those not in Drive)
-        const existingChildren = this.children();
-        const mergedChildren = [...existingChildren];
-        
-        for (const driveChild of filteredChildren) {
-          const existingIndex = mergedChildren.findIndex(c => c.id === driveChild.id);
-          if (existingIndex >= 0) {
-            mergedChildren[existingIndex] = driveChild;
-          } else {
-            mergedChildren.push(driveChild);
-          }
-        }
-        
-        this.saveChildren(mergedChildren);
+      change('children', rows => this.saveChildren(rows));
+      change('measurements', rows => this.measurementService.setMeasurementsFromDrive(rows), 'measurements_by_child');
+      change('medicines', rows => this.medicineService.setMedicinesFromDrive(rows), 'medicines_cabinet');
+      change('treatments', rows => this.treatmentService.setTreatmentsFromDrive(rows));
+      change('treatmentDoses', rows => this.treatmentService.setDosesFromDrive(rows));
+      change('diapers', rows => this.diaperService.setDiapersFromDrive(rows), 'diapers_by_child');
+      change('diaperChanges', rows => this.diaperService.setDiaperChangesFromDrive(rows), 'diaper_changes');
+      change('foods', rows => this.diversificareService.setFoodsFromDrive(rows), 'diversificare_foods');
+      change('childDiversificare', rows => this.diversificareService.setChildDiversificareFromDrive(rows), 'diversificare_records');
+      change('childTeeth', rows => this.teethingService.importData(rows), 'child_teeth');
+      change('feedings', rows => this.feedingService.setFeedingsFromDrive(rows), 'feedings_by_child');
+      change('formulas', rows => this.formulaService.setFormulaFromDrive(rows), 'formula_by_child');
+      change('sleeps', rows => this.sleepService.setFromDrive(rows));
+      change('temperatures', rows => this.temperatureService.setTemperaturesFromDrive(rows), 'temperatures_by_child');
+      change('developments', rows => this.developmentService.importData(rows), 'child_milestones');
+      change('vaccineDoneMap', map => this.saveVaccineDoneMap(map));
+      change('familyMembers', familyMembers => this.careCoordinationService.setFromDrive({ familyMembers }));
+      change('shiftHandoffs', shiftHandoffs => this.careCoordinationService.setFromDrive({ shiftHandoffs }));
+      change('pediatricVisits', pediatricVisits => this.careCoordinationService.setFromDrive({ pediatricVisits }));
+      change('activeCaregiverId', id => this.careCoordinationService.setActiveCaregiver(id));
+      change('parentCare', rows => this.parentCareService.replaceData(rows));
+      change('activeChildId', id => this.setActiveChild(id));
+    } catch (error) {
+      const failures = [error];
+      for (const restore of undo.reverse()) {
+        try { restore(); } catch (failure) { failures.push(failure); }
       }
-
-      // Load activeChildId if it's in selected children
-      if (data.activeChildId && selectedChildIds.includes(data.activeChildId)) {
-        this.setActiveChild(data.activeChildId);
-      }
-
-      // Load and filter measurements
-      if (data.measurements && Array.isArray(data.measurements)) {
-        try {
-          const filtered = data.measurements.filter((m: any) => selectedChildIds.includes(m.childId));
-          this.measurementService.setMeasurementsFromDrive(filtered);
-        } catch (err) {
-          console.error('Error loading measurements from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Medicines are not child-specific, load all
-      if (data.medicines && Array.isArray(data.medicines)) {
-        try {
-          this.medicineService.setMedicinesFromDrive(data.medicines);
-        } catch (err) {
-          console.error('Error loading medicines from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Load and filter treatments
-      if (data.treatments && Array.isArray(data.treatments)) {
-        try {
-          const filtered = data.treatments.filter((t: any) => selectedChildIds.includes(t.childId));
-          this.treatmentService.setTreatmentsFromDrive(filtered);
-        } catch (err) {
-          console.error('Error loading treatments from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Load and filter treatment doses
-      if (data.treatmentDoses && Array.isArray(data.treatmentDoses)) {
-        try {
-          const filtered = data.treatmentDoses.filter((d: any) => selectedChildIds.includes(d.childId));
-          this.treatmentService.setDosesFromDrive(filtered);
-        } catch (err) {
-          console.error('Error loading treatment doses from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Load and filter diapers
-      if (data.diapers && Array.isArray(data.diapers)) {
-        try {
-          const filtered = data.diapers.filter((d: any) => selectedChildIds.includes(d.childId));
-          this.diaperService.setDiapersFromDrive(filtered);
-        } catch (err) {
-          console.error('Error loading diapers from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Foods are not child-specific, load all
-      if (data.foods && Array.isArray(data.foods)) {
-        try {
-          this.diversificareService.setFoodsFromDrive(data.foods);
-        } catch (err) {
-          console.error('Error loading foods from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Load and filter child diversificare
-      if (data.childDiversificare && Array.isArray(data.childDiversificare)) {
-        try {
-          const filtered = data.childDiversificare.filter((cd: any) => selectedChildIds.includes(cd.childId));
-          this.diversificareService.setChildDiversificareFromDrive(filtered);
-        } catch (err) {
-          console.error('Error loading child diversificare from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Load and filter teething
-      if (data.childTeeth && Array.isArray(data.childTeeth)) {
-        try {
-          const filtered = data.childTeeth.filter((ct: any) => selectedChildIds.includes(ct.childId));
-          this.teethingService.importData(filtered);
-        } catch (err) {
-          console.error('Error loading teething from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Load and filter feedings
-      if (data.feedings && Array.isArray(data.feedings)) {
-        try {
-          const filtered = data.feedings.filter((f: any) => selectedChildIds.includes(f.childId));
-          this.feedingService.setFeedingsFromDrive(filtered);
-        } catch (err) {
-          console.error('Error loading feedings from Drive:', err);
-          throw err;
-        }
-      }
-
-      if(data.diaperChanges && Array.isArray(data.diaperChanges)) {
-        try {
-          const filtered = data.diaperChanges.filter((dc: any) => selectedChildIds.includes(dc.childId));
-          this.diaperService.setDiaperChangesFromDrive(filtered);
-        } catch (err) {
-          console.error('Error loading diaper changes from Drive:', err);
-          throw err;
-        }
-      }
-
-      if(data.temperatures && Array.isArray(data.temperatures)) {
-        try {
-          const filtered = data.temperatures.filter((t: any) => selectedChildIds.includes(t.childId));
-          this.temperatureService.setTemperaturesFromDrive(filtered);
-        } catch (err) {
-          console.error('Error loading temperatures from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Formulas are not child-specific, load all
-      if (data.formulas && Array.isArray(data.formulas)) {
-        try {
-          this.formulaService.setFormulaFromDrive(data.formulas);
-        } catch (err) {
-          console.error('Error loading formulas from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Load and filter sleeps
-      if (data.sleeps && Array.isArray(data.sleeps)) {
-        try {
-          const filtered = data.sleeps.filter((s: any) => selectedChildIds.includes(s.childId));
-          this.sleepService.setFromDrive(filtered);
-        } catch (err) {
-          console.error('Error loading sleeps from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Load and filter developments
-      if (data.developments && Array.isArray(data.developments)) {
-        try {
-          const filtered = data.developments.filter((d: any) => selectedChildIds.includes(d.childId));
-          this.developmentService.importData(filtered);
-        } catch (err) {
-          console.error('Error loading developments from Drive:', err);
-          throw err;
-        }
-      }
-
-      // Load and filter vaccine records
-      if (data.vaccineDoneMap && typeof data.vaccineDoneMap === 'object') {
-        try {
-          const filteredVaccineMap: Record<string, any> = {};
-          for (const childId of selectedChildIds) {
-            if (data.vaccineDoneMap[childId]) {
-              filteredVaccineMap[childId] = data.vaccineDoneMap[childId];
-            }
-          }
-          if (Object.keys(filteredVaccineMap).length > 0) {
-            this.saveVaccineDoneMap(filteredVaccineMap);
-          }
-        } catch (err) {
-          console.error('Error loading vaccine records from Drive:', err);
-          throw err;
-        }
-      }
-
-      if (data.familyMembers || data.shiftHandoffs || data.pediatricVisits) {
-        this.careCoordinationService.setFromDrive({
-          familyMembers: data.familyMembers,
-          activeCaregiverId: data.activeCaregiverId,
-          shiftHandoffs: Array.isArray(data.shiftHandoffs)
-            ? data.shiftHandoffs.filter((handoff: any) => selectedChildIds.includes(handoff.childId))
-            : undefined,
-          pediatricVisits: Array.isArray(data.pediatricVisits)
-            ? data.pediatricVisits.filter((visit: any) => selectedChildIds.includes(visit.childId))
-            : undefined,
-        });
-      }
-    } catch (err) {
-      console.error('Error processing Drive data:', err);
-      throw err;
+      if (failures.length > 1) throw new AggregateError(failures, 'DRIVE_ROLLBACK_FAILED');
+      throw error;
     }
   }
 

@@ -118,6 +118,25 @@ describe('CareCoordinationService', () => {
     expect(summary.latestTemperatureC).toBe(37.4);
   });
 
+  it('counts sleep only within the shift and omits wakes after the shift ends', () => {
+    sleeps.set([
+      { childId: 'A', date: '2026-12-15', startTime: '07:30', endTime: '09:00' },
+      { childId: 'A', date: '2026-12-15', startTime: '15:40', endTime: '17:00' },
+      { childId: 'B', date: '2026-12-15', startTime: '11:00', endTime: '12:00' },
+    ]);
+    const result = service.buildSummary('A', new Date('2026-12-15T08:00'), new Date('2026-12-15T16:00'));
+    expect(result.sleepCount).toBe(2);
+    expect(result.sleepMinutes).toBe(80);
+    expect(result.lastSleepEndedAt).toBe(new Date('2026-12-15T09:00').toISOString());
+  });
+
+  it('uses the exact timer endpoints across midnight', () => {
+    sleeps.set([{ childId: 'A', startAt: '2026-12-16T23:45:00Z', endAt: '2026-12-17T00:30:00Z' }]);
+    const result = service.buildSummary('A', new Date('2026-12-17T00:00Z'), new Date('2026-12-17T08:00Z'));
+    expect(result.sleepMinutes).toBe(30);
+    expect(result.lastSleepEndedAt).toBe('2026-12-17T00:30:00.000Z');
+  });
+
   it('persists family members and assigns the handoff recipient as active caregiver', () => {
     const mother = service.addFamilyMember({ name: 'Ana', role: 'mother' });
     const father = service.addFamilyMember({ name: 'Mihai', role: 'father' });

@@ -26,6 +26,7 @@ import { DiaperService } from '../../services/diaper.service';
 import { FormulaService } from '../../services/formula.service';
 import { FeedingService } from '../../services/feeding.service';
 import { SleepService } from '../../services/sleep.service';
+import { sleepInterval } from '../../models/sleep-interval';
 import { DevelopmentService } from '../../services/development.service';
 import { TreatmentService } from '../../services/treatment.service';
 import { AuthService } from '../../services/auth.service';
@@ -58,6 +59,7 @@ import {
   CountryLanguageSelectorComponent,
 } from '../../components/country-language-selector/country-language-selector.component';
 import { LandingQuickFeedingActionComponent } from './quick-actions/quick-feeding-action.component';
+import type { QuickFeedingEvent } from './modals/quick-feeding-modal.component';
 import { LandingQuickDiaperActionComponent } from './quick-actions/quick-diaper-action.component';
 import { LandingDoseActionComponent } from './quick-actions/dose-action.component';
 
@@ -186,13 +188,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   quickDiaperNote = signal('normal');
   consumeDiaperFromStock = signal(true);
 
-  quickFeedingForm = signal({
-    type: 'breastmilk' as 'breastmilk' | 'pumped' | 'formula',
-    portions: 1,
-    pumpedVolume: 90,
-    consumedMl: null as number | null,
-  });
-  consumeFormulaFromStock = signal(true);
   breastSide = signal<'left' | 'right' | 'both'>('left');
   leftBreastDuration = signal(0);
   rightBreastDuration = signal(0);
@@ -269,18 +264,19 @@ export class LandingComponent implements OnInit, OnDestroy {
     )[0];
   });
 
-  lastSleep = computed(() => {
+  private sleepHistory = computed(() => {
     const child = this.selectedChild();
-    if (!child) return null;
-    const sleeps = this.sleepService
-      .getAllSleep()
-      .filter((s) => s.childId === child.id)
-      .sort(
-        (a, b) =>
-          (new Date(b.endTime).getTime() || new Date(b.startTime).getTime()) -
-          (new Date(a.endTime).getTime() || new Date(a.startTime).getTime())
-      );
-    return sleeps.length > 0 ? sleeps[0] : null;
+    return child ? this.sleepService.getSleepByChild(child.id)() : [];
+  });
+
+  lastSleep = computed(() => {
+    const now = this.currentTime();
+    return this.sleepHistory().find(entry => sleepInterval(entry).end <= now) ?? null;
+  });
+
+  lastWakeTime = computed(() => {
+    const entry = this.lastSleep();
+    return entry ? sleepInterval(entry).end : null;
   });
 
   // UI animation state
@@ -578,35 +574,9 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.closeDiaperAssignModal();
   }
 
-  getDefaultPortions(childId: string): number {
-    const child = this.storage.getChild(childId);
-    if (!child) return 3;
-
-    const birth = new Date(child.birthDate);
-    const now = new Date();
-    const ageMonths = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 30));
-
-    // Age-based default portions (scoops of 5g powder) per feeding
-    // Standard ratio: ~30ml water per 1 scoop (5g)
-    if (ageMonths < 1) return 2; // 0-1 month: ~60ml → 2 scoops
-    if (ageMonths < 2) return 3; // 1-2 months: ~90ml → 3 scoops
-    if (ageMonths < 4) return 4; // 2-4 months: ~120ml → 4 scoops
-    if (ageMonths < 6) return 5; // 4-6 months: ~150ml → 5 scoops
-    if (ageMonths < 12) return 5; // 6-12 months: ~150-180ml → 5 scoops (starting solids)
-    return 4; // 12+ months: ~120-150ml → 4 scoops (mostly solids)
-  }
-
   openQuickFeedingModal(childId: string, event?: Event) {
     event?.stopPropagation();
     this.childForQuickFeeding.set(childId);
-    const defaultPortions = this.getDefaultPortions(childId);
-    const defaultType = this.storage.getDefaultFeedingType();
-    this.quickFeedingForm.set({
-      type: defaultType,
-      portions: defaultPortions,
-      pumpedVolume: 90,
-      consumedMl: null,
-    });
     this.showQuickFeedingModal.set(true);
   }
 
@@ -676,21 +646,24 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   switchBreastSide(side: 'left' | 'right' | 'both') {
-    const currentElapsed = this.breastfeedingElapsed();
-
-    // Save duration for current side
-    if (this.breastSide() === 'left') {
-      this.leftBreastDuration.set(currentElapsed);
-    } else if (this.breastSide() === 'right') {
-      this.rightBreastDuration.set(currentElapsed);
-    }
-
-    // Switch to new side
+    this.addCurrentBreastfeedingInterval();
     this.breastSide.set(side);
 
     // Reset timer for new side
     this.breastfeedingStartTime.set(Date.now());
     this.breastfeedingElapsed.set(0);
+  }
+
+  private addCurrentBreastfeedingInterval() {
+    const elapsed = this.breastfeedingElapsed();
+    if (this.breastSide() === 'left') {
+      this.leftBreastDuration.update((seconds) => seconds + elapsed);
+    } else if (this.breastSide() === 'right') {
+      this.rightBreastDuration.update((seconds) => seconds + elapsed);
+    } else {
+      this.leftBreastDuration.update((seconds) => seconds + Math.floor(elapsed / 2));
+      this.rightBreastDuration.update((seconds) => seconds + Math.ceil(elapsed / 2));
+    }
   }
 
   stopBreastfeedingTimer() {
@@ -705,17 +678,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Delete timer from database
     this.deleteTimerFromDatabase();
 
-    // Save duration for current side
-    const currentElapsed = this.breastfeedingElapsed();
-    if (this.breastSide() === 'left') {
-      this.leftBreastDuration.update((d) => d + currentElapsed);
-    } else if (this.breastSide() === 'right') {
-      this.rightBreastDuration.update((d) => d + currentElapsed);
-    } else if (this.breastSide() === 'both') {
-      // For 'both', split time between left and right
-      this.leftBreastDuration.update((d) => d + Math.floor(currentElapsed / 2));
-      this.rightBreastDuration.update((d) => d + Math.floor(currentElapsed / 2));
-    }
+    this.addCurrentBreastfeedingInterval();
 
     // Calculate total duration and volume
     const totalDuration = this.leftBreastDuration() + this.rightBreastDuration();
@@ -1049,13 +1012,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     return Math.min(timeBasedVolume, maxReasonable);
   }
 
-  saveQuickFeeding(event: {
-    childId: string;
-    type: 'breastmilk' | 'pumped' | 'formula';
-    volumeMl: number;
-    notes: string;
-    consumeFromStock: boolean;
-  }) {
+  saveQuickFeeding(event: QuickFeedingEvent) {
     const childId = event.childId;
     if (!childId) return;
 
@@ -1065,9 +1022,8 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.feedingService.addFeeding({
       childId,
       volumeMl: event.volumeMl,
-      preparedVolumeMl:
-        event.type === 'formula' ? this.quickFeedingForm().portions * 30 : undefined,
-      preparedPortions: event.type === 'formula' ? this.quickFeedingForm().portions : undefined,
+      preparedVolumeMl: event.type === 'formula' ? event.preparedVolumeMl : undefined,
+      preparedPortions: event.type === 'formula' ? event.preparedPortions : undefined,
       type: event.type,
       // Use local time (no UTC shift) so timer resets correctly for formula/pumped/mixt
       timestamp: this.getLocalIsoSeconds(),
@@ -1079,8 +1035,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     // Consume scoops from formula lot stock if applicable
     // stockCount is in scoops (măsuri/linguriți), so we consume the exact number used
     if (event.type === 'formula' && activeFormula && event.consumeFromStock) {
-      const scoops = this.quickFeedingForm().portions;
-      this.formulaService.consumePortionsFromLot(activeFormula.id, scoops);
+      this.formulaService.consumePortionsFromLot(activeFormula.id, event.preparedPortions);
       this.notifyIfHalfBoxOrLess(activeFormula.id);
     }
 
@@ -1394,26 +1349,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   toggleChildSleeping(childId: string, event: Event) {
-    event.stopPropagation(); // Prevent triggering selectChild when clicking sleep button
-
-    // Synchronize with sleep tracking - use service as single source of truth
-    if (this.sleepService.isTrackingSleep(childId)) {
-      // If tracking, stop it
-      const entry = this.sleepService.stopSleepTracking(childId);
-      if (entry) {
-        this.analytics.trackCoreAction('sleep_logged', 'sleep');
-        this.toast.success(
-          this.translate.instant('toasts.success.sleepRecorded', {
-            hours: Math.floor(entry.duration / 60),
-            minutes: entry.duration % 60,
-          })
-        );
-      }
-    } else {
-      // If not tracking, start it
-      this.sleepService.startSleepTracking(childId);
-      this.analytics.trackCoreAction('sleep_tracking_started', 'sleep');
-    }
+    this.toggleSleepTracking(childId, event);
   }
 
   isChildSleeping(childId: string | null): boolean {
@@ -1426,10 +1362,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     if (!tracking || !tracking.startTime) return '0m';
 
     try {
-      // Accept both ISO timestamps and legacy HH:MM values stored before the fix
-      const startTime = tracking.startTime.includes('T')
-        ? new Date(tracking.startTime)
-        : new Date(`${new Date().toISOString().split('T')[0]}T${tracking.startTime}:00`);
+      const startTime = new Date(tracking.startTime);
       const now = this.currentTime(); // Use currentTime() signal to trigger updates
 
       if (isNaN(startTime.getTime()) || isNaN(now.getTime())) {
@@ -2107,8 +2040,7 @@ export class LandingComponent implements OnInit, OnDestroy {
             minutes: entry.duration % 60,
           })
         );
-        // Refresh sleep data to show updated lastSleep
-        this.sleepService.refresh();
+        this.currentTime.set(new Date());
       }
     } else {
       // Start tracking
@@ -2385,11 +2317,7 @@ export class LandingComponent implements OnInit, OnDestroy {
 
       // Check sleep records
       const sleepRecords = this.sleepService.getSleepByChild(child.id)();
-      const invalidSleep = sleepRecords.filter((s: { date: string; startTime: string }) => {
-        // Combine date and startTime to get the full timestamp
-        const recordDate = new Date(`${s.date}T${s.startTime}`);
-        return recordDate.getTime() < newBirthDateTime;
-      });
+      const invalidSleep = sleepRecords.filter(s => sleepInterval(s).start.getTime() < newBirthDateTime);
       if (invalidSleep.length > 0) {
         invalidRecords.push(`${invalidSleep.length} somn`);
       }
@@ -2818,12 +2746,10 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   isSleepOverdue(childId: string): boolean {
-    const lastSleep = this.lastSleep();
-    if (!lastSleep) return false;
-    const diffHours =
-      (this.currentTime().getTime() -
-        new Date(lastSleep.date + 'T' + lastSleep.endTime).getTime()) /
-      (1000 * 60 * 60);
+    if (this.isTrackingSleep(childId)) return false;
+    const lastWake = this.lastWakeTime();
+    if (!lastWake) return false;
+    const diffHours = (this.currentTime().getTime() - lastWake.getTime()) / (1000 * 60 * 60);
     return diffHours > 4; // 4 hours since last wakeup
   }
 }

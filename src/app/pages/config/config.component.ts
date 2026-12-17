@@ -3,7 +3,6 @@ import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { StorageService } from '../../services/storage.service';
 import { MeasurementUnitsService } from '../../services/measurement-units.service';
 import { Header } from '../../components/header/header';
 
@@ -20,7 +19,6 @@ import { NumberInputDirective } from '../../directives/number-input.directive';
 })
 export class ConfigComponent {
   private router = inject(Router);
-  private storage = inject(StorageService);
   private document = inject(DOCUMENT);
   private unitsService = inject(MeasurementUnitsService);
 
@@ -52,9 +50,6 @@ export class ConfigComponent {
   }
 
   constructor() {
-    // Clear active child when entering config
-    this.storage.setActiveChild(null);
-
     // Load saved preferences
     const savedBreastfeeding = localStorage.getItem('breastfeedingNotificationInterval');
     if (savedBreastfeeding) {

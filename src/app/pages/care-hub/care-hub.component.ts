@@ -453,11 +453,22 @@ export class CareHubComponent {
   ): string {
     const lines = [
       this.translate.instant('care.handoff.shareHeading', { child: this.activeChild()?.name || '' }),
-      `${this.memberName(context.fromMemberId)} → ${this.memberName(context.toMemberId)}`,
+      ...(context.fromMemberId || context.toMemberId
+        ? [`${this.memberName(context.fromMemberId)} → ${this.memberName(context.toMemberId)}`]
+        : []),
       `${this.formatDateTime(summary.from)} – ${this.formatDateTime(summary.to)}`,
       '',
       ...this.summaryTextLines(summary),
     ];
+    const events = [
+      ['lastFeeding', summary.lastFeedingAt],
+      ['lastSleep', summary.lastSleepEndedAt],
+      ['lastDiaper', summary.lastDiaperAt],
+      ['lastDose', summary.lastDoseAt],
+    ].flatMap(([key, time]) => time
+      ? [`${this.translate.instant('care.summary.' + key)}: ${this.formatDateTime(time)}`]
+      : []);
+    if (events.length) lines.push('', this.translate.instant('care.handoff.lastEvents'), ...events);
     if (context.priorities.length) {
       lines.push('', this.translate.instant('care.handoff.priorities'));
       context.priorities.forEach((priority) => lines.push(`- ${priority}`));

@@ -18,7 +18,7 @@
           <div>
             <p class="text-xs uppercase tracking-[0.15em] font-black" [ngClass]="isDarkTheme ? 'text-slate-300' : 'text-slate-500'">{{ 'sleeping.today' | translate }}</p>
             <p class="text-4xl font-black leading-tight" [ngClass]="isDarkTheme ? 'text-slate-100' : 'text-slate-800'">
-              {{ formatDuration(today.totalHours) }}
+              {{ formatDuration(today.totalMinutes / 60) }}
               <span class="text-sm font-bold" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-400'">/ {{ (recommendedSleep()?.min || 11) }}-{{ recommendedSleep()?.max || 14 }}h</span>
             </p>
             @if (today.totalMinutes > 0) {
@@ -37,7 +37,7 @@
           <div class="mt-5 pt-5 border-t border-slate-100">
             <div class="flex justify-between mb-2">
               <span class="text-xs font-bold" [ngClass]="isDarkTheme ? 'text-slate-300' : 'text-slate-600'">{{ 'sleeping.progress' | translate }}</span>
-              <span class="text-sm font-bold" [ngClass]="isDarkTheme ? 'text-slate-100' : 'text-slate-800'">{{ formatDuration(today.totalHours) }} / {{ recommendedSleep()?.min }}-{{ recommendedSleep()?.max }}h</span>
+              <span class="text-sm font-bold" [ngClass]="isDarkTheme ? 'text-slate-100' : 'text-slate-800'">{{ formatDuration(today.totalMinutes / 60) }} / {{ recommendedSleep()?.min }}-{{ recommendedSleep()?.max }}h</span>
             </div>
             <div class="w-full rounded-full h-3 overflow-hidden" [ngClass]="isDarkTheme ? 'bg-slate-800' : 'bg-slate-100'">
               <div class="bg-gradient-to-r from-blue-500 to-indigo-500 h-3 rounded-full transition-all"
@@ -111,8 +111,10 @@
       <div class="flex items-center gap-3 mb-2">
         <div class="text-2xl">🌙</div>
         <div>
-          <p [ngClass]="isDarkTheme ? 'font-black text-slate-100' : 'font-black text-slate-800'">{{ item.startTime }} - {{ item.endTime }}</p>
-          <p class="text-sm" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-500'">{{ item.date | date:'dd MMMM yyyy' }} • {{ formatDuration(item.duration / 60) }}</p>
+          <p [ngClass]="isDarkTheme ? 'font-black text-slate-100' : 'font-black text-slate-800'">
+            {{ item.startAt | date:'dd.MM.yyyy HH:mm' }} – {{ item.endAt | date:'dd.MM.yyyy HH:mm' }}
+          </p>
+          <p class="text-sm" [ngClass]="isDarkTheme ? 'text-slate-400' : 'text-slate-500'">{{ formatDuration(item.duration / 60) }}</p>
         </div>
       </div>
       <div class="flex items-center gap-2 mt-2">
@@ -170,8 +172,8 @@
       
       <div content class="space-y-5">
         <div>
-          <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.date' | translate }} <span class="text-red-600">*</span></label>
-             <input type="date"
+          <label for="sleep-date" class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'treatments.form.startDate' | translate }}</label>
+             <input type="date" id="sleep-date" [max]="today()"
                  [value]="form().date"
                  (change)="updateFormDate($any($event.target).value)"
                class="sleep-input w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
@@ -179,19 +181,30 @@
 
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.startTime' | translate }} <span class="text-red-600">*</span></label>
-                 <input type="time"
+            <label for="sleep-start" class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.startTime' | translate }} <span class="text-red-600">*</span></label>
+                 <input type="time" id="sleep-start"
                    [value]="form().startTime"
                    (change)="updateFormStartTime($any($event.target).value)"
                    class="sleep-input w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
           </div>
           <div>
-            <label class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.endTime' | translate }} <span class="text-red-600">*</span></label>
-            <input type="time"
+            <label for="sleep-end" class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-2">{{ 'sleeping.endTime' | translate }} <span class="text-red-600">*</span></label>
+            <input type="time" id="sleep-end"
                    [value]="form().endTime"
                    (change)="updateFormEndTime($any($event.target).value)"
                    class="sleep-input w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-bold">
           </div>
+        </div>
+
+        <div class="text-sm font-semibold" aria-live="polite">
+          @if (formInterval(); as interval) {
+            <p>{{ interval.start | date:'dd.MM.yyyy HH:mm' }} → {{ interval.end | date:'dd.MM.yyyy HH:mm' }}</p>
+            @if (!isSleepFormValid()) {
+              <p class="text-red-600 dark:text-red-300">{{ 'feeding.form.futureWarning' | translate }}</p>
+            }
+          } @else if (form().date && form().startTime && form().endTime) {
+            <p class="text-red-600 dark:text-red-300">{{ 'care.messages.invalidInterval' | translate }}</p>
+          }
         </div>
 
         <div>

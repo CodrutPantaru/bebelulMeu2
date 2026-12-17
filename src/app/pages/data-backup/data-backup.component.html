@@ -21,6 +21,11 @@
 
   
 
+  <p *ngIf="lastMessage()" role="status" class="max-w-6xl mx-auto mt-6 text-center font-semibold"
+     [ngClass]="uploadState() === 'error' || downloadState() === 'error' ? 'text-rose-700 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'">
+    {{ lastMessage() }}
+  </p>
+
   <!-- Action Panels -->
   <div class="max-w-6xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
     <!-- Upload Panel -->
@@ -85,7 +90,7 @@
     [theme]="'green'"
     [closeLabel]="'common.cancel' | translate" 
     [saveLabel]="'backup.syncNow' | translate"
-    [isSaveDisabled]="checkingDrive()"
+    [isSaveDisabled]="!canUpload()"
     (close)="showUploadConfirm.set(false)" 
     (save)="uploadToDrive()">
     <div content class="flex flex-col gap-4">
@@ -173,13 +178,12 @@
     [theme]="'blue'"
     [closeLabel]="'common.cancel' | translate" 
     [saveLabel]="'backup.downloadButton' | translate"
-    [isSaveDisabled]="checkingDrive() || !driveFileDetected()"
+    [isSaveDisabled]="!canDownload()"
     (close)="showDownloadConfirm.set(false)" 
     (save)="downloadFromDrive()">
     <div content class="flex flex-col gap-4">
-      <p class="text-sm font-semibold text-slate-600" *ngIf="!driveFileDetected() && !checkingDrive()">{{ 'backup.modal.noDriveData' | translate }}</p>
+      <p class="text-sm font-semibold text-slate-600" *ngIf="!driveFileDetected()">{{ 'backup.modal.noDriveData' | translate }}</p>
       <p class="text-sm font-semibold text-slate-600" *ngIf="driveChildren().length === 0 && driveFileDetected()">{{ 'backup.modal.driveNoChildren' | translate }}</p>
-      <p class="text-sm font-semibold text-slate-600" *ngIf="checkingDrive()">⏳ {{ 'backup.modal.checking' | translate }}</p>
 
       <!-- Section 2: Children found in Drive -->
       <div *ngIf="driveChildren().length > 0" class="bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 rounded-2xl p-4">

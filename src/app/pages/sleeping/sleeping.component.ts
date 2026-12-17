@@ -19,6 +19,7 @@ import { StorageService } from '../../services/storage.service';
 import { SleepService } from '../../services/sleep.service';
 import { ModalService } from '../../services/modal.service';
 import { SleepEntry, getRecommendedSleep, SLEEP_QUALITY_LABELS } from '../../models/sleep.model';
+import { localDateKey, manualSleepInterval, sleepInterval } from '../../models/sleep-interval';
 import { Header } from '../../components/header/header';
 
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
@@ -95,6 +96,9 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   editingId = signal<string | null>(null);
   pendingDeleteId = signal<string | null>(null);
+  private now = signal(new Date());
+  private clock?: ReturnType<typeof setInterval>;
+  today = computed(() => localDateKey(this.now()));
 
   form = signal<{
     date: string;
@@ -102,17 +106,37 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     endTime: string;
     quality: 'excellent' | 'good' | 'fair' | 'poor' | 'very-poor';
     notes: string;
-  }>({
-    date: new Date().toISOString().split('T')[0],
-    startTime: '20:00',
-    endTime: '08:00',
-    quality: 'good',
-    notes: '',
+  }>(this.newSleepForm());
+
+  private newSleepForm() {
+    const end = new Date();
+    const start = new Date(end.getTime() - 60 * 60_000);
+    return {
+      date: localDateKey(start),
+      startTime: start.toTimeString().slice(0, 5),
+      endTime: end.toTimeString().slice(0, 5),
+      quality: 'good' as const,
+      notes: '',
+    };
+  }
+
+  formInterval = computed(() => {
+    const f = this.form();
+    if (!f.date || !f.startTime || !f.endTime) return null;
+    const id = this.editingId();
+    const original = id ? this.sleepService.getSleepById(id) : undefined;
+    if (original && original.date === f.date && original.startTime === f.startTime &&
+        original.endTime === f.endTime) return sleepInterval(original);
+    const interval = manualSleepInterval(f);
+    // Date normalizes non-existent local times at a daylight saving transition.
+    if (interval.start.toTimeString().slice(0, 5) !== f.startTime ||
+        interval.end.toTimeString().slice(0, 5) !== f.endTime) return null;
+    return interval.end > interval.start ? interval : null;
   });
 
   isSleepFormValid = computed(() => {
-    const f = this.form();
-    return f.date.trim().length > 0 && f.startTime.trim().length > 0 && f.endTime.trim().length > 0;
+    const interval = this.formInterval();
+    return !!interval && interval.end <= this.now();
   });
 
   childAgeMonths = computed(() => {
@@ -130,21 +154,21 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     const child = this.activeChild();
     if (!child) return [];
 
-    const birthDate = new Date(child.birthDate);
+    const birthDate = new Date(child.birthDate.includes('T') ? child.birthDate : `${child.birthDate}T00:00`);
     birthDate.setHours(0, 0, 0, 0);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = new Date(`${this.today()}T00:00`);
     const future = new Date(today);
     future.setDate(future.getDate() + 30); // 30 days projection
 
-    const entries = this.sleepService.getSleepByChild(child.id)();
+    const until = new Date(today);
+    until.setDate(until.getDate() + 1);
+    const minutes = this.sleepService.getMinutesByDay(child.id, birthDate, until);
     const summary: { date: string; totalHours: number }[] = [];
 
     // Generate all dates from birth to future (today + 30 days)
     for (let d = new Date(birthDate); d <= future; d.setDate(d.getDate() + 1)) {
-      const dateStr = d.toISOString().split('T')[0];
-      const dayEntries = entries.filter((e) => e.date === dateStr);
-      const totalMinutes = dayEntries.reduce((sum, e) => sum + (e.duration || 0), 0);
+      const dateStr = localDateKey(d);
+      const totalMinutes = minutes.get(dateStr) ?? 0;
 
       summary.push({
         date: dateStr,
@@ -158,7 +182,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   chartLabels = computed(() => {
     const data = this.allSleepSummary();
     return data.map((day) => {
-      const date = new Date(day.date);
+      const date = new Date(`${day.date}T00:00`);
       return date.toLocaleDateString(this.translate.currentLang || 'ro-RO', {
         month: 'short',
         day: '2-digit',
@@ -173,9 +197,8 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     const maxHours = recommended?.max || 17;
 
     // Calculate average sleep (without future days for trend calculation)
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const historicalData = summary.filter((s) => new Date(s.date) <= today);
+    const today = this.today();
+    const historicalData = summary.filter((s) => s.date <= today);
     const avgSleep =
       historicalData.length > 0
         ? historicalData.reduce((sum, day) => sum + day.totalHours, 0) / historicalData.length
@@ -317,11 +340,11 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   todaySleep = computed(() => {
     const child = this.activeChild();
     if (!child) return null;
-    const today = new Date().toISOString().split('T')[0];
-    return this.sleepService.getDailySummary(child.id, today);
+    return this.sleepService.getDailySummary(child.id, this.today());
   });
 
   ngOnInit(): void {
+    this.clock = setInterval(() => this.now.set(new Date()), 60_000);
     const child = this.activeChild();
     if (!child) {
       this.router.navigate(['/'], { replaceUrl: true });
@@ -330,13 +353,8 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   openModal(): void {
     this.editingId.set(null);
-    this.form.set({
-      date: new Date().toISOString().split('T')[0],
-      startTime: '20:00',
-      endTime: '08:00',
-      quality: 'good',
-      notes: '',
-    });
+    this.now.set(new Date());
+    this.form.set(this.newSleepForm());
     this.modal.openAddSleep();
   }
 
@@ -350,7 +368,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!child) return;
 
     const currentForm = this.form();
-    if (!currentForm.date || !currentForm.startTime || !currentForm.endTime) return;
+    if (!this.isSleepFormValid()) return;
 
     this.sleepService.addSleep({
       childId: child.id,
@@ -366,6 +384,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   editSleep(entry: SleepEntry): void {
+    this.now.set(new Date());
     this.editingId.set(entry.id);
     this.form.set({
       date: entry.date,
@@ -379,7 +398,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   updateSleep(): void {
     const id = this.editingId();
-    if (!id) return;
+    if (!id || !this.isSleepFormValid()) return;
 
     const currentForm = this.form();
     this.sleepService.updateSleep(id, {
@@ -482,6 +501,7 @@ export class SleepingComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    clearInterval(this.clock);
     if (this.resizeTimeout) {
       clearTimeout(this.resizeTimeout);
     }

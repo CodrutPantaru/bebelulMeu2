@@ -1,4 +1,4 @@
-import { Component, inject, signal, effect } from '@angular/core';
+import { Component, computed, inject, signal, effect } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -6,10 +6,17 @@ import { GoogleDriveService } from '../../services/google-drive.service';
 import { StorageService } from '../../services/storage.service';
 import { ToastService } from '../../services/toast.service';
 import { ModalService } from '../../services/modal.service';
-import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';import { Header } from '../../components/header/header';
+import { ModalLayoutComponent } from '../../components/shared/modal-layout/modal-layout.component';
+import { Header } from '../../components/header/header';
+import { Child } from '../../models/child.model';
+import type { Backup } from '../../services/drive-restore';
 
 import { PageFooterComponent } from '../../components/page-footer/page-footer.component';
 import { AnalyticsService } from '../../services/analytics.service';
+
+type Vaccine = Backup['vaccineDoneMap'][string][number];
+type StockLot = Backup['diapers'][number] | Backup['formulas'][number];
+type ChildRow = { childId: string; id?: string; milestoneId?: string; toothId?: string };
 
 @Component({
   selector: 'app-data-backup',
@@ -33,22 +40,20 @@ export class DataBackupComponent {
   lastMessage = signal<string>('');
   showUploadConfirm = signal(false);
   showDownloadConfirm = signal(false);
-  checkingDrive = signal(false);
   driveFileDetected = signal<boolean | null>(null);
-  driveChildren = signal<any[]>([]);
-  selectedChildrenForUpload = signal<Set<string>>(new Set());
-  selectedChildrenForDownload = signal<Set<string>>(new Set());
+  driveChildren = signal<Child[]>([]);
   pendingAction = signal<'upload' | 'download' | null>(null);
   
-  // Categories for upload modal
-  childrenInBoth = signal<any[]>([]);
-  childrenOnlyLocal = signal<any[]>([]);
-  childrenOnlyDrive = signal<any[]>([]);
   selectedFromLocal = signal<Set<string>>(new Set());
   selectedFromDrive = signal<Set<string>>(new Set());
   
   fullPageLoading = signal(false);
   fullPageMessage = signal('');
+
+  readonly canUpload = computed(() => this.showUploadConfirm() && !this.fullPageLoading()
+    && this.driveFileDetected() !== null && (this.selectedFromLocal().size > 0 || this.selectedFromDrive().size > 0));
+  readonly canDownload = computed(() => this.showDownloadConfirm() && !this.fullPageLoading()
+    && this.driveFileDetected() === true && this.selectedFromDrive().size > 0);
 
   children = this.storage.children;
 
@@ -77,160 +82,58 @@ export class DataBackupComponent {
     });
   }
 
-  async openUploadConfirm(): Promise<void> {
-    if (!this.isLoggedIn()) {
-      this.pendingAction.set('upload');
-      this.drive.login();
-      return;
-    }
-
-    if (this.reauthNeeded()) {
-      this.pendingAction.set('upload');
-      this.drive.login();
-      return;
-    }
-
-    this.checkingDrive.set(true);
-    this.driveFileDetected.set(null);
-    this.driveChildren.set([]);
-    this.fullPageMessage.set(this.translate.instant('backup.messages.checkingExisting'));
-    this.fullPageLoading.set(true);
-    
-    try {
-      const data = await this.storage.loadDriveDataOnly();
-      this.driveFileDetected.set(!!data);
-      
-      const localChildren = this.children();
-      const driveChildren = data?.children || [];
-      this.driveChildren.set(driveChildren);
-      
-      // Calculate categories
-      const localIds = new Set(localChildren.map((c: any) => c.id));
-      const driveIds = new Set(driveChildren.map((c: any) => c.id));
-      
-      const inBoth = localChildren.filter((c: any) => driveIds.has(c.id));
-      const onlyLocal = localChildren.filter((c: any) => !driveIds.has(c.id));
-      const onlyDrive = driveChildren.filter((c: any) => !localIds.has(c.id));
-      
-      this.childrenInBoth.set(inBoth);
-      this.childrenOnlyLocal.set(onlyLocal);
-      this.childrenOnlyDrive.set(onlyDrive);
-      
-      // Select all children by default (local and Drive)
-      const allLocalIds = new Set(localChildren.map((c: any) => c.id as string));
-      const allDriveIds = new Set(driveChildren.map((c: any) => c.id as string)) as Set<string>;
-      this.selectedFromLocal.set(allLocalIds);
-      this.selectedFromDrive.set(allDriveIds);
-      
-      this.lastMessage.set(!!data ? this.translate.instant('backup.messages.foundInDrive') : this.translate.instant('backup.messages.noneInDrive'));
-    } catch (err: any) {
-      this.driveFileDetected.set(false);
-      this.driveChildren.set([]);
-      this.childrenInBoth.set([]);
-      this.childrenOnlyLocal.set(this.children());
-      this.childrenOnlyDrive.set([]);
-      // Select all local children by default (no Drive data available)
-      const allLocalIds = new Set(this.children().map((c: any) => c.id));
-      this.selectedFromLocal.set(allLocalIds);
-      this.selectedFromDrive.set(new Set());
-      this.lastMessage.set(err?.message || this.translate.instant('backup.messages.verifyFailed'));
-    } finally {
-      this.checkingDrive.set(false);
-      this.fullPageLoading.set(false);
-      this.fullPageMessage.set('');
-      this.showUploadConfirm.set(true);
-    }
+  openUploadConfirm(): Promise<void> {
+    return this.openConfirm('upload');
   }
 
-  async openDownloadConfirm(): Promise<void> {
-    if (!this.isLoggedIn()) {
-      this.pendingAction.set('download');
-      this.drive.login();
-      return;
-    }
+  openDownloadConfirm(): Promise<void> {
+    return this.openConfirm('download');
+  }
 
-    if (this.reauthNeeded()) {
-      this.pendingAction.set('download');
-      this.drive.login();
-      return;
-    }
-
-    this.checkingDrive.set(true);
+  private async openConfirm(action: 'upload' | 'download'): Promise<void> {
+    if (this.fullPageLoading()) return;
+    this.showUploadConfirm.set(false);
+    this.showDownloadConfirm.set(false);
     this.driveFileDetected.set(null);
     this.driveChildren.set([]);
+    this.selectedFromLocal.set(new Set());
+    this.selectedFromDrive.set(new Set());
+    this.uploadState.set('idle');
+    this.downloadState.set('idle');
+    this.lastMessage.set('');
+
+    if (!this.isLoggedIn() || this.reauthNeeded()) {
+      this.pendingAction.set(action);
+      this.drive.login();
+      return;
+    }
+
     this.fullPageMessage.set(this.translate.instant('backup.messages.checkingExisting'));
     this.fullPageLoading.set(true);
     try {
-      const localChildren = this.children();
       const data = await this.storage.loadDriveDataOnly();
-      this.driveFileDetected.set(!!data);
-      const driveChildren = data?.children || [];
+      const driveChildren: Child[] = data?.children ?? [];
       this.driveChildren.set(driveChildren);
-      
-      // Calculate categories
-      const localIds = new Set(localChildren.map((c: any) => c.id));
-      const driveIds = new Set(driveChildren.map((c: any) => c.id));
-      
-      const inBoth = localChildren.filter((c: any) => driveIds.has(c.id));
-      const onlyLocal = localChildren.filter((c: any) => !driveIds.has(c.id));
-      const onlyDrive = driveChildren.filter((c: any) => !localIds.has(c.id));
-      
-      this.childrenInBoth.set(inBoth);
-      this.childrenOnlyLocal.set(onlyLocal);
-      this.childrenOnlyDrive.set(onlyDrive);
-      
-      // Select all children by default (local and Drive)
-      const allLocalIds = new Set(localChildren.map((c: any) => c.id as string));
-      const allDriveIds = new Set(driveChildren.map((c: any) => c.id as string)) as Set<string>;
-      this.selectedFromLocal.set(allLocalIds);
-      this.selectedFromDrive.set(allDriveIds);
-      
-      this.lastMessage.set(!!data ? this.translate.instant('backup.messages.foundInDrive') : this.translate.instant('backup.messages.noneInDrive'));
-    } catch (err: any) {
-      this.driveFileDetected.set(false);
-      this.driveChildren.set([]);
-      this.childrenInBoth.set([]);
-      this.childrenOnlyLocal.set(this.children());
-      this.childrenOnlyDrive.set([]);
-      // Select all local children by default (no Drive data available)
-      const allLocalIds = new Set(this.children().map((c: any) => c.id as string));
-      this.selectedFromLocal.set(allLocalIds);
-      this.selectedFromDrive.set(new Set());
-      this.lastMessage.set(err?.message || this.translate.instant('backup.messages.verifyFailed'));
+      this.selectedFromLocal.set(new Set(this.children().map(child => child.id)));
+      this.selectedFromDrive.set(new Set(driveChildren.map(child => child.id)));
+      this.driveFileDetected.set(data !== null);
+      if (action === 'upload') this.showUploadConfirm.set(true);
+      else this.showDownloadConfirm.set(true);
+    } catch (error) {
+      // Un eșec de citire nu înseamnă că backupul lipsește.
+      (action === 'upload' ? this.uploadState : this.downloadState).set('error');
+      this.reportError(error, 'verifyFailed');
     } finally {
-      this.checkingDrive.set(false);
       this.fullPageLoading.set(false);
       this.fullPageMessage.set('');
-      this.showDownloadConfirm.set(true);
     }
   }
 
-  toggleChildForUpload(childId: string): void {
-    const selected = new Set(this.selectedChildrenForUpload());
-    if (selected.has(childId)) {
-      selected.delete(childId);
-    } else {
-      selected.add(childId);
-    }
-    this.selectedChildrenForUpload.set(selected);
-  }
-
-  toggleChildForDownload(childId: string): void {
-    const selected = new Set(this.selectedChildrenForDownload());
-    if (selected.has(childId)) {
-      selected.delete(childId);
-    } else {
-      selected.add(childId);
-    }
-    this.selectedChildrenForDownload.set(selected);
-  }
-
-  isChildSelectedForUpload(childId: string): boolean {
-    return this.selectedChildrenForUpload().has(childId);
-  }
-
-  isChildSelectedForDownload(childId: string): boolean {
-    return this.selectedChildrenForDownload().has(childId);
+  private reportError(error: unknown, fallback: 'verifyFailed' | 'uploadFailed' | 'downloadFailed'): void {
+    const key = error instanceof Error && error.message === 'AUTH_EXPIRED' ? 'sessionExpired' : fallback;
+    const message = this.translate.instant(`backup.messages.${key}`);
+    this.lastMessage.set(message);
+    this.toast.error(message);
   }
 
   toggleLocal(childId: string): void {
@@ -262,6 +165,7 @@ export class DataBackupComponent {
   }
 
   async uploadToDrive(): Promise<void> {
+    if (!this.canUpload()) return;
     this.showUploadConfirm.set(false);
     this.fullPageMessage.set(this.translate.instant('backup.messages.uploading'));
     this.fullPageLoading.set(true);
@@ -271,144 +175,83 @@ export class DataBackupComponent {
       const localIds = Array.from(this.selectedFromLocal());
       const driveIds = Array.from(this.selectedFromDrive());
       
-      // Determine which children need merge (selected from both)
-      const inBoth = new Set(this.childrenInBoth().map((c: any) => c.id));
-      const mergeIds = localIds.filter(id => driveIds.includes(id) && inBoth.has(id));
-      const onlyLocalIds = localIds.filter(id => !driveIds.includes(id));
-      const onlyDriveIds = driveIds.filter(id => !localIds.includes(id));
-      
-      // Get local data
+      const selectedIds = new Set([...localIds, ...driveIds]);
       const localData = this.storage.exportAllDataForDrive();
-      
-      // Get Drive data if needed
-      let driveData: any = null;
-      if (mergeIds.length > 0 || onlyDriveIds.length > 0) {
-        driveData = await this.storage.loadDriveDataOnly();
-      }
-      
-      // Build final payload
-      const payload: any = { timestamp: new Date().toISOString() };
-      
-      payload.children = [];
-      payload.measurements = [];
-      payload.treatments = [];
-      payload.treatmentDoses = [];
-      payload.childDiversificare = [];
-      payload.childTeeth = [];
-      payload.feedings = [];
-      payload.sleeps = [];
-      payload.developments = [];
-      payload.diapers = [];
-      payload.vaccineDoneMap = {};
-      payload.diaperChanges = [];
-      payload.temperatures = [];
-      payload.shiftHandoffs = [];
-      payload.pediatricVisits = [];
-      
-      // Process children selected from both (merge)
-      for (const childId of mergeIds) {
-        const localChild = localData.children.find((c: any) => c.id === childId);
-        const driveChild = driveData?.children?.find((c: any) => c.id === childId);
-        payload.children.push(localChild || driveChild);
-        
-        payload.measurements.push(...this.mergeArrays(localData.measurements, driveData?.measurements, childId));
-        payload.treatments.push(...this.mergeArrays(localData.treatments, driveData?.treatments, childId));
-        payload.treatmentDoses.push(...this.mergeArrays(localData.treatmentDoses, driveData?.treatmentDoses, childId));
-        payload.childDiversificare.push(...this.mergeArrays(localData.childDiversificare, driveData?.childDiversificare, childId));
-        payload.childTeeth.push(...this.mergeArrays(localData.childTeeth, driveData?.childTeeth, childId));
-        payload.feedings.push(...this.mergeArrays(localData.feedings, driveData?.feedings, childId));
-        payload.sleeps.push(...this.mergeArrays(localData.sleeps, driveData?.sleeps, childId));
-        payload.developments.push(...this.mergeArrays(localData.developments, driveData?.developments, childId));
-        payload.diapers.push(...this.mergeArrays(localData.diapers, driveData?.diapers, childId));
-        payload.temperatures.push(...this.mergeArrays(localData.temperatures, driveData?.temperatures, childId));
-        payload.diaperChanges.push(...this.mergeArrays(localData.diaperChanges, driveData?.diaperChanges, childId));
-        payload.shiftHandoffs.push(...this.mergeArrays(localData.shiftHandoffs || [], driveData?.shiftHandoffs, childId));
-        payload.pediatricVisits.push(...this.mergeArrays(localData.pediatricVisits || [], driveData?.pediatricVisits, childId));
-        
-        if (localData.vaccineDoneMap[childId]) payload.vaccineDoneMap[childId] = localData.vaccineDoneMap[childId];
-        else if (driveData?.vaccineDoneMap?.[childId]) payload.vaccineDoneMap[childId] = driveData.vaccineDoneMap[childId];
-      }
-      
-      // Process children selected only from local
-      for (const childId of onlyLocalIds) {
-        const child = localData.children.find((c: any) => c.id === childId);
-        if (child) payload.children.push(child);
-        
-        payload.measurements.push(...localData.measurements.filter((m: any) => m.childId === childId));
-        payload.treatments.push(...localData.treatments.filter((t: any) => t.childId === childId));
-        payload.treatmentDoses.push(...localData.treatmentDoses.filter((d: any) => d.childId === childId));
-        payload.childDiversificare.push(...localData.childDiversificare.filter((cd: any) => cd.childId === childId));
-        payload.childTeeth.push(...localData.childTeeth.filter((ct: any) => ct.childId === childId));
-        payload.feedings.push(...localData.feedings.filter((f: any) => f.childId === childId));
-        payload.sleeps.push(...localData.sleeps.filter((s: any) => s.childId === childId));
-        payload.developments.push(...localData.developments.filter((d: any) => d.childId === childId));
-        payload.diapers.push(...localData.diapers.filter((d: any) => d.childId === childId));
-        payload.temperatures.push(...localData.temperatures.filter((t: any) => t.childId === childId));
-        payload.diaperChanges.push(...localData.diaperChanges.filter((dc: any) => dc.childId === childId));
-        payload.shiftHandoffs.push(...(localData.shiftHandoffs || []).filter((handoff: any) => handoff.childId === childId));
-        payload.pediatricVisits.push(...(localData.pediatricVisits || []).filter((visit: any) => visit.childId === childId));
-        
-        if (localData.vaccineDoneMap[childId]) payload.vaccineDoneMap[childId] = localData.vaccineDoneMap[childId];
-      }
-      
-      // Process children selected only from Drive
-      if (driveData) {
-        for (const childId of onlyDriveIds) {
-          const child = driveData.children?.find((c: any) => c.id === childId);
-          if (child) payload.children.push(child);
-          
-          if (driveData.measurements) payload.measurements.push(...driveData.measurements.filter((m: any) => m.childId === childId));
-          if (driveData.treatments) payload.treatments.push(...driveData.treatments.filter((t: any) => t.childId === childId));
-          if (driveData.treatmentDoses) payload.treatmentDoses.push(...driveData.treatmentDoses.filter((d: any) => d.childId === childId));
-          if (driveData.childDiversificare) payload.childDiversificare.push(...driveData.childDiversificare.filter((cd: any) => cd.childId === childId));
-          if (driveData.childTeeth) payload.childTeeth.push(...driveData.childTeeth.filter((ct: any) => ct.childId === childId));
-          if (driveData.feedings) payload.feedings.push(...driveData.feedings.filter((f: any) => f.childId === childId));
-          if (driveData.sleeps) payload.sleeps.push(...driveData.sleeps.filter((s: any) => s.childId === childId));
-          if (driveData.developments) payload.developments.push(...driveData.developments.filter((d: any) => d.childId === childId));
-          if (driveData.diapers) payload.diapers.push(...driveData.diapers.filter((d: any) => d.childId === childId));
-          if (driveData.temperatures) payload.temperatures.push(...driveData.temperatures.filter((t: any) => t.childId === childId));
-          if (driveData.diaperChanges) payload.diaperChanges.push(...driveData.diaperChanges.filter((dc: any) => dc.childId === childId));
-          if (driveData.shiftHandoffs) payload.shiftHandoffs.push(...driveData.shiftHandoffs.filter((handoff: any) => handoff.childId === childId));
-          if (driveData.pediatricVisits) payload.pediatricVisits.push(...driveData.pediatricVisits.filter((visit: any) => visit.childId === childId));
-          
-          if (driveData.vaccineDoneMap?.[childId]) payload.vaccineDoneMap[childId] = driveData.vaccineDoneMap[childId];
+      // Recheck the file before combining records. A missing backup or changed set of
+      // profiles requires a new confirmation, never a fallback to local data only.
+      const driveData = this.driveFileDetected() ? await this.storage.loadDriveDataOnly() : null;
+      if (this.driveFileDetected()) {
+        const previousIds = new Set(this.driveChildren().map(child => child.id));
+        if (!driveData?.children || driveData.children.length !== previousIds.size
+          || driveData.children.some((child: Child) => !previousIds.has(child.id))) {
+          throw new Error('DRIVE_BACKUP_CHANGED');
         }
       }
-      
-      // Add non-child-specific data
-      payload.medicines = localData.medicines;
-      payload.foods = localData.foods;
-      payload.formulas = localData.formulas;
+
+      const payload: any = { timestamp: new Date().toISOString(), children: [], vaccineDoneMap: {} };
+      const childCollections = [
+        'measurements', 'treatments', 'treatmentDoses', 'foods', 'childDiversificare', 'childTeeth',
+        'feedings', 'sleeps', 'developments', 'diapers', 'temperatures', 'diaperChanges',
+        'shiftHandoffs', 'pediatricVisits',
+      ] as const;
+      for (const key of childCollections) payload[key] = [];
+      for (const childId of selectedIds) {
+        const local = localIds.includes(childId) ? localData : null;
+        const remote = driveIds.includes(childId) ? driveData : null;
+        const localChild = local?.children.find((child: Child) => child.id === childId);
+        const driveChild = remote?.children?.find((child: Child) => child.id === childId);
+        if ((local && !localChild) || (remote && !driveChild)) throw new Error('MISSING_CHILD');
+        const profile = localChild && driveChild && this.itemTimestamp(driveChild) > this.itemTimestamp(localChild)
+          ? driveChild : localChild ?? driveChild;
+        payload.children.push(profile);
+        for (const key of childCollections) {
+          payload[key].push(...this.mergeArrays(local?.[key] ?? [], remote?.[key], childId, key));
+        }
+        const localVaccines = local?.vaccineDoneMap?.[childId];
+        const driveVaccines = remote?.vaccineDoneMap?.[childId];
+        if (localVaccines || driveVaccines) {
+          payload.vaccineDoneMap[childId] = this.mergeVaccines(localVaccines ?? [], driveVaccines ?? []);
+        }
+      }
+
+      // New stock is shared. Keep it once alongside legacy child-specific lots.
+      payload.diapers.push(...this.mergeArrays(localData.diapers ?? [], driveData?.diapers, 'global'));
+      payload.medicines = this.mergeById(localData.medicines ?? [], driveData?.medicines ?? []);
+      payload.formulas = this.mergeById(localData.formulas ?? [], driveData?.formulas ?? []);
+      for (const key of ['diapers', 'formulas'] as const) {
+        payload[key] = this.assignStock(payload[key], localData[key] ?? [], driveData?.[key] ?? [], localIds, driveIds);
+      }
       payload.familyMembers = this.mergeById(localData.familyMembers || [], driveData?.familyMembers || []);
       payload.activeCaregiverId = localData.activeCaregiverId || driveData?.activeCaregiverId || null;
+      payload.parentCare = {};
+      for (const key of ['pumping', 'milk', 'episodes', 'symptoms', 'mother'] as const) {
+        const localRows = (localData.parentCare?.[key] || []).filter((row: any) => key === 'mother' || localIds.includes(row.childId));
+        const driveRows = (driveData?.parentCare?.[key] || []).filter((row: any) => key === 'mother' || driveIds.includes(row.childId));
+        const merged = new Map<string, any>();
+        for (const row of [...driveRows, ...localRows]) {
+          const old = merged.get(row.id);
+          if (!old || this.itemTimestamp(row) >= this.itemTimestamp(old)) merged.set(row.id, row);
+        }
+        payload.parentCare[key] = [...merged.values()];
+      }
       
-      await this.drive.syncToDrive(payload);
+      await this.drive.syncToDrive(payload, this.driveFileDetected() === true);
       this.analytics.trackCoreAction('drive_backup_uploaded', 'backup');
       this.uploadState.set('success');
       this.lastMessage.set(this.translate.instant('backup.messages.uploaded'));
       this.toast.success(this.translate.instant('toasts.success.backupUploaded'));
-    } catch (err: any) {
+    } catch (error) {
       this.uploadState.set('error');
-      this.lastMessage.set(err?.message || this.translate.instant('backup.messages.uploadFailed'));
-      this.toast.error(this.translate.instant('toasts.error.uploadFailed'));
+      this.reportError(error, 'uploadFailed');
+    } finally {
+      this.fullPageLoading.set(false);
+      this.fullPageMessage.set('');
     }
-    this.fullPageLoading.set(false);
-    this.fullPageMessage.set('');
   }
 
   async downloadFromDrive(): Promise<void> {
-    if (!this.isLoggedIn()) {
-      this.toast.warning(this.translate.instant('toasts.warning.connectGoogleDrive'));
-      this.drive.login();
-      return;
-    }
-
-    if (this.reauthNeeded()) {
-      this.toast.warning(this.translate.instant('toasts.warning.reauthGoogleDrive'));
-      this.drive.login();
-      return;
-    }
-
+    if (!this.canDownload()) return;
+    this.showDownloadConfirm.set(false);
     this.downloadState.set('running');
     this.lastMessage.set('');
     this.fullPageMessage.set(this.translate.instant('backup.messages.downloading'));
@@ -421,67 +264,85 @@ export class DataBackupComponent {
       this.downloadState.set('success');
       this.lastMessage.set(this.translate.instant('backup.messages.downloaded'));
       this.toast.success(this.translate.instant('toasts.success.dataDownloaded'));
-    } catch (err: any) {
+    } catch (error) {
       this.downloadState.set('error');
-      const msg = err?.message === 'AUTH_EXPIRED'
-        ? this.translate.instant('backup.messages.sessionExpired')
-        : (err?.message || this.translate.instant('backup.messages.downloadFailed'));
-      this.lastMessage.set(msg);
-      this.toast.error(msg);
+      this.reportError(error, 'downloadFailed');
+    } finally {
+      this.fullPageLoading.set(false);
+      this.fullPageMessage.set('');
     }
-    this.showDownloadConfirm.set(false);
-    this.fullPageLoading.set(false);
-    this.fullPageMessage.set('');
   }
 
-  private mergeArrays(localArray: any[], driveArray: any[] | undefined, childId: string): any[] {
-    if (!driveArray) return localArray.filter((item: any) => item.childId === childId);
-    
-    const local = localArray.filter((item: any) => item.childId === childId);
-    const drive = driveArray.filter((item: any) => item.childId === childId);
-    
-    // Combine and deduplicate by id, keeping most recent
-    const map = new Map();
-    
-    for (const item of drive) {
-      map.set(item.id, item);
+  private mergeVaccines(local: Vaccine[], remote: (Vaccine | string)[]): Vaccine[] {
+    const merged = new Map<string, Vaccine>();
+    for (const row of [...remote, ...local]) {
+      const vaccine = typeof row === 'string' ? { vaccineId: row, dateAdministered: null } : row;
+      if (!vaccine?.vaccineId) throw new Error('INVALID_DRIVE_BACKUP');
+      // Keep an actual administration date even if the other copy only marks the dose done.
+      if (vaccine.dateAdministered || !merged.get(vaccine.vaccineId)?.dateAdministered) {
+        merged.set(vaccine.vaccineId, vaccine);
+      }
     }
-    
-    for (const item of local) {
-      const existing = map.get(item.id);
-      if (!existing) {
-        map.set(item.id, item);
-      } else {
-        // Keep most recent (compare timestamps if available)
-        const localTime = this.itemTimestamp(item);
-        const driveTime = this.itemTimestamp(existing);
-        if (localTime >= driveTime) {
-          map.set(item.id, item);
+    return [...merged.values()];
+  }
+
+  private assignStock(
+    lots: StockLot[], local: StockLot[], remote: StockLot[], localIds: string[], driveIds: string[],
+  ): StockLot[] {
+    // Lot quantities and child assignments may have been edited on different devices.
+    // Choose at most one lot per child, using only the sources selected for that child.
+    const available = new Set(lots.map(lot => lot.id));
+    const assigned = new Map<string, StockLot>();
+    for (const [source, ids] of [[remote, driveIds], [local, localIds]] as const) {
+      for (const lot of source) {
+        if (!available.has(lot.id)) continue;
+        for (const childId of lot.usedBy ?? []) {
+          if (!ids.includes(childId)) continue;
+          const previous = assigned.get(childId);
+          if (!previous || this.itemTimestamp(lot) >= this.itemTimestamp(previous)) {
+            assigned.set(childId, lot);
+          }
         }
       }
     }
-    
-    return Array.from(map.values());
+    const ids = [...new Set([...localIds, ...driveIds])];
+    return lots.map(lot => {
+      const usedBy = ids.filter(id => assigned.get(id)?.id === lot.id);
+      return lot.usedBy || usedBy.length ? { ...lot, usedBy } : lot;
+    });
   }
 
-  private mergeById(localArray: any[], driveArray: any[]): any[] {
-    const merged = new Map<string, any>();
-    for (const item of [...driveArray, ...localArray]) {
-      if (item?.id) merged.set(item.id, item);
+  private mergeArrays(local: ChildRow[], remote: ChildRow[] = [], childId: string, collection = ''): ChildRow[] {
+    const forChild = (row: ChildRow) => row.childId === childId;
+    return this.mergeById(local.filter(forChild), remote.filter(forChild), row => {
+      if (collection === 'childDiversificare') return row.childId;
+      if (collection === 'developments' && row.milestoneId) return row.milestoneId;
+      if (collection === 'childTeeth' && row.toothId) return row.toothId;
+      return row.id;
+    });
+  }
+
+  private mergeById<T extends { id?: string }>(
+    local: T[], remote: T[], key: (row: T) => string | undefined = row => row.id,
+  ): T[] {
+    const merged = new Map<string, T>();
+    for (const item of [...remote, ...local]) {
+      const id = key(item);
+      if (!id) throw new Error('INVALID_DRIVE_BACKUP');
+      const current = merged.get(id);
+      if (!current || this.itemTimestamp(item) >= this.itemTimestamp(current)) merged.set(id, item);
     }
-    return Array.from(merged.values());
+    return [...merged.values()];
   }
 
-  private itemTimestamp(item: any): number {
-    return new Date(
-      item.updatedAt ||
-      item.lastModified ||
-      item.createdAt ||
-      item.scheduledAt ||
-      item.timestamp ||
-      item.date ||
-      0,
-    ).getTime();
+  private itemTimestamp(item: object): number {
+    const values = item as Record<string, unknown>;
+    for (const key of ['updatedAt', 'lastModified', 'createdAt', 'scheduledAt', 'timestamp', 'date']) {
+      const value = values[key];
+      const time = value instanceof Date ? value.getTime() : Date.parse(String(value ?? ''));
+      if (Number.isFinite(time)) return time;
+    }
+    return 0;
   }
 
   goBack(): void {

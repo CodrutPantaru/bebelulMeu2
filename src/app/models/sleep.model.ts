@@ -1,9 +1,11 @@
 export interface SleepEntry {
   id: string;
   childId: string;
-  date: string; // YYYY-MM-DD
+  date: string; // Local date the sleep started, YYYY-MM-DD
   startTime: string; // HH:MM
   endTime: string; // HH:MM
+  startAt?: string; // ISO instants for new entries, including overnight sessions
+  endAt?: string;
   duration: number; // minutes
   notes?: string;
   quality?: 'excellent' | 'good' | 'fair' | 'poor' | 'very-poor';

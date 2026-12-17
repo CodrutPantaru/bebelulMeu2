@@ -29,7 +29,7 @@ import {
   SleepQuality,
 } from '../../models/report-types';
 import { Measurement } from '../../models/measurement.model';
-import { computeSummary, filterByDateRange } from '../../utils/report-utils';
+import { computeSummary, filterByDateRange, filterSleepByDateRange } from '../../utils/report-utils';
 import { AnalyticsService } from '../../services/analytics.service';
 
 @Component({
@@ -60,6 +60,8 @@ export class ReportsComponent implements OnInit {
   // Date range
   dateFrom = signal<string>(this.getDefaultFromDate());
   dateTo = signal<string>(this.getDefaultToDate());
+  private readonly rangeStart = computed(() => new Date(this.dateFrom() + 'T00:00'));
+  private readonly rangeEnd = computed(() => new Date(this.dateTo() + 'T00:00'));
 
   // Section toggles
   includeFeeding = signal(true);
@@ -115,8 +117,8 @@ export class ReportsComponent implements OnInit {
     return filterByDateRange(
       this.allFeedingEntries(),
       (e) => e.datetime,
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+      this.rangeStart(),
+      this.rangeEnd()
     );
   });
 
@@ -124,17 +126,16 @@ export class ReportsComponent implements OnInit {
     return filterByDateRange(
       this.allDiaperEntries(),
       (e) => e.datetime,
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+      this.rangeStart(),
+      this.rangeEnd()
     );
   });
 
   filteredSleepEntries = computed(() => {
-    const byDate = filterByDateRange(
+    const byDate = filterSleepByDateRange(
       this.allSleepEntries(),
-      (e) => e.start,
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+      this.rangeStart(),
+      this.rangeEnd()
     );
     const qualities = this.getSelectedSleepQualities();
     if (qualities.length === 0) return [];
@@ -145,8 +146,8 @@ export class ReportsComponent implements OnInit {
     return filterByDateRange(
       this.allTreatmentEntries(),
       (e) => e.datetime,
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+      this.rangeStart(),
+      this.rangeEnd()
     );
   });
 
@@ -187,8 +188,8 @@ export class ReportsComponent implements OnInit {
     return filterByDateRange(
       this.allMeasurementEntries(),
       (e) => (e.date instanceof Date ? e.date.toISOString() : new Date(e.date).toISOString()),
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+      this.rangeStart(),
+      this.rangeEnd()
     );
   });
 
@@ -196,8 +197,8 @@ export class ReportsComponent implements OnInit {
     return filterByDateRange(
       this.allTemperatureEntries(),
       (e) => e.datetime,
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+      this.rangeStart(),
+      this.rangeEnd()
     );
   });
 
@@ -205,8 +206,8 @@ export class ReportsComponent implements OnInit {
     return filterByDateRange(
       this.allDiversificareEntries(),
       (e) => e.introducedAt,
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+      this.rangeStart(),
+      this.rangeEnd()
     );
   });
 
@@ -214,8 +215,8 @@ export class ReportsComponent implements OnInit {
     return filterByDateRange(
       this.allDevelopmentEntries().filter(d => !!d.completedAt) as any,
       (e: any) => e.completedAt,
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+      this.rangeStart(),
+      this.rangeEnd()
     );
   });
 
@@ -223,8 +224,8 @@ export class ReportsComponent implements OnInit {
     return filterByDateRange(
       this.allTeethingEntries().filter(t => !!t.emergedAt) as any,
       (e: any) => e.emergedAt,
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+      this.rangeStart(),
+      this.rangeEnd()
     );
   });
 
@@ -244,8 +245,8 @@ export class ReportsComponent implements OnInit {
       this.allDiaperStocks(),
       this.allFormulaStocks(),
       this.allMedicineStocks(),
-      new Date(this.dateFrom()),
-      new Date(this.dateTo())
+      this.rangeStart(),
+      this.rangeEnd()
     );
   });
 
@@ -456,8 +457,8 @@ export class ReportsComponent implements OnInit {
     if (this.feedingTypeFormula()) selectedTypes.push('formula');
 
     return {
-      dateFrom: new Date(this.dateFrom()),
-      dateTo: new Date(this.dateTo()),
+      dateFrom: this.rangeStart(),
+      dateTo: this.rangeEnd(),
       includeSections: {
         feeding: this.includeFeeding(),
         diapers: this.includeDiapers(),

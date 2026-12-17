@@ -1,7 +1,8 @@
-import { Injectable, signal, inject } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { Injectable, signal, inject, WritableSignal } from '@angular/core';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
+import type { Backup } from './drive-restore';
 
 // Declarăm variabila globală google (din scriptul gsi/client adăugat în index.html)
 declare var google: any;
@@ -26,9 +27,6 @@ export class GoogleDriveService {
     private accessToken = signal<string | null>(null);
     private expiresAt = signal<number | null>(null);
     private cachedFileId = signal<string | null>(null);
-    private isLoadingInProgress = false;
-    private lastLoadTime = 0;  // Timestamp of last successful load
-    private readonly LOAD_CACHE_DURATION = 5 * 60 * 1000;  // 5 minutes
 
     // CONFIGURARE GOOGLE
     private readonly DRIVE_URL = 'https://www.googleapis.com/drive/v3/files';
@@ -69,178 +67,96 @@ export class GoogleDriveService {
         this.clearAuthState();
     }
 
-    /**
-     * Caută dacă există deja fișierul în folderul securizat al aplicației
-     */
-    private async getFileId(): Promise<string | null> {
-        // Dacă avem ID în cache, returnează imediat
+    // Doar o listare validă fără rezultate înseamnă că putem crea un backup nou.
+    private async getFileId(headers: HttpHeaders, force: boolean): Promise<string | null> {
         const cached = this.cachedFileId();
-        if (cached) {
-            return cached;
-        }
-
-        if (!(await this.ensureToken())) return null;
-        const token = this.accessToken();
-        const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
-
-        // Sfat: Nu pune spații în jurul egalului în interiorul ghilimelelor pentru 'q'
-        // Folosim encodeURIComponent implicit prin HttpParams
-        const query = `name='${this.FILE_NAME}' and trashed=false`;
+        if (!force && cached) return cached;
 
         const params = new HttpParams()
-            .set('q', query)
+            .set('q', `name='${this.FILE_NAME}' and trashed=false`)
             .set('spaces', 'appDataFolder')
             .set('fields', 'files(id)');
-
-        try {
-            const res: any = await firstValueFrom(this.http.get(this.DRIVE_URL, { headers, params }));
-            const fileId = (res.files && res.files.length > 0) ? res.files[0].id : null;
-            // Cache the file ID for future requests
-            if (fileId) {
-                this.cachedFileId.set(fileId);
-            }
-            return fileId;
-        } catch (err: any) {
-            // Detectare 401 - token invalid sau expirat
-            if (err?.status === 401 || err?.error?.error?.code === 401) {
-                this.reauthNeeded.set(true);
-                this.clearAuthState(true);
-            }
-            return null;
-        }
-    }
-    /**
-     * Salvează datele (Creează fișier nou sau face Update la cel existent)
-     */
-    async syncToDrive(data: any) {
-        if (!this.isLoggedIn()) return;
-        if (!(await this.ensureToken())) return;
-
-        this.isUploadingToDrive.set(true);
-        try {
-            const fileId = await this.getFileId();
-            const headers = new HttpHeaders({ Authorization: `Bearer ${this.accessToken()}` });
-
-            if (fileId) {
-                // UPDATE (PATCH)
-                try {
-                    await firstValueFrom(this.http.patch(`${this.UPLOAD_URL}/${fileId}?uploadType=media`, data, { headers }));
-                } catch (err: any) {
-                    // Detectare 401 - token invalid
-                    if (err?.status === 401 || err?.error?.error?.code === 401) {
-                        this.reauthNeeded.set(true);
-                        this.clearAuthState(true);
-                    }
-                }
-            } else {
-                // CREATE (POST Multipart)
-                const metadata = {
-                    name: this.FILE_NAME,
-                    parents: ['appDataFolder']
-                };
-
-                const formData = new FormData();
-                formData.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
-                formData.append('file', new Blob([JSON.stringify(data)], { type: 'application/json' }));
-
-                try {
-                    await firstValueFrom(this.http.post(`${this.UPLOAD_URL}?uploadType=multipart`, formData, { headers }));
-                } catch (err: any) {
-                    // Detectare 401 - token invalid
-                    if (err?.status === 401 || err?.error?.error?.code === 401) {
-                        this.reauthNeeded.set(true);
-                        this.clearAuthState(true);
-                    }
-                }
-            }
-        } finally {
-            // Debounce the upload indicator - keep it visible for at least 500ms
-            setTimeout(() => {
-                this.isUploadingToDrive.set(false);
-            }, 500);
-        }
+        const result = await firstValueFrom(
+            this.http.get<{ files: { id: string }[] }>(this.DRIVE_URL, { headers, params })
+        );
+        if (!Array.isArray(result?.files)) throw new Error('INVALID_DRIVE_LIST');
+        if (result.files.length === 0) return null;
+        const id = result.files[0]?.id;
+        if (typeof id !== 'string' || !id) throw new Error('INVALID_DRIVE_LIST');
+        return id;
     }
 
-    /**
-     * Descarcă datele din Drive (util la prima logare pe un dispozitiv nou)
-     * IMPORTANT: Se cache-uiesc datele timp de 5 minute, apoi pot fi reîncărcate
-     */
-    async loadFromDrive(force: boolean = false): Promise<any | null> {
-        // Verifică dacă am încărcat datele în ultimele 5 minute
-        const now = Date.now();
-        const timeSinceLastLoad = now - this.lastLoadTime;
-        
-        if (!force && this.lastLoadTime > 0 && timeSinceLastLoad < this.LOAD_CACHE_DURATION) {
-            return null;
+    private async withDriveFile<T>(
+        busy: WritableSignal<boolean>,
+        force: boolean,
+        run: (fileId: string | null, headers: HttpHeaders) => Promise<T>
+    ): Promise<T> {
+        if (this.isLoadingFromDrive() || this.isUploadingToDrive()) throw new Error('DRIVE_BUSY');
+        const token = this.accessToken();
+        if (!this.isLoggedIn() || this.reauthNeeded() || !token || (this.expiresAt() ?? 0) <= Date.now()) {
+            this.reauthNeeded.set(true);
+            throw new Error('AUTH_EXPIRED');
         }
 
-        // Previne apeluri multiple concurrent
-        if (this.isLoadingInProgress) {
-            return null;
-        }
-
-        this.isLoadingInProgress = true;
-        this.isLoadingFromDrive.set(true);
-        const startTime = Date.now();
+        busy.set(true);
         try {
-            if (!(await this.ensureToken())) return null;
-            const fileId = await this.getFileId();
-            if (!fileId) return null;
-
-            const headers = new HttpHeaders({ Authorization: `Bearer ${this.accessToken()}` });
-
-            // Folosim alt=media pentru a primi conținutul fișierului, nu metadatele
-            const data = await firstValueFrom(
-                this.http.get(`${this.DRIVE_URL}/${fileId}?alt=media`, { headers })
-            );
-            this.lastLoadTime = Date.now();  // Update timestamp
-            return data;
-        } catch (err: any) {
-            // Detectare 401 - token invalid sau expirat
-            if (err?.status === 401 || err?.error?.error?.code === 401) {
-                this.reauthNeeded.set(true);
-                this.clearAuthState(true);
+            const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
+            const fileId = await this.getFileId(headers, force);
+            if (token !== this.accessToken() || this.reauthNeeded()) throw new Error('AUTH_EXPIRED');
+            this.cachedFileId.set(fileId);
+            const result = await run(fileId, headers);
+            if (token !== this.accessToken()) throw new Error('AUTH_EXPIRED');
+            return result;
+        } catch (error) {
+            this.cachedFileId.set(null);
+            if (error instanceof HttpErrorResponse && (error.status === 401 || error.error?.error?.code === 401)) {
+                if (token === this.accessToken()) this.clearAuthState(true);
                 throw new Error('AUTH_EXPIRED');
             }
-            return null;
+            throw error;
         } finally {
-            // Asigură minim 800ms de loading state pentru UX mai bun
-            const elapsedTime = Date.now() - startTime;
-            const remainingTime = Math.max(0, 800 - elapsedTime);
-            setTimeout(() => {
-                this.isLoadingFromDrive.set(false);
-                this.isLoadingInProgress = false;
-            }, remainingTime);
+            busy.set(false);
         }
     }
 
-    /**
-     * Salvează datele pe Drive - nu descarcă, doar uploadează
-     */
+    async syncToDrive(data: unknown, expectedExisting?: boolean): Promise<void> {
+        return this.withDriveFile(this.isUploadingToDrive, false, async (fileId, headers) => {
+            if (expectedExisting !== undefined && expectedExisting !== !!fileId) {
+                throw new Error('DRIVE_BACKUP_CHANGED');
+            }
+            if (fileId) {
+                await firstValueFrom(this.http.patch(`${this.UPLOAD_URL}/${fileId}?uploadType=media`, data, { headers }));
+                return;
+            }
 
-    /**
-     * Se asigură că avem un token valid
-     */
-    private async ensureToken(): Promise<boolean> {
-        const token = this.accessToken();
-        const exp = this.expiresAt();
+            const metadata = { name: this.FILE_NAME, parents: ['appDataFolder'] };
+            const formData = new FormData();
+            formData.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+            formData.append('file', new Blob([JSON.stringify(data)], { type: 'application/json' }));
+            await firstValueFrom(this.http.post(`${this.UPLOAD_URL}?uploadType=multipart`, formData, { headers }));
+        });
+    }
 
-        if (!token || !exp) return false;
-
-        const now = Date.now();
-
-        // Dacă token-ul e valid, returnăm true
-        if (exp > now) return true;
-
-        // Token expirat - marcăm că e nevoie de reautentificare și returnăm false
-        this.reauthNeeded.set(true);
-        return false;
+    async loadFromDrive(force = false): Promise<Partial<Backup> | null> {
+        return this.withDriveFile(this.isLoadingFromDrive, force, async (fileId, headers) => {
+            if (!fileId) return null;
+            const data = await firstValueFrom(
+                this.http.get<Partial<Backup>>(`${this.DRIVE_URL}/${fileId}?alt=media`, { headers })
+            );
+            if (!Array.isArray(data?.children)
+                || data.children.some(child => typeof child?.id !== 'string' || !child.id.trim())
+                || new Set(data.children.map(child => child.id)).size !== data.children.length) {
+                throw new Error('INVALID_DRIVE_BACKUP');
+            }
+            return data;
+        });
     }
 
     private handleTokenResponse(tokenResponse: any, isSilentRefresh: boolean = false) {
         if (tokenResponse?.access_token) {
             const expiresInSec = tokenResponse.expires_in ?? 3600;
             const expAt = Date.now() + expiresInSec * 1000;
+            this.cachedFileId.set(null);
             this.accessToken.set(tokenResponse.access_token);
             this.expiresAt.set(expAt);
             this.reauthNeeded.set(false);
@@ -310,8 +226,6 @@ export class GoogleDriveService {
         this.isLoggedIn.set(false);
         this.reauthNeeded.set(requireReauth);
         this.cachedFileId.set(null);
-        this.isLoadingInProgress = false;
-        this.lastLoadTime = 0;  // Reset cache on logout
         if (this.refreshTimer) {
             clearTimeout(this.refreshTimer);
             this.refreshTimer = null;

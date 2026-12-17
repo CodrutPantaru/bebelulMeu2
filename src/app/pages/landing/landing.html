@@ -427,6 +427,7 @@
                 : 'bg-gradient-to-br from-yellow-50 to-amber-100/50 border-yellow-200/50 hover:from-yellow-100 hover:to-amber-100 hover:border-yellow-300'
             "
           >
+            @let wake = lastWakeTime();
             @if (isSleepOverdue(selectedChild()!.id)) {
             <div
               class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold animate-pulse"
@@ -481,8 +482,7 @@
                 class="text-[9px] font-black text-orange-900 uppercase tracking-wider leading-tight"
                 >{{ 'common.sleeping' | translate }}</span
               >
-              } @else if (lastSleep()) { @if (getRelativeTime(lastSleep()!.date + 'T' +
-              lastSleep()!.endTime) === 'now') {
+              } @else if (wake) { @if (getRelativeTime(wake) === 'now') {
               <span
                 class="text-[9px] font-black text-yellow-800 uppercase tracking-wider leading-tight"
                 >{{ 'common.justWokeUp' | translate }}</span
@@ -504,12 +504,11 @@
               <p class="text-xs font-bold text-orange-900 font-mono">
                 ⏱️ {{ currentTime() && getSleepDuration(selectedChild()!.id) }}
               </p>
-              } @else if (lastSleep()) { @if (getRelativeTime(lastSleep()!.date + 'T' +
-              lastSleep()!.endTime, currentTime()) === 'now') {
+              } @else if (wake) { @if (getRelativeTime(wake) === 'now') {
               <p class="text-xs font-bold text-yellow-900"></p>
               } @else {
               <p class="text-xs font-bold text-yellow-900 font-mono">
-                {{ getRelativeTime(lastSleep()!.date + 'T' + lastSleep()!.endTime, currentTime()) }}
+                {{ getRelativeTime(wake) }}
               </p>
               } } @else {
               <p class="text-[10px] font-bold text-yellow-600/60">📍</p>

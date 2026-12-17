@@ -5,7 +5,6 @@ import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../services/auth.service';
 import { StripeService } from '../../services/stripe.service';
-import { StorageService } from '../../services/storage.service';
 import { AppInfoService } from '../../services/app-info.service';
 import { Header } from '../../components/header/header';
 
@@ -26,7 +25,6 @@ export class SettingsComponent {
   private auth = inject(AuthService);
   private stripe = inject(StripeService);
   private router = inject(Router);
-  private storage = inject(StorageService);
   appInfo = inject(AppInfoService);
   modal = inject(ModalService);
   private translate = inject(TranslateService);
@@ -48,11 +46,6 @@ export class SettingsComponent {
   isDeleting = signal(false);
   deleteError = signal<string | null>(null);
   appVersion = APP_VERSION;
-
-  constructor() {
-    // Clear active child when entering settings
-    this.storage.setActiveChild(null);
-  }
 
   get isDarkMode(): boolean {
     return (this.document as Document).documentElement.classList.contains('dark');

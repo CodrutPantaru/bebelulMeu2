@@ -15,6 +15,7 @@ import { MedicineService } from './medicine.service';
 import { FeedingEntry as AppFeedingEntry } from '../models/feeding.model';
 import { DiaperChange } from './diaper.service';
 import { SleepEntry as AppSleepEntry } from '../models/sleep.model';
+import { sleepInterval } from '../models/sleep-interval';
 import { TreatmentDose } from '../models/treatment.model';
 import { Temperature } from '../models/temperature.model';
 import { FoodItem } from '../models/diversificare.model';
@@ -232,12 +233,7 @@ export class ReportDataService {
   }
 
   private mapSleepEntry(entry: AppSleepEntry): SleepEntry {
-    const start = new Date(`${entry.date}T${entry.startTime}:00`);
-    let end = new Date(`${entry.date}T${entry.endTime}:00`);
-
-    if (end.getTime() < start.getTime()) {
-      end = new Date(end.getTime() + 24 * 60 * 60 * 1000);
-    }
+    const { start, end } = sleepInterval(entry);
 
     return {
       id: entry.id,

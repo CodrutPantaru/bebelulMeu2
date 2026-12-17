@@ -9,6 +9,7 @@ import {
 import { DiaperService } from './diaper.service';
 import { FeedingService } from './feeding.service';
 import { MeasurementService } from './measurement.service';
+import { minutesInRange, sleepInterval } from '../models/sleep-interval';
 import { SleepService } from './sleep.service';
 import { TemperatureService } from './temperature.service';
 import { TreatmentService } from './treatment.service';
@@ -178,7 +179,9 @@ export class CareCoordinationService {
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
     const sleeps = this.sleepService
       .getAllSleep()
-      .filter((entry) => entry.childId === childId && inRange(this.sleepStart(entry.date, entry.startTime)));
+      .filter(entry => entry.childId === childId)
+      .map(sleepInterval)
+      .filter(({ start, end }) => start < to && end > from && end > start);
 
     const lastFeeding = [...feedings].sort(
       (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
@@ -189,11 +192,9 @@ export class CareCoordinationService {
     const lastDose = [...doses].sort(
       (a, b) => new Date(b.takenAt).getTime() - new Date(a.takenAt).getTime(),
     )[0];
-    const lastSleep = [...sleeps].sort(
-      (a, b) =>
-        this.sleepStart(b.date, b.startTime).getTime() -
-        this.sleepStart(a.date, a.startTime).getTime(),
-    )[0];
+    const lastWake = sleeps
+      .filter(({ end }) => end <= to)
+      .sort((a, b) => b.end.getTime() - a.end.getTime())[0]?.end;
 
     return {
       from: from.toISOString(),
@@ -201,7 +202,7 @@ export class CareCoordinationService {
       feedingCount: feedings.length,
       totalMilkMl: Math.round(feedings.reduce((sum, entry) => sum + (Number(entry.volumeMl) || 0), 0)),
       sleepCount: sleeps.length,
-      sleepMinutes: sleeps.reduce((sum, entry) => sum + (Number(entry.duration) || 0), 0),
+      sleepMinutes: sleeps.reduce((sum, { start, end }) => sum + minutesInRange(start, end, from, to), 0),
       diaperCount: diapers.length,
       wetDiaperCount: diapers.filter((entry) => entry.type === 'wet').length,
       stoolDiaperCount: diapers.filter((entry) => entry.type === 'poop').length,
@@ -212,9 +213,7 @@ export class CareCoordinationService {
         ? new Date(temperatures[0].date).toISOString()
         : undefined,
       lastFeedingAt: lastFeeding?.timestamp,
-      lastSleepEndedAt: lastSleep
-        ? this.sleepEnd(lastSleep.date, lastSleep.startTime, lastSleep.endTime).toISOString()
-        : undefined,
+      lastSleepEndedAt: lastWake?.toISOString(),
       lastDiaperAt: lastDiaper?.timestamp,
       lastDoseAt: lastDose?.takenAt,
     };
@@ -310,17 +309,6 @@ export class CareCoordinationService {
   private saveVisits(visits: PediatricVisit[]): void {
     this.visitsSignal.set(visits);
     this.scopedStorage.setItem(this.visitStorageKey, JSON.stringify(visits));
-  }
-
-  private sleepStart(date: string, time: string): Date {
-    return new Date(`${date}T${time}:00`);
-  }
-
-  private sleepEnd(date: string, startTime: string, endTime: string): Date {
-    const start = this.sleepStart(date, startTime);
-    const end = new Date(`${date}T${endTime}:00`);
-    if (end.getTime() < start.getTime()) end.setDate(end.getDate() + 1);
-    return end;
   }
 
   private generateId(prefix: string): string {

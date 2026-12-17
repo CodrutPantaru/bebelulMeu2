@@ -21,6 +21,7 @@ import {
   MeasurementSummaryEntry,
 } from '../models/report-types';
 import { Measurement } from '../models/measurement.model';
+import { minutesInRange } from '../models/sleep-interval';
 
 /**
  * Parse a date string to a Date object (timezone-safe)
@@ -112,6 +113,44 @@ export function calculateDurationMinutes(start: string, end: string): number {
   return (endTime - startTime) / (1000 * 60);
 }
 
+function sleepBounds(from: Date, to: Date) {
+  const first = new Date(from);
+  first.setHours(0, 0, 0, 0);
+  const until = new Date(to);
+  until.setHours(24, 0, 0, 0);
+  return { first, until };
+}
+
+export function filterSleepByDateRange(entries: SleepEntry[], from: Date, to: Date) {
+  const { first, until } = sleepBounds(from, to);
+  return entries.filter(entry => {
+    const start = parseDate(entry.start);
+    const end = parseDate(entry.end);
+    return start < until && end > first && end > start;
+  });
+}
+
+// Keep a single record per session in the summary, but split it at each
+// local midnight for the chart and the daily subtotals in the PDF.
+export function sleepSlicesByDay(entries: SleepEntry[], from: Date, to: Date) {
+  const { first, until } = sleepBounds(from, to);
+  return entries.flatMap(entry => {
+    const start = parseDate(entry.start);
+    const end = parseDate(entry.end);
+    let cursor = new Date(Math.max(+first, +start));
+    const parts = [];
+    while (cursor < end && cursor < until) {
+      const midnight = new Date(cursor);
+      midnight.setHours(24, 0, 0, 0);
+      const limit = end < midnight ? end : midnight;
+      const minutes = minutesInRange(start, end, cursor, limit);
+      if (minutes > 0) parts.push({ start: cursor, end: limit, minutes, quality: entry.quality });
+      cursor = limit;
+    }
+    return parts;
+  });
+}
+
 /**
  * Compute summary statistics for the report
  */
@@ -135,7 +174,7 @@ export function computeSummary(
   // Filter entries by date range
   const feeding = filterByDateRange(feedingEntries, (e) => e.datetime, dateFrom, dateTo);
   const diapers = filterByDateRange(diaperEntries, (e) => e.datetime, dateFrom, dateTo);
-  const sleep = filterByDateRange(sleepEntries, (e) => e.start, dateFrom, dateTo);
+  const sleep = filterSleepByDateRange(sleepEntries, dateFrom, dateTo);
   const treatments = filterByDateRange(treatmentEntries, (e) => e.datetime, dateFrom, dateTo);
   const vaccines = filterByDateRange(vaccineEntries, (e) => e.date, dateFrom, dateTo);
   const measurements = filterByDateRange(
@@ -170,14 +209,11 @@ export function computeSummary(
   });
 
   // Sleep summary
-  const totalSleepHours = sleep.reduce((sum, entry) => {
-    return sum + calculateDurationHours(entry.start, entry.end);
-  }, 0);
-
-  const daysDiff = Math.max(
-    1,
-    Math.ceil((dateTo.getTime() - dateFrom.getTime()) / (1000 * 60 * 60 * 24)) + 1
-  );
+  const { first, until } = sleepBounds(dateFrom, dateTo);
+  const totalSleepHours = sleep.reduce((minutes, entry) =>
+    minutes + minutesInRange(parseDate(entry.start), parseDate(entry.end), first, until), 0) / 60;
+  const calendarDay = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+  const daysDiff = Math.max(1, calendarDay(until) - calendarDay(first));
   const avgSleepPerDay = totalSleepHours / daysDiff;
 
   // Vaccine summary
@@ -334,24 +370,18 @@ export function computeSleepSeriesByDay(
   dateFrom: Date,
   dateTo: Date
 ): SleepDailyData[] {
-  const filtered = filterByDateRange(entries, (e) => e.start, dateFrom, dateTo);
-  const grouped = groupByDay(filtered, (e) => e.start);
+  const totals = new Map<string, number>();
+  for (const part of sleepSlicesByDay(entries, dateFrom, dateTo)) {
+    const day = formatDate(part.start);
+    totals.set(day, (totals.get(day) ?? 0) + part.minutes);
+  }
 
   const result: SleepDailyData[] = [];
-  const currentDate = new Date(dateFrom);
+  const { first: currentDate, until } = sleepBounds(dateFrom, dateTo);
 
-  while (currentDate <= dateTo) {
+  while (currentDate < until) {
     const dayKey = formatDate(currentDate);
-    const dayEntries = grouped.get(dayKey) || [];
-
-    const totalHours = dayEntries.reduce((sum, entry) => {
-      return sum + calculateDurationHours(entry.start, entry.end);
-    }, 0);
-
-    result.push({
-      date: dayKey,
-      totalHours,
-    });
+    result.push({ date: dayKey, totalHours: (totals.get(dayKey) ?? 0) / 60 });
 
     currentDate.setDate(currentDate.getDate() + 1);
   }

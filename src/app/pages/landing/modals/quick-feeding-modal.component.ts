@@ -1,16 +1,23 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Output, EventEmitter, inject, signal, computed, effect } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ModalLayoutComponent } from '../../../components/shared/modal-layout/modal-layout.component';
-import { FeedingService } from '../../../services/feeding.service';
 import { FormulaService } from '../../../services/formula.service';
-import { StorageService } from '../../../services/storage.service';
 import { TimerNotificationService } from '../../../services/timer-notification.service';
 import { ToastService } from '../../../services/toast.service';
-import { FormulaStock } from '../../../models/formula.model';
 import { SelectOnFocusDirective } from '../../../directives/select-on-focus.directive';
+
+export type QuickFeedingEvent = {
+  childId: string;
+  volumeMl: number;
+  notes: string;
+  consumeFromStock: boolean;
+} & (
+  | { type: 'formula'; preparedPortions: number; preparedVolumeMl: number }
+  | { type: 'breastmilk' | 'pumped' }
+);
 
 /**
  * QuickFeedingModalComponent
@@ -40,7 +47,7 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
       [darkModeOverride]="isDarkMode"
       [closeLabel]="'common.cancel' | translate" 
       [saveLabel]="'landing.feed' | translate"
-      [showSaveButton]="feedingForm().type !== 'breastmilk' && !isBreastfeedingActive() && canSaveFeeding()"
+      [showSaveButton]="feedingForm().type !== 'breastmilk' && !isBreastfeedingActive()"
       [isSaveDisabled]="!canSaveFeeding() || isBreastfeedingActive()" 
       [isCloseDisabled]="isBreastfeedingActive()"
       (close)="onClose()"
@@ -175,7 +182,7 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
                 <span class="text-3xl font-black text-emerald-600 dark:text-emerald-400">{{ feedingForm().portions }}</span>
                 <span class="text-lg font-bold ml-1">🥄</span>
                 <p class="text-xs mt-1 text-slate-600 dark:text-slate-400">
-                  ~{{ feedingForm().portions * 30 }} ml ({{ feedingForm().portions * 5 }}g praf)
+                  {{ 'feeding.form.portionHint' | translate:{ ml: preparedVolumeMl(), grams: feedingForm().portions * 5 } }}
                 </p>
               </div>
               <button (click)="updateFeedingPortions(feedingForm().portions + 1)"
@@ -190,13 +197,18 @@ import { SelectOnFocusDirective } from '../../../directives/select-on-focus.dire
             <label class="text-slate-600 dark:text-slate-400 text-xs font-black uppercase tracking-widest block mb-2">{{ 'landing.actualQuantity' | translate }}</label>
             <div class="flex items-center gap-3">
               <input type="number" [ngModel]="feedingForm().consumedMl" (ngModelChange)="updateQuickFeedingConsumed($event)"
-                min="0" [max]="feedingForm().portions * 30" step="10" [placeholder]="'landing.exPumpedVolume' | translate" appSelectOnFocus
+                min="0" [max]="preparedVolumeMl()" [attr.aria-invalid]="!canSaveFeeding()" placeholder="{{ preparedVolumeMl() }}" appSelectOnFocus
                 [ngClass]="isDarkMode ? 'w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg bg-slate-700 border-slate-600' : 'w-full px-4 py-3 rounded-xl border-2 focus:outline-none font-bold text-lg bg-white border-slate-200'" />
               <span class="text-slate-600 dark:text-slate-400 font-bold">ml</span>
             </div>
             <p class="text-xs mt-1 text-slate-600 dark:text-slate-400">
-              {{ 'landing.pumpedMilkVolume' | translate }}: {{ feedingForm().portions * 30 }} ml
+              {{ 'feeding.history.prepared' | translate }}: {{ preparedVolumeMl() }} ml
             </p>
+            @if (!canSaveFeeding()) {
+              <p role="alert" class="text-sm font-bold text-red-700 dark:text-red-300">
+                {{ 'feeding.history.consumed' | translate }}: 0–{{ preparedVolumeMl() }} ml
+              </p>
+            }
           </div>
 
           <!-- Lot Selection -->
@@ -297,13 +309,7 @@ export class QuickFeedingModalComponent {
   @Input() isDarkMode = false;
   
   @Output() close = new EventEmitter<void>();
-  @Output() feed = new EventEmitter<{
-    childId: string;
-    type: 'breastmilk' | 'pumped' | 'formula';
-    volumeMl: number;
-    notes: string;
-    consumeFromStock: boolean;
-  }>();
+  @Output() feed = new EventEmitter<QuickFeedingEvent>();
 
   // State signals
   feedingForm = signal({ 
@@ -348,11 +354,19 @@ export class QuickFeedingModalComponent {
     return activeFormula?.()?.id ?? null;
   });
 
+  preparedVolumeMl = computed(() => this.feedingForm().portions * 30);
+
   canSaveFeeding = computed(() => {
     const form = this.feedingForm();
     if (form.type === 'breastmilk') return this.leftBreastDuration() > 0 || this.rightBreastDuration() > 0;
     if (form.type === 'pumped') return form.pumpedVolume > 0;
-    if (form.type === 'formula') return form.portions > 0;
+    if (form.type === 'formula') {
+      const { portions, consumedMl } = form;
+      return Number.isInteger(portions) && portions > 0 && (
+        consumedMl === null ||
+        (Number.isFinite(consumedMl) && consumedMl >= 0 && consumedMl <= this.preparedVolumeMl())
+      );
+    }
     return false;
   });
 
@@ -367,31 +381,33 @@ export class QuickFeedingModalComponent {
   }
 
   onFeed() {
-    if (!this.childId) return;
+    if (!this.childId || !this.canSaveFeeding() || this.isBreastfeedingActive()) return;
 
     const form = this.feedingForm();
-    let volumeMl = 0;
-    let notes = '';
+    const common = { childId: this.childId, consumeFromStock: this.consumeFromStock() };
 
-    if (form.type === 'breastmilk') {
-      const totalMinutes = Math.floor((this.leftBreastDuration() + this.rightBreastDuration()) / 60);
-      const firstTenMinutes = Math.min(totalMinutes, 10);
-      const additionalMinutes = Math.max(0, totalMinutes - 10);
-      volumeMl = (firstTenMinutes * 22) + (additionalMinutes * 10);
-      notes = this.formatBreastfeedingNotes();
-    } else if (form.type === 'pumped') {
-      volumeMl = form.pumpedVolume;
-    } else if (form.type === 'formula') {
-      volumeMl = form.consumedMl ?? (form.portions * 30);
+    if (form.type === 'formula') {
+      const preparedVolumeMl = this.preparedVolumeMl();
+      this.feed.emit({
+        ...common,
+        type: form.type,
+        preparedPortions: form.portions,
+        preparedVolumeMl,
+        volumeMl: form.consumedMl ?? preparedVolumeMl,
+        notes: '',
+      });
+    } else {
+      let volumeMl = form.pumpedVolume;
+      let notes = '';
+      if (form.type === 'breastmilk') {
+        const totalMinutes = Math.floor((this.leftBreastDuration() + this.rightBreastDuration()) / 60);
+        const firstTenMinutes = Math.min(totalMinutes, 10);
+        const additionalMinutes = Math.max(0, totalMinutes - 10);
+        volumeMl = (firstTenMinutes * 22) + (additionalMinutes * 10);
+        notes = this.formatBreastfeedingNotes();
+      }
+      this.feed.emit({ ...common, type: form.type, volumeMl, notes });
     }
-
-    this.feed.emit({
-      childId: this.childId,
-      type: form.type,
-      volumeMl,
-      notes,
-      consumeFromStock: this.consumeFromStock()
-    });
 
     this.resetForm();
   }
@@ -405,9 +421,8 @@ export class QuickFeedingModalComponent {
   }
 
   updateFeedingPortions(portions: number) {
-    if (portions < 1) return;
-    this.feedingForm.update(f => ({ ...f, portions,  consumedMl: portions * 30 }));
-
+    if (!Number.isInteger(portions) || portions < 1) return;
+    this.feedingForm.update(f => ({ ...f, portions }));
   }
 
   updateQuickFeedingConsumed(consumedMl: number | null) {
@@ -415,6 +430,7 @@ export class QuickFeedingModalComponent {
   }
 
   startBreastfeedingTimer() {
+    if (this.isBreastfeedingActive()) return;
     this.breastfeedingStartTime.set(Date.now());
     this.breastfeedingElapsed.set(0);
 
@@ -441,32 +457,32 @@ export class QuickFeedingModalComponent {
     }, 1000);
   }
 
-  switchBreastSide(side: 'left' | 'right') {
-    const current = this.breastfeedingElapsed();
-    
-    if (this.breastSide() === 'left') {
-      this.leftBreastDuration.set(current);
-    } else {
-      this.rightBreastDuration.set(current);
-    }
+  private addCurrentInterval() {
+    const start = this.breastfeedingStartTime();
+    if (start === null) return;
+    // A background tab may not have received the last timer tick.
+    const elapsed = Math.max(this.breastfeedingElapsed(), Math.floor((Date.now() - start) / 1000));
+    const duration = this.breastSide() === 'left' ? this.leftBreastDuration : this.rightBreastDuration;
+    duration.update(seconds => seconds + elapsed);
+  }
 
+  switchBreastSide(side: 'left' | 'right') {
+    if (!this.isBreastfeedingActive() || this.breastSide() === side) return;
+    this.addCurrentInterval();
     this.breastSide.set(side);
     this.breastfeedingStartTime.set(Date.now());
     this.breastfeedingElapsed.set(0);
   }
 
   stopBreastfeedingTimer() {
+    if (!this.isBreastfeedingActive()) return;
     if (this.breastfeedingTimer) {
       clearInterval(this.breastfeedingTimer);
       this.breastfeedingTimer = null;
     }
 
-    const current = this.breastfeedingElapsed();
-    if (this.breastSide() === 'left') {
-      this.leftBreastDuration.update(d => d + current);
-    } else {
-      this.rightBreastDuration.update(d => d + current);
-    }
+    this.timerNotification.unregisterTimer('breastfeeding-timer');
+    this.addCurrentInterval();
 
     this.breastfeedingStartTime.set(null);
     this.breastfeedingElapsed.set(0);

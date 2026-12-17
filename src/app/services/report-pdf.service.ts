@@ -33,7 +33,7 @@ import { FOOD_STAGES } from '../models/diversificare.model';
 import {
   formatDateTime,
   formatDate,
-  calculateDurationMinutes,
+  sleepSlicesByDay,
   formatDuration,
   computeFeedingSeriesByDay,
   computeSleepSeriesByDay,
@@ -2024,9 +2024,8 @@ export class ReportPdfService {
       ],
     ];
 
-    const sorted = [...filteredEntries].sort(
-      (a, b) => new Date(a.start).getTime() - new Date(b.start).getTime()
-    );
+    const sorted = sleepSlicesByDay(filteredEntries, options.dateFrom, options.dateTo)
+      .sort((a, b) => a.start.getTime() - b.start.getTime());
 
     let currentDate = '';
     let dailyMinutes = 0;
@@ -2044,8 +2043,8 @@ export class ReportPdfService {
     };
 
     sorted.forEach((entry) => {
-      const startDate = new Date(entry.start);
-      const endDate = new Date(entry.end);
+      const startDate = entry.start;
+      const endDate = entry.end;
       const dateLabel = formatDate(startDate);
 
       if (currentDate && currentDate !== dateLabel) {
@@ -2053,7 +2052,7 @@ export class ReportPdfService {
       }
 
       currentDate = dateLabel;
-      const durationMinutes = calculateDurationMinutes(entry.start, entry.end);
+      const durationMinutes = entry.minutes;
       dailyMinutes += durationMinutes;
 
       const interval = `${this.formatTime(startDate)} - ${this.formatTime(endDate)}`;
